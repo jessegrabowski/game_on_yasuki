@@ -613,6 +613,45 @@ describe('init (room client wiring)', () => {
     assert.match(logText(), /\[debug\] Intent rejected/);
   });
 
+  it('shows the Moderation button only while the viewer hosts the room', async () => {
+    const ws = await joinedRoom();
+    ws.deliver({ type: 'HELLO', room: 'r1', your_seat: 'P1', your_member: 'm1', players: ['Ada'] });
+    const members = (host) => ({ type: 'MEMBERS', room: 'r1', host, open_seats: 1, members: [] });
+
+    ws.deliver(members('m1'));
+    assert.equal(document.getElementById('moderationButton').hidden, false);
+    ws.deliver(members('m2'));
+    assert.equal(document.getElementById('moderationButton').hidden, true);
+  });
+
+  it('sends a moderation action from the dialog with the room injected', async () => {
+    const ws = await joinedRoom();
+    ws.deliver({ type: 'HELLO', room: 'r1', your_seat: 'P1', your_member: 'm1', players: ['Ada'] });
+    ws.deliver({
+      type: 'MEMBERS',
+      room: 'r1',
+      host: 'm1',
+      open_seats: 1,
+      members: [{ id: 'm2', name: 'Mallory', seated: false, connected: true, muted: false }],
+    });
+
+    document.getElementById('moderationButton')._emit('click', {});
+    const overlay = document.querySelector('.room').children.find((c) => c.className === 'deck-dialog-overlay');
+    const row = overlay.children[0].children[1].children[0];
+    row.children.find((c) => c.textContent === 'Mute')._emit('click', {});
+    assert.deepEqual(ws.sent.at(-1), {
+      type: 'MODERATE',
+      room: 'r1',
+      moderate: { action: 'MUTE', member: 'm2' },
+    });
+  });
+
+  it('tells a member the host removed them when the server closes with that code', async () => {
+    const ws = await joinedRoom();
+    ws._emit('close', { code: 4030 });
+    assert.match(logText(), /The host removed you from the room/);
+  });
+
   it('always shows a user-facing (non-debug) ERROR', async () => {
     const ws = await joinedRoom();
     ws.deliver({ type: 'ERROR', room: 'r1', message: 'Table is full' });

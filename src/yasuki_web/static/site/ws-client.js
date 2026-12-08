@@ -82,7 +82,7 @@ export function connectRoom(roomId, playerName) {
       if (e.code === 1006 && openedThisAttempt && reconnectsLeft > 0) {
         reconnectTimer = setTimeout(reconnect, RECONNECT_DELAY_MS);
       } else {
-        events.dispatchEvent(new CustomEvent('disconnected'));
+        events.dispatchEvent(new CustomEvent('disconnected', { detail: { code: e.code } }));
       }
     });
   }

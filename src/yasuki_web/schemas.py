@@ -33,6 +33,13 @@ class LoadDeckRequest(BaseModel):
     filename: str | None = Field(None, max_length=200)
 
 
+class ModerateRequest(BaseModel):
+    """A host's action on one room member, named by the member id the `MEMBERS` roster gives."""
+
+    action: Literal["SEAT", "UNSEAT", "KICK", "MUTE", "UNMUTE"]
+    member: str = Field(max_length=16)
+
+
 class CardMove(BaseModel):
     # One card's target battlefield position within a SET_CARD_POSITIONS group move.
     id: str = Field(max_length=64)
@@ -122,13 +129,16 @@ def intent_from_envelope(envelope: IntentEnvelope, rng: Generator) -> Intent:
 
 
 class ClientMessage(BaseModel):
-    type: Literal["JOIN", "INTENT", "CHAT", "LOAD_DECK", "READY", "RESET", "TAKE_FAVOR", "PING"]
+    type: Literal[
+        "JOIN", "INTENT", "CHAT", "LOAD_DECK", "READY", "RESET", "TAKE_FAVOR", "MODERATE", "PING"
+    ]
     room: str = Field(max_length=64)
     join: JoinRequest | None = None
     intent: IntentEnvelope | None = None
     chat: ChatRequest | None = None
     load_deck: LoadDeckRequest | None = None
     ready: ReadyRequest | None = None
+    moderate: ModerateRequest | None = None
     since_seq: int | None = None
 
 
@@ -137,8 +147,27 @@ class ServerHello(BaseModel):
     room: str
     you: str
     your_seat: str | None = None
+    your_member: str
     players: list[str]
     seq: int
+
+
+class RoomMember(BaseModel):
+    id: str
+    name: str
+    seated: bool
+    connected: bool
+    muted: bool
+
+
+class ServerMembers(BaseModel):
+    """Everyone in the room: each seated player, connected or away, then each observer."""
+
+    type: Literal["MEMBERS"] = "MEMBERS"
+    room: str
+    host: str | None
+    open_seats: int
+    members: list[RoomMember]
 
 
 class ServerSnapshot(BaseModel):

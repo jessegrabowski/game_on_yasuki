@@ -164,16 +164,16 @@ describe('connectRoom', () => {
     }
   });
 
-  it('does not reconnect after a policy close', () => {
+  it('does not reconnect after a policy close, and reports its code', () => {
     const client = connectRoom('room1', 'Ada');
-    let disconnected = false;
-    client.events.addEventListener('disconnected', () => {
-      disconnected = true;
+    let closeCode = null;
+    client.events.addEventListener('disconnected', (e) => {
+      closeCode = e.detail.code;
     });
     latest().acceptConnection();
     latest().drop(1008); // rate limit
     assert.equal(FakeWebSocket.instances.length, 1, 'no reconnect on a policy close');
-    assert.equal(disconnected, true);
+    assert.equal(closeCode, 1008);
   });
 
   it('does not reconnect after the caller closes', () => {

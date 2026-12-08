@@ -9,7 +9,7 @@ from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import DeckKey, ZoneKey, ZoneRole
 from yasuki_core.game_pieces.constants import Side
 
-from tests.yasuki_web._support import account
+from tests.yasuki_web._support import FakeWS, account
 
 # Card records shaped like database.get_cards_by_names
 # output; the fetch is faked in the room fixture.
@@ -63,14 +63,6 @@ DECK_YAML = (
 )
 
 
-class _FakeWS:
-    def __init__(self):
-        self.sent = []
-
-    async def send_json(self, payload):
-        self.sent.append(payload)
-
-
 @pytest.fixture
 def room(monkeypatch):
     monkeypatch.setattr(ws_module, "get_cards_by_names", lambda names: RECORDS)
@@ -87,7 +79,7 @@ def room(monkeypatch):
 
 
 def _seat(room, name):
-    ws = _FakeWS()
+    ws = FakeWS()
     asyncio.run(room.add_player(ws, account(name)))
     return ws
 

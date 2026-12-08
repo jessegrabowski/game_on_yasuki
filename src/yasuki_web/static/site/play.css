@@ -1156,6 +1156,39 @@
   border-color: var(--r-gold);
 }
 
+/* The host's moderation dialog: a member per row, name left, actions right. */
+.moderation-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.6rem;
+  border-bottom: 1px solid var(--r-line-soft);
+}
+
+.moderation-name {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.moderation-tag {
+  color: var(--r-ink-dim);
+}
+
+.moderation-action {
+  padding: 0.2rem 0.6rem;
+}
+
+.moderation-action:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.moderation-action:disabled:hover {
+  border-color: var(--r-line);
+}
+
 /* The deck-menu "Search…" chooser: a centered card asking for the top N or the whole deck. */
 .deck-scope {
   display: flex;

@@ -3,6 +3,8 @@ from fastapi.testclient import TestClient
 from yasuki_web.main import app
 from yasuki_web.rooms import rooms
 
+from tests.yasuki_web._support import account
+
 
 def test_rooms_api_requires_login():
     # A bare client (no current_user override) hits the real login gate; play is login-required, so
@@ -55,5 +57,5 @@ def test_unknown_deck_returns_422(client):
 
 def test_the_creator_hosts_the_room_and_the_host_stays_private(client):
     created = client.post("/api/rooms", json={"max_players": 2}).json()
-    assert rooms[created["room_id"]]["host_user_id"] == 1  # the client fixture signs in as id 1
+    assert rooms[created["room_id"]]["host_user_id"] == account("Ada")["id"]
     assert "host_user_id" not in created["room"]

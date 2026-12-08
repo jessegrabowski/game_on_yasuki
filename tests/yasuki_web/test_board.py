@@ -13,7 +13,7 @@ from yasuki_core.game_pieces.constants import IMPERIAL_FAVOR_ID, Side
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.prints import FatePrint, PersonalityPrint, RulebookPrint
 
-from tests.yasuki_web._support import account
+from tests.yasuki_web._support import FakeWS, account, attach
 
 
 @pytest.fixture
@@ -27,19 +27,10 @@ def registered_room():
         rooms.pop("r1", None)
 
 
-class _FakeWS:
-    def __init__(self):
-        self.sent = []
-
-    async def send_json(self, payload):
-        self.sent.append(payload)
-
-
 def _room_with_seat():
     room = GameRoom("r1")
-    ws = _FakeWS()
-    room.seats = {ws: PlayerId.P1}
-    room.players = {ws: "Ada"}
+    ws = FakeWS()
+    attach(room, ws, "Ada", PlayerId.P1)
     room.state.seats[PlayerId.P1].name = "Ada"
     return room, ws
 
@@ -92,9 +83,9 @@ def test_remove_drops_the_card_and_logs():
 
 def test_spawn_ignored_from_an_unseated_socket():
     room = GameRoom("r1")
-    room.seats = {_FakeWS(): PlayerId.P1}
+    attach(room, FakeWS(), "Ada", PlayerId.P1)
     env = IntentEnvelope(op=IntentOp.SPAWN_CARD, token_id="x", position=[0, 0])
-    asyncio.run(room.handle_intent(_FakeWS(), env))
+    asyncio.run(room.handle_intent(FakeWS(), env))
     assert room.state.battlefield.cards == []
 
 
@@ -148,7 +139,7 @@ def test_malformed_intent_sends_error():
 
 def test_intent_ignored_from_an_unseated_socket():
     room, _ = _room_with_seat()
-    stranger = _FakeWS()
+    stranger = FakeWS()
     asyncio.run(room.handle_intent(stranger, IntentEnvelope(op=IntentOp.CREATE_PROVINCE)))
     assert stranger.sent == []
 
@@ -158,6 +149,7 @@ def test_spawn_round_trips_over_the_socket(client):
     with client.websocket_connect(f"/ws/{room_id}") as ws:
         ws.send_json({"type": "JOIN", "room": room_id, "join": {"name": "Ada"}})
         ws.receive_json()  # HELLO
+        ws.receive_json()  # MEMBERS
         ws.receive_json()  # SNAPSHOT
         ws.receive_json()  # LOG "Ada joined"
         active_game_rooms[room_id].state.creatable_tokens["x"] = PersonalityPrint(
@@ -177,7 +169,7 @@ def test_spawn_round_trips_over_the_socket(client):
 
 def test_seat_metadata_changes_advance_the_view_version(registered_room):
     room = registered_room
-    ada, kenji = _FakeWS(), _FakeWS()
+    ada, kenji = FakeWS(), FakeWS()
     asyncio.run(room.add_player(ada, account("Ada")))
     after_join_1 = room.state.seq
     asyncio.run(room.add_player(kenji, account("Kenji")))
@@ -190,7 +182,7 @@ def test_seat_metadata_changes_advance_the_view_version(registered_room):
 
 def test_join_and_leave_are_recorded_on_the_session_tape(registered_room):
     room = registered_room
-    ada = _FakeWS()
+    ada = FakeWS()
     asyncio.run(room.add_player(ada, account("Ada")))
     asyncio.run(room.remove_player(ada))
     sessions = [(e.name, e.event) for e in room.intent_log.entries if isinstance(e, SessionEntry)]
@@ -199,7 +191,7 @@ def test_join_and_leave_are_recorded_on_the_session_tape(registered_room):
 
 def test_reset_carries_the_view_version_forward(registered_room):
     room = registered_room
-    ada = _FakeWS()
+    ada = FakeWS()
     asyncio.run(room.add_player(ada, account("Ada")))
     before = room.state.seq
     asyncio.run(room.handle_reset(ada))  # a lone seated player's vote is unanimous
@@ -208,7 +200,7 @@ def test_reset_carries_the_view_version_forward(registered_room):
 
 def test_ready_advances_version_and_records_a_session_event(registered_room):
     room = registered_room
-    ada = _FakeWS()
+    ada = FakeWS()
     asyncio.run(room.add_player(ada, account("Ada")))
     # Past the "load a deck first" gate. One seat won't deal.
     room.pending_decks[account("Ada")["id"]] = {}
@@ -220,9 +212,9 @@ def test_ready_advances_version_and_records_a_session_event(registered_room):
 
 def _two_seat_room():
     room = GameRoom("r1")
-    first, second = _FakeWS(), _FakeWS()
-    room.seats = {first: PlayerId.P1, second: PlayerId.P2}
-    room.players = {first: "Ada", second: "Kai"}
+    first, second = FakeWS(), FakeWS()
+    attach(room, first, "Ada", PlayerId.P1)
+    attach(room, second, "Kai", PlayerId.P2)
     room.state.seats[PlayerId.P1].name = "Ada"
     room.state.seats[PlayerId.P2].name = "Kai"
     # The proxy reaches a real table from the rulebook pull; seed the template directly so the
@@ -282,7 +274,7 @@ def test_taking_the_favor_twice_from_one_seat_leaves_one_proxy():
 def test_take_favor_ignored_from_an_unseated_socket():
     room, _, _ = _two_seat_room()
 
-    asyncio.run(room.handle_take_favor(_FakeWS()))
+    asyncio.run(room.handle_take_favor(FakeWS()))
 
     assert _favor_ids(room) == []
 

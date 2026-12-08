@@ -11,15 +11,7 @@ from yasuki_core.engine.intents import IntentOp
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.replay.intent_log import SessionEntry
 
-from tests.yasuki_web._support import account, as_user
-
-
-class _FakeWS:
-    def __init__(self):
-        self.sent = []
-
-    async def send_json(self, payload):
-        self.sent.append(payload)
+from tests.yasuki_web._support import FakeWS, account, as_user
 
 
 @pytest.fixture
@@ -34,26 +26,26 @@ def room():
 
 
 def test_seat_name_comes_from_the_account_not_the_join_frame(room):
-    asyncio.run(room.add_player(_FakeWS(), {"id": 7, "display_name": "Hida Kisada"}))
+    asyncio.run(room.add_player(FakeWS(), {"id": 7, "display_name": "Hida Kisada"}))
     assert room.state.seats[PlayerId.P1].name == "Hida Kisada"
 
 
 def test_second_tab_of_one_user_shares_the_single_seat(room):
     ada = account("Ada")
-    first, second = _FakeWS(), _FakeWS()
+    first, second = FakeWS(), FakeWS()
     asyncio.run(room.add_player(first, ada))
     asyncio.run(room.add_player(second, ada))
     # Both connections drive seat P1; no second seat was consumed and the roster lists Ada once.
-    assert room.seats[first] is PlayerId.P1
-    assert room.seats[second] is PlayerId.P1
+    assert room.seat_of(first) is PlayerId.P1
+    assert room.seat_of(second) is PlayerId.P1
     assert room._free_seat() is PlayerId.P2
     assert rooms["r1"]["players"] == ["Ada"]
 
 
 def test_a_second_tab_is_caught_up_privately_not_announced_as_a_join(room):
     ada = account("Ada")
-    asyncio.run(room.add_player(_FakeWS(), ada))
-    second = _FakeWS()
+    asyncio.run(room.add_player(FakeWS(), ada))
+    second = FakeWS()
     asyncio.run(room.add_player(second, ada))
     joins = [
         e for e in room.intent_log.entries if isinstance(e, SessionEntry) and e.event == "join"
@@ -64,7 +56,7 @@ def test_a_second_tab_is_caught_up_privately_not_announced_as_a_join(room):
 
 def test_seat_survives_until_the_players_last_tab_leaves(room):
     ada = account("Ada")
-    first, second = _FakeWS(), _FakeWS()
+    first, second = FakeWS(), FakeWS()
     asyncio.run(room.add_player(first, ada))
     asyncio.run(room.add_player(second, ada))
 
@@ -87,20 +79,19 @@ def test_seat_survives_until_the_players_last_tab_leaves(room):
 
 def test_a_seat_left_mid_game_is_held_for_its_player(room):
     kenji = account("Kenji")
-    kenji_ws = _FakeWS()
-    asyncio.run(room.add_player(_FakeWS(), account("Ada")))
+    kenji_ws = FakeWS()
+    asyncio.run(room.add_player(FakeWS(), account("Ada")))
     asyncio.run(room.add_player(kenji_ws, kenji))
     room.setup_done = True
     asyncio.run(room.remove_player(kenji_ws))
 
-    stranger = _FakeWS()
+    stranger = FakeWS()
     asyncio.run(room.add_player(stranger, account("Mallory")))
-    assert stranger not in room.seats
-    assert stranger in room.observers
+    assert room.observes(stranger)
 
-    returning = _FakeWS()
+    returning = FakeWS()
     asyncio.run(room.add_player(returning, kenji))
-    assert room.seats[returning] is PlayerId.P2
+    assert room.seat_of(returning) is PlayerId.P2
     assert room.state.seats[PlayerId.P2].connected is True
     assert rooms["r1"]["players"] == ["Ada", "Kenji"]
     kenji_joins = [
@@ -112,23 +103,23 @@ def test_a_seat_left_mid_game_is_held_for_its_player(room):
 
 
 def test_a_new_game_releases_the_seat_held_for_an_absent_player(room):
-    ada_ws, kenji_ws = _FakeWS(), _FakeWS()
+    ada_ws, kenji_ws = FakeWS(), FakeWS()
     asyncio.run(room.add_player(ada_ws, account("Ada")))
     asyncio.run(room.add_player(kenji_ws, account("Kenji")))
     room.setup_done = True
     asyncio.run(room.remove_player(kenji_ws))
 
     asyncio.run(room.handle_reset(ada_ws))
-    newcomer = _FakeWS()
+    newcomer = FakeWS()
     asyncio.run(room.add_player(newcomer, account("Mallory")))
-    assert room.seats[newcomer] is PlayerId.P2
-    assert room.seats[ada_ws] is PlayerId.P1
+    assert room.seat_of(newcomer) is PlayerId.P2
+    assert room.seat_of(ada_ws) is PlayerId.P1
 
 
 def test_a_departing_host_passes_the_room_to_the_player_still_seated(room):
-    ada_ws = _FakeWS()
+    ada_ws = FakeWS()
     asyncio.run(room.add_player(ada_ws, account("Ada")))
-    asyncio.run(room.add_player(_FakeWS(), account("Kenji")))
+    asyncio.run(room.add_player(FakeWS(), account("Kenji")))
     assert rooms["r1"]["host_user_id"] == account("Ada")["id"]
 
     asyncio.run(room.remove_player(ada_ws))
@@ -136,7 +127,7 @@ def test_a_departing_host_passes_the_room_to_the_player_still_seated(room):
 
 
 def test_a_host_leaving_an_empty_room_keeps_it(room):
-    ada_ws = _FakeWS()
+    ada_ws = FakeWS()
     asyncio.run(room.add_player(ada_ws, account("Ada")))
 
     asyncio.run(room.remove_player(ada_ws))
@@ -144,9 +135,9 @@ def test_a_host_leaving_an_empty_room_keeps_it(room):
 
 
 def test_an_observer_is_refused_every_table_change(room):
-    asyncio.run(room.add_player(_FakeWS(), account("Ada")))
-    asyncio.run(room.add_player(_FakeWS(), account("Kenji")))
-    watcher = _FakeWS()
+    asyncio.run(room.add_player(FakeWS(), account("Ada")))
+    asyncio.run(room.add_player(FakeWS(), account("Kenji")))
+    watcher = FakeWS()
     asyncio.run(room.add_player(watcher, account("Mallory")))
     seq = room.state.seq
 
@@ -164,10 +155,10 @@ def test_an_observer_is_refused_every_table_change(room):
 
 
 def test_an_observer_chats_and_receives_the_public_view_on_every_broadcast(room):
-    ada = _FakeWS()
+    ada = FakeWS()
     asyncio.run(room.add_player(ada, account("Ada")))
-    asyncio.run(room.add_player(_FakeWS(), account("Kenji")))
-    watcher = _FakeWS()
+    asyncio.run(room.add_player(FakeWS(), account("Kenji")))
+    watcher = FakeWS()
     asyncio.run(room.add_player(watcher, account("Mallory")))
 
     asyncio.run(room.handle_chat(watcher, "good luck"))
@@ -180,37 +171,89 @@ def test_an_observer_chats_and_receives_the_public_view_on_every_broadcast(room)
 
 
 def test_a_host_leaving_never_passes_the_room_to_an_observer(room):
-    ada = _FakeWS()
+    ada = FakeWS()
     asyncio.run(room.add_player(ada, account("Ada")))
     room.setup_done = True
-    asyncio.run(room.add_player(_FakeWS(), account("Kenji")))  # dealt, so Kenji observes
+    asyncio.run(room.add_player(FakeWS(), account("Kenji")))  # dealt, so Kenji observes
 
     asyncio.run(room.remove_player(ada))
     assert rooms["r1"]["host_user_id"] == account("Ada")["id"]
 
 
 def test_an_observer_leaving_frees_their_place_and_touches_no_seat(room):
-    asyncio.run(room.add_player(_FakeWS(), account("Ada")))
-    asyncio.run(room.add_player(_FakeWS(), account("Kenji")))
-    watcher = _FakeWS()
+    asyncio.run(room.add_player(FakeWS(), account("Ada")))
+    asyncio.run(room.add_player(FakeWS(), account("Kenji")))
+    watcher = FakeWS()
     asyncio.run(room.add_player(watcher, account("Mallory")))
 
     asyncio.run(room.remove_player(watcher))
-    assert room.observers == set()
+    assert watcher not in room.connections
     assert rooms["r1"]["players"] == ["Ada", "Kenji"]
     assert room.log_history[-1]["parts"] == [{"text": "Mallory stopped watching"}]
 
 
 def test_a_full_observer_gallery_turns_a_joiner_away(room, monkeypatch):
     monkeypatch.setattr(ws_module, "MAX_OBSERVERS", 1)
-    asyncio.run(room.add_player(_FakeWS(), account("Ada")))
-    asyncio.run(room.add_player(_FakeWS(), account("Kenji")))
-    asyncio.run(room.add_player(_FakeWS(), account("Mallory")))
+    asyncio.run(room.add_player(FakeWS(), account("Ada")))
+    asyncio.run(room.add_player(FakeWS(), account("Kenji")))
+    asyncio.run(room.add_player(FakeWS(), account("Mallory")))
 
-    late = _FakeWS()
+    late = FakeWS()
     asyncio.run(room.add_player(late, account("Shiro")))
-    assert late not in room.observers
+    assert late not in room.connections
     assert late.sent[-1]["message"] == "Room is full"
+    assert late.closed_with == ws_module.ROOM_FULL
+
+
+def test_an_observers_second_tab_observes_even_when_a_seat_has_freed(room):
+    asyncio.run(room.add_player(FakeWS(), account("Ada")))
+    kenji = FakeWS()
+    asyncio.run(room.add_player(kenji, account("Kenji")))
+    watcher = FakeWS()
+    asyncio.run(room.add_player(watcher, account("Mallory")))
+    asyncio.run(room.remove_player(kenji))
+
+    second_tab = FakeWS()
+    asyncio.run(room.add_player(second_tab, account("Mallory")))
+    assert room.observes(watcher) and room.observes(second_tab)
+    roster = second_tab.sent[-1]
+    assert [m["name"] for m in roster["members"]] == ["Ada", "Mallory"]
+
+
+def test_a_repeated_join_on_one_socket_is_ignored(room):
+    asyncio.run(room.add_player(FakeWS(), account("Ada")))
+    kenji = FakeWS()
+    asyncio.run(room.add_player(kenji, account("Kenji")))
+    watcher = FakeWS()
+    asyncio.run(room.add_player(watcher, account("Mallory")))
+    asyncio.run(room.remove_player(kenji))
+
+    watcher.sent.clear()
+    asyncio.run(room.add_player(watcher, account("Mallory")))
+    assert watcher.sent == []
+    assert room.observes(watcher)
+    assert room._free_seat() is PlayerId.P2
+
+
+def test_an_observing_host_leaving_passes_the_room_to_a_seated_player(room):
+    asyncio.run(room.add_player(FakeWS(), account("Kenji")))
+    asyncio.run(room.add_player(FakeWS(), account("Mallory")))
+    ada = FakeWS()
+    asyncio.run(room.add_player(ada, account("Ada")))
+    assert room.observes(ada)
+
+    asyncio.run(room.remove_player(ada))
+    assert rooms["r1"]["host_user_id"] == account("Kenji")["id"]
+
+
+def test_the_lobby_lists_two_players_who_share_a_name_until_each_leaves(room):
+    first, second = FakeWS(), FakeWS()
+    asyncio.run(room.add_player(first, {"id": 901, "display_name": "Ada"}))
+    asyncio.run(room.add_player(second, {"id": 902, "display_name": "Ada"}))
+    assert rooms["r1"]["players"] == ["Ada", "Ada"]
+
+    asyncio.run(room.remove_player(first))
+    assert rooms["r1"]["players"] == ["Ada"]
 
 
 def test_anonymous_handshake_is_closed(client, monkeypatch):

@@ -6,29 +6,23 @@ from starlette.websockets import WebSocketDisconnect
 from yasuki_web.websocket import GameRoom
 from yasuki_core.engine.players import PlayerId
 
-from tests.yasuki_web._support import as_user
+from tests.yasuki_web._support import FakeWS, as_user, attach
 
 
 def _join(ws, room_id, name):
     ws.send_json({"type": "JOIN", "room": room_id, "join": {"name": name}})
     ws.receive_json()  # HELLO
+    ws.receive_json()  # MEMBERS
     ws.receive_json()  # SNAPSHOT
     ws.receive_json()  # LOG "<name> joined"
-
-
-class _FakeWS:
-    def __init__(self):
-        self.sent = []
-
-    async def send_json(self, payload):
-        self.sent.append(payload)
 
 
 def test_handle_chat_broadcasts_to_every_joined_player():
     async def scenario():
         room = GameRoom("r1")
-        ada, kenji = _FakeWS(), _FakeWS()
-        room.players = {ada: "Ada", kenji: "Kenji"}
+        ada, kenji = FakeWS(), FakeWS()
+        attach(room, ada, "Ada")
+        attach(room, kenji, "Kenji")
         await room.handle_chat(ada, "hello")
         return ada.sent, kenji.sent
 
@@ -41,9 +35,9 @@ def test_handle_chat_broadcasts_to_every_joined_player():
 def test_handle_chat_ignores_a_socket_that_never_joined():
     async def scenario():
         room = GameRoom("r1")
-        joined = _FakeWS()
-        room.players = {joined: "Ada"}
-        await room.handle_chat(_FakeWS(), "spam")
+        joined = FakeWS()
+        attach(room, joined, "Ada")
+        await room.handle_chat(FakeWS(), "spam")
         return joined.sent
 
     assert asyncio.run(scenario()) == []
@@ -56,10 +50,11 @@ def test_broadcast_evicts_a_socket_that_fails_to_send():
 
     async def scenario():
         room = GameRoom("r1")
-        good, bad = _FakeWS(), _FailingWS()
-        room.players = {good: "Good", bad: "Bad"}
+        good, bad = FakeWS(), _FailingWS()
+        attach(room, good, "Good")
+        attach(room, bad, "Bad")
         await room.handle_chat(good, "hi")
-        return good.sent, bad in room.players
+        return good.sent, bad in room.connections
 
     good_sent, bad_still_connected = asyncio.run(scenario())
     assert good_sent[0]["text"] == "hi"
@@ -92,8 +87,8 @@ def test_oversize_chat_closes_the_connection(client):
 def test_handle_chat_appends_to_history():
     async def scenario():
         room = GameRoom("r1")
-        ws = _FakeWS()
-        room.players = {ws: "Ada"}
+        ws = FakeWS()
+        attach(room, ws, "Ada")
         await room.handle_chat(ws, "hello")
         return room.chat_history
 
@@ -105,8 +100,8 @@ def test_handle_chat_appends_to_history():
 def test_log_stores_and_broadcasts():
     async def scenario():
         room = GameRoom("r1")
-        ws = _FakeWS()
-        room.players = {ws: "Ada"}
+        ws = FakeWS()
+        attach(room, ws, "Ada")
         await room.log([{"text": "the daimyo arrives"}])
         return room.log_history, ws.sent
 
@@ -119,9 +114,9 @@ def test_log_stores_and_broadcasts():
 def test_leaving_logs_to_the_remaining_players():
     async def scenario():
         room = GameRoom("r1")
-        ada, kenji = _FakeWS(), _FakeWS()
-        room.players = {ada: "Ada", kenji: "Kenji"}
-        room.seats = {ada: PlayerId.P1, kenji: PlayerId.P2}
+        ada, kenji = FakeWS(), FakeWS()
+        attach(room, ada, "Ada", PlayerId.P1)
+        attach(room, kenji, "Kenji", PlayerId.P2)
         await room.remove_player(ada)
         return kenji.sent
 
@@ -134,6 +129,7 @@ def test_chat_and_join_logs_replay_to_a_new_player(client):
     with client.websocket_connect(f"/ws/{room_id}", headers=as_user("Ada")) as ada:
         ada.send_json({"type": "JOIN", "room": room_id, "join": {"name": "Ada"}})
         ada.receive_json()  # HELLO
+        ada.receive_json()  # MEMBERS
         ada.receive_json()  # STATE
         ada.receive_json()  # LOG "Ada joined"
         ada.send_json({"type": "CHAT", "room": room_id, "chat": {"text": "hello"}})
@@ -141,8 +137,9 @@ def test_chat_and_join_logs_replay_to_a_new_player(client):
 
         with client.websocket_connect(f"/ws/{room_id}", headers=as_user("Kenji")) as kenji:
             kenji.send_json({"type": "JOIN", "room": room_id, "join": {"name": "Kenji"}})
-            # HELLO, replayed LOG (Ada joined), replayed CHAT (hello), STATE, LOG (Kenji joined).
-            received = [kenji.receive_json() for _ in range(5)]
+            # HELLO, replayed LOG (Ada joined), replayed CHAT (hello), MEMBERS, STATE, LOG (Kenji
+            # joined).
+            received = [kenji.receive_json() for _ in range(6)]
 
     assert any(
         m["type"] == "CHAT" and m["from"] == "Ada" and m["text"] == "hello" for m in received

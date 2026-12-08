@@ -1,0 +1,273 @@
+import asyncio
+
+import pytest
+from starlette.websockets import WebSocketDisconnect
+
+from yasuki_web.websocket import REMOVED_BY_HOST, GameRoom, Member
+from yasuki_web.rooms import new_room, rooms
+from yasuki_web.schemas import IntentEnvelope
+from yasuki_core.engine.intents import IntentOp
+from yasuki_core.engine.players import PlayerId
+from yasuki_core.game_pieces.constants import Side
+from yasuki_core.game_pieces.prints import PersonalityPrint
+
+from tests.yasuki_web._support import FakeWS, account, as_user
+
+
+@pytest.fixture
+def room():
+    rooms["r1"] = new_room(
+        room_id="r1", name="Table", max_players=2, host_user_id=account("Ada")["id"]
+    )
+    try:
+        yield GameRoom("r1")
+    finally:
+        rooms.pop("r1", None)
+
+
+def _join(room, name):
+    ws = FakeWS()
+    asyncio.run(room.add_player(ws, account(name)))
+    return ws
+
+
+def _member_id(room, name):
+    return room.members[account(name)["id"]].id
+
+
+def _moderate(room, ws, action, name):
+    asyncio.run(room.handle_moderate(ws, action, _member_id(room, name)))
+
+
+def _deal(room, ws):
+    """Mark the game dealt and put one card on the table for ``ws``'s seat."""
+    room.state.creatable_tokens["hida"] = PersonalityPrint(
+        name="Hida", printed_id="hida", side=Side.DYNASTY
+    )
+    spawn = IntentEnvelope(op=IntentOp.SPAWN_CARD, token_id="hida", position=[0, 0])
+    asyncio.run(room.handle_intent(ws, spawn))
+    assert room.state.cards_by_id
+    room.setup_done = True
+
+
+def test_only_the_host_may_moderate(room):
+    _join(room, "Ada")
+    kenji = _join(room, "Kenji")
+    _moderate(room, kenji, "KICK", "Ada")
+    assert kenji.sent[-1]["message"] == "Only the host can moderate the room"
+    assert account("Ada")["id"] not in room.removed
+
+
+def test_the_host_cannot_moderate_themself(room):
+    ada = _join(room, "Ada")
+    _moderate(room, ada, "UNSEAT", "Ada")
+    assert ada.sent[-1]["message"] == "The host cannot moderate themself"
+    assert room.seat_by_user[account("Ada")["id"]] is PlayerId.P1
+
+
+def test_unseating_mid_game_clears_the_table_and_the_player_observes(room):
+    ada = _join(room, "Ada")
+    kenji = _join(room, "Kenji")
+    _deal(room, kenji)
+    room.state.seats[PlayerId.P1].ready = True
+
+    _moderate(room, ada, "UNSEAT", "Kenji")
+    assert not room.setup_done
+    assert room.state.cards_by_id == {}
+    assert not room.state.seats[PlayerId.P1].ready
+    assert room.state.seats[PlayerId.P2].name == "P2"
+    assert room.observes(kenji)
+    assert room._free_seat() is PlayerId.P2
+    last_snapshot = next(m for m in reversed(kenji.sent) if m["type"] == "SNAPSHOT")
+    assert last_snapshot["snapshot"]["your_seat"] is None
+
+
+def test_unseating_frees_a_seat_held_for_an_absent_player(room):
+    ada = _join(room, "Ada")
+    kenji = _join(room, "Kenji")
+    room.setup_done = True
+    asyncio.run(room.remove_player(kenji))
+
+    _moderate(room, ada, "UNSEAT", "Kenji")
+    assert room._free_seat() is PlayerId.P2
+    assert not room.setup_done
+
+
+def test_the_roster_marks_a_seated_player_who_left_mid_game_as_away(room):
+    ada = _join(room, "Ada")
+    kenji = _join(room, "Kenji")
+    room.setup_done = True
+    asyncio.run(room.remove_player(kenji))
+
+    roster = next(m for m in reversed(ada.sent) if m["type"] == "MEMBERS")
+    assert [(m["name"], m["seated"], m["connected"]) for m in roster["members"]] == [
+        ("Ada", True, True),
+        ("Kenji", True, False),
+    ]
+
+
+def test_moderating_a_member_who_has_left_is_refused(room):
+    ada = _join(room, "Ada")
+    mallory = _join(room, "Mallory")
+    asyncio.run(room.remove_player(mallory))
+
+    _moderate(room, ada, "KICK", "Mallory")
+    assert ada.sent[-1]["message"] == "That member has left the room"
+    assert account("Mallory")["id"] not in room.removed
+
+
+def test_seating_an_observer_needs_a_free_seat(room):
+    ada = _join(room, "Ada")
+    _join(room, "Kenji")
+    mallory = _join(room, "Mallory")
+
+    _moderate(room, ada, "SEAT", "Mallory")
+    assert ada.sent[-1]["message"] == "There is no seat for Mallory"
+
+    _moderate(room, ada, "UNSEAT", "Kenji")
+    _moderate(room, ada, "SEAT", "Mallory")
+    assert room.seat_of(mallory) is PlayerId.P2
+    assert room.state.seats[PlayerId.P2].name == "Mallory"
+    assert rooms["r1"]["players"] == ["Ada", "Mallory"]
+
+
+def test_a_kicked_member_is_disconnected_and_cannot_return(room):
+    ada = _join(room, "Ada")
+    kenji_tabs = [_join(room, "Kenji"), _join(room, "Kenji")]
+
+    _moderate(room, ada, "KICK", "Kenji")
+    assert [tab.closed_with for tab in kenji_tabs] == [REMOVED_BY_HOST, REMOVED_BY_HOST]
+    assert room._free_seat() is PlayerId.P2
+    assert set(room.connections) == {ada}
+
+    returning = _join(room, "Kenji")
+    assert returning.closed_with == REMOVED_BY_HOST
+    assert returning not in room.connections
+
+
+def test_a_muted_member_cannot_chat_until_unmuted(room):
+    ada = _join(room, "Ada")
+    mallory = _join(room, "Mallory")
+
+    _moderate(room, ada, "MUTE", "Mallory")
+    asyncio.run(room.handle_chat(mallory, "spam"))
+    assert mallory.sent[-1]["message"] == "The host has muted you"
+    assert room.chat_history == []
+
+    _moderate(room, ada, "UNMUTE", "Mallory")
+    asyncio.run(room.handle_chat(mallory, "sorry"))
+    assert [line["text"] for line in room.chat_history] == ["sorry"]
+
+
+def test_the_roster_lists_seats_then_observers_with_the_host_and_open_seats(room):
+    ada = _join(room, "Ada")
+    _join(room, "Kenji")
+    _join(room, "Mallory")
+    _moderate(room, ada, "MUTE", "Mallory")
+
+    roster = next(m for m in reversed(ada.sent) if m["type"] == "MEMBERS")
+    assert roster["host"] == _member_id(room, "Ada")
+    assert roster["open_seats"] == 0
+    assert [(m["name"], m["seated"], m["muted"]) for m in roster["members"]] == [
+        ("Ada", True, False),
+        ("Kenji", True, False),
+        ("Mallory", False, True),
+    ]
+    ids = [m["id"] for m in roster["members"]]
+    account_ids = {str(account(name)["id"]) for name in ("Ada", "Kenji", "Mallory")}
+    assert len(set(ids)) == 3 and account_ids.isdisjoint(ids)
+
+
+def test_a_kick_closes_the_socket_with_its_own_code(client):
+    room_id = client.post("/api/rooms", json={"max_players": 2}).json()["room_id"]
+    # Entering the client runs both sockets on one event loop, as the server does, so the close
+    # Ada's handler sends reaches the loop Kenji's receive waits on.
+    with (
+        client,
+        client.websocket_connect(f"/ws/{room_id}", headers=as_user("Ada")) as ada,
+        client.websocket_connect(f"/ws/{room_id}", headers=as_user("Kenji")) as kenji,
+    ):
+        ada.send_json({"type": "JOIN", "room": room_id, "join": {"name": "Ada"}})
+        ada.receive_json()  # HELLO
+        kenji.send_json({"type": "JOIN", "room": room_id, "join": {"name": "Kenji"}})
+        kenji_member = kenji.receive_json()["your_member"]
+
+        moderate = {"action": "KICK", "member": kenji_member}
+        ada.send_json({"type": "MODERATE", "room": room_id, "moderate": moderate})
+        ada.send_json({"type": "PING", "room": room_id})
+        while ada.receive_json()["type"] != "PONG":
+            pass
+        # A socket the kick left open answers the PING, which ends the loop without the close.
+        kenji.send_json({"type": "PING", "room": room_id})
+        with pytest.raises(WebSocketDisconnect) as exc:
+            while kenji.receive_json()["type"] != "PONG":
+                pass
+        assert exc.value.code == REMOVED_BY_HOST
+
+
+def test_a_moderation_clear_drops_a_vote_cast_in_the_cleared_game(room):
+    ada = _join(room, "Ada")
+    _join(room, "Kenji")
+    mallory = _join(room, "Mallory")
+    room.setup_done = True
+    asyncio.run(room.handle_reset(ada))
+
+    _moderate(room, ada, "UNSEAT", "Kenji")
+    _moderate(room, ada, "SEAT", "Mallory")
+    room.setup_done = True
+    asyncio.run(room.handle_reset(mallory))
+    assert room.setup_done
+
+
+def test_a_returning_member_keeps_their_id_under_their_current_name(room):
+    _join(room, "Ada")
+    kenji = _join(room, "Kenji")
+    member_id = _member_id(room, "Kenji")
+    asyncio.run(room.remove_player(kenji))
+
+    renamed = {**account("Kenji"), "display_name": "Kenji the Bold"}
+    asyncio.run(room.add_player(FakeWS(), renamed))
+    assert room.members[renamed["id"]] == Member(id=member_id, name="Kenji the Bold", avatar=None)
+
+
+def test_kicking_a_seated_player_mid_game_clears_the_table(room):
+    ada = _join(room, "Ada")
+    kenji = _join(room, "Kenji")
+    _deal(room, kenji)
+
+    _moderate(room, ada, "KICK", "Kenji")
+    assert room.state.cards_by_id == {}
+    assert not room.setup_done
+    assert room._free_seat() is PlayerId.P2
+
+
+def test_seating_an_observer_at_a_dealt_solo_table_clears_it(room):
+    ada = _join(room, "Ada")
+    _deal(room, ada)
+    mallory = _join(room, "Mallory")
+    assert room.observes(mallory)
+
+    _moderate(room, ada, "SEAT", "Mallory")
+    assert room.state.cards_by_id == {}
+    assert not room.setup_done
+    assert room.seat_of(mallory) is PlayerId.P2
+
+
+def test_muting_sends_no_snapshot(room):
+    ada = _join(room, "Ada")
+    kenji = _join(room, "Kenji")
+    kenji.sent.clear()
+
+    _moderate(room, ada, "MUTE", "Kenji")
+    assert [m["type"] for m in kenji.sent] == ["MEMBERS", "LOG"]
+
+
+def test_a_socket_that_never_joined_cannot_moderate_a_deleted_room(room):
+    _join(room, "Ada")
+    _join(room, "Kenji")
+    del rooms["r1"]
+
+    stranger = FakeWS()
+    _moderate(room, stranger, "KICK", "Kenji")
+    assert stranger.sent[-1]["message"] == "Only the host can moderate the room"
+    assert account("Kenji")["id"] not in room.removed

@@ -4,14 +4,16 @@ from fastapi.testclient import TestClient
 from yasuki_web import auth
 from yasuki_web.main import app
 
+from tests.yasuki_web._support import account
+
 
 @pytest.fixture
 def client():
     # The rooms API is login-required, so default to a signed-in session by overriding current_user.
     # Tests of the anonymous path clear the override or assert against the WS gate directly.
+    # The same account the WS handshake gives "Ada", so the room's creator and its host socket match.
     app.dependency_overrides[auth.current_user] = lambda: {
-        "id": 1,
-        "display_name": "Ada",
+        **account("Ada"),
         "is_approved": True,
         "is_banned": False,
     }

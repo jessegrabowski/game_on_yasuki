@@ -12,15 +12,7 @@ from yasuki_core.game_pieces.constants import Side
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.prints import CardPrint
 
-from tests.yasuki_web._support import account
-
-
-class _FakeWS:
-    def __init__(self):
-        self.sent = []
-
-    async def send_json(self, payload):
-        self.sent.append(payload)
+from tests.yasuki_web._support import FakeWS, account
 
 
 @pytest.fixture
@@ -35,7 +27,7 @@ def room():
 
 
 def _seat_two(room):
-    ada, kenji = _FakeWS(), _FakeWS()
+    ada, kenji = FakeWS(), FakeWS()
     asyncio.run(room.add_player(ada, account("Ada")))
     asyncio.run(room.add_player(kenji, account("Kenji")))
     return ada, kenji

@@ -8,6 +8,7 @@ yasuki_web.websocket
 .. autosummary::
 
     GameRoom
+    Member
 
 .. rubric:: Functions
 

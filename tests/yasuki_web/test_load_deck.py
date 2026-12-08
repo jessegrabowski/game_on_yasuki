@@ -8,7 +8,7 @@ from yasuki_web.schemas import ClientMessage, LoadDeckRequest
 from yasuki_web.rooms import new_room, rooms
 from yasuki_core.decklist import parse_deck_yaml
 
-from tests.yasuki_web._support import account
+from tests.yasuki_web._support import FakeWS, account
 
 DECK_YAML = """\
 name: Crab Beats
@@ -24,14 +24,6 @@ Fate:
 """
 
 
-class _FakeWS:
-    def __init__(self):
-        self.sent = []
-
-    async def send_json(self, payload):
-        self.sent.append(payload)
-
-
 @pytest.fixture
 def room():
     rooms["r1"] = new_room(
@@ -44,7 +36,7 @@ def room():
 
 
 def _seat(room, name="Ada"):
-    ws = _FakeWS()
+    ws = FakeWS()
     asyncio.run(room.add_player(ws, account(name)))
     return ws
 
@@ -83,7 +75,7 @@ def test_a_deck_with_no_recognizable_cards_is_rejected_and_not_stashed(room):
 
 
 def test_load_deck_from_an_unseated_socket_is_a_noop(room):
-    ws = _FakeWS()  # never joined, so it holds no seat
+    ws = FakeWS()  # never joined, so it holds no seat
     asyncio.run(room.handle_load_deck(ws, DECK_YAML))
     assert room.pending_decks == {}
 
@@ -135,7 +127,7 @@ def test_a_player_taking_a_vacated_seat_inherits_neither_deck_nor_ready(room):
     asyncio.run(room.remove_player(ada))
 
     kenji = _seat(room, "Kenji")
-    assert not room.state.seats[room.seats[kenji]].ready
+    assert not room.state.seats[room.seat_of(kenji)].ready
     asyncio.run(room.handle_ready(kenji, True))
     assert kenji.sent[-1]["message"] == "Load a deck before readying"
 
@@ -147,7 +139,7 @@ def test_a_deck_survives_its_player_reconnecting_before_the_deal(room):
 
     returning = _seat(room, "Ada")
     asyncio.run(room.handle_ready(returning, True))
-    assert room.state.seats[room.seats[returning]].ready
+    assert room.state.seats[room.seat_of(returning)].ready
 
 
 def test_entry_names_includes_the_art_swap_donor():

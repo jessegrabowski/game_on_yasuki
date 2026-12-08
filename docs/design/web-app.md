@@ -53,7 +53,18 @@ Connect to `WS /ws/{room_id}` for real-time game communication.
 
 A joiner takes the seat held for them, or a free seat if the game is not yet dealt. Anyone else
 observes: their `HELLO` and snapshots carry no `your_seat`, they receive the public view (no hand, no
-peek, every shown card), they may chat, and every change they send to the table is refused.
+peek, every shown card), they may chat, and every change they send to the table is refused. Seating
+belongs to the account, so every tab an account opens takes the role it already has, and a socket
+joins once.
+
+The room's host moderates it. Every change in who is present broadcasts a `MEMBERS` roster, which
+names each member by an id minted per room, and the host sends `MODERATE` naming one of those ids.
+`SEAT` and `UNSEAT` move a member between a seat and the observers, `KICK` releases their seat,
+closes their connections with `4030` and bars them from returning, and `MUTE` and `UNMUTE` toggle
+their chat. Changing who sits after the deal clears the table for a new game. When the host's last
+connection closes, seated or observing, the role passes to the earliest-joined player still seated.
+The server handles one message per room at a time, so a change that waits on the database never
+interleaves with another.
 
 ### Client to server messages
 
@@ -80,6 +91,18 @@ peek, every shown card), they may chat, and every change they send to the table 
 }
 ```
 
+**Moderate (host only):**
+```json
+{
+  "type": "MODERATE",
+  "room": "room-id",
+  "moderate": {
+    "action": "KICK",
+    "member": "m2"
+  }
+}
+```
+
 **Ping (keepalive):**
 ```json
 {
@@ -95,8 +118,24 @@ peek, every shown card), they may chat, and every change they send to the table 
   "type": "HELLO",
   "room": "room-id",
   "you": "PlayerName",
+  "your_seat": "P1",
+  "your_member": "m1",
   "players": ["Player1", "Player2"],
   "seq": 0
+}
+```
+
+**Members (on every change in who is present):**
+```json
+{
+  "type": "MEMBERS",
+  "room": "room-id",
+  "host": "m1",
+  "open_seats": 0,
+  "members": [
+    {"id": "m1", "name": "Player1", "seated": true, "connected": true, "muted": false},
+    {"id": "m3", "name": "Watcher", "seated": false, "connected": true, "muted": false}
+  ]
 }
 ```
 
@@ -131,6 +170,7 @@ peek, every shown card), they may chat, and every change they send to the table 
 | `4003` | Room full: no seat for the joiner and no room for another observer |
 | `4004` | Room not found |
 | `4029` | Too many connections from this IP |
+| `4030` | Removed by the host |
 
 ### Action kinds
 

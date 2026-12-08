@@ -20,11 +20,14 @@ import {
   backArtBySide,
 } from './board.js';
 import { openDeckDialog } from './deck-dialog.js';
+import { openModerationDialog } from './moderation-dialog.js';
 import { openTokenSearch } from './token-search.js';
 import { predictSnapshot } from './optimistic.js';
 import { buildAvatarElement } from './avatar.js';
 
 const DELETE_TOKENS_KEY = 'yasuki.play.deleteTokens.v1';
+// The close code the server sends a member the host removed, websocket.py's REMOVED_BY_HOST.
+const REMOVED_BY_HOST = 4030;
 
 export function roomItemHTML(room, ownedIds = new Set()) {
   const players = (room.players || []).length;
@@ -221,11 +224,17 @@ export function init() {
   const readyButton = document.getElementById('readyButton');
   const goldfishButton = document.getElementById('goldfishButton');
   const newGameButton = document.getElementById('newGameButton');
+  const moderationButton = document.getElementById('moderationButton');
   // The controls only a seated player may use; an observer's view hides them.
   const seatControls = [loadDeckButton, myDecksButton, readyButton, goldfishButton, newGameButton];
 
   let client = null;
   let myName = null;
+  // The viewer's member id in the current room, the room's latest MEMBERS roster, and the open
+  // moderation dialog, if any. Only the host is shown the Moderation button.
+  let myMember = null;
+  let roster = null;
+  let moderation = null;
   let currentRoom = null;
   // SEARCH_DECK carries its "top N" inside the intent as `value`; mirror it here between the request
   // and the DECK_CONTENTS reply so it can cap the dialog (null = whole deck).
@@ -293,6 +302,7 @@ export function init() {
     client?.close();
     client = null;
     currentRoom = null;
+    resetModeration();
     if (roomView) roomView.hidden = true;
     if (lobbyView) lobbyView.hidden = false;
     loadRooms();
@@ -379,10 +389,19 @@ export function init() {
     // Close any socket from a previous room before opening a new one — otherwise the old connection
     // leaks open until page unload, and the churn feeds the browser's per-host WebSocket throttle.
     client?.close();
+    resetModeration();
     client = connectRoom(id, myName);
     client.events.addEventListener('HELLO', (e) => {
+      myMember = e.detail.your_member;
       showRoom(e.detail.room);
       renderPlayers(playerList, e.detail.players, myName, imgBase);
+    });
+    client.events.addEventListener('MEMBERS', (e) => {
+      roster = e.detail;
+      const hosting = roster.host === myMember;
+      if (moderationButton) moderationButton.hidden = !hosting;
+      if (hosting) moderation?.update(roster);
+      else moderation?.close();
     });
     client.events.addEventListener('SNAPSHOT', (e) => {
       const snapshot = e.detail.snapshot ?? {};
@@ -422,12 +441,32 @@ export function init() {
       }
       logSystem(msg);
     });
-    client.events.addEventListener('disconnected', () => {
-      logSystem('Disconnected from the room.');
+    client.events.addEventListener('disconnected', (e) => {
+      const removed = e.detail?.code === REMOVED_BY_HOST;
+      logSystem(removed ? 'The host removed you from the room.' : 'Disconnected from the room.');
     });
   }
 
   leaveButton?.addEventListener('click', leaveRoom);
+
+  function resetModeration() {
+    moderation?.close();
+    myMember = null;
+    roster = null;
+    if (moderationButton) moderationButton.hidden = true;
+  }
+
+  moderationButton?.addEventListener('click', () => {
+    if (!roster || moderation) return;
+    moderation = openModerationDialog({
+      roster,
+      you: myMember,
+      send: (frame) => sendToRoom({ ...frame, room: currentRoom }),
+      onClose: () => {
+        moderation = null;
+      },
+    });
+  });
 
   chatForm?.addEventListener('submit', (e) => {
     e.preventDefault();
