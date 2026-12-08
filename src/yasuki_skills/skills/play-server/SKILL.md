@@ -36,7 +36,7 @@ None, and `_acting_seat` refuses everything it sends but chat. The endpoint hold
 across each handler, so a handler that awaits the database cannot interleave with another. A
 connection is authorized at the handshake and again every `SESSION_RECHECK_S` seconds by
 `_end_when_session_lapses`, so revoking a session ends its play without the accounts code reaching
-into the rooms. The
+into the rooms. Deleting a room is the current host's to do, by session, never by a token. The
 room's host moves members between seats and the observers, kicks and mutes them through
 `handle_moderate`, which names members by the per-room ids of the `MEMBERS` roster, never by
 account id. Randomness lives here for the same reason: a seed taken from a client lets a

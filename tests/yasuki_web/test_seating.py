@@ -287,3 +287,11 @@ def test_a_users_second_tab_leaves_the_opponent_seat_open(client):
         with client.websocket_connect(f"/ws/{room_id}", headers=as_user("Kenji")) as kenji:
             kenji.send_json({"type": "JOIN", "room": room_id, "join": {"name": "Kenji"}})
             assert kenji.receive_json()["your_seat"] == "P2"  # P2 was free for the opponent
+
+
+def test_a_join_into_a_room_deleted_during_the_handshake_is_closed(room):
+    del rooms["r1"]
+    late = FakeWS()
+    asyncio.run(room.add_player(late, account("Ada")))
+    assert late.closed_with == ws_module.ROOM_CLOSED
+    assert late not in room.connections

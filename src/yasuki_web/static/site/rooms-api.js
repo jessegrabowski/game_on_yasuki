@@ -21,9 +21,6 @@ export function createRoom({ name, maxPlayers = 2 } = {}) {
   });
 }
 
-export function deleteRoom(roomId, deleteToken) {
-  return requestJSON(`/api/rooms/${encodeURIComponent(roomId)}`, {
-    method: 'DELETE',
-    headers: { 'X-Delete-Token': deleteToken },
-  });
+export function deleteRoom(roomId) {
+  return requestJSON(`/api/rooms/${encodeURIComponent(roomId)}`, { method: 'DELETE' });
 }

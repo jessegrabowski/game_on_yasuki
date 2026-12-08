@@ -35,19 +35,6 @@ class FakeWebSocket {
   }
 }
 
-function fakeLocalStorage() {
-  const store = {};
-  return {
-    getItem: (k) => (k in store ? store[k] : null),
-    setItem: (k, v) => {
-      store[k] = String(v);
-    },
-    removeItem: (k) => {
-      delete store[k];
-    },
-  };
-}
-
 globalThis.fetch = mock.fn();
 globalThis.WebSocket = FakeWebSocket;
 globalThis.location = { protocol: 'http:', host: 'testserver' };
@@ -67,10 +54,6 @@ import {
   readyFrame,
   resetFrame,
   initSeparator,
-  readDeleteTokens,
-  rememberDeleteToken,
-  forgetDeleteToken,
-  ownedRoomIds,
   discardSearchProps,
   init,
 } from '../../../src/yasuki_web/static/site/play-online.js';
@@ -88,7 +71,6 @@ beforeEach(() => {
   fetch.mock.resetCalls();
   fetch.mock.restore();
   FakeWebSocket.instances = [];
-  globalThis.localStorage = fakeLocalStorage();
 });
 
 describe('rooms-api', () => {
@@ -109,7 +91,7 @@ describe('rooms-api', () => {
   });
 
   it('creates a room with the documented POST body', async () => {
-    mockJSON({ room_id: 'r1', room: makeRoom({ id: 'r1' }), delete_token: 't', websocket_url: '/ws/r1' });
+    mockJSON({ room_id: 'r1', room: makeRoom({ id: 'r1' }), websocket_url: '/ws/r1' });
     await createRoom({ name: 'Crab Table', maxPlayers: 2 });
     const [url, options] = fetch.mock.calls[0].arguments;
     assert.equal(url, '/api/rooms');
@@ -118,19 +100,18 @@ describe('rooms-api', () => {
   });
 
   it('omits room_name when no name is given', async () => {
-    mockJSON({ room_id: 'r1', room: makeRoom(), delete_token: 't', websocket_url: '/ws/r1' });
+    mockJSON({ room_id: 'r1', room: makeRoom(), websocket_url: '/ws/r1' });
     await createRoom();
     const { body } = fetch.mock.calls[0].arguments[1];
     assert.deepEqual(JSON.parse(body), { max_players: 2 });
   });
 
-  it('deletes a room with its delete token', async () => {
+  it('deletes a room with a plain DELETE, authorized by the session cookie', async () => {
     mockJSON({ message: 'gone', room_id: 'r1' });
-    await deleteRoom('r1', 'secret-token');
+    await deleteRoom('r1');
     const [url, options] = fetch.mock.calls[0].arguments;
     assert.equal(url, '/api/rooms/r1');
-    assert.equal(options.method, 'DELETE');
-    assert.equal(options.headers['X-Delete-Token'], 'secret-token');
+    assert.deepEqual(options, { method: 'DELETE' });
   });
 });
 
@@ -143,13 +124,13 @@ describe('renderRooms', () => {
     assert.match(list.innerHTML, /data-room-id="abc"/);
   });
 
-  it('shows a Close control only for rooms you own', () => {
+  it('shows a Close control only for rooms you host', () => {
     const list = document.getElementById('roomList');
-    renderRooms(list, [makeRoom({ id: 'mine' })], new Set(['mine']));
+    renderRooms(list, [makeRoom({ id: 'mine', you_host: true })]);
     assert.match(list.innerHTML, /data-close-id="mine"/);
   });
 
-  it('omits Close for rooms you do not own', () => {
+  it('omits Close for rooms you do not host', () => {
     const list = document.getElementById('roomList');
     renderRooms(list, [makeRoom({ id: 'theirs' })]);
     assert.doesNotMatch(list.innerHTML, /close-id/);
@@ -352,31 +333,6 @@ describe('initSeparator', () => {
   });
 });
 
-describe('delete-token persistence', () => {
-  it('remembers, reads back, and exposes owned room ids', () => {
-    rememberDeleteToken('r1', 'tok1');
-    assert.deepEqual(readDeleteTokens(), { r1: 'tok1' });
-    assert.deepEqual([...ownedRoomIds()], ['r1']);
-  });
-
-  it('forgets a token', () => {
-    rememberDeleteToken('r1', 'tok1');
-    forgetDeleteToken('r1');
-    assert.deepEqual(readDeleteTokens(), {});
-  });
-
-  it('reads empty when storage is unavailable', () => {
-    globalThis.localStorage = undefined;
-    assert.deepEqual(readDeleteTokens(), {});
-    assert.deepEqual([...ownedRoomIds()], []);
-  });
-
-  it('survives corrupt stored JSON', () => {
-    globalThis.localStorage.setItem('yasuki.play.deleteTokens.v1', 'not json');
-    assert.deepEqual(readDeleteTokens(), {});
-  });
-});
-
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 function installRouter(overrides = {}) {
@@ -384,7 +340,7 @@ function installRouter(overrides = {}) {
     'GET /api/config': () => ok({ image_base_url: '/images' }),
     'GET /api/me': () => ok({ user: { display_name: 'Ada' } }),
     'GET /api/rooms': () => ok({ rooms: [makeRoom({ id: 'r1', name: 'Crab Table' })] }),
-    'POST /api/rooms': () => ok({ room_id: 'r2', delete_token: 'tok', websocket_url: '/ws/r2' }),
+    'POST /api/rooms': () => ok({ room_id: 'r2', websocket_url: '/ws/r2' }),
     ...overrides,
   };
   fetch.mock.mockImplementation((url, options) =>
@@ -648,6 +604,7 @@ describe('init (room client wiring)', () => {
 
   for (const [code, message] of [
     [4030, /The host removed you from the room/],
+    [4410, /The host closed the room/],
     [4401, /Your session ended/],
   ]) {
     it(`explains a server close with code ${code}`, async () => {
@@ -815,14 +772,13 @@ describe('init (room client wiring)', () => {
     assert.equal(intent.intent.op, 'SET_CARD_POS');
   });
 
-  it('creates a room, stores its delete token, and joins it', async () => {
+  it('creates a room and joins it', async () => {
     installRouter();
     init();
     await flush();
     document.getElementById('createForm')._emit('submit', { preventDefault() {} });
     await flush();
 
-    assert.equal(readDeleteTokens().r2, 'tok');
     assert.equal(FakeWebSocket.instances.at(-1).url, 'ws://testserver/ws/r2');
   });
 
@@ -855,8 +811,7 @@ describe('init (room client wiring)', () => {
     assert.match(document.getElementById('lobbyStatus').textContent, /sign in/i);
   });
 
-  it('closes an owned room via its Close control', async () => {
-    rememberDeleteToken('r1', 'tok');
+  it('closes a hosted room via its Close control', async () => {
     let deleted = null;
     installRouter({
       'DELETE /api/rooms/r1': () => {
@@ -870,7 +825,6 @@ describe('init (room client wiring)', () => {
     await flush();
 
     assert.equal(deleted, 'r1');
-    assert.deepEqual(readDeleteTokens(), {}, 'token forgotten after close');
   });
 
   it('reports a status when the room list fails to load', async () => {

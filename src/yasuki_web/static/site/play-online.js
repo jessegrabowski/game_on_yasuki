@@ -25,16 +25,16 @@ import { openTokenSearch } from './token-search.js';
 import { predictSnapshot } from './optimistic.js';
 import { buildAvatarElement } from './avatar.js';
 
-const DELETE_TOKENS_KEY = 'yasuki.play.deleteTokens.v1';
 // What the room tells a member when the server closes their socket with one of websocket.py's codes.
 const CLOSE_MESSAGES = {
   4030: 'The host removed you from the room.', // REMOVED_BY_HOST
   4401: 'Your session ended. Sign in again to play.', // AUTH_REQUIRED
+  4410: 'The host closed the room.', // ROOM_CLOSED
 };
 
-export function roomItemHTML(room, ownedIds = new Set()) {
+export function roomItemHTML(room) {
   const players = (room.players || []).length;
-  const closeButton = ownedIds.has(room.id)
+  const closeButton = room.you_host
     ? `<button class="close-btn" data-close-id="${esc(room.id)}">Close</button>`
     : '';
   return (
@@ -49,9 +49,9 @@ export function roomItemHTML(room, ownedIds = new Set()) {
   );
 }
 
-export function renderRooms(listEl, rooms, ownedIds = new Set()) {
+export function renderRooms(listEl, rooms) {
   listEl.innerHTML = rooms.length
-    ? rooms.map((room) => roomItemHTML(room, ownedIds)).join('')
+    ? rooms.map((room) => roomItemHTML(room)).join('')
     : '<li class="empty">No open rooms yet — create one.</li>';
 }
 
@@ -149,38 +149,6 @@ export function initSeparator(handle, { onPointer, onKey }) {
   });
 }
 
-// The delete token is the only way to close a room you created, so stash it client-side. Access is
-// best-effort: private mode and quota throw, and losing a token only forgoes cleanup of that room.
-export function readDeleteTokens() {
-  try {
-    return JSON.parse(globalThis.localStorage?.getItem(DELETE_TOKENS_KEY) || '{}');
-  } catch (_) {
-    return {};
-  }
-}
-
-function writeDeleteTokens(tokens) {
-  try {
-    globalThis.localStorage?.setItem(DELETE_TOKENS_KEY, JSON.stringify(tokens));
-  } catch (_) {
-    /* best-effort */
-  }
-}
-
-export function rememberDeleteToken(roomId, token) {
-  const tokens = readDeleteTokens();
-  tokens[roomId] = token;
-  writeDeleteTokens(tokens);
-}
-
-export function forgetDeleteToken(roomId) {
-  const tokens = readDeleteTokens();
-  delete tokens[roomId];
-  writeDeleteTokens(tokens);
-}
-
-export const ownedRoomIds = () => new Set(Object.keys(readDeleteTokens()));
-
 // The openDeckDialog props for searching a discard pile from a snapshot. The pile (`owner:role`, e.g.
 // `P1:fate_discard`) is public, so its cards come straight from the snapshot — listed top-first (the
 // snapshot is bottom-first) and pullable only from one's own pile.
@@ -276,7 +244,7 @@ export function init() {
   async function loadRooms() {
     try {
       const { rooms } = await listRooms();
-      renderRooms(roomList, rooms, ownedRoomIds());
+      renderRooms(roomList, rooms);
       setStatus('');
     } catch (_) {
       setStatus('Could not load rooms.');
@@ -284,11 +252,8 @@ export function init() {
   }
 
   async function closeRoom(roomId) {
-    const token = readDeleteTokens()[roomId];
-    if (!token) return;
     try {
-      await deleteRoom(roomId, token);
-      forgetDeleteToken(roomId);
+      await deleteRoom(roomId);
       loadRooms();
     } catch (_) {
       setStatus('Could not close the room.');
@@ -646,7 +611,6 @@ export function init() {
     }
     try {
       const created = await createRoom({ name: roomName?.value.trim() });
-      rememberDeleteToken(created.room_id, created.delete_token);
       joinRoom(created.room_id);
     } catch (_) {
       setStatus('Could not create the room.');

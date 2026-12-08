@@ -77,6 +77,7 @@ TOO_MANY_CONNECTIONS = 4029
 REMOVED_BY_HOST = 4030
 AUTH_REQUIRED = 4401
 ORIGIN_NOT_ALLOWED = 4403
+ROOM_CLOSED = 4410
 # How often an open connection re-checks the session it was opened with, so a logout, ban, account
 # deletion or expiry ends its play within this many seconds.
 SESSION_RECHECK_S = 60
@@ -224,6 +225,10 @@ class GameRoom:
         already dealt, observes instead. A connection joins once, and a repeated `JOIN` is ignored.
         """
         if ws in self.connections:
+            return
+        if self.room_id not in rooms:
+            # The room was deleted or evicted while this socket was being accepted.
+            await self._close_socket(ws, ROOM_CLOSED, "Room closed")
             return
         user_id = user["id"]
         if user_id in self.removed:
@@ -451,6 +456,12 @@ class GameRoom:
         for ws in self._connections_of(user_id):
             del self.connections[ws]
             await self._close_socket(ws, REMOVED_BY_HOST, "Removed by the host")
+
+    async def close_room(self):
+        """Detach and close every connection, for a room the host has deleted."""
+        for ws in list(self.connections):
+            del self.connections[ws]
+            await self._close_socket(ws, ROOM_CLOSED, "Room closed by the host")
 
     async def end_session(self, ws: WebSocket):
         """Drop a connection whose session no longer resolves, as a departure, and close it."""

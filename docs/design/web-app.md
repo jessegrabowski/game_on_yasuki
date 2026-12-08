@@ -25,9 +25,9 @@ management, and configuration are plain REST. Live gameplay runs over the WebSoc
 | Method | Path | Description |
 |--------|------|-------------|
 | `POST` | `/api/rooms` | Create a new game room |
-| `GET` | `/api/rooms` | List available (waiting, not full) rooms |
+| `GET` | `/api/rooms` | List available (waiting, not full) rooms, each marked `you_host` for the rooms you host |
 | `GET` | `/api/rooms/{room_id}` | Get room details |
-| `DELETE` | `/api/rooms/{room_id}?token=...` | Delete a room (requires delete token) |
+| `DELETE` | `/api/rooms/{room_id}` | Delete a room and close its connections (current host only) |
 | `GET` | `/api/rooms/{room_id}/players` | List players in a room |
 
 ### Other
@@ -44,7 +44,7 @@ Connect to `WS /ws/{room_id}` for real-time game communication.
 
 ### Flow
 
-1. Client creates a room via `POST /api/rooms` (receives `room_id` and `delete_token`)
+1. Client creates a room via `POST /api/rooms` (receives `room_id`)
 2. Client connects to `/ws/{room_id}`
 3. Client sends a `JOIN` message with player name
 4. Server responds with `HELLO` containing room info
@@ -66,7 +66,8 @@ connection closes, seated or observing, the role passes to the earliest-joined p
 The server handles one message per room at a time, so a change that waits on the database never
 interleaves with another. Each open connection re-checks its session every `SESSION_RECHECK_S`
 seconds, so a logout, expiry, ban or account deletion ends its play with `4401` within that
-interval. A re-check the accounts database cannot answer ends the connection the same way.
+interval. A re-check the accounts database cannot answer ends the connection the same way. The
+host alone may delete the room, which closes every connection to it with `4410`.
 
 ### Client to server messages
 
@@ -174,6 +175,7 @@ interval. A re-check the accounts database cannot answer ends the connection the
 | `4029` | Too many connections from this IP |
 | `4030` | Removed by the host |
 | `4401` | Not signed in, or the session the socket was opened with has ended |
+| `4410` | The host closed the room |
 
 ### Action kinds
 

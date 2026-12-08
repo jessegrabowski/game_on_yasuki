@@ -103,7 +103,7 @@ app.add_middleware(
     allow_origins=_cors_origins,
     allow_credentials=True,
     allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
-    allow_headers=["Content-Type", "Authorization", "X-Delete-Token"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 

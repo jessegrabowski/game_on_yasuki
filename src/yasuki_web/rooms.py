@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, Header, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 import secrets
 import logging
@@ -19,7 +19,7 @@ class RoomState(str, Enum):
     PLAYING = "playing"
 
 
-_PRIVATE_KEYS = frozenset({"delete_token", "host_user_id"})
+_PRIVATE_KEYS = frozenset({"host_user_id"})
 
 
 def new_room(room_id: str, name: str, max_players: int, host_user_id: int) -> dict:
@@ -31,7 +31,6 @@ def new_room(room_id: str, name: str, max_players: int, host_user_id: int) -> di
         "players": [],
         "state": RoomState.WAITING,
         "created_at": datetime.now(timezone.utc).isoformat(),
-        "delete_token": secrets.token_urlsafe(16),
         "host_user_id": host_user_id,
     }
 
@@ -76,22 +75,17 @@ async def create_room(
     return {
         "room_id": room_id,
         "room": public_room(room),
-        "delete_token": room["delete_token"],
         "websocket_url": f"/ws/{room_id}",
     }
 
 
 @router.get("/rooms")
 @limiter.limit("30/minute")
-async def list_rooms(request: Request):
-    """
-    List all available game rooms.
-
-    Only returns rooms in 'waiting' state that aren't full.
-    Use this for matchmaking or lobby browsing.
-    """
+async def list_rooms(request: Request, user: dict = Depends(auth.require_approved)):
+    """List the rooms in the 'waiting' state that are not full, each marked ``you_host`` when the
+    signed-in account hosts it."""
     available_rooms = [
-        public_room(room)
+        {**public_room(room), "you_host": room["host_user_id"] == user["id"]}
         for room in rooms.values()
         if room["state"] == RoomState.WAITING and len(room["players"]) < room["max_players"]
     ]
@@ -121,15 +115,13 @@ async def get_room(room_id: str):
 
 @router.delete("/rooms/{room_id}")
 @limiter.limit("10/minute")
-async def delete_room(request: Request, room_id: str, x_delete_token: str = Header(...)):
-    """Delete a room, removing it from the listing and dropping its in-memory game state.
-
-    Requires the room's delete token in the ``X-Delete-Token`` header (returned at room creation).
-    """
+async def delete_room(request: Request, room_id: str, user: dict = Depends(auth.require_approved)):
+    """Delete a room for its current host: remove it from the listing and close every connection
+    to its game. Any other account is refused with 403."""
     if room_id not in rooms:
         raise HTTPException(status_code=404, detail=f"Room '{room_id}' not found")
-    if not secrets.compare_digest(rooms[room_id].get("delete_token", ""), x_delete_token):
-        raise HTTPException(status_code=403, detail="Forbidden")
+    if rooms[room_id]["host_user_id"] != user["id"]:
+        raise HTTPException(status_code=403, detail="Only the host can close the room")
 
     room_name = rooms[room_id]["name"]
     del rooms[room_id]
@@ -137,7 +129,10 @@ async def delete_room(request: Request, room_id: str, x_delete_token: str = Head
     # Imported lazily: websocket.py imports this module at load, so a top-level import would cycle.
     from yasuki_web.websocket import active_game_rooms
 
-    active_game_rooms.pop(room_id, None)
+    game_room = active_game_rooms.pop(room_id, None)
+    if game_room is not None:
+        async with game_room.lock:
+            await game_room.close_room()
 
     logger.info(f"Deleted room {room_id}: {room_name}")
 
