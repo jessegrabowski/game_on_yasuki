@@ -3,6 +3,7 @@ from pydantic import BaseModel, Field
 import secrets
 import logging
 from datetime import datetime, timezone
+from enum import Enum
 
 from yasuki_web.rate_limit import limiter
 
@@ -10,6 +11,11 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 rooms: dict[str, dict] = {}
+
+
+class RoomState(str, Enum):
+    WAITING = "waiting"
+    PLAYING = "playing"
 
 
 def public_room(room: dict) -> dict:
@@ -44,7 +50,7 @@ async def create_room(request: Request, body: CreateRoomRequest):
         "name": body.room_name or f"Room {room_id}",
         "max_players": body.max_players,
         "players": [],
-        "state": "waiting",
+        "state": RoomState.WAITING,
         "created_at": datetime.now(timezone.utc).isoformat(),
         "delete_token": delete_token,
     }
@@ -71,7 +77,7 @@ async def list_rooms(request: Request):
     available_rooms = [
         public_room(room)
         for room in rooms.values()
-        if room["state"] == "waiting" and len(room["players"]) < room["max_players"]
+        if room["state"] is RoomState.WAITING and len(room["players"]) < room["max_players"]
     ]
 
     return {

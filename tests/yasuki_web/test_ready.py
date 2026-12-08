@@ -4,7 +4,7 @@ import pytest
 
 from yasuki_web import websocket as ws_module
 from yasuki_web.websocket import GameRoom
-from yasuki_web.rooms import rooms
+from yasuki_web.rooms import RoomState, rooms
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import DeckKey, ZoneKey, ZoneRole
 from yasuki_core.game_pieces.constants import Side
@@ -77,7 +77,7 @@ def room(monkeypatch):
     monkeypatch.setattr(
         ws_module, "get_back_faces", lambda ids: [b for b in BACKS if b["card_id"] in ids]
     )
-    rooms["r1"] = {"players": [], "max_players": 2}
+    rooms["r1"] = {"id": "r1", "players": [], "max_players": 2, "state": RoomState.WAITING}
     try:
         yield GameRoom("r1")
     finally:
@@ -153,6 +153,22 @@ def test_reset_needs_every_seated_player_to_agree(room):
     asyncio.run(room.handle_ready(kenji, True))
     assert room.setup_done
     assert len(room.state.decks[DeckKey(PlayerId.P1, Side.DYNASTY)].cards) == 6
+
+
+@pytest.mark.db
+def test_a_dealt_room_leaves_the_lobby_until_a_new_game(room, client):
+    def listed():
+        return "r1" in {entry["id"] for entry in client.get("/api/rooms").json()["rooms"]}
+
+    ada = _seat(room, "Ada")
+    asyncio.run(room.handle_load_deck(ada, DECK_YAML))
+    assert listed()
+
+    asyncio.run(room.handle_ready(ada, True, solo=True))
+    assert not listed()
+
+    asyncio.run(room.handle_reset(ada))
+    assert listed()
 
 
 @pytest.mark.db

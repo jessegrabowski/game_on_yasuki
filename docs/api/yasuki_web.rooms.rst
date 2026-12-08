@@ -9,6 +9,7 @@ yasuki_web.rooms
 
     CreateRoomRequest
     JoinRoomRequest
+    RoomState
 
 .. rubric:: Functions
 

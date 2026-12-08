@@ -24,7 +24,7 @@ from yasuki_web.schemas import (
 )
 from yasuki_web.snapshot import serialize_snapshot, serialize_deck_cards
 from yasuki_web.game_log import describe_intent
-from yasuki_web.rooms import rooms
+from yasuki_web.rooms import RoomState, rooms
 
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import TableState, BoardPos, ZoneKey, ZoneRole
@@ -361,6 +361,7 @@ class GameRoom:
         if ready and not self.setup_done and self._ready_to_deal(solo):
             await self._run_setup()
             self.setup_done = True
+            self._set_listing_state(RoomState.PLAYING)
         await self.broadcast_snapshots()
 
     def _ready_to_deal(self, solo: bool) -> bool:
@@ -454,6 +455,13 @@ class GameRoom:
         self.intent_log = IntentLog(initial=InitialRecord.from_state(self.state))
         self._new_game_rng()
         self.setup_done = False
+        self._set_listing_state(RoomState.WAITING)
+
+    def _set_listing_state(self, state: RoomState):
+        """Set the lobby's state for this room. The lobby lists only rooms that are waiting."""
+        # A room deleted through the API can still have live connections finishing a game.
+        if self.room_id in rooms:
+            rooms[self.room_id]["state"] = state
 
     async def _run_setup(self):
         """Resolve each seated player's deck and deal the opening table, then re-seed the intent log
