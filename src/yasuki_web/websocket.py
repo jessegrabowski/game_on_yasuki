@@ -143,20 +143,22 @@ class GameRoom:
         logger.info("Room %s: new game seed %d", self.room_id, self.game_seed)
 
     def _free_seat(self) -> PlayerId | None:
-        return next((s for s in PlayerId if s not in self.seats.values()), None)
+        held = set(self.seat_by_user.values())
+        return next((s for s in PlayerId if s not in held), None)
 
     async def add_player(self, ws: WebSocket, user: dict):
         """Seat a joining player (P1/P2), replay the room's chat and log history, and announce them.
 
         Seating binds to ``user["id"]``: a player already holding a seat (a second tab) attaches the
         new connection to that seat and is brought up to date privately, rather than taking another
-        seat or re-announcing a join. A genuinely new player with no free seat (a backstop behind
-        the room's max-players cap) is told the table is full and left unseated.
+        seat or re-announcing a join. A player returning to the seat held for them mid-game is
+        reconnected and announced. A genuinely new player with no free seat (a backstop behind the
+        room's max-players cap) is told the table is full and left unseated.
         """
         user_id = user["id"]
         name = user["display_name"]
         seat = self.seat_by_user.get(user_id)
-        rejoining = seat is not None
+        another_tab_open = seat in self.seats.values()
 
         if seat is None:
             seat = self._free_seat()
@@ -167,6 +169,7 @@ class GameRoom:
             self.seat_by_user[user_id] = seat
             self.state.seats[seat].name = name
             self.state.seats[seat].avatar = user.get("avatar")
+        if not another_tab_open:
             self.state.seats[seat].connected = True
             self.state.bump_version()
             rooms[self.room_id]["players"].append(name)
@@ -192,7 +195,7 @@ class GameRoom:
 
         logger.info(f"Player {name} took seat {seat.name} in room {self.room_id}")
 
-        if rejoining:
+        if another_tab_open:
             # The seat, roster, and tape are unchanged; only this new tab needs the current view.
             await self._send_snapshot(ws, seat)
             return
@@ -202,8 +205,13 @@ class GameRoom:
         await self.log([{"text": f"{name} joined"}])
 
     async def remove_player(self, ws: WebSocket):
-        """Drop one connection, freeing its seat and announcing the departure only when it was the
-        player's last tab, since another open tab keeps the seat live for an uninterrupted game."""
+        """Drop one connection, announcing the departure only when it was the player's last tab,
+        since another open tab keeps the seat live for an uninterrupted game.
+
+        Before the deal the departed player's seat frees for anyone. Once the game is dealt it stays
+        held for that player alone, so a stranger cannot sit down in the middle of someone else's
+        game. The hold lapses when the table is cleared for a new game.
+        """
         seat = self.seats.pop(ws, None)
         player_name = self.players.pop(ws, None)
         user_id = self.user_by_ws.pop(ws, None)
@@ -215,7 +223,8 @@ class GameRoom:
         self.state.seats[seat].connected = False
         self.state.bump_version()
         self.reset_votes.discard(seat)
-        self.seat_by_user.pop(user_id, None)
+        if not self.setup_done:
+            self.seat_by_user.pop(user_id, None)
 
         if player_name:
             if self.room_id in rooms and player_name in rooms[self.room_id]["players"]:
@@ -361,8 +370,10 @@ class GameRoom:
 
     async def handle_reset(self, ws: WebSocket):
         """Record the acting seat's vote for a new game. The table clears only once every seated
-        player has agreed, though a lone goldfisher's vote is unanimous on its own. Seats and
-        loaded decks are kept so players can ready up again immediately."""
+        player has agreed, though a lone goldfisher's vote is unanimous on its own. A player whose
+        opponent left mid-game is likewise unanimous alone, and the reset releases the seat held for
+        the absent player. Connected seats and loaded decks are kept so players can ready up again
+        immediately."""
         seat = self.seats.get(ws)
         if seat is None:
             return
@@ -431,8 +442,13 @@ class GameRoom:
         # Carry the view version across the reset so seq stays strictly increasing for the room's
         # life; a client never sees it go backwards on a new game.
         self.state.seq = prev_seq + 1
-        for seat in self.seats.values():
+        connected = set(self.seats.values())
+        for seat in connected:
             self.state.seats[seat].connected = True
+        # A seat held for a player who left mid-game frees with the game it was held for.
+        self.seat_by_user = {
+            user: seat for user, seat in self.seat_by_user.items() if seat in connected
+        }
         self.intent_log = IntentLog(initial=InitialRecord.from_state(self.state))
         self._new_game_rng()
         self.setup_done = False

@@ -81,6 +81,46 @@ def test_seat_survives_until_the_players_last_tab_leaves(room):
     assert len(leaves) == 1
 
 
+def test_a_seat_left_mid_game_is_held_for_its_player(room):
+    kenji = account("Kenji")
+    kenji_ws = _FakeWS()
+    asyncio.run(room.add_player(_FakeWS(), account("Ada")))
+    asyncio.run(room.add_player(kenji_ws, kenji))
+    room.setup_done = True
+    asyncio.run(room.remove_player(kenji_ws))
+
+    stranger = _FakeWS()
+    asyncio.run(room.add_player(stranger, account("Mallory")))
+    assert stranger not in room.seats
+    assert stranger.sent[-1]["message"] == "Table is full"
+
+    returning = _FakeWS()
+    asyncio.run(room.add_player(returning, kenji))
+    assert room.seats[returning] is PlayerId.P2
+    assert room.state.seats[PlayerId.P2].connected is True
+    assert rooms["r1"]["players"] == ["Ada", "Kenji"]
+    kenji_joins = [
+        e
+        for e in room.intent_log.entries
+        if isinstance(e, SessionEntry) and e.event == "join" and e.name == "Kenji"
+    ]
+    assert len(kenji_joins) == 2
+
+
+def test_a_new_game_releases_the_seat_held_for_an_absent_player(room):
+    ada_ws, kenji_ws = _FakeWS(), _FakeWS()
+    asyncio.run(room.add_player(ada_ws, account("Ada")))
+    asyncio.run(room.add_player(kenji_ws, account("Kenji")))
+    room.setup_done = True
+    asyncio.run(room.remove_player(kenji_ws))
+
+    asyncio.run(room.handle_reset(ada_ws))
+    newcomer = _FakeWS()
+    asyncio.run(room.add_player(newcomer, account("Mallory")))
+    assert room.seats[newcomer] is PlayerId.P2
+    assert room.seats[ada_ws] is PlayerId.P1
+
+
 def test_anonymous_handshake_is_closed(client, monkeypatch):
     room_id = client.post("/api/rooms", json={"max_players": 2}).json()["room_id"]
 
