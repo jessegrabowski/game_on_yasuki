@@ -64,7 +64,9 @@ closes their connections with `4030` and bars them from returning, and `MUTE` an
 their chat. Changing who sits after the deal clears the table for a new game. When the host's last
 connection closes, seated or observing, the role passes to the earliest-joined player still seated.
 The server handles one message per room at a time, so a change that waits on the database never
-interleaves with another.
+interleaves with another. Each open connection re-checks its session every `SESSION_RECHECK_S`
+seconds, so a logout, expiry, ban or account deletion ends its play with `4401` within that
+interval. A re-check the accounts database cannot answer ends the connection the same way.
 
 ### Client to server messages
 
@@ -171,6 +173,7 @@ interleaves with another.
 | `4004` | Room not found |
 | `4029` | Too many connections from this IP |
 | `4030` | Removed by the host |
+| `4401` | Not signed in, or the session the socket was opened with has ended |
 
 ### Action kinds
 

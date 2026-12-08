@@ -4,6 +4,7 @@ from dataclasses import dataclass
 import logging
 
 from numpy.random import SeedSequence, default_rng
+import psycopg
 import time
 from datetime import datetime, timezone, timedelta
 from urllib.parse import urlparse
@@ -76,6 +77,9 @@ TOO_MANY_CONNECTIONS = 4029
 REMOVED_BY_HOST = 4030
 AUTH_REQUIRED = 4401
 ORIGIN_NOT_ALLOWED = 4403
+# How often an open connection re-checks the session it was opened with, so a logout, ban, account
+# deletion or expiry ends its play within this many seconds.
+SESSION_RECHECK_S = 60
 HISTORY_LIMIT = 200
 
 # parse_deck_yaml's placeholder when the export carries no `name:` line; treated as "unnamed" so the
@@ -447,6 +451,11 @@ class GameRoom:
         for ws in self._connections_of(user_id):
             del self.connections[ws]
             await self._close_socket(ws, REMOVED_BY_HOST, "Removed by the host")
+
+    async def end_session(self, ws: WebSocket):
+        """Drop a connection whose session no longer resolves, as a departure, and close it."""
+        await self.remove_player(ws)
+        await self._close_socket(ws, AUTH_REQUIRED, "Session ended")
 
     async def _close_socket(self, ws: WebSocket, code: int, reason: str):
         """Close ``ws``. A connection that has already closed or dropped cannot be closed again,
@@ -901,6 +910,22 @@ async def _authenticate(websocket: WebSocket) -> dict | None:
     return await auth.user_for_websocket(websocket)
 
 
+async def _end_when_session_lapses(websocket: WebSocket, game_room: GameRoom):
+    """End ``websocket``'s part in the room once the session it was opened with stops resolving:
+    logged out, expired, banned, deleted, or no longer approved. A session that cannot be checked,
+    because the accounts database fails, ends the same way."""
+    while True:
+        await asyncio.sleep(SESSION_RECHECK_S)
+        try:
+            if await _authenticate(websocket) is None:
+                break
+        except psycopg.Error:
+            logger.exception(f"Could not re-check a session in room {game_room.room_id}")
+            break
+    async with game_room.lock:
+        await game_room.end_session(websocket)
+
+
 @router.websocket("/{room_id}")
 async def websocket_endpoint(websocket: WebSocket, room_id: str):
     if not _origin_allowed(websocket):
@@ -931,6 +956,7 @@ async def websocket_endpoint(websocket: WebSocket, room_id: str):
 
     await websocket.accept()
     ip_connections[client_ip] = ip_connections.get(client_ip, 0) + 1
+    session_watch = asyncio.create_task(_end_when_session_lapses(websocket, game_room))
 
     player_name = None
 
@@ -957,6 +983,9 @@ async def websocket_endpoint(websocket: WebSocket, room_id: str):
                 return
 
             async with game_room.lock:
+                if session_watch.done():
+                    # The session lapsed, so nothing more from this socket is acted on.
+                    return
                 if message.type == "JOIN":
                     if message.join is None:
                         await websocket.close(code=1003, reason="JOIN requires a name")
@@ -1019,6 +1048,7 @@ async def websocket_endpoint(websocket: WebSocket, room_id: str):
             pass
 
     finally:
+        session_watch.cancel()
         ip_connections[client_ip] = max(0, ip_connections.get(client_ip, 1) - 1)
         if websocket in game_room.connections:
             async with game_room.lock:

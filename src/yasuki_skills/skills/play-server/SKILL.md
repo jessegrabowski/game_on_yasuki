@@ -33,7 +33,10 @@ censor a shared state. `GameRoom.connections` maps each socket to its account an
 maps an account to its seat, so a socket's role is derived from its account and never stored twice.
 An account with no seat observes: it gets the public view, which `redact` builds for a viewer of
 None, and `_acting_seat` refuses everything it sends but chat. The endpoint holds `GameRoom.lock`
-across each handler, so a handler that awaits the database cannot interleave with another. The
+across each handler, so a handler that awaits the database cannot interleave with another. A
+connection is authorized at the handshake and again every `SESSION_RECHECK_S` seconds by
+`_end_when_session_lapses`, so revoking a session ends its play without the accounts code reaching
+into the rooms. The
 room's host moves members between seats and the observers, kicks and mutes them through
 `handle_moderate`, which names members by the per-room ids of the `MEMBERS` roster, never by
 account id. Randomness lives here for the same reason: a seed taken from a client lets a

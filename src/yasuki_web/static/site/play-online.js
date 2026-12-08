@@ -26,8 +26,11 @@ import { predictSnapshot } from './optimistic.js';
 import { buildAvatarElement } from './avatar.js';
 
 const DELETE_TOKENS_KEY = 'yasuki.play.deleteTokens.v1';
-// The close code the server sends a member the host removed, websocket.py's REMOVED_BY_HOST.
-const REMOVED_BY_HOST = 4030;
+// What the room tells a member when the server closes their socket with one of websocket.py's codes.
+const CLOSE_MESSAGES = {
+  4030: 'The host removed you from the room.', // REMOVED_BY_HOST
+  4401: 'Your session ended. Sign in again to play.', // AUTH_REQUIRED
+};
 
 export function roomItemHTML(room, ownedIds = new Set()) {
   const players = (room.players || []).length;
@@ -442,8 +445,7 @@ export function init() {
       logSystem(msg);
     });
     client.events.addEventListener('disconnected', (e) => {
-      const removed = e.detail?.code === REMOVED_BY_HOST;
-      logSystem(removed ? 'The host removed you from the room.' : 'Disconnected from the room.');
+      logSystem(CLOSE_MESSAGES[e.detail?.code] ?? 'Disconnected from the room.');
     });
   }
 

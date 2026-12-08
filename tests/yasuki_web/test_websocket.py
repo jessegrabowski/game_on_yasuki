@@ -1,8 +1,16 @@
+import time
+
+import psycopg
 import pytest
 from starlette.websockets import WebSocketDisconnect
 
 from yasuki_web import websocket as ws_module
-from yasuki_web.websocket import WS_MSG_BURST, MAX_WS_MESSAGE_SIZE, _origin_allowed
+from yasuki_web.websocket import (
+    WS_MSG_BURST,
+    MAX_WS_MESSAGE_SIZE,
+    _origin_allowed,
+    active_game_rooms,
+)
 
 from tests.yasuki_web._support import as_user
 
@@ -132,3 +140,30 @@ def test_oversized_frame_closes_the_connection(client):
         with pytest.raises(WebSocketDisconnect) as exc:
             ws.receive_json()
         assert exc.value.code == 1009
+
+
+async def _revoked(websocket):
+    return None
+
+
+async def _accounts_database_down(websocket):
+    raise psycopg.OperationalError("connection refused")
+
+
+@pytest.mark.parametrize("recheck", [_revoked, _accounts_database_down])
+def test_a_connection_whose_session_lapses_is_dropped_and_closed(client, monkeypatch, recheck):
+    monkeypatch.setattr(ws_module, "SESSION_RECHECK_S", 0.01)
+    room_id = client.post("/api/rooms", json={"max_players": 2}).json()["room_id"]
+    with client, client.websocket_connect(f"/ws/{room_id}", headers=as_user("Ada")) as ada:
+        ada.send_json({"type": "JOIN", "room": room_id, "join": {"name": "Ada"}})
+        ada.receive_json()  # HELLO
+
+        monkeypatch.setattr(ws_module, "_authenticate", recheck)
+        deadline = time.monotonic() + 2
+        while active_game_rooms[room_id].connections and time.monotonic() < deadline:
+            time.sleep(0.01)
+        assert active_game_rooms[room_id].connections == {}
+        with pytest.raises(WebSocketDisconnect) as exc:
+            while True:
+                ada.receive_json()
+        assert exc.value.code == ws_module.AUTH_REQUIRED

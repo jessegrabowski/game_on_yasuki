@@ -646,11 +646,16 @@ describe('init (room client wiring)', () => {
     });
   });
 
-  it('tells a member the host removed them when the server closes with that code', async () => {
-    const ws = await joinedRoom();
-    ws._emit('close', { code: 4030 });
-    assert.match(logText(), /The host removed you from the room/);
-  });
+  for (const [code, message] of [
+    [4030, /The host removed you from the room/],
+    [4401, /Your session ended/],
+  ]) {
+    it(`explains a server close with code ${code}`, async () => {
+      const ws = await joinedRoom();
+      ws._emit('close', { code });
+      assert.match(logText(), message);
+    });
+  }
 
   it('always shows a user-facing (non-debug) ERROR', async () => {
     const ws = await joinedRoom();
