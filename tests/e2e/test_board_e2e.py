@@ -16,6 +16,7 @@ from conftest import (
     join_room,
     send,
     send_intent,
+    wait_for,
 )
 
 pytestmark = pytest.mark.skipif(
@@ -74,7 +75,8 @@ def _drag_to_fraction(page, card_id, fx, fy):
 
 
 def _wait_until_moved(observer, card_id, baseline_fy, timeout=5000):
-    observer.wait_for_function(
+    wait_for(
+        observer,
         """([cardId, baseFy]) => {
             const board = document.getElementById('battlefield');
             const el = board && board.querySelector(`.board-card[data-card-id="${cardId}"]`);
@@ -91,7 +93,8 @@ def _wait_until_moved(observer, card_id, baseline_fy, timeout=5000):
 
 def _wait_for_card(page, card_id, predicate, timeout=5000):
     # `predicate` is a JS expression over a card element `el` (e.g. "el.dataset.hidden === '1'").
-    page.wait_for_function(
+    wait_for(
+        page,
         '(id) => { const el = document.querySelector(`.board-card[data-card-id="${id}"]`);'
         f" return !!el && ({predicate}); }}",
         arg=card_id,
@@ -155,8 +158,10 @@ def _spawn_card(page, room_id, position=(0.5, 0.5)):
         room_id,
         {"op": "SPAWN_CARD", "print_card_id": CREATOR_CARD_ID, "position": list(position)},
     )
-    page.wait_for_function(
-        "(n) => document.querySelectorAll('.board-card[data-card-id]').length > n", arg=len(before)
+    wait_for(
+        page,
+        "(n) => document.querySelectorAll('.board-card[data-card-id]').length > n",
+        arg=len(before),
     )
     return next(cid for cid in _board_card_ids(page) if cid not in before)
 
@@ -273,7 +278,8 @@ def test_a_card_attached_to_a_province_anchors_on_its_slot(new_player):
     )
 
     # The card re-anchors: its horizontal center lands on the province slot's column.
-    p1.wait_for_function(
+    wait_for(
+        p1,
         """(cardId) => {
             const card = document.querySelector(`.board-card[data-card-id="${cardId}"]`);
             const slot = document.querySelector('#selfTableau .province[data-idx="0"]');
@@ -321,7 +327,8 @@ def test_a_branched_attachment_tower_gives_every_card_its_own_rung(new_player):
     })"""
     # Wait for the tower to settle (the three attaches each round-trip a snapshot), then assert the
     # rungs explicitly so the success criterion is a check, not just the wait not timing out.
-    p1.wait_for_function(
+    wait_for(
+        p1,
         f"(ids) => {{ const t = ({tops_js})(ids);"
         " return t.every((v) => v !== null) && new Set(t).size === ids.length; }",
         arg=ids,
