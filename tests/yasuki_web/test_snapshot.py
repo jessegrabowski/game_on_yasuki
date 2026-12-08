@@ -39,6 +39,19 @@ def test_opponent_hand_card_is_a_back_stub_with_no_identity():
     assert "name" not in hand[0]
 
 
+def test_a_seatless_view_serializes_with_no_seat_and_a_hidden_hand():
+    table = TableState.empty_two_seat("Ada", "Kenji")
+    card = L5RCard.of(
+        CardPrint, id="f1", printed_id="f1", name="Secret", side=Side.FATE, owner=P1, face_up=True
+    )
+    table.zones[ZoneKey(P1, ZoneRole.HAND)].cards.append(card)
+    table.cards_by_id["f1"] = card
+
+    view = _serialized(table, None)
+    assert view["your_seat"] is None
+    assert view["zones"]["P1:hand"][0]["hidden"] is True
+
+
 def test_owner_sees_their_own_hand_card_in_full():
     table = TableState.empty_two_seat()
     card = L5RCard.of(

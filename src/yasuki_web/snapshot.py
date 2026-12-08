@@ -127,7 +127,7 @@ def serialize_snapshot(snapshot: ViewSnapshot, token_names: dict[str, str] | Non
     """
     return {
         "seq": snapshot.seq,
-        "your_seat": snapshot.viewer.name,
+        "your_seat": snapshot.viewer.name if snapshot.viewer is not None else None,
         "seats": {
             seat.name: {
                 "name": view.name,
