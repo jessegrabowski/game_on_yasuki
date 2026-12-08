@@ -130,7 +130,7 @@ def test_a_joiner_with_no_seat_and_no_observer_place_is_closed(client, monkeypat
         with pytest.raises(WebSocketDisconnect) as exc:
             with client.websocket_connect(f"/ws/{room_id}", headers=as_user("Shiro")):
                 pass
-        assert exc.value.code == 4003
+        assert exc.value.code == ws_module.ROOM_FULL
 
 
 def test_oversized_frame_closes_the_connection(client):

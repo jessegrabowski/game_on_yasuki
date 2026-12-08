@@ -266,7 +266,7 @@ def test_anonymous_handshake_is_closed(client, monkeypatch):
     with pytest.raises(WebSocketDisconnect) as exc:
         with client.websocket_connect(f"/ws/{room_id}"):
             pass
-    assert exc.value.code == 4401
+    assert exc.value.code == ws_module.AUTH_REQUIRED
     assert exc.value.reason == "Authentication required"
 
 

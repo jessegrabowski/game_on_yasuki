@@ -39,8 +39,7 @@ def _moderate(room, ws, action, name):
     asyncio.run(room.handle_moderate(ws, action, _member_id(room, name)))
 
 
-def _deal(room, ws):
-    """Mark the game dealt and put one card on the table for ``ws``'s seat."""
+def _mark_dealt_with_a_card_in_play(room, ws):
     room.state.creatable_tokens["hida"] = PersonalityPrint(
         name="Hida", printed_id="hida", side=Side.DYNASTY
     )
@@ -68,7 +67,7 @@ def test_the_host_cannot_moderate_themself(room):
 def test_unseating_mid_game_clears_the_table_and_the_player_observes(room):
     ada = _join(room, "Ada")
     kenji = _join(room, "Kenji")
-    _deal(room, kenji)
+    _mark_dealt_with_a_card_in_play(room, kenji)
     room.state.seats[PlayerId.P1].ready = True
 
     _moderate(room, ada, "UNSEAT", "Kenji")
@@ -233,7 +232,7 @@ def test_a_returning_member_keeps_their_id_under_their_current_name(room):
 def test_kicking_a_seated_player_mid_game_clears_the_table(room):
     ada = _join(room, "Ada")
     kenji = _join(room, "Kenji")
-    _deal(room, kenji)
+    _mark_dealt_with_a_card_in_play(room, kenji)
 
     _moderate(room, ada, "KICK", "Kenji")
     assert room.state.cards_by_id == {}
@@ -243,7 +242,7 @@ def test_kicking_a_seated_player_mid_game_clears_the_table(room):
 
 def test_seating_an_observer_at_a_dealt_solo_table_clears_it(room):
     ada = _join(room, "Ada")
-    _deal(room, ada)
+    _mark_dealt_with_a_card_in_play(room, ada)
     mallory = _join(room, "Mallory")
     assert room.observes(mallory)
 
