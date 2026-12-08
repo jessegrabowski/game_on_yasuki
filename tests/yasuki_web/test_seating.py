@@ -6,6 +6,8 @@ from starlette.websockets import WebSocketDisconnect
 from yasuki_web import websocket as ws_module
 from yasuki_web.websocket import GameRoom
 from yasuki_web.rooms import new_room, rooms
+from yasuki_web.schemas import IntentEnvelope
+from yasuki_core.engine.intents import IntentOp
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.replay.intent_log import SessionEntry
 
@@ -94,7 +96,7 @@ def test_a_seat_left_mid_game_is_held_for_its_player(room):
     stranger = _FakeWS()
     asyncio.run(room.add_player(stranger, account("Mallory")))
     assert stranger not in room.seats
-    assert stranger.sent[-1]["message"] == "Table is full"
+    assert stranger in room.observers
 
     returning = _FakeWS()
     asyncio.run(room.add_player(returning, kenji))
@@ -139,6 +141,76 @@ def test_a_host_leaving_an_empty_room_keeps_it(room):
 
     asyncio.run(room.remove_player(ada_ws))
     assert rooms["r1"]["host_user_id"] == account("Ada")["id"]
+
+
+def test_an_observer_is_refused_every_table_change(room):
+    asyncio.run(room.add_player(_FakeWS(), account("Ada")))
+    asyncio.run(room.add_player(_FakeWS(), account("Kenji")))
+    watcher = _FakeWS()
+    asyncio.run(room.add_player(watcher, account("Mallory")))
+    seq = room.state.seq
+
+    asyncio.run(room.handle_intent(watcher, IntentEnvelope(op=IntentOp.SET_HONOR, value=20)))
+    asyncio.run(room.handle_load_deck(watcher, "Fate:\n  - Ambush\n"))
+    asyncio.run(room.handle_ready(watcher, True))
+    asyncio.run(room.handle_reset(watcher))
+    asyncio.run(room.handle_take_favor(watcher))
+
+    refusals = [m for m in watcher.sent if m.get("message") == "Observers cannot change the table"]
+    assert len(refusals) == 5
+    assert room.pending_decks == {}
+    assert room.reset_votes == set()
+    assert room.state.seq == seq
+
+
+def test_an_observer_chats_and_receives_the_public_view_on_every_broadcast(room):
+    ada = _FakeWS()
+    asyncio.run(room.add_player(ada, account("Ada")))
+    asyncio.run(room.add_player(_FakeWS(), account("Kenji")))
+    watcher = _FakeWS()
+    asyncio.run(room.add_player(watcher, account("Mallory")))
+
+    asyncio.run(room.handle_chat(watcher, "good luck"))
+    assert (ada.sent[-1]["type"], ada.sent[-1]["text"]) == ("CHAT", "good luck")
+
+    watcher.sent.clear()
+    asyncio.run(room.handle_ready(ada, False))
+    snapshots = [m for m in watcher.sent if m["type"] == "SNAPSHOT"]
+    assert [m["snapshot"]["your_seat"] for m in snapshots] == [None]
+
+
+def test_a_host_leaving_never_passes_the_room_to_an_observer(room):
+    ada = _FakeWS()
+    asyncio.run(room.add_player(ada, account("Ada")))
+    room.setup_done = True
+    asyncio.run(room.add_player(_FakeWS(), account("Kenji")))  # dealt, so Kenji observes
+
+    asyncio.run(room.remove_player(ada))
+    assert rooms["r1"]["host_user_id"] == account("Ada")["id"]
+
+
+def test_an_observer_leaving_frees_their_place_and_touches_no_seat(room):
+    asyncio.run(room.add_player(_FakeWS(), account("Ada")))
+    asyncio.run(room.add_player(_FakeWS(), account("Kenji")))
+    watcher = _FakeWS()
+    asyncio.run(room.add_player(watcher, account("Mallory")))
+
+    asyncio.run(room.remove_player(watcher))
+    assert room.observers == set()
+    assert rooms["r1"]["players"] == ["Ada", "Kenji"]
+    assert room.log_history[-1]["parts"] == [{"text": "Mallory stopped watching"}]
+
+
+def test_a_full_observer_gallery_turns_a_joiner_away(room, monkeypatch):
+    monkeypatch.setattr(ws_module, "MAX_OBSERVERS", 1)
+    asyncio.run(room.add_player(_FakeWS(), account("Ada")))
+    asyncio.run(room.add_player(_FakeWS(), account("Kenji")))
+    asyncio.run(room.add_player(_FakeWS(), account("Mallory")))
+
+    late = _FakeWS()
+    asyncio.run(room.add_player(late, account("Shiro")))
+    assert late not in room.observers
+    assert late.sent[-1]["message"] == "Room is full"
 
 
 def test_anonymous_handshake_is_closed(client, monkeypatch):

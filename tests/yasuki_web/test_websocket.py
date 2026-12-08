@@ -105,7 +105,8 @@ def test_origin_allowed_permits_missing_origin():
     assert _origin_allowed(_OriginWS(host="play.example")) is True
 
 
-def test_full_room_rejects_further_connections(client):
+def test_a_joiner_with_no_seat_and_no_observer_place_is_closed(client, monkeypatch):
+    monkeypatch.setattr(ws_module, "MAX_OBSERVERS", 0)
     room_id = _make_room(client)  # max_players=2
     with (
         client.websocket_connect(f"/ws/{room_id}", headers=as_user("Ada")) as ada,
@@ -118,7 +119,7 @@ def test_full_room_rejects_further_connections(client):
         kenji.receive_json()  # HELLO
         kenji.receive_json()  # STATE
         with pytest.raises(WebSocketDisconnect) as exc:
-            with client.websocket_connect(f"/ws/{room_id}"):
+            with client.websocket_connect(f"/ws/{room_id}", headers=as_user("Shiro")):
                 pass
         assert exc.value.code == 4003
 

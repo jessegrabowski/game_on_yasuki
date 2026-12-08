@@ -29,7 +29,8 @@ description: >
 The server is authoritative. Clients send intents, the server applies them to its own copy of the
 board through the engine's manual intent surface, and broadcasts a redacted snapshot per seat. Each
 player receives a view with the other's hidden zones already removed, so no client is trusted to
-censor a shared state. Randomness lives here for the same reason: a seed taken from a client lets a
+censor a shared state. A connection that finds no seat observes: it gets the public view, which
+`redact` builds for a viewer of None, and `_acting_seat` refuses everything it sends but chat. Randomness lives here for the same reason: a seed taken from a client lets a
 player pick their own shuffle.
 
 Every message crossing the wire has a Pydantic schema. Adding a message type means adding its schema

@@ -51,6 +51,10 @@ Connect to `WS /ws/{room_id}` for real-time game communication.
 5. Clients exchange `ACTION` messages
 6. Server broadcasts `STATE` updates to all players
 
+A joiner takes the seat held for them, or a free seat if the game is not yet dealt. Anyone else
+observes: their `HELLO` and snapshots carry no `your_seat`, they receive the public view (no hand, no
+peek, every shown card), they may chat, and every change they send to the table is refused.
+
 ### Client to server messages
 
 **Join Room:**
@@ -124,7 +128,7 @@ Connect to `WS /ws/{room_id}` for real-time game communication.
 | Code | Meaning |
 |------|---------|
 | `1009` | Message too large (>4 KB) |
-| `4003` | Room full |
+| `4003` | Room full: no seat for the joiner and no room for another observer |
 | `4004` | Room not found |
 | `4029` | Too many connections from this IP |
 

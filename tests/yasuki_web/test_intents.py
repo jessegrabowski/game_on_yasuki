@@ -66,12 +66,15 @@ def test_first_two_players_get_distinct_seats(room):
     assert kenji.sent[0]["your_seat"] == "P2"
 
 
-def test_third_player_is_rejected_as_table_full(room):
+def test_a_third_player_observes_the_public_view(room):
     _seat_two(room)
     third = _FakeWS()
     asyncio.run(room.add_player(third, account("Shiro")))
     assert third not in room.seats
-    assert third.sent[-1]["type"] == "ERROR"
+    hello = next(m for m in third.sent if m["type"] == "HELLO")
+    snapshot = next(m for m in third.sent if m["type"] == "SNAPSHOT")
+    assert hello["your_seat"] is None
+    assert snapshot["snapshot"]["your_seat"] is None
 
 
 def test_leaving_frees_the_seat_for_a_new_player(room):
