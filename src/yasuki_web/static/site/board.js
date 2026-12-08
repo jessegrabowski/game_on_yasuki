@@ -1622,13 +1622,14 @@ export function initBoardInteractions(root, boardEl, send, { onSearchDiscard, on
   // Battlefield-local top-left of a card element, read from its inline position.
   const cardX = (el) => parseFloat(el.style.left) || 0;
   const cardY = (el) => parseFloat(el.style.top) || 0;
-  // The viewer may only move cards they own; a card with no owner (neutral/token) belongs to every
-  // seated player, and an observer holding no seat owns nothing. The gate lives at the source so a
-  // card never mutates locally ahead of the server reject.
-  const ownsCard = (el) => {
+  // The viewer may only act on cards they control (CR, Card control), which is the owner unless
+  // control was given away. A card with no owner (neutral/token) answers to every seated player, and
+  // an observer holding no seat controls nothing. The gate lives at the source so a card never
+  // mutates locally ahead of the server reject.
+  const controlsCard = (el) => {
     const seat = root.dataset.viewerSeat || '';
-    const owner = el?.dataset?.owner || '';
-    return Boolean(seat) && (!owner || owner === seat);
+    const controller = el?.dataset?.controller || '';
+    return Boolean(seat) && (!controller || controller === seat);
   };
   // An owned zone (a deck or a hand) always has an owner, so — unlike a card — ownerless never shares.
   const ownsZone = (el) => el.dataset.owner === (root.dataset.viewerSeat || '');
@@ -1778,7 +1779,7 @@ export function initBoardInteractions(root, boardEl, send, { onSearchDiscard, on
       return;
     }
     // Block a drag (and therefore any move) on a card the viewer does not own, at the source.
-    if (!ownsCard(cardEl)) return;
+    if (!controlsCard(cardEl)) return;
     const rect = cardEl.getBoundingClientRect();
     const id = cardEl.dataset.cardId;
     const onBattlefield = cardEl.classList.contains('board-card');
@@ -1806,7 +1807,7 @@ export function initBoardInteractions(root, boardEl, send, { onSearchDiscard, on
       drag.members = [];
       for (const el of boardEl.querySelectorAll('.board-card')) {
         // A marquee can sweep an opponent's card into the selection; never move one in a group drag.
-        if (selected.has(el.dataset.cardId) && ownsCard(el)) {
+        if (selected.has(el.dataset.cardId) && controlsCard(el)) {
           drag.members.push({ id: el.dataset.cardId, el, originX: cardX(el), originY: cardY(el) });
         }
       }
@@ -1964,7 +1965,7 @@ export function initBoardInteractions(root, boardEl, send, { onSearchDiscard, on
       markSelection();
       // Persist the raise a pure selection implies — only for the viewer's own card and only when it
       // is not already on top. A drag instead raises via the SET_CARD_POS it sends, so don't double up.
-      if (selected.has(card.id) && !card.members && ownsCard(card.el) && topmostId() !== card.id) {
+      if (selected.has(card.id) && !card.members && controlsCard(card.el) && topmostId() !== card.id) {
         send(raiseIntent(card.id));
       }
     }
@@ -2069,7 +2070,7 @@ export function initBoardInteractions(root, boardEl, send, { onSearchDiscard, on
       return;
     }
     const cardEl = e.target?.closest?.('[data-card-id]');
-    if (!cardEl || !ownsCard(cardEl)) return;
+    if (!cardEl || !controlsCard(cardEl)) return;
     const id = cardEl.dataset.cardId;
     if (cardEl.closest?.('[data-zone="hand"]')) {
       send(moveCardIntent(id, { kind: 'battlefield' }, nextPlayPosition()));
@@ -2124,7 +2125,7 @@ export function initBoardInteractions(root, boardEl, send, { onSearchDiscard, on
     }
     if (key !== 'f' && key !== 'b' && key !== 'i') return;
     const cardEl = hovered.closest?.('[data-card-id]');
-    if (!cardEl || cardEl.closest?.('[data-zone="deck"]') || !ownsCard(cardEl)) return;
+    if (!cardEl || cardEl.closest?.('[data-zone="deck"]') || !controlsCard(cardEl)) return;
     e.preventDefault();
     const id = cardEl.dataset.cardId;
     const ids = selected.size > 1 && selected.has(id) ? [...selected] : [id];

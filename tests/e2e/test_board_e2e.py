@@ -186,7 +186,7 @@ def test_each_player_sees_own_cards_low_and_the_opponent_mirrored(new_player):
 
     # A spawned token belongs to its creator, so P1 hands control to P2 before P2 can move it.
     send_intent(p1, room_id, {"op": "GIVE_CONTROL", "card_id": card_id})
-    _wait_for_card(p2, card_id, "el.dataset.owner === 'P2'")
+    _wait_for_card(p2, card_id, "el.dataset.controller === 'P2'")
 
     # P2 drags it to ITS own lower half, exercising P2's view->canonical send transform.
     p1_seed = _fraction(p1, card_id)

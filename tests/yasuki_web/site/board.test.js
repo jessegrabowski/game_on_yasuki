@@ -1431,6 +1431,22 @@ describe('initBoardInteractions — deck top, ownership, raise', () => {
     assert.equal(sent.length, 0);
   });
 
+  it('moves an opponent card the viewer was given control of', () => {
+    const seized = fakeCard('c1', { onBattlefield: true, owner: 'P2', controller: 'P1' });
+    root._emit('pointerdown', onCard(seized));
+    root._emit('pointermove', { clientX: 90, clientY: 90 });
+    root._emit('pointerup', onZone({ zone: 'battlefield' }));
+    assert.equal(sent.at(-1).intent.op, 'SET_CARD_POS');
+  });
+
+  it('does not move an owned card whose control was given away', () => {
+    const given = fakeCard('c1', { onBattlefield: true, owner: 'P1', controller: 'P2' });
+    root._emit('pointerdown', onCard(given));
+    root._emit('pointermove', { clientX: 90, clientY: 90 });
+    root._emit('pointerup', onZone({ zone: 'battlefield' }));
+    assert.equal(sent.length, 0);
+  });
+
   it('still moves a neutral (ownerless) card', () => {
     root._emit('pointerdown', onCard(fakeCard('tok', { onBattlefield: true, owner: '' })));
     root._emit('pointermove', { clientX: 90, clientY: 90 });
