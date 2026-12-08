@@ -1622,11 +1622,13 @@ export function initBoardInteractions(root, boardEl, send, { onSearchDiscard, on
   // Battlefield-local top-left of a card element, read from its inline position.
   const cardX = (el) => parseFloat(el.style.left) || 0;
   const cardY = (el) => parseFloat(el.style.top) || 0;
-  // The viewer may only move cards they own; a card with no owner (neutral/token) is everyone's. The
-  // gate lives at the source so an opponent's card never mutates locally ahead of the server reject.
+  // The viewer may only move cards they own; a card with no owner (neutral/token) belongs to every
+  // seated player, and an observer holding no seat owns nothing. The gate lives at the source so a
+  // card never mutates locally ahead of the server reject.
   const ownsCard = (el) => {
+    const seat = root.dataset.viewerSeat || '';
     const owner = el?.dataset?.owner || '';
-    return !owner || owner === (root.dataset.viewerSeat || '');
+    return Boolean(seat) && (!owner || owner === seat);
   };
   // An owned zone (a deck or a hand) always has an owner, so — unlike a card — ownerless never shares.
   const ownsZone = (el) => el.dataset.owner === (root.dataset.viewerSeat || '');
@@ -2033,6 +2035,8 @@ export function initBoardInteractions(root, boardEl, send, { onSearchDiscard, on
   }
 
   root.addEventListener('contextmenu', (e) => {
+    // An observer can change nothing, so it gets no menu.
+    if (!root.dataset.viewerSeat) return;
     // Right-clicking a card that is part of a multi-selection targets the whole selection;
     // otherwise the menu defaults to just the clicked card.
     const id = e.target?.closest?.('[data-card-id]')?.dataset.cardId;

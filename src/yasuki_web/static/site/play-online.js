@@ -221,6 +221,8 @@ export function init() {
   const readyButton = document.getElementById('readyButton');
   const goldfishButton = document.getElementById('goldfishButton');
   const newGameButton = document.getElementById('newGameButton');
+  // The controls only a seated player may use; an observer's view hides them.
+  const seatControls = [loadDeckButton, myDecksButton, readyButton, goldfishButton, newGameButton];
 
   let client = null;
   let myName = null;
@@ -312,23 +314,22 @@ export function init() {
     // The context menu reads the viewer's seat off the board root to gate "Send to…"/deck/province
     // actions to the cards and zones this player owns.
     if (boardStage) boardStage.dataset.viewerSeat = you ?? '';
-    if (!you) {
-      renderBoard(battlefield, snapshot.battlefield ?? [], imgBase);
-      return;
-    }
-    const opponent = you === 'P1' ? 'P2' : 'P1';
+    for (const control of seatControls) if (control) control.hidden = !you;
+    // An observer holds no seat, so P1 takes the near side of the table.
+    const near = you ?? 'P1';
+    const opponent = near === 'P1' ? 'P2' : 'P1';
     const handOf = (seat) => snapshot.zones?.[`${seat}:hand`] ?? [];
     // Render every seat-bar and tableau zone first, so the board's battlefield-relative anchors are
     // measured against fully settled layout. A hand fills its seat bar and can resize the battlefield;
     // measuring before that lands would anchor the loose pre-game cards to a stale position, so the
     // stronghold would jump on the next render.
-    renderTableau(selfTableau, you, snapshot, imgBase);
+    renderTableau(selfTableau, near, snapshot, imgBase);
     renderTableau(opponentTableau, opponent, snapshot, imgBase);
-    renderHand(selfHand, handOf(you), imgBase);
+    renderHand(selfHand, handOf(near), imgBase);
     renderHand(opponentHand, handOf(opponent), imgBase);
-    if (selfHand) selfHand.dataset.owner = you;
+    if (selfHand) selfHand.dataset.owner = near;
     if (opponentHand) opponentHand.dataset.owner = opponent;
-    renderPanel(selfPanel, seats[you] ?? {}, { editable: true, imgBase });
+    renderPanel(selfPanel, seats[near] ?? {}, { editable: Boolean(you), imgBase });
     renderPanel(opponentPanel, seats[opponent] ?? {}, { editable: false, imgBase });
     const anchorFor = (owner, isViewer, group) => {
       const tableau = isViewer ? selfTableau : opponentTableau;
@@ -337,7 +338,7 @@ export function init() {
     };
     const onTable = placeUnplacedCards(
       snapshot.battlefield ?? [],
-      you,
+      near,
       anchorFor,
       battlefield.clientWidth,
       battlefield.clientHeight,
@@ -347,12 +348,12 @@ export function init() {
     // line the top and fan down), so the fortification/region reads clear of the slot it hangs on.
     const provinceAnchorFor = (key) => {
       const [owner, , idx] = key.split(':');
-      const tableau = owner === you ? selfTableau : opponentTableau;
+      const tableau = owner === near ? selfTableau : opponentTableau;
       const slot = tableau?.querySelector?.(`.province[data-idx="${idx}"]`);
       if (!slot) return null;
       const p = slot.getBoundingClientRect();
       const b = battlefield.getBoundingClientRect();
-      return { x: p.left - b.left, y: p.top - b.top, dir: owner === you ? -1 : 1 };
+      return { x: p.left - b.left, y: p.top - b.top, dir: owner === near ? -1 : 1 };
     };
     // Restack attached cards behind their parents (a card or province) so each rides behind with its
     // title showing, and flag them for the Detach menu item.

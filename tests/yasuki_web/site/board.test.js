@@ -1010,6 +1010,7 @@ describe('initBoardInteractions — dragging', () => {
 
   beforeEach(() => {
     root = document.getElementById('boardStage');
+    root.dataset.viewerSeat = 'P1';
     board = document.getElementById('battlefield');
     sent = [];
     initBoardInteractions(root, board, (message) => sent.push(message));
@@ -1437,6 +1438,14 @@ describe('initBoardInteractions — deck top, ownership, raise', () => {
     assert.equal(sent.at(-1).intent.op, 'SET_CARD_POS');
   });
 
+  it('does not let an observer, who holds no seat, move even a neutral card', () => {
+    root.dataset.viewerSeat = '';
+    root._emit('pointerdown', onCard(fakeCard('tok', { onBattlefield: true, owner: '' })));
+    root._emit('pointermove', { clientX: 90, clientY: 90 });
+    root._emit('pointerup', onZone({ zone: 'battlefield' }));
+    assert.equal(sent.length, 0);
+  });
+
   it('raises an owned card on a select-without-move when it is not already topmost', () => {
     const c1 = fakeCard('c1', { onBattlefield: true, owner: 'P1' });
     const c2 = fakeCard('c2', { onBattlefield: true, owner: 'P1' });
@@ -1716,6 +1725,7 @@ describe('initBoardInteractions — marquee and group drag', () => {
 
   beforeEach(() => {
     root = document.getElementById('boardStage');
+    root.dataset.viewerSeat = 'P1';
     board = document.getElementById('battlefield');
     sent = [];
     initBoardInteractions(root, board, (message) => sent.push(message));
@@ -2120,6 +2130,12 @@ describe('initBoardInteractions — context menu', () => {
       .children.find((c) => c.className === 'menu-key').textContent;
 
   const pressKey = (key) => document._emit('keydown', { key, preventDefault() {} });
+
+  it('opens no menu for an observer, who holds no seat', () => {
+    root.dataset.viewerSeat = '';
+    root._emit('contextmenu', rightClick({ card: fakeCard('c1', { side: 'FATE', owner: '' }) }));
+    assert.equal(activeMenu(root), undefined);
+  });
 
   it("opens the full card menu on the viewer's own face-up card and suppresses the native menu", () => {
     const event = rightClick({ card: fakeCard('c1', { side: 'FATE', owner: 'P1' }) });

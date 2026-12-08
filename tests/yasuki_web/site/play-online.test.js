@@ -467,6 +467,38 @@ describe('init (room client wiring)', () => {
     assert.equal(document.getElementById('battlefield').children.length, 1, 'the board renders');
   });
 
+  it('renders an observer the whole table from the near side and hides the seat controls', async () => {
+    const ws = await joinedRoom();
+    const snapshot = (yourSeat) => ({
+      type: 'SNAPSHOT',
+      room: 'r1',
+      snapshot: {
+        your_seat: yourSeat,
+        seats: {
+          P1: { name: 'Ada', honor: 0, ready: false, connected: true },
+          P2: { name: 'Kenji', honor: 0, ready: false, connected: true },
+        },
+        decks: {},
+        zones: {
+          'P1:hand': [{ id: 'h1', side: 'FATE', owner: 'P1', hidden: true }],
+          'P2:hand': [{ id: 'h2', side: 'FATE', owner: 'P2', hidden: true }],
+        },
+        battlefield: [],
+      },
+    });
+
+    ws.deliver(snapshot(null));
+    assert.equal(document.getElementById('selfHand').dataset.owner, 'P1');
+    assert.equal(document.getElementById('selfHand').children.length, 1);
+    assert.equal(document.getElementById('opponentHand').children.length, 1);
+    assert.equal(document.getElementById('readyButton').hidden, true);
+    assert.equal(document.getElementById('loadDeckButton').hidden, true);
+
+    ws.deliver(snapshot('P2'));
+    assert.equal(document.getElementById('selfHand').dataset.owner, 'P2');
+    assert.equal(document.getElementById('readyButton').hidden, false);
+  });
+
   it('drops a snapshot that arrives out of order (strictly older seq)', async () => {
     const ws = await joinedRoom();
     const seated = (seq, cardId) => ({
@@ -711,6 +743,7 @@ describe('init (room client wiring)', () => {
   it('forwards a board drag as an INTENT frame with the room injected', async () => {
     const ws = await joinedRoom();
     const stage = document.getElementById('boardStage');
+    stage.dataset.viewerSeat = 'P1';
     const classes = new Set(['board-card']);
     const cardEl = {
       dataset: { cardId: 'c1' },
