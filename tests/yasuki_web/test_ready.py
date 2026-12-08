@@ -114,6 +114,17 @@ def test_solo_ready_deals_a_one_seat_goldfish_table(room):
     assert room.state.decks[DeckKey(PlayerId.P2, Side.DYNASTY)].cards == []  # no opponent dealt
 
 
+@pytest.mark.db
+def test_a_deck_left_behind_by_a_departed_player_is_not_dealt(room):
+    ada, kenji = _both_loaded(room)
+    asyncio.run(room.remove_player(ada))
+    asyncio.run(room.handle_ready(kenji, True, solo=True))
+
+    assert room.setup_done
+    assert room.state.decks[DeckKey(PlayerId.P1, Side.DYNASTY)].cards == []
+    assert len(room.state.decks[DeckKey(PlayerId.P2, Side.DYNASTY)].cards) == 6
+
+
 def test_a_lone_ready_without_solo_waits_for_an_opponent(room):
     ada = _seat(room, "Ada")
     asyncio.run(room.handle_load_deck(ada, DECK_YAML))

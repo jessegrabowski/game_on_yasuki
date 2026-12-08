@@ -208,7 +208,8 @@ def test_ready_advances_version_and_records_a_session_event(registered_room):
     room = registered_room
     ada = _FakeWS()
     asyncio.run(room.add_player(ada, account("Ada")))
-    room.pending_decks[PlayerId.P1] = {}  # past the "load a deck first" gate; one seat won't deal
+    # Past the "load a deck first" gate. One seat won't deal.
+    room.pending_decks[account("Ada")["id"]] = {}
     before = room.state.seq
     asyncio.run(room.handle_ready(ada, True))
     assert room.state.seq > before

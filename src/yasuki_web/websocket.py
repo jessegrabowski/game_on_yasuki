@@ -116,8 +116,9 @@ class GameRoom:
         self._spawn_count = 0
         # Display name per creatable-token id, for the snapshot's "Create" menu; fixed after setup.
         self._token_names: dict[str, str] = {}
-        # Parsed decklists awaiting setup, keyed by seat.
-        self.pending_decks: dict[PlayerId, dict] = {}
+        # Parsed decklists awaiting setup, keyed by the account that loaded them, so a deck follows
+        # its player and never passes to whoever sits in a seat next.
+        self.pending_decks: dict[int, dict] = {}
         self.setup_done = False
         # Seats that have voted for a new game; the table clears once every seated player has.
         self.reset_votes: set[PlayerId] = set()
@@ -169,6 +170,7 @@ class GameRoom:
             self.seat_by_user[user_id] = seat
             self.state.seats[seat].name = name
             self.state.seats[seat].avatar = user.get("avatar")
+            self.state.seats[seat].ready = False
         if not another_tab_open:
             self.state.seats[seat].connected = True
             self.state.bump_version()
@@ -313,11 +315,11 @@ class GameRoom:
         await ws.send_json(message.model_dump())
 
     async def handle_load_deck(self, ws: WebSocket, yaml_text: str, filename: str | None = None):
-        """Parse a deck-builder export YAML for the acting seat, stash its dynasty/fate/pre-game
+        """Parse a deck-builder export YAML for the acting player, stash its dynasty/fate/pre-game
         name lists for setup, and announce the load. A decklist that yields no recognizable cards
         is rejected with `ERROR` and nothing is stashed."""
-        seat = self.seats.get(ws)
-        if seat is None:
+        user_id = self.user_by_ws.get(ws)
+        if user_id is None:
             return
         parsed = parse_deck_yaml(yaml_text)
         if not (parsed["pre_game"] or parsed["dynasty"] or parsed["fate"]):
@@ -327,7 +329,7 @@ class GameRoom:
                 ).model_dump()
             )
             return
-        self.pending_decks[seat] = parsed
+        self.pending_decks[user_id] = parsed
         deck_name = _deck_display_name(parsed, filename)
         await self.log([{"text": f"{self.players[ws]} loaded "}, {"text": deck_name}])
 
@@ -341,7 +343,7 @@ class GameRoom:
         seat = self.seats.get(ws)
         if seat is None:
             return
-        if ready and seat not in self.pending_decks:
+        if ready and self.user_by_ws[ws] not in self.pending_decks:
             await ws.send_json(
                 ServerError(room=self.room_id, message="Load a deck before readying").model_dump()
             )
@@ -454,14 +456,19 @@ class GameRoom:
         self.setup_done = False
 
     async def _run_setup(self):
-        """Resolve both seats' decks and deal the opening table, then re-seed the intent log so the
-        post-setup state is the replay head."""
+        """Resolve each seated player's deck and deal the opening table, then re-seed the intent log
+        so the post-setup state is the replay head."""
+        decks = {
+            seat: self.pending_decks[user]
+            for user, seat in self.seat_by_user.items()
+            if user in self.pending_decks
+        }
         # Fetch the recipients and any art-swap donors (a borrowed printing's card may not otherwise
         # be in either deck), so the resolver can recomposite custom art.
         names = sorted(
             {
                 name
-                for parsed in self.pending_decks.values()
+                for parsed in decks.values()
                 for section in ("pre_game", "dynasty", "fate")
                 for entry in parsed[section]
                 for name in _entry_names(entry)
@@ -478,14 +485,14 @@ class GameRoom:
         proxies = await asyncio.to_thread(get_rulebook_proxies)
         self.state.creatable_tokens.update(build_token_templates(proxies))
         self._token_names = {tid: tpl.name for tid, tpl in self.state.creatable_tokens.items()}
-        deals = self._deal_rng.spawn(len(self.pending_decks))
-        for (seat, parsed), deal in zip(self.pending_decks.items(), deals, strict=True):
+        deals = self._deal_rng.spawn(len(decks))
+        for (seat, parsed), deal in zip(decks.items(), deals, strict=True):
             resolved = resolve_decklist(parsed, records, seat, creates_map, backs=backs)
             setup_seat(self.state, seat, resolved, rng=deal)
         # In a two-player game the lower-honor seat goes second, its stronghold flipped to its back
         # face (when it has one). A goldfish/solo table (one seat) and an honor tie leave both
         # fronts.
-        seats = tuple(self.pending_decks)
+        seats = tuple(decks)
         if len(seats) == 2:
             flip_second_player_stronghold(self.state, seats, rng=self._deal_rng)
         self.intent_log = IntentLog(initial=InitialRecord.from_state(self.state))

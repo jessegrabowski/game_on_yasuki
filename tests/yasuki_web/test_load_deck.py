@@ -7,7 +7,6 @@ from yasuki_web.websocket import GameRoom, _entry_names
 from yasuki_web.schemas import ClientMessage, LoadDeckRequest
 from yasuki_web.rooms import rooms
 from yasuki_core.decklist import parse_deck_yaml
-from yasuki_core.engine.players import PlayerId
 
 from tests.yasuki_web._support import account
 
@@ -58,11 +57,11 @@ def test_empty_deck_yaml_is_rejected_by_the_schema():
         LoadDeckRequest(yaml="")
 
 
-def test_loading_a_deck_stashes_parsed_lists_for_the_seat(room):
+def test_loading_a_deck_stashes_parsed_lists_for_the_player(room):
     ws = _seat(room)
     asyncio.run(room.handle_load_deck(ws, DECK_YAML))
 
-    stashed = room.pending_decks[PlayerId.P1]
+    stashed = room.pending_decks[account("Ada")["id"]]
     assert [e["name"] for e in stashed["pre_game"]] == ["Kyuden Hida"]
     assert stashed["dynasty"][0] == {
         "name": "Kuni Yori",
@@ -77,7 +76,7 @@ def test_a_deck_with_no_recognizable_cards_is_rejected_and_not_stashed(room):
     ws = _seat(room)
     asyncio.run(room.handle_load_deck(ws, "not a decklist at all"))
 
-    assert PlayerId.P1 not in room.pending_decks
+    assert room.pending_decks == {}
     assert ws.sent[-1]["type"] == "ERROR"
 
 
@@ -117,14 +116,36 @@ def test_a_rejected_deck_is_not_announced(room):
     assert all(m["type"] != "LOG" or "loaded" not in m["parts"][0].get("text", "") for m in ws.sent)
 
 
-def test_each_seat_stashes_its_own_deck(room):
+def test_each_player_stashes_their_own_deck(room):
     ada = _seat(room, "Ada")
     kenji = _seat(room, "Kenji")
     asyncio.run(room.handle_load_deck(ada, DECK_YAML))
     asyncio.run(room.handle_load_deck(kenji, "name: Crane\nDynasty:\n  - Doji Hoturi"))
 
-    assert room.pending_decks[PlayerId.P1]["name"] == "Crab Beats"
-    assert room.pending_decks[PlayerId.P2]["name"] == "Crane"
+    assert room.pending_decks[account("Ada")["id"]]["name"] == "Crab Beats"
+    assert room.pending_decks[account("Kenji")["id"]]["name"] == "Crane"
+
+
+def test_a_player_taking_a_vacated_seat_inherits_neither_deck_nor_ready(room):
+    ada = _seat(room, "Ada")
+    asyncio.run(room.handle_load_deck(ada, DECK_YAML))
+    asyncio.run(room.handle_ready(ada, True))
+    asyncio.run(room.remove_player(ada))
+
+    kenji = _seat(room, "Kenji")
+    assert not room.state.seats[room.seats[kenji]].ready
+    asyncio.run(room.handle_ready(kenji, True))
+    assert kenji.sent[-1]["message"] == "Load a deck before readying"
+
+
+def test_a_deck_survives_its_player_reconnecting_before_the_deal(room):
+    ada = _seat(room, "Ada")
+    asyncio.run(room.handle_load_deck(ada, DECK_YAML))
+    asyncio.run(room.remove_player(ada))
+
+    returning = _seat(room, "Ada")
+    asyncio.run(room.handle_ready(returning, True))
+    assert room.state.seats[room.seats[returning]].ready
 
 
 def test_entry_names_includes_the_art_swap_donor():
@@ -145,8 +166,9 @@ def test_setup_leaves_rulebook_proxies_on_the_table(room):
     """The per-deck token pull assigns ``creatable_tokens`` wholesale, so the rulebook proxies are
     merged after it. Swapping the two would drop the Favor from every room.
     """
-    for seat in (PlayerId.P1, PlayerId.P2):
-        room.pending_decks[seat] = parse_deck_yaml(DECK_YAML)
+    for name in ("Ada", "Kenji"):
+        _seat(room, name)
+        room.pending_decks[account(name)["id"]] = parse_deck_yaml(DECK_YAML)
 
     asyncio.run(room._run_setup())
 
