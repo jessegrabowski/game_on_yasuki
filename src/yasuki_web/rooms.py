@@ -77,7 +77,7 @@ async def list_rooms(request: Request):
     available_rooms = [
         public_room(room)
         for room in rooms.values()
-        if room["state"] is RoomState.WAITING and len(room["players"]) < room["max_players"]
+        if room["state"] == RoomState.WAITING and len(room["players"]) < room["max_players"]
     ]
 
     return {
