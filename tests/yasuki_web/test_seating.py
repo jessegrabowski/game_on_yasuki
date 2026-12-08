@@ -5,7 +5,7 @@ from starlette.websockets import WebSocketDisconnect
 
 from yasuki_web import websocket as ws_module
 from yasuki_web.websocket import GameRoom
-from yasuki_web.rooms import rooms
+from yasuki_web.rooms import new_room, rooms
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.replay.intent_log import SessionEntry
 
@@ -22,7 +22,9 @@ class _FakeWS:
 
 @pytest.fixture
 def room():
-    rooms["r1"] = {"players": [], "max_players": 2}
+    rooms["r1"] = new_room(
+        room_id="r1", name="Table", max_players=2, host_user_id=account("Ada")["id"]
+    )
     try:
         yield GameRoom("r1")
     finally:
@@ -119,6 +121,24 @@ def test_a_new_game_releases_the_seat_held_for_an_absent_player(room):
     asyncio.run(room.add_player(newcomer, account("Mallory")))
     assert room.seats[newcomer] is PlayerId.P2
     assert room.seats[ada_ws] is PlayerId.P1
+
+
+def test_a_departing_host_passes_the_room_to_the_player_still_seated(room):
+    ada_ws = _FakeWS()
+    asyncio.run(room.add_player(ada_ws, account("Ada")))
+    asyncio.run(room.add_player(_FakeWS(), account("Kenji")))
+    assert rooms["r1"]["host_user_id"] == account("Ada")["id"]
+
+    asyncio.run(room.remove_player(ada_ws))
+    assert rooms["r1"]["host_user_id"] == account("Kenji")["id"]
+
+
+def test_a_host_leaving_an_empty_room_keeps_it(room):
+    ada_ws = _FakeWS()
+    asyncio.run(room.add_player(ada_ws, account("Ada")))
+
+    asyncio.run(room.remove_player(ada_ws))
+    assert rooms["r1"]["host_user_id"] == account("Ada")["id"]
 
 
 def test_anonymous_handshake_is_closed(client, monkeypatch):

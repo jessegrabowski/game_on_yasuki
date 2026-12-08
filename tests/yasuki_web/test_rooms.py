@@ -1,6 +1,7 @@
 from fastapi.testclient import TestClient
 
 from yasuki_web.main import app
+from yasuki_web.rooms import rooms
 
 
 def test_rooms_api_requires_login():
@@ -50,3 +51,9 @@ def test_room_payload_exposes_expected_keys(client):
 def test_unknown_deck_returns_422(client):
     # Rejected by the enum allowlist before any DB query, so this runs without a database.
     assert client.get("/api/card-types-by-deck?deck=bogus").status_code == 422
+
+
+def test_the_creator_hosts_the_room_and_the_host_stays_private(client):
+    created = client.post("/api/rooms", json={"max_players": 2}).json()
+    assert rooms[created["room_id"]]["host_user_id"] == 1  # the client fixture signs in as id 1
+    assert "host_user_id" not in created["room"]

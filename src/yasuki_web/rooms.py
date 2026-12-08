@@ -1,10 +1,11 @@
-from fastapi import APIRouter, Header, HTTPException, Request
+from fastapi import APIRouter, Depends, Header, HTTPException, Request
 from pydantic import BaseModel, Field
 import secrets
 import logging
 from datetime import datetime, timezone
 from enum import Enum
 
+from yasuki_web import auth
 from yasuki_web.rate_limit import limiter
 
 logger = logging.getLogger(__name__)
@@ -18,8 +19,25 @@ class RoomState(str, Enum):
     PLAYING = "playing"
 
 
+_PRIVATE_KEYS = frozenset({"delete_token", "host_user_id"})
+
+
+def new_room(room_id: str, name: str, max_players: int, host_user_id: int) -> dict:
+    """Build the record for a room in the lobby, hosted by the account that created it."""
+    return {
+        "id": room_id,
+        "name": name,
+        "max_players": max_players,
+        "players": [],
+        "state": RoomState.WAITING,
+        "created_at": datetime.now(timezone.utc).isoformat(),
+        "delete_token": secrets.token_urlsafe(16),
+        "host_user_id": host_user_id,
+    }
+
+
 def public_room(room: dict) -> dict:
-    return {k: v for k, v in room.items() if k != "delete_token"}
+    return {k: v for k, v in room.items() if k not in _PRIVATE_KEYS}
 
 
 class CreateRoomRequest(BaseModel):
@@ -35,7 +53,9 @@ class JoinRoomRequest(BaseModel):
 
 @router.post("/rooms", status_code=201)
 @limiter.limit("10/minute")
-async def create_room(request: Request, body: CreateRoomRequest):
+async def create_room(
+    request: Request, body: CreateRoomRequest, user: dict = Depends(auth.require_approved)
+):
     """
     Create a new game room.
 
@@ -43,24 +63,20 @@ async def create_room(request: Request, body: CreateRoomRequest):
     Room remains active until all players disconnect or it's explicitly deleted.
     """
     room_id = secrets.token_urlsafe(8)
-    delete_token = secrets.token_urlsafe(16)
+    room = new_room(
+        room_id=room_id,
+        name=body.room_name or f"Room {room_id}",
+        max_players=body.max_players,
+        host_user_id=user["id"],
+    )
+    rooms[room_id] = room
 
-    rooms[room_id] = {
-        "id": room_id,
-        "name": body.room_name or f"Room {room_id}",
-        "max_players": body.max_players,
-        "players": [],
-        "state": RoomState.WAITING,
-        "created_at": datetime.now(timezone.utc).isoformat(),
-        "delete_token": delete_token,
-    }
-
-    logger.info(f"Created room {room_id}: {rooms[room_id]['name']}")
+    logger.info(f"Created room {room_id}: {room['name']}")
 
     return {
         "room_id": room_id,
-        "room": public_room(rooms[room_id]),
-        "delete_token": delete_token,
+        "room": public_room(room),
+        "delete_token": room["delete_token"],
         "websocket_url": f"/ws/{room_id}",
     }
 

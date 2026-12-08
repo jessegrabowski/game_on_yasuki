@@ -5,7 +5,7 @@ from pydantic import ValidationError
 
 from yasuki_web.websocket import GameRoom, _entry_names
 from yasuki_web.schemas import ClientMessage, LoadDeckRequest
-from yasuki_web.rooms import rooms
+from yasuki_web.rooms import new_room, rooms
 from yasuki_core.decklist import parse_deck_yaml
 
 from tests.yasuki_web._support import account
@@ -34,7 +34,9 @@ class _FakeWS:
 
 @pytest.fixture
 def room():
-    rooms["r1"] = {"players": [], "max_players": 2}
+    rooms["r1"] = new_room(
+        room_id="r1", name="Table", max_players=2, host_user_id=account("Ada")["id"]
+    )
     try:
         yield GameRoom("r1")
     finally:

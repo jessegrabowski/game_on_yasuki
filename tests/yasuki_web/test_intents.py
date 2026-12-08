@@ -6,7 +6,7 @@ from numpy.random import SeedSequence
 from yasuki_web import websocket as ws_module
 from yasuki_web.websocket import GameRoom
 from yasuki_web.schemas import IntentEnvelope
-from yasuki_web.rooms import rooms
+from yasuki_web.rooms import new_room, rooms
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import ZoneKey, ZoneRole, DeckKey, BoardPos
 from yasuki_core.engine.intents import IntentOp
@@ -28,7 +28,9 @@ class _FakeWS:
 
 @pytest.fixture
 def room():
-    rooms["r1"] = {"players": [], "max_players": 2}
+    rooms["r1"] = new_room(
+        room_id="r1", name="Table", max_players=2, host_user_id=account("Ada")["id"]
+    )
     try:
         yield GameRoom("r1")
     finally:

@@ -227,6 +227,7 @@ class GameRoom:
         self.reset_votes.discard(seat)
         if not self.setup_done:
             self.seat_by_user.pop(user_id, None)
+        self._pass_host_from(user_id)
 
         if player_name:
             if self.room_id in rooms and player_name in rooms[self.room_id]["players"]:
@@ -237,6 +238,16 @@ class GameRoom:
             )
             await self.broadcast_snapshots()
             await self.log([{"text": f"{player_name} left"}])
+
+    def _pass_host_from(self, user_id: int):
+        """Make the earliest-connected remaining player the host when the host leaves. With nobody
+        left the host stays, so a host who returns to an empty room still holds it."""
+        room = rooms.get(self.room_id)
+        if room is None or room["host_user_id"] != user_id:
+            return
+        successor = next(iter(self.user_by_ws.values()), None)
+        if successor is not None:
+            room["host_user_id"] = successor
 
     async def handle_intent(self, ws: WebSocket, envelope: IntentEnvelope):
         """Apply one intent for the acting seat through the authoritative core, record it, and

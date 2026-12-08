@@ -4,7 +4,7 @@ import pytest
 
 from yasuki_web import websocket as ws_module
 from yasuki_web.websocket import GameRoom
-from yasuki_web.rooms import RoomState, rooms
+from yasuki_web.rooms import new_room, rooms
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import DeckKey, ZoneKey, ZoneRole
 from yasuki_core.game_pieces.constants import Side
@@ -77,7 +77,9 @@ def room(monkeypatch):
     monkeypatch.setattr(
         ws_module, "get_back_faces", lambda ids: [b for b in BACKS if b["card_id"] in ids]
     )
-    rooms["r1"] = {"id": "r1", "players": [], "max_players": 2, "state": RoomState.WAITING}
+    rooms["r1"] = new_room(
+        room_id="r1", name="Table", max_players=2, host_user_id=account("Ada")["id"]
+    )
     try:
         yield GameRoom("r1")
     finally:

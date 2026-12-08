@@ -3,7 +3,7 @@ import asyncio
 import pytest
 
 from yasuki_web.websocket import GameRoom, active_game_rooms
-from yasuki_web.rooms import rooms
+from yasuki_web.rooms import new_room, rooms
 from yasuki_web.schemas import IntentEnvelope
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import BoardPos, ZoneKey, ZoneRole
@@ -18,7 +18,9 @@ from tests.yasuki_web._support import account
 
 @pytest.fixture
 def registered_room():
-    rooms["r1"] = {"players": [], "max_players": 2}
+    rooms["r1"] = new_room(
+        room_id="r1", name="Table", max_players=2, host_user_id=account("Ada")["id"]
+    )
     try:
         yield GameRoom("r1")
     finally:
