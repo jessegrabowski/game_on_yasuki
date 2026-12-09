@@ -147,11 +147,27 @@ def test_revised_sections_show_this_version_beside_each_other_one():
     assert 'class="revisions-toggle"' in clan_alignment
     assert '<div class="split-cell">Version 0.2 (current)</div>' in clan_alignment
     assert '<option value="0.1">0.1</option>' in clan_alignment
-    assert '<div class="split-cell">II.1 Clan Alignment</div>' in clan_alignment
-    assert '<div class="split-cell">II.2 Clan Alignment</div>' in clan_alignment
+    assert (
+        '<div class="split-row split-head">'
+        '<div class="split-cell ins"><span class="chg">II.1</span> Clan Alignment</div>'
+        '<div class="split-cell del"><span class="chg">II.2</span> Clan Alignment</div></div>'
+    ) in clan_alignment
     assert '<span class="chg">no markup; see Control.</span>' in clan_alignment
-    assert '<div class="split-cell">II.2.1 Deeper</div>' in deeper
+    assert '<div class="split-cell del"><span class="chg">II.2.1</span> Deeper</div>' in deeper
     assert "revisions-toggle" not in html.split('id="ch-ii"')[1].split("</section>")[0]
+
+
+def test_a_reworded_section_keeps_its_unchanged_heading_plain_beside_the_diff():
+    old = rulebook("0.1", section("ii-1", "Clan Alignment", number="II.1", text="Old."))
+    new = rulebook("0.2", section("ii-1", "Clan Alignment", number="II.1", text="New."))
+
+    html = render_rulebook(new, [old, new], [compare_rulebooks(old, new)])
+
+    assert (
+        '<div class="split-row split-head">'
+        '<div class="split-cell context">II.1 Clan Alignment</div>'
+        '<div class="split-cell context">II.1 Clan Alignment</div></div>'
+    ) in html
 
 
 def test_edition_changes_page_links_rules_to_the_rulebook_and_items_to_itself():

@@ -257,20 +257,26 @@ def render_cell(row: dict | None) -> str:
     return f'<div class="split-cell {row["type"]}">{render_segments(row["segments"])}</div>'
 
 
-def heading_text(section: RuleSection) -> str:
-    return text_html(f"{section.number} {section.title}" if section.number else section.title)
+def heading_line(section: RuleSection) -> str:
+    return f"{section.number} {section.title}" if section.number else section.title
 
 
 def render_split(
     section: RuleSection, other: Rulebook, counterpart: RuleSection, shown: bool
 ) -> str:
-    """This version of a section on the left, ``other``'s on the right, aligned by paragraph."""
+    """
+    This version of a section on the left, ``other``'s on the right, aligned by paragraph, with
+    the heading diffed like the text.
+    """
+    heading = split_rows(diff_rows(heading_line(counterpart), heading_line(section)))
     rows = split_rows(diff_rows(counterpart.text, section.text))
     hidden = "" if shown else " hidden"
     return (
         f'<div class="revision-diff" data-version="{escape(other.version)}"{hidden}>'
-        f'<div class="split-row split-head"><div class="split-cell">{heading_text(section)}</div>'
-        f'<div class="split-cell">{heading_text(counterpart)}</div></div>'
+        + "".join(
+            f'<div class="split-row split-head">{render_cell(current)}{render_cell(previous)}</div>'
+            for current, previous in heading
+        )
         + "".join(
             f'<div class="split-row">{render_cell(current)}{render_cell(previous)}</div>'
             for current, previous in rows

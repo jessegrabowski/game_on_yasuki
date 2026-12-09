@@ -14,7 +14,7 @@ yasuki_web.rules
     diff_rows
     edition_changes_page
     emphasis_html
-    heading_text
+    heading_line
     icon_image
     latest_rulebook
     linked_html
