@@ -26,7 +26,7 @@ from yasuki_web.schemas import (
     ServerLog,
     ServerDeckContents,
 )
-from yasuki_web.snapshot import serialize_snapshot, serialize_deck_cards
+from yasuki_web.snapshot import RoomStatus, SeatStatus, serialize_snapshot, serialize_deck_cards
 from yasuki_web.game_log import describe_intent
 from yasuki_web.rooms import RoomState, rooms
 
@@ -105,6 +105,12 @@ def _deck_display_name(parsed: dict, filename: str | None) -> str:
     return (filename or "").strip() or _UNNAMED_DECK_LABEL
 
 
+@dataclass(frozen=True, slots=True)
+class PendingDeck:
+    parsed: dict
+    name: str
+
+
 def _entry_names(entry: dict):
     """The card names a decklist entry references: its own, plus its art-swap donor's when
     present."""
@@ -168,7 +174,7 @@ class GameRoom:
         self._token_names: dict[str, str] = {}
         # Parsed decklists awaiting setup, keyed by the account that loaded them, so a deck follows
         # its player and never passes to whoever sits in a seat next.
-        self.pending_decks: dict[int, dict] = {}
+        self.pending_decks: dict[int, PendingDeck] = {}
         self.setup_done = False
         # Seats that have voted for a new game; the table clears once every seated player has.
         self.reset_votes: set[PlayerId] = set()
@@ -721,9 +727,11 @@ class GameRoom:
                 ).model_dump(),
             )
             return
-        self.pending_decks[user_id] = parsed
-        deck_name = _deck_display_name(parsed, filename)
-        await self.log([{"text": f"{self._name_of(ws)} loaded "}, {"text": deck_name}])
+        deck = PendingDeck(parsed=parsed, name=_deck_display_name(parsed, filename))
+        self.pending_decks[user_id] = deck
+        self.state.bump_version()
+        await self.broadcast_snapshots()
+        await self.log([{"text": f"{self._name_of(ws)} loaded "}, {"text": deck.name}])
 
     async def handle_ready(self, ws: WebSocket, ready: bool, solo: bool = False):
         """Set the acting seat's ready flag and deal the opening table once everyone seated is
@@ -779,6 +787,8 @@ class GameRoom:
             await self.broadcast_snapshots()
             await self.log([{"text": "A new game begins"}])
         else:
+            self.state.bump_version()
+            await self.broadcast_snapshots()
             await self.log([{"text": f"{self._name_of(ws)} wants a new game"}])
 
     async def handle_take_favor(self, ws: WebSocket):
@@ -859,7 +869,7 @@ class GameRoom:
         """Resolve each seated player's deck and deal the opening table, then re-seed the intent log
         so the post-setup state is the replay head."""
         decks = {
-            seat: self.pending_decks[user]
+            seat: self.pending_decks[user].parsed
             for user, seat in self.seat_by_user.items()
             if user in self.pending_decks
         }
@@ -898,7 +908,19 @@ class GameRoom:
         self.intent_log = IntentLog(initial=InitialRecord.from_state(self.state))
 
     def _snapshot_payload(self, viewer: PlayerId | None) -> dict:
-        view = serialize_snapshot(redact(self.state, viewer), self._token_names)
+        room = RoomStatus(
+            dealt=self.setup_done,
+            seats={
+                seat: SeatStatus(
+                    deck=deck.name if (deck := self.pending_decks.get(user)) else None,
+                    wants_new_game=seat in self.reset_votes,
+                )
+                for user, seat in self.seat_by_user.items()
+            },
+        )
+        view = serialize_snapshot(
+            redact(self.state, viewer), room=room, token_names=self._token_names
+        )
         return ServerSnapshot(room=self.room_id, snapshot=view).model_dump()
 
     async def _send_snapshot(self, ws: WebSocket, viewer: PlayerId | None):

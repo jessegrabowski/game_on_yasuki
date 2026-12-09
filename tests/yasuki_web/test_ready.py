@@ -126,6 +126,44 @@ def test_a_lone_ready_without_solo_waits_for_an_opponent(room):
     assert not room.setup_done
 
 
+def _last_snapshot(ws):
+    return next(m["snapshot"] for m in reversed(ws.sent) if m["type"] == "SNAPSHOT")
+
+
+def test_the_snapshot_carries_each_seats_deck_and_whether_the_table_is_dealt(room):
+    ada, kenji = _seat(room, "Ada"), _seat(room, "Kenji")
+    asyncio.run(room.handle_load_deck(ada, DECK_YAML))
+
+    snapshot = _last_snapshot(kenji)
+    assert snapshot["dealt"] is False
+    assert snapshot["seats"]["P1"]["deck"] == "D"
+    assert snapshot["seats"]["P2"]["deck"] is None
+
+
+def test_loading_a_deck_and_a_lone_new_game_vote_each_advance_the_snapshot_seq(room):
+    ada, kenji = _seat(room, "Ada"), _seat(room, "Kenji")
+    before_load = room.state.seq
+    asyncio.run(room.handle_load_deck(ada, DECK_YAML))
+    assert _last_snapshot(kenji)["seq"] > before_load
+
+    before_vote = room.state.seq
+    asyncio.run(room.handle_reset(ada))
+    assert _last_snapshot(kenji)["seq"] > before_vote
+
+
+@pytest.mark.db
+def test_the_snapshot_carries_each_seats_new_game_vote(room):
+    ada, kenji = _both_loaded(room)
+    asyncio.run(room.handle_ready(ada, True))
+    asyncio.run(room.handle_ready(kenji, True))
+    asyncio.run(room.handle_reset(ada))
+
+    snapshot = _last_snapshot(kenji)
+    assert snapshot["dealt"] is True
+    assert snapshot["seats"]["P1"]["wants_new_game"] is True
+    assert snapshot["seats"]["P2"]["wants_new_game"] is False
+
+
 @pytest.mark.db
 def test_reset_needs_every_seated_player_to_agree(room):
     ada, kenji = _both_loaded(room)

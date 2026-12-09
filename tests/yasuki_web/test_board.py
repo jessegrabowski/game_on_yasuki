@@ -2,7 +2,7 @@ import asyncio
 
 import pytest
 
-from yasuki_web.websocket import GameRoom, active_game_rooms
+from yasuki_web.websocket import GameRoom, PendingDeck, active_game_rooms
 from yasuki_web.rooms import new_room, rooms
 from yasuki_web.schemas import IntentEnvelope
 from yasuki_core.engine.players import PlayerId
@@ -203,7 +203,7 @@ def test_ready_advances_version_and_records_a_session_event(registered_room):
     ada = FakeWS()
     asyncio.run(room.add_player(ada, account("Ada")))
     # Past the "load a deck first" gate. One seat won't deal.
-    room.pending_decks[account("Ada")["id"]] = {}
+    room.pending_decks[account("Ada")["id"]] = PendingDeck(parsed={}, name="D")
     before = room.state.seq
     asyncio.run(room.handle_ready(ada, True))
     assert room.state.seq > before
