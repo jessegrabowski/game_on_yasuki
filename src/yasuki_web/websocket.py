@@ -745,18 +745,10 @@ class GameRoom:
         is ready.
 
         Readying requires a loaded deck. A lone seated player who readies is dealt a one-seat
-        goldfish table. A ready sent from a view older than the last change in who is seated is
-        recorded but deals nothing, and the fresh snapshot lets the player confirm against the
-        current table. Setup runs at most once, so use `RESET` to start a fresh game.
-
-        Parameters
-        ----------
-        ws : WebSocket
-            The acting connection.
-        ready : bool
-            Whether the seat is ready.
-        seq : int
-            The ``seq`` of the snapshot the player acted from.
+        goldfish table. ``seq`` is the version of the snapshot the player acted from. A ready sent
+        from a view older than the last change in who is seated is recorded but deals nothing, and
+        the fresh snapshot lets the player confirm against the current table. Setup runs at most
+        once, so use `RESET` to start a fresh game.
         """
         seat = await self._acting_seat(ws)
         if seat is None:
