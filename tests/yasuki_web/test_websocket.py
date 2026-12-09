@@ -1,18 +1,25 @@
 import time
+from datetime import datetime, timezone
 
 import psycopg
 import pytest
 from starlette.websockets import WebSocketDisconnect
 
+from yasuki_core.engine.players import PlayerId
+
 from yasuki_web import websocket as ws_module
+from yasuki_web.rooms import new_room, rooms
 from yasuki_web.websocket import (
+    ROOM_TTL,
     WS_MSG_BURST,
     MAX_WS_MESSAGE_SIZE,
+    GameRoom,
     _origin_allowed,
     active_game_rooms,
+    evict_stale_rooms_now,
 )
 
-from tests.yasuki_web._support import as_user
+from tests.yasuki_web._support import FakeWS, account, as_user, attach
 
 
 def _make_room(client) -> str:
@@ -174,3 +181,46 @@ def test_a_connection_whose_session_lapses_is_dropped_and_closed(client, monkeyp
             while True:
                 ada.receive_json()
         assert exc.value.code == ws_module.AUTH_REQUIRED
+
+
+@pytest.fixture
+def old_room():
+    rooms["old"] = new_room(room_id="old", name="Old", max_players=2, host_user_id=1)
+    rooms["old"]["created_at"] = (datetime.now(timezone.utc) - 2 * ROOM_TTL).isoformat()
+    active_game_rooms["old"] = GameRoom("old")
+    try:
+        yield active_game_rooms["old"]
+    finally:
+        rooms.pop("old", None)
+        active_game_rooms.pop("old", None)
+
+
+def test_a_lobby_room_no_one_opened_is_evicted_once_older_than_its_ttl(old_room):
+    rooms["fresh"] = new_room(room_id="fresh", name="Fresh", max_players=2, host_user_id=1)
+    del active_game_rooms["old"]
+    try:
+        evict_stale_rooms_now()
+        assert "old" not in rooms
+        assert "fresh" in rooms
+    finally:
+        rooms.pop("fresh", None)
+
+
+def test_an_old_room_with_only_an_observer_is_not_evicted(old_room):
+    attach(old_room, FakeWS(), "Mallory")
+    old_room.vacated_at -= 2 * ROOM_TTL.total_seconds()
+
+    evict_stale_rooms_now()
+    assert "old" in rooms
+
+
+def test_a_dealt_room_both_players_left_is_kept_until_it_stands_empty_for_its_ttl(old_room):
+    old_room.setup_done = True
+    old_room.held_seats = {account("Ada")["id"]: PlayerId.P1, account("Kenji")["id"]: PlayerId.P2}
+    evict_stale_rooms_now()
+    assert "old" in rooms
+
+    old_room.vacated_at -= 2 * ROOM_TTL.total_seconds()
+    evict_stale_rooms_now()
+    assert "old" not in rooms
+    assert "old" not in active_game_rooms

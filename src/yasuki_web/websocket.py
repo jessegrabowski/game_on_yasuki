@@ -136,6 +136,8 @@ class GameRoom:
         # and a second tab takes the role its account already has.
         self.connections: dict[WebSocket, int] = {}
         self.seat_by_user: dict[int, PlayerId] = {}
+        # When the room's last connection closed, or when the room was made if none has opened.
+        self.vacated_at = time.monotonic()
         # Seats kept mid-game for accounts not playing them, gone or watching, until a new game.
         self.held_seats: dict[int, PlayerId] = {}
         # Every account that has joined, kept for the room's lifetime so a member id never changes
@@ -328,7 +330,7 @@ class GameRoom:
         The hold lapses when the table is cleared for a new game. A host whose last tab closes
         passes the host role on, whether they were seated or observing.
         """
-        user_id = self.connections.pop(ws, None)
+        user_id = self._detach(ws)
         if user_id is None or user_id in self.connections.values():
             return
         name = self.members[user_id].name
@@ -508,16 +510,27 @@ class GameRoom:
         name = self.members[user_id].name
         self.intent_log.append(SessionEntry(ts=time.time(), seat=seat, name=name, event="leave"))
 
+    def _detach(self, ws: WebSocket) -> int | None:
+        """Drop ``ws`` from the room, returning the account it belonged to, if it had joined."""
+        user_id = self.connections.pop(ws, None)
+        if user_id is not None and not self.connections:
+            self.vacated_at = time.monotonic()
+        return user_id
+
+    def vacant_for(self) -> float:
+        """Seconds since the room's last connection closed, or 0 while any is open."""
+        return 0.0 if self.connections else time.monotonic() - self.vacated_at
+
     async def _disconnect(self, user_id: int):
         """Detach and close every connection a removed member holds."""
         for ws in self._connections_of(user_id):
-            del self.connections[ws]
+            self._detach(ws)
             await self._close_socket(ws, REMOVED_BY_HOST, "Removed by the host")
 
     async def close_room(self):
         """Detach and close every connection, for a room the host has deleted."""
         for ws in list(self.connections):
-            del self.connections[ws]
+            self._detach(ws)
             await self._close_socket(ws, ROOM_CLOSED, "Room closed by the host")
 
     async def end_session(self, ws: WebSocket):
@@ -929,19 +942,28 @@ ROOM_TTL = timedelta(hours=2)
 EVICTION_INTERVAL = 300
 
 
+def _is_stale(room_id: str, now: datetime) -> bool:
+    """Whether a room has had no connection for ``ROOM_TTL``: since it was made, if no one has
+    opened its game, else since its last connection closed. A seat held mid-game lapses with it."""
+    game_room = active_game_rooms.get(room_id)
+    if game_room is None:
+        return now - datetime.fromisoformat(rooms[room_id]["created_at"]) > ROOM_TTL
+    return game_room.vacant_for() > ROOM_TTL.total_seconds()
+
+
+def evict_stale_rooms_now():
+    """Delete every stale room from the lobby and drop its game."""
+    now = datetime.now(timezone.utc)
+    for room_id in [room_id for room_id in rooms if _is_stale(room_id, now)]:
+        del rooms[room_id]
+        active_game_rooms.pop(room_id, None)
+        logger.info(f"Evicted stale room {room_id}")
+
+
 async def evict_stale_rooms():
     while True:
         await asyncio.sleep(EVICTION_INTERVAL)
-        now = datetime.now(timezone.utc)
-        stale = [
-            rid
-            for rid, r in rooms.items()
-            if not r["players"] and (now - datetime.fromisoformat(r["created_at"])) > ROOM_TTL
-        ]
-        for rid in stale:
-            del rooms[rid]
-            active_game_rooms.pop(rid, None)
-            logger.info(f"Evicted stale room {rid}")
+        evict_stale_rooms_now()
 
 
 # Sized for the largest legitimate frame, a LOAD_DECK carrying a full decklist YAML (~3-4 KiB of

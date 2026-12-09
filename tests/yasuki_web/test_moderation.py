@@ -241,6 +241,16 @@ def test_kicking_a_member_away_from_their_held_seat_frees_it_and_bars_them(room)
     assert account("Kenji")["id"] in room.removed
 
 
+def test_a_kicked_socket_disconnecting_late_leaves_an_empty_rooms_clock_alone(room):
+    ada, kenji = _join(room, "Ada"), _join(room, "Kenji")
+    _moderate(room, ada, "KICK", "Kenji")
+    asyncio.run(room.remove_player(ada))
+    room.vacated_at -= 3600
+
+    asyncio.run(room.remove_player(kenji))
+    assert room.vacant_for() >= 3600
+
+
 def test_the_roster_lists_seats_then_observers_with_the_host_and_open_seats(room):
     ada = _join(room, "Ada")
     _join(room, "Kenji")

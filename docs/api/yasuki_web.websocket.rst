@@ -15,6 +15,7 @@ yasuki_web.websocket
 .. autosummary::
 
     evict_stale_rooms
+    evict_stale_rooms_now
     websocket_endpoint
 
 .. automodule:: yasuki_web.websocket
