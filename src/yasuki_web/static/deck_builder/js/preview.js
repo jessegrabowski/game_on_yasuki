@@ -3,6 +3,7 @@ import { fetchJSON } from './api.js';
 
 let currentPrints = [];
 let currentPrintIndex = 0;
+let _previewLoaded = Promise.resolve();
 let _imgBase = '/images';
 let _flipped = false;
 let _currentCard = null;
@@ -103,7 +104,17 @@ export function getCurrentSetName() {
   return '';
 }
 
-export async function showPreview(card, preferredPrintId, apiBase) {
+// Resolves once the most recently requested preview has settled on its print.
+export function previewLoaded() {
+  return _previewLoaded;
+}
+
+export function showPreview(card, preferredPrintId, apiBase) {
+  _previewLoaded = loadPreview(card, preferredPrintId, apiBase);
+  return _previewLoaded;
+}
+
+async function loadPreview(card, preferredPrintId, apiBase) {
   currentPrints = [];
   currentPrintIndex = 0;
   _flipped = false;
