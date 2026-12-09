@@ -1,4 +1,4 @@
-import { $, debounce, scrollToSelected, deckSide, lookupKey, stripUnique } from './helpers.js';
+import { $, debounce, scrollToSelected, lookupKey, stripUnique } from './helpers.js';
 import { fetchJSON } from './api.js';
 import {
   addCard,
@@ -21,6 +21,7 @@ import {
 import { buildCompositeDataURL, customPrintId, loadArtLayout } from './art.js';
 import { openBorrowArt } from './borrow-art.js';
 import { printDeck } from './print.js';
+import { addSelectedToDeck } from './deck-actions.js';
 import {
   initCardList,
   renderCardList,
@@ -46,9 +47,6 @@ import {
   showPreview,
   showCustomPreview,
   addCustomPrintToCycle,
-  getCurrentPrint,
-  getCurrentPrintId,
-  getCurrentSetName,
 } from './preview.js';
 
 const API = '/api';
@@ -374,22 +372,9 @@ function persistDeck() {
   else clearDeckSnapshot();
 }
 
-function doAddSelectedToDeck() {
-  const card = getSelectedCard();
-  if (!card) return;
-  const side = deckSide(card);
-  const active = getCurrentPrint();
-  if (active?.isCustom) {
-    addCustomPrint(side, card, active.print_id, {
-      set_name: active.set_name || '',
-      isCustom: true,
-      art: active.art,
-      recipe: active.recipe,
-      dataUrl: active.dataUrl,
-    });
-  } else {
-    addCard(card.card_id, side, card, getCurrentPrintId() || 0, getCurrentSetName());
-  }
+async function doAddSelectedToDeck() {
+  const added = await addSelectedToDeck();
+  if (!added) return;
   renderDeckLists();
   persistDeck();
 }
