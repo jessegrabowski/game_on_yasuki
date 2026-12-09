@@ -86,6 +86,8 @@ HISTORY_LIMIT = 200
 # A send or close to one connection may take this long before the connection is dropped. Handlers
 # send while holding the room lock, so a client that stops reading would otherwise stall the room.
 SEND_TIMEOUT_S = 5
+# How long a host who drops out keeps the room before it passes on, so a reconnect keeps it.
+HOST_HANDOFF_S = 60
 
 # parse_deck_yaml's placeholder when the export carries no `name:` line; treated as "unnamed" so the
 # client-supplied filename can stand in.
@@ -156,6 +158,7 @@ class GameRoom:
         # Held across each handler by the endpoint, so a handler that awaits the database mid-change
         # never interleaves with another that changes the room.
         self.lock = asyncio.Lock()
+        self.host_handoff: asyncio.Task | None = None
         # Closes of connections that stopped reading, run outside the handler that dropped them.
         self._closing: set[asyncio.Task] = set()
         self.state = TableState.empty_two_seat()
@@ -338,8 +341,8 @@ class GameRoom:
 
         Before the deal the departed player's seat frees for anyone. Once the game is dealt it is held
         for that player alone, so a stranger cannot sit down in the middle of someone else's game.
-        The hold lapses when the table is cleared for a new game. A host whose last tab closes
-        passes the host role on, whether they were seated or observing.
+        The hold lapses when the table is cleared for a new game. A host whose last tab closes, seated
+        or observing, passes the host role on unless they return within ``HOST_HANDOFF_S``.
         """
         user_id = self._detach(ws)
         if user_id is None or user_id in self.connections.values():
@@ -351,7 +354,8 @@ class GameRoom:
             self.intent_log.append(
                 SessionEntry(ts=time.time(), seat=seat, name=name, event="leave")
             )
-        self._pass_host_from(user_id)
+        if user_id == self._host_user_id():
+            self._schedule_host_handoff(user_id)
 
         if seat is None:
             await self._announce_members()
@@ -362,15 +366,27 @@ class GameRoom:
         await self._announce_members()
         await self.log([{"text": f"{name} left"}])
 
-    def _pass_host_from(self, user_id: int):
-        """Make the earliest-connected seated player the host when the host leaves the room. With
-        nobody seated the host stays, so a host who returns to the room still holds it."""
-        room = rooms.get(self.room_id)
-        if room is None or room["host_user_id"] != user_id:
-            return
-        successor = next((u for u in self.connections.values() if u in self.seat_by_user), None)
-        if successor is not None:
+    def _schedule_host_handoff(self, user_id: int):
+        if self.host_handoff is not None:
+            self.host_handoff.cancel()
+        self.host_handoff = asyncio.create_task(self._hand_off_host(user_id))
+
+    async def _hand_off_host(self, user_id: int):
+        """After ``HOST_HANDOFF_S``, make the seated player with the oldest open connection the host
+        in place of ``user_id``, unless ``user_id`` has returned or no longer hosts. With nobody
+        seated the host stays, so a host who returns later still holds the room."""
+        await asyncio.sleep(HOST_HANDOFF_S)
+        async with self.lock:
+            room = rooms.get(self.room_id)
+            if room is None or room["host_user_id"] != user_id:
+                return
+            if user_id in self.connections.values():
+                return
+            successor = next((u for u in self.connections.values() if u in self.seat_by_user), None)
+            if successor is None:
+                return
             room["host_user_id"] = successor
+            await self._announce_members()
 
     async def _acting_seat(self, ws: WebSocket) -> PlayerId | None:
         """The seat ``ws`` acts for, or None. An observer is told it cannot change the table."""
