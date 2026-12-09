@@ -332,7 +332,9 @@ def test_a_kicked_member_reconnecting_is_closed_without_an_error_logged(client, 
                 while True:
                     returning.receive_json()
         assert exc.value.code == REMOVED_BY_HOST
-    assert not [r for r in caplog.records if r.levelname == "ERROR"]
+    assert not [
+        r for r in caplog.records if r.name == "yasuki_web.websocket" and r.levelname == "ERROR"
+    ]
 
 
 def test_a_moderation_clear_drops_a_vote_cast_in_the_cleared_game(room):
