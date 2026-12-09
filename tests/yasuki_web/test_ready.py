@@ -165,6 +165,23 @@ def test_the_snapshot_carries_each_seats_new_game_vote(room):
 
 
 @pytest.mark.db
+def test_the_deal_tells_only_the_owner_which_decklist_names_no_card_matched(room):
+    ada, kenji = _seat(room, "Ada"), _seat(room, "Kenji")
+    asyncio.run(room.handle_load_deck(ada, DECK_YAML + "  - 2x Kuni Yorri\n  - Ambsh\n"))
+    asyncio.run(room.handle_load_deck(kenji, DECK_YAML))
+    asyncio.run(room.handle_ready(ada, True))
+    asyncio.run(room.handle_ready(kenji, True))
+
+    def log_lines(messages):
+        return ["".join(p["text"] for p in m["parts"]) for m in messages if m["type"] == "LOG"]
+
+    missing = "Not found, so left out of your deck: Kuni Yorri, Ambsh"
+    assert missing in log_lines(ada.sent)
+    assert missing not in log_lines(kenji.sent)
+    assert missing not in log_lines(room.log_history)
+
+
+@pytest.mark.db
 def test_reset_needs_every_seated_player_to_agree(room):
     ada, kenji = _both_loaded(room)
     asyncio.run(room.handle_ready(ada, True))

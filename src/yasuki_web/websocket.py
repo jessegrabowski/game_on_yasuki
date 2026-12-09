@@ -759,11 +759,14 @@ class GameRoom:
                 event="ready" if ready else "unready",
             )
         )
+        unresolved: dict[int, list[str]] = {}
         if ready and not self.setup_done and self._ready_to_deal(solo):
-            await self._run_setup()
+            unresolved = await self._run_setup()
             self.setup_done = True
             self._set_listing_state(RoomState.PLAYING)
         await self.broadcast_snapshots()
+        for user_id, names in unresolved.items():
+            await self._tell(user_id, f"Not found, so left out of your deck: {', '.join(names)}")
 
     def _ready_to_deal(self, solo: bool) -> bool:
         """Both seats ready, or one ready player who opted to goldfish solo."""
@@ -865,14 +868,20 @@ class GameRoom:
         if self.room_id in rooms:
             rooms[self.room_id]["state"] = state
 
-    async def _run_setup(self):
+    async def _run_setup(self) -> dict[int, list[str]]:
         """Resolve each seated player's deck and deal the opening table, then re-seed the intent log
-        so the post-setup state is the replay head."""
-        decks = {
-            seat: self.pending_decks[user].parsed
-            for user, seat in self.seat_by_user.items()
-            if user in self.pending_decks
+        so the post-setup state is the replay head.
+
+        Returns
+        -------
+        dict mapping int to list of str
+            By account id, the decklist names that no card record matched, for each dealt deck
+            with any. Those entries are left out of the deal.
+        """
+        owners = {
+            seat: user for user, seat in self.seat_by_user.items() if user in self.pending_decks
         }
+        decks = {seat: self.pending_decks[user].parsed for seat, user in owners.items()}
         # Fetch the recipients and any art-swap donors (a borrowed printing's card may not otherwise
         # be in either deck), so the resolver can recomposite custom art.
         names = sorted(
@@ -896,9 +905,12 @@ class GameRoom:
         self.state.creatable_tokens.update(build_token_templates(proxies))
         self._token_names = {tid: tpl.name for tid, tpl in self.state.creatable_tokens.items()}
         deals = self._deal_rng.spawn(len(decks))
+        unresolved: dict[int, list[str]] = {}
         for (seat, parsed), deal in zip(decks.items(), deals, strict=True):
             resolved = resolve_decklist(parsed, records, seat, creates_map, backs=backs)
             setup_seat(self.state, seat, resolved, rng=deal)
+            if resolved.unresolved:
+                unresolved[owners[seat]] = resolved.unresolved
         # In a two-player game the lower-honor seat goes second, its stronghold flipped to its back
         # face (when it has one). A goldfish/solo table (one seat) and an honor tie leave both
         # fronts.
@@ -906,6 +918,7 @@ class GameRoom:
         if len(seats) == 2:
             flip_second_player_stronghold(self.state, seats, rng=self._deal_rng)
         self.intent_log = IntentLog(initial=InitialRecord.from_state(self.state))
+        return unresolved
 
     def _snapshot_payload(self, viewer: PlayerId | None) -> dict:
         room = RoomStatus(
@@ -991,6 +1004,13 @@ class GameRoom:
         payload = ServerLog(room=self.room_id, parts=parts).model_dump()
         self._append_capped(self.log_history, payload)
         await self._broadcast(payload)
+
+    async def _tell(self, user_id: int, text: str):
+        """Send a game-log line to one account's connections only, kept out of the room's log
+        history."""
+        payload = ServerLog(room=self.room_id, parts=[{"text": text}]).model_dump()
+        for ws in self._connections_of(user_id):
+            await _send(ws, payload)
 
     def _favor_leaving_hand(self, intent: Intent) -> bool:
         """Whether this intent takes the Imperial Favor out of the hand holding it.
