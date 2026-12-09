@@ -45,6 +45,6 @@ def attach(room: GameRoom, ws: FakeWS, name: str, seat: PlayerId | None = None):
     or observing when it is None."""
     user_id = account(name)["id"]
     room.connections[ws] = user_id
-    room.members[user_id] = Member(id=f"m{user_id}", name=name, avatar=None)
+    room.members[user_id] = Member(id=f"m{user_id}", name=name, avatar=None, admin=False)
     if seat is not None:
         room.seat_by_user[user_id] = seat

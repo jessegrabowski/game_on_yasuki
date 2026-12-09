@@ -54,9 +54,55 @@ def test_only_the_host_may_act_on_another_member(room, action):
     _join(room, "Ada")
     kenji = _join(room, "Kenji")
     _moderate(room, kenji, action, "Ada")
-    assert kenji.sent[-1]["message"] == "Only the host can moderate the room"
+    assert kenji.sent[-1]["message"] == "Only the host or an admin can moderate the room"
     assert room.seat_by_user[account("Ada")["id"]] is PlayerId.P1
     assert account("Ada")["id"] not in room.removed
+
+
+def _join_as_admin(room, name):
+    ws = FakeWS()
+    asyncio.run(room.add_player(ws, {**account(name), "role": "admin"}))
+    return ws
+
+
+def test_an_admin_who_is_not_the_host_may_moderate(room):
+    _join(room, "Ada")
+    _join(room, "Kenji")
+    shiro = _join_as_admin(room, "Shiro")
+    _moderate(room, shiro, "KICK", "Kenji")
+    assert account("Kenji")["id"] in room.removed
+
+
+def test_no_one_may_kick_an_admin_and_the_roster_marks_them(room):
+    ada = _join(room, "Ada")
+    _join_as_admin(room, "Shiro")
+    _moderate(room, ada, "KICK", "Shiro")
+    assert ada.sent[-1]["message"] == "An admin cannot be removed from the room"
+    assert account("Shiro")["id"] not in room.removed
+
+    roster = next(m for m in reversed(ada.sent) if m["type"] == "MEMBERS")
+    assert [(m["name"], m["admin"]) for m in roster["members"]] == [("Ada", False), ("Shiro", True)]
+
+
+def test_only_an_admin_may_unseat_an_admin(room):
+    ada = _join(room, "Ada")
+    _join_as_admin(room, "Shiro")
+    _moderate(room, ada, "UNSEAT", "Shiro")
+    assert ada.sent[-1]["message"] == "Only an admin can unseat an admin"
+    assert room.seat_by_user[account("Shiro")["id"]] is PlayerId.P2
+
+    kuro = _join_as_admin(room, "Kuro")
+    _moderate(room, kuro, "UNSEAT", "Shiro")
+    assert account("Shiro")["id"] not in room.seat_by_user
+
+
+def test_an_admin_who_kicks_the_host_becomes_the_host(room):
+    _join(room, "Ada")
+    shiro = _join_as_admin(room, "Shiro")
+    _moderate(room, shiro, "KICK", "Ada")
+    assert rooms["r1"]["host_user_id"] == account("Shiro")["id"]
+    roster = next(m for m in reversed(shiro.sent) if m["type"] == "MEMBERS")
+    assert roster["host"] == _member_id(room, "Shiro")
 
 
 def test_the_host_cannot_kick_themself(room):
@@ -262,7 +308,9 @@ def test_a_returning_member_keeps_their_id_under_their_current_name(room):
 
     renamed = {**account("Kenji"), "display_name": "Kenji the Bold"}
     asyncio.run(room.add_player(FakeWS(), renamed))
-    assert room.members[renamed["id"]] == Member(id=member_id, name="Kenji the Bold", avatar=None)
+    assert room.members[renamed["id"]] == Member(
+        id=member_id, name="Kenji the Bold", avatar=None, admin=False
+    )
 
 
 def test_kicking_a_seated_player_mid_game_clears_the_table(room):
@@ -295,5 +343,5 @@ def test_a_socket_that_never_joined_cannot_moderate_a_deleted_room(room):
 
     stranger = FakeWS()
     _moderate(room, stranger, "KICK", "Kenji")
-    assert stranger.sent[-1]["message"] == "Only the host can moderate the room"
+    assert stranger.sent[-1]["message"] == "Only the host or an admin can moderate the room"
     assert account("Kenji")["id"] not in room.removed

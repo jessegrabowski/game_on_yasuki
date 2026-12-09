@@ -159,6 +159,8 @@ class RoomMember(BaseModel):
     seated: bool
     # A seat kept mid-game for a member not playing it, gone or watching, until a new game.
     held: bool
+    # An admin holds the host's tools, and no one may kick or mute them.
+    admin: bool
 
 
 class ServerMembers(BaseModel):

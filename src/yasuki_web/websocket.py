@@ -110,11 +110,13 @@ def _entry_names(entry: dict):
 @dataclass(frozen=True)
 class Member:
     """An account that has joined the room, under the id the room's roster names it by. The id is
-    minted per room so the roster never exposes an account's database id."""
+    minted per room so the roster never exposes an account's database id. An admin holds the host's
+    tools in every room and cannot be removed from one."""
 
     id: str
     name: str
     avatar: dict | None
+    admin: bool
 
 
 class GameRoom:
@@ -272,12 +274,13 @@ class GameRoom:
 
     def _member_for(self, user: dict) -> Member:
         """Record the joining account under its member id, minting one on its first join, with the
-        name and avatar it joins with now."""
+        name, avatar and role it joins with now."""
         known = self.members.get(user["id"])
         member = Member(
             id=known.id if known is not None else f"m{len(self.members) + 1}",
             name=user["display_name"],
             avatar=user.get("avatar"),
+            admin=user.get("role") == "admin",
         )
         self.members[user["id"]] = member
         return member
@@ -372,22 +375,31 @@ class GameRoom:
         """Apply a seating action to one member of the room.
 
         Any member may ``UNSEAT`` themself, and ``SEAT`` themself back into a seat held for them.
-        Every other action belongs to the host, on another member. ``SEAT`` moves an observer into a
-        free seat and ``UNSEAT`` releases a member's seat, played or held. ``KICK`` releases the
-        member's seat, closes every connection they hold, and bars them from rejoining. A member who
-        leaves their own seat once the game is dealt has it held for them, and the table stands. Any
-        other change in who sits after the deal clears the table for a new game.
+        Every other action belongs to the host and to admins, on another member. No one may ``KICK``
+        an admin, only an admin may ``UNSEAT`` one, and an admin who kicks the host becomes the
+        host. ``SEAT`` moves an observer into a free seat and ``UNSEAT`` releases a member's seat,
+        played or held. ``KICK`` releases the member's seat, closes every connection they hold, and
+        bars them from rejoining. A member who leaves their own seat once the game is dealt has it
+        held for them, and the table stands. Any other change in who sits after the deal clears the
+        table for a new game.
         """
         actor = self.connections.get(ws)
         target = next((user for user, m in self.members.items() if m.id == member_id), None)
         own = actor is not None and target == actor
         if not (own and action in ("SEAT", "UNSEAT")):
-            if actor is None or actor != self._host_user_id():
-                await self._refuse(ws, "Only the host can moderate the room")
+            if not self._moderates(actor):
+                await self._refuse(ws, "Only the host or an admin can moderate the room")
                 return
             if own:
                 await self._refuse(ws, "You cannot moderate yourself")
                 return
+            if target is not None and self.members[target].admin:
+                if action == "KICK":
+                    await self._refuse(ws, "An admin cannot be removed from the room")
+                    return
+                if action == "UNSEAT" and not self.members[actor].admin:
+                    await self._refuse(ws, "Only an admin can unseat an admin")
+                    return
         present = (
             target in self.seat_by_user
             or target in self.held_seats
@@ -434,10 +446,19 @@ class GameRoom:
             self.removed.add(target)
             await self._disconnect(target)
             line = f"{actor_name} removed {name} from the room"
+            if target == self._host_user_id():
+                rooms[self.room_id]["host_user_id"] = actor
+                line += f", and {actor_name} is now the host"
 
         await self.broadcast_snapshots()
         await self._announce_members()
         await self.log([{"text": line}])
+
+    def _moderates(self, user_id: int | None) -> bool:
+        """Whether an account holds the host's tools here: the room's host, or any admin."""
+        if user_id is None:
+            return False
+        return user_id == self._host_user_id() or self.members[user_id].admin
 
     def _host_user_id(self) -> int | None:
         room = rooms.get(self.room_id)
@@ -523,6 +544,7 @@ class GameRoom:
                 name=self.members[user].name,
                 seated=user in self.seat_by_user,
                 held=user in self.held_seats,
+                admin=self.members[user].admin,
             )
             for user in [*holders, *watching]
         ]

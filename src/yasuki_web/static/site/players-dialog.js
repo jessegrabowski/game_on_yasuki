@@ -1,14 +1,15 @@
 // The room's Players dialog: one row per member, as the server's MEMBERS roster lists them. Every
 // member may leave their own seat, take back a seat held for them, and mute anyone else's chat for
-// themself. The host may also seat, unseat and kick other members. The server checks every seating
-// action again, so the buttons only spare the viewer a refusal. Built with createElement (no
-// innerHTML, no inline styles) so it stays CSP-safe under the page's style-src 'self'.
+// themself. The host and admins may also seat, unseat and kick other members. No one may kick or
+// mute an admin, and only an admin may unseat one. The server checks every seating action again,
+// so the buttons only spare the viewer a refusal. Built with createElement (no innerHTML, no inline
+// styles) so it stays CSP-safe under the page's style-src 'self'.
 
 import { node } from './board.js';
 
 // The actions offered on one member's row. MUTE and UNMUTE act only for the viewer, and every other
 // action is sent to the server. Seat needs an open seat.
-export function memberActions(member, { you, moderates, openSeats, muted }) {
+export function memberActions(member, { you, moderates, viewerIsAdmin, openSeats, muted }) {
   if (member.id === you) {
     if (member.seated) return [{ action: 'UNSEAT', label: 'Leave seat', enabled: true }];
     if (member.held) return [{ action: 'SEAT', label: 'Take seat', enabled: true }];
@@ -18,24 +19,27 @@ export function memberActions(member, { you, moderates, openSeats, muted }) {
   if (moderates) {
     if (!(member.seated || member.held)) {
       actions.push({ action: 'SEAT', label: 'Seat', enabled: openSeats > 0 });
-    } else {
+    } else if (viewerIsAdmin || !member.admin) {
       actions.push({ action: 'UNSEAT', label: 'Unseat', enabled: true });
     }
-    actions.push({ action: 'KICK', label: 'Kick', enabled: true });
+    if (!member.admin) actions.push({ action: 'KICK', label: 'Kick', enabled: true });
   }
-  actions.push(
-    muted.has(member.id)
-      ? { action: 'UNMUTE', label: 'Unmute', enabled: true }
-      : { action: 'MUTE', label: 'Mute', enabled: true },
-  );
+  if (!member.admin) {
+    actions.push(
+      muted.has(member.id)
+        ? { action: 'UNMUTE', label: 'Unmute', enabled: true }
+        : { action: 'MUTE', label: 'Mute', enabled: true },
+    );
+  }
   return actions;
 }
 
-// The tags after a member's name: you, host, and seated or seat held.
+// The tags after a member's name: you, host, admin, and seated or seat held.
 export function memberTags(member, { you, host }) {
   const tags = [];
   if (member.id === you) tags.push('you');
   if (member.id === host) tags.push('host');
+  if (member.admin) tags.push('admin');
   if (member.seated) tags.push('seated');
   if (member.held) tags.push('seat held');
   return tags;
@@ -78,8 +82,9 @@ export function openPlayersDialog({ roster, you, muted, send, onToggleMute, onCl
   };
   const update = (next = current) => {
     current = next;
-    const moderates = next.host === you;
-    const context = { you, moderates, openSeats: next.open_seats, muted };
+    const viewerIsAdmin = next.members.some((member) => member.id === you && member.admin);
+    const moderates = next.host === you || viewerIsAdmin;
+    const context = { you, moderates, viewerIsAdmin, openSeats: next.open_seats, muted };
     list.replaceChildren(
       ...next.members.map((member) => {
         const row = node('li', 'players-row');

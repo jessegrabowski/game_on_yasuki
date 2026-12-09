@@ -62,18 +62,19 @@ so every tab an account opens takes the role it already has, and a socket joins 
 Every change in who is present broadcasts a `MEMBERS` roster, which names each member by an id
 minted per room, and the page's Players dialog lists it for every member. A `MODERATE` names one of
 those ids. Any member may `UNSEAT` themself and `SEAT` themself back into a seat held for them, and
-the host may also `SEAT` and `UNSEAT` other members and `KICK` them, which releases their seat,
-closes their connections with `4030` and bars them from returning. Muting is the client's alone:
-each `CHAT` carries its sender's member id, and a page hides the lines of the members its viewer has
-muted. Any other change in who sits after the deal clears the table for a new game, and a new game
-releases every held seat, so a lone player who starts one frees the seat held for their absent
-opponent. When the host's last connection closes, seated or observing, the role passes to the
-earliest-joined player still seated. The server handles one message per room at a time, so a change
-that waits on the database never interleaves with another. Each open connection re-checks its
-session every `SESSION_RECHECK_S` seconds, so a logout, expiry, ban or account deletion ends its
-play with `4401` within that interval. A re-check the accounts database cannot answer ends the
-connection the same way. The host alone may delete the room, which closes every connection to it
-with `4410`.
+the host and any admin may also `SEAT` and `UNSEAT` other members and `KICK` them, which releases
+their seat, closes their connections with `4030` and bars them from returning. No one may kick an
+admin, only an admin may unseat one, and the roster marks admins so that no page offers to mute one.
+An admin who kicks the host becomes the host. Muting is the client's alone: each `CHAT` carries its
+sender's member id, and a page hides the lines of the members its viewer has muted. Any other change
+in who sits after the deal clears the table for a new game, and a new game releases every held seat,
+so a lone player who starts one frees the seat held for their absent opponent. When the host's last
+connection closes, seated or observing, the role passes to the earliest-joined player still seated.
+The server handles one message per room at a time, so a change that waits on the database never
+interleaves with another. Each open connection re-checks its session every `SESSION_RECHECK_S`
+seconds, so a logout, expiry, ban or account deletion ends its play with `4401` within that
+interval. A re-check the accounts database cannot answer ends the connection the same way. The host
+alone may delete the room, which closes every connection to it with `4410`.
 
 ### Client to server messages
 
@@ -101,7 +102,7 @@ with `4410`.
 }
 ```
 
-**Moderate (`SEAT` or `UNSEAT` of yourself, or any action by the host):**
+**Moderate (`SEAT` or `UNSEAT` of yourself, or any action by the host or an admin):**
 ```json
 {
   "type": "MODERATE",
@@ -143,9 +144,9 @@ with `4410`.
   "host": "m1",
   "open_seats": 0,
   "members": [
-    {"id": "m1", "name": "Player1", "seated": true, "held": false},
-    {"id": "m2", "name": "Player2", "seated": false, "held": true},
-    {"id": "m3", "name": "Watcher", "seated": false, "held": false}
+    {"id": "m1", "name": "Player1", "seated": true, "held": false, "admin": false},
+    {"id": "m2", "name": "Player2", "seated": false, "held": true, "admin": false},
+    {"id": "m3", "name": "Watcher", "seated": false, "held": false, "admin": true}
   ]
 }
 ```

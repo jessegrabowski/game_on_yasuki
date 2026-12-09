@@ -17,6 +17,7 @@ const member = (id, name, overrides = {}) => ({
   name,
   seated: false,
   held: false,
+  admin: false,
   ...overrides,
 });
 
@@ -60,6 +61,13 @@ describe('memberActions', () => {
     assert.deepEqual(memberActions(member('m1', 'Ada'), viewer()), []);
   });
 
+  it('offers neither Kick nor Mute on an admin, and Unseat only to another admin', () => {
+    const shiro = member('m4', 'Shiro', { seated: true, admin: true });
+    const admin = viewer({ moderates: true, viewerIsAdmin: true });
+    assert.deepEqual(memberActions(shiro, moderator), []);
+    assert.deepEqual(offered(memberActions(shiro, admin)), [['Unseat', true]]);
+  });
+
   it('offers the host Unseat on a member whose seat is held', () => {
     const [release] = memberActions(member('m2', 'Kenji', { held: true }), moderator);
     assert.equal(release.label, 'Unseat');
@@ -99,6 +107,20 @@ describe('openPlayersDialog', () => {
     button(rowsOf(handle)[1], 'Mute')._emit('click', {});
     assert.deepEqual(sent, [{ type: 'MODERATE', moderate: { action: 'KICK', member: 'm2' } }]);
     assert.deepEqual(toggled, ['m2']);
+  });
+
+  it('gives an admin viewer the host tools in a room they do not host', () => {
+    const handle = openPlayersDialog({
+      roster: roster([
+        member('m2', 'Kenji', { seated: true }),
+        member('m4', 'Shiro', { admin: true }),
+      ]),
+      you: 'm4',
+      muted: new Set(),
+      send: () => {},
+      onToggleMute: () => {},
+    });
+    assert.ok(button(rowsOf(handle)[0], 'Kick'));
   });
 
   it('redraws its rows from a newer roster, or from the current one after a mute', () => {
