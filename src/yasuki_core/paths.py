@@ -22,6 +22,9 @@ SETS_DIR: Path = Path(os.environ.get("YASUKI_SETS_DIR", str(_DEFAULT_SETS_DIR)))
 
 DATABASE_DIR = _PACKAGE_DIR / "assets" / "database"
 
+RULEBOOKS_DIR = _PACKAGE_DIR / "assets" / "rulebooks"
+RULEBOOK_ICONS_DIR = BUNDLED_IMAGES_DIR / "rulebook_icons"
+
 ART_LAYOUT_PATH = _PACKAGE_DIR / "assets" / "art_layout.json"
 
 

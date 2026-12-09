@@ -149,6 +149,7 @@ yasuki_core
     yasuki_core.install.utils <yasuki_core.install.utils>
     yasuki_core.install.yaml_to_sql <yasuki_core.install.yaml_to_sql>
     yasuki_core.paths <yasuki_core.paths>
+    yasuki_core.rulebook <yasuki_core.rulebook>
     yasuki_core.ruleset <yasuki_core.ruleset>
     yasuki_core.search <yasuki_core.search>
     yasuki_core.search.boolean_query <yasuki_core.search.boolean_query>
