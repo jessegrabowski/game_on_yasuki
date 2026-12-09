@@ -73,27 +73,41 @@ def _resolve_deck(yaml_text: str) -> tuple[list[DeckCard], DeckSummary]:
     return cards, summary
 
 
-def _persist_deck(owner_id: int, body: SaveDeckRequest, cards, summary) -> tuple[dict, bool]:
+def _persist_deck(
+    owner_id: int, body: SaveDeckRequest, cards: list[DeckCard], summary: DeckSummary
+) -> tuple[dict, bool]:
     """Store a deck, overwriting the owner's deck of the same name if there is one.
 
     Returns the deck row and whether it was newly created. The per-user cap applies only to a new
     deck, so a user at the cap can still update what they have.
     """
-    fields = {
-        "cards": cards,
-        "summary": summary,
-        "format": body.format,
-        "description": body.description,
-        "visibility": body.visibility,
-    }
     with get_accounts_connection() as conn, conn.transaction():
         deck_repo.lock_owner_decks(conn, owner_id)
         existing = deck_repo.find_deck_by_name(conn, owner_id, body.name)
         if existing is not None:
-            return deck_repo.replace_deck(conn, existing["id"], **fields), False
+            deck = deck_repo.replace_deck(
+                conn,
+                existing["id"],
+                cards=cards,
+                summary=summary,
+                format=body.format,
+                description=body.description,
+                visibility=body.visibility,
+            )
+            return deck, False
         if deck_repo.count_active_decks(conn, owner_id) >= MAX_DECKS_PER_USER:
             raise DeckLimitError(f"At the {MAX_DECKS_PER_USER}-deck limit")
-        return deck_repo.save_deck(conn, owner_id, name=body.name, **fields), True
+        deck = deck_repo.save_deck(
+            conn,
+            owner_id,
+            name=body.name,
+            cards=cards,
+            summary=summary,
+            format=body.format,
+            description=body.description,
+            visibility=body.visibility,
+        )
+        return deck, True
 
 
 def _public_deck(deck: dict) -> dict:
