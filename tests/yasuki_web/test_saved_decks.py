@@ -175,7 +175,8 @@ def test_saving_under_an_existing_name_overwrites_that_deck(client, accounts_con
     resp = _save(client, yaml="Pre-Game:\n  - Kyuden Hida\nFate:\n  - 3x Ambush\n")
     assert resp.status_code == 200
     assert resp.json()["deck"]["slug"] == slug
-    assert [d["slug"] for d in client.get("/api/me/decks").json()["decks"]] == [slug]
+    listed = client.get("/api/me/decks").json()["decks"]
+    assert [(d["slug"], d["dynasty_count"], d["fate_count"]) for d in listed] == [(slug, 0, 3)]
     cards = client.get(f"/api/decks/{slug}").json()["cards"]
     assert {(c["card_id"], c["quantity"]) for c in cards} == {("kyuden_hida", 1), ("ambush", 3)}
 
@@ -188,6 +189,17 @@ def test_a_name_match_never_reaches_another_users_deck(client, accounts_conn):
     resp = _save(client)
     assert resp.status_code == 201
     assert resp.json()["deck"]["slug"] != owner_slug
+
+
+def test_saving_the_name_of_a_deleted_deck_creates_a_new_one(client, accounts_conn):
+    _login(client, accounts_conn)
+    deleted_slug = _save(client).json()["deck"]["slug"]
+    client.delete(f"/api/me/decks/{deleted_slug}")
+
+    resp = _save(client)
+    assert resp.status_code == 201
+    assert resp.json()["deck"]["slug"] != deleted_slug
+    assert client.get(f"/api/decks/{deleted_slug}").status_code == 404
 
 
 def test_delete_removes_a_deck_from_listing_and_sharing(client, accounts_conn):
