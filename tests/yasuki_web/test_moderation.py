@@ -105,6 +105,18 @@ def test_an_admin_who_kicks_the_host_becomes_the_host(room):
     assert roster["host"] == _member_id(room, "Shiro")
 
 
+def test_an_admin_whose_role_is_revoked_loses_the_host_tools(room):
+    _join(room, "Ada")
+    _join(room, "Kenji")
+    shiro = _join_as_admin(room, "Shiro")
+
+    asyncio.run(room.refresh_role(account("Shiro")))
+    _moderate(room, shiro, "KICK", "Kenji")
+    assert shiro.sent[-1]["message"] == "Only the host or an admin can moderate the room"
+    roster = next(m for m in reversed(shiro.sent) if m["type"] == "MEMBERS")
+    assert [m["admin"] for m in roster["members"]] == [False, False, False]
+
+
 def test_the_host_cannot_kick_themself(room):
     ada = _join(room, "Ada")
     _moderate(room, ada, "KICK", "Ada")

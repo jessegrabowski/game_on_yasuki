@@ -293,6 +293,15 @@ class GameRoom:
         await self.log([{"text": f"{member.name} joined"}])
         return True
 
+    async def refresh_role(self, user: dict):
+        """Record a re-checked account's current role on its member, publishing the roster when the
+        role changed."""
+        known = self.members.get(user["id"])
+        if known is None or known.admin == (user.get("role") == "admin"):
+            return
+        self._member_for(user)
+        await self._announce_members()
+
     def _member_for(self, user: dict) -> Member:
         """Record the joining account under its member id, minting one on its first join, with the
         name, avatar and role it joins with now."""
@@ -1058,15 +1067,19 @@ async def _authenticate(websocket: WebSocket) -> dict | None:
 async def _end_when_session_lapses(websocket: WebSocket, game_room: GameRoom):
     """End ``websocket``'s part in the room once the session it was opened with stops resolving:
     logged out, expired, banned, deleted, or no longer approved. A session that cannot be checked,
-    because the accounts database fails, ends the same way."""
+    because the accounts database fails, ends the same way. Each check that passes brings the
+    member's role up to date, so a granted or revoked admin role takes effect in the room."""
     while True:
         await asyncio.sleep(SESSION_RECHECK_S)
         try:
-            if await _authenticate(websocket) is None:
-                break
+            user = await _authenticate(websocket)
         except psycopg.Error:
             logger.exception(f"Could not re-check a session in room {game_room.room_id}")
             break
+        if user is None:
+            break
+        async with game_room.lock:
+            await game_room.refresh_role(user)
     async with game_room.lock:
         await game_room.end_session(websocket)
 
