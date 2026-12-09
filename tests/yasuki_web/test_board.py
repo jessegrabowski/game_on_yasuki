@@ -202,10 +202,11 @@ def test_ready_advances_version_and_records_a_session_event(registered_room):
     room = registered_room
     ada = FakeWS()
     asyncio.run(room.add_player(ada, account("Ada")))
-    # Past the "load a deck first" gate. One seat won't deal.
+    asyncio.run(room.add_player(FakeWS(), account("Kenji")))
+    # Past the "load a deck first" gate. With Kenji not ready, nothing deals.
     room.pending_decks[account("Ada")["id"]] = PendingDeck(parsed={}, name="D")
     before = room.state.seq
-    asyncio.run(room.handle_ready(ada, True))
+    asyncio.run(room.handle_ready(ada, True, seq=room.state.seq))
     assert room.state.seq > before
     assert any(isinstance(e, SessionEntry) and e.event == "ready" for e in room.intent_log.entries)
 

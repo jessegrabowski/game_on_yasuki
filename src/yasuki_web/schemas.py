@@ -22,7 +22,7 @@ class ChatRequest(BaseModel):
 
 class ReadyRequest(BaseModel):
     ready: bool = True
-    solo: bool = False  # deal a one-seat goldfish table instead of waiting for an opponent
+    seq: int  # the snapshot the player acted from
 
 
 class LoadDeckRequest(BaseModel):

@@ -176,6 +176,9 @@ class GameRoom:
         # its player and never passes to whoever sits in a seat next.
         self.pending_decks: dict[int, PendingDeck] = {}
         self.setup_done = False
+        # The view version at the last change in who sits where. A READY sent from an older view
+        # never deals, so a seat emptied since the click cannot turn it into a solo deal.
+        self.roster_seq = self.state.seq
         # Seats that have voted for a new game; the table clears once every seated player has.
         self.reset_votes: set[PlayerId] = set()
         # Chat and log persist for the room's lifetime so a player who joins (or rejoins) sees what
@@ -290,7 +293,7 @@ class GameRoom:
             return True
 
         self.state.seats[seat].connected = True
-        self.state.bump_version()
+        self._roster_changed()
         self.intent_log.append(
             SessionEntry(ts=time.time(), seat=seat, name=member.name, event="join")
         )
@@ -523,7 +526,7 @@ class GameRoom:
         info = self.state.seats[seat]
         info.name, info.avatar = member.name, member.avatar
         info.ready, info.connected = False, True
-        self.state.bump_version()
+        self._roster_changed()
         self.intent_log.append(
             SessionEntry(ts=time.time(), seat=seat, name=member.name, event="join")
         )
@@ -532,7 +535,7 @@ class GameRoom:
         """Take an account off the seat it plays: held for it once the game is dealt, else freed."""
         seat = self.seat_by_user.pop(user_id)
         self.state.seats[seat].connected = False
-        self.state.bump_version()
+        self._roster_changed()
         self.reset_votes.discard(seat)
         if self.setup_done:
             self.held_seats[user_id] = seat
@@ -542,7 +545,7 @@ class GameRoom:
         seat = self.held_seats.pop(user_id)
         self.seat_by_user[user_id] = seat
         self.state.seats[seat].connected = True
-        self.state.bump_version()
+        self._roster_changed()
         name = self.members[user_id].name
         self.intent_log.append(SessionEntry(ts=time.time(), seat=seat, name=name, event="join"))
 
@@ -555,9 +558,13 @@ class GameRoom:
         if self.setup_done:
             self._clear_table()
         self.state.seats[seat] = SeatInfo(name=seat.name)
-        self.state.bump_version()
+        self._roster_changed()
         name = self.members[user_id].name
         self.intent_log.append(SessionEntry(ts=time.time(), seat=seat, name=name, event="leave"))
+
+    def _roster_changed(self):
+        self.state.bump_version()
+        self.roster_seq = self.state.seq
 
     def _detach(self, ws: WebSocket) -> int | None:
         """Drop ``ws`` from the room, returning the account it belonged to, if it had joined."""
@@ -733,13 +740,24 @@ class GameRoom:
         await self.broadcast_snapshots()
         await self.log([{"text": f"{self._name_of(ws)} loaded "}, {"text": deck.name}])
 
-    async def handle_ready(self, ws: WebSocket, ready: bool, solo: bool = False):
-        """Set the acting seat's ready flag and deal the opening table once everyone seated is
-        ready.
+    async def handle_ready(self, ws: WebSocket, ready: bool, seq: int):
+        """Set the acting seat's ready flag and deal the opening table once every connected seat
+        is ready.
 
-        Readying requires a loaded deck. A normal ready waits for both seats, while `solo` deals
-        a one-seat goldfish table for the lone player. Setup runs at most once, so use `RESET` to
-        start a fresh game."""
+        Readying requires a loaded deck. A lone seated player who readies is dealt a one-seat
+        goldfish table. A ready sent from a view older than the last change in who is seated is
+        recorded but deals nothing, and the fresh snapshot lets the player confirm against the
+        current table. Setup runs at most once, so use `RESET` to start a fresh game.
+
+        Parameters
+        ----------
+        ws : WebSocket
+            The acting connection.
+        ready : bool
+            Whether the seat is ready.
+        seq : int
+            The ``seq`` of the snapshot the player acted from.
+        """
         seat = await self._acting_seat(ws)
         if seat is None:
             return
@@ -760,7 +778,7 @@ class GameRoom:
             )
         )
         unresolved: dict[int, list[str]] = {}
-        if ready and not self.setup_done and self._ready_to_deal(solo):
+        if ready and not self.setup_done and seq >= self.roster_seq and self._ready_to_deal():
             unresolved = await self._run_setup()
             self.setup_done = True
             self._set_listing_state(RoomState.PLAYING)
@@ -768,12 +786,9 @@ class GameRoom:
         for user_id, names in unresolved.items():
             await self._tell(user_id, f"Not found, so left out of your deck: {', '.join(names)}")
 
-    def _ready_to_deal(self, solo: bool) -> bool:
-        """Both seats ready, or one ready player who opted to goldfish solo."""
+    def _ready_to_deal(self) -> bool:
         seated = self._connected_seats()
-        if not seated or not all(self.state.seats[seat].ready for seat in seated):
-            return False
-        return len(seated) == len(PlayerId) or solo
+        return bool(seated) and all(self.state.seats[seat].ready for seat in seated)
 
     async def handle_reset(self, ws: WebSocket):
         """Record the acting seat's vote for a new game. The table clears only once every seated
@@ -1215,7 +1230,7 @@ async def websocket_endpoint(websocket: WebSocket, room_id: str):
                 elif message.type == "READY":
                     if message.ready is not None:
                         await game_room.handle_ready(
-                            websocket, message.ready.ready, message.ready.solo
+                            websocket, message.ready.ready, message.ready.seq
                         )
 
                 elif message.type == "RESET":

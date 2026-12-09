@@ -3,7 +3,7 @@
 import { esc, fetchConfig } from './card-common.js';
 import { listRooms, createRoom, deleteRoom } from './rooms-api.js';
 import { connectRoom } from './ws-client.js';
-import { fetchMyDecks, fetchDeckYaml, openSavedDeckPicker } from './saved-decks.js';
+import { fetchMyDecks, fetchDeckYaml, openDeckPicker } from './saved-decks.js';
 import {
   renderBoard,
   renderTableau,
@@ -78,6 +78,12 @@ export function renderPlayers(listEl, players, you, imgBase) {
         mark.textContent = '(you)';
         li.append(mark);
       }
+      if (entry.ready) {
+        const mark = document.createElement('span');
+        mark.className = 'ready-mark';
+        mark.textContent = 'ready';
+        li.append(mark);
+      }
       return li;
     }),
   );
@@ -118,8 +124,37 @@ export function loadDeckFrame(room, yaml, filename = null) {
   return { type: 'LOAD_DECK', room, load_deck };
 }
 
-export function readyFrame(room, { solo = false } = {}) {
-  return { type: 'READY', room, ready: { ready: true, solo } };
+// `seq` is the snapshot the player acted from, so the server never deals from a stale view.
+export function readyFrame(room, ready, seq) {
+  return { type: 'READY', room, ready: { ready, seq } };
+}
+
+// What the seat controls in the room header offer the viewer, read off the snapshot. Before the deal
+// a seated player chooses a deck and readies, and a lone player's ready deals a goldfish table.
+// After it the only control is the new-game vote, which needs every seated player to agree. Once the
+// opponent leaves, a pending ready or vote can be sent again and carries alone.
+export function seatControlState(snapshot) {
+  const seats = snapshot.seats ?? {};
+  const you = snapshot.your_seat;
+  const mine = seats[you] ?? {};
+  const opponent = Object.entries(seats).find(([seat, info]) => seat !== you && info.connected)?.[1];
+  const waiting = opponent ? `Waiting for ${opponent.name}` : null;
+  if (snapshot.dealt) {
+    let newGameLabel = 'New game';
+    if (mine.wants_new_game && waiting) newGameLabel = waiting;
+    else if (opponent?.wants_new_game) newGameLabel = 'Agree to new game';
+    return { dealt: true, newGameLabel, newGameDisabled: Boolean(mine.wants_new_game && waiting) };
+  }
+  const standDown = Boolean(mine.ready && waiting);
+  return {
+    dealt: false,
+    deckLabel: mine.deck ? `Deck: ${mine.deck}` : 'Choose deck',
+    readyLabel: standDown ? waiting : opponent ? 'Ready' : 'Start solo',
+    readyDisabled: !mine.deck,
+    readyTitle: mine.deck ? '' : 'Choose a deck first',
+    readySends: !standDown,
+    readySeq: snapshot.seq,
+  };
 }
 
 export function resetFrame(room) {
@@ -195,15 +230,13 @@ export function init() {
   const selfHand = document.getElementById('selfHand');
   const opponentPanel = document.getElementById('opponentPanel');
   const selfPanel = document.getElementById('selfPanel');
-  const loadDeckButton = document.getElementById('loadDeckButton');
-  const myDecksButton = document.getElementById('myDecksButton');
+  const deckButton = document.getElementById('deckButton');
   const deckFileInput = document.getElementById('deckFileInput');
   const readyButton = document.getElementById('readyButton');
-  const goldfishButton = document.getElementById('goldfishButton');
   const newGameButton = document.getElementById('newGameButton');
   const playersButton = document.getElementById('playersButton');
-  // The controls only a seated player may use; an observer's view hides them.
-  const seatControls = [loadDeckButton, myDecksButton, readyButton, goldfishButton, newGameButton];
+  // The seat controls as the latest snapshot drew them, which decide what a Ready click sends.
+  let seatState = null;
 
   let client = null;
   let myName = null;
@@ -285,23 +318,38 @@ export function init() {
     loadRooms();
   }
 
+  // Show the seat controls `state` calls for, or none for an observer (a null state).
+  function renderSeatControls(state) {
+    seatState = state;
+    if (deckButton) deckButton.hidden = !state || state.dealt;
+    if (readyButton) readyButton.hidden = !state || state.dealt;
+    if (newGameButton) newGameButton.hidden = !state?.dealt;
+    if (!state) return;
+    if (state.dealt) {
+      newGameButton.textContent = state.newGameLabel;
+      newGameButton.disabled = state.newGameDisabled;
+      return;
+    }
+    deckButton.textContent = state.deckLabel;
+    readyButton.textContent = state.readyLabel;
+    readyButton.disabled = state.readyDisabled;
+    readyButton.title = state.readyTitle;
+    readyButton.classList.toggle('btn-gold', !state.readyDisabled && state.readySends);
+  }
+
   // Draw a snapshot into every board zone. Whether to apply a snapshot at all is the caller's
   // decision (the seq gate); this only draws.
   function renderSnapshot(snapshot) {
     const seats = snapshot.seats ?? {};
     const present = Object.values(seats)
       .filter((seat) => seat.connected)
-      .map((seat) => ({ name: seat.name, avatar: seat.avatar }));
+      .map((seat) => ({ name: seat.name, avatar: seat.avatar, ready: seat.ready && !snapshot.dealt }));
     renderPlayers(playerList, present, myName, imgBase);
-    // Decks only carry cards once setup deals the table; an empty table is the pre-game/reset state.
-    // Resolve the pending toggles off that: dealt clears Ready, cleared clears New game.
-    const dealt = Object.values(snapshot.decks ?? {}).some((deck) => deck.count > 0 || deck.top);
-    (dealt ? readyButton : newGameButton)?.classList.remove('btn-gold');
     const you = snapshot.your_seat;
     // The context menu reads the viewer's seat off the board root to gate "Send to…"/deck/province
     // actions to the cards and zones this player owns.
     if (boardStage) boardStage.dataset.viewerSeat = you ?? '';
-    for (const control of seatControls) if (control) control.hidden = !you;
+    renderSeatControls(you ? seatControlState(snapshot) : null);
     // An observer holds no seat, so P1 takes the near side of the table.
     const near = you ?? 'P1';
     const opponent = near === 'P1' ? 'P2' : 'P1';
@@ -483,7 +531,7 @@ export function init() {
 
   // Prefer the File System Access picker (it remembers the last directory via DECK_PICKER_OPTIONS.id);
   // fall back to a hidden file input where it is unsupported, mirroring the deck builder's import.
-  loadDeckButton?.addEventListener('click', async () => {
+  const loadDeckFile = async () => {
     if (typeof globalThis.showOpenFilePicker === 'function') {
       try {
         const [handle] = await globalThis.showOpenFilePicker(DECK_PICKER_OPTIONS);
@@ -495,7 +543,7 @@ export function init() {
     } else {
       deckFileInput?.click();
     }
-  });
+  };
 
   deckFileInput?.addEventListener('change', (e) => {
     const file = e.target.files?.[0];
@@ -503,36 +551,24 @@ export function init() {
     e.target.value = '';
   });
 
-  // Load a deck saved to the account: list them, and on pick fetch that deck's YAML and submit it
-  // exactly as a file load would. A null list means the player isn't signed in.
-  myDecksButton?.addEventListener('click', async () => {
-    const decks = await fetchMyDecks();
-    if (decks === null) {
-      logSystem('Sign in on the deck builder to use your saved decks.');
-      return;
-    }
-    openSavedDeckPicker({
-      decks,
+  // One picker for both sources: a deck saved to the account, fetched as YAML and submitted exactly
+  // as a file load would be, or a file from disk.
+  deckButton?.addEventListener('click', async () => {
+    openDeckPicker({
+      ...(await fetchMyDecks()),
       onPick: async (slug) => {
         const yaml = await fetchDeckYaml(slug);
         if (yaml) submitDeck(yaml);
         else logSystem('Could not load that deck.');
       },
+      onFile: loadDeckFile,
     });
   });
 
-  // Ready and New game glow gold the moment they're clicked to show the request is in flight, then
-  // revert to white when the SNAPSHOT confirms it resolved (a dealt table clears Ready; a cleared
-  // table clears New game — see the SNAPSHOT handler).
-  readyButton?.addEventListener('click', () => {
-    readyButton.classList.add('btn-gold');
-    sendToRoom(readyFrame(currentRoom));
-  });
-  goldfishButton?.addEventListener('click', () => sendToRoom(readyFrame(currentRoom, { solo: true })));
-  newGameButton?.addEventListener('click', () => {
-    newGameButton.classList.add('btn-gold');
-    sendToRoom(resetFrame(currentRoom));
-  });
+  readyButton?.addEventListener('click', () =>
+    sendToRoom(readyFrame(currentRoom, seatState.readySends, seatState.readySeq)),
+  );
+  newGameButton?.addEventListener('click', () => sendToRoom(resetFrame(currentRoom)));
 
   // Open the search dialog over a discard pile, fed from the latest snapshot (the pile is public, so
   // no server reveal is needed). The server also rejects a move of an opponent's card, backing the

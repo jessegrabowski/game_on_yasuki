@@ -53,6 +53,7 @@ import {
   loadDeckFrame,
   readyFrame,
   resetFrame,
+  seatControlState,
   initSeparator,
   discardSearchProps,
   init,
@@ -186,6 +187,13 @@ describe('renderPlayers', () => {
     assert.equal(list.children[1].children.length, 2);
   });
 
+  it('marks a ready player after their name', () => {
+    const list = document.getElementById('playerList');
+    renderPlayers(list, [{ name: 'Ada', ready: true }, { name: 'Kenji', ready: false }], null, '/images');
+    assert.equal(list.children[0].children[2].textContent, 'ready');
+    assert.equal(list.children[1].children.length, 2);
+  });
+
   it('renders a name as text, never markup', () => {
     const list = document.getElementById('playerList');
     renderPlayers(list, ['<script>x</script>'], null, '/images');
@@ -257,24 +265,55 @@ describe('setup frames', () => {
     assert.deepEqual(loadDeckFrame('r1', 'name: D', null).load_deck, { yaml: 'name: D' });
   });
 
-  it('defaults READY to a two-player ready', () => {
-    assert.deepEqual(readyFrame('r1'), {
+  it('builds a READY frame carrying the snapshot seq it was sent from', () => {
+    assert.deepEqual(readyFrame('r1', false, 7), {
       type: 'READY',
       room: 'r1',
-      ready: { ready: true, solo: false },
-    });
-  });
-
-  it('marks a goldfish READY as solo', () => {
-    assert.deepEqual(readyFrame('r1', { solo: true }), {
-      type: 'READY',
-      room: 'r1',
-      ready: { ready: true, solo: true },
+      ready: { ready: false, seq: 7 },
     });
   });
 
   it('builds a parameterless RESET frame', () => {
     assert.deepEqual(resetFrame('r1'), { type: 'RESET', room: 'r1' });
+  });
+});
+
+describe('seatControlState', () => {
+  const seat = (name, overrides = {}) => ({ name, ready: false, connected: true, ...overrides });
+  const pregame = (mine, opponent = null) => ({
+    your_seat: 'P1',
+    dealt: false,
+    seats: { P1: seat('Ada', mine), P2: opponent ? seat('Kenji', opponent) : { connected: false } },
+  });
+
+  it('asks for a deck before readying is possible', () => {
+    const state = seatControlState(pregame({ deck: null }, {}));
+    assert.equal(state.deckLabel, 'Choose deck');
+    assert.equal(state.readyDisabled, true);
+  });
+
+  it('offers Start solo to a lone player and Ready once an opponent sits', () => {
+    assert.equal(seatControlState(pregame({ deck: 'Crab' })).readyLabel, 'Start solo');
+    const state = seatControlState(pregame({ deck: 'Crab' }, {}));
+    assert.deepEqual([state.deckLabel, state.readyLabel, state.readySends], ['Deck: Crab', 'Ready', true]);
+  });
+
+  it('waits on an opponent once ready, and a click then stands down', () => {
+    const state = seatControlState(pregame({ deck: 'Crab', ready: true }, {}));
+    assert.deepEqual([state.readyLabel, state.readySends], ['Waiting for Kenji', false]);
+  });
+
+  it('lets a ready player whose opponent left start solo', () => {
+    const state = seatControlState(pregame({ deck: 'Crab', ready: true }));
+    assert.deepEqual([state.readyLabel, state.readySends], ['Start solo', true]);
+  });
+
+  it('follows the new-game vote once the table is dealt', () => {
+    const dealt = (mine, opponent) => ({ ...pregame(mine, opponent), dealt: true });
+    assert.equal(seatControlState(dealt({}, {})).newGameLabel, 'New game');
+    assert.equal(seatControlState(dealt({}, { wants_new_game: true })).newGameLabel, 'Agree to new game');
+    const voted = seatControlState(dealt({ wants_new_game: true }, {}));
+    assert.deepEqual([voted.newGameLabel, voted.newGameDisabled], ['Waiting for Kenji', true]);
   });
 });
 
@@ -465,7 +504,7 @@ describe('init (room client wiring)', () => {
     assert.equal(document.getElementById('selfHand').children.length, 1);
     assert.equal(document.getElementById('opponentHand').children.length, 1);
     assert.equal(document.getElementById('readyButton').hidden, true);
-    assert.equal(document.getElementById('loadDeckButton').hidden, true);
+    assert.equal(document.getElementById('deckButton').hidden, true);
 
     ws.deliver(snapshot('P2'));
     assert.equal(document.getElementById('selfHand').dataset.owner, 'P2');
@@ -701,49 +740,36 @@ describe('init (room client wiring)', () => {
     assert.equal(input.value, '');
   });
 
-  it('sends READY, goldfish READY, and RESET from the room buttons', async () => {
-    const ws = await joinedRoom();
-    document.getElementById('readyButton')._emit('click', {});
-    document.getElementById('goldfishButton')._emit('click', {});
-    document.getElementById('newGameButton')._emit('click', {});
-
-    assert.ok(ws.sent.some((m) => m.type === 'READY' && m.ready.solo === false));
-    assert.ok(ws.sent.some((m) => m.type === 'READY' && m.ready.solo === true));
-    assert.deepEqual(ws.sent.find((m) => m.type === 'RESET'), { type: 'RESET', room: 'r1' });
-  });
-
-  it('lights Ready gold on click and clears it when the table is dealt', async () => {
+  it('shows Ready before the deal and New game after, each sending its frame', async () => {
     const ws = await joinedRoom();
     const readyButton = document.getElementById('readyButton');
-    readyButton._emit('click', {});
-    assert.ok(readyButton.classList.contains('btn-gold'), 'gold while the ready is pending');
-
-    // A pre-game snapshot (no dealt decks) leaves Ready pending.
-    ws.deliver({ type: 'SNAPSHOT', room: 'r1', snapshot: { seats: {}, decks: {} } });
-    assert.ok(readyButton.classList.contains('btn-gold'), 'still pending before the deal');
-
-    ws.deliver({
-      type: 'SNAPSHOT',
-      room: 'r1',
-      snapshot: { seats: {}, decks: { 'P1:dynasty': { count: 39, top: null } } },
-    });
-    assert.ok(!readyButton.classList.contains('btn-gold'), 'cleared once the table is dealt');
-  });
-
-  it('lights New game gold on click and clears it when the table resets to pre-game', async () => {
-    const ws = await joinedRoom();
     const newGameButton = document.getElementById('newGameButton');
-    // A dealt table: New game stays pending until the reset clears the table.
-    ws.deliver({
+    const snapshot = (dealt, ada) => ({
       type: 'SNAPSHOT',
       room: 'r1',
-      snapshot: { seats: {}, decks: { 'P1:dynasty': { count: 39, top: null } } },
+      snapshot: {
+        seq: 4,
+        your_seat: 'P1',
+        dealt,
+        seats: {
+          P1: { name: 'Ada', connected: true, deck: 'Crab', ...ada },
+          P2: { name: 'Kenji', connected: true },
+        },
+        decks: {},
+        zones: {},
+        battlefield: [],
+      },
     });
-    newGameButton._emit('click', {});
-    assert.ok(newGameButton.classList.contains('btn-gold'), 'gold while the reset is pending');
 
-    ws.deliver({ type: 'SNAPSHOT', room: 'r1', snapshot: { seats: {}, decks: {} } });
-    assert.ok(!newGameButton.classList.contains('btn-gold'), 'cleared once the table is empty');
+    ws.deliver(snapshot(false, { ready: true }));
+    assert.deepEqual([readyButton.hidden, newGameButton.hidden], [false, true]);
+    readyButton._emit('click', {});
+    assert.deepEqual(ws.sent.findLast((m) => m.type === 'READY').ready, { ready: false, seq: 4 });
+
+    ws.deliver(snapshot(true, {}));
+    assert.deepEqual([readyButton.hidden, newGameButton.hidden], [true, false]);
+    newGameButton._emit('click', {});
+    assert.deepEqual(ws.sent.find((m) => m.type === 'RESET'), { type: 'RESET', room: 'r1' });
   });
 
   it('sends LOAD_DECK with the chosen file contents', async () => {
