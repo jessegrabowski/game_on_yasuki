@@ -105,9 +105,9 @@ def test_anonymous_cannot_save(client):
 
 def test_anonymous_can_read_public_and_unlisted_decks_but_not_private(client, accounts_conn):
     _login(client, accounts_conn)
-    public_slug = _save(client, visibility="public").json()["deck"]["slug"]
-    unlisted_slug = _save(client, visibility="unlisted").json()["deck"]["slug"]
-    private_slug = _save(client, visibility="private").json()["deck"]["slug"]
+    public_slug = _save(client, name="Public", visibility="public").json()["deck"]["slug"]
+    unlisted_slug = _save(client, name="Unlisted", visibility="unlisted").json()["deck"]["slug"]
+    private_slug = _save(client, name="Private", visibility="private").json()["deck"]["slug"]
 
     client.cookies.clear()
     assert client.get(f"/api/decks/{public_slug}").status_code == 200
@@ -164,7 +164,30 @@ def test_save_enforces_the_per_user_deck_limit(client, accounts_conn, monkeypatc
     monkeypatch.setattr(saved_decks, "MAX_DECKS_PER_USER", 1)
     _login(client, accounts_conn)
     assert _save(client).status_code == 201
-    assert _save(client).status_code == 422
+    assert _save(client, name="Second").status_code == 422
+    assert _save(client).status_code == 200
+
+
+def test_saving_under_an_existing_name_overwrites_that_deck(client, accounts_conn):
+    _login(client, accounts_conn)
+    slug = _save(client).json()["deck"]["slug"]
+
+    resp = _save(client, yaml="Pre-Game:\n  - Kyuden Hida\nFate:\n  - 3x Ambush\n")
+    assert resp.status_code == 200
+    assert resp.json()["deck"]["slug"] == slug
+    assert [d["slug"] for d in client.get("/api/me/decks").json()["decks"]] == [slug]
+    cards = client.get(f"/api/decks/{slug}").json()["cards"]
+    assert {(c["card_id"], c["quantity"]) for c in cards} == {("kyuden_hida", 1), ("ambush", 3)}
+
+
+def test_a_name_match_never_reaches_another_users_deck(client, accounts_conn):
+    _login(client, accounts_conn, sub="owner", name="Ada")
+    owner_slug = _save(client).json()["deck"]["slug"]
+
+    _login(client, accounts_conn, sub="other", name="Kenji")
+    resp = _save(client)
+    assert resp.status_code == 201
+    assert resp.json()["deck"]["slug"] != owner_slug
 
 
 def test_delete_removes_a_deck_from_listing_and_sharing(client, accounts_conn):

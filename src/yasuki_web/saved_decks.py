@@ -2,7 +2,7 @@ import asyncio
 import logging
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from fastapi import Path as PathParam
 from pydantic import BaseModel, Field
 
@@ -73,20 +73,27 @@ def _resolve_deck(yaml_text: str) -> tuple[list[DeckCard], DeckSummary]:
     return cards, summary
 
 
-def _persist_deck(owner_id: int, body: SaveDeckRequest, cards, summary) -> dict:
-    with get_accounts_connection() as conn:
+def _persist_deck(owner_id: int, body: SaveDeckRequest, cards, summary) -> tuple[dict, bool]:
+    """Store a deck, overwriting the owner's deck of the same name if there is one.
+
+    Returns the deck row and whether it was newly created. The per-user cap applies only to a new
+    deck, so a user at the cap can still update what they have.
+    """
+    fields = {
+        "cards": cards,
+        "summary": summary,
+        "format": body.format,
+        "description": body.description,
+        "visibility": body.visibility,
+    }
+    with get_accounts_connection() as conn, conn.transaction():
+        deck_repo.lock_owner_decks(conn, owner_id)
+        existing = deck_repo.find_deck_by_name(conn, owner_id, body.name)
+        if existing is not None:
+            return deck_repo.replace_deck(conn, existing["id"], **fields), False
         if deck_repo.count_active_decks(conn, owner_id) >= MAX_DECKS_PER_USER:
             raise DeckLimitError(f"At the {MAX_DECKS_PER_USER}-deck limit")
-        return deck_repo.save_deck(
-            conn,
-            owner_id,
-            name=body.name,
-            cards=cards,
-            summary=summary,
-            format=body.format,
-            description=body.description,
-            visibility=body.visibility,
-        )
+        return deck_repo.save_deck(conn, owner_id, name=body.name, **fields), True
 
 
 def _public_deck(deck: dict) -> dict:
@@ -121,18 +128,27 @@ def _card_json(card: DeckCard) -> dict:
 @router.post("/me/decks", status_code=201)
 @limiter.limit("20/minute")
 async def save_my_deck(
-    request: Request, body: SaveDeckRequest, user: dict = Depends(require_approved)
+    request: Request,
+    response: Response,
+    body: SaveDeckRequest,
+    user: dict = Depends(require_approved),
 ):
-    """Validate and store a deck for the signed-in user, returning its summary."""
+    """Validate and store a deck for the signed-in user, returning its summary.
+
+    Saving under a name the user already has overwrites that deck in place and keeps its slug, so
+    shared links follow the latest version. A new deck answers 201, an overwrite 200.
+    """
     try:
         cards, summary = await asyncio.to_thread(_resolve_deck, body.yaml)
-        deck = await asyncio.to_thread(_persist_deck, user["id"], body, cards, summary)
+        deck, created = await asyncio.to_thread(_persist_deck, user["id"], body, cards, summary)
     except UnknownCardError as unknown:
         raise HTTPException(
             status_code=400, detail={"error": "unknown_cards", "cards": unknown.unknown}
         )
     except DeckLimitError as limit:
         raise HTTPException(status_code=422, detail=str(limit))
+    if not created:
+        response.status_code = 200
     return {"deck": _public_deck(deck)}
 
 
