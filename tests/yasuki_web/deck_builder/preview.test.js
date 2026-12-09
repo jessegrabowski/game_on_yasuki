@@ -13,6 +13,7 @@ import {
   getCurrentSetName,
   getCurrentFaces,
   showPreview,
+  previewLoaded,
 } from '../../../src/yasuki_web/static/deck_builder/js/preview.js';
 
 const PRINTS = [
@@ -72,6 +73,15 @@ describe('preview state', () => {
 
     assert.equal(getCurrentPrintId(), null);
     assert.equal(getCurrentSetName(), '');
+  });
+
+  it('settles on the preferred print once the pending load resolves', async () => {
+    mockFetchPrints(PRINTS);
+    showPreview(CARD, 30, '/api');
+
+    assert.equal(getCurrentPrintId(), null);
+    await previewLoaded();
+    assert.equal(getCurrentPrintId(), 30);
   });
 
   it('handles fetch failure gracefully', async () => {

@@ -1,4 +1,4 @@
-import { $, debounce, scrollToSelected, deckSide, lookupKey, stripUnique } from './helpers.js';
+import { $, debounce, scrollToSelected, lookupKey, stripUnique } from './helpers.js';
 import { fetchJSON } from './api.js';
 import {
   addCard,
@@ -21,18 +21,17 @@ import {
 import { buildCompositeDataURL, customPrintId, loadArtLayout } from './art.js';
 import { openBorrowArt } from './borrow-art.js';
 import { printDeck } from './print.js';
+import { addSelectedToDeck } from './deck-actions.js';
 import {
   initCardList,
   renderCardList,
   updateResults,
   setFetching,
   isFetching,
-  getSelectedCard,
   setSelectedCard,
-  selectCard,
-  getAllResults,
   recordPrintChoice,
   getPrintChoice,
+  navigateCardList,
 } from './card-list.js';
 import {
   initDeckList,
@@ -46,9 +45,6 @@ import {
   showPreview,
   showCustomPreview,
   addCustomPrintToCycle,
-  getCurrentPrint,
-  getCurrentPrintId,
-  getCurrentSetName,
 } from './preview.js';
 
 const API = '/api';
@@ -374,22 +370,9 @@ function persistDeck() {
   else clearDeckSnapshot();
 }
 
-function doAddSelectedToDeck() {
-  const card = getSelectedCard();
-  if (!card) return;
-  const side = deckSide(card);
-  const active = getCurrentPrint();
-  if (active?.isCustom) {
-    addCustomPrint(side, card, active.print_id, {
-      set_name: active.set_name || '',
-      isCustom: true,
-      art: active.art,
-      recipe: active.recipe,
-      dataUrl: active.dataUrl,
-    });
-  } else {
-    addCard(card.card_id, side, card, getCurrentPrintId() || 0, getCurrentSetName());
-  }
+async function doAddSelectedToDeck() {
+  const added = await addSelectedToDeck();
+  if (!added) return;
   renderDeckLists();
   persistDeck();
 }
@@ -634,18 +617,6 @@ document.addEventListener('keydown', (e) => {
     navigateDeckList(focusedList, dir);
   }
 });
-
-function navigateCardList(dir) {
-  const results = getAllResults();
-  if (results.length === 0) return;
-  const sel = getSelectedCard();
-  let idx = sel ? results.findIndex((c) => c.card_id === sel.card_id) : -1;
-  idx += dir;
-  if (idx < 0) idx = 0;
-  if (idx >= results.length) idx = results.length - 1;
-  selectCard(results[idx]);
-  scrollToSelected('cardList', '.card-list-item.selected');
-}
 
 const DECK_LIST_SIDES = { dynastyList: 'DYNASTY', fateList: 'FATE', preGameList: 'PRE_GAME' };
 

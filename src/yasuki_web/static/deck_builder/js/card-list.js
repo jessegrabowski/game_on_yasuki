@@ -1,4 +1,4 @@
-import { $, displayName, deckSide, primaryDeck } from './helpers.js';
+import { $, displayName, deckSide, primaryDeck, scrollToSelected } from './helpers.js';
 
 let allResults = [];
 let hasMore = false;
@@ -119,4 +119,16 @@ export function selectCard(card) {
     .forEach((el) => el.classList.remove('selected'));
 
   if (!sameCard) _onSelect(card);
+}
+
+export function navigateCardList(dir) {
+  const results = getAllResults();
+  if (results.length === 0) return;
+  const sel = getSelectedCard();
+  let idx = sel ? results.findIndex((c) => c.card_id === sel.card_id) : -1;
+  idx += dir;
+  if (idx < 0) idx = 0;
+  if (idx >= results.length) idx = results.length - 1;
+  selectCard(results[idx]);
+  scrollToSelected('cardList', '.card-list-item.selected');
 }
