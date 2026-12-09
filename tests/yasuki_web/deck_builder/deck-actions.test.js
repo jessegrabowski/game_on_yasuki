@@ -9,7 +9,13 @@ globalThis.fetch = fetchMock;
 
 import { addSelectedToDeck } from '../../../src/yasuki_web/static/deck_builder/js/deck-actions.js';
 import { clearDeck, getDeck } from '../../../src/yasuki_web/static/deck_builder/js/deck-state.js';
-import { setSelectedCard } from '../../../src/yasuki_web/static/deck_builder/js/card-list.js';
+import {
+  initCardList,
+  updateResults,
+  setSelectedCard,
+  selectCard,
+  navigateCardList,
+} from '../../../src/yasuki_web/static/deck_builder/js/card-list.js';
 import {
   initPreview,
   showPreview,
@@ -32,6 +38,7 @@ beforeEach(() => {
   resetDOM();
   initPreview('/images');
   clearDeck();
+  updateResults([], false, false);
   setSelectedCard(null);
   mockFetchPrints(PRINTS);
 });
@@ -44,6 +51,24 @@ describe('addSelectedToDeck', () => {
     assert.equal(await addSelectedToDeck(), true);
     assert.deepEqual(getDeck().DYNASTY.kisada.prints, {
       30: { qty: 1, set_name: 'Twenty Festivals' },
+    });
+  });
+
+  it("adds the next card's preferred print when space follows an arrow press mid-load", async () => {
+    const first = makeCard({ card_id: 'yakamo', decks: ['Dynasty'] });
+    const next = { ...CARD, default_print_id: 30 };
+    initCardList({
+      onSelect: (card) => showPreview(card, card.default_print_id ?? null, '/api'),
+      onLoadMore: () => {},
+    });
+    updateResults([first, next], false, false);
+    selectCard(first);
+
+    navigateCardList(1);
+
+    assert.equal(await addSelectedToDeck(), true);
+    assert.deepEqual(getDeck().DYNASTY, {
+      kisada: { card: next, prints: { 30: { qty: 1, set_name: 'Twenty Festivals' } } },
     });
   });
 
