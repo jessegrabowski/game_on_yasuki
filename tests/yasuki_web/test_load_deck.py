@@ -137,6 +137,7 @@ def test_a_player_taking_a_vacated_seat_inherits_neither_deck_nor_ready(room):
 
 def test_a_deck_survives_its_player_reconnecting_before_the_deal(room):
     ada = _seat(room, "Ada")
+    _seat(room, "Mei")  # an unready opponent, so Ada's ready does not deal
     asyncio.run(room.handle_load_deck(ada, DECK_YAML))
     asyncio.run(room.remove_player(ada))
 
