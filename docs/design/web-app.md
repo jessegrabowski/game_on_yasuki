@@ -37,6 +37,11 @@ management, and configuration are plain REST. Live gameplay runs over the WebSoc
 | `GET` | `/` | API info and version |
 | `GET` | `/health` | Health check |
 | `GET` | `/api/config` | Client configuration (image base URL) |
+| `GET` | `/rules` | Index of the committed rulebooks |
+| `GET` | `/rules/{name}` | The latest version of a rulebook as one page, each section anchored by its source id (`#ii-2-1`) |
+| `GET` | `/rules/{name}/{version}` | One committed version of a rulebook; a section another version numbers or words differently can be shown beside that version. The images the rulebook prints in its text, written `:favor:` in the committed YAML, are drawn from `/images/rulebook_icons/`. The YAML marks bold and italic with Markdown's `**` and `*`, and opens a list item with `- ` or its printed number, two spaces in per level of nesting |
+| `GET` | `/rules/{name}/{version}/changes` | The sections that version added, removed, renumbered or reworded, with word diffs; 404 for the first version |
+| `GET` | `/rules/{name}/{version}/edition-changes` | That version's chapter of changes from the previous edition, kept off the rulebook page; 404 for a book without one |
 
 ## WebSocket protocol
 
