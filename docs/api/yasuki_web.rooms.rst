@@ -9,6 +9,7 @@ yasuki_web.rooms
 
     CreateRoomRequest
     JoinRoomRequest
+    RoomState
 
 .. rubric:: Functions
 
@@ -19,6 +20,7 @@ yasuki_web.rooms
     get_room
     get_room_players
     list_rooms
+    new_room
     public_room
 
 .. automodule:: yasuki_web.rooms

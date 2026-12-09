@@ -54,7 +54,7 @@ class BattlefieldCardView:
 @dataclass(frozen=True, slots=True)
 class ViewSnapshot:
     seq: int
-    viewer: PlayerId
+    viewer: PlayerId | None
     seats: dict[PlayerId, SeatView]
     zones: dict[ZoneKey, ZoneView]
     decks: dict[DeckKey, DeckView]
@@ -105,13 +105,13 @@ def _opponent(seat: PlayerId) -> PlayerId:
     return PlayerId.P2 if seat is PlayerId.P1 else PlayerId.P1
 
 
-def _shown_to(card: L5RCard, viewer: PlayerId) -> bool:
-    """Whether ``card`` is shown to ``viewer`` as the owner's opponent: the disclosure a
-    face-down card's owner makes to the other seat without turning the card face up."""
-    return card.shown and viewer == _opponent(card.owner)
+def _shown_to(card: L5RCard, viewer: PlayerId | None) -> bool:
+    """Whether ``card`` is shown to ``viewer``: a disclosure its owner makes without turning it face
+    up, which reaches the other seat and any viewer holding no seat."""
+    return card.shown and (viewer is None or viewer == _opponent(card.owner))
 
 
-def _default_visible(card: L5RCard, viewer: PlayerId, role: ZoneRole | None) -> bool:
+def _default_visible(card: L5RCard, viewer: PlayerId | None, role: ZoneRole | None) -> bool:
     """The baseline visibility before any show/peek disclosure: public discard/banish to all, the
     hand to its owner, and a face-up card on the battlefield (``role`` None) or in a province."""
     if role in _PUBLIC_ROLES:
@@ -121,14 +121,13 @@ def _default_visible(card: L5RCard, viewer: PlayerId, role: ZoneRole | None) -> 
     return card.face_up
 
 
-def _zone_card_visible(card: L5RCard, viewer: PlayerId, role: ZoneRole | None) -> bool:
+def _zone_card_visible(card: L5RCard, viewer: PlayerId | None, role: ZoneRole | None) -> bool:
     """Whether ``viewer`` may identify ``card`` sitting in ``role`` (None for the battlefield): by
-    the baseline rule, because the owner shows it to this opponent, or because this viewer is
-    peeking it."""
+    the baseline rule, because its owner shows it, or because this viewer is peeking it."""
     return _default_visible(card, viewer, role) or _shown_to(card, viewer) or viewer in card.peekers
 
 
-def _peeked_only(card: L5RCard, viewer: PlayerId, role: ZoneRole | None) -> bool:
+def _peeked_only(card: L5RCard, viewer: PlayerId | None, role: ZoneRole | None) -> bool:
     """Whether ``viewer`` sees ``card`` solely through their own peek. Visible, but neither by the
     baseline rule nor through a show. These are the ids the snapshot flags for the peek cue."""
     return (
@@ -159,7 +158,7 @@ def _project(card: L5RCard, visible: bool) -> CardView:
     return card if visible else _hide(card)
 
 
-def redact(state: TableState, viewer: PlayerId) -> ViewSnapshot:
+def redact(state: TableState, viewer: PlayerId | None) -> ViewSnapshot:
     """Project the authoritative table into the per-viewer view, replacing every card the viewer is
     not entitled to identify with a :class:`~.HiddenCard` stub.
 
@@ -167,8 +166,9 @@ def redact(state: TableState, viewer: PlayerId) -> ViewSnapshot:
 
     - hand: the owner sees it. Others see a back unless the owner has ``shown`` it (then public).
     - battlefield and provinces: a card is shown only when ``face_up``. A face-down card is a back
-      to everyone, its owner included, unless the owner has ``shown`` it to the other seat.
-    - discards and banishes: public to both seats.
+      to everyone, its owner included, unless the owner has ``shown`` it. A shown face-down card
+      is visible to the other seat and to a viewer holding no seat, never to its owner.
+    - discards and banishes: public to every viewer.
     - decks: count only, plus the top card when it has been flipped ``face_up``.
 
     A peeker sees any card it is peeking, whoever owns it. The returned snapshot records those ids
@@ -181,8 +181,9 @@ def redact(state: TableState, viewer: PlayerId) -> ViewSnapshot:
     ----------
     state : TableState
         The authoritative table.
-    viewer : PlayerId
-        The seat the snapshot is built for.
+    viewer : PlayerId or None
+        The seat the snapshot is built for, or None for a viewer holding no seat, who sees only
+        what is public: no hand, no peek, and every shown card.
     """
     seats = {
         seat: SeatView(info.name, info.honor, info.ready, info.connected, info.avatar)

@@ -90,23 +90,41 @@ def test_hand_visibility_ignores_face_up():
     assert _hidden(_view_in_zone(ZoneRole.HAND, card, P2))
 
 
-@pytest.mark.parametrize("viewer", [P1, P2])
+@pytest.mark.parametrize("viewer", [P1, P2, None])
 def test_face_down_battlefield_is_a_back_to_everyone(viewer):
     card = _card("d1", side=Side.DYNASTY, owner=P1, face_up=False)
     assert _hidden(_view_on_battlefield(card, viewer))
 
 
-@pytest.mark.parametrize("viewer", [P1, P2])
+@pytest.mark.parametrize("viewer", [P1, P2, None])
 def test_face_up_battlefield_is_visible_to_everyone(viewer):
     card = _card("d1", side=Side.DYNASTY, owner=P1, face_up=True)
     assert not _hidden(_view_on_battlefield(card, viewer))
 
 
-def test_shown_face_down_battlefield_is_visible_to_opponent_only():
-    # A face-down card the owner shows: the opponent gains sight, the owner still sees a back.
+def test_shown_face_down_battlefield_is_visible_to_all_but_its_owner():
+    # A face-down card the owner shows: the opponent and observers gain sight, the owner still
+    # sees a back.
     card = _card("d1", side=Side.DYNASTY, owner=P1, face_up=False, shown=True)
     assert _hidden(_view_on_battlefield(card, P1))
     assert not _hidden(_view_on_battlefield(card, P2))
+    assert not _hidden(_view_on_battlefield(card, None))
+
+
+def test_a_seatless_viewer_sees_no_hand_until_it_is_shown():
+    assert _hidden(_view_in_zone(ZoneRole.HAND, _card("f1", owner=P1, face_up=True), None))
+    assert not _hidden(_view_in_zone(ZoneRole.HAND, _card("f2", owner=P1, shown=True), None))
+
+
+def test_a_seatless_viewer_sees_no_peeked_card():
+    card = _card("d1", side=Side.DYNASTY, owner=P1, face_up=False, peekers=frozenset({P1, P2}))
+    table = TableState.empty_two_seat()
+    table.battlefield.cards.append(card)
+    table.cards_by_id[card.id] = card
+
+    snapshot = redact(table, None)
+    assert _hidden(snapshot.battlefield[0].card)
+    assert snapshot.peeked_ids == frozenset()
 
 
 def test_peeked_card_is_visible_to_the_peeker_only():
@@ -138,19 +156,19 @@ def test_a_card_seen_by_default_is_not_flagged_peeked():
     assert redact(table, P1).peeked_ids == frozenset()
 
 
-@pytest.mark.parametrize("viewer", [P1, P2])
+@pytest.mark.parametrize("viewer", [P1, P2, None])
 def test_face_down_province_is_a_back_to_everyone_including_owner(viewer):
     card = _card("d1", side=Side.DYNASTY, owner=P1, face_up=False)
     assert _hidden(_view_in_zone(ZoneRole.PROVINCE, card, viewer))
 
 
-@pytest.mark.parametrize("viewer", [P1, P2])
+@pytest.mark.parametrize("viewer", [P1, P2, None])
 def test_face_up_province_is_visible_to_everyone(viewer):
     card = _card("d1", side=Side.DYNASTY, owner=P1, face_up=True)
     assert not _hidden(_view_in_zone(ZoneRole.PROVINCE, card, viewer))
 
 
-@pytest.mark.parametrize("viewer", [P1, P2])
+@pytest.mark.parametrize("viewer", [P1, P2, None])
 def test_a_face_down_focused_card_is_a_back_to_a_viewer_not_peeking_it(viewer):
     # The focusing area grants no visibility of its own: every read of a focused card is a peek.
     card = _card("f1", owner=P1, face_up=False)
@@ -176,7 +194,7 @@ def test_a_card_focused_from_hand_is_flagged_as_its_owners_peek():
     assert redact(table, P2).peeked_ids == frozenset()
 
 
-@pytest.mark.parametrize("viewer", [P1, P2])
+@pytest.mark.parametrize("viewer", [P1, P2, None])
 def test_a_revealed_focused_card_is_visible_to_everyone(viewer):
     # What a strike leaves behind: face up, and no longer a private read.
     card = _card("f1", owner=P1, face_up=True)
@@ -186,7 +204,7 @@ def test_a_revealed_focused_card_is_visible_to_everyone(viewer):
 @pytest.mark.parametrize(
     "role", [ZoneRole.FATE_DISCARD, ZoneRole.DYNASTY_DISCARD, ZoneRole.FATE_BANISH]
 )
-@pytest.mark.parametrize("viewer", [P1, P2])
+@pytest.mark.parametrize("viewer", [P1, P2, None])
 def test_discards_and_banishes_are_public_even_face_down(role, viewer):
     side = Side.DYNASTY if role is ZoneRole.DYNASTY_DISCARD else Side.FATE
     card = _card("c1", side=side, owner=P1, face_up=False)
@@ -293,8 +311,8 @@ def _expected_visible(card, viewer, location):
         default = card.owner == viewer
     else:
         default = card.face_up
-    shown_to_opponent = card.shown and viewer == _opponent(card.owner)
-    return default or shown_to_opponent or viewer in card.peekers
+    shown_to_viewer = card.shown and (viewer is None or viewer == _opponent(card.owner))
+    return default or shown_to_viewer or viewer in card.peekers
 
 
 def _assert_projection(view, original, expected):
@@ -310,7 +328,7 @@ def test_no_identity_leaks_across_random_tables():
     rng = random.Random(20260624)
     for _ in range(400):
         table, originals, placements = _random_table(rng)
-        for viewer in (P1, P2):
+        for viewer in (P1, P2, None):
             snap = redact(table, viewer)
 
             for key, zone_view in snap.zones.items():
@@ -333,6 +351,21 @@ def test_no_identity_leaks_across_random_tables():
                 if deck_view.top is not None:
                     # only an exposed top is ever a full card, and only when flipped face up
                     assert deck_view.top.face_up
+
+
+def _identified_ids(snapshot):
+    views = [view for zone in snapshot.zones.values() for view in zone.cards]
+    views += [entry.card for entry in snapshot.battlefield]
+    return {view.id for view in views if isinstance(view, L5RCard)}
+
+
+def test_a_seatless_viewer_identifies_only_what_both_seats_or_a_show_disclose():
+    rng = random.Random(20261207)
+    for _ in range(400):
+        table, originals, _ = _random_table(rng)
+        seen_by_both = _identified_ids(redact(table, P1)) & _identified_ids(redact(table, P2))
+        shown = {card_id for card_id, card in originals.items() if card.shown}
+        assert _identified_ids(redact(table, None)) <= seen_by_both | shown
 
 
 def test_both_seats_see_the_same_locations():

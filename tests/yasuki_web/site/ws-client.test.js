@@ -73,8 +73,26 @@ describe('connectRoom', () => {
     assert.deepEqual(JSON.parse(latest().sent[0]), {
       type: 'JOIN',
       room: 'room1',
-      join: { name: 'Ada' },
+      join: { name: 'Ada', observe: false },
     });
+  });
+
+  it('asks to observe in the JOIN frame when connecting as an observer', () => {
+    connectRoom('room1', 'Ada', { observe: true });
+    latest().acceptConnection();
+    assert.equal(JSON.parse(latest().sent[0]).join.observe, true);
+  });
+
+  it('rejoins in the role last set after a live connection drops', (t) => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const client = connectRoom('room1', 'Ada');
+    latest().acceptConnection();
+    client.setObserve(true);
+
+    latest().drop();
+    t.mock.timers.tick(RECONNECT_DELAY_MS);
+    latest().acceptConnection();
+    assert.equal(JSON.parse(latest().sent[0]).join.observe, true);
   });
 
   it('dispatches an inbound message as an event named by its type', () => {
@@ -164,16 +182,16 @@ describe('connectRoom', () => {
     }
   });
 
-  it('does not reconnect after a policy close', () => {
+  it('does not reconnect after a policy close, and reports its code', () => {
     const client = connectRoom('room1', 'Ada');
-    let disconnected = false;
-    client.events.addEventListener('disconnected', () => {
-      disconnected = true;
+    let closeCode = null;
+    client.events.addEventListener('disconnected', (e) => {
+      closeCode = e.detail.code;
     });
     latest().acceptConnection();
     latest().drop(1008); // rate limit
     assert.equal(FakeWebSocket.instances.length, 1, 'no reconnect on a policy close');
-    assert.equal(disconnected, true);
+    assert.equal(closeCode, 1008);
   });
 
   it('does not reconnect after the caller closes', () => {

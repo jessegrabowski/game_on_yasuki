@@ -25,9 +25,9 @@ management, and configuration are plain REST. Live gameplay runs over the WebSoc
 | Method | Path | Description |
 |--------|------|-------------|
 | `POST` | `/api/rooms` | Create a new game room |
-| `GET` | `/api/rooms` | List available (waiting, not full) rooms |
+| `GET` | `/api/rooms` | List every room with its state and `open_seats`, each marked `you_host` for the rooms you host and `you_seated` where a seat is yours |
 | `GET` | `/api/rooms/{room_id}` | Get room details |
-| `DELETE` | `/api/rooms/{room_id}?token=...` | Delete a room (requires delete token) |
+| `DELETE` | `/api/rooms/{room_id}` | Delete a room and close its connections (current host only) |
 | `GET` | `/api/rooms/{room_id}/players` | List players in a room |
 
 ### Other
@@ -44,12 +44,42 @@ Connect to `WS /ws/{room_id}` for real-time game communication.
 
 ### Flow
 
-1. Client creates a room via `POST /api/rooms` (receives `room_id` and `delete_token`)
+1. Client creates a room via `POST /api/rooms` (receives `room_id`)
 2. Client connects to `/ws/{room_id}`
 3. Client sends a `JOIN` message with player name
 4. Server responds with `HELLO` containing room info
 5. Clients exchange `ACTION` messages
 6. Server broadcasts `STATE` updates to all players
+
+A player who disconnects or leaves their own seat after the deal keeps it, held for them alone until
+a new game clears the table, and the table stands. A player watching while their seat is held takes
+it back from the Players dialog. A joiner whose `JOIN` does not set `observe` takes the seat held
+for them, or a free seat if the game is not yet dealt. Anyone else observes: their `HELLO` and
+snapshots carry no `your_seat`, they receive the public view (no hand, no peek, every shown card),
+they may chat, and every change they send to the table is refused. Seating belongs to the account,
+so every tab an account opens takes the role it already has, and a socket joins once.
+
+Every change in who is present broadcasts a `MEMBERS` roster, which names each member by an id
+minted per room, and the page's Players dialog lists it for every member. A `MODERATE` names one of
+those ids. Any member may `UNSEAT` themself and `SEAT` themself back into a seat held for them, and
+the host and any admin may also `SEAT` and `UNSEAT` other members and `KICK` them, which releases
+their seat, closes their connections with `4030` and bars them from returning. No one may kick an
+admin, only an admin may unseat one, and the roster marks admins so that no page offers to mute one.
+An admin who kicks the host becomes the host. Muting is the client's alone: each `CHAT` carries its
+sender's member id, and a page hides the lines of the members its viewer has muted. Any other change
+in who sits after the deal clears the table for a new game, and a new game releases every held seat,
+so a lone player who starts one frees the seat held for their absent opponent. A page that drops and
+reconnects rejoins in the role its member last had, so a player who left their seat comes back
+watching. When the host's last connection closes, seated or observing, and the host has not returned
+within `HOST_HANDOFF_S` seconds, the role passes to the seated player with the oldest open
+connection. The server handles one message per room at a time, so a change that waits on the
+database never interleaves with another. A connection that takes longer than `SEND_TIMEOUT_S` to
+accept a message is dropped. When that message answered one the connection sent, the server also
+closes it with `4408`. A room with no connection for `ROOM_TTL` is deleted, seats held in it
+included. Each open connection re-checks its session every `SESSION_RECHECK_S` seconds, so a logout,
+expiry, ban or account deletion ends its play with `4401` within that interval. A re-check the
+accounts database cannot answer ends the connection the same way. The host alone may delete the
+room, which closes every connection to it with `4410`.
 
 ### Client to server messages
 
@@ -59,7 +89,8 @@ Connect to `WS /ws/{room_id}` for real-time game communication.
   "type": "JOIN",
   "room": "room-id",
   "join": {
-    "name": "PlayerName"
+    "name": "PlayerName",
+    "observe": false
   }
 }
 ```
@@ -72,6 +103,18 @@ Connect to `WS /ws/{room_id}` for real-time game communication.
   "action": {
     "kind": "PLAY_CARD",
     "card": "card-id"
+  }
+}
+```
+
+**Moderate (`SEAT` or `UNSEAT` of yourself, or any action by the host or an admin):**
+```json
+{
+  "type": "MODERATE",
+  "room": "room-id",
+  "moderate": {
+    "action": "KICK",
+    "member": "m2"
   }
 }
 ```
@@ -91,8 +134,25 @@ Connect to `WS /ws/{room_id}` for real-time game communication.
   "type": "HELLO",
   "room": "room-id",
   "you": "PlayerName",
+  "your_seat": "P1",
+  "your_member": "m1",
   "players": ["Player1", "Player2"],
   "seq": 0
+}
+```
+
+**Members (on every change in who is present):**
+```json
+{
+  "type": "MEMBERS",
+  "room": "room-id",
+  "host": "m1",
+  "open_seats": 0,
+  "members": [
+    {"id": "m1", "name": "Player1", "seated": true, "held": false, "admin": false},
+    {"id": "m2", "name": "Player2", "seated": false, "held": true, "admin": false},
+    {"id": "m3", "name": "Watcher", "seated": false, "held": false, "admin": true}
+  ]
 }
 ```
 
@@ -124,9 +184,13 @@ Connect to `WS /ws/{room_id}` for real-time game communication.
 | Code | Meaning |
 |------|---------|
 | `1009` | Message too large (>4 KB) |
-| `4003` | Room full |
+| `4003` | Room full: no seat for the joiner and no room for another observer |
 | `4004` | Room not found |
 | `4029` | Too many connections from this IP |
+| `4030` | Removed by the host |
+| `4401` | Not signed in, or the session the socket was opened with has ended |
+| `4408` | The connection stopped reading and fell behind the room |
+| `4410` | The host closed the room |
 
 ### Action kinds
 

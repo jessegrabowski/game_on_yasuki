@@ -16,6 +16,7 @@ from conftest import (
     create_room,
     send,
     send_intent,
+    wait_for,
 )
 
 pytestmark = pytest.mark.skipif(
@@ -50,7 +51,8 @@ def test_create_token_from_a_revealed_province_card(new_player):
     # Reveal it: a face-up province card carries its `creates` list and offers the "Create" menu
     # item.
     send_intent(page, room_id, {"op": "FLIP", "card_ids": [card_id]})
-    page.wait_for_function(
+    wait_for(
+        page,
         """(id) => {
             const el = document.querySelector(`[data-card-id="${id}"].zone-card`);
             return !!el && el.dataset.name === 'Weapon Artist' && el.dataset.faceUp === '1'

@@ -111,7 +111,7 @@ def new_player(browser, live_server):
         page.goto(f"/auth/dev-login?as=player{len(contexts)}")
         # The lobby gates create/join on the identity from /api/me; the nav pill renders
         # .account-name once that resolves, so wait for it before acting.
-        page.wait_for_function("document.querySelector('.account-name')?.textContent")
+        wait_for(page, "document.querySelector('.account-name')?.textContent")
         return page
 
     yield _open
@@ -162,6 +162,24 @@ def join_room(page, room_id):
     page.fill("#joinRoomId", room_id)
     page.click("#joinForm button[type=submit]")
     page.wait_for_selector("#roomView:not([hidden])")
+
+
+def wait_for(page, predicate, arg=None, timeout=30000):
+    """Poll ``predicate``, a JS expression or function source, in ``page`` until it is truthy.
+
+    Polls through ``page.evaluate`` because ``page.wait_for_function`` re-runs a predicate that was
+    not already true with eval, which the play page's Content Security Policy forbids.
+
+    Raises
+    ------
+    TimeoutError
+        If the predicate is still falsy after ``timeout`` milliseconds.
+    """
+    deadline = time.monotonic() + timeout / 1000
+    while not page.evaluate(predicate, arg):
+        if time.monotonic() > deadline:
+            raise TimeoutError(f"Timed out after {timeout} ms waiting for: {predicate}")
+        page.wait_for_timeout(50)
 
 
 def send(page, message):

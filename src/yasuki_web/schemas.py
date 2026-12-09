@@ -13,6 +13,7 @@ SEED_SPACE = 2**31
 
 class JoinRequest(BaseModel):
     name: str = Field(min_length=1, max_length=50)
+    observe: bool = False
 
 
 class ChatRequest(BaseModel):
@@ -31,6 +32,13 @@ class LoadDeckRequest(BaseModel):
     yaml: str = Field(min_length=1, max_length=16384)
     # Source filename the client loaded from, a fallback deck label when the YAML carries no name.
     filename: str | None = Field(None, max_length=200)
+
+
+class ModerateRequest(BaseModel):
+    """A seating action on one room member, named by the member id the `MEMBERS` roster gives."""
+
+    action: Literal["SEAT", "UNSEAT", "KICK"]
+    member: str = Field(max_length=16)
 
 
 class CardMove(BaseModel):
@@ -122,13 +130,16 @@ def intent_from_envelope(envelope: IntentEnvelope, rng: Generator) -> Intent:
 
 
 class ClientMessage(BaseModel):
-    type: Literal["JOIN", "INTENT", "CHAT", "LOAD_DECK", "READY", "RESET", "TAKE_FAVOR", "PING"]
+    type: Literal[
+        "JOIN", "INTENT", "CHAT", "LOAD_DECK", "READY", "RESET", "TAKE_FAVOR", "MODERATE", "PING"
+    ]
     room: str = Field(max_length=64)
     join: JoinRequest | None = None
     intent: IntentEnvelope | None = None
     chat: ChatRequest | None = None
     load_deck: LoadDeckRequest | None = None
     ready: ReadyRequest | None = None
+    moderate: ModerateRequest | None = None
     since_seq: int | None = None
 
 
@@ -137,8 +148,29 @@ class ServerHello(BaseModel):
     room: str
     you: str
     your_seat: str | None = None
+    your_member: str
     players: list[str]
     seq: int
+
+
+class RoomMember(BaseModel):
+    id: str
+    name: str
+    seated: bool
+    # A seat kept mid-game for a member not playing it, gone or watching, until a new game.
+    held: bool
+    # An admin holds the host's tools, and no one may kick or mute them.
+    admin: bool
+
+
+class ServerMembers(BaseModel):
+    """Everyone in the room: each seat's player, playing or held, then each observer."""
+
+    type: Literal["MEMBERS"] = "MEMBERS"
+    room: str
+    host: str | None
+    open_seats: int
+    members: list[RoomMember]
 
 
 class ServerSnapshot(BaseModel):
@@ -162,6 +194,7 @@ class ServerChat(BaseModel):
     room: str
     # ``from`` is a Python keyword, so the field is ``sender`` and serializes to "from" on the wire.
     sender: str = Field(serialization_alias="from")
+    member: str
     text: str
 
 

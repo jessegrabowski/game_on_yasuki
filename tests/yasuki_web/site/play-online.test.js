@@ -35,19 +35,6 @@ class FakeWebSocket {
   }
 }
 
-function fakeLocalStorage() {
-  const store = {};
-  return {
-    getItem: (k) => (k in store ? store[k] : null),
-    setItem: (k, v) => {
-      store[k] = String(v);
-    },
-    removeItem: (k) => {
-      delete store[k];
-    },
-  };
-}
-
 globalThis.fetch = mock.fn();
 globalThis.WebSocket = FakeWebSocket;
 globalThis.location = { protocol: 'http:', host: 'testserver' };
@@ -67,13 +54,10 @@ import {
   readyFrame,
   resetFrame,
   initSeparator,
-  readDeleteTokens,
-  rememberDeleteToken,
-  forgetDeleteToken,
-  ownedRoomIds,
   discardSearchProps,
   init,
 } from '../../../src/yasuki_web/static/site/play-online.js';
+import { RECONNECT_DELAY_MS } from '../../../src/yasuki_web/static/site/ws-client.js';
 
 function mockJSON(body) {
   fetch.mock.mockImplementation(() =>
@@ -88,7 +72,6 @@ beforeEach(() => {
   fetch.mock.resetCalls();
   fetch.mock.restore();
   FakeWebSocket.instances = [];
-  globalThis.localStorage = fakeLocalStorage();
 });
 
 describe('rooms-api', () => {
@@ -109,7 +92,7 @@ describe('rooms-api', () => {
   });
 
   it('creates a room with the documented POST body', async () => {
-    mockJSON({ room_id: 'r1', room: makeRoom({ id: 'r1' }), delete_token: 't', websocket_url: '/ws/r1' });
+    mockJSON({ room_id: 'r1', room: makeRoom({ id: 'r1' }), websocket_url: '/ws/r1' });
     await createRoom({ name: 'Crab Table', maxPlayers: 2 });
     const [url, options] = fetch.mock.calls[0].arguments;
     assert.equal(url, '/api/rooms');
@@ -118,19 +101,18 @@ describe('rooms-api', () => {
   });
 
   it('omits room_name when no name is given', async () => {
-    mockJSON({ room_id: 'r1', room: makeRoom(), delete_token: 't', websocket_url: '/ws/r1' });
+    mockJSON({ room_id: 'r1', room: makeRoom(), websocket_url: '/ws/r1' });
     await createRoom();
     const { body } = fetch.mock.calls[0].arguments[1];
     assert.deepEqual(JSON.parse(body), { max_players: 2 });
   });
 
-  it('deletes a room with its delete token', async () => {
+  it('deletes a room with a plain DELETE, authorized by the session cookie', async () => {
     mockJSON({ message: 'gone', room_id: 'r1' });
-    await deleteRoom('r1', 'secret-token');
+    await deleteRoom('r1');
     const [url, options] = fetch.mock.calls[0].arguments;
     assert.equal(url, '/api/rooms/r1');
-    assert.equal(options.method, 'DELETE');
-    assert.equal(options.headers['X-Delete-Token'], 'secret-token');
+    assert.deepEqual(options, { method: 'DELETE' });
   });
 });
 
@@ -143,13 +125,29 @@ describe('renderRooms', () => {
     assert.match(list.innerHTML, /data-room-id="abc"/);
   });
 
-  it('shows a Close control only for rooms you own', () => {
+  it('offers Observe on every room and Join where a seat is open or held for you', () => {
     const list = document.getElementById('roomList');
-    renderRooms(list, [makeRoom({ id: 'mine' })], new Set(['mine']));
+    renderRooms(list, [
+      makeRoom({ id: 'open' }),
+      makeRoom({ id: 'dealt', state: 'playing' }),
+      makeRoom({ id: 'full', players: ['Ada', 'Kenji'], open_seats: 0 }),
+      makeRoom({ id: 'wide', max_players: 4, players: ['Ada', 'Kenji'], open_seats: 0 }),
+      makeRoom({ id: 'mine', state: 'playing', you_seated: true }),
+    ]);
+    const joinable = [...list.innerHTML.matchAll(/data-room-id="(\w+)"( disabled)?/g)]
+      .filter((match) => !match[2])
+      .map((match) => match[1]);
+    assert.deepEqual(joinable, ['open', 'mine']);
+    assert.equal(list.innerHTML.match(/data-observe-id=/g).length, 5);
+  });
+
+  it('shows a Close control only for rooms you host', () => {
+    const list = document.getElementById('roomList');
+    renderRooms(list, [makeRoom({ id: 'mine', you_host: true })]);
     assert.match(list.innerHTML, /data-close-id="mine"/);
   });
 
-  it('omits Close for rooms you do not own', () => {
+  it('omits Close for rooms you do not host', () => {
     const list = document.getElementById('roomList');
     renderRooms(list, [makeRoom({ id: 'theirs' })]);
     assert.doesNotMatch(list.innerHTML, /close-id/);
@@ -164,7 +162,7 @@ describe('renderRooms', () => {
   it('shows an empty state when there are no rooms', () => {
     const list = document.getElementById('roomList');
     renderRooms(list, []);
-    assert.match(list.innerHTML, /No open rooms/);
+    assert.match(list.innerHTML, /No rooms yet/);
   });
 
   it('reports occupancy as players over capacity', () => {
@@ -352,31 +350,6 @@ describe('initSeparator', () => {
   });
 });
 
-describe('delete-token persistence', () => {
-  it('remembers, reads back, and exposes owned room ids', () => {
-    rememberDeleteToken('r1', 'tok1');
-    assert.deepEqual(readDeleteTokens(), { r1: 'tok1' });
-    assert.deepEqual([...ownedRoomIds()], ['r1']);
-  });
-
-  it('forgets a token', () => {
-    rememberDeleteToken('r1', 'tok1');
-    forgetDeleteToken('r1');
-    assert.deepEqual(readDeleteTokens(), {});
-  });
-
-  it('reads empty when storage is unavailable', () => {
-    globalThis.localStorage = undefined;
-    assert.deepEqual(readDeleteTokens(), {});
-    assert.deepEqual([...ownedRoomIds()], []);
-  });
-
-  it('survives corrupt stored JSON', () => {
-    globalThis.localStorage.setItem('yasuki.play.deleteTokens.v1', 'not json');
-    assert.deepEqual(readDeleteTokens(), {});
-  });
-});
-
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 function installRouter(overrides = {}) {
@@ -384,7 +357,7 @@ function installRouter(overrides = {}) {
     'GET /api/config': () => ok({ image_base_url: '/images' }),
     'GET /api/me': () => ok({ user: { display_name: 'Ada' } }),
     'GET /api/rooms': () => ok({ rooms: [makeRoom({ id: 'r1', name: 'Crab Table' })] }),
-    'POST /api/rooms': () => ok({ room_id: 'r2', delete_token: 'tok', websocket_url: '/ws/r2' }),
+    'POST /api/rooms': () => ok({ room_id: 'r2', websocket_url: '/ws/r2' }),
     ...overrides,
   };
   fetch.mock.mockImplementation((url, options) =>
@@ -465,6 +438,38 @@ describe('init (room client wiring)', () => {
 
     assert.equal(document.getElementById('selfHand').children.length, 1, 'the hand renders');
     assert.equal(document.getElementById('battlefield').children.length, 1, 'the board renders');
+  });
+
+  it('renders an observer the whole table from the near side, without seat controls', async () => {
+    const ws = await joinedRoom();
+    const snapshot = (yourSeat) => ({
+      type: 'SNAPSHOT',
+      room: 'r1',
+      snapshot: {
+        your_seat: yourSeat,
+        seats: {
+          P1: { name: 'Ada', honor: 0, ready: false, connected: true },
+          P2: { name: 'Kenji', honor: 0, ready: false, connected: true },
+        },
+        decks: {},
+        zones: {
+          'P1:hand': [{ id: 'h1', side: 'FATE', owner: 'P1', hidden: true }],
+          'P2:hand': [{ id: 'h2', side: 'FATE', owner: 'P2', hidden: true }],
+        },
+        battlefield: [],
+      },
+    });
+
+    ws.deliver(snapshot(null));
+    assert.equal(document.getElementById('selfHand').dataset.owner, 'P1');
+    assert.equal(document.getElementById('selfHand').children.length, 1);
+    assert.equal(document.getElementById('opponentHand').children.length, 1);
+    assert.equal(document.getElementById('readyButton').hidden, true);
+    assert.equal(document.getElementById('loadDeckButton').hidden, true);
+
+    ws.deliver(snapshot('P2'));
+    assert.equal(document.getElementById('selfHand').dataset.owner, 'P2');
+    assert.equal(document.getElementById('readyButton').hidden, false);
   });
 
   it('drops a snapshot that arrives out of order (strictly older seq)', async () => {
@@ -580,6 +585,80 @@ describe('init (room client wiring)', () => {
     ws.deliver({ type: 'ERROR', room: 'r1', message: 'Intent rejected', debug: true });
     assert.match(logText(), /\[debug\] Intent rejected/);
   });
+
+  it('shows the Players button to every member once the roster arrives', async () => {
+    const ws = await joinedRoom();
+    assert.equal(document.getElementById('playersButton').hidden, true);
+    ws.deliver({ type: 'MEMBERS', room: 'r1', host: 'm2', open_seats: 1, members: [] });
+    assert.equal(document.getElementById('playersButton').hidden, false);
+  });
+
+  const openPlayers = (ws, members) => {
+    ws.deliver({ type: 'HELLO', room: 'r1', your_seat: 'P1', your_member: 'm1', players: ['Ada'] });
+    ws.deliver({ type: 'MEMBERS', room: 'r1', host: 'm2', open_seats: 0, members });
+    document.getElementById('playersButton')._emit('click', {});
+    return dialogRows();
+  };
+  const dialogRows = () => {
+    const room = document.querySelector('.room');
+    const overlay = room.children.find((c) => c.className === 'deck-dialog-overlay');
+    return overlay.children[0].children[1].children;
+  };
+  const press = (row, label) => {
+    row.children.find((c) => c.textContent === label)._emit('click', {});
+  };
+
+  it('sends leaving your own seat with the room injected', async () => {
+    const ws = await joinedRoom();
+    const rows = openPlayers(ws, [{ id: 'm1', name: 'Ada', seated: true, held: false }]);
+    press(rows[0], 'Leave seat');
+    assert.deepEqual(ws.sent.at(-1), {
+      type: 'MODERATE',
+      room: 'r1',
+      moderate: { action: 'UNSEAT', member: 'm1' },
+    });
+  });
+
+  it('rejoins watching after a dropped connection once you have left your seat', async (t) => {
+    const ws = await joinedRoom();
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    openPlayers(ws, [{ id: 'm1', name: 'Ada', seated: false, held: true }]);
+
+    ws._emit('close', { code: 1006 });
+    t.mock.timers.tick(RECONNECT_DELAY_MS);
+    const rejoined = FakeWebSocket.instances.at(-1);
+    rejoined.accept();
+    assert.equal(rejoined.sent[0].join.observe, true);
+  });
+
+  it("hides a muted member's chat for this viewer alone, and shows it on unmute", async () => {
+    const ws = await joinedRoom();
+    const kenji = { id: 'm2', name: 'Kenji', seated: true, held: false };
+    ws.deliver({ type: 'CHAT', room: 'r1', from: 'Kenji', member: 'm2', text: 'first' });
+    const rows = openPlayers(ws, [kenji]);
+    const sentBefore = ws.sent.length;
+
+    press(rows[0], 'Mute');
+    ws.deliver({ type: 'CHAT', room: 'r1', from: 'Kenji', member: 'm2', text: 'second' });
+    assert.doesNotMatch(document.getElementById('chatLog').innerHTML, /first|second/);
+    assert.equal(ws.sent.length, sentBefore, 'muting sends nothing to the server');
+
+    press(dialogRows()[0], 'Unmute');
+    assert.match(document.getElementById('chatLog').innerHTML, /first[\s\S]*second/);
+  });
+
+  for (const [code, message] of [
+    [4030, /The host removed you from the room/],
+    [4408, /fell too far behind/],
+    [4410, /The host closed the room/],
+    [4401, /Your session ended/],
+  ]) {
+    it(`explains a server close with code ${code}`, async () => {
+      const ws = await joinedRoom();
+      ws._emit('close', { code });
+      assert.match(logText(), message);
+    });
+  }
 
   it('always shows a user-facing (non-debug) ERROR', async () => {
     const ws = await joinedRoom();
@@ -711,6 +790,7 @@ describe('init (room client wiring)', () => {
   it('forwards a board drag as an INTENT frame with the room injected', async () => {
     const ws = await joinedRoom();
     const stage = document.getElementById('boardStage');
+    stage.dataset.viewerSeat = 'P1';
     const classes = new Set(['board-card']);
     const cardEl = {
       dataset: { cardId: 'c1' },
@@ -738,14 +818,13 @@ describe('init (room client wiring)', () => {
     assert.equal(intent.intent.op, 'SET_CARD_POS');
   });
 
-  it('creates a room, stores its delete token, and joins it', async () => {
+  it('creates a room and joins it', async () => {
     installRouter();
     init();
     await flush();
     document.getElementById('createForm')._emit('submit', { preventDefault() {} });
     await flush();
 
-    assert.equal(readDeleteTokens().r2, 'tok');
     assert.equal(FakeWebSocket.instances.at(-1).url, 'ws://testserver/ws/r2');
   });
 
@@ -756,6 +835,29 @@ describe('init (room client wiring)', () => {
     assert.equal(ws.readyState, 3, 'client socket closed');
     assert.equal(document.getElementById('roomView').hidden, true);
     assert.equal(document.getElementById('lobbyView').hidden, false);
+  });
+
+  it('observes a room from its Observe control', async () => {
+    installRouter();
+    init();
+    await flush();
+    const observeButton = { target: { dataset: { observeId: 'r1' } } };
+    document.getElementById('roomList')._emit('click', observeButton);
+    const ws = FakeWebSocket.instances.at(-1);
+    ws.accept();
+    assert.deepEqual(ws.sent[0].join, { name: 'Ada', observe: true });
+  });
+
+  it('observes a room by typed id', async () => {
+    installRouter();
+    init();
+    await flush();
+    document.getElementById('joinRoomId').value = 'r1';
+    document.getElementById('observeById')._emit('click', {});
+    const ws = FakeWebSocket.instances.at(-1);
+    ws.accept();
+    assert.equal(ws.url, 'ws://testserver/ws/r1');
+    assert.equal(ws.sent[0].join.observe, true);
   });
 
   it('joins a room by typed id from the join form', async () => {
@@ -778,8 +880,7 @@ describe('init (room client wiring)', () => {
     assert.match(document.getElementById('lobbyStatus').textContent, /sign in/i);
   });
 
-  it('closes an owned room via its Close control', async () => {
-    rememberDeleteToken('r1', 'tok');
+  it('closes a hosted room via its Close control', async () => {
     let deleted = null;
     installRouter({
       'DELETE /api/rooms/r1': () => {
@@ -793,7 +894,6 @@ describe('init (room client wiring)', () => {
     await flush();
 
     assert.equal(deleted, 'r1');
-    assert.deepEqual(readDeleteTokens(), {}, 'token forgotten after close');
   });
 
   it('reports a status when the room list fails to load', async () => {

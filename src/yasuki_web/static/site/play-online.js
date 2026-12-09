@@ -20,15 +20,25 @@ import {
   backArtBySide,
 } from './board.js';
 import { openDeckDialog } from './deck-dialog.js';
+import { openPlayersDialog } from './players-dialog.js';
 import { openTokenSearch } from './token-search.js';
 import { predictSnapshot } from './optimistic.js';
 import { buildAvatarElement } from './avatar.js';
 
-const DELETE_TOKENS_KEY = 'yasuki.play.deleteTokens.v1';
+// What the room tells a member when the server closes their socket with a code from websocket.py.
+const CLOSE_MESSAGES = {
+  4030: 'The host removed you from the room.', // REMOVED_BY_HOST
+  4401: 'Your session ended. Sign in again to play.', // AUTH_REQUIRED
+  4408: 'Your connection fell too far behind the room.', // SLOW_CONSUMER
+  4410: 'The host closed the room.', // ROOM_CLOSED
+};
 
-export function roomItemHTML(room, ownedIds = new Set()) {
+export function roomItemHTML(room) {
   const players = (room.players || []).length;
-  const closeButton = ownedIds.has(room.id)
+  // A seat held for you (you left a dealt game) is yours to rejoin whatever the room's state.
+  const canSit = room.you_seated || (room.state === 'waiting' && room.open_seats > 0);
+  const joinDisabled = canSit ? '' : ' disabled';
+  const closeButton = room.you_host
     ? `<button class="close-btn" data-close-id="${esc(room.id)}">Close</button>`
     : '';
   return (
@@ -36,17 +46,18 @@ export function roomItemHTML(room, ownedIds = new Set()) {
     `<span class="room-name">${esc(room.name)}</span>` +
     `<span class="room-meta">${players}/${room.max_players} · ${esc(room.id)}</span>` +
     `<span class="room-buttons">` +
-    `<button class="join-btn" data-room-id="${esc(room.id)}">Join</button>` +
+    `<button class="join-btn" data-room-id="${esc(room.id)}"${joinDisabled}>Join</button>` +
+    `<button class="observe-btn" data-observe-id="${esc(room.id)}">Observe</button>` +
     closeButton +
     `</span>` +
     `</li>`
   );
 }
 
-export function renderRooms(listEl, rooms, ownedIds = new Set()) {
+export function renderRooms(listEl, rooms) {
   listEl.innerHTML = rooms.length
-    ? rooms.map((room) => roomItemHTML(room, ownedIds)).join('')
-    : '<li class="empty">No open rooms yet — create one.</li>';
+    ? rooms.map((room) => roomItemHTML(room)).join('')
+    : '<li class="empty">No rooms yet — create one.</li>';
 }
 
 // The present-players roster, each a chip with a small avatar left of the name. A player may be a
@@ -143,38 +154,6 @@ export function initSeparator(handle, { onPointer, onKey }) {
   });
 }
 
-// The delete token is the only way to close a room you created, so stash it client-side. Access is
-// best-effort: private mode and quota throw, and losing a token only forgoes cleanup of that room.
-export function readDeleteTokens() {
-  try {
-    return JSON.parse(globalThis.localStorage?.getItem(DELETE_TOKENS_KEY) || '{}');
-  } catch (_) {
-    return {};
-  }
-}
-
-function writeDeleteTokens(tokens) {
-  try {
-    globalThis.localStorage?.setItem(DELETE_TOKENS_KEY, JSON.stringify(tokens));
-  } catch (_) {
-    /* best-effort */
-  }
-}
-
-export function rememberDeleteToken(roomId, token) {
-  const tokens = readDeleteTokens();
-  tokens[roomId] = token;
-  writeDeleteTokens(tokens);
-}
-
-export function forgetDeleteToken(roomId) {
-  const tokens = readDeleteTokens();
-  delete tokens[roomId];
-  writeDeleteTokens(tokens);
-}
-
-export const ownedRoomIds = () => new Set(Object.keys(readDeleteTokens()));
-
 // The openDeckDialog props for searching a discard pile from a snapshot. The pile (`owner:role`, e.g.
 // `P1:fate_discard`) is public, so its cards come straight from the snapshot — listed top-first (the
 // snapshot is bottom-first) and pullable only from one's own pile.
@@ -194,6 +173,7 @@ export function init() {
   const roomName = document.getElementById('roomName');
   const joinForm = document.getElementById('joinForm');
   const joinRoomId = document.getElementById('joinRoomId');
+  const observeByIdButton = document.getElementById('observeById');
   const refreshButton = document.getElementById('refreshRooms');
   const lobbyView = document.getElementById('lobbyView');
   const roomView = document.getElementById('roomView');
@@ -221,9 +201,20 @@ export function init() {
   const readyButton = document.getElementById('readyButton');
   const goldfishButton = document.getElementById('goldfishButton');
   const newGameButton = document.getElementById('newGameButton');
+  const playersButton = document.getElementById('playersButton');
+  // The controls only a seated player may use; an observer's view hides them.
+  const seatControls = [loadDeckButton, myDecksButton, readyButton, goldfishButton, newGameButton];
 
   let client = null;
   let myName = null;
+  // The viewer's member id in the current room, the room's latest MEMBERS roster, the open Players
+  // dialog, if any, and the members whose chat this viewer has muted. Every chat line is kept so
+  // that muting or unmuting someone redraws the chat with their lines hidden or shown.
+  let myMember = null;
+  let roster = null;
+  let playersDialog = null;
+  let mutedMembers = new Set();
+  let chatLines = [];
   let currentRoom = null;
   // SEARCH_DECK carries its "top N" inside the intent as `value`; mirror it here between the request
   // and the DECK_CONTENTS reply so it can cap the dialog (null = whole deck).
@@ -262,7 +253,7 @@ export function init() {
   async function loadRooms() {
     try {
       const { rooms } = await listRooms();
-      renderRooms(roomList, rooms, ownedRoomIds());
+      renderRooms(roomList, rooms);
       setStatus('');
     } catch (_) {
       setStatus('Could not load rooms.');
@@ -270,11 +261,8 @@ export function init() {
   }
 
   async function closeRoom(roomId) {
-    const token = readDeleteTokens()[roomId];
-    if (!token) return;
     try {
-      await deleteRoom(roomId, token);
-      forgetDeleteToken(roomId);
+      await deleteRoom(roomId);
       loadRooms();
     } catch (_) {
       setStatus('Could not close the room.');
@@ -291,6 +279,7 @@ export function init() {
     client?.close();
     client = null;
     currentRoom = null;
+    resetPlayers();
     if (roomView) roomView.hidden = true;
     if (lobbyView) lobbyView.hidden = false;
     loadRooms();
@@ -312,23 +301,22 @@ export function init() {
     // The context menu reads the viewer's seat off the board root to gate "Send to…"/deck/province
     // actions to the cards and zones this player owns.
     if (boardStage) boardStage.dataset.viewerSeat = you ?? '';
-    if (!you) {
-      renderBoard(battlefield, snapshot.battlefield ?? [], imgBase);
-      return;
-    }
-    const opponent = you === 'P1' ? 'P2' : 'P1';
+    for (const control of seatControls) if (control) control.hidden = !you;
+    // An observer holds no seat, so P1 takes the near side of the table.
+    const near = you ?? 'P1';
+    const opponent = near === 'P1' ? 'P2' : 'P1';
     const handOf = (seat) => snapshot.zones?.[`${seat}:hand`] ?? [];
     // Render every seat-bar and tableau zone first, so the board's battlefield-relative anchors are
     // measured against fully settled layout. A hand fills its seat bar and can resize the battlefield;
     // measuring before that lands would anchor the loose pre-game cards to a stale position, so the
     // stronghold would jump on the next render.
-    renderTableau(selfTableau, you, snapshot, imgBase);
+    renderTableau(selfTableau, near, snapshot, imgBase);
     renderTableau(opponentTableau, opponent, snapshot, imgBase);
-    renderHand(selfHand, handOf(you), imgBase);
+    renderHand(selfHand, handOf(near), imgBase);
     renderHand(opponentHand, handOf(opponent), imgBase);
-    if (selfHand) selfHand.dataset.owner = you;
+    if (selfHand) selfHand.dataset.owner = near;
     if (opponentHand) opponentHand.dataset.owner = opponent;
-    renderPanel(selfPanel, seats[you] ?? {}, { editable: true, imgBase });
+    renderPanel(selfPanel, seats[near] ?? {}, { editable: Boolean(you), imgBase });
     renderPanel(opponentPanel, seats[opponent] ?? {}, { editable: false, imgBase });
     const anchorFor = (owner, isViewer, group) => {
       const tableau = isViewer ? selfTableau : opponentTableau;
@@ -337,7 +325,7 @@ export function init() {
     };
     const onTable = placeUnplacedCards(
       snapshot.battlefield ?? [],
-      you,
+      near,
       anchorFor,
       battlefield.clientWidth,
       battlefield.clientHeight,
@@ -347,12 +335,12 @@ export function init() {
     // line the top and fan down), so the fortification/region reads clear of the slot it hangs on.
     const provinceAnchorFor = (key) => {
       const [owner, , idx] = key.split(':');
-      const tableau = owner === you ? selfTableau : opponentTableau;
+      const tableau = owner === near ? selfTableau : opponentTableau;
       const slot = tableau?.querySelector?.(`.province[data-idx="${idx}"]`);
       if (!slot) return null;
       const p = slot.getBoundingClientRect();
       const b = battlefield.getBoundingClientRect();
-      return { x: p.left - b.left, y: p.top - b.top, dir: owner === you ? -1 : 1 };
+      return { x: p.left - b.left, y: p.top - b.top, dir: owner === near ? -1 : 1 };
     };
     // Restack attached cards behind their parents (a card or province) so each rides behind with its
     // title showing, and flag them for the Detach menu item.
@@ -363,7 +351,7 @@ export function init() {
     );
   }
 
-  function joinRoom(roomId) {
+  function joinRoom(roomId, { observe = false } = {}) {
     const id = (roomId || '').trim();
     if (!id) return;
     if (!myName) {
@@ -378,10 +366,19 @@ export function init() {
     // Close any socket from a previous room before opening a new one — otherwise the old connection
     // leaks open until page unload, and the churn feeds the browser's per-host WebSocket throttle.
     client?.close();
-    client = connectRoom(id, myName);
+    resetPlayers();
+    client = connectRoom(id, myName, { observe });
     client.events.addEventListener('HELLO', (e) => {
+      myMember = e.detail.your_member;
       showRoom(e.detail.room);
       renderPlayers(playerList, e.detail.players, myName, imgBase);
+    });
+    client.events.addEventListener('MEMBERS', (e) => {
+      roster = e.detail;
+      const me = roster.members.find((member) => member.id === myMember);
+      client.setObserve(!me?.seated);
+      if (playersButton) playersButton.hidden = false;
+      playersDialog?.update(roster);
     });
     client.events.addEventListener('SNAPSHOT', (e) => {
       const snapshot = e.detail.snapshot ?? {};
@@ -397,7 +394,8 @@ export function init() {
       renderSnapshot(snapshot);
     });
     client.events.addEventListener('CHAT', (e) => {
-      appendChatMessage(chatLog, e.detail.from, e.detail.text);
+      chatLines.push(e.detail);
+      showChatLine(e.detail);
     });
     client.events.addEventListener('LOG', (e) => {
       appendLogMessage(actionLog, e.detail.parts);
@@ -421,12 +419,46 @@ export function init() {
       }
       logSystem(msg);
     });
-    client.events.addEventListener('disconnected', () => {
-      logSystem('Disconnected from the room.');
+    client.events.addEventListener('disconnected', (e) => {
+      logSystem(CLOSE_MESSAGES[e.detail?.code] ?? 'Disconnected from the room.');
     });
   }
 
   leaveButton?.addEventListener('click', leaveRoom);
+
+  function resetPlayers() {
+    playersDialog?.close();
+    myMember = null;
+    roster = null;
+    mutedMembers = new Set();
+    chatLines = [];
+    if (playersButton) playersButton.hidden = true;
+  }
+
+  function showChatLine(line) {
+    if (chatLog && !mutedMembers.has(line.member)) appendChatMessage(chatLog, line.from, line.text);
+  }
+
+  function toggleMute(memberId) {
+    if (!mutedMembers.delete(memberId)) mutedMembers.add(memberId);
+    if (chatLog) chatLog.innerHTML = '';
+    chatLines.forEach(showChatLine);
+    playersDialog?.update();
+  }
+
+  playersButton?.addEventListener('click', () => {
+    if (!roster || playersDialog) return;
+    playersDialog = openPlayersDialog({
+      roster,
+      you: myMember,
+      muted: mutedMembers,
+      send: (frame) => sendToRoom({ ...frame, room: currentRoom }),
+      onToggleMute: toggleMute,
+      onClose: () => {
+        playersDialog = null;
+      },
+    });
+  });
 
   chatForm?.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -604,7 +636,6 @@ export function init() {
     }
     try {
       const created = await createRoom({ name: roomName?.value.trim() });
-      rememberDeleteToken(created.room_id, created.delete_token);
       joinRoom(created.room_id);
     } catch (_) {
       setStatus('Could not create the room.');
@@ -616,10 +647,19 @@ export function init() {
     joinRoom(joinRoomId?.value || '');
   });
 
+  observeByIdButton?.addEventListener('click', () => {
+    joinRoom(joinRoomId?.value || '', { observe: true });
+  });
+
   roomList?.addEventListener('click', (e) => {
     const closeId = e.target?.dataset?.closeId;
     if (closeId) {
       closeRoom(closeId);
+      return;
+    }
+    const observeId = e.target?.dataset?.observeId;
+    if (observeId) {
+      joinRoom(observeId, { observe: true });
       return;
     }
     const id = e.target?.dataset?.roomId;

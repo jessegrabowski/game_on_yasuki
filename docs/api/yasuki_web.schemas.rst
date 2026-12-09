@@ -13,12 +13,15 @@ yasuki_web.schemas
     IntentEnvelope
     JoinRequest
     LoadDeckRequest
+    ModerateRequest
     ReadyRequest
+    RoomMember
     ServerChat
     ServerDeckContents
     ServerError
     ServerHello
     ServerLog
+    ServerMembers
     ServerSnapshot
 
 .. rubric:: Functions

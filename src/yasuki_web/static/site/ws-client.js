@@ -16,7 +16,9 @@ function tabHidden() {
   return globalThis.document?.visibilityState === 'hidden';
 }
 
-export function connectRoom(roomId, playerName) {
+// `observe` asks to watch instead of taking a seat. `setObserve` changes what a reconnect asks for,
+// so a player who has left their seat comes back watching.
+export function connectRoom(roomId, playerName, { observe = false } = {}) {
   const events = new EventTarget();
   let socket = null;
   let closedByCaller = false;
@@ -60,7 +62,7 @@ export function connectRoom(roomId, playerName) {
 
     socket.addEventListener('open', () => {
       openedThisAttempt = true;
-      send({ type: 'JOIN', room: roomId, join: { name: playerName } });
+      send({ type: 'JOIN', room: roomId, join: { name: playerName, observe } });
     });
 
     socket.addEventListener('message', (e) => {
@@ -82,7 +84,7 @@ export function connectRoom(roomId, playerName) {
       if (e.code === 1006 && openedThisAttempt && reconnectsLeft > 0) {
         reconnectTimer = setTimeout(reconnect, RECONNECT_DELAY_MS);
       } else {
-        events.dispatchEvent(new CustomEvent('disconnected'));
+        events.dispatchEvent(new CustomEvent('disconnected', { detail: { code: e.code } }));
       }
     });
   }
@@ -100,6 +102,10 @@ export function connectRoom(roomId, playerName) {
     socket?.close();
   }
 
+  function setObserve(next) {
+    observe = next;
+  }
+
   open();
-  return { events, send, close };
+  return { events, send, close, setObserve };
 }

@@ -6,7 +6,7 @@ from numpy.random import SeedSequence
 from yasuki_web import websocket as ws_module
 from yasuki_web.websocket import GameRoom
 from yasuki_web.schemas import IntentEnvelope
-from yasuki_web.rooms import rooms
+from yasuki_web.rooms import new_room, rooms
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import ZoneKey, ZoneRole, DeckKey, BoardPos
 from yasuki_core.engine.intents import IntentOp
@@ -15,20 +15,14 @@ from yasuki_core.game_pieces.constants import Side
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.prints import CardPrint
 
-from tests.yasuki_web._support import account
-
-
-class _FakeWS:
-    def __init__(self):
-        self.sent = []
-
-    async def send_json(self, payload):
-        self.sent.append(payload)
+from tests.yasuki_web._support import FakeWS, account
 
 
 @pytest.fixture
 def room():
-    rooms["r1"] = {"players": [], "max_players": 2}
+    rooms["r1"] = new_room(
+        room_id="r1", name="Table", max_players=2, host_user_id=account("Ada")["id"]
+    )
     try:
         yield GameRoom("r1")
     finally:
@@ -36,7 +30,7 @@ def room():
 
 
 def _seat_two(room):
-    ada, kenji = _FakeWS(), _FakeWS()
+    ada, kenji = FakeWS(), FakeWS()
     asyncio.run(room.add_player(ada, account("Ada")))
     asyncio.run(room.add_player(kenji, account("Kenji")))
     return ada, kenji
@@ -59,25 +53,28 @@ def _hand_card(room, seat, card_id="f1", name="Secret"):
 
 def test_first_two_players_get_distinct_seats(room):
     ada, kenji = _seat_two(room)
-    assert room.seats == {ada: PlayerId.P1, kenji: PlayerId.P2}
+    assert (room.seat_of(ada), room.seat_of(kenji)) == (PlayerId.P1, PlayerId.P2)
     assert ada.sent[0]["your_seat"] == "P1"
     assert kenji.sent[0]["your_seat"] == "P2"
 
 
-def test_third_player_is_rejected_as_table_full(room):
+def test_a_third_player_observes_the_public_view(room):
     _seat_two(room)
-    third = _FakeWS()
+    third = FakeWS()
     asyncio.run(room.add_player(third, account("Shiro")))
-    assert third not in room.seats
-    assert third.sent[-1]["type"] == "ERROR"
+    assert room.observes(third)
+    hello = next(m for m in third.sent if m["type"] == "HELLO")
+    snapshot = next(m for m in third.sent if m["type"] == "SNAPSHOT")
+    assert hello["your_seat"] is None
+    assert snapshot["snapshot"]["your_seat"] is None
 
 
 def test_leaving_frees_the_seat_for_a_new_player(room):
     ada, _ = _seat_two(room)
     asyncio.run(room.remove_player(ada))
-    shiro = _FakeWS()
+    shiro = FakeWS()
     asyncio.run(room.add_player(shiro, account("Shiro")))
-    assert room.seats[shiro] is PlayerId.P1  # P1 reopened
+    assert room.seat_of(shiro) is PlayerId.P1  # P1 reopened
 
 
 def test_each_seat_receives_its_own_redacted_snapshot(room):

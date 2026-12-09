@@ -8,8 +8,11 @@ export function makeRoom(overrides = {}) {
     name: 'Crab Table',
     max_players: 2,
     players: [],
+    open_seats: 2,
     state: 'waiting',
     created_at: '2026-06-23T00:00:00+00:00',
+    you_host: false,
+    you_seated: false,
     ...overrides,
   };
 }

@@ -87,6 +87,11 @@
   gap: 0.4rem;
 }
 
+.join-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 .close-btn {
   color: #9c4a35;
   border-color: rgba(156, 74, 53, 0.4);
@@ -1154,6 +1159,39 @@
 .deck-dialog-btn:hover,
 .deck-scope-btn:hover {
   border-color: var(--r-gold);
+}
+
+/* The Players dialog: a member per row, name left, actions right. */
+.players-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.6rem;
+  border-bottom: 1px solid var(--r-line-soft);
+}
+
+.players-name {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.players-tag {
+  color: var(--r-ink-dim);
+}
+
+.players-action {
+  padding: 0.2rem 0.6rem;
+}
+
+.players-action:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.players-action:disabled:hover {
+  border-color: var(--r-line);
 }
 
 /* The deck-menu "Search…" chooser: a centered card asking for the top N or the whole deck. */

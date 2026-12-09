@@ -4,12 +4,12 @@ import pytest
 
 from yasuki_web import websocket as ws_module
 from yasuki_web.websocket import GameRoom
-from yasuki_web.rooms import rooms
+from yasuki_web.rooms import new_room, rooms
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import DeckKey, ZoneKey, ZoneRole
 from yasuki_core.game_pieces.constants import Side
 
-from tests.yasuki_web._support import account
+from tests.yasuki_web._support import FakeWS, account
 
 # Card records shaped like database.get_cards_by_names
 # output; the fetch is faked in the room fixture.
@@ -63,21 +63,15 @@ DECK_YAML = (
 )
 
 
-class _FakeWS:
-    def __init__(self):
-        self.sent = []
-
-    async def send_json(self, payload):
-        self.sent.append(payload)
-
-
 @pytest.fixture
 def room(monkeypatch):
     monkeypatch.setattr(ws_module, "get_cards_by_names", lambda names: RECORDS)
     monkeypatch.setattr(
         ws_module, "get_back_faces", lambda ids: [b for b in BACKS if b["card_id"] in ids]
     )
-    rooms["r1"] = {"players": [], "max_players": 2}
+    rooms["r1"] = new_room(
+        room_id="r1", name="Table", max_players=2, host_user_id=account("Ada")["id"]
+    )
     try:
         yield GameRoom("r1")
     finally:
@@ -85,7 +79,7 @@ def room(monkeypatch):
 
 
 def _seat(room, name):
-    ws = _FakeWS()
+    ws = FakeWS()
     asyncio.run(room.add_player(ws, account(name)))
     return ws
 
@@ -112,6 +106,17 @@ def test_solo_ready_deals_a_one_seat_goldfish_table(room):
     assert room.setup_done
     assert len(room.state.decks[DeckKey(PlayerId.P1, Side.DYNASTY)].cards) == 6
     assert room.state.decks[DeckKey(PlayerId.P2, Side.DYNASTY)].cards == []  # no opponent dealt
+
+
+@pytest.mark.db
+def test_a_deck_left_behind_by_a_departed_player_is_not_dealt(room):
+    ada, kenji = _both_loaded(room)
+    asyncio.run(room.remove_player(ada))
+    asyncio.run(room.handle_ready(kenji, True, solo=True))
+
+    assert room.setup_done
+    assert room.state.decks[DeckKey(PlayerId.P1, Side.DYNASTY)].cards == []
+    assert len(room.state.decks[DeckKey(PlayerId.P2, Side.DYNASTY)].cards) == 6
 
 
 def test_a_lone_ready_without_solo_waits_for_an_opponent(room):
@@ -142,6 +147,39 @@ def test_reset_needs_every_seated_player_to_agree(room):
     asyncio.run(room.handle_ready(kenji, True))
     assert room.setup_done
     assert len(room.state.decks[DeckKey(PlayerId.P1, Side.DYNASTY)].cards) == 6
+
+
+@pytest.mark.db
+def test_the_lobby_lists_a_dealt_room_as_playing_until_a_new_game(room, client):
+    def listed_state():
+        listed = {entry["id"]: entry["state"] for entry in client.get("/api/rooms").json()["rooms"]}
+        return listed["r1"]
+
+    ada = _seat(room, "Ada")
+    asyncio.run(room.handle_load_deck(ada, DECK_YAML))
+    assert listed_state() == "waiting"
+
+    asyncio.run(room.handle_ready(ada, True, solo=True))
+    assert listed_state() == "playing"
+
+    asyncio.run(room.handle_reset(ada))
+    assert listed_state() == "waiting"
+
+
+@pytest.mark.db
+def test_the_lobby_marks_a_seat_held_for_a_departed_player_until_a_new_game(room, client):
+    def ada_seated():
+        listed = client.get("/api/rooms").json()["rooms"]
+        return next(entry["you_seated"] for entry in listed if entry["id"] == "r1")
+
+    ada, kenji = _both_loaded(room)
+    asyncio.run(room.handle_ready(ada, True))
+    asyncio.run(room.handle_ready(kenji, True))
+    asyncio.run(room.remove_player(ada))
+    assert ada_seated()
+
+    asyncio.run(room.handle_reset(kenji))
+    assert not ada_seated()
 
 
 @pytest.mark.db
