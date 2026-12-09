@@ -28,12 +28,10 @@ import {
   updateResults,
   setFetching,
   isFetching,
-  getSelectedCard,
   setSelectedCard,
-  selectCard,
-  getAllResults,
   recordPrintChoice,
   getPrintChoice,
+  navigateCardList,
 } from './card-list.js';
 import {
   initDeckList,
@@ -619,18 +617,6 @@ document.addEventListener('keydown', (e) => {
     navigateDeckList(focusedList, dir);
   }
 });
-
-function navigateCardList(dir) {
-  const results = getAllResults();
-  if (results.length === 0) return;
-  const sel = getSelectedCard();
-  let idx = sel ? results.findIndex((c) => c.card_id === sel.card_id) : -1;
-  idx += dir;
-  if (idx < 0) idx = 0;
-  if (idx >= results.length) idx = results.length - 1;
-  selectCard(results[idx]);
-  scrollToSelected('cardList', '.card-list-item.selected');
-}
 
 const DECK_LIST_SIDES = { dynastyList: 'DYNASTY', fateList: 'FATE', preGameList: 'PRE_GAME' };
 
