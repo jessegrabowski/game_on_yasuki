@@ -27,7 +27,7 @@ def test_handle_chat_broadcasts_to_every_joined_player():
         return ada.sent, kenji.sent
 
     ada_sent, kenji_sent = asyncio.run(scenario())
-    expected = {"type": "CHAT", "room": "r1", "from": "Ada", "text": "hello"}
+    expected = {"type": "CHAT", "room": "r1", "from": "Ada", "member": "m1", "text": "hello"}
     assert ada_sent == [expected]
     assert kenji_sent == [expected]
 
@@ -70,6 +70,7 @@ def test_chat_round_trips_over_the_socket(client):
             "type": "CHAT",
             "room": room_id,
             "from": "Ada",
+            "member": "m1",
             "text": "hi all",
         }
 
@@ -93,7 +94,7 @@ def test_handle_chat_appends_to_history():
         return room.chat_history
 
     assert asyncio.run(scenario()) == [
-        {"type": "CHAT", "room": "r1", "from": "Ada", "text": "hello"}
+        {"type": "CHAT", "room": "r1", "from": "Ada", "member": "m1", "text": "hello"}
     ]
 
 

@@ -134,10 +134,11 @@ class GameRoom:
         # and a second tab takes the role its account already has.
         self.connections: dict[WebSocket, int] = {}
         self.seat_by_user: dict[int, PlayerId] = {}
+        # Seats kept mid-game for accounts not playing them, gone or watching, until a new game.
+        self.held_seats: dict[int, PlayerId] = {}
         # Every account that has joined, kept for the room's lifetime so a member id never changes
-        # meaning. The host may mute a member's chat or remove them, which also bars their return.
+        # meaning. The host may remove a member, which also bars their return.
         self.members: dict[int, Member] = {}
-        self.muted: set[int] = set()
         self.removed: set[int] = set()
         # Held across each handler by the endpoint, so a handler that awaits the database mid-change
         # never interleaves with another that changes the room.
@@ -196,16 +197,18 @@ class GameRoom:
         return self.members[self.connections[ws]].name
 
     def _free_seat(self) -> PlayerId | None:
-        held = set(self.seat_by_user.values())
-        return next((s for s in PlayerId if s not in held), None)
+        taken = {*self.seat_by_user.values(), *self.held_seats.values()}
+        return next((s for s in PlayerId if s not in taken), None)
 
     def _seat_on_joining(self, user_id: int, observe: bool = False) -> PlayerId | None:
-        """The seat a joining user takes: the one held for them, else, unless they asked to observe,
-        a free one before the deal. An account already in the room as an observer keeps observing on
-        every tab it opens."""
+        """The seat a joining user takes: the one they play already, else, unless they asked to
+        observe, the one held for them or a free one before the deal. An account already in the room
+        as an observer keeps observing on every tab it opens."""
         seat = self.seat_by_user.get(user_id)
         if seat is not None or observe or user_id in self.connections.values():
             return seat
+        if user_id in self.held_seats:
+            return self.held_seats[user_id]
         return None if self.setup_done else self._free_seat()
 
     def admits(self, user_id: int) -> bool:
@@ -244,6 +247,7 @@ class GameRoom:
             return
 
         if user_id not in self.seat_by_user:
+            self.held_seats.pop(user_id, None)
             self.seat_by_user[user_id] = seat
             info = self.state.seats[seat]
             info.name, info.avatar, info.ready = member.name, member.avatar, False
@@ -316,9 +320,9 @@ class GameRoom:
         """Drop one connection, announcing the departure only when it was the account's last tab,
         since another open tab keeps the account present for an uninterrupted game.
 
-        Before the deal the departed player's seat frees for anyone. Once the game is dealt it stays
-        held for that player alone, so a stranger cannot sit down in the middle of someone else's
-        game. The hold lapses when the table is cleared for a new game. A host whose last tab closes
+        Before the deal the departed player's seat frees for anyone. Once the game is dealt it is held
+        for that player alone, so a stranger cannot sit down in the middle of someone else's game.
+        The hold lapses when the table is cleared for a new game. A host whose last tab closes
         passes the host role on, whether they were seated or observing.
         """
         user_id = self.connections.pop(ws, None)
@@ -327,11 +331,7 @@ class GameRoom:
         name = self.members[user_id].name
         seat = self.seat_by_user.get(user_id)
         if seat is not None:
-            self.state.seats[seat].connected = False
-            self.state.bump_version()
-            self.reset_votes.discard(seat)
-            if not self.setup_done:
-                del self.seat_by_user[user_id]
+            self._step_away(user_id)
             self.intent_log.append(
                 SessionEntry(ts=time.time(), seat=seat, name=name, event="leave")
             )
@@ -369,60 +369,73 @@ class GameRoom:
         await ws.send_json(ServerError(room=self.room_id, message=message).model_dump())
 
     async def handle_moderate(self, ws: WebSocket, action: str, member_id: str):
-        """Apply the host's action to one other member of the room.
+        """Apply a seating action to one member of the room.
 
-        ``SEAT`` moves an observer into a free seat and ``UNSEAT`` moves a seated player, present or
-        away, to the observers. ``KICK`` releases the member's seat, closes every connection they
-        hold, and bars them from rejoining. ``MUTE`` and ``UNMUTE`` toggle their chat. Changing who
-        sits once the game is dealt clears the table for a new game.
+        Any member may ``UNSEAT`` themself, and ``SEAT`` themself back into a seat held for them.
+        Every other action belongs to the host, on another member. ``SEAT`` moves an observer into a
+        free seat and ``UNSEAT`` releases a member's seat, played or held. ``KICK`` releases the
+        member's seat, closes every connection they hold, and bars them from rejoining. A member who
+        leaves their own seat once the game is dealt has it held for them, and the table stands. Any
+        other change in who sits after the deal clears the table for a new game.
         """
-        host = self._host_user_id()
-        if host is None or self.connections.get(ws) != host:
-            await self._refuse(ws, "Only the host can moderate the room")
-            return
+        actor = self.connections.get(ws)
         target = next((user for user, m in self.members.items() if m.id == member_id), None)
-        present = target in self.seat_by_user or target in self.connections.values()
+        own = actor is not None and target == actor
+        if not (own and action in ("SEAT", "UNSEAT")):
+            if actor is None or actor != self._host_user_id():
+                await self._refuse(ws, "Only the host can moderate the room")
+                return
+            if own:
+                await self._refuse(ws, "You cannot moderate yourself")
+                return
+        present = (
+            target in self.seat_by_user
+            or target in self.held_seats
+            or target in self.connections.values()
+        )
         if target is None or not present:
             await self._refuse(ws, "That member has left the room")
             return
-        if target == host:
-            await self._refuse(ws, "The host cannot moderate themself")
-            return
 
-        host_name = self._name_of(ws)
+        actor_name = self._name_of(ws)
         name = self.members[target].name
-        seating_changed = False
-        if action == "SEAT":
+        if action == "SEAT" and own:
+            if target not in self.held_seats:
+                await self._refuse(ws, "No seat is held for you")
+                return
+            self._reclaim(target)
+            line = f"{name} returned to their seat"
+        elif action == "SEAT":
             seat = self._free_seat()
-            if target in self.seat_by_user or seat is None:
+            if target in self.seat_by_user or target in self.held_seats or seat is None:
                 await self._refuse(ws, f"There is no seat for {name}")
                 return
             self._seat(target, seat)
-            seating_changed = True
-            line = f"{host_name} seated {name}"
-        elif action == "UNSEAT":
+            line = f"{actor_name} seated {name}"
+        elif action == "UNSEAT" and own:
             if target not in self.seat_by_user:
+                await self._refuse(ws, "You are not seated")
+                return
+            if self.setup_done:
+                self._step_away(target)
+                line = f"{name} stepped away, and their seat is held until a new game"
+            else:
+                self._unseat(target)
+                line = f"{name} left their seat"
+        elif action == "UNSEAT":
+            if target not in self.seat_by_user and target not in self.held_seats:
                 await self._refuse(ws, f"{name} is not seated")
                 return
             self._unseat(target)
-            seating_changed = True
-            line = f"{host_name} unseated {name}"
-        elif action == "KICK":
-            if target in self.seat_by_user:
+            line = f"{actor_name} unseated {name}"
+        else:
+            if target in self.seat_by_user or target in self.held_seats:
                 self._unseat(target)
-                seating_changed = True
             self.removed.add(target)
             await self._disconnect(target)
-            line = f"{host_name} removed {name} from the room"
-        elif action == "MUTE":
-            self.muted.add(target)
-            line = f"{host_name} muted {name}"
-        else:
-            self.muted.discard(target)
-            line = f"{host_name} unmuted {name}"
+            line = f"{actor_name} removed {name} from the room"
 
-        if seating_changed:
-            await self.broadcast_snapshots()
+        await self.broadcast_snapshots()
         await self._announce_members()
         await self.log([{"text": line}])
 
@@ -443,8 +456,29 @@ class GameRoom:
             SessionEntry(ts=time.time(), seat=seat, name=member.name, event="join")
         )
 
-    def _unseat(self, user_id: int):
+    def _step_away(self, user_id: int):
+        """Take an account off the seat it plays: held for it once the game is dealt, else freed."""
         seat = self.seat_by_user.pop(user_id)
+        self.state.seats[seat].connected = False
+        self.state.bump_version()
+        self.reset_votes.discard(seat)
+        if self.setup_done:
+            self.held_seats[user_id] = seat
+
+    def _reclaim(self, user_id: int):
+        """Return an account to the seat held for it, with the table as it stands."""
+        seat = self.held_seats.pop(user_id)
+        self.seat_by_user[user_id] = seat
+        self.state.seats[seat].connected = True
+        self.state.bump_version()
+        name = self.members[user_id].name
+        self.intent_log.append(SessionEntry(ts=time.time(), seat=seat, name=name, event="join"))
+
+    def _unseat(self, user_id: int):
+        if user_id in self.seat_by_user:
+            seat = self.seat_by_user.pop(user_id)
+        else:
+            seat = self.held_seats.pop(user_id)
         self.reset_votes.discard(seat)
         if self.setup_done:
             self._clear_table()
@@ -480,23 +514,22 @@ class GameRoom:
 
     def _members_payload(self) -> dict:
         host = self._host_user_id()
-        connected = set(self.connections.values())
-        seated = sorted(self.seat_by_user, key=lambda user: self.seat_by_user[user].value)
-        watching = dict.fromkeys(u for u in self.connections.values() if u not in self.seat_by_user)
+        seats = {**self.seat_by_user, **self.held_seats}
+        holders = sorted(seats, key=lambda user: seats[user].value)
+        watching = dict.fromkeys(u for u in self.connections.values() if u not in seats)
         members = [
             RoomMember(
                 id=self.members[user].id,
                 name=self.members[user].name,
                 seated=user in self.seat_by_user,
-                connected=user in connected,
-                muted=user in self.muted,
+                held=user in self.held_seats,
             )
-            for user in [*seated, *watching]
+            for user in [*holders, *watching]
         ]
         return ServerMembers(
             room=self.room_id,
             host=self.members[host].id if host in self.members else None,
-            open_seats=len(PlayerId) - len(self.seat_by_user),
+            open_seats=len(PlayerId) - len(seats),
             members=members,
         ).model_dump()
 
@@ -510,7 +543,9 @@ class GameRoom:
         """Copy the seated names and the accounts holding seats onto the lobby listing."""
         if self.room_id in rooms:
             rooms[self.room_id]["players"] = self._roster()
-            rooms[self.room_id]["seated_user_ids"] = frozenset(self.seat_by_user)
+            rooms[self.room_id]["seated_user_ids"] = frozenset(
+                {*self.seat_by_user, *self.held_seats}
+            )
 
     async def handle_intent(self, ws: WebSocket, envelope: IntentEnvelope):
         """Apply one intent for the acting seat through the authoritative core, record it, and
@@ -722,9 +757,7 @@ class GameRoom:
         for seat in connected:
             self.state.seats[seat].connected = True
         # A seat held for a player who left mid-game frees with the game it was held for.
-        self.seat_by_user = {
-            user: seat for user, seat in self.seat_by_user.items() if seat in connected
-        }
+        self.held_seats = {}
         self.intent_log = IntentLog(initial=InitialRecord.from_state(self.state))
         self._new_game_rng()
         self.reset_votes.clear()
@@ -829,12 +862,11 @@ class GameRoom:
         user_id = self.connections.get(ws)
         if user_id is None:
             return
-        if user_id in self.muted:
-            await self._refuse(ws, "The host has muted you")
-            return
-        sender = self.members[user_id].name
-        self.intent_log.append(ChatEntry(ts=time.time(), sender=sender, text=text))
-        payload = ServerChat(room=self.room_id, sender=sender, text=text).model_dump(by_alias=True)
+        member = self.members[user_id]
+        self.intent_log.append(ChatEntry(ts=time.time(), sender=member.name, text=text))
+        payload = ServerChat(
+            room=self.room_id, sender=member.name, member=member.id, text=text
+        ).model_dump(by_alias=True)
         self._append_capped(self.chat_history, payload)
         await self._broadcast(payload)
 

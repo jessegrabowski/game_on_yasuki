@@ -584,37 +584,53 @@ describe('init (room client wiring)', () => {
     assert.match(logText(), /\[debug\] Intent rejected/);
   });
 
-  it('shows the Moderation button only while the viewer hosts the room', async () => {
+  it('shows the Players button to every member once the roster arrives', async () => {
     const ws = await joinedRoom();
-    ws.deliver({ type: 'HELLO', room: 'r1', your_seat: 'P1', your_member: 'm1', players: ['Ada'] });
-    const members = (host) => ({ type: 'MEMBERS', room: 'r1', host, open_seats: 1, members: [] });
-
-    ws.deliver(members('m1'));
-    assert.equal(document.getElementById('moderationButton').hidden, false);
-    ws.deliver(members('m2'));
-    assert.equal(document.getElementById('moderationButton').hidden, true);
+    assert.equal(document.getElementById('playersButton').hidden, true);
+    ws.deliver({ type: 'MEMBERS', room: 'r1', host: 'm2', open_seats: 1, members: [] });
+    assert.equal(document.getElementById('playersButton').hidden, false);
   });
 
-  it('sends a moderation action from the dialog with the room injected', async () => {
-    const ws = await joinedRoom();
+  const openPlayers = (ws, members) => {
     ws.deliver({ type: 'HELLO', room: 'r1', your_seat: 'P1', your_member: 'm1', players: ['Ada'] });
-    ws.deliver({
-      type: 'MEMBERS',
-      room: 'r1',
-      host: 'm1',
-      open_seats: 1,
-      members: [{ id: 'm2', name: 'Mallory', seated: false, connected: true, muted: false }],
-    });
+    ws.deliver({ type: 'MEMBERS', room: 'r1', host: 'm2', open_seats: 0, members });
+    document.getElementById('playersButton')._emit('click', {});
+    return dialogRows();
+  };
+  const dialogRows = () => {
+    const room = document.querySelector('.room');
+    const overlay = room.children.find((c) => c.className === 'deck-dialog-overlay');
+    return overlay.children[0].children[1].children;
+  };
+  const press = (row, label) => {
+    row.children.find((c) => c.textContent === label)._emit('click', {});
+  };
 
-    document.getElementById('moderationButton')._emit('click', {});
-    const overlay = document.querySelector('.room').children.find((c) => c.className === 'deck-dialog-overlay');
-    const row = overlay.children[0].children[1].children[0];
-    row.children.find((c) => c.textContent === 'Mute')._emit('click', {});
+  it('sends leaving your own seat with the room injected', async () => {
+    const ws = await joinedRoom();
+    const rows = openPlayers(ws, [{ id: 'm1', name: 'Ada', seated: true, held: false }]);
+    press(rows[0], 'Leave seat');
     assert.deepEqual(ws.sent.at(-1), {
       type: 'MODERATE',
       room: 'r1',
-      moderate: { action: 'MUTE', member: 'm2' },
+      moderate: { action: 'UNSEAT', member: 'm1' },
     });
+  });
+
+  it("hides a muted member's chat for this viewer alone, and shows it on unmute", async () => {
+    const ws = await joinedRoom();
+    const kenji = { id: 'm2', name: 'Kenji', seated: true, held: false };
+    ws.deliver({ type: 'CHAT', room: 'r1', from: 'Kenji', member: 'm2', text: 'first' });
+    const rows = openPlayers(ws, [kenji]);
+    const sentBefore = ws.sent.length;
+
+    press(rows[0], 'Mute');
+    ws.deliver({ type: 'CHAT', room: 'r1', from: 'Kenji', member: 'm2', text: 'second' });
+    assert.doesNotMatch(document.getElementById('chatLog').innerHTML, /first|second/);
+    assert.equal(ws.sent.length, sentBefore, 'muting sends nothing to the server');
+
+    press(dialogRows()[0], 'Unmute');
+    assert.match(document.getElementById('chatLog').innerHTML, /first[\s\S]*second/);
   });
 
   for (const [code, message] of [

@@ -35,9 +35,9 @@ class LoadDeckRequest(BaseModel):
 
 
 class ModerateRequest(BaseModel):
-    """A host's action on one room member, named by the member id the `MEMBERS` roster gives."""
+    """A seating action on one room member, named by the member id the `MEMBERS` roster gives."""
 
-    action: Literal["SEAT", "UNSEAT", "KICK", "MUTE", "UNMUTE"]
+    action: Literal["SEAT", "UNSEAT", "KICK"]
     member: str = Field(max_length=16)
 
 
@@ -157,12 +157,12 @@ class RoomMember(BaseModel):
     id: str
     name: str
     seated: bool
-    connected: bool
-    muted: bool
+    # A seat kept mid-game for a member not playing it, gone or watching, until a new game.
+    held: bool
 
 
 class ServerMembers(BaseModel):
-    """Everyone in the room: each seated player, connected or away, then each observer."""
+    """Everyone in the room: each seat's player, playing or held, then each observer."""
 
     type: Literal["MEMBERS"] = "MEMBERS"
     room: str
@@ -192,6 +192,7 @@ class ServerChat(BaseModel):
     room: str
     # ``from`` is a Python keyword, so the field is ``sender`` and serializes to "from" on the wire.
     sender: str = Field(serialization_alias="from")
+    member: str
     text: str
 
 

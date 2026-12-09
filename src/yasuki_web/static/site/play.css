@@ -1161,8 +1161,8 @@
   border-color: var(--r-gold);
 }
 
-/* The host's moderation dialog: a member per row, name left, actions right. */
-.moderation-row {
+/* The Players dialog: a member per row, name left, actions right. */
+.players-row {
   display: flex;
   align-items: center;
   gap: 0.4rem;
@@ -1170,27 +1170,27 @@
   border-bottom: 1px solid var(--r-line-soft);
 }
 
-.moderation-name {
+.players-name {
   flex: 1 1 auto;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.moderation-tag {
+.players-tag {
   color: var(--r-ink-dim);
 }
 
-.moderation-action {
+.players-action {
   padding: 0.2rem 0.6rem;
 }
 
-.moderation-action:disabled {
+.players-action:disabled {
   opacity: 0.4;
   cursor: default;
 }
 
-.moderation-action:disabled:hover {
+.players-action:disabled:hover {
   border-color: var(--r-line);
 }
 

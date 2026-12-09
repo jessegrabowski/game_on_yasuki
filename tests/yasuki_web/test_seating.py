@@ -235,6 +235,19 @@ def test_a_seated_account_asking_to_observe_keeps_its_seat(room):
     assert room.seat_of(second_tab) is PlayerId.P1
 
 
+def test_a_player_returning_to_observe_keeps_their_seat_held(room):
+    asyncio.run(room.add_player(FakeWS(), account("Ada")))
+    kenji = FakeWS()
+    asyncio.run(room.add_player(kenji, account("Kenji")))
+    room.setup_done = True
+    asyncio.run(room.remove_player(kenji))
+
+    watcher = FakeWS()
+    asyncio.run(room.add_player(watcher, account("Kenji"), observe=True))
+    assert room.observes(watcher)
+    assert room.held_seats == {account("Kenji")["id"]: PlayerId.P2}
+
+
 def test_a_repeated_join_on_one_socket_is_ignored(room):
     asyncio.run(room.add_player(FakeWS(), account("Ada")))
     kenji = FakeWS()

@@ -20,7 +20,7 @@ import {
   backArtBySide,
 } from './board.js';
 import { openDeckDialog } from './deck-dialog.js';
-import { openModerationDialog } from './moderation-dialog.js';
+import { openPlayersDialog } from './players-dialog.js';
 import { openTokenSearch } from './token-search.js';
 import { predictSnapshot } from './optimistic.js';
 import { buildAvatarElement } from './avatar.js';
@@ -200,17 +200,20 @@ export function init() {
   const readyButton = document.getElementById('readyButton');
   const goldfishButton = document.getElementById('goldfishButton');
   const newGameButton = document.getElementById('newGameButton');
-  const moderationButton = document.getElementById('moderationButton');
+  const playersButton = document.getElementById('playersButton');
   // The controls only a seated player may use; an observer's view hides them.
   const seatControls = [loadDeckButton, myDecksButton, readyButton, goldfishButton, newGameButton];
 
   let client = null;
   let myName = null;
-  // The viewer's member id in the current room, the room's latest MEMBERS roster, and the open
-  // moderation dialog, if any. Only the host is shown the Moderation button.
+  // The viewer's member id in the current room, the room's latest MEMBERS roster, the open Players
+  // dialog, if any, and the members whose chat this viewer has muted. Every chat line is kept so
+  // that muting or unmuting someone redraws the chat with their lines hidden or shown.
   let myMember = null;
   let roster = null;
-  let moderation = null;
+  let playersDialog = null;
+  let mutedMembers = new Set();
+  let chatLines = [];
   let currentRoom = null;
   // SEARCH_DECK carries its "top N" inside the intent as `value`; mirror it here between the request
   // and the DECK_CONTENTS reply so it can cap the dialog (null = whole deck).
@@ -275,7 +278,7 @@ export function init() {
     client?.close();
     client = null;
     currentRoom = null;
-    resetModeration();
+    resetPlayers();
     if (roomView) roomView.hidden = true;
     if (lobbyView) lobbyView.hidden = false;
     loadRooms();
@@ -362,7 +365,7 @@ export function init() {
     // Close any socket from a previous room before opening a new one — otherwise the old connection
     // leaks open until page unload, and the churn feeds the browser's per-host WebSocket throttle.
     client?.close();
-    resetModeration();
+    resetPlayers();
     client = connectRoom(id, myName, { observe });
     client.events.addEventListener('HELLO', (e) => {
       myMember = e.detail.your_member;
@@ -371,10 +374,8 @@ export function init() {
     });
     client.events.addEventListener('MEMBERS', (e) => {
       roster = e.detail;
-      const hosting = roster.host === myMember;
-      if (moderationButton) moderationButton.hidden = !hosting;
-      if (hosting) moderation?.update(roster);
-      else moderation?.close();
+      if (playersButton) playersButton.hidden = false;
+      playersDialog?.update(roster);
     });
     client.events.addEventListener('SNAPSHOT', (e) => {
       const snapshot = e.detail.snapshot ?? {};
@@ -390,7 +391,8 @@ export function init() {
       renderSnapshot(snapshot);
     });
     client.events.addEventListener('CHAT', (e) => {
-      appendChatMessage(chatLog, e.detail.from, e.detail.text);
+      chatLines.push(e.detail);
+      showChatLine(e.detail);
     });
     client.events.addEventListener('LOG', (e) => {
       appendLogMessage(actionLog, e.detail.parts);
@@ -421,21 +423,36 @@ export function init() {
 
   leaveButton?.addEventListener('click', leaveRoom);
 
-  function resetModeration() {
-    moderation?.close();
+  function resetPlayers() {
+    playersDialog?.close();
     myMember = null;
     roster = null;
-    if (moderationButton) moderationButton.hidden = true;
+    mutedMembers = new Set();
+    chatLines = [];
+    if (playersButton) playersButton.hidden = true;
   }
 
-  moderationButton?.addEventListener('click', () => {
-    if (!roster || moderation) return;
-    moderation = openModerationDialog({
+  function showChatLine(line) {
+    if (chatLog && !mutedMembers.has(line.member)) appendChatMessage(chatLog, line.from, line.text);
+  }
+
+  function toggleMute(memberId) {
+    if (!mutedMembers.delete(memberId)) mutedMembers.add(memberId);
+    if (chatLog) chatLog.innerHTML = '';
+    chatLines.forEach(showChatLine);
+    playersDialog?.update();
+  }
+
+  playersButton?.addEventListener('click', () => {
+    if (!roster || playersDialog) return;
+    playersDialog = openPlayersDialog({
       roster,
       you: myMember,
+      muted: mutedMembers,
       send: (frame) => sendToRoom({ ...frame, room: currentRoom }),
+      onToggleMute: toggleMute,
       onClose: () => {
-        moderation = null;
+        playersDialog = null;
       },
     });
   });
