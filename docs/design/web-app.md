@@ -25,7 +25,7 @@ management, and configuration are plain REST. Live gameplay runs over the WebSoc
 | Method | Path | Description |
 |--------|------|-------------|
 | `POST` | `/api/rooms` | Create a new game room |
-| `GET` | `/api/rooms` | List every room with its state, each marked `you_host` for the rooms you host and `you_seated` where a seat is yours |
+| `GET` | `/api/rooms` | List every room with its state and `open_seats`, each marked `you_host` for the rooms you host and `you_seated` where a seat is yours |
 | `GET` | `/api/rooms/{room_id}` | Get room details |
 | `DELETE` | `/api/rooms/{room_id}` | Delete a room and close its connections (current host only) |
 | `GET` | `/api/rooms/{room_id}/players` | List players in a room |

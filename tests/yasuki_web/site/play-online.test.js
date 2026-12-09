@@ -130,14 +130,15 @@ describe('renderRooms', () => {
     renderRooms(list, [
       makeRoom({ id: 'open' }),
       makeRoom({ id: 'dealt', state: 'playing' }),
-      makeRoom({ id: 'full', players: ['Ada', 'Kenji'] }),
+      makeRoom({ id: 'full', players: ['Ada', 'Kenji'], open_seats: 0 }),
+      makeRoom({ id: 'wide', max_players: 4, players: ['Ada', 'Kenji'], open_seats: 0 }),
       makeRoom({ id: 'mine', state: 'playing', you_seated: true }),
     ]);
     const joinable = [...list.innerHTML.matchAll(/data-room-id="(\w+)"( disabled)?/g)]
       .filter((match) => !match[2])
       .map((match) => match[1]);
     assert.deepEqual(joinable, ['open', 'mine']);
-    assert.equal(list.innerHTML.match(/data-observe-id=/g).length, 4);
+    assert.equal(list.innerHTML.match(/data-observe-id=/g).length, 5);
   });
 
   it('shows a Close control only for rooms you host', () => {

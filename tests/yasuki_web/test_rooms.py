@@ -64,7 +64,15 @@ def test_room_payload_exposes_expected_keys(client):
     created = client.post("/api/rooms", json={"room_name": "Table", "max_players": 2}).json()
     assert created.keys() >= {"room_id", "room", "websocket_url"}
     room = created["room"]
-    assert room.keys() >= {"id", "name", "max_players", "players", "state", "created_at"}
+    assert room.keys() >= {
+        "id",
+        "name",
+        "max_players",
+        "players",
+        "open_seats",
+        "state",
+        "created_at",
+    }
     assert client.get("/api/rooms").json().keys() >= {"rooms", "count", "total_rooms"}
 
 

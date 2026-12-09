@@ -303,6 +303,19 @@ def test_an_observing_host_leaving_passes_the_room_to_a_seated_player(room, imme
     assert rooms["r1"]["host_user_id"] == account("Kenji")["id"]
 
 
+def test_the_lobby_counts_the_seats_no_one_holds(room):
+    ada, kenji = FakeWS(), FakeWS()
+    asyncio.run(room.add_player(ada, account("Ada")))
+    assert rooms["r1"]["open_seats"] == 1
+    asyncio.run(room.add_player(kenji, account("Kenji")))
+    room.setup_done = True
+    asyncio.run(room.remove_player(kenji))
+    assert rooms["r1"]["open_seats"] == 0
+
+    asyncio.run(room.handle_reset(ada))
+    assert rooms["r1"]["open_seats"] == 1
+
+
 def test_the_lobby_lists_two_players_who_share_a_name_until_each_leaves(room):
     first, second = FakeWS(), FakeWS()
     asyncio.run(room.add_player(first, {"id": 901, "display_name": "Ada"}))

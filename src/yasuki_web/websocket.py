@@ -602,12 +602,13 @@ class GameRoom:
         await self._broadcast(self._members_payload())
 
     def _sync_listing_seats(self):
-        """Copy the seated names and the accounts holding seats onto the lobby listing."""
+        """Copy the seated names, the accounts holding seats and the count of seats no one holds
+        onto the lobby listing."""
         if self.room_id in rooms:
+            holders = frozenset({*self.seat_by_user, *self.held_seats})
             rooms[self.room_id]["players"] = self._roster()
-            rooms[self.room_id]["seated_user_ids"] = frozenset(
-                {*self.seat_by_user, *self.held_seats}
-            )
+            rooms[self.room_id]["seated_user_ids"] = holders
+            rooms[self.room_id]["open_seats"] = len(PlayerId) - len(holders)
 
     async def handle_intent(self, ws: WebSocket, envelope: IntentEnvelope):
         """Apply one intent for the acting seat through the authoritative core, record it, and

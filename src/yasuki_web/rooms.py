@@ -5,6 +5,8 @@ import logging
 from datetime import datetime, timezone
 from enum import Enum
 
+from yasuki_core.engine.players import PlayerId
+
 from yasuki_web import auth
 from yasuki_web.rate_limit import limiter
 
@@ -29,6 +31,7 @@ def new_room(room_id: str, name: str, max_players: int, host_user_id: int) -> di
         "name": name,
         "max_players": max_players,
         "players": [],
+        "open_seats": len(PlayerId),
         "state": RoomState.WAITING,
         "created_at": datetime.now(timezone.utc).isoformat(),
         "host_user_id": host_user_id,

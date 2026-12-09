@@ -36,7 +36,7 @@ const CLOSE_MESSAGES = {
 export function roomItemHTML(room) {
   const players = (room.players || []).length;
   // A seat held for you (you left a dealt game) is yours to rejoin whatever the room's state.
-  const canSit = room.you_seated || (room.state === 'waiting' && players < room.max_players);
+  const canSit = room.you_seated || (room.state === 'waiting' && room.open_seats > 0);
   const joinDisabled = canSit ? '' : ' disabled';
   const closeButton = room.you_host
     ? `<button class="close-btn" data-close-id="${esc(room.id)}">Close</button>`
