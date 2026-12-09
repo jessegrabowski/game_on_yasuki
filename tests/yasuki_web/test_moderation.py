@@ -225,7 +225,8 @@ def test_a_kicked_member_is_disconnected_and_cannot_return(room):
     assert room._free_seat() is PlayerId.P2
     assert set(room.connections) == {ada}
 
-    returning = _join(room, "Kenji")
+    returning = FakeWS()
+    assert asyncio.run(room.add_player(returning, account("Kenji"))) is False
     assert returning.closed_with == REMOVED_BY_HOST
     assert returning not in room.connections
 
@@ -294,6 +295,32 @@ def test_a_kick_closes_the_socket_with_its_own_code(client):
             while kenji.receive_json()["type"] != "PONG":
                 pass
         assert exc.value.code == REMOVED_BY_HOST
+
+
+def test_a_kicked_member_reconnecting_is_closed_without_an_error_logged(client, caplog):
+    room_id = client.post("/api/rooms", json={"max_players": 2}).json()["room_id"]
+    with (
+        client,
+        client.websocket_connect(f"/ws/{room_id}", headers=as_user("Ada")) as ada,
+        client.websocket_connect(f"/ws/{room_id}", headers=as_user("Kenji")) as kenji,
+    ):
+        ada.send_json({"type": "JOIN", "room": room_id, "join": {"name": "Ada"}})
+        ada.receive_json()  # HELLO
+        kenji.send_json({"type": "JOIN", "room": room_id, "join": {"name": "Kenji"}})
+        kenji_member = kenji.receive_json()["your_member"]
+        moderate = {"action": "KICK", "member": kenji_member}
+        ada.send_json({"type": "MODERATE", "room": room_id, "moderate": moderate})
+        ada.send_json({"type": "PING", "room": room_id})
+        while ada.receive_json()["type"] != "PONG":
+            pass
+
+        with client.websocket_connect(f"/ws/{room_id}", headers=as_user("Kenji")) as returning:
+            returning.send_json({"type": "JOIN", "room": room_id, "join": {"name": "Kenji"}})
+            with pytest.raises(WebSocketDisconnect) as exc:
+                while True:
+                    returning.receive_json()
+        assert exc.value.code == REMOVED_BY_HOST
+    assert not [r for r in caplog.records if r.levelname == "ERROR"]
 
 
 def test_a_moderation_clear_drops_a_vote_cast_in_the_cleared_game(room):

@@ -237,7 +237,7 @@ class GameRoom:
         seated = dict.fromkeys(u for u in self.connections.values() if u in self.seat_by_user)
         return [self.members[user].name for user in seated]
 
-    async def add_player(self, ws: WebSocket, user: dict, observe: bool = False):
+    async def add_player(self, ws: WebSocket, user: dict, observe: bool = False) -> bool:
         """Seat a joining player (P1/P2), replay the room's chat and log history, and announce them.
 
         Seating binds to ``user["id"]``: a player already holding a seat (a second tab) attaches the
@@ -246,23 +246,27 @@ class GameRoom:
         reconnected and announced. A player who finds no seat, because both are taken or the game is
         already dealt, observes instead, as does one who joins with ``observe``. An account holding a
         seat keeps it whatever it asks. A connection joins once, and a repeated `JOIN` is ignored.
+
+        Returns
+        -------
+        bool
+            False when the join was refused and the connection closed, else True.
         """
         if ws in self.connections:
-            return
+            return True
         if self.room_id not in rooms:
             # The room was deleted or evicted while this socket was being accepted.
             await self._close_socket(ws, ROOM_CLOSED, "Room closed")
-            return
+            return False
         user_id = user["id"]
         if user_id in self.removed:
             await self._close_socket(ws, REMOVED_BY_HOST, "Removed by the host")
-            return
+            return False
         member = self._member_for(user)
         another_tab_open = user_id in self.connections.values()
         seat = self._seat_on_joining(user_id, observe=observe)
         if seat is None:
-            await self._add_observer(ws, user_id, member, another_tab_open)
-            return
+            return await self._add_observer(ws, user_id, member, another_tab_open)
 
         if user_id not in self.seat_by_user:
             self.held_seats.pop(user_id, None)
@@ -277,7 +281,7 @@ class GameRoom:
             # The seat, roster, and tape are unchanged; only this new tab needs the current view.
             await _send(ws, self._members_payload())
             await self._send_snapshot(ws, seat)
-            return
+            return True
 
         self.state.seats[seat].connected = True
         self.state.bump_version()
@@ -287,6 +291,7 @@ class GameRoom:
         await self._announce_members()
         await self.broadcast_snapshots()
         await self.log([{"text": f"{member.name} joined"}])
+        return True
 
     def _member_for(self, user: dict) -> Member:
         """Record the joining account under its member id, minting one on its first join, with the
@@ -303,22 +308,24 @@ class GameRoom:
 
     async def _add_observer(
         self, ws: WebSocket, user_id: int, member: Member, another_tab_open: bool
-    ):
+    ) -> bool:
         """Admit a connection that holds no seat as an observer of the public view, unless the room
-        already has as many observers as it allows, in which case the connection is closed."""
+        already has as many observers as it allows, in which case the connection is closed and
+        False returned."""
         if self._observer_count() >= MAX_OBSERVERS:
             await self._refuse(ws, "Room is full")
             await self._close_socket(ws, ROOM_FULL, "Room full")
-            return
+            return False
         self.connections[ws] = user_id
         await self._send_hello_and_history(ws, member, None)
         await self._send_snapshot(ws, None)
         if another_tab_open:
             await _send(ws, self._members_payload())
-            return
+            return True
         await self._announce_members()
         logger.info(f"{member.name} is observing room {self.room_id}")
         await self.log([{"text": f"{member.name} is watching"}])
+        return True
 
     async def _send_hello_and_history(self, ws: WebSocket, member: Member, seat: PlayerId | None):
         hello = ServerHello(
@@ -1131,7 +1138,10 @@ async def websocket_endpoint(websocket: WebSocket, room_id: str):
                     # Identity comes from the authenticated account, not the client frame; the JOIN
                     # name is vestigial and ignored.
                     player_name = user["display_name"]
-                    await game_room.add_player(websocket, user, observe=message.join.observe)
+                    if not await game_room.add_player(
+                        websocket, user, observe=message.join.observe
+                    ):
+                        return
 
                 elif message.type == "INTENT":
                     if message.intent is not None:
