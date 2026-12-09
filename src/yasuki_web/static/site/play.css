@@ -206,6 +206,12 @@
   font-style: italic;
 }
 
+.seats .ready-mark {
+  color: var(--r-gold);
+  font-size: 0.8rem;
+  font-variant: small-caps;
+}
+
 .room-actions {
   display: flex;
   gap: 0.5rem;
@@ -224,6 +230,15 @@
 
 .room .btn:hover {
   border-color: var(--r-gold);
+}
+
+.room .btn:disabled,
+.room .btn:disabled:hover {
+  border-color: var(--r-line);
+  background: #fff;
+  color: var(--r-ink);
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .room .btn:focus-visible {

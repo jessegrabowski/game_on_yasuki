@@ -172,7 +172,7 @@ def test_an_observer_is_refused_every_table_change(room):
 
     asyncio.run(room.handle_intent(watcher, IntentEnvelope(op=IntentOp.SET_HONOR, value=20)))
     asyncio.run(room.handle_load_deck(watcher, "Fate:\n  - Ambush\n"))
-    asyncio.run(room.handle_ready(watcher, True))
+    asyncio.run(room.handle_ready(watcher, True, seq=room.state.seq))
     asyncio.run(room.handle_reset(watcher))
     asyncio.run(room.handle_take_favor(watcher))
 
@@ -194,7 +194,7 @@ def test_an_observer_chats_and_receives_the_public_view_on_every_broadcast(room)
     assert (ada.sent[-1]["type"], ada.sent[-1]["text"]) == ("CHAT", "good luck")
 
     watcher.sent.clear()
-    asyncio.run(room.handle_ready(ada, False))
+    asyncio.run(room.handle_ready(ada, False, seq=room.state.seq))
     snapshots = [m for m in watcher.sent if m["type"] == "SNAPSHOT"]
     assert [m["snapshot"]["your_seat"] for m in snapshots] == [None]
 

@@ -3,10 +3,11 @@ import asyncio
 import pytest
 from pydantic import ValidationError
 
-from yasuki_web.websocket import GameRoom, _entry_names
+from yasuki_web.websocket import GameRoom, PendingDeck, _entry_names
 from yasuki_web.schemas import ClientMessage, LoadDeckRequest
 from yasuki_web.rooms import new_room, rooms
 from yasuki_core.decklist import parse_deck_yaml
+from yasuki_core.engine.players import PlayerId
 
 from tests.yasuki_web._support import FakeWS, account
 
@@ -55,7 +56,7 @@ def test_loading_a_deck_stashes_parsed_lists_for_the_player(room):
     ws = _seat(room)
     asyncio.run(room.handle_load_deck(ws, DECK_YAML))
 
-    stashed = room.pending_decks[account("Ada")["id"]]
+    stashed = room.pending_decks[account("Ada")["id"]].parsed
     assert [e["name"] for e in stashed["pre_game"]] == ["Kyuden Hida"]
     assert stashed["dynasty"][0] == {
         "name": "Kuni Yori",
@@ -116,29 +117,32 @@ def test_each_player_stashes_their_own_deck(room):
     asyncio.run(room.handle_load_deck(ada, DECK_YAML))
     asyncio.run(room.handle_load_deck(kenji, "name: Crane\nDynasty:\n  - Doji Hoturi"))
 
-    assert room.pending_decks[account("Ada")["id"]]["name"] == "Crab Beats"
-    assert room.pending_decks[account("Kenji")["id"]]["name"] == "Crane"
+    assert room.pending_decks[account("Ada")["id"]].parsed["name"] == "Crab Beats"
+    assert room.pending_decks[account("Kenji")["id"]].parsed["name"] == "Crane"
 
 
 def test_a_player_taking_a_vacated_seat_inherits_neither_deck_nor_ready(room):
     ada = _seat(room, "Ada")
+    _seat(room, "Mei")  # an unready opponent, so Ada's ready does not deal
     asyncio.run(room.handle_load_deck(ada, DECK_YAML))
-    asyncio.run(room.handle_ready(ada, True))
+    asyncio.run(room.handle_ready(ada, True, seq=room.state.seq))
     asyncio.run(room.remove_player(ada))
 
     kenji = _seat(room, "Kenji")
-    assert not room.state.seats[room.seat_of(kenji)].ready
-    asyncio.run(room.handle_ready(kenji, True))
+    assert room.seat_of(kenji) is PlayerId.P1
+    assert not room.state.seats[PlayerId.P1].ready
+    asyncio.run(room.handle_ready(kenji, True, seq=room.state.seq))
     assert kenji.sent[-1]["message"] == "Load a deck before readying"
 
 
 def test_a_deck_survives_its_player_reconnecting_before_the_deal(room):
     ada = _seat(room, "Ada")
+    _seat(room, "Mei")  # an unready opponent, so Ada's ready does not deal
     asyncio.run(room.handle_load_deck(ada, DECK_YAML))
     asyncio.run(room.remove_player(ada))
 
     returning = _seat(room, "Ada")
-    asyncio.run(room.handle_ready(returning, True))
+    asyncio.run(room.handle_ready(returning, True, seq=room.state.seq))
     assert room.state.seats[room.seat_of(returning)].ready
 
 
@@ -162,7 +166,9 @@ def test_setup_leaves_rulebook_proxies_on_the_table(room):
     """
     for name in ("Ada", "Kenji"):
         _seat(room, name)
-        room.pending_decks[account(name)["id"]] = parse_deck_yaml(DECK_YAML)
+        room.pending_decks[account(name)["id"]] = PendingDeck(
+            parsed=parse_deck_yaml(DECK_YAML), name="D"
+        )
 
     asyncio.run(room._run_setup())
 

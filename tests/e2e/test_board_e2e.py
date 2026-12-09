@@ -113,12 +113,12 @@ def _open_two_players(new_player, p1_view=None, p2_view=None):
 
 
 def _deal_two_players(new_player, p1_view=None, p2_view=None):
-    # Seat two players and deal a real two-seat table: each loads the same minimal deck and readies
-    # (not solo), so the server deals once both seats are ready and populates the creatable tokens.
+    # Seat two players and deal a real two-seat table: each loads the same minimal deck and readies,
+    # so the server deals once both seats are ready and populates the creatable tokens.
     p1, p2, room_id = _open_two_players(new_player, p1_view, p2_view)
     for page in (p1, p2):
         send(page, {"type": "LOAD_DECK", "room": room_id, "load_deck": {"yaml": DECK_YAML}})
-        send(page, {"type": "READY", "room": room_id, "ready": {"ready": True}})
+        page.click("#readyButton")
     for page in (p1, p2):
         page.wait_for_selector('[data-zone="province"] .zone-card[data-card-id]')
     return p1, p2, room_id

@@ -1,10 +1,31 @@
+from dataclasses import asdict, dataclass
+
 from yasuki_core.engine.intent_handlers import locked_ops
+from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.redaction import ViewSnapshot, HiddenCard
 from yasuki_core.engine.table import ZoneKey, DeckKey, AttachTarget
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.prints import SenseiPrint, StrongholdPrint, WindPrint
 
 _PREGAME_PRINTS = (StrongholdPrint, SenseiPrint, WindPrint)
+
+
+@dataclass(frozen=True, slots=True)
+class SeatStatus:
+    deck: str | None
+    wants_new_game: bool
+
+
+_EMPTY_SEAT = SeatStatus(deck=None, wants_new_game=False)
+
+
+@dataclass(frozen=True, slots=True)
+class RoomStatus:
+    """The room's pre-game state, which lives on the room and not on the table: whether the table
+    is dealt, and for each played seat the deck its player loaded and their new-game vote."""
+
+    dealt: bool
+    seats: dict[PlayerId, SeatStatus]
 
 
 def _zone_key_str(key: ZoneKey) -> str:
@@ -114,8 +135,11 @@ def serialize_deck_cards(cards: list[L5RCard]) -> list[dict]:
     return [_card(card) for card in reversed(cards)]
 
 
-def serialize_snapshot(snapshot: ViewSnapshot, token_names: dict[str, str] | None = None) -> dict:
-    """Serialize a redacted ``ViewSnapshot`` to the JSON-ready shape the board client renders from.
+def serialize_snapshot(
+    snapshot: ViewSnapshot, *, room: RoomStatus, token_names: dict[str, str] | None = None
+) -> dict:
+    """Serialize a redacted ``ViewSnapshot`` and the room's ``RoomStatus`` to the JSON-ready shape
+    the board client renders from.
 
     Cards the viewer may not identify are already ``HiddenCard`` stubs in the snapshot, so this
     serializer cannot leak an identity it was not handed. Zone and deck keys are flattened to stable
@@ -124,10 +148,14 @@ def serialize_snapshot(snapshot: ViewSnapshot, token_names: dict[str, str] | Non
     ``token_names`` maps a creatable-token card id to its display name. When given, a battlefield or
     province card that creates tokens carries a ``creates`` list for the per-card "Create" menu (a
     face-down province card is a ``HiddenCard`` stub, so its creations stay concealed).
+
+    Every viewer gets each seat's deck name, which the load already announced in the game log. A
+    seat nobody plays has no deck and no vote.
     """
     return {
         "seq": snapshot.seq,
         "your_seat": snapshot.viewer.name if snapshot.viewer is not None else None,
+        "dealt": room.dealt,
         "seats": {
             seat.name: {
                 "name": view.name,
@@ -135,6 +163,7 @@ def serialize_snapshot(snapshot: ViewSnapshot, token_names: dict[str, str] | Non
                 "ready": view.ready,
                 "connected": view.connected,
                 "avatar": view.avatar,
+                **asdict(room.seats.get(seat, _EMPTY_SEAT)),
             }
             for seat, view in snapshot.seats.items()
         },

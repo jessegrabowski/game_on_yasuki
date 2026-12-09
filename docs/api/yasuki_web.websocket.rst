@@ -9,6 +9,7 @@ yasuki_web.websocket
 
     GameRoom
     Member
+    PendingDeck
 
 .. rubric:: Functions
 

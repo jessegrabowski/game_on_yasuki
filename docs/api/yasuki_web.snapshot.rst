@@ -3,6 +3,13 @@ yasuki_web.snapshot
 
 .. currentmodule:: yasuki_web.snapshot
 
+.. rubric:: Classes
+
+.. autosummary::
+
+    RoomStatus
+    SeatStatus
+
 .. rubric:: Functions
 
 .. autosummary::

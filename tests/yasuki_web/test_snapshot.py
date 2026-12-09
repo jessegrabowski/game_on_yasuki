@@ -7,14 +7,30 @@ from yasuki_core.engine.zones import ProvinceZone
 from yasuki_core.engine.redaction import redact
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import Side
-from yasuki_web.snapshot import serialize_snapshot
+from yasuki_web.snapshot import RoomStatus, SeatStatus, serialize_snapshot
 from yasuki_core.game_pieces.prints import CardPrint
 
 P1, P2 = PlayerId.P1, PlayerId.P2
 
 
-def _serialized(table, viewer, token_names=None):
-    return serialize_snapshot(redact(table, viewer), token_names)
+NO_ROOM_STATUS = RoomStatus(dealt=False, seats={})
+
+
+def _serialized(table, viewer, token_names=None, room=NO_ROOM_STATUS):
+    return serialize_snapshot(redact(table, viewer), room=room, token_names=token_names)
+
+
+def test_room_status_rides_on_each_seat_and_an_unplayed_seat_has_no_deck_or_vote():
+    table = TableState.empty_two_seat("Ada", "Kenji")
+    room = RoomStatus(dealt=True, seats={P1: SeatStatus(deck="Crab", wants_new_game=True)})
+
+    snapshot = _serialized(table, P2, room=room)
+
+    assert snapshot["dealt"] is True
+    assert snapshot["seats"]["P1"]["deck"] == "Crab"
+    assert snapshot["seats"]["P1"]["wants_new_game"] is True
+    assert snapshot["seats"]["P2"]["deck"] is None
+    assert snapshot["seats"]["P2"]["wants_new_game"] is False
 
 
 def test_opponent_hand_card_is_a_back_stub_with_no_identity():
@@ -320,6 +336,8 @@ def test_seats_are_public():
         "ready": False,
         "connected": False,
         "avatar": None,
+        "deck": None,
+        "wants_new_game": False,
     }
     assert seats["P2"]["ready"] is True
 

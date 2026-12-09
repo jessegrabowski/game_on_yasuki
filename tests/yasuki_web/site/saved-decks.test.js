@@ -9,7 +9,9 @@ import {
   fetchMyDecks,
   fetchDeckYaml,
   deckLabel,
-  openSavedDeckPicker,
+  openDeckPicker,
+  SIGN_IN_NOTICE,
+  UNAVAILABLE_NOTICE,
 } from '../../../src/yasuki_web/static/site/saved-decks.js';
 
 const respond = (body, { ok = true, status = 200 } = {}) =>
@@ -23,12 +25,17 @@ beforeEach(() => {
 describe('fetchMyDecks', () => {
   it('returns the decks when signed in', async () => {
     fetch.mock.mockImplementation(() => respond({ decks: [{ slug: 'a' }] }));
-    assert.deepEqual(await fetchMyDecks(), [{ slug: 'a' }]);
+    assert.deepEqual(await fetchMyDecks(), { decks: [{ slug: 'a' }], notice: null });
   });
 
-  it('returns null when unauthorized, signalling sign-in', async () => {
+  it('asks a player who is not signed in to sign in', async () => {
     fetch.mock.mockImplementation(() => respond({}, { ok: false, status: 401 }));
-    assert.equal(await fetchMyDecks(), null);
+    assert.deepEqual(await fetchMyDecks(), { decks: [], notice: SIGN_IN_NOTICE });
+  });
+
+  it('reports saved decks unavailable on any other failure', async () => {
+    fetch.mock.mockImplementation(() => respond({}, { ok: false, status: 503 }));
+    assert.deepEqual(await fetchMyDecks(), { decks: [], notice: UNAVAILABLE_NOTICE });
   });
 });
 
@@ -58,33 +65,37 @@ describe('deckLabel', () => {
   });
 });
 
-describe('openSavedDeckPicker', () => {
-  const slugs = (handle) =>
-    handle.el.children[0].children[1].children.map((li) => li.dataset.slug);
+describe('openDeckPicker', () => {
+  const open = (props) => openDeckPicker({ onPick: () => {}, onFile: () => {}, ...props });
+  const list = (handle) => handle.el.children[0].children[1];
+  const fileButton = (handle) => handle.el.children[0].children[2].children[0];
 
   it('lists each deck by slug', () => {
-    const handle = openSavedDeckPicker({
-      decks: [{ slug: 'a', name: 'A' }, { slug: 'b', name: 'B' }],
-      onPick: () => {},
-    });
-    assert.deepEqual(slugs(handle), ['a', 'b']);
+    const handle = open({ decks: [{ slug: 'a', name: 'A' }, { slug: 'b', name: 'B' }] });
+    assert.deepEqual(list(handle).children.map((li) => li.dataset.slug), ['a', 'b']);
   });
 
   it('calls onPick with the chosen slug and closes', () => {
     const picked = [];
-    const handle = openSavedDeckPicker({
+    const handle = open({
       decks: [{ slug: 'a', name: 'A' }, { slug: 'b', name: 'B' }],
       onPick: (slug) => picked.push(slug),
     });
-    const list = handle.el.children[0].children[1];
-    list.children[1]._emit('click', {});
+    list(handle).children[1]._emit('click', {});
     assert.deepEqual(picked, ['b']);
   });
 
   it('shows an empty-state row when there are no decks', () => {
-    const handle = openSavedDeckPicker({ decks: [], onPick: () => {} });
-    const list = handle.el.children[0].children[1];
-    assert.equal(list.children.length, 1);
-    assert.equal(list.children[0].dataset.slug, undefined);
+    const handle = open({ decks: [] });
+    assert.equal(list(handle).children.length, 1);
+    assert.equal(list(handle).children[0].dataset.slug, undefined);
+  });
+
+  it('shows a notice in place of the decks and still offers the file', () => {
+    let chose = false;
+    const handle = open({ decks: [], notice: SIGN_IN_NOTICE, onFile: () => (chose = true) });
+    assert.equal(list(handle).children[0].textContent, SIGN_IN_NOTICE);
+    fileButton(handle)._emit('click', {});
+    assert.ok(chose);
   });
 });

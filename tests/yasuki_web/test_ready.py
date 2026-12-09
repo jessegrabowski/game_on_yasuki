@@ -93,15 +93,15 @@ def _both_loaded(room):
 
 def test_one_ready_seat_does_not_trigger_setup(room):
     ada, _ = _both_loaded(room)
-    asyncio.run(room.handle_ready(ada, True))
+    asyncio.run(room.handle_ready(ada, True, seq=room.state.seq))
     assert not room.setup_done
 
 
 @pytest.mark.db
-def test_solo_ready_deals_a_one_seat_goldfish_table(room):
+def test_a_lone_ready_deals_a_one_seat_goldfish_table(room):
     ada = _seat(room, "Ada")
     asyncio.run(room.handle_load_deck(ada, DECK_YAML))
-    asyncio.run(room.handle_ready(ada, True, solo=True))
+    asyncio.run(room.handle_ready(ada, True, seq=room.state.seq))
 
     assert room.setup_done
     assert len(room.state.decks[DeckKey(PlayerId.P1, Side.DYNASTY)].cards) == 6
@@ -112,25 +112,95 @@ def test_solo_ready_deals_a_one_seat_goldfish_table(room):
 def test_a_deck_left_behind_by_a_departed_player_is_not_dealt(room):
     ada, kenji = _both_loaded(room)
     asyncio.run(room.remove_player(ada))
-    asyncio.run(room.handle_ready(kenji, True, solo=True))
+    asyncio.run(room.handle_ready(kenji, True, seq=room.state.seq))
 
     assert room.setup_done
     assert room.state.decks[DeckKey(PlayerId.P1, Side.DYNASTY)].cards == []
     assert len(room.state.decks[DeckKey(PlayerId.P2, Side.DYNASTY)].cards) == 6
 
 
-def test_a_lone_ready_without_solo_waits_for_an_opponent(room):
-    ada = _seat(room, "Ada")
-    asyncio.run(room.handle_load_deck(ada, DECK_YAML))
-    asyncio.run(room.handle_ready(ada, True))
+def test_standing_down_keeps_the_table_waiting(room):
+    ada, kenji = _both_loaded(room)
+    asyncio.run(room.handle_ready(ada, True, seq=room.state.seq))
+    asyncio.run(room.handle_ready(ada, False, seq=room.state.seq))
+    asyncio.run(room.handle_ready(kenji, True, seq=room.state.seq))
     assert not room.setup_done
+
+
+def _last_snapshot(ws):
+    return next(m["snapshot"] for m in reversed(ws.sent) if m["type"] == "SNAPSHOT")
+
+
+def test_the_snapshot_carries_each_seats_deck_and_whether_the_table_is_dealt(room):
+    ada, kenji = _seat(room, "Ada"), _seat(room, "Kenji")
+    asyncio.run(room.handle_load_deck(ada, DECK_YAML))
+
+    snapshot = _last_snapshot(kenji)
+    assert snapshot["dealt"] is False
+    assert snapshot["seats"]["P1"]["deck"] == "D"
+    assert snapshot["seats"]["P2"]["deck"] is None
+
+
+def test_loading_a_deck_and_a_lone_new_game_vote_each_advance_the_snapshot_seq(room):
+    ada, kenji = _seat(room, "Ada"), _seat(room, "Kenji")
+    before_load = room.state.seq
+    asyncio.run(room.handle_load_deck(ada, DECK_YAML))
+    assert _last_snapshot(kenji)["seq"] > before_load
+
+    before_vote = room.state.seq
+    asyncio.run(room.handle_reset(ada))
+    assert _last_snapshot(kenji)["seq"] > before_vote
+
+
+@pytest.mark.db
+def test_the_snapshot_carries_each_seats_new_game_vote(room):
+    ada, kenji = _both_loaded(room)
+    asyncio.run(room.handle_ready(ada, True, seq=room.state.seq))
+    asyncio.run(room.handle_ready(kenji, True, seq=room.state.seq))
+    asyncio.run(room.handle_reset(ada))
+
+    snapshot = _last_snapshot(kenji)
+    assert snapshot["dealt"] is True
+    assert snapshot["seats"]["P1"]["wants_new_game"] is True
+    assert snapshot["seats"]["P2"]["wants_new_game"] is False
+
+
+@pytest.mark.db
+def test_the_deal_tells_only_the_owner_which_decklist_names_no_card_matched(room):
+    ada, kenji = _seat(room, "Ada"), _seat(room, "Kenji")
+    asyncio.run(room.handle_load_deck(ada, DECK_YAML + "  - 2x Kuni Yorri\n  - Ambsh\n"))
+    asyncio.run(room.handle_load_deck(kenji, DECK_YAML))
+    asyncio.run(room.handle_ready(ada, True, seq=room.state.seq))
+    asyncio.run(room.handle_ready(kenji, True, seq=room.state.seq))
+
+    def log_lines(messages):
+        return ["".join(p["text"] for p in m["parts"]) for m in messages if m["type"] == "LOG"]
+
+    missing = "Not found, so left out of your deck: Kuni Yorri, Ambsh"
+    assert missing in log_lines(ada.sent)
+    assert missing not in log_lines(kenji.sent)
+    assert missing not in log_lines(room.log_history)
+
+
+@pytest.mark.db
+def test_a_ready_from_a_view_older_than_a_seat_change_does_not_deal(room):
+    ada, kenji = _both_loaded(room)
+    stale = room.state.seq
+    asyncio.run(room.remove_player(kenji))
+
+    asyncio.run(room.handle_ready(ada, True, seq=stale))
+    assert not room.setup_done
+    assert room.state.seats[PlayerId.P1].ready
+
+    asyncio.run(room.handle_ready(ada, True, seq=_last_snapshot(ada)["seq"]))
+    assert room.setup_done
 
 
 @pytest.mark.db
 def test_reset_needs_every_seated_player_to_agree(room):
     ada, kenji = _both_loaded(room)
-    asyncio.run(room.handle_ready(ada, True))
-    asyncio.run(room.handle_ready(kenji, True))
+    asyncio.run(room.handle_ready(ada, True, seq=room.state.seq))
+    asyncio.run(room.handle_ready(kenji, True, seq=room.state.seq))
     assert room.setup_done
 
     asyncio.run(room.handle_reset(ada))  # one vote, table stands
@@ -143,8 +213,8 @@ def test_reset_needs_every_seated_player_to_agree(room):
     assert not room.state.seats[PlayerId.P1].ready
 
     # Decks are kept, so readying again deals a fresh game without reloading.
-    asyncio.run(room.handle_ready(ada, True))
-    asyncio.run(room.handle_ready(kenji, True))
+    asyncio.run(room.handle_ready(ada, True, seq=room.state.seq))
+    asyncio.run(room.handle_ready(kenji, True, seq=room.state.seq))
     assert room.setup_done
     assert len(room.state.decks[DeckKey(PlayerId.P1, Side.DYNASTY)].cards) == 6
 
@@ -159,7 +229,7 @@ def test_the_lobby_lists_a_dealt_room_as_playing_until_a_new_game(room, client):
     asyncio.run(room.handle_load_deck(ada, DECK_YAML))
     assert listed_state() == "waiting"
 
-    asyncio.run(room.handle_ready(ada, True, solo=True))
+    asyncio.run(room.handle_ready(ada, True, seq=room.state.seq))
     assert listed_state() == "playing"
 
     asyncio.run(room.handle_reset(ada))
@@ -173,8 +243,8 @@ def test_the_lobby_marks_a_seat_held_for_a_departed_player_until_a_new_game(room
         return next(entry["you_seated"] for entry in listed if entry["id"] == "r1")
 
     ada, kenji = _both_loaded(room)
-    asyncio.run(room.handle_ready(ada, True))
-    asyncio.run(room.handle_ready(kenji, True))
+    asyncio.run(room.handle_ready(ada, True, seq=room.state.seq))
+    asyncio.run(room.handle_ready(kenji, True, seq=room.state.seq))
     asyncio.run(room.remove_player(ada))
     assert ada_seated()
 
@@ -186,7 +256,7 @@ def test_the_lobby_marks_a_seat_held_for_a_departed_player_until_a_new_game(room
 def test_a_solo_goldfisher_resets_on_their_own(room):
     ada = _seat(room, "Ada")
     asyncio.run(room.handle_load_deck(ada, DECK_YAML))
-    asyncio.run(room.handle_ready(ada, True, solo=True))
+    asyncio.run(room.handle_ready(ada, True, seq=room.state.seq))
     assert room.setup_done
 
     asyncio.run(room.handle_reset(ada))  # lone seat, so unanimous
@@ -197,8 +267,8 @@ def test_a_solo_goldfisher_resets_on_their_own(room):
 @pytest.mark.db
 def test_the_seat_going_second_plays_its_strongholds_back_face(room):
     ada, kenji = _both_loaded(room)
-    asyncio.run(room.handle_ready(ada, True))
-    asyncio.run(room.handle_ready(kenji, True))
+    asyncio.run(room.handle_ready(ada, True, seq=room.state.seq))
+    asyncio.run(room.handle_ready(kenji, True, seq=room.state.seq))
 
     strongholds = [
         card for card in room.state.battlefield.cards if card.printed.name == "Kyuden Hida"
@@ -211,8 +281,8 @@ def test_the_seat_going_second_plays_its_strongholds_back_face(room):
 @pytest.mark.db
 def test_both_ready_deals_the_table_and_broadcasts(room):
     ada, kenji = _both_loaded(room)
-    asyncio.run(room.handle_ready(ada, True))
-    asyncio.run(room.handle_ready(kenji, True))
+    asyncio.run(room.handle_ready(ada, True, seq=room.state.seq))
+    asyncio.run(room.handle_ready(kenji, True, seq=room.state.seq))
 
     assert room.setup_done
     assert len(room.state.decks[DeckKey(PlayerId.P1, Side.DYNASTY)].cards) == 6
@@ -223,8 +293,8 @@ def test_both_ready_deals_the_table_and_broadcasts(room):
 @pytest.mark.db
 def test_the_deal_fills_provinces_and_draws_the_starting_hand(room):
     ada, kenji = _both_loaded(room)
-    asyncio.run(room.handle_ready(ada, True))
-    asyncio.run(room.handle_ready(kenji, True))
+    asyncio.run(room.handle_ready(ada, True, seq=room.state.seq))
+    asyncio.run(room.handle_ready(kenji, True, seq=room.state.seq))
 
     # The deck-count tests only prove cards left the decks; assert where they landed.
     hand = room.state.zones[ZoneKey(PlayerId.P1, ZoneRole.HAND)]
@@ -240,7 +310,7 @@ def test_the_deal_fills_provinces_and_draws_the_starting_hand(room):
 
 def test_readying_without_a_deck_is_rejected(room):
     ada = _seat(room, "Ada")
-    asyncio.run(room.handle_ready(ada, True))
+    asyncio.run(room.handle_ready(ada, True, seq=room.state.seq))
     assert ada.sent[-1]["type"] == "ERROR"
     assert not room.state.seats[PlayerId.P1].ready
 
@@ -248,11 +318,11 @@ def test_readying_without_a_deck_is_rejected(room):
 @pytest.mark.db
 def test_re_ready_after_setup_does_not_rerun_it(room):
     ada, kenji = _both_loaded(room)
-    asyncio.run(room.handle_ready(ada, True))
-    asyncio.run(room.handle_ready(kenji, True))
+    asyncio.run(room.handle_ready(ada, True, seq=room.state.seq))
+    asyncio.run(room.handle_ready(kenji, True, seq=room.state.seq))
     log_after_setup = room.intent_log
 
-    asyncio.run(room.handle_ready(ada, True))
+    asyncio.run(room.handle_ready(ada, True, seq=room.state.seq))
 
     assert room.intent_log is log_after_setup  # rerunning setup would re-seed a new log
 
@@ -260,8 +330,8 @@ def test_re_ready_after_setup_does_not_rerun_it(room):
 @pytest.mark.db
 def test_setup_snapshot_holds_redaction_and_honor(room):
     ada, kenji = _both_loaded(room)
-    asyncio.run(room.handle_ready(ada, True))
-    asyncio.run(room.handle_ready(kenji, True))
+    asyncio.run(room.handle_ready(ada, True, seq=room.state.seq))
+    asyncio.run(room.handle_ready(kenji, True, seq=room.state.seq))
 
     snapshot = ada.sent[-1]["snapshot"]
     assert snapshot["your_seat"] == "P1"

@@ -36,9 +36,10 @@ def test_create_token_from_a_revealed_province_card(new_player):
     page = new_player({"width": 1280, "height": 800})
     room_id = create_room(page)
 
-    # Solo goldfish: load a deck, then ready up alone so the server deals a one-seat table.
+    # Goldfish: load a deck, then ready up alone so the server deals a one-seat table. The click
+    # waits for the button to enable once the snapshot reports the loaded deck.
     send(page, {"type": "LOAD_DECK", "room": room_id, "load_deck": {"yaml": DECK_YAML}})
-    send(page, {"type": "READY", "room": room_id, "ready": {"ready": True, "solo": True}})
+    page.click("#readyButton")
 
     # Setup deals every dynasty card face-down into a province (rendered as flow-positioned
     # `.zone-card`, not absolute `.board-card`). Grab one and they're all Weapon Artist.

@@ -26,7 +26,7 @@ from yasuki_web.schemas import (
     ServerLog,
     ServerDeckContents,
 )
-from yasuki_web.snapshot import serialize_snapshot, serialize_deck_cards
+from yasuki_web.snapshot import RoomStatus, SeatStatus, serialize_snapshot, serialize_deck_cards
 from yasuki_web.game_log import describe_intent
 from yasuki_web.rooms import RoomState, rooms
 
@@ -105,6 +105,12 @@ def _deck_display_name(parsed: dict, filename: str | None) -> str:
     return (filename or "").strip() or _UNNAMED_DECK_LABEL
 
 
+@dataclass(frozen=True, slots=True)
+class PendingDeck:
+    parsed: dict
+    name: str
+
+
 def _entry_names(entry: dict):
     """The card names a decklist entry references: its own, plus its art-swap donor's when
     present."""
@@ -168,8 +174,11 @@ class GameRoom:
         self._token_names: dict[str, str] = {}
         # Parsed decklists awaiting setup, keyed by the account that loaded them, so a deck follows
         # its player and never passes to whoever sits in a seat next.
-        self.pending_decks: dict[int, dict] = {}
+        self.pending_decks: dict[int, PendingDeck] = {}
         self.setup_done = False
+        # The view version at the last change in who sits where. A READY sent from an older view
+        # never deals, so a seat emptied since the click cannot turn it into a solo deal.
+        self.roster_seq = self.state.seq
         # Seats that have voted for a new game; the table clears once every seated player has.
         self.reset_votes: set[PlayerId] = set()
         # Chat and log persist for the room's lifetime so a player who joins (or rejoins) sees what
@@ -284,7 +293,7 @@ class GameRoom:
             return True
 
         self.state.seats[seat].connected = True
-        self.state.bump_version()
+        self._roster_changed()
         self.intent_log.append(
             SessionEntry(ts=time.time(), seat=seat, name=member.name, event="join")
         )
@@ -517,7 +526,7 @@ class GameRoom:
         info = self.state.seats[seat]
         info.name, info.avatar = member.name, member.avatar
         info.ready, info.connected = False, True
-        self.state.bump_version()
+        self._roster_changed()
         self.intent_log.append(
             SessionEntry(ts=time.time(), seat=seat, name=member.name, event="join")
         )
@@ -526,7 +535,7 @@ class GameRoom:
         """Take an account off the seat it plays: held for it once the game is dealt, else freed."""
         seat = self.seat_by_user.pop(user_id)
         self.state.seats[seat].connected = False
-        self.state.bump_version()
+        self._roster_changed()
         self.reset_votes.discard(seat)
         if self.setup_done:
             self.held_seats[user_id] = seat
@@ -536,7 +545,7 @@ class GameRoom:
         seat = self.held_seats.pop(user_id)
         self.seat_by_user[user_id] = seat
         self.state.seats[seat].connected = True
-        self.state.bump_version()
+        self._roster_changed()
         name = self.members[user_id].name
         self.intent_log.append(SessionEntry(ts=time.time(), seat=seat, name=name, event="join"))
 
@@ -549,9 +558,13 @@ class GameRoom:
         if self.setup_done:
             self._clear_table()
         self.state.seats[seat] = SeatInfo(name=seat.name)
-        self.state.bump_version()
+        self._roster_changed()
         name = self.members[user_id].name
         self.intent_log.append(SessionEntry(ts=time.time(), seat=seat, name=name, event="leave"))
+
+    def _roster_changed(self):
+        self.state.bump_version()
+        self.roster_seq = self.state.seq
 
     def _detach(self, ws: WebSocket) -> int | None:
         """Drop ``ws`` from the room, returning the account it belonged to, if it had joined."""
@@ -721,17 +734,22 @@ class GameRoom:
                 ).model_dump(),
             )
             return
-        self.pending_decks[user_id] = parsed
-        deck_name = _deck_display_name(parsed, filename)
-        await self.log([{"text": f"{self._name_of(ws)} loaded "}, {"text": deck_name}])
+        deck = PendingDeck(parsed=parsed, name=_deck_display_name(parsed, filename))
+        self.pending_decks[user_id] = deck
+        self.state.bump_version()
+        await self.broadcast_snapshots()
+        await self.log([{"text": f"{self._name_of(ws)} loaded "}, {"text": deck.name}])
 
-    async def handle_ready(self, ws: WebSocket, ready: bool, solo: bool = False):
-        """Set the acting seat's ready flag and deal the opening table once everyone seated is
-        ready.
+    async def handle_ready(self, ws: WebSocket, ready: bool, seq: int):
+        """Set the acting seat's ready flag and deal the opening table once every connected seat
+        is ready.
 
-        Readying requires a loaded deck. A normal ready waits for both seats, while `solo` deals
-        a one-seat goldfish table for the lone player. Setup runs at most once, so use `RESET` to
-        start a fresh game."""
+        Readying requires a loaded deck. A lone seated player who readies is dealt a one-seat
+        goldfish table. ``seq`` is the version of the snapshot the player acted from. A ready sent
+        from a view older than the last change in who is seated is recorded but deals nothing, and
+        the fresh snapshot lets the player confirm against the current table. Setup runs at most
+        once, so use `RESET` to start a fresh game.
+        """
         seat = await self._acting_seat(ws)
         if seat is None:
             return
@@ -751,18 +769,18 @@ class GameRoom:
                 event="ready" if ready else "unready",
             )
         )
-        if ready and not self.setup_done and self._ready_to_deal(solo):
-            await self._run_setup()
+        unresolved: dict[int, list[str]] = {}
+        if ready and not self.setup_done and seq >= self.roster_seq and self._ready_to_deal():
+            unresolved = await self._run_setup()
             self.setup_done = True
             self._set_listing_state(RoomState.PLAYING)
         await self.broadcast_snapshots()
+        for user_id, names in unresolved.items():
+            await self._tell(user_id, f"Not found, so left out of your deck: {', '.join(names)}")
 
-    def _ready_to_deal(self, solo: bool) -> bool:
-        """Both seats ready, or one ready player who opted to goldfish solo."""
+    def _ready_to_deal(self) -> bool:
         seated = self._connected_seats()
-        if not seated or not all(self.state.seats[seat].ready for seat in seated):
-            return False
-        return len(seated) == len(PlayerId) or solo
+        return bool(seated) and all(self.state.seats[seat].ready for seat in seated)
 
     async def handle_reset(self, ws: WebSocket):
         """Record the acting seat's vote for a new game. The table clears only once every seated
@@ -779,6 +797,8 @@ class GameRoom:
             await self.broadcast_snapshots()
             await self.log([{"text": "A new game begins"}])
         else:
+            self.state.bump_version()
+            await self.broadcast_snapshots()
             await self.log([{"text": f"{self._name_of(ws)} wants a new game"}])
 
     async def handle_take_favor(self, ws: WebSocket):
@@ -855,14 +875,20 @@ class GameRoom:
         if self.room_id in rooms:
             rooms[self.room_id]["state"] = state
 
-    async def _run_setup(self):
+    async def _run_setup(self) -> dict[int, list[str]]:
         """Resolve each seated player's deck and deal the opening table, then re-seed the intent log
-        so the post-setup state is the replay head."""
-        decks = {
-            seat: self.pending_decks[user]
-            for user, seat in self.seat_by_user.items()
-            if user in self.pending_decks
+        so the post-setup state is the replay head.
+
+        Returns
+        -------
+        dict mapping int to list of str
+            By account id, the decklist names that no card record matched, for each dealt deck
+            with any. Those entries are left out of the deal.
+        """
+        owners = {
+            seat: user for user, seat in self.seat_by_user.items() if user in self.pending_decks
         }
+        decks = {seat: self.pending_decks[user].parsed for seat, user in owners.items()}
         # Fetch the recipients and any art-swap donors (a borrowed printing's card may not otherwise
         # be in either deck), so the resolver can recomposite custom art.
         names = sorted(
@@ -886,9 +912,12 @@ class GameRoom:
         self.state.creatable_tokens.update(build_token_templates(proxies))
         self._token_names = {tid: tpl.name for tid, tpl in self.state.creatable_tokens.items()}
         deals = self._deal_rng.spawn(len(decks))
+        unresolved: dict[int, list[str]] = {}
         for (seat, parsed), deal in zip(decks.items(), deals, strict=True):
             resolved = resolve_decklist(parsed, records, seat, creates_map, backs=backs)
             setup_seat(self.state, seat, resolved, rng=deal)
+            if resolved.unresolved:
+                unresolved[owners[seat]] = resolved.unresolved
         # In a two-player game the lower-honor seat goes second, its stronghold flipped to its back
         # face (when it has one). A goldfish/solo table (one seat) and an honor tie leave both
         # fronts.
@@ -896,9 +925,22 @@ class GameRoom:
         if len(seats) == 2:
             flip_second_player_stronghold(self.state, seats, rng=self._deal_rng)
         self.intent_log = IntentLog(initial=InitialRecord.from_state(self.state))
+        return unresolved
 
     def _snapshot_payload(self, viewer: PlayerId | None) -> dict:
-        view = serialize_snapshot(redact(self.state, viewer), self._token_names)
+        room = RoomStatus(
+            dealt=self.setup_done,
+            seats={
+                seat: SeatStatus(
+                    deck=deck.name if (deck := self.pending_decks.get(user)) else None,
+                    wants_new_game=seat in self.reset_votes,
+                )
+                for user, seat in self.seat_by_user.items()
+            },
+        )
+        view = serialize_snapshot(
+            redact(self.state, viewer), room=room, token_names=self._token_names
+        )
         return ServerSnapshot(room=self.room_id, snapshot=view).model_dump()
 
     async def _send_snapshot(self, ws: WebSocket, viewer: PlayerId | None):
@@ -969,6 +1011,13 @@ class GameRoom:
         payload = ServerLog(room=self.room_id, parts=parts).model_dump()
         self._append_capped(self.log_history, payload)
         await self._broadcast(payload)
+
+    async def _tell(self, user_id: int, text: str):
+        """Send a game-log line to one account's connections only, kept out of the room's log
+        history."""
+        payload = ServerLog(room=self.room_id, parts=[{"text": text}]).model_dump()
+        for ws in self._connections_of(user_id):
+            await _send(ws, payload)
 
     def _favor_leaving_hand(self, intent: Intent) -> bool:
         """Whether this intent takes the Imperial Favor out of the hand holding it.
@@ -1173,7 +1222,7 @@ async def websocket_endpoint(websocket: WebSocket, room_id: str):
                 elif message.type == "READY":
                     if message.ready is not None:
                         await game_room.handle_ready(
-                            websocket, message.ready.ready, message.ready.solo
+                            websocket, message.ready.ready, message.ready.seq
                         )
 
                 elif message.type == "RESET":
