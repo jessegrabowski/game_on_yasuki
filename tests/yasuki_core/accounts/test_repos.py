@@ -2,7 +2,10 @@ from datetime import timedelta
 
 import pytest
 
-from yasuki_core.accounts import banlist, oauth_state, roles, sessions, users
+import psycopg
+
+from yasuki_core.accounts import banlist, deck_repo, oauth_state, roles, sessions, users
+from yasuki_core.accounts.decks import DeckSummary
 
 
 @pytest.fixture(autouse=True)
@@ -110,6 +113,15 @@ def _give_user_a_deck(accounts_conn, user_id: int) -> int:
             (deck_id,),
         )
         return deck_id
+
+
+def test_save_deck_raises_on_a_second_live_deck_with_the_same_name(accounts_conn):
+    user = users.upsert_user(accounts_conn, "sub", "ada@example.com", True, "Ada")
+    summary = DeckSummary(stronghold_card_id=None, clan=None, dynasty_count=0, fate_count=0)
+    deck_repo.save_deck(accounts_conn, user["id"], name="Crab Beats", cards=[], summary=summary)
+
+    with pytest.raises(psycopg.errors.UniqueViolation):
+        deck_repo.save_deck(accounts_conn, user["id"], name="Crab Beats", cards=[], summary=summary)
 
 
 def test_delete_account_erases_the_user_and_cascades_sessions_and_decks(accounts_conn):

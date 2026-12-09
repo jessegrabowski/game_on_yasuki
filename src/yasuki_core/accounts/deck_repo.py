@@ -13,6 +13,7 @@ _DECK_COLUMNS = (
 # token_urlsafe(6) is 8 base64url chars; ample space against collision, retried below regardless.
 _SLUG_BYTES = 6
 _SLUG_ATTEMPTS = 5
+_SLUG_CONSTRAINT = "decks_slug_key"
 
 
 def count_active_decks(conn: psycopg.Connection, owner_id: int) -> int:
@@ -39,8 +40,9 @@ def save_deck(
     """Insert a deck and its cards in one transaction, returning the new deck row.
 
     A fresh random slug is allocated. On the vanishingly rare collision the insert retries with a
-    new one. The cards are expected pre-validated and pre-summarized (see
-    ``decks.resolve_deck_cards`` and ``decks.summarize``).
+    new one. A second live deck with the same owner and name raises ``UniqueViolation``. The cards
+    are expected pre-validated and pre-summarized (see ``decks.resolve_deck_cards`` and
+    ``decks.summarize``).
 
     Parameters
     ----------
@@ -75,9 +77,9 @@ def save_deck(
                 )
                 _insert_cards(conn, deck["id"], cards)
             return deck
-        except psycopg.errors.UniqueViolation:
-            # resolve_deck_cards collapses duplicate variants, so the only unique column that can
-            # collide here is the slug; regenerate and retry.
+        except psycopg.errors.UniqueViolation as violation:
+            if violation.diag.constraint_name != _SLUG_CONSTRAINT:
+                raise
             continue
     raise RuntimeError("could not allocate a unique deck slug")
 
@@ -130,12 +132,11 @@ def lock_owner_decks(conn: psycopg.Connection, owner_id: int) -> None:
 
 
 def find_deck_by_name(conn: psycopg.Connection, owner_id: int, name: str) -> dict | None:
-    """The owner's most recently edited non-deleted deck with this exact name, or None."""
+    """The owner's non-deleted deck with this exact name, or None. At most one can exist."""
     with conn.cursor() as cur:
         cur.execute(
             f"SELECT {_DECK_COLUMNS} FROM decks "
-            "WHERE owner_id = %s AND name = %s AND deleted_at IS NULL "
-            "ORDER BY updated_at DESC LIMIT 1",
+            "WHERE owner_id = %s AND name = %s AND deleted_at IS NULL",
             (owner_id, name),
         )
         return cur.fetchone()

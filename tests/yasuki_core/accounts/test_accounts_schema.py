@@ -44,7 +44,37 @@ def test_rerunning_migrations_is_a_noop(accounts_conn):
             "0005_roles_table",
             "0006_account_approval",
             "0007_nullable_display_name",
+            "0008_unique_live_deck_name",
         ]
+
+
+def test_live_deck_name_migration_keeps_the_newest_copy(accounts_conn, monkeypatch):
+    with accounts_conn.cursor() as cur:
+        cur.execute("DROP INDEX idx_decks_owner_live_name")
+        cur.execute("DELETE FROM schema_migrations WHERE version = '0008_unique_live_deck_name'")
+        user_id = _new_user(cur)
+        cur.executemany(
+            "INSERT INTO decks (slug, owner_id, name, updated_at) "
+            "VALUES (%s, %s, %s, now() - %s * interval '1 day')",
+            [
+                ("old", user_id, "Crab Beats", 2),
+                ("new", user_id, "Crab Beats", 1),
+                ("solo", user_id, "Scorpion", 3),
+            ],
+        )
+
+    migration = next(m for m in _migrations() if m[0] == "0008_unique_live_deck_name")
+    monkeypatch.setattr("yasuki_core.accounts.migrate._migrations", lambda: [migration])
+    apply_migrations(accounts_conn)
+
+    with accounts_conn.cursor() as cur:
+        cur.execute("SELECT slug FROM decks WHERE deleted_at IS NULL ORDER BY slug")
+        assert [row["slug"] for row in cur.fetchall()] == ["new", "solo"]
+        with pytest.raises(psycopg.errors.UniqueViolation):
+            cur.execute(
+                "INSERT INTO decks (slug, owner_id, name) VALUES ('dup', %s, 'Scorpion')",
+                (user_id,),
+            )
 
 
 def test_user_deck_round_trip(accounts_conn):
