@@ -16,6 +16,8 @@ function tabHidden() {
   return globalThis.document?.visibilityState === 'hidden';
 }
 
+// `observe` asks to watch instead of taking a seat. `setObserve` changes what a reconnect asks for,
+// so a player who has left their seat comes back watching.
 export function connectRoom(roomId, playerName, { observe = false } = {}) {
   const events = new EventTarget();
   let socket = null;
@@ -100,6 +102,10 @@ export function connectRoom(roomId, playerName, { observe = false } = {}) {
     socket?.close();
   }
 
+  function setObserve(next) {
+    observe = next;
+  }
+
   open();
-  return { events, send, close };
+  return { events, send, close, setObserve };
 }

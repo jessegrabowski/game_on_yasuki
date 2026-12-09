@@ -375,6 +375,8 @@ export function init() {
     });
     client.events.addEventListener('MEMBERS', (e) => {
       roster = e.detail;
+      const me = roster.members.find((member) => member.id === myMember);
+      client.setObserve(!me?.seated);
       if (playersButton) playersButton.hidden = false;
       playersDialog?.update(roster);
     });

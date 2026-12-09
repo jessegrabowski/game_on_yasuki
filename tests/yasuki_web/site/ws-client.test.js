@@ -83,6 +83,18 @@ describe('connectRoom', () => {
     assert.equal(JSON.parse(latest().sent[0]).join.observe, true);
   });
 
+  it('rejoins in the role last set after a live connection drops', (t) => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const client = connectRoom('room1', 'Ada');
+    latest().acceptConnection();
+    client.setObserve(true);
+
+    latest().drop();
+    t.mock.timers.tick(RECONNECT_DELAY_MS);
+    latest().acceptConnection();
+    assert.equal(JSON.parse(latest().sent[0]).join.observe, true);
+  });
+
   it('dispatches an inbound message as an event named by its type', () => {
     const client = connectRoom('room1', 'Ada');
     let received = null;

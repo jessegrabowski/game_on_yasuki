@@ -57,6 +57,7 @@ import {
   discardSearchProps,
   init,
 } from '../../../src/yasuki_web/static/site/play-online.js';
+import { RECONNECT_DELAY_MS } from '../../../src/yasuki_web/static/site/ws-client.js';
 
 function mockJSON(body) {
   fetch.mock.mockImplementation(() =>
@@ -615,6 +616,18 @@ describe('init (room client wiring)', () => {
       room: 'r1',
       moderate: { action: 'UNSEAT', member: 'm1' },
     });
+  });
+
+  it('rejoins watching after a dropped connection once you have left your seat', async (t) => {
+    const ws = await joinedRoom();
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    openPlayers(ws, [{ id: 'm1', name: 'Ada', seated: false, held: true }]);
+
+    ws._emit('close', { code: 1006 });
+    t.mock.timers.tick(RECONNECT_DELAY_MS);
+    const rejoined = FakeWebSocket.instances.at(-1);
+    rejoined.accept();
+    assert.equal(rejoined.sent[0].join.observe, true);
   });
 
   it("hides a muted member's chat for this viewer alone, and shows it on unmute", async () => {
