@@ -25,7 +25,7 @@ import { openTokenSearch } from './token-search.js';
 import { predictSnapshot } from './optimistic.js';
 import { buildAvatarElement } from './avatar.js';
 
-// What the room tells a member when the server closes their socket with one of websocket.py's codes.
+// What the room tells a member when the server closes their socket with a code from websocket.py.
 const CLOSE_MESSAGES = {
   4030: 'The host removed you from the room.', // REMOVED_BY_HOST
   4401: 'Your session ended. Sign in again to play.', // AUTH_REQUIRED

@@ -1623,8 +1623,8 @@ export function initBoardInteractions(root, boardEl, send, { onSearchDiscard, on
   const cardX = (el) => parseFloat(el.style.left) || 0;
   const cardY = (el) => parseFloat(el.style.top) || 0;
   // The viewer may only act on cards they control (CR, Card control), which is the owner unless
-  // control was given away. A card with no owner (neutral/token) answers to every seated player, and
-  // an observer holding no seat controls nothing. The gate lives at the source so a card never
+  // control was given away. A card with no owner (neutral/token) answers to every seated player,
+  // and an observer holding no seat controls nothing. The gate lives at the source so a card never
   // mutates locally ahead of the server reject.
   const controlsCard = (el) => {
     const seat = root.dataset.viewerSeat || '';
@@ -1965,7 +1965,8 @@ export function initBoardInteractions(root, boardEl, send, { onSearchDiscard, on
       markSelection();
       // Persist the raise a pure selection implies — only for the viewer's own card and only when it
       // is not already on top. A drag instead raises via the SET_CARD_POS it sends, so don't double up.
-      if (selected.has(card.id) && !card.members && controlsCard(card.el) && topmostId() !== card.id) {
+      const raisable = !card.members && controlsCard(card.el) && topmostId() !== card.id;
+      if (selected.has(card.id) && raisable) {
         send(raiseIntent(card.id));
       }
     }

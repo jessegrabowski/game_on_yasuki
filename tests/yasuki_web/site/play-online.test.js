@@ -440,7 +440,7 @@ describe('init (room client wiring)', () => {
     assert.equal(document.getElementById('battlefield').children.length, 1, 'the board renders');
   });
 
-  it('renders an observer the whole table from the near side and hides the seat controls', async () => {
+  it('renders an observer the whole table from the near side, without seat controls', async () => {
     const ws = await joinedRoom();
     const snapshot = (yourSeat) => ({
       type: 'SNAPSHOT',
