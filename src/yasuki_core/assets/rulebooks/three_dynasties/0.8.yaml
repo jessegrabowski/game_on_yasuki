@@ -420,8 +420,6 @@ sections:
     Turn order proceeds to the left. If no order or starting player is specified for a sequence of occurrences affecting different players, they are carried out in turn order, starting with the active player.
 
     If an effect alters which player goes first in an action round (for example, taking Battle actions in a battle), turn order proceeds leftwards from him or her.
-
-    **II.8 The play deck**
 - id: ii-8
   number: II.8
   title: The play deck
@@ -1688,7 +1686,7 @@ sections:
     G. Finally, if the player took the action from a Strategy, or from another card type in hand, he or she discards it unless it is now in play.
 - id: ch-viii
   number: VIII
-  title: Effects VIII.1 Definition of effects
+  title: Effects
   page: 41
   text: ''
 - id: viii-1
@@ -1704,8 +1702,6 @@ sections:
     Targeting and costs are not effects. Aspects of card memory (such as the fact that a card has been in a battle this turn, or has used its ability) are also not effects.
 
     An effect is not necessarily equal to a sentence. One sentence may contain multiple effects (for example, “Bow two Samurai and gain 2 Honor” creates 3 effects.) Also, a sentence referring directly to and modifying an effect in a previous sentence from the same source text, is part of that effect (for example, in “Gain 2 Honor. This gain will not be negated,” “This gain will not be negated” is part of the “Gain 2 Honor effect.”)
-
-    **VIII.2 Effects and abilities “on” a card**
 - id: viii-2
   number: VIII.2
   title: Effects and abilities “on” a card
@@ -1723,8 +1719,6 @@ sections:
     To be “on” a card, an effect need not specify the individual card; for example, an effect that destroys all cards at the battlefield is an effect on each card it destroys.
 
     This is different from an ability “on” a card, which refers to an ability printed on or granted to a card.
-
-    **VIII.3 Independence of effects**
 - id: viii-3
   number: VIII.3
   title: Independence of effects
@@ -1740,8 +1734,6 @@ sections:
     - effects linked by the word “to” mean that the second effect depends on the first effect actually happening; likewise, effects linked by the word “as” or “after” mean the first effect depends on the second.
 
     *Example: “Bow your Samurai to draw two cards” means the player only draws the cards if the Samurai actually goes from the unbowed to bowed state. The player doesn’t draw the cards if the Samurai was already bowed at the time, or if something prevented him from bowing. Likewise, “Bow him as he moves” means the bowing doesn’t happen if the moving is prevented.*
-
-    **VIII.4 Duration of effects**
 - id: viii-4
   number: VIII.4
   title: Duration of effects
@@ -1783,8 +1775,6 @@ sections:
     If a card is both out of play and face-down (including returning to the hand), it “forgets” ongoing effects specific to it, and other changes such as whether its abilities have been used. A card does not “forget” generic effects such as “All Samurai in and out of play have +1F.”
 
     EXCEPTION: A card’s role in a series of consecutively applied costs and effects from a single source is not “forgotten” from one effect to the other — for example, if a player is asked to draw a card and then show it, he or she must show the same card. If a card being tracked in this way is in a deck that is then shuffled, the tracked card is set aside during the shuffling; if it then needs to return to the deck, it is shuffled in again.
-
-    **VIII.5 Order of effects**
 - id: viii-5
   number: VIII.5
   title: Order of effects
@@ -1804,8 +1794,6 @@ sections:
     *Example: Ambush reads, “Fight a battle there. After the battle ends, lose 5 Honor.” The battle is delayed until the “Lose 5 Honor” effect has been activated, and the action has resolved. The Honor loss itself is a delayed effect timed to the end of the battle, and is only actually applied after the battle ends.*
 
     Some effects logically involve targeting first, even though the targeting is written after the effect; for example, in “Bow your target Personality,” the target has to be chosen before it can be bowed.
-
-    **VIII.6 Delayed effects**
 - id: viii-6
   number: VIII.6
   title: Delayed effects
@@ -1823,8 +1811,6 @@ sections:
     A delayed effect that has been activated but not yet applied is an ongoing effect, and can still be prevented by something that prevents effects in general, such as “effects of that action do not happen.” However, something that prevents a specific type of effect, such as bowing, will only negate a delayed effect when it is actually applied.
 
     When an effect delays another effect, if the delayed effect has already happened, the delaying has no effect.
-
-    **VIII.7 Indefinite conditional effects**
 - id: viii-7
   number: VIII.7
   title: Indefinite conditional effects
@@ -2087,8 +2073,6 @@ sections:
     F. Play begins; the starting player becomes the active player and takes a turn sequence (Action Phase through Dynasty Phase). When his or her turn has ended, the next player’s turn, in turn order, begins, and he or she becomes the active player. This continues until one player has won the game, at which point the game ends immediately.
 
     When the starting player is determined, he or she is also considered the active player for purposes of things that happen before the first turn begins.
-
-    **XI.3 The Turn Sequence**
 - id: xi-3
   number: XI.3
   title: The Turn Sequence
@@ -4591,7 +4575,7 @@ sections:
     Negation/substitution triggers have precedence (you cannot resolve the Yu effect of a card, then negate its destruction or substitute that destruction effect with a different effect. The negation/substitution will always occur first, thus preventing the triggering of that card’s Yu effect).
 - id: ch-xv
   number: XV
-  title: Notes on Specific Cards XV.1 Thunderous Acclaim
+  title: Notes on Specific Cards
   page: 92
   text: ''
 - id: xv-1
@@ -4616,17 +4600,12 @@ sections:
     **Bayushi Shen-Lao:** As an example, if you give a Personality -2F with his ability, you may then discard one of his Madness tokens to make a Fear 2 effect against the same Personality (but not a different card, because the targeting of both effects is the same).
 
     **Phalanx Formation:** “card type” refers to Personality, Spell, Item, or Follower (the only card types that can be in units opposing a Personality).
-
-    **XV.3 The Blackest Storm**
 - id: xv-3
   number: XV.3
   title: The Blackest Storm
   parent: ch-xv
   page: 92
-  text: |-
-    **Wall of Earth:** The term “triggered by targeting” should be interpreted in the same way as “for targeting” – that is, “from text that creates an effect that depends directly on targeting.” For example, “Players discard a card after each time they target one of your Personalities” would count, while “Discard a card to have your target Personality make a Ranged 3 Attack” would not.
-
-    **XV.4 Three Dynasties**
+  text: '**Wall of Earth:** The term “triggered by targeting” should be interpreted in the same way as “for targeting” – that is, “from text that creates an effect that depends directly on targeting.” For example, “Players discard a card after each time they target one of your Personalities” would count, while “Discard a card to have your target Personality make a Ranged 3 Attack” would not.'
 - id: xv-4
   number: XV.4
   title: Three Dynasties
