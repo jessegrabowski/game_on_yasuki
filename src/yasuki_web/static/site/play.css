@@ -87,6 +87,11 @@
   gap: 0.4rem;
 }
 
+.join-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 .close-btn {
   color: #9c4a35;
   border-color: rgba(156, 74, 53, 0.4);

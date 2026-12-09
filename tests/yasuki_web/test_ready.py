@@ -150,19 +150,36 @@ def test_reset_needs_every_seated_player_to_agree(room):
 
 
 @pytest.mark.db
-def test_a_dealt_room_leaves_the_lobby_until_a_new_game(room, client):
-    def listed():
-        return "r1" in {entry["id"] for entry in client.get("/api/rooms").json()["rooms"]}
+def test_the_lobby_lists_a_dealt_room_as_playing_until_a_new_game(room, client):
+    def listed_state():
+        listed = {entry["id"]: entry["state"] for entry in client.get("/api/rooms").json()["rooms"]}
+        return listed["r1"]
 
     ada = _seat(room, "Ada")
     asyncio.run(room.handle_load_deck(ada, DECK_YAML))
-    assert listed()
+    assert listed_state() == "waiting"
 
     asyncio.run(room.handle_ready(ada, True, solo=True))
-    assert not listed()
+    assert listed_state() == "playing"
 
     asyncio.run(room.handle_reset(ada))
-    assert listed()
+    assert listed_state() == "waiting"
+
+
+@pytest.mark.db
+def test_the_lobby_marks_a_seat_held_for_a_departed_player_until_a_new_game(room, client):
+    def ada_seated():
+        listed = client.get("/api/rooms").json()["rooms"]
+        return next(entry["you_seated"] for entry in listed if entry["id"] == "r1")
+
+    ada, kenji = _both_loaded(room)
+    asyncio.run(room.handle_ready(ada, True))
+    asyncio.run(room.handle_ready(kenji, True))
+    asyncio.run(room.remove_player(ada))
+    assert ada_seated()
+
+    asyncio.run(room.handle_reset(kenji))
+    assert not ada_seated()
 
 
 @pytest.mark.db

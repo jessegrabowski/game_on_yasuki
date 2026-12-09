@@ -220,6 +220,21 @@ def test_an_observers_second_tab_observes_even_when_a_seat_has_freed(room):
     assert [m["name"] for m in roster["members"]] == ["Ada", "Mallory"]
 
 
+def test_a_joiner_asking_to_observe_leaves_the_open_seat_free(room):
+    asyncio.run(room.add_player(FakeWS(), account("Ada")))
+    watcher = FakeWS()
+    asyncio.run(room.add_player(watcher, account("Mallory"), observe=True))
+    assert room.observes(watcher)
+    assert room._free_seat() is PlayerId.P2
+
+
+def test_a_seated_account_asking_to_observe_keeps_its_seat(room):
+    asyncio.run(room.add_player(FakeWS(), account("Ada")))
+    second_tab = FakeWS()
+    asyncio.run(room.add_player(second_tab, account("Ada"), observe=True))
+    assert room.seat_of(second_tab) is PlayerId.P1
+
+
 def test_a_repeated_join_on_one_socket_is_ignored(room):
     asyncio.run(room.add_player(FakeWS(), account("Ada")))
     kenji = FakeWS()

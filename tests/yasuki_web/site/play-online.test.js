@@ -124,6 +124,21 @@ describe('renderRooms', () => {
     assert.match(list.innerHTML, /data-room-id="abc"/);
   });
 
+  it('offers Observe on every room and Join where a seat is open or held for you', () => {
+    const list = document.getElementById('roomList');
+    renderRooms(list, [
+      makeRoom({ id: 'open' }),
+      makeRoom({ id: 'dealt', state: 'playing' }),
+      makeRoom({ id: 'full', players: ['Ada', 'Kenji'] }),
+      makeRoom({ id: 'mine', state: 'playing', you_seated: true }),
+    ]);
+    const joinable = [...list.innerHTML.matchAll(/data-room-id="(\w+)"( disabled)?/g)]
+      .filter((match) => !match[2])
+      .map((match) => match[1]);
+    assert.deepEqual(joinable, ['open', 'mine']);
+    assert.equal(list.innerHTML.match(/data-observe-id=/g).length, 4);
+  });
+
   it('shows a Close control only for rooms you host', () => {
     const list = document.getElementById('roomList');
     renderRooms(list, [makeRoom({ id: 'mine', you_host: true })]);
@@ -145,7 +160,7 @@ describe('renderRooms', () => {
   it('shows an empty state when there are no rooms', () => {
     const list = document.getElementById('roomList');
     renderRooms(list, []);
-    assert.match(list.innerHTML, /No open rooms/);
+    assert.match(list.innerHTML, /No rooms yet/);
   });
 
   it('reports occupancy as players over capacity', () => {
@@ -789,6 +804,29 @@ describe('init (room client wiring)', () => {
     assert.equal(ws.readyState, 3, 'client socket closed');
     assert.equal(document.getElementById('roomView').hidden, true);
     assert.equal(document.getElementById('lobbyView').hidden, false);
+  });
+
+  it('observes a room from its Observe control', async () => {
+    installRouter();
+    init();
+    await flush();
+    const observeButton = { target: { dataset: { observeId: 'r1' } } };
+    document.getElementById('roomList')._emit('click', observeButton);
+    const ws = FakeWebSocket.instances.at(-1);
+    ws.accept();
+    assert.deepEqual(ws.sent[0].join, { name: 'Ada', observe: true });
+  });
+
+  it('observes a room by typed id', async () => {
+    installRouter();
+    init();
+    await flush();
+    document.getElementById('joinRoomId').value = 'r1';
+    document.getElementById('observeById')._emit('click', {});
+    const ws = FakeWebSocket.instances.at(-1);
+    ws.accept();
+    assert.equal(ws.url, 'ws://testserver/ws/r1');
+    assert.equal(ws.sent[0].join.observe, true);
   });
 
   it('joins a room by typed id from the join form', async () => {

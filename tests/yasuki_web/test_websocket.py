@@ -35,6 +35,13 @@ def test_join_returns_hello_with_name(client):
         assert hello["you"] == "Ada"
 
 
+def test_a_join_asking_to_observe_takes_no_seat(client):
+    room_id = _make_room(client)
+    with client.websocket_connect(f"/ws/{room_id}") as ws:
+        ws.send_json({"type": "JOIN", "room": room_id, "join": {"name": "Ada", "observe": True}})
+        assert ws.receive_json()["your_seat"] is None
+
+
 def test_malformed_frame_closes_connection(client):
     room_id = _make_room(client)
     with client.websocket_connect(f"/ws/{room_id}") as ws:

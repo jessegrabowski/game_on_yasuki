@@ -16,7 +16,7 @@ function tabHidden() {
   return globalThis.document?.visibilityState === 'hidden';
 }
 
-export function connectRoom(roomId, playerName) {
+export function connectRoom(roomId, playerName, { observe = false } = {}) {
   const events = new EventTarget();
   let socket = null;
   let closedByCaller = false;
@@ -60,7 +60,7 @@ export function connectRoom(roomId, playerName) {
 
     socket.addEventListener('open', () => {
       openedThisAttempt = true;
-      send({ type: 'JOIN', room: roomId, join: { name: playerName } });
+      send({ type: 'JOIN', room: roomId, join: { name: playerName, observe } });
     });
 
     socket.addEventListener('message', (e) => {

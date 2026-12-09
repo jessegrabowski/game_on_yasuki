@@ -34,6 +34,9 @@ const CLOSE_MESSAGES = {
 
 export function roomItemHTML(room) {
   const players = (room.players || []).length;
+  // A seat held for you (you left a dealt game) is yours to rejoin whatever the room's state.
+  const canSit = room.you_seated || (room.state === 'waiting' && players < room.max_players);
+  const joinDisabled = canSit ? '' : ' disabled';
   const closeButton = room.you_host
     ? `<button class="close-btn" data-close-id="${esc(room.id)}">Close</button>`
     : '';
@@ -42,7 +45,8 @@ export function roomItemHTML(room) {
     `<span class="room-name">${esc(room.name)}</span>` +
     `<span class="room-meta">${players}/${room.max_players} · ${esc(room.id)}</span>` +
     `<span class="room-buttons">` +
-    `<button class="join-btn" data-room-id="${esc(room.id)}">Join</button>` +
+    `<button class="join-btn" data-room-id="${esc(room.id)}"${joinDisabled}>Join</button>` +
+    `<button class="observe-btn" data-observe-id="${esc(room.id)}">Observe</button>` +
     closeButton +
     `</span>` +
     `</li>`
@@ -52,7 +56,7 @@ export function roomItemHTML(room) {
 export function renderRooms(listEl, rooms) {
   listEl.innerHTML = rooms.length
     ? rooms.map((room) => roomItemHTML(room)).join('')
-    : '<li class="empty">No open rooms yet — create one.</li>';
+    : '<li class="empty">No rooms yet — create one.</li>';
 }
 
 // The present-players roster, each a chip with a small avatar left of the name. A player may be a
@@ -168,6 +172,7 @@ export function init() {
   const roomName = document.getElementById('roomName');
   const joinForm = document.getElementById('joinForm');
   const joinRoomId = document.getElementById('joinRoomId');
+  const observeByIdButton = document.getElementById('observeById');
   const refreshButton = document.getElementById('refreshRooms');
   const lobbyView = document.getElementById('lobbyView');
   const roomView = document.getElementById('roomView');
@@ -342,7 +347,7 @@ export function init() {
     );
   }
 
-  function joinRoom(roomId) {
+  function joinRoom(roomId, { observe = false } = {}) {
     const id = (roomId || '').trim();
     if (!id) return;
     if (!myName) {
@@ -358,7 +363,7 @@ export function init() {
     // leaks open until page unload, and the churn feeds the browser's per-host WebSocket throttle.
     client?.close();
     resetModeration();
-    client = connectRoom(id, myName);
+    client = connectRoom(id, myName, { observe });
     client.events.addEventListener('HELLO', (e) => {
       myMember = e.detail.your_member;
       showRoom(e.detail.room);
@@ -622,10 +627,19 @@ export function init() {
     joinRoom(joinRoomId?.value || '');
   });
 
+  observeByIdButton?.addEventListener('click', () => {
+    joinRoom(joinRoomId?.value || '', { observe: true });
+  });
+
   roomList?.addEventListener('click', (e) => {
     const closeId = e.target?.dataset?.closeId;
     if (closeId) {
       closeRoom(closeId);
+      return;
+    }
+    const observeId = e.target?.dataset?.observeId;
+    if (observeId) {
+      joinRoom(observeId, { observe: true });
       return;
     }
     const id = e.target?.dataset?.roomId;

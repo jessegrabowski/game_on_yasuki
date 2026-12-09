@@ -73,8 +73,14 @@ describe('connectRoom', () => {
     assert.deepEqual(JSON.parse(latest().sent[0]), {
       type: 'JOIN',
       room: 'room1',
-      join: { name: 'Ada' },
+      join: { name: 'Ada', observe: false },
     });
+  });
+
+  it('asks to observe in the JOIN frame when connecting as an observer', () => {
+    connectRoom('room1', 'Ada', { observe: true });
+    latest().acceptConnection();
+    assert.equal(JSON.parse(latest().sent[0]).join.observe, true);
   });
 
   it('dispatches an inbound message as an event named by its type', () => {

@@ -13,6 +13,7 @@ SEED_SPACE = 2**31
 
 class JoinRequest(BaseModel):
     name: str = Field(min_length=1, max_length=50)
+    observe: bool = False
 
 
 class ChatRequest(BaseModel):

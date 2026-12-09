@@ -199,30 +199,32 @@ class GameRoom:
         held = set(self.seat_by_user.values())
         return next((s for s in PlayerId if s not in held), None)
 
-    def _seat_on_joining(self, user_id: int) -> PlayerId | None:
-        """The seat a joining user takes: the one held for them, else a free one before the deal.
-        An account already in the room as an observer keeps observing on every tab it opens."""
+    def _seat_on_joining(self, user_id: int, observe: bool = False) -> PlayerId | None:
+        """The seat a joining user takes: the one held for them, else, unless they asked to observe,
+        a free one before the deal. An account already in the room as an observer keeps observing on
+        every tab it opens."""
         seat = self.seat_by_user.get(user_id)
-        if seat is None and not self.setup_done and user_id not in self.connections.values():
-            seat = self._free_seat()
-        return seat
+        if seat is not None or observe or user_id in self.connections.values():
+            return seat
+        return None if self.setup_done else self._free_seat()
 
     def admits(self, user_id: int) -> bool:
-        """Whether a user joining now would get a seat or a place among the observers."""
+        """Whether a user joining now could get a seat or a place among the observers."""
         return self._seat_on_joining(user_id) is not None or self._observer_count() < MAX_OBSERVERS
 
     def _roster(self) -> list[str]:
         seated = dict.fromkeys(u for u in self.connections.values() if u in self.seat_by_user)
         return [self.members[user].name for user in seated]
 
-    async def add_player(self, ws: WebSocket, user: dict):
+    async def add_player(self, ws: WebSocket, user: dict, observe: bool = False):
         """Seat a joining player (P1/P2), replay the room's chat and log history, and announce them.
 
         Seating binds to ``user["id"]``: a player already holding a seat (a second tab) attaches the
         new connection to that seat and is brought up to date privately, rather than taking another
         seat or re-announcing a join. A player returning to the seat held for them mid-game is
         reconnected and announced. A player who finds no seat, because both are taken or the game is
-        already dealt, observes instead. A connection joins once, and a repeated `JOIN` is ignored.
+        already dealt, observes instead, as does one who joins with ``observe``. An account holding a
+        seat keeps it whatever it asks. A connection joins once, and a repeated `JOIN` is ignored.
         """
         if ws in self.connections:
             return
@@ -236,7 +238,7 @@ class GameRoom:
             return
         member = self._member_for(user)
         another_tab_open = user_id in self.connections.values()
-        seat = self._seat_on_joining(user_id)
+        seat = self._seat_on_joining(user_id, observe=observe)
         if seat is None:
             await self._add_observer(ws, user_id, member, another_tab_open)
             return
@@ -499,11 +501,16 @@ class GameRoom:
         ).model_dump()
 
     async def _announce_members(self):
-        """Publish who is in the room: the seated names to the lobby listing, and the `MEMBERS`
-        roster to every connection."""
+        """Publish who is in the room: the seating to the lobby listing, and the `MEMBERS` roster to
+        every connection."""
+        self._sync_listing_seats()
+        await self._broadcast(self._members_payload())
+
+    def _sync_listing_seats(self):
+        """Copy the seated names and the accounts holding seats onto the lobby listing."""
         if self.room_id in rooms:
             rooms[self.room_id]["players"] = self._roster()
-        await self._broadcast(self._members_payload())
+            rooms[self.room_id]["seated_user_ids"] = frozenset(self.seat_by_user)
 
     async def handle_intent(self, ws: WebSocket, envelope: IntentEnvelope):
         """Apply one intent for the acting seat through the authoritative core, record it, and
@@ -723,9 +730,10 @@ class GameRoom:
         self.reset_votes.clear()
         self.setup_done = False
         self._set_listing_state(RoomState.WAITING)
+        self._sync_listing_seats()
 
     def _set_listing_state(self, state: RoomState):
-        """Set the lobby's state for this room. The lobby lists only rooms that are waiting."""
+        """Set the state the lobby shows for this room."""
         # A room deleted through the API can still have live connections finishing a game.
         if self.room_id in rooms:
             rooms[self.room_id]["state"] = state
@@ -1004,7 +1012,7 @@ async def websocket_endpoint(websocket: WebSocket, room_id: str):
                     # Identity comes from the authenticated account, not the client frame; the JOIN
                     # name is vestigial and ignored.
                     player_name = user["display_name"]
-                    await game_room.add_player(websocket, user)
+                    await game_room.add_player(websocket, user, observe=message.join.observe)
 
                 elif message.type == "INTENT":
                     if message.intent is not None:

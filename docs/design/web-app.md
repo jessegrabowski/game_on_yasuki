@@ -25,7 +25,7 @@ management, and configuration are plain REST. Live gameplay runs over the WebSoc
 | Method | Path | Description |
 |--------|------|-------------|
 | `POST` | `/api/rooms` | Create a new game room |
-| `GET` | `/api/rooms` | List available (waiting, not full) rooms, each marked `you_host` for the rooms you host |
+| `GET` | `/api/rooms` | List every room with its state, each marked `you_host` for the rooms you host and `you_seated` where a seat is yours |
 | `GET` | `/api/rooms/{room_id}` | Get room details |
 | `DELETE` | `/api/rooms/{room_id}` | Delete a room and close its connections (current host only) |
 | `GET` | `/api/rooms/{room_id}/players` | List players in a room |
@@ -51,11 +51,11 @@ Connect to `WS /ws/{room_id}` for real-time game communication.
 5. Clients exchange `ACTION` messages
 6. Server broadcasts `STATE` updates to all players
 
-A joiner takes the seat held for them, or a free seat if the game is not yet dealt. Anyone else
-observes: their `HELLO` and snapshots carry no `your_seat`, they receive the public view (no hand, no
-peek, every shown card), they may chat, and every change they send to the table is refused. Seating
-belongs to the account, so every tab an account opens takes the role it already has, and a socket
-joins once.
+A joiner whose `JOIN` does not set `observe` takes the seat held for them, or a free seat if the
+game is not yet dealt. Anyone else observes: their `HELLO` and snapshots carry no `your_seat`, they
+receive the public view (no hand, no peek, every shown card), they may chat, and every change they
+send to the table is refused. Seating belongs to the account, so every tab an account opens takes
+the role it already has, and a socket joins once.
 
 The room's host moderates it. Every change in who is present broadcasts a `MEMBERS` roster, which
 names each member by an id minted per room, and the host sends `MODERATE` naming one of those ids.
@@ -77,7 +77,8 @@ host alone may delete the room, which closes every connection to it with `4410`.
   "type": "JOIN",
   "room": "room-id",
   "join": {
-    "name": "PlayerName"
+    "name": "PlayerName",
+    "observe": false
   }
 }
 ```

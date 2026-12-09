@@ -19,7 +19,7 @@ class RoomState(str, Enum):
     PLAYING = "playing"
 
 
-_PRIVATE_KEYS = frozenset({"host_user_id"})
+_PRIVATE_KEYS = frozenset({"host_user_id", "seated_user_ids"})
 
 
 def new_room(room_id: str, name: str, max_players: int, host_user_id: int) -> dict:
@@ -32,6 +32,7 @@ def new_room(room_id: str, name: str, max_players: int, host_user_id: int) -> di
         "state": RoomState.WAITING,
         "created_at": datetime.now(timezone.utc).isoformat(),
         "host_user_id": host_user_id,
+        "seated_user_ids": frozenset(),
     }
 
 
@@ -82,12 +83,15 @@ async def create_room(
 @router.get("/rooms")
 @limiter.limit("30/minute")
 async def list_rooms(request: Request, user: dict = Depends(auth.require_approved)):
-    """List the rooms in the 'waiting' state that are not full, each marked ``you_host`` when the
-    signed-in account hosts it."""
+    """List every room, each marked ``you_host`` when the signed-in account hosts it and
+    ``you_seated`` when the room holds a seat for it."""
     available_rooms = [
-        {**public_room(room), "you_host": room["host_user_id"] == user["id"]}
+        {
+            **public_room(room),
+            "you_host": room["host_user_id"] == user["id"],
+            "you_seated": user["id"] in room["seated_user_ids"],
+        }
         for room in rooms.values()
-        if room["state"] == RoomState.WAITING and len(room["players"]) < room["max_players"]
     ]
 
     return {
