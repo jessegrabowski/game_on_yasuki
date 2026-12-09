@@ -3,6 +3,7 @@ import asyncio
 import pytest
 from starlette.websockets import WebSocketDisconnect
 
+from yasuki_web import websocket as ws_module
 from yasuki_web.websocket import GameRoom
 from yasuki_core.engine.players import PlayerId
 
@@ -59,6 +60,28 @@ def test_broadcast_evicts_a_socket_that_fails_to_send():
     good_sent, bad_still_connected = asyncio.run(scenario())
     assert good_sent[0]["text"] == "hi"
     assert bad_still_connected is False
+
+
+def test_a_socket_that_stops_reading_is_dropped_and_the_room_carries_on(monkeypatch):
+    monkeypatch.setattr(ws_module, "SEND_TIMEOUT_S", 0.01)
+
+    class _StalledWS(FakeWS):
+        async def send_json(self, payload):
+            await asyncio.Event().wait()
+
+    async def scenario():
+        room = GameRoom("r1")
+        good, stalled = FakeWS(), _StalledWS()
+        attach(room, good, "Good")
+        attach(room, stalled, "Stalled")
+        await room.handle_chat(good, "hi")
+        await asyncio.sleep(0)  # the close runs in the background
+        return good.sent, stalled, stalled in room.connections
+
+    good_sent, stalled, stalled_still_connected = asyncio.run(scenario())
+    assert good_sent[0]["text"] == "hi"
+    assert stalled_still_connected is False
+    assert stalled.closed_with == ws_module.SLOW_CONSUMER
 
 
 def test_chat_round_trips_over_the_socket(client):

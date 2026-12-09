@@ -29,6 +29,7 @@ import { buildAvatarElement } from './avatar.js';
 const CLOSE_MESSAGES = {
   4030: 'The host removed you from the room.', // REMOVED_BY_HOST
   4401: 'Your session ended. Sign in again to play.', // AUTH_REQUIRED
+  4408: 'Your connection fell too far behind the room.', // SLOW_CONSUMER
   4410: 'The host closed the room.', // ROOM_CLOSED
 };
 

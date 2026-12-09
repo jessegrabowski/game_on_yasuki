@@ -77,11 +77,15 @@ TOO_MANY_CONNECTIONS = 4029
 REMOVED_BY_HOST = 4030
 AUTH_REQUIRED = 4401
 ORIGIN_NOT_ALLOWED = 4403
+SLOW_CONSUMER = 4408
 ROOM_CLOSED = 4410
 # How often an open connection re-checks the session it was opened with, so a logout, ban, account
 # deletion or expiry ends its play within this many seconds.
 SESSION_RECHECK_S = 60
 HISTORY_LIMIT = 200
+# A send or close to one connection may take this long before the connection is dropped. Handlers
+# send while holding the room lock, so a client that stops reading would otherwise stall the room.
+SEND_TIMEOUT_S = 5
 
 # parse_deck_yaml's placeholder when the export carries no `name:` line; treated as "unnamed" so the
 # client-supplied filename can stand in.
@@ -105,6 +109,11 @@ def _entry_names(entry: dict):
     yield entry["name"]
     if entry.get("art"):
         yield entry["art"]["name"]
+
+
+async def _send(ws: WebSocket, payload: dict):
+    """Send ``payload`` to ``ws``, raising TimeoutError once it has waited SEND_TIMEOUT_S."""
+    await asyncio.wait_for(ws.send_json(payload), SEND_TIMEOUT_S)
 
 
 @dataclass(frozen=True)
@@ -147,6 +156,8 @@ class GameRoom:
         # Held across each handler by the endpoint, so a handler that awaits the database mid-change
         # never interleaves with another that changes the room.
         self.lock = asyncio.Lock()
+        # Closes of connections that stopped reading, run outside the handler that dropped them.
+        self._closing: set[asyncio.Task] = set()
         self.state = TableState.empty_two_seat()
         self.intent_log = IntentLog(initial=InitialRecord.from_state(self.state))
         self._spawn_count = 0
@@ -241,7 +252,7 @@ class GameRoom:
             return
         user_id = user["id"]
         if user_id in self.removed:
-            await ws.close(code=REMOVED_BY_HOST, reason="Removed by the host")
+            await self._close_socket(ws, REMOVED_BY_HOST, "Removed by the host")
             return
         member = self._member_for(user)
         another_tab_open = user_id in self.connections.values()
@@ -261,7 +272,7 @@ class GameRoom:
 
         if another_tab_open:
             # The seat, roster, and tape are unchanged; only this new tab needs the current view.
-            await ws.send_json(self._members_payload())
+            await _send(ws, self._members_payload())
             await self._send_snapshot(ws, seat)
             return
 
@@ -294,13 +305,13 @@ class GameRoom:
         already has as many observers as it allows, in which case the connection is closed."""
         if self._observer_count() >= MAX_OBSERVERS:
             await self._refuse(ws, "Room is full")
-            await ws.close(code=ROOM_FULL, reason="Room full")
+            await self._close_socket(ws, ROOM_FULL, "Room full")
             return
         self.connections[ws] = user_id
         await self._send_hello_and_history(ws, member, None)
         await self._send_snapshot(ws, None)
         if another_tab_open:
-            await ws.send_json(self._members_payload())
+            await _send(ws, self._members_payload())
             return
         await self._announce_members()
         logger.info(f"{member.name} is observing room {self.room_id}")
@@ -315,11 +326,11 @@ class GameRoom:
             players=self._roster(),
             seq=self.state.seq,
         )
-        await ws.send_json(hello.model_dump())
+        await _send(ws, hello.model_dump())
         for entry in self.log_history:
-            await ws.send_json(entry)
+            await _send(ws, entry)
         for entry in self.chat_history:
-            await ws.send_json(entry)
+            await _send(ws, entry)
 
     async def remove_player(self, ws: WebSocket):
         """Drop one connection, announcing the departure only when it was the account's last tab,
@@ -371,7 +382,7 @@ class GameRoom:
         return seat
 
     async def _refuse(self, ws: WebSocket, message: str):
-        await ws.send_json(ServerError(room=self.room_id, message=message).model_dump())
+        await _send(ws, ServerError(room=self.room_id, message=message).model_dump())
 
     async def handle_moderate(self, ws: WebSocket, action: str, member_id: str):
         """Apply a seating action to one member of the room.
@@ -542,8 +553,8 @@ class GameRoom:
         """Close ``ws``. A connection that has already closed or dropped cannot be closed again,
         and the detachment stands either way."""
         try:
-            await ws.close(code=code, reason=reason)
-        except (RuntimeError, WebSocketDisconnect) as e:
+            await asyncio.wait_for(ws.close(code=code, reason=reason), SEND_TIMEOUT_S)
+        except (RuntimeError, WebSocketDisconnect, TimeoutError) as e:
             logger.warning(f"Could not close a connection in room {self.room_id}: {e}")
 
     def _members_payload(self) -> dict:
@@ -598,8 +609,9 @@ class GameRoom:
             # database, so resolve it here and carry the built card, so replay stays database-free.
             record = await asyncio.to_thread(get_card_by_id, envelope.print_card_id)
             if record is None or not envelope.position:
-                await ws.send_json(
-                    ServerError(room=self.room_id, message="Unknown card", debug=True).model_dump()
+                await _send(
+                    ws,
+                    ServerError(room=self.room_id, message="Unknown card", debug=True).model_dump(),
                 )
                 return
             intent = SpawnCard(
@@ -611,10 +623,11 @@ class GameRoom:
             try:
                 intent = intent_from_envelope(envelope, self._intent_rng[seat])
             except (KeyError, ValueError, TypeError):
-                await ws.send_json(
+                await _send(
+                    ws,
                     ServerError(
                         room=self.room_id, message="Invalid intent", debug=True
-                    ).model_dump()
+                    ).model_dump(),
                 )
                 return
 
@@ -622,8 +635,9 @@ class GameRoom:
         discarding_favor = self._favor_leaving_hand(intent)
         events = apply_and_log(self.state, self.intent_log, seat, intent, ts=time.time())
         if not events:
-            await ws.send_json(
-                ServerError(room=self.room_id, message="Intent rejected", debug=True).model_dump()
+            await _send(
+                ws,
+                ServerError(room=self.room_id, message="Intent rejected", debug=True).model_dump(),
             )
             # Re-send the authoritative view so any optimistic local change the client made for this
             # move (a hidden drag source, a card nudged to its drop point) snaps back.
@@ -656,7 +670,7 @@ class GameRoom:
             deck={"owner": intent.deck.owner.name, "side": intent.deck.side.value},
             cards=serialize_deck_cards(cards),
         )
-        await ws.send_json(message.model_dump())
+        await _send(ws, message.model_dump())
 
     async def handle_load_deck(self, ws: WebSocket, yaml_text: str, filename: str | None = None):
         """Parse a deck-builder export YAML for the acting player, stash its dynasty/fate/pre-game
@@ -667,10 +681,11 @@ class GameRoom:
         user_id = self.connections[ws]
         parsed = parse_deck_yaml(yaml_text)
         if not (parsed["pre_game"] or parsed["dynasty"] or parsed["fate"]):
-            await ws.send_json(
+            await _send(
+                ws,
                 ServerError(
                     room=self.room_id, message="Deck has no recognizable cards"
-                ).model_dump()
+                ).model_dump(),
             )
             return
         self.pending_decks[user_id] = parsed
@@ -688,8 +703,9 @@ class GameRoom:
         if seat is None:
             return
         if ready and self.connections[ws] not in self.pending_decks:
-            await ws.send_json(
-                ServerError(room=self.room_id, message="Load a deck before readying").model_dump()
+            await _send(
+                ws,
+                ServerError(room=self.room_id, message="Load a deck before readying").model_dump(),
             )
             return
         self.state.seats[seat].ready = ready
@@ -748,8 +764,8 @@ class GameRoom:
             # Checked before the sweep, which is destructive: a table between a reset and its next
             # deal has no template to spawn from, and clearing the Favor without replacing it would
             # take it off the table entirely.
-            await ws.send_json(
-                ServerError(room=self.room_id, message="Could not take the Favor").model_dump()
+            await _send(
+                ws, ServerError(room=self.room_id, message="Could not take the Favor").model_dump()
             )
             return
         held = [
@@ -771,8 +787,8 @@ class GameRoom:
         )
         events = apply_and_log(self.state, self.intent_log, seat, spawn, ts=time.time())
         if not events:
-            await ws.send_json(
-                ServerError(room=self.room_id, message="Could not take the Favor").model_dump()
+            await _send(
+                ws, ServerError(room=self.room_id, message="Could not take the Favor").model_dump()
             )
             return
         await self.broadcast_snapshots()
@@ -854,7 +870,7 @@ class GameRoom:
 
     async def _send_snapshot(self, ws: WebSocket, viewer: PlayerId | None):
         """Send one connection its redacted `SNAPSHOT`: its seat's view, or the public view."""
-        await ws.send_json(self._snapshot_payload(viewer))
+        await _send(ws, self._snapshot_payload(viewer))
 
     async def broadcast_snapshots(self):
         """Send each seated player its own redacted `SNAPSHOT` and every observer the public one,
@@ -863,28 +879,38 @@ class GameRoom:
         recipients = [(ws, self.seat_by_user.get(user)) for ws, user in self.connections.items()]
         viewers = {viewer for _, viewer in recipients}
         payloads = {viewer: self._snapshot_payload(viewer) for viewer in viewers}
-        disconnected = []
+        failed = []
         for ws, viewer in recipients:
             try:
-                await ws.send_json(payloads[viewer])
+                await _send(ws, payloads[viewer])
             except Exception as e:
-                logger.error(f"Failed to send snapshot: {e}")
-                disconnected.append(ws)
-        for ws in disconnected:
-            await self.remove_player(ws)
+                logger.error(f"Failed to send snapshot: {e!r}")
+                failed.append((ws, e))
+        await self._drop_failed(failed)
 
     async def _broadcast(self, payload: dict):
         """Send one shared JSON payload (chat/log) to every connected player, evicting any that
         fail."""
-        disconnected = []
+        failed = []
         for ws in list(self.connections):
             try:
-                await ws.send_json(payload)
+                await _send(ws, payload)
             except Exception as e:
-                logger.error(f"Failed to send to player: {e}")
-                disconnected.append(ws)
-        for ws in disconnected:
+                logger.error(f"Failed to send to player: {e!r}")
+                failed.append((ws, e))
+        await self._drop_failed(failed)
+
+    async def _drop_failed(self, failed: list[tuple[WebSocket, Exception]]):
+        """Remove each connection a broadcast could not reach. One that timed out is still open, so
+        it is also closed with ``SLOW_CONSUMER``, in the background since it is not reading."""
+        for ws, error in failed:
             await self.remove_player(ws)
+            if isinstance(error, TimeoutError):
+                closing = asyncio.create_task(
+                    self._close_socket(ws, SLOW_CONSUMER, "Too slow to keep up")
+                )
+                self._closing.add(closing)
+                closing.add_done_callback(self._closing.discard)
 
     @staticmethod
     def _append_capped(history: list[dict], entry: dict):
@@ -1123,13 +1149,17 @@ async def websocket_endpoint(websocket: WebSocket, room_id: str):
                         )
 
                 elif message.type == "PING":
-                    await websocket.send_json({"type": "PONG"})
+                    await _send(websocket, {"type": "PONG"})
 
     except WebSocketDisconnect:
         logger.info(f"WebSocket disconnected for player {player_name} in room {room_id}")
         if player_name:
             async with game_room.lock:
                 await game_room.remove_player(websocket)
+
+    except TimeoutError:
+        logger.warning(f"Dropped a connection in room {room_id} that stopped reading")
+        await game_room._close_socket(websocket, SLOW_CONSUMER, "Too slow to keep up")
 
     except Exception as e:
         logger.error(f"WebSocket error in room {room_id}: {e}", exc_info=True)

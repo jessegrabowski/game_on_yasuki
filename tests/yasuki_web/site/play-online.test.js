@@ -635,6 +635,7 @@ describe('init (room client wiring)', () => {
 
   for (const [code, message] of [
     [4030, /The host removed you from the room/],
+    [4408, /fell too far behind/],
     [4410, /The host closed the room/],
     [4401, /Your session ended/],
   ]) {

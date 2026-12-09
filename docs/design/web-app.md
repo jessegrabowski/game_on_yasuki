@@ -71,11 +71,13 @@ in who sits after the deal clears the table for a new game, and a new game relea
 so a lone player who starts one frees the seat held for their absent opponent. When the host's last
 connection closes, seated or observing, the role passes to the earliest-joined player still seated.
 The server handles one message per room at a time, so a change that waits on the database never
-interleaves with another. A room with no connection for `ROOM_TTL` is deleted, seats held in it
-included. Each open connection re-checks its session every `SESSION_RECHECK_S` seconds, so a logout,
-expiry, ban or account deletion ends its play with `4401` within that interval. A re-check the
-accounts database cannot answer ends the connection the same way. The host alone may delete the
-room, which closes every connection to it with `4410`.
+interleaves with another. A connection that takes longer than `SEND_TIMEOUT_S` to accept a message
+is dropped. When that message answered one the connection sent, the server also closes it with
+`4408`. A room with no connection for `ROOM_TTL` is deleted, seats held in it included. Each open
+connection re-checks its session every `SESSION_RECHECK_S` seconds, so a logout, expiry, ban or
+account deletion ends its play with `4401` within that interval. A re-check the accounts database
+cannot answer ends the connection the same way. The host alone may delete the room, which closes
+every connection to it with `4410`.
 
 ### Client to server messages
 
@@ -185,6 +187,7 @@ room, which closes every connection to it with `4410`.
 | `4029` | Too many connections from this IP |
 | `4030` | Removed by the host |
 | `4401` | Not signed in, or the session the socket was opened with has ended |
+| `4408` | The connection stopped reading and fell behind the room |
 | `4410` | The host closed the room |
 
 ### Action kinds

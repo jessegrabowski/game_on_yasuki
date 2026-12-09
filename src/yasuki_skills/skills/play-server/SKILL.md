@@ -35,13 +35,15 @@ player pick their own shuffle. `GameRoom.connections` maps each socket to its ac
 stored twice. An account with no seat observes: it gets the public view, which `redact` builds for a
 viewer of None, and `_acting_seat` refuses everything it sends but chat. The endpoint holds
 `GameRoom.lock` across each handler, so a handler that awaits the database cannot interleave with
-another. A connection is authorized at the handshake and again every `SESSION_RECHECK_S` seconds by
-`_end_when_session_lapses`, so revoking a session ends its play without the accounts code reaching
-into the rooms. Deleting a room is the current host's to do, by session, never by a token. The
-room's host and any admin move members between seats and the observers and kick them through
-`handle_moderate`, where any member may also leave their own seat. No one may kick an admin, and
-only an admin may unseat one. An admin who kicks the host becomes the host. It names members by the
-per-room ids of the `MEMBERS` roster, never by account id.
+another. Every send under that lock goes through `_send`, which gives up after `SEND_TIMEOUT_S`, so
+a client that stops reading is dropped instead of stalling the room. A connection is authorized at
+the handshake and again every `SESSION_RECHECK_S` seconds by `_end_when_session_lapses`, so revoking
+a session ends its play without the accounts code reaching into the rooms. Deleting a room is the
+current host's to do, by session, never by a token. The room's host and any admin move members
+between seats and the observers and kick them through `handle_moderate`, where any member may also
+leave their own seat. No one may kick an admin, and only an admin may unseat one. An admin who kicks
+the host becomes the host. It names members by the per-room ids of the `MEMBERS` roster, never by
+account id.
 
 Every message crossing the wire has a Pydantic schema. Adding a message type means adding its schema
 and teaching both ends. Nothing negotiates a protocol version, so a client and server that disagree
