@@ -8,8 +8,11 @@ yasuki_core.accounts.deck_repo
 .. autosummary::
 
     count_active_decks
+    find_deck_by_name
     get_deck
     list_decks
+    lock_owner_decks
+    replace_deck
     save_deck
     soft_delete_deck
 

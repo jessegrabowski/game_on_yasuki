@@ -13,6 +13,7 @@ _DECK_COLUMNS = (
 # token_urlsafe(6) is 8 base64url chars; ample space against collision, retried below regardless.
 _SLUG_BYTES = 6
 _SLUG_ATTEMPTS = 5
+_SLUG_CONSTRAINT = "decks_slug_key"
 
 
 def count_active_decks(conn: psycopg.Connection, owner_id: int) -> int:
@@ -39,8 +40,9 @@ def save_deck(
     """Insert a deck and its cards in one transaction, returning the new deck row.
 
     A fresh random slug is allocated. On the vanishingly rare collision the insert retries with a
-    new one. The cards are expected pre-validated and pre-summarized (see
-    ``decks.resolve_deck_cards`` and ``decks.summarize``).
+    new one. A second live deck with the same owner and name raises ``UniqueViolation``. The cards
+    are expected pre-validated and pre-summarized (see ``decks.resolve_deck_cards`` and
+    ``decks.summarize``).
 
     Parameters
     ----------
@@ -75,9 +77,9 @@ def save_deck(
                 )
                 _insert_cards(conn, deck["id"], cards)
             return deck
-        except psycopg.errors.UniqueViolation:
-            # resolve_deck_cards collapses duplicate variants, so the only unique column that can
-            # collide here is the slug; regenerate and retry.
+        except psycopg.errors.UniqueViolation as violation:
+            if violation.diag.constraint_name != _SLUG_CONSTRAINT:
+                raise
             continue
     raise RuntimeError("could not allocate a unique deck slug")
 
@@ -117,6 +119,87 @@ def _insert_cards(conn, deck_id: int, cards: list[DeckCard]) -> None:
             "%(set_name)s, %(side)s, %(quantity)s, %(art_donor_card_id)s, %(art_donor_set)s)",
             to_rows(cards, deck_id),
         )
+
+
+def lock_owner_decks(conn: psycopg.Connection, owner_id: int) -> None:
+    """Serialize deck writes for one owner until the enclosing transaction ends.
+
+    Locks the owner's ``users`` row, so two concurrent saves of the same name cannot both miss
+    ``find_deck_by_name`` and insert twice.
+    """
+    with conn.cursor() as cur:
+        cur.execute("SELECT id FROM users WHERE id = %s FOR UPDATE", (owner_id,))
+
+
+def find_deck_by_name(conn: psycopg.Connection, owner_id: int, name: str) -> dict | None:
+    """The owner's non-deleted deck with this exact name, or None. At most one can exist."""
+    with conn.cursor() as cur:
+        cur.execute(
+            f"SELECT {_DECK_COLUMNS} FROM decks "
+            "WHERE owner_id = %s AND name = %s AND deleted_at IS NULL",
+            (owner_id, name),
+        )
+        return cur.fetchone()
+
+
+def replace_deck(
+    conn: psycopg.Connection,
+    deck_id: int,
+    *,
+    cards: list[DeckCard],
+    summary: DeckSummary,
+    format: str | None = None,
+    description: str | None = None,
+    visibility: str = "private",
+) -> dict:
+    """Overwrite an existing deck's fields and card list in one transaction, keeping its slug.
+
+    Parameters
+    ----------
+    conn : psycopg.Connection
+        An open accounts-database connection.
+    deck_id : int
+        The surrogate key of the deck to overwrite.
+    cards : list of DeckCard
+        The resolved, validated deck entries that replace the stored ones.
+    summary : DeckSummary
+        The denormalized stronghold / clan / count summary.
+    format : str, optional
+        The targeted format slug. Default None.
+    description : str, optional
+        Free-text description. Default None.
+    visibility : str, optional
+        One of 'private', 'unlisted', 'public'. Default 'private'.
+
+    Returns
+    -------
+    deck : dict
+        The updated deck row, with the keys in ``_DECK_COLUMNS``.
+    """
+    with conn.transaction(), conn.cursor() as cur:
+        cur.execute(
+            f"""
+            UPDATE decks SET format = %s, description = %s, visibility = %s,
+                             stronghold_card_id = %s, clan = %s, dynasty_count = %s,
+                             fate_count = %s, updated_at = now()
+            WHERE id = %s
+            RETURNING {_DECK_COLUMNS}
+            """,
+            (
+                format,
+                description,
+                visibility,
+                summary.stronghold_card_id,
+                summary.clan,
+                summary.dynasty_count,
+                summary.fate_count,
+                deck_id,
+            ),
+        )
+        deck = cur.fetchone()
+        cur.execute("DELETE FROM deck_cards WHERE deck_id = %s", (deck_id,))
+        _insert_cards(conn, deck_id, cards)
+    return deck
 
 
 def list_decks(conn: psycopg.Connection, owner_id: int) -> list[dict]:
