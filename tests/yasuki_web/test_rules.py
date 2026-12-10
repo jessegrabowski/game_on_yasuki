@@ -114,6 +114,16 @@ def test_a_lettered_list_after_a_numbered_one_starts_a_list_of_its_own():
     )
 
 
+def test_an_area_kind_line_draws_as_chips_and_other_italic_lines_stay_text():
+    text = "*Out of play; communal*\n\n*In play* is not a kind line here."
+
+    assert render_paragraphs(text) == (
+        '<p class="area-kind"><span class="area-chip area-out-of-play">Out of play</span>'
+        '<span class="area-chip area-communal">Communal</span></p>'
+        "<p><em>In play</em> is not a kind line here.</p>"
+    )
+
+
 def test_italic_examples_and_glossary_letters_get_their_classes():
     glossary = section("glossary", "Specific Game Terms", number="XIV")
     letter = section("glossary-a", "A", parent="glossary")

@@ -35,6 +35,10 @@ TITLE_SUFFIX = " &mdash; Game on, Yasuki!"
 DEEPEST_HEADING = 5
 DIFF_GUTTERS = {"del": "-", "ins": "+", "context": " "}
 EXAMPLE = re.compile(r"^Examples?:")
+# Each area of the game opens with an italic line naming its kind, ``*Out of play; communal*``,
+# drawn as one chip per term.
+AREA_KIND = re.compile(r"^\*([^*]+)\*$")
+AREA_TERMS = frozenset({"in play", "out of play", "communal", "temporary"})
 EMPHASIS_TAGS = {1: ("em",), 2: ("strong",), 3: ("strong", "em")}
 ICON_URL = "/images/rulebook_icons/{token}.webp"
 # The icons printed as black silhouettes: the bow, the attack and Fear icons, and the plain form of
@@ -130,7 +134,28 @@ def linked_html(text: str, href: Callable[[str], str] = on_this_page) -> str:
     return "".join(parts)
 
 
+def area_terms(text: str) -> list[str] | None:
+    """The terms of an area's kind line, such as ``*Out of play; communal*``, or None."""
+    match = AREA_KIND.match(text)
+    if match is None:
+        return None
+    terms = [term.strip() for term in match.group(1).split(";")]
+    return terms if all(term.lower() in AREA_TERMS for term in terms) else None
+
+
+def render_area_chips(terms: Sequence[str]) -> str:
+    chips = "".join(
+        f'<span class="area-chip area-{term.lower().replace(" ", "-")}">'
+        f"{escape(term[0].upper() + term[1:])}</span>"
+        for term in terms
+    )
+    return f'<p class="area-kind">{chips}</p>'
+
+
 def render_paragraph(text: str, href: Callable[[str], str] = on_this_page) -> str:
+    terms = area_terms(text)
+    if terms is not None:
+        return render_area_chips(terms)
     example = EXAMPLE.match(without_emphasis(text)) is not None
     opening = '<p class="rule-example">' if example else "<p>"
     return f"{opening}{linked_html(text, href)}</p>"

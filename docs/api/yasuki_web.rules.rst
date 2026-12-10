@@ -7,6 +7,7 @@ yasuki_web.rules
 
 .. autosummary::
 
+    area_terms
     changes_page
     changes_since_previous
     checked_version
@@ -23,6 +24,7 @@ yasuki_web.rules
     on_this_page
     page
     previous_version
+    render_area_chips
     render_cell
     render_changes
     render_contents
