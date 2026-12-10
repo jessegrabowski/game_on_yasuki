@@ -1,7 +1,7 @@
+import collections
 import os
 import re
 import time
-from collections import deque
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from enum import StrEnum
@@ -499,15 +499,15 @@ class JudgeAllowance:
     cooldown_seconds: float
     hourly_limit: int
     server_hourly_limit: int
-    asked: dict[int, deque[float]] = field(default_factory=dict)
-    server_asked: deque[float] = field(default_factory=deque)
+    asked: dict[int, collections.deque[float]] = field(default_factory=dict)
+    server_asked: collections.deque[float] = field(default_factory=collections.deque)
 
     def wait(self, user_id: int, now: float) -> float:
         """
         Seconds until account ``user_id`` may ask again under its own limits and the server's, or 0,
         recording a question asked at ``now``, when it may ask now.
         """
-        asked = self.asked.setdefault(user_id, deque())
+        asked = self.asked.setdefault(user_id, collections.deque())
         for window in (asked, self.server_asked):
             while window and now - window[0] >= ALLOWANCE_WINDOW_SECONDS:
                 window.popleft()
