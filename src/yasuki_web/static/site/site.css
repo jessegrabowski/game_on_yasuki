@@ -684,3 +684,272 @@ a { color: inherit; text-decoration: none; }
   font: inherit;
 }
 .avatar-side .link-button { border: none; background: none; color: var(--muted); }
+
+/* ── Rules pages: the contents in a sticky column beside the full rulebook ── */
+.rules-page {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 40px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 36px 26px 72px;
+}
+.rules-toc {
+  position: sticky;
+  top: 16px;
+  align-self: start;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.rules-toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* The numbers stand in a column of their own, so every title starts at the same edge. */
+.rules-toc a {
+  display: grid;
+  grid-template-columns: 4.2em minmax(0, 1fr);
+  column-gap: 6px;
+  padding: 2px 0;
+  color: var(--muted);
+  text-decoration: none;
+}
+.rules-toc a:hover { color: var(--accent); }
+.rules-toc .toc-depth-0 { margin-top: 10px; font-weight: 600; }
+.rules-toc .toc-depth-0 a { color: var(--ink); }
+.toc-number { font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) {
+  .rules-page { grid-template-columns: 1fr; }
+  .rules-toc { position: static; max-height: 40vh; }
+}
+.rules-body h1 {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-weight: 500;
+  font-size: 2.2rem;
+  margin: 0;
+}
+.rule { scroll-margin-top: 16px; }
+.rule:target > :first-child { background: var(--focus); border-radius: 4px; }
+.rule h2, .rule h3, .rule h4, .rule h5 {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-weight: 650;
+  margin: 18px 0 6px;
+}
+.rule h2 { font-size: 1.7rem; margin-top: 36px; border-top: 2px solid var(--line-strong); padding-top: 18px; }
+.rule h3 { font-size: 1.35rem; }
+.rule h4 { font-size: 1.15rem; }
+.rule h5 { font-size: 1.02rem; }
+/* The deepest rules sit at the same size as the level above, so slant sets them apart. */
+.rule-depth-4 > h5 { font-style: italic; }
+.rule-divider > h3 {
+  font-size: 1.6rem;
+  color: var(--accent-ink);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 4px;
+  margin-top: 30px;
+}
+.rule-anchor { color: inherit; text-decoration: none; }
+.rule-anchor:hover { color: var(--accent); }
+/* Icons are sized in em so they follow the text they sit in, body or heading. A round icon reads
+   smaller than an upright figure of the same height, so the discs, coins and mons stand taller. */
+.rule-icon { height: 1.3em; width: auto; vertical-align: -0.28em; margin: 0 0.05em; }
+.rule-icon.silhouette { height: 1.15em; vertical-align: -0.2em; }
+.icon-usagi_emao { height: 1.5em; vertical-align: -0.35em; }
+.rule-number { color: var(--accent-ink); }
+.rule p {
+  margin: 8px 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.rule p a, .rule li a { color: var(--accent-ink); }
+.rule ul, .rule ol {
+  margin: 6px 0 8px;
+  padding-left: 1.6em;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.rule li { margin: 2px 0; }
+.rule li ul, .rule li ol { margin: 2px 0; font-size: inherit; }
+.rule .area-kind {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+.area-chip {
+  font-family: system-ui, sans-serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+  padding: 2px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--muted);
+}
+.area-chip.area-in-play {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--paper-2);
+}
+.area-chip.area-out-of-play {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper-2);
+}
+.rule .rule-example {
+  margin-left: 18px;
+  padding-left: 12px;
+  border-left: 3px solid var(--line-strong);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.rules-index { line-height: 2; }
+.rules-index a { color: var(--accent-ink); font-size: 1.1rem; }
+.rules-version { color: var(--muted); font-size: 0.85rem; margin-left: 8px; }
+
+/* ── Word-level diff rows: card errata comparison and rulebook revisions ── */
+.diff-row {
+  display: flex;
+  gap: 8px;
+  padding: 2px 10px;
+  white-space: pre-wrap;
+}
+.diff-gutter {
+  flex: 0 0 1ch;
+  color: var(--muted);
+  user-select: none;
+  text-align: center;
+}
+.diff-text {
+  flex: 1;
+}
+.diff-row.del {
+  background: rgba(170, 50, 50, 0.1);
+}
+.diff-row.ins {
+  background: rgba(60, 140, 70, 0.12);
+}
+.diff-row.del .diff-gutter {
+  color: rgba(170, 50, 50, 0.9);
+}
+.diff-row.ins .diff-gutter {
+  color: rgba(50, 130, 60, 0.95);
+}
+.diff-row.del .chg {
+  background: rgba(170, 50, 50, 0.28);
+  border-radius: 3px;
+}
+.diff-row.ins .chg {
+  background: rgba(60, 140, 70, 0.3);
+  border-radius: 3px;
+}
+
+/* ── Rulebook versions: the version line, revision notes and the changes page ── */
+.rules-versions {
+  margin: 4px 0 18px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.rules-versions a { color: var(--accent-ink); }
+.rules-current { font-weight: 600; color: var(--ink); }
+.rules-changes-link { margin-left: 14px; }
+.revisions-toggle {
+  margin-left: 8px;
+  font: inherit;
+  font-family: system-ui, sans-serif;
+  font-size: 0.7rem;
+  vertical-align: middle;
+  color: var(--accent-ink);
+  background: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 1px 8px;
+  cursor: pointer;
+}
+.revisions-toggle[aria-expanded='true'] {
+  background: var(--paper-2);
+}
+.revision-view {
+  margin: 8px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+.split-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.split-cell {
+  padding: 4px 12px;
+  white-space: pre-wrap;
+}
+.split-cell + .split-cell {
+  border-left: 1px solid var(--line);
+}
+.revision-pick,
+.split-head {
+  font-family: system-ui, sans-serif;
+  font-size: 0.78rem;
+  color: var(--muted);
+  background: var(--paper-2);
+  border-bottom: 1px solid var(--line);
+}
+.split-head {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+.revision-select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  margin-left: 4px;
+}
+.split-cell.ins {
+  background: rgba(60, 140, 70, 0.12);
+}
+.split-cell.del {
+  background: rgba(170, 50, 50, 0.1);
+}
+.split-cell.empty {
+  background: repeating-linear-gradient(-45deg, transparent 0 6px, var(--line) 6px 7px);
+}
+.split-cell.ins .chg {
+  background: rgba(60, 140, 70, 0.3);
+  border-radius: 3px;
+}
+.split-cell.del .chg {
+  background: rgba(170, 50, 50, 0.28);
+  border-radius: 3px;
+}
+.diff {
+  margin-top: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--paper-2);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.rules-changes h2 {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-weight: 500;
+  font-size: 1.5rem;
+  margin: 28px 0 8px;
+}
+.rules-changes h3 {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-weight: 500;
+  font-size: 1.15rem;
+  margin: 20px 0 4px;
+}
+.rules-change-list { line-height: 1.9; font-size: 0.92rem; }
+.rules-changes a { color: var(--accent-ink); }

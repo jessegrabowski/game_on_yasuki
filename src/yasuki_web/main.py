@@ -14,7 +14,7 @@ import logging
 import os
 import re
 import psycopg
-from yasuki_web import auth, cards, rooms, saved_decks, websocket
+from yasuki_web import auth, cards, rooms, rules, saved_decks, websocket
 from yasuki_web.auth import require_approved
 from yasuki_web.config import allowed_origins
 from yasuki_web.rate_limit import limiter
@@ -128,6 +128,7 @@ _CSP_PREFIXES = (
     "/card/",
     "/play",
     "/syntax",
+    "/rules",
     "/privacy",
     "/settings",
 )
@@ -193,6 +194,7 @@ app.include_router(websocket.router, prefix="/ws", tags=["websocket"])
 # session cookie is additive, ignored on public routes and required only where a route depends on
 # current_user.
 app.include_router(auth.router, tags=["auth"])
+app.include_router(rules.router, tags=["rules"])
 
 
 def _site_page(filename: str) -> FileResponse:

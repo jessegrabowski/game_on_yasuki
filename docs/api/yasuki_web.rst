@@ -19,6 +19,7 @@ yasuki_web
     yasuki_web.main <yasuki_web.main>
     yasuki_web.notifications <yasuki_web.notifications>
     yasuki_web.rooms <yasuki_web.rooms>
+    yasuki_web.rules <yasuki_web.rules>
     yasuki_web.saved_decks <yasuki_web.saved_decks>
     yasuki_web.schemas <yasuki_web.schemas>
     yasuki_web.snapshot <yasuki_web.snapshot>
