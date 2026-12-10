@@ -157,6 +157,12 @@ def test_update_me_rejects_a_blank_or_overlong_name(client, monkeypatch, rsa_key
     assert client.patch("/api/me", json={"display_name": "N" * 41}).status_code == 422
 
 
+@pytest.mark.parametrize("name", ["Judge", " judge "])
+def test_update_me_refuses_the_judges_name(client, monkeypatch, rsa_key, name):
+    _login_and_callback(client, monkeypatch, rsa_key)
+    assert client.patch("/api/me", json={"display_name": name}).status_code == 422
+
+
 def test_set_avatar_crops_a_card_resolving_its_image_server_side(client, monkeypatch, rsa_key):
     _login_and_callback(client, monkeypatch, rsa_key)
     monkeypatch.setattr(auth, "get_card_by_id", lambda cid: {"image_path": f"sets/x/{cid}.jpg"})
