@@ -2,6 +2,9 @@ from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 import asyncio
 from dataclasses import dataclass
 import logging
+import math
+
+import anthropic
 
 from numpy.random import SeedSequence, default_rng
 import psycopg
@@ -13,7 +16,22 @@ from pydantic import ValidationError
 
 from yasuki_web import auth
 from yasuki_web.config import allowed_origins
+from yasuki_web.judge import (
+    FAILED_REPLY,
+    JUDGE_MODEL_NAMES,
+    JUDGE_NAME,
+    JudgeAllowance,
+    JudgeReply,
+    ask_judge,
+    asked_question,
+    disabled_reply,
+    judge_client,
+    judge_context,
+    judge_effort,
+    judge_model,
+)
 from yasuki_web.schemas import (
+    ChatPart,
     ClientMessage,
     IntentEnvelope,
     intent_from_envelope,
@@ -23,6 +41,7 @@ from yasuki_web.schemas import (
     ServerSnapshot,
     ServerError,
     ServerChat,
+    ServerJudging,
     ServerLog,
     ServerDeckContents,
 )
@@ -56,6 +75,8 @@ from yasuki_core.game_pieces.factory import (
 )
 from yasuki_core.decklist import parse_deck_yaml
 from yasuki_core.game_pieces.constants import IMPERIAL_FAVOR_ID
+from yasuki_core.accounts.db import get_accounts_connection
+from yasuki_core.accounts.judge_log import record_judge_question
 from yasuki_core.database import (
     back_face_ids,
     get_back_faces,
@@ -88,12 +109,31 @@ HISTORY_LIMIT = 200
 SEND_TIMEOUT_S = 5
 # How long a host who drops out keeps the room before it passes on, so a reconnect keeps it.
 HOST_HANDOFF_S = 60
+# The judge's member id. Minted member ids are m1, m2, ..., so it is never a player's.
+JUDGE_MEMBER = "judge"
+# Each question costs an API call, so an account may ask once per cooldown and at most its limit in
+# any hour, across every room, and the server answers at most its own limit in any hour.
+judge_allowance = JudgeAllowance(cooldown_seconds=30, hourly_limit=20, server_hourly_limit=100)
 
 # parse_deck_yaml's placeholder when the export carries no `name:` line; treated as "unnamed" so the
 # client-supplied filename can stand in.
 _DEFAULT_DECK_NAME = "Imported Deck"
 # Final fallback label when a deck has neither a name nor a client filename.
 _UNNAMED_DECK_LABEL = "a deck"
+
+
+def _record_judge_question(
+    *, user_id: int, room_id: str, rulebook: str, rulebook_version: str, reply: JudgeReply
+):
+    with get_accounts_connection() as conn:
+        record_judge_question(
+            conn,
+            user_id=user_id,
+            room_id=room_id,
+            rulebook=rulebook,
+            rulebook_version=rulebook_version,
+            **reply.recorded_columns(),
+        )
 
 
 def _deck_display_name(parsed: dict, filename: str | None) -> str:
@@ -167,6 +207,11 @@ class GameRoom:
         self.host_handoff: asyncio.Task | None = None
         # Closes of connections that stopped reading, run outside the handler that dropped them.
         self._closing: set[asyncio.Task] = set()
+        # Questions the judge is answering, each posting its ruling when the call returns.
+        self._judging: set[asyncio.Task] = set()
+        # Questions whose ruling has not been posted. A task goes on to record its question after
+        # posting, so this, not the tasks still running, says whether the room is still waiting.
+        self._rulings_due = 0
         self.state = TableState.empty_two_seat()
         self.intent_log = IntentLog(initial=InitialRecord.from_state(self.state))
         self._spawn_count = 0
@@ -994,17 +1039,95 @@ class GameRoom:
             del history[:-HISTORY_LIMIT]
 
     async def handle_chat(self, ws: WebSocket, text: str):
-        """Record a chat line on the durable tape and broadcast it to the whole room."""
+        """Record a chat line on the durable tape and broadcast it to the whole room, then refer a
+        line that starts ``@judge`` to the judge."""
         user_id = self.connections.get(ws)
         if user_id is None:
             return
         member = self.members[user_id]
-        self.intent_log.append(ChatEntry(ts=time.time(), sender=member.name, text=text))
+        await self._post_chat(member.name, member.id, text)
+        question = asked_question(text)
+        if question is not None:
+            await self._refer_to_judge(user_id, question)
+
+    async def _post_chat(
+        self, sender: str, member_id: str, text: str, parts: list[ChatPart] | None = None
+    ):
+        self.intent_log.append(ChatEntry(ts=time.time(), sender=sender, text=text))
         payload = ServerChat(
-            room=self.room_id, sender=member.name, member=member.id, text=text
-        ).model_dump(by_alias=True)
+            room=self.room_id, sender=sender, member=member_id, text=text, parts=parts
+        ).model_dump(by_alias=True, exclude_none=True)
         self._append_capped(self.chat_history, payload)
         await self._broadcast(payload)
+
+    async def _refer_to_judge(self, user_id: int, question: str):
+        """Start the judge on ``question`` in the background, so the room carries on while it
+        rules, or say why it will not: to the room while the judge is disabled, else privately. A
+        server without an API key has no judge, so the model setting is read only on one with a key."""
+        client = judge_client()
+        if client is None:
+            await self._tell(user_id, "The judge is not available on this server.")
+            return
+        if judge_model() is None:
+            await self._post_judge_line(disabled_reply())
+            return
+        wait = judge_allowance.wait(user_id, time.monotonic())
+        if wait:
+            await self._tell(user_id, f"You can ask the judge again in {math.ceil(wait)} seconds.")
+            return
+        self._rulings_due += 1
+        judging = asyncio.create_task(self._judge(user_id, question, client))
+        self._judging.add(judging)
+        judging.add_done_callback(self._judging.discard)
+        waiting = ServerJudging(
+            room=self.room_id, working=True, model=JUDGE_MODEL_NAMES[judge_model()]
+        )
+        await self._broadcast(waiting.model_dump(exclude_none=True))
+
+    async def _post_judge_line(self, parts: list[tuple[str, str | None]]):
+        """Post a line from the judge, given as runs of prose and links."""
+        text = "".join(run for run, _ in parts)
+        chat_parts = [ChatPart(text=run, url=url) for run, url in parts]
+        await self._post_chat(JUDGE_NAME, JUDGE_MEMBER, text, chat_parts)
+
+    async def _post_ruling(self, parts: list[tuple[str, str | None]]):
+        """Post the judge's ruling, and tell the room whether the judge is still working on another
+        question."""
+        async with self.lock:
+            await self._post_judge_line(parts)
+            self._rulings_due -= 1
+            working = self._rulings_due > 0
+            done = ServerJudging(
+                room=self.room_id,
+                working=working,
+                model=JUDGE_MODEL_NAMES[judge_model()] if working else None,
+            )
+            await self._broadcast(done.model_dump(exclude_none=True))
+
+    async def _judge(self, user_id: int, question: str, client: anthropic.AsyncAnthropic):
+        """Rule on ``question``, post the ruling, and record both. Any failure before the ruling
+        posts the failure line instead, so the room never waits on a ruling that will not come."""
+        try:
+            context = await asyncio.to_thread(judge_context)
+            reply = await ask_judge(client, judge_model(), judge_effort(), context, question)
+        except Exception:
+            logger.exception("The judge failed in room %s", self.room_id)
+            await self._post_ruling([(FAILED_REPLY, None)])
+            return
+        if reply.error is not None:
+            logger.warning("The judge failed in room %s: %s", self.room_id, reply.error)
+        await self._post_ruling(reply.chat_parts())
+        try:
+            await asyncio.to_thread(
+                _record_judge_question,
+                user_id=user_id,
+                room_id=self.room_id,
+                rulebook=context.rules.name,
+                rulebook_version=context.rules.version,
+                reply=reply,
+            )
+        except Exception:
+            logger.exception("Could not record a judge question from room %s", self.room_id)
 
     async def log(self, parts: list[dict]):
         """Store and broadcast a game-log line (text and card-link segments) to the whole room."""

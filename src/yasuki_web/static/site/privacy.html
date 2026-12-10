@@ -63,10 +63,24 @@
 
   <section class="doc-section">
     <div class="doc-text">
+      <h2>Questions to the rules judge</h2>
+      <p>
+        A chat line starting <code>@judge</code> is a question to the rules judge. The question is
+        sent to Anthropic's Claude API, which writes the ruling. We keep each question, the ruling,
+        and the account that asked it, so that we can check the judge's rulings and improve it.
+        Other chat is not stored after a room closes.
+      </p>
+    </div>
+  </section>
+
+  <hr class="doc-divider">
+
+  <section class="doc-section">
+    <div class="doc-text">
       <h2>Deleting your account</h2>
       <p>
         You can delete your account at any time. Deletion erases your profile, your saved decks, and
-        your active sessions. If the account was banned, we retain only the keyed hashes described
+        your active sessions, and unlinks your questions to the rules judge from you. If the account was banned, we retain only the keyed hashes described
         above so the ban cannot be evaded by deleting and re-registering; nothing else is kept.
       </p>
     </div>

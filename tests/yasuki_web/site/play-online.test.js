@@ -217,6 +217,20 @@ describe('appendChatMessage', () => {
     assert.doesNotMatch(log.innerHTML, /<script>/);
     assert.doesNotMatch(log.innerHTML, /<b>/);
   });
+
+  it('renders the parts of a ruling as prose and links opened in a new tab, all escaped', () => {
+    const log = document.getElementById('chatLog');
+    appendChatMessage(log, 'Judge', 'ignored', [
+      { text: 'According to ' },
+      { text: 'XI.3.2.1.2', url: 'https://example.com/rules/x/1#xi-3-2-1-2' },
+      { text: ', <b>yes</b>.' },
+    ]);
+    assert.match(
+      log.innerHTML,
+      /<\/span> According to <a class="chat-link" href="https:\/\/example\.com\/rules\/x\/1#xi-3-2-1-2" target="_blank" rel="noopener">XI\.3\.2\.1\.2<\/a>, &lt;b&gt;yes&lt;\/b&gt;\.<\/li>$/,
+    );
+    assert.doesNotMatch(log.innerHTML, /ignored/);
+  });
 });
 
 describe('appendLogMessage', () => {
@@ -454,6 +468,14 @@ describe('init (room client wiring)', () => {
     assert.match(document.getElementById('playerList').textContent, /Kenji/);
     assert.equal(document.getElementById('battlefield').children.length, 1);
     assert.match(document.getElementById('chatLog').innerHTML, /hello there/);
+    ws.deliver({ type: 'JUDGING', room: 'r1', working: true, model: 'Claude Sonnet 5.5' });
+    assert.equal(document.getElementById('judgeStatus').hidden, false);
+    assert.equal(
+      document.getElementById('judgeStatus').textContent,
+      'Waiting for response from Claude Sonnet 5.5...',
+    );
+    ws.deliver({ type: 'JUDGING', room: 'r1', working: false });
+    assert.equal(document.getElementById('judgeStatus').hidden, true);
     const lastLog = document.getElementById('actionLog').children.at(-1);
     assert.equal(lastLog.children[0].textContent, 'Kenji joined');
   });

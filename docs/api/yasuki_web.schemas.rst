@@ -8,6 +8,7 @@ yasuki_web.schemas
 .. autosummary::
 
     CardMove
+    ChatPart
     ChatRequest
     ClientMessage
     IntentEnvelope
@@ -20,6 +21,7 @@ yasuki_web.schemas
     ServerDeckContents
     ServerError
     ServerHello
+    ServerJudging
     ServerLog
     ServerMembers
     ServerSnapshot

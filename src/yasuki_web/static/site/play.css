@@ -900,6 +900,20 @@
   color: var(--r-gold);
 }
 
+.judge-status {
+  margin: 0.25rem 0 0;
+  font-size: 0.625rem;
+  color: var(--r-ink-dim);
+}
+
+.judge-status[hidden] {
+  display: none;
+}
+
+.chat-link {
+  color: var(--r-gold);
+}
+
 .chat-form {
   display: flex;
   gap: 0.5rem;
