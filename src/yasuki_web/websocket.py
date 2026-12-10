@@ -109,6 +109,7 @@ HISTORY_LIMIT = 200
 SEND_TIMEOUT_S = 5
 # How long a host who drops out keeps the room before it passes on, so a reconnect keeps it.
 HOST_HANDOFF_S = 60
+JUDGE_UNAVAILABLE = "The judge is not available on this server."
 # The judge's member id. Minted member ids are m1, m2, ..., so it is never a player's.
 JUDGE_MEMBER = "judge"
 # Each question costs an API call, so an account may ask once per cooldown and at most its limit in
@@ -1063,12 +1064,17 @@ class GameRoom:
     async def _refer_to_judge(self, user_id: int, question: str):
         """Start the judge on ``question`` in the background, so the room carries on while it
         rules, or say why it will not: to the room while the judge is disabled, else privately. A
-        server without an API key has no judge, so the model setting is read only on one with a key."""
+        server without an API key, or with an invalid model or effort, has no judge."""
         client = judge_client()
         if client is None:
-            await self._tell(user_id, "The judge is not available on this server.")
+            await self._tell(user_id, JUDGE_UNAVAILABLE)
             return
-        if judge_model() is None:
+        try:
+            model, effort = judge_model(), judge_effort()
+        except ValueError:
+            await self._tell(user_id, JUDGE_UNAVAILABLE)
+            return
+        if model is None:
             await self._post_judge_line(disabled_reply())
             return
         wait = judge_allowance.wait(user_id, time.monotonic())
@@ -1076,12 +1082,10 @@ class GameRoom:
             await self._tell(user_id, f"You can ask the judge again in {math.ceil(wait)} seconds.")
             return
         self._rulings_due += 1
-        judging = asyncio.create_task(self._judge(user_id, question, client))
+        judging = asyncio.create_task(self._judge(user_id, question, client, model, effort))
         self._judging.add(judging)
         judging.add_done_callback(self._judging.discard)
-        waiting = ServerJudging(
-            room=self.room_id, working=True, model=JUDGE_MODEL_NAMES[judge_model()]
-        )
+        waiting = ServerJudging(room=self.room_id, working=True, model=JUDGE_MODEL_NAMES[model])
         await self._broadcast(waiting.model_dump(exclude_none=True))
 
     async def _post_judge_line(self, parts: list[tuple[str, str | None]]):
@@ -1104,12 +1108,19 @@ class GameRoom:
             )
             await self._broadcast(done.model_dump(exclude_none=True))
 
-    async def _judge(self, user_id: int, question: str, client: anthropic.AsyncAnthropic):
+    async def _judge(
+        self,
+        user_id: int,
+        question: str,
+        client: anthropic.AsyncAnthropic,
+        model: str,
+        effort: str,
+    ):
         """Rule on ``question``, post the ruling, and record both. Any failure before the ruling
         posts the failure line instead, so the room never waits on a ruling that will not come."""
         try:
             context = await asyncio.to_thread(judge_context)
-            reply = await ask_judge(client, judge_model(), judge_effort(), context, question)
+            reply = await ask_judge(client, model, effort, context, question)
         except Exception:
             logger.exception("The judge failed in room %s", self.room_id)
             await self._post_ruling([(FAILED_REPLY, None)])

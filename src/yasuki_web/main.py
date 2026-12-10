@@ -52,13 +52,16 @@ async def lifespan(app: FastAPI):
         await asyncio.to_thread(migrate_accounts_schema)
     except psycopg.OperationalError:
         logger.exception("Accounts DB unreachable at startup; account features degraded")
-    # A judge given a key but no valid model fails the deploy here, not on a player's first question.
     if judge_client() is not None:
-        model = judge_model()
-        if model is None:
-            logger.info("The rules judge is disabled")
+        try:
+            model, effort = judge_model(), judge_effort()
+        except ValueError as error:
+            logger.error("The rules judge is unavailable: %s", error)
         else:
-            logger.info("The rules judge rules with %s at effort %s", model, judge_effort())
+            if model is None:
+                logger.info("The rules judge is disabled")
+            else:
+                logger.info("The rules judge rules with %s at effort %s", model, effort)
     try:
         yield
     finally:

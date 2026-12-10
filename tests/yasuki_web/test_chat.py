@@ -190,11 +190,20 @@ def test_a_disabled_judge_answers_the_room_with_a_link_to_the_rules(judge_settin
     assert not judging
 
 
-def test_without_an_api_key_the_judge_tells_the_asker_it_is_unavailable_whatever_its_model(
-    judge_settings,
+@pytest.mark.parametrize(
+    "client, variable, value",
+    [
+        (None, "YASUKI_JUDGE_MODEL", ""),
+        (FakeAnthropic(None), "YASUKI_JUDGE_MODEL", "gpt"),
+        (FakeAnthropic(None), "YASUKI_JUDGE_THINKING", "extreme"),
+    ],
+    ids=["no key", "invalid model", "invalid effort"],
+)
+def test_a_judge_without_a_key_or_with_an_invalid_setting_tells_the_asker_it_is_unavailable(
+    judge_settings, client, variable, value
 ):
-    judge_settings.delenv("YASUKI_JUDGE_MODEL")
-    judge_settings.setattr(ws_module, "judge_client", lambda: None)
+    judge_settings.setenv(variable, value)
+    judge_settings.setattr(ws_module, "judge_client", lambda: client)
 
     async def scenario():
         room = GameRoom("r1")
