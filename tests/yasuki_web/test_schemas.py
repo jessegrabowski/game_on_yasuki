@@ -37,8 +37,10 @@ def test_chat_text_length_bounds(length, valid):
             ChatRequest(text="N" * length)
 
 
-def test_server_chat_serializes_sender_as_from():
-    payload = ServerChat(room="r1", sender="Ada", member="m1", text="hi").model_dump(by_alias=True)
+def test_server_chat_serializes_sender_as_from_and_sends_a_line_without_links_without_them():
+    payload = ServerChat(room="r1", sender="Ada", member="m1", text="hi").model_dump(
+        by_alias=True, exclude_none=True
+    )
     assert payload == {"type": "CHAT", "room": "r1", "from": "Ada", "member": "m1", "text": "hi"}
 
 

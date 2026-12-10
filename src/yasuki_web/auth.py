@@ -21,6 +21,7 @@ from yasuki_web.rate_limit import limiter
 from yasuki_core.accounts import banlist, oauth_state, roles, sessions, users
 from yasuki_core.accounts.db import get_accounts_connection
 from yasuki_core.database import get_card_by_id
+from yasuki_web.judge import JUDGE_NAME
 from yasuki_web.notifications import notify_new_signup
 
 logger = logging.getLogger(__name__)
@@ -427,6 +428,8 @@ async def update_me(request: Request, body: DisplayNameUpdate, user: dict = Depe
     name = body.display_name.strip()
     if not name:
         raise HTTPException(status_code=422, detail="Display name cannot be blank")
+    if name.casefold() == JUDGE_NAME.casefold():
+        raise HTTPException(status_code=422, detail=f"{JUDGE_NAME} is the rules judge's name")
     onboarding = user.get("display_name") is None
     updated = await asyncio.to_thread(_set_display_name, user["id"], name)
     if onboarding:

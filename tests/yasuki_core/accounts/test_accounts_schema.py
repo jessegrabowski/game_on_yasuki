@@ -45,6 +45,7 @@ def test_rerunning_migrations_is_a_noop(accounts_conn):
             "0006_account_approval",
             "0007_nullable_display_name",
             "0008_unique_live_deck_name",
+            "0009_judge_questions",
         ]
 
 

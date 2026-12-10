@@ -17,6 +17,7 @@ import psycopg
 from yasuki_web import auth, cards, rooms, rules, saved_decks, websocket
 from yasuki_web.auth import require_approved
 from yasuki_web.config import allowed_origins
+from yasuki_web.judge import judge_client, judge_effort, judge_model
 from yasuki_web.rate_limit import limiter
 from yasuki_web.websocket import evict_stale_rooms
 from yasuki_core.accounts.db import close_accounts_pool
@@ -51,6 +52,16 @@ async def lifespan(app: FastAPI):
         await asyncio.to_thread(migrate_accounts_schema)
     except psycopg.OperationalError:
         logger.exception("Accounts DB unreachable at startup; account features degraded")
+    if judge_client() is not None:
+        try:
+            model, effort = judge_model(), judge_effort()
+        except ValueError as error:
+            logger.error("The rules judge is unavailable: %s", error)
+        else:
+            if model is None:
+                logger.info("The rules judge is disabled")
+            else:
+                logger.info("The rules judge rules with %s at effort %s", model, effort)
     try:
         yield
     finally:

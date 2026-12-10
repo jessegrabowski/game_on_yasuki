@@ -8546,7 +8546,7 @@ cards:
   - Void
   - Unique
   text: <i>(You may discard a Ring from your hand to use its ability without cost.)</i><br>Play when you
-    have no other cards in your hand. Draw two cards.<br><b>Open, :bow::</b> Draw a card, then discard
+    have no other cards in your hand, and then draw two cards.<br><b>Open, :bow::</b> Draw a card, then discard
     a card unless this Ring is in play.
   focus: 4
   is_unique: true

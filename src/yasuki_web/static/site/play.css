@@ -891,12 +891,26 @@
 
 .chat-log li {
   padding: 0.22rem 0;
-  font-size: 0.95rem;
+  font-size: 0.75rem;
 }
 
 .chat-sender {
   margin-right: 0.3rem;
   font-weight: 600;
+  color: var(--r-gold);
+}
+
+.judge-status {
+  margin: 0.25rem 0 0;
+  font-size: 0.625rem;
+  color: var(--r-ink-dim);
+}
+
+.judge-status[hidden] {
+  display: none;
+}
+
+.chat-link {
   color: var(--r-gold);
 }
 
@@ -910,6 +924,7 @@
   flex: 1;
   padding: 0.5rem 0.6rem;
   font: inherit;
+  font-size: 0.75rem;
   border: 1px solid var(--r-line);
   border-radius: 6px;
   background: #fff;

@@ -187,9 +187,9 @@ def delete_account(conn: psycopg.Connection, user_id: int) -> bool:
     """Erase a user (GDPR right to erasure), cascading their sessions and decks.
 
     A banned user's pepper'd sub/email tombstone is retained first, so erasure cannot reopen the
-    door to a banned identity. A user in good standing leaves nothing behind. The row's deletion
-    cascades to sessions, decks, and deck cards via their foreign keys. Return whether a user was
-    there to delete.
+    door to a banned identity. The row's deletion cascades to sessions, decks, and deck cards via
+    their foreign keys, and unlinks the user's questions to the rules judge, which are kept without
+    an account. Return whether a user was there to delete.
 
     Parameters
     ----------

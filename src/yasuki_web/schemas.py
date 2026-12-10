@@ -189,6 +189,12 @@ class ServerError(BaseModel):
     debug: bool = False
 
 
+class ChatPart(BaseModel):
+    text: str
+    # Where the text links to, or None for prose.
+    url: str | None = None
+
+
 class ServerChat(BaseModel):
     type: Literal["CHAT"] = "CHAT"
     room: str
@@ -196,6 +202,18 @@ class ServerChat(BaseModel):
     sender: str = Field(serialization_alias="from")
     member: str
     text: str
+    # A judge's ruling as runs of prose and links to the sections and cards it cites. A player's
+    # line is plain text, and is sent without the field.
+    parts: list[ChatPart] | None = None
+
+
+class ServerJudging(BaseModel):
+    type: Literal["JUDGING"] = "JUDGING"
+    room: str
+    # Whether the judge is working on a question asked in the room, and the name of the model it
+    # waits on while it is.
+    working: bool
+    model: str | None = None
 
 
 class ServerLog(BaseModel):
@@ -221,5 +239,11 @@ class ServerDeckContents(BaseModel):
 
 
 ServerMessage = (
-    ServerHello | ServerSnapshot | ServerError | ServerChat | ServerLog | ServerDeckContents
+    ServerHello
+    | ServerSnapshot
+    | ServerError
+    | ServerChat
+    | ServerJudging
+    | ServerLog
+    | ServerDeckContents
 )

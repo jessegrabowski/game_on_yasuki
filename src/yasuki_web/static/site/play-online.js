@@ -89,8 +89,19 @@ export function renderPlayers(listEl, players, you, imgBase) {
   );
 }
 
-export function appendChatMessage(logEl, sender, text) {
-  logEl.innerHTML += `<li><span class="chat-sender">${esc(sender)}</span> ${esc(text)}</li>`;
+// A judge's ruling arrives as parts, runs of prose and links to the rules and cards it cites, each
+// link opened in a new tab. A player's line is its text alone.
+export function appendChatMessage(logEl, sender, text, parts = null) {
+  const body = parts
+    ? parts
+        .map((part) =>
+          part.url
+            ? `<a class="chat-link" href="${esc(part.url)}" target="_blank" rel="noopener">${esc(part.text)}</a>`
+            : esc(part.text),
+        )
+        .join('')
+    : esc(text);
+  logEl.innerHTML += `<li><span class="chat-sender">${esc(sender)}</span> ${body}</li>`;
   logEl.scrollTop = logEl.scrollHeight;
 }
 
@@ -216,6 +227,7 @@ export function init() {
   const playerList = document.getElementById('playerList');
   const leaveButton = document.getElementById('leaveRoom');
   const chatLog = document.getElementById('chatLog');
+  const judgeStatus = document.getElementById('judgeStatus');
   const chatForm = document.getElementById('chatForm');
   const chatInput = document.getElementById('chatInput');
   const actionLog = document.getElementById('actionLog');
@@ -445,6 +457,11 @@ export function init() {
       chatLines.push(e.detail);
       showChatLine(e.detail);
     });
+    client.events.addEventListener('JUDGING', (e) => {
+      if (!judgeStatus) return;
+      judgeStatus.hidden = !e.detail.working;
+      if (e.detail.working) judgeStatus.textContent = `Waiting for response from ${e.detail.model}...`;
+    });
     client.events.addEventListener('LOG', (e) => {
       appendLogMessage(actionLog, e.detail.parts);
     });
@@ -480,11 +497,12 @@ export function init() {
     roster = null;
     mutedMembers = new Set();
     chatLines = [];
+    if (judgeStatus) judgeStatus.hidden = true;
     if (playersButton) playersButton.hidden = true;
   }
 
   function showChatLine(line) {
-    if (chatLog && !mutedMembers.has(line.member)) appendChatMessage(chatLog, line.from, line.text);
+    if (chatLog && !mutedMembers.has(line.member)) appendChatMessage(chatLog, line.from, line.text, line.parts);
   }
 
   function toggleMute(memberId) {

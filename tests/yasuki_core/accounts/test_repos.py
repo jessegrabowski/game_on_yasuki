@@ -5,6 +5,7 @@ import pytest
 import psycopg
 
 from yasuki_core.accounts import banlist, deck_repo, oauth_state, roles, sessions, users
+from yasuki_core.accounts.judge_log import record_judge_question
 from yasuki_core.accounts.decks import DeckSummary
 
 
@@ -244,3 +245,38 @@ def test_set_approved_flips_the_flag(accounts_conn):
     assert users.set_approved(accounts_conn, user["id"], True) is True
     assert users.get_user(accounts_conn, user["id"])["is_approved"] is True
     assert users.set_approved(accounts_conn, 999999, True) is False
+
+
+def test_a_judge_question_is_recorded_with_its_answer_and_keeps_it_when_the_account_goes(
+    accounts_conn,
+):
+    user = users.upsert_user(accounts_conn, "g", "e@example.com", True, "Ada")
+    row_id = record_judge_question(
+        accounts_conn,
+        user_id=user["id"],
+        room_id="r1",
+        question="can bansho bow?",
+        model="claude-haiku-5-5",
+        rulebook="three_dynasties",
+        rulebook_version="0.8",
+        kind="ruling",
+        confidence="high",
+        answer="Yes.",
+        citations=["bansho"],
+        error=None,
+        input_tokens=30,
+        cache_write_tokens=0,
+        cache_read_tokens=146000,
+        output_tokens=200,
+        seconds=1.5,
+    )
+    users.delete_account(accounts_conn, user["id"])
+    with accounts_conn.cursor() as cur:
+        cur.execute("SELECT * FROM judge_questions WHERE id = %s", (row_id,))
+        row = cur.fetchone()
+    assert row["user_id"] is None
+    assert (row["question"], row["citations"], row["reviewed_ruling"]) == (
+        "can bansho bow?",
+        ["bansho"],
+        None,
+    )
