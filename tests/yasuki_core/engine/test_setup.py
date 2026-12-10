@@ -746,11 +746,11 @@ def test_the_first_player_loses_their_harvesters_and_the_second_keeps_theirs_bow
 
     settle_bamboo_harvesters(state, (PlayerId.P1, PlayerId.P2))
 
+    harvesters = [
+        card for card in state.battlefield.cards if card.printed_id == BAMBOO_HARVESTERS_ID
+    ]
     assert "P1-harvesters" not in state.cards_by_id
-    assert [
-        card.id for card in state.battlefield.cards if card.printed_id == BAMBOO_HARVESTERS_ID
-    ] == ["P2-harvesters"]
-    assert state.cards_by_id["P2-harvesters"].bowed
+    assert [(card.id, card.bowed) for card in harvesters] == [("P2-harvesters", True)]
 
 
 def test_an_honor_tie_leaves_both_harvesters_bowed():
@@ -772,4 +772,10 @@ def test_a_lone_seat_keeps_its_harvesters_bowed():
 
     settle_bamboo_harvesters(state, (PlayerId.P1,))
 
-    assert all(state.cards_by_id[f"{seat.name}-harvesters"].bowed for seat in PlayerId)
+    harvesters = [
+        card for card in state.battlefield.cards if card.printed_id == BAMBOO_HARVESTERS_ID
+    ]
+    assert [(card.id, card.bowed) for card in harvesters] == [
+        ("P1-harvesters", True),
+        ("P2-harvesters", True),
+    ]
