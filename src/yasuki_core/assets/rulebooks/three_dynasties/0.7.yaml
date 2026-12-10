@@ -525,7 +525,7 @@ sections:
   parent: iii-2
   page: 15
   text: |-
-    Cl**an Mon:** Like a Stronghold, the title bar of a Personality will have a mon indicating his Clan Alignment, or no mon if Unaligned. Earlier Ivory Edition legal cards indicate Personality Clan Alignment with both the mon and a keyword; later cards indicate Clan Alignment only with the mon, but are also considered to have the keyword.
+    **Clan Mon:** Like a Stronghold, the title bar of a Personality will have a mon indicating his Clan Alignment, or no mon if Unaligned. Earlier Ivory Edition legal cards indicate Personality Clan Alignment with both the mon and a keyword; later cards indicate Clan Alignment only with the mon, but are also considered to have the keyword.
 
     Personalities enter play using the [Recruit](#xi-3-3-1) action or procedure.
 - id: iii-2-2-1
