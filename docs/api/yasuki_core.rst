@@ -23,6 +23,7 @@ yasuki_core
     yasuki_core.accounts.db <yasuki_core.accounts.db>
     yasuki_core.accounts.deck_repo <yasuki_core.accounts.deck_repo>
     yasuki_core.accounts.decks <yasuki_core.accounts.decks>
+    yasuki_core.accounts.judge_log <yasuki_core.accounts.judge_log>
     yasuki_core.accounts.migrate <yasuki_core.accounts.migrate>
     yasuki_core.accounts.oauth_state <yasuki_core.accounts.oauth_state>
     yasuki_core.accounts.roles <yasuki_core.accounts.roles>
