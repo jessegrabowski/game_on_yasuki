@@ -8,6 +8,7 @@ yasuki_core.engine.setup
 .. autosummary::
 
     flip_second_player_stronghold
+    settle_bamboo_harvesters
     setup_seat
 
 .. automodule:: yasuki_core.engine.setup

@@ -1,6 +1,8 @@
 from yasuki_core.engine.setup import (
+    BAMBOO_HARVESTERS_ID,
     setup_seat,
     flip_second_player_stronghold,
+    settle_bamboo_harvesters,
     PREGAME_UNPLACED,
 )
 from yasuki_core.engine.table import TableState, ZoneKey, ZoneRole, DeckKey
@@ -717,3 +719,57 @@ def test_a_sensei_with_nothing_to_give_grants_nothing():
     game = _begun(_setup_with_pregame(stronghold, sensei))
 
     assert game.ongoing == []
+
+
+def _harvesters(owner):
+    return L5RCard.of(
+        HoldingPrint,
+        id=f"{owner.name}-harvesters",
+        printed_id=BAMBOO_HARVESTERS_ID,
+        name="Bamboo Harvesters",
+        side=Side.DYNASTY,
+        owner=owner,
+    )
+
+
+def _table_with_harvesters(p1_honor, p2_honor):
+    state, _, _ = _two_seat_table(p1_honor, p2_honor)
+    for seat in (PlayerId.P1, PlayerId.P2):
+        card = _harvesters(seat)
+        state.battlefield.add(card)
+        state.cards_by_id[card.id] = card
+    return state
+
+
+def test_the_first_player_loses_their_harvesters_and_the_second_keeps_theirs_bowed():
+    state = _table_with_harvesters(10, 4)
+
+    settle_bamboo_harvesters(state, (PlayerId.P1, PlayerId.P2))
+
+    assert "P1-harvesters" not in state.cards_by_id
+    assert [
+        card.id for card in state.battlefield.cards if card.printed_id == BAMBOO_HARVESTERS_ID
+    ] == ["P2-harvesters"]
+    assert state.cards_by_id["P2-harvesters"].bowed
+
+
+def test_an_honor_tie_leaves_both_harvesters_bowed():
+    state = _table_with_harvesters(7, 7)
+
+    settle_bamboo_harvesters(state, (PlayerId.P1, PlayerId.P2))
+
+    harvesters = [
+        card for card in state.battlefield.cards if card.printed_id == BAMBOO_HARVESTERS_ID
+    ]
+    assert [(card.id, card.bowed) for card in harvesters] == [
+        ("P1-harvesters", True),
+        ("P2-harvesters", True),
+    ]
+
+
+def test_a_lone_seat_keeps_its_harvesters_bowed():
+    state = _table_with_harvesters(10, 4)
+
+    settle_bamboo_harvesters(state, (PlayerId.P1,))
+
+    assert all(state.cards_by_id[f"{seat.name}-harvesters"].bowed for seat in PlayerId)
