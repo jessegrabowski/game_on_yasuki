@@ -19,6 +19,7 @@ from yasuki_core.game_pieces.prints import (
     AncestorPrint,
     AttachmentPrint,
     FatePrint,
+    HoldingPrint,
     PersonalityPrint,
     RulebookPrint,
     SenseiPrint,
@@ -169,6 +170,23 @@ def test_each_section_resolves_to_the_right_subclass():
     assert [type(c.printed) for c in r.pre_game] == [StrongholdPrint, SenseiPrint, WindPrint]
     assert all(isinstance(c.printed, PersonalityPrint) for c in r.dynasty)
     assert all(isinstance(c.printed, ActionPrint) for c in r.fate)
+
+
+def test_a_pre_game_holding_resolves_to_a_dynasty_holding():
+    record = {
+        "card_id": "bamboo_harvesters",
+        "name": "Bamboo Harvesters",
+        "types": ["Holding"],
+        "decks": ["Pre-Game"],
+        "gold_production": 2,
+        "prints": [{"print_id": 30, "set_name": "Three Dynasties", "image_path": "sets/3d/b.png"}],
+    }
+    harvesters = resolve_decklist(
+        parse_deck_yaml("name: T\nPre-Game:\n  - Bamboo Harvesters"), [record], PlayerId.P1
+    ).pre_game[0]
+
+    assert isinstance(harvesters.printed, HoldingPrint)
+    assert (harvesters.side, harvesters.gold_production) == (Side.DYNASTY, 2)
 
 
 def test_ancestor_in_the_fate_section_resolves_to_a_fate_ancestor():
