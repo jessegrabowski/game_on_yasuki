@@ -67,12 +67,18 @@ from yasuki_core.engine.replay.intent_log import (
 )
 from yasuki_core.engine.replay.snapshot import InitialRecord
 from yasuki_core.engine.redaction import redact
-from yasuki_core.engine.setup import setup_seat, flip_second_player_stronghold
+from yasuki_core.engine.setup import (
+    BAMBOO_HARVESTERS_ID,
+    flip_second_player_stronghold,
+    settle_bamboo_harvesters,
+    setup_seat,
+)
 from yasuki_core.game_pieces.factory import (
     resolve_decklist,
     build_token_templates,
     build_print,
 )
+from yasuki_core.card_identity import card_slug
 from yasuki_core.decklist import parse_deck_yaml
 from yasuki_core.game_pieces.constants import IMPERIAL_FAVOR_ID
 from yasuki_core.accounts.db import get_accounts_connection
@@ -121,6 +127,13 @@ judge_allowance = JudgeAllowance(cooldown_seconds=30, hourly_limit=20, server_ho
 _DEFAULT_DECK_NAME = "Imported Deck"
 # Final fallback label when a deck has neither a name nor a client filename.
 _UNNAMED_DECK_LABEL = "a deck"
+# The Harvesters a deal adds for a seat whose decklist lists none.
+_BAMBOO_HARVESTERS_ENTRY = {
+    "name": "Bamboo Harvesters",
+    "count": 1,
+    "set_name": "Three Dynasties",
+    "art": None,
+}
 
 
 def _record_judge_question(
@@ -158,6 +171,35 @@ def _entry_names(entry: dict):
     yield entry["name"]
     if entry.get("art"):
         yield entry["art"]["name"]
+
+
+def _with_bamboo_harvesters(parsed: dict) -> dict:
+    """``parsed`` with its Bamboo Harvesters in the pre-game section: the entry the player listed,
+    moved there from whichever section holds it, or a Three Dynasties copy when no section lists
+    one. The Harvesters never starts the game in the deck (CR XV.4 Three Dynasties), so one listed
+    under Dynasty is still dealt beside the stronghold."""
+    sections = ("pre_game", "dynasty", "fate")
+    listed = next(
+        (entry for section in sections for entry in parsed[section] if _is_harvesters(entry)),
+        _BAMBOO_HARVESTERS_ENTRY,
+    )
+    rest = {
+        section: [entry for entry in parsed[section] if not _is_harvesters(entry)]
+        for section in sections
+    }
+    return {**parsed, **rest, "pre_game": [*rest["pre_game"], listed]}
+
+
+def _is_harvesters(entry: dict) -> bool:
+    return card_slug(entry["name"]) == BAMBOO_HARVESTERS_ID
+
+
+def _lists_bamboo_harvesters(parsed: dict) -> bool:
+    return any(
+        _is_harvesters(entry)
+        for section in ("pre_game", "dynasty", "fate")
+        for entry in parsed[section]
+    )
 
 
 async def _send(ws: WebSocket, payload: dict):
@@ -934,7 +976,14 @@ class GameRoom:
         owners = {
             seat: user for user, seat in self.seat_by_user.items() if user in self.pending_decks
         }
-        decks = {seat: self.pending_decks[user].parsed for seat, user in owners.items()}
+        listed_harvesters = {
+            seat: _lists_bamboo_harvesters(self.pending_decks[user].parsed)
+            for seat, user in owners.items()
+        }
+        decks = {
+            seat: _with_bamboo_harvesters(self.pending_decks[user].parsed)
+            for seat, user in owners.items()
+        }
         # Fetch the recipients and any art-swap donors (a borrowed printing's card may not otherwise
         # be in either deck), so the resolver can recomposite custom art.
         names = sorted(
@@ -962,14 +1011,22 @@ class GameRoom:
         for (seat, parsed), deal in zip(decks.items(), deals, strict=True):
             resolved = resolve_decklist(parsed, records, seat, creates_map, backs=backs)
             setup_seat(self.state, seat, resolved, rng=deal)
-            if resolved.unresolved:
-                unresolved[owners[seat]] = resolved.unresolved
+            # The player is told only about names from their own list, not the Harvesters the deal
+            # added.
+            missing = [
+                name
+                for name in resolved.unresolved
+                if card_slug(name) != BAMBOO_HARVESTERS_ID or listed_harvesters[seat]
+            ]
+            if missing:
+                unresolved[owners[seat]] = missing
         # In a two-player game the lower-honor seat goes second, its stronghold flipped to its back
-        # face (when it has one). A goldfish/solo table (one seat) and an honor tie leave both
-        # fronts.
+        # face (when it has one). An honor tie draws whose stronghold flips. A goldfish/solo table
+        # (one seat) leaves its front.
         seats = tuple(decks)
         if len(seats) == 2:
             flip_second_player_stronghold(self.state, seats, rng=self._deal_rng)
+        settle_bamboo_harvesters(self.state, seats)
         self.intent_log = IntentLog(initial=InitialRecord.from_state(self.state))
         return unresolved
 
