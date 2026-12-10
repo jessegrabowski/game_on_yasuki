@@ -47,6 +47,7 @@ _PREGAME_BY_TYPE: dict[str, tuple[type[CardPrint], Side]] = {
     "Stronghold": (StrongholdPrint, Side.STRONGHOLD),
     "Sensei": (SenseiPrint, Side.FATE),
     "Wind": (WindPrint, Side.FATE),
+    "Holding": (HoldingPrint, Side.DYNASTY),
 }
 
 

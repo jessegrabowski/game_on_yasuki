@@ -1,5 +1,6 @@
 from numpy.random import Generator
 
+from yasuki_core.engine.ops import remove_card
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import TableState, ZoneKey, ZoneRole, DeckKey, BoardPos
 from yasuki_core.engine.zones import ProvinceZone
@@ -7,6 +8,10 @@ from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import Side
 from yasuki_core.game_pieces.factory import ResolvedDeck
 from yasuki_core.game_pieces.prints import SenseiPrint, StrongholdPrint
+
+# The Three Dynasties Holding that starts the game in play beside the stronghold instead of in the
+# Dynasty deck (CR XV.4 Three Dynasties).
+BAMBOO_HARVESTERS_ID = "bamboo_harvesters"
 
 # Pre-game permanents start as loose, face-up battlefield cards at a negative sentinel position; the
 # client recognizes an unplaced pre-game card and lays it out next to that seat's dynasty deck,
@@ -26,10 +31,10 @@ def setup_seat(
     Load the dynasty and fate cards into their decks face-down, shuffling each from the given
     generator, open the stronghold's provinces and fill each one face-down from the dynasty deck,
     draw the stronghold's ``starting_hand_size`` fate cards face-up into the hand, deal the pre-game
-    permanents (stronghold, sensei, wind) face-up onto the battlefield as loose cards, set the
-    seat's starting honor from its stronghold and senseis, and register every card in the table's
-    identity map. The discards and banishes stay empty, and no deck legality is enforced (a manual
-    sandbox).
+    cards (stronghold, sensei, wind, Bamboo Harvesters) face-up onto the battlefield as loose cards,
+    set the seat's starting honor from its stronghold and senseis, and register every card in the
+    table's identity map. The discards and banishes stay empty, and no deck legality is enforced (a
+    manual sandbox).
 
     Parameters
     ----------
@@ -134,16 +139,52 @@ def flip_second_player_stronghold(
     rng : numpy.random.Generator
         Breaks an honor tie.
     """
-    first, second = seats
-    honor_first, honor_second = state.seats[first].honor, state.seats[second].honor
-    if honor_first == honor_second:
+    loser = _lower_honor_seat(state, seats)
+    if loser is None:
         loser = seats[int(rng.integers(len(seats)))]
-    else:
-        loser = first if honor_first < honor_second else second
     stronghold = _find_stronghold(state, loser)
     if stronghold is not None and stronghold.printed.back_card_id is not None:
         stronghold.flip_face()
     return loser
+
+
+def settle_bamboo_harvesters(state: TableState, seats: tuple[PlayerId, ...]) -> None:
+    """Bow every Bamboo Harvesters dealt onto the battlefield, and take the first player's off the
+    table when Family Honor decides who goes first between two seats.
+
+    The Harvesters begins the game in play, bowed, for a player with Courtesy, one who did not go
+    first, and otherwise remains out of play (CR XV.4 Three Dynasties). An honor tie leaves turn
+    order to the players, so both seats keep theirs, as does a lone seat.
+
+    Parameters
+    ----------
+    state : TableState
+        The table, already set up for every seat.
+    seats : tuple of PlayerId
+        The seated players. Turn order is decided only between exactly two.
+    """
+    harvesters = [
+        card for card in state.battlefield.cards if card.printed_id == BAMBOO_HARVESTERS_ID
+    ]
+    for card in harvesters:
+        card.bow()
+    if len(seats) != 2:
+        return
+    second = _lower_honor_seat(state, seats)
+    if second is None:
+        return
+    for card in harvesters:
+        if card.owner != second:
+            remove_card(state, card)
+
+
+def _lower_honor_seat(state: TableState, seats: tuple[PlayerId, PlayerId]) -> PlayerId | None:
+    """The seat with less Family Honor, which goes second, or None on a tie."""
+    first, second = seats
+    honor_first, honor_second = state.seats[first].honor, state.seats[second].honor
+    if honor_first == honor_second:
+        return None
+    return first if honor_first < honor_second else second
 
 
 def _find_stronghold(state: TableState, seat: PlayerId) -> L5RCard | None:

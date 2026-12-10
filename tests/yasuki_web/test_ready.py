@@ -183,6 +183,21 @@ def test_the_deal_tells_only_the_owner_which_decklist_names_no_card_matched(room
 
 
 @pytest.mark.db
+def test_the_deal_reports_a_listed_bamboo_harvesters_no_card_matched(room):
+    ada, kenji = _seat(room, "Ada"), _seat(room, "Kenji")
+    asyncio.run(room.handle_load_deck(ada, DECK_YAML + "  - Bamboo Harvesters\n"))
+    asyncio.run(room.handle_load_deck(kenji, DECK_YAML))
+    asyncio.run(room.handle_ready(ada, True, seq=room.state.seq))
+    asyncio.run(room.handle_ready(kenji, True, seq=room.state.seq))
+
+    def log_lines(messages):
+        return ["".join(p["text"] for p in m["parts"]) for m in messages if m["type"] == "LOG"]
+
+    assert "Not found, so left out of your deck: Bamboo Harvesters" in log_lines(ada.sent)
+    assert not any("Bamboo Harvesters" in line for line in log_lines(kenji.sent))
+
+
+@pytest.mark.db
 def test_a_ready_from_a_view_older_than_a_seat_change_does_not_deal(room):
     ada, kenji = _both_loaded(room)
     stale = room.state.seq
