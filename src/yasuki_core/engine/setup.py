@@ -31,10 +31,10 @@ def setup_seat(
     Load the dynasty and fate cards into their decks face-down, shuffling each from the given
     generator, open the stronghold's provinces and fill each one face-down from the dynasty deck,
     draw the stronghold's ``starting_hand_size`` fate cards face-up into the hand, deal the pre-game
-    cards (stronghold, sensei, wind, Bamboo Harvesters) face-up onto the battlefield as loose cards, set the
-    seat's starting honor from its stronghold and senseis, and register every card in the table's
-    identity map. The discards and banishes stay empty, and no deck legality is enforced (a manual
-    sandbox).
+    cards (stronghold, sensei, wind, Bamboo Harvesters) face-up onto the battlefield as loose cards,
+    set the seat's starting honor from its stronghold and senseis, and register every card in the
+    table's identity map. The discards and banishes stay empty, and no deck legality is enforced (a
+    manual sandbox).
 
     Parameters
     ----------

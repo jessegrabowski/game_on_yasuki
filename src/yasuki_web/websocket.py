@@ -127,6 +127,7 @@ judge_allowance = JudgeAllowance(cooldown_seconds=30, hourly_limit=20, server_ho
 _DEFAULT_DECK_NAME = "Imported Deck"
 # Final fallback label when a deck has neither a name nor a client filename.
 _UNNAMED_DECK_LABEL = "a deck"
+_DECK_SECTIONS = ("pre_game", "dynasty", "fate")
 # The Harvesters a deal adds for a seat whose decklist lists none.
 _BAMBOO_HARVESTERS_ENTRY = {
     "name": "Bamboo Harvesters",
@@ -178,14 +179,13 @@ def _with_bamboo_harvesters(parsed: dict) -> dict:
     moved there from whichever section holds it, or a Three Dynasties copy when no section lists
     one. The Harvesters never starts the game in the deck (CR XV.4 Three Dynasties), so one listed
     under Dynasty is still dealt beside the stronghold."""
-    sections = ("pre_game", "dynasty", "fate")
     listed = next(
-        (entry for section in sections for entry in parsed[section] if _is_harvesters(entry)),
+        (entry for section in _DECK_SECTIONS for entry in parsed[section] if _is_harvesters(entry)),
         _BAMBOO_HARVESTERS_ENTRY,
     )
     rest = {
         section: [entry for entry in parsed[section] if not _is_harvesters(entry)]
-        for section in sections
+        for section in _DECK_SECTIONS
     }
     return {**parsed, **rest, "pre_game": [*rest["pre_game"], listed]}
 
@@ -195,11 +195,7 @@ def _is_harvesters(entry: dict) -> bool:
 
 
 def _lists_bamboo_harvesters(parsed: dict) -> bool:
-    return any(
-        _is_harvesters(entry)
-        for section in ("pre_game", "dynasty", "fate")
-        for entry in parsed[section]
-    )
+    return any(_is_harvesters(entry) for section in _DECK_SECTIONS for entry in parsed[section])
 
 
 async def _send(ws: WebSocket, payload: dict):
@@ -990,7 +986,7 @@ class GameRoom:
             {
                 name
                 for parsed in decks.values()
-                for section in ("pre_game", "dynasty", "fate")
+                for section in _DECK_SECTIONS
                 for entry in parsed[section]
                 for name in _entry_names(entry)
             }
