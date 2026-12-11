@@ -150,10 +150,6 @@ a { color: inherit; text-decoration: none; }
 .search-page-bar {
   padding: 22px 26px 14px;
   border-bottom: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  background: var(--paper);
-  z-index: 5;
 }
 .search-page-bar .search-form { margin-top: 0; }
 
