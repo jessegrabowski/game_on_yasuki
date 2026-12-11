@@ -82,7 +82,7 @@ body {
 .columns {
   display: grid;
   grid-template-columns: 1fr 4px 1fr 4px 453px;
-  height: calc(100vh - 53px);
+  height: calc(100vh - var(--ribbon-height));
   gap: 0;
   background: var(--line);
 }
