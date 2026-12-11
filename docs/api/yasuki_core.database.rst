@@ -41,6 +41,7 @@ yasuki_core.database
     query_clans_filtered
     query_formats_ordered
     query_random_cards
+    query_search_records
     query_sets_by_format
     query_stat_ranges
     query_types_by_deck

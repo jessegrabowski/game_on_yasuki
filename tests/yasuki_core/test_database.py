@@ -13,6 +13,7 @@ from yasuki_core.database import (
     get_prints_by_card_id,
     query_cards_filtered,
     query_cards_page,
+    query_search_records,
     count_cards_filtered,
     query_random_cards,
     query_stat_ranges,
@@ -651,6 +652,16 @@ def test_printing_level_special_back():
 
 def test_flavor_search_reads_a_print_whose_only_flavor_is_its_back():
     assert "kyuden_kitsune" in _ids('ft:"And I am twenty-one"')
+
+
+def test_search_records_carry_both_faces_and_skip_unknown_ids():
+    [flip] = query_cards_filtered(_search("is:flip"))[:1]
+
+    [record] = query_search_records([flip["card_id"], "no_such_card"])
+
+    assert record["card_id"] == flip["card_id"]
+    assert record["is_flip"] and record["back_stats"] is not None
+    assert record["prints"] and all("release_date" in p for p in record["prints"])
 
 
 def test_search_vocabulary_lists_every_set_a_shared_code_names_earliest_first():
