@@ -138,8 +138,8 @@ def test_the_system_prompt_names_the_version_and_sends_each_section_as_plain_tex
     assert "the Comprehensive Rules, version 0.2 (draft), and" in prompt
     assert "legal in Test Format" in prompt
     assert (
-        '"According to [A player wins by starting his or her turn on 40 Family Honor or higher]'
-        '(ii-5-3), ..."' in prompt.split("<rulebook")[0]
+        '"a player wins [by starting his or her turn on 40 Family Honor](ii-5-3)" or '
+        '"[Ring of Fire](ring_of_fire) says ..."' in prompt.split("<rulebook")[0]
     )
     assert "levels may be included in a deck](glossary-e18), so" in prompt.split("<rulebook")[0]
     assert (
@@ -204,6 +204,15 @@ def test_each_link_in_an_answer_points_at_its_card_or_its_section_in_the_judged_
         (".", None),
     ]
     assert cited_ids(answer) == ["i-1", "bansho", "glossary-c16"]
+
+
+def test_a_card_link_reads_as_the_card_title_whatever_words_the_judge_linked():
+    answer = "[The enemy leader destroys his best Personality](ring_of_fire)."
+
+    assert linked_answer(RULES, CARDS, answer) == [
+        ("Ring of Fire", "/card/ring_of_fire/three_dynasties"),
+        (".", None),
+    ]
 
 
 def test_an_answer_without_links_is_one_run_of_prose():

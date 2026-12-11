@@ -962,12 +962,32 @@ describe('init (room client wiring)', () => {
     // roomBody right is 200; a pointer at x=50 wants a 150px rail, clamped up to the 240px minimum.
     document.getElementById('railResizer')._emit('pointerdown', { pointerId: 1 });
     document.getElementById('railResizer')._emit('pointermove', { clientX: 50 });
-    assert.match(roomBody.style.gridTemplateColumns, /240px$/);
+    assert.equal(roomBody.style.getPropertyValue('--rail-width'), '240px');
 
     // rail height is 200, so the log pane's max is 200-200=0 and it clamps to the 120px minimum.
     document.getElementById('railSplitter')._emit('pointerdown', { pointerId: 1 });
     document.getElementById('railSplitter')._emit('pointermove', { clientY: 150 });
     assert.match(rail.style.gridTemplateRows, /^120px/);
+  });
+
+  it('folds the rail, keeps its width through drags while folded, and unfolds it', async () => {
+    await joinedRoom();
+    const roomBody = document.querySelector('.room-body');
+    const resizer = document.getElementById('railResizer');
+    const toggle = document.getElementById('railToggle');
+    resizer._emit('pointerdown', { pointerId: 1 });
+    resizer._emit('pointermove', { clientX: -100 });
+    const widened = roomBody.style.getPropertyValue('--rail-width');
+
+    toggle._emit('click', {});
+    resizer._emit('pointermove', { clientX: 50 });
+    assert.equal(roomBody.classList.contains('rail-collapsed'), true);
+    assert.equal(roomBody.style.getPropertyValue('--rail-width'), widened);
+    assert.equal(toggle.ariaExpanded, 'false');
+
+    toggle._emit('click', {});
+    assert.equal(roomBody.classList.contains('rail-collapsed'), false);
+    assert.equal(toggle.ariaLabel, 'Hide the side panel');
   });
 
   it('resizes via the keyboard and suppresses the arrow-key scroll', async () => {
@@ -981,7 +1001,8 @@ describe('init (room client wiring)', () => {
     press('railResizer', 'PageUp'); // unhandled key: no preventDefault
 
     assert.equal(prevented, 2);
-    assert.match(document.querySelector('.room-body').style.gridTemplateColumns, /px$/);
+    const railWidth = document.querySelector('.room-body').style.getPropertyValue('--rail-width');
+    assert.match(railWidth, /px$/);
   });
 
   it('blocks creating a room until signed in', async () => {

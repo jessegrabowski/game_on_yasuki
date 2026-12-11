@@ -35,7 +35,10 @@ function makeElement(tag) {
     innerHTML: '',
     disabled: false,
     dataset: {},
-    style: {},
+    style: {
+      setProperty(name, value) { this[name] = value; },
+      getPropertyValue(name) { return this[name] ?? ''; },
+    },
     classList: makeClassList(),
     appendChild(child) { child.parentNode = el; children.push(child); return child; },
     append(...nodes) { for (const child of nodes) { child.parentNode = el; children.push(child); } },
