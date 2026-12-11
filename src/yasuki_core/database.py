@@ -1,8 +1,9 @@
 import os
 import re
 from contextlib import contextmanager
-from collections.abc import Generator
+from collections.abc import Generator, Sequence
 from functools import cache
+from typing import get_args
 
 import psycopg
 from psycopg.rows import dict_row
@@ -13,7 +14,7 @@ import logging
 from yasuki_core.card_identity import card_slug, current_id
 from yasuki_core.game_pieces.constants import RULEBOOK_PROXY_IDS
 from yasuki_core.search.compile_sql import build_card_filter, escape_like
-from yasuki_core.search.query import SearchQuery
+from yasuki_core.search.query import SearchQuery, Stat
 from yasuki_core.search.vocabulary import (
     ALL_CLANS_MARKER,
     CLAN_CANONICAL,
@@ -1256,6 +1257,68 @@ def count_cards_filtered(query: SearchQuery | None = None) -> int:
             return cur.fetchone()["n"]
 
 
+# Stat columns are the Stat names, an allowlist, so interpolating them into SQL is safe.
+_STATS_JSON = ", ".join(f"'{stat}', {{face}}.{stat}" for stat in get_args(Stat))
+
+
+def query_search_records(card_ids: Sequence[str]) -> list[dict]:
+    """
+    Fetch what a search reads of each card, for a backend that evaluates a predicate in memory.
+
+    Parameters
+    ----------
+    card_ids : sequence of str
+        The cards to fetch. An id with no card is skipped.
+
+    Returns
+    -------
+    records : list of dict
+        One per card, keyed as follows. ``card_id``, ``name``, ``name_normalized``,
+        ``extended_title``, ``rules_text`` and ``story`` are the card's own columns.
+        ``back_rules_text`` is the back face's rules text, or None for a card with no back.
+        ``stats`` and ``back_stats`` map each stat to the front and back face's value, and
+        ``back_stats`` is None for a card with no back. ``is_unique``, ``is_banned``, ``is_flip``
+        and ``has_errata`` are the ``is:`` flags. ``keywords`` (lowercased), ``clans``, ``types``
+        and ``decks`` list the card's values. ``prints`` lists each printing's ``set``,
+        ``release_date``, ``rarity``, ``artist``, ``flavor_text``, ``back_flavor`` and
+        ``rules_text``. ``formats`` lists each format the card is legal in, with its ``name`` and
+        ``legal_from``.
+    """
+    sql = f"""
+        SELECT c.card_id, c.name, c.name_normalized, c.extended_title, c.rules_text, c.story,
+            back.rules_text AS back_rules_text,
+            json_build_object({_STATS_JSON.format(face="c")}) AS stats,
+            CASE WHEN back.card_id IS NULL THEN NULL
+                ELSE json_build_object({_STATS_JSON.format(face="back")}) END AS back_stats,
+            COALESCE(c.is_unique, FALSE) AS is_unique,
+            COALESCE(c.is_banned, FALSE) AS is_banned,
+            c.back_card_id IS NOT NULL AS is_flip,
+            c.errata_text IS NOT NULL AS has_errata,
+            ARRAY(SELECT lower(keyword) FROM card_keywords k WHERE k.card_id = c.card_id)
+                AS keywords,
+            ARRAY(SELECT clan FROM card_clans cl WHERE cl.card_id = c.card_id) AS clans,
+            ARRAY(SELECT type::text FROM card_card_types t WHERE t.card_id = c.card_id) AS types,
+            ARRAY(SELECT deck::text FROM card_decks d WHERE d.card_id = c.card_id) AS decks,
+            COALESCE((
+                SELECT json_agg(json_build_object(
+                    'set', s.set_name, 'release_date', s.release_date, 'rarity', p.rarity,
+                    'artist', p.artist, 'flavor_text', p.flavor_text,
+                    'back_flavor', p.back_flavor, 'rules_text', p.rules_text))
+                FROM prints p LEFT JOIN l5r_sets s ON s.set_id = p.set_id
+                WHERE p.card_id = c.card_id), '[]') AS prints,
+            COALESCE((
+                SELECT json_agg(json_build_object('name', f.name, 'legal_from', f.legal_from))
+                FROM card_legalities cl JOIN formats f ON f.name = cl.format_name
+                WHERE cl.card_id = c.card_id), '[]') AS formats
+        FROM cards c {_CROSS_FACE_JOIN}
+        WHERE c.card_id = ANY(%s)
+        ORDER BY c.card_id
+    """
+    with get_db_connection() as conn, conn.cursor() as cur:
+        cur.execute(sql, [list(card_ids)])
+        return cur.fetchall()
+
+
 @cache
 def load_search_vocabulary() -> Vocabulary:
     """
@@ -1308,9 +1371,13 @@ def load_search_vocabulary() -> Vocabulary:
         keywords=keywords,
         rarities=rarities,
         sets=sets,
-        dated_sets=frozenset(row["set_name"] for row in set_rows if row["release_date"]),
+        set_release_dates={
+            row["set_name"]: row["release_date"] for row in set_rows if row["release_date"]
+        },
         formats=formats,
-        timeline_formats=frozenset(row["name"] for row in format_rows if row["legal_from"]),
+        format_legal_from={
+            row["name"]: row["legal_from"] for row in format_rows if row["legal_from"]
+        },
     )
 
 

@@ -22,6 +22,8 @@ description: >
 - `src/yasuki_core/search/vocabulary.py`: the names a search may use, loaded by
   `load_search_vocabulary` in `src/yasuki_core/database.py`
 - `src/yasuki_core/search/compile_sql.py`: the predicate tree as SQL against the card tables
+- `src/yasuki_web/static/site/search-eval.js`: the predicate tree evaluated in the browser, over the
+  records `query_search_records` in `src/yasuki_core/database.py` builds
 - `src/yasuki_web/cards.py`: the HTTP surface that calls it
 
 ## What it does
@@ -32,6 +34,12 @@ second backend can evaluate the same query. A new field needs a parser branch th
 predicate and, when no existing predicate says what it means, a new predicate class with a compiler
 case. `compile_predicate` raises for a predicate it has no case for, so a missed case fails loudly.
 
+The browser is the second backend: the online deck and discard dialogs evaluate the tree in
+`search-eval.js`. A new predicate class, or a renamed field of one, also needs its entry in that
+file's `EVALUATORS`, a column in `query_search_records` when it reads data no record carries, and a
+query in `tests/yasuki_core/search/query_test_cases.json` that exercises it. The class and field names
+are the JSON `predicate_json` sends, so a renamed field the evaluator still reads matches nothing.
+
 A term naming something that does not exist adds a problem to the `SearchQuery`, and a query with
 any problem matches no card. The API returns the problems so the search box can show them.
 
@@ -41,6 +49,8 @@ query use them, so renaming one breaks saved queries.
 ## What checks it
 
 - The suite, which parses and compiles a corpus of queries and asserts the rows that come back
+- `tests/yasuki_web/test_search_eval.py`, which runs that corpus through the SQL and the browser
+  backends over the whole card database and requires the same cards from each
 - `docs-api` (pre-commit): a renamed public symbol fails the documentation build
 
 ## How it fits

@@ -178,7 +178,7 @@ function tagCard(el, card) {
 }
 
 // Every field of a serialized card whose change must re-patch its element, mirroring snapshot.py
-// `_card` plus the battlefield x/y. `id` is excluded — it keys the element, it never changes.
+// `_card` plus the battlefield x/y. `id` and `card_id` are excluded: a card's identity never changes.
 // Exported so the reconcile diff and the shape-drift guard key off the same list.
 export const CARD_FIELDS = [
   'name', 'img', 'card_type', 'side', 'owner', 'pregame', 'token', 'bowed', 'face_up', 'dishonorable',

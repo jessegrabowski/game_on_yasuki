@@ -1,3 +1,5 @@
+from datetime import date
+
 import pytest
 
 from yasuki_core.search.parse import field_query, parse_query, tokenize
@@ -35,13 +37,17 @@ VOCABULARY = Vocabulary(
         "promo": ("Promo - Imperial", "Promo - Jade", "Promo - Undated"),
         "promo - undated": ("Promo - Undated",),
     },
-    dated_sets=frozenset({"Imperial Edition", "Promo - Imperial", "Promo - Jade"}),
+    set_release_dates={
+        "Imperial Edition": date(2001, 6, 1),
+        "Promo - Imperial": date(2001, 1, 1),
+        "Promo - Jade": date(2002, 1, 1),
+    },
     formats={
         "legacy": ("Legacy",),
         "a brother's destiny": ("Ivory Edition", "Twenty Festivals"),
         "proxy": ("Not Legal (Proxy)",),
     },
-    timeline_formats=frozenset({"Ivory Edition", "Twenty Festivals"}),
+    format_legal_from={"Ivory Edition": date(2009, 1, 1), "Twenty Festivals": date(2011, 1, 1)},
 )
 
 CAVALRY = HasKeyword("cavalry")
@@ -151,9 +157,9 @@ def test_numeric_terms_become_closed_ranges(text, predicate):
         ("c:akasha", ClanIs(("naga", "akasha"))),
         ("is:Unique", HasFlag("unique")),
         ("s:ie", InSet(("Imperial Edition",))),
-        ("s>ie", SetReleased(">", "Imperial Edition")),
+        ("s>ie", SetReleased(">", date(2001, 6, 1))),
         ("s:promo", InSet(("Promo - Imperial", "Promo - Jade", "Promo - Undated"))),
-        ("s>promo", SetReleased(">", "Promo - Imperial")),
+        ("s>promo", SetReleased(">", date(2001, 1, 1))),
         ("format:legacy", InFormat(("Legacy",))),
         ("r:common", RarityIs(("Common",))),
         ("r:U", RarityIs(("Uncommon",))),
@@ -163,7 +169,7 @@ def test_numeric_terms_become_closed_ranges(text, predicate):
         ("r<=c", RarityIs(("Common",))),
         ("r>rare", RarityIs(())),
         ('format:"A Brother\'s Destiny"', InFormat(("Ivory Edition", "Twenty Festivals"))),
-        ('format>="A Brother\'s Destiny"', FormatTimeline(">=", "Ivory Edition")),
+        ('format>="A Brother\'s Destiny"', FormatTimeline(">=", date(2009, 1, 1))),
     ],
 )
 def test_terms_resolve_against_the_vocabulary(text, predicate):

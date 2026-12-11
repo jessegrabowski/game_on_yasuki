@@ -422,10 +422,10 @@ class _Parser:
             )
         if operator in (":", "="):
             return InSet(names)
-        dated = [name for name in names if name in self.vocabulary.dated_sets]
+        dated = [name for name in names if name in self.vocabulary.set_release_dates]
         if not dated:
             return self._problem(f'set "{value}" has no release date to compare against')
-        return SetReleased(operator, dated[0])
+        return SetReleased(operator, self.vocabulary.set_release_dates[dated[0]])
 
     def _lower_format(self, operator: str, value: str):
         names = self.vocabulary.formats.get(value.lower())
@@ -435,10 +435,10 @@ class _Parser:
             )
         if operator in (":", "="):
             return InFormat(names)
-        dated = [name for name in names if name in self.vocabulary.timeline_formats]
+        dated = [name for name in names if name in self.vocabulary.format_legal_from]
         if not dated:
             return self._problem(f'format "{value}" has no place on the arc timeline')
-        return FormatTimeline(operator, dated[0])
+        return FormatTimeline(operator, self.vocabulary.format_legal_from[dated[0]])
 
     def _lower_rarity(self, operator: str, value: str):
         rarity = self.vocabulary.rarities.get(value.lower())

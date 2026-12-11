@@ -1,5 +1,6 @@
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
+from datetime import date
 
 ALL_CLANS_MARKER = "All Clans"
 PROXY_FORMAT = "Not Legal (Proxy)"
@@ -40,12 +41,14 @@ class Vocabulary:
     sets : mapping of str to tuple of str
         Set name or code to the names of the sets it names, earliest release first. Several sets
         share a code.
-    dated_sets : frozenset of str
-        Names of the sets with a release date, which a ``set>`` comparison can reference.
+    set_release_dates : mapping of str to date
+        Set name to its release date, for every dated set, which a ``set>`` comparison can
+        reference.
     formats : mapping of str to tuple of str
         Any name a format answers to, to the formats it names, earliest on the arc timeline first.
-    timeline_formats : frozenset of str
-        Names of the formats on the arc timeline, which a ``format>`` comparison can reference.
+    format_legal_from : mapping of str to date
+        Format name to the date it became legal, for every format on the arc timeline, which a
+        ``format>`` comparison can reference.
     """
 
     card_types: Mapping[str, str]
@@ -54,9 +57,9 @@ class Vocabulary:
     keywords: frozenset[str]
     rarities: Mapping[str, str]
     sets: Mapping[str, tuple[str, ...]]
-    dated_sets: frozenset[str]
+    set_release_dates: Mapping[str, date]
     formats: Mapping[str, tuple[str, ...]]
-    timeline_formats: frozenset[str]
+    format_legal_from: Mapping[str, date]
 
 
 def clan_groups(clans: Iterable[str]) -> dict[str, tuple[str, ...]]:

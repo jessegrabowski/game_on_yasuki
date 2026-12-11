@@ -246,9 +246,8 @@ def compile_predicate_InSet(predicate: InSet) -> Fragment:
 def compile_predicate_SetReleased(predicate: SetReleased) -> Fragment:
     comparison = _COMPARISON_SQL[predicate.comparison]
     return (
-        f"c.card_id IN ({_PRINTED_IN_SETS} WHERE s.release_date {comparison}"
-        " (SELECT release_date FROM l5r_sets WHERE set_name = %s))",
-        [predicate.reference],
+        f"c.card_id IN ({_PRINTED_IN_SETS} WHERE s.release_date {comparison} %s)",
+        [predicate.release_date],
     )
 
 
@@ -263,9 +262,8 @@ def compile_predicate_InFormat(predicate: InFormat) -> Fragment:
 def compile_predicate_FormatTimeline(predicate: FormatTimeline) -> Fragment:
     comparison = _COMPARISON_SQL[predicate.comparison]
     return (
-        f"c.card_id IN ({_LEGAL_IN_FORMATS} WHERE f.legal_from {comparison}"
-        " (SELECT legal_from FROM formats WHERE name = %s))",
-        [predicate.reference],
+        f"c.card_id IN ({_LEGAL_IN_FORMATS} WHERE f.legal_from {comparison} %s)",
+        [predicate.legal_from],
     )
 
 

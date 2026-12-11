@@ -1,3 +1,5 @@
+from datetime import date
+
 from yasuki_core.search.query import (
     And,
     HasFlag,
@@ -11,6 +13,9 @@ from yasuki_core.search.query import (
     implied_includes,
     negate,
     pinned_format,
+    predicate_json,
+    SetReleased,
+    StatRange,
 )
 
 UNIQUE = HasFlag("unique")
@@ -54,3 +59,19 @@ def test_requiring_the_proxy_format_shows_every_card():
     proxy = InFormat(("Not Legal (Proxy)",))
     assert implied_includes(And((UNIQUE, proxy))) == {"all"}
     assert implied_includes(Not(proxy)) == frozenset()
+
+
+def test_a_predicate_encodes_as_nested_json_ready_data():
+    predicate = And((Not(SetReleased(">", date(2001, 6, 1))), StatRange("force", 2, None)))
+
+    assert predicate_json(predicate) == {
+        "type": "And",
+        "children": [
+            {
+                "type": "Not",
+                "child": {"type": "SetReleased", "comparison": ">", "release_date": "2001-06-01"},
+            },
+            {"type": "StatRange", "stat": "force", "low": 2, "high": None},
+        ],
+    }
+    assert predicate_json(None) is None

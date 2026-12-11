@@ -406,3 +406,32 @@ def test_clans_narrow_to_active_filters(client):
 
     dropped = next(iter(all_clans - set(typed)))
     assert client.get(f"/api/cards?card_type=Personality&clan={dropped}").json()["total"] == 0
+
+
+def test_search_parse_returns_the_predicate_tree_and_problems(client):
+    body = client.get("/api/search/parse", params={"q": "is:unique -force>3"}).json()
+    assert body == {
+        "predicate": {
+            "type": "And",
+            "children": [
+                {"type": "HasFlag", "flag": "unique"},
+                {
+                    "type": "Not",
+                    "child": {"type": "StatRange", "stat": "force", "low": 4, "high": None},
+                },
+            ],
+        },
+        "problems": [],
+    }
+
+    broken = client.get("/api/search/parse", params={"q": "r:zzz"}).json()
+    assert broken["predicate"] == {"type": "Nothing"} and broken["problems"]
+    assert client.get("/api/search/parse").json() == {"predicate": None, "problems": []}
+
+
+def test_search_records_returns_one_record_per_known_card(client):
+    response = client.get("/api/search/records", params={"card_id": ["ambush", "no_such_card"]})
+    [record] = response.json()["records"]
+    assert record["card_id"] == "ambush"
+    assert {"stats", "keywords", "prints", "formats"} <= record.keys()
+    assert client.get("/api/search/records", params={"card_id": ["x"] * 201}).status_code == 400

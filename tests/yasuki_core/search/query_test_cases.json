@@ -191,6 +191,20 @@
     ]
   },
   {
+    "query": "name:Façade",
+    "relation": "equals",
+    "references": [
+      "name:facade"
+    ]
+  },
+  {
+    "query": "\"À LA COUR\"",
+    "relation": "within",
+    "references": [
+      "\"à la cour\""
+    ]
+  },
+  {
     "query": "name:Hoturi",
     "relation": "within",
     "references": [

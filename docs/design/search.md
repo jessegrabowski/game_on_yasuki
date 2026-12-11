@@ -132,6 +132,23 @@ the mistakes found. {func}`~yasuki_core.search.compile_sql.build_card_filter`
 turns it into a SQL `WHERE` clause. The tree names no column, so another
 backend can evaluate the same query.
 
+The search box of the online deck and discard dialogs is that other backend. The
+server parses the query at `/api/search/parse`, which returns the tree as
+{func}`~yasuki_core.search.query.predicate_json` encodes it, and serves each card's
+search record from {func}`~yasuki_core.database.query_search_records` at
+`/api/search/records`. `search-eval.js` evaluates the tree against the records of
+the cards in the pile. A test runs every query in the query corpus through both
+backends over the whole card database and requires the same cards from each.
+
+The dialogs evaluate the predicate alone. Settings that apply to the whole query,
+`include:` and the active format, decide which cards a database search shows, and a
+pile already holds its cards, so the parse endpoint leaves them out.
+
+A new predicate class, or a renamed field of one, needs a case in the SQL compiler,
+an entry in `EVALUATORS` in `search-eval.js`, a column in
+{func}`~yasuki_core.database.query_search_records` when it reads data no record
+carries, and a corpus query that exercises it.
+
 ## Examples
 
 ```

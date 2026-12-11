@@ -38,6 +38,7 @@ yasuki_core.search.query
     implied_includes
     negate
     pinned_format
+    predicate_json
 
 .. automodule:: yasuki_core.search.query
     :members:

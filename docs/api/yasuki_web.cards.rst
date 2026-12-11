@@ -18,7 +18,9 @@ yasuki_web.cards
     list_formats
     list_sets
     lookup_cards_by_name
+    parse_search
     random_cards
+    search_records
 
 .. automodule:: yasuki_web.cards
     :members:

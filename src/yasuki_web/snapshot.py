@@ -92,6 +92,7 @@ def _card(
     face = view.active_face
     card = {
         "id": view.id,
+        "card_id": view.printed.printed_id,
         "name": face.name,
         "img": face.image_front.as_posix() if face.image_front is not None else None,
         "card_type": face.card_type,

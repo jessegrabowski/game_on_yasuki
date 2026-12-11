@@ -543,5 +543,5 @@ def test_card_fields_covers_every_serialized_key():
     assert match, "CARD_FIELDS not found in board.js"
     card_fields = set(re.findall(r"'([^']+)'", match.group(1)))
 
-    missing = serialized - {"id"} - card_fields
+    missing = serialized - {"id", "card_id"} - card_fields
     assert not missing, f"board.js CARD_FIELDS is missing serialized keys: {sorted(missing)}"

@@ -19,6 +19,8 @@ management, and configuration are plain REST. Live gameplay runs over the WebSoc
 | `GET` | `/api/decks` | List deck types (Dynasty, Fate) |
 | `GET` | `/api/clans` | List all clans |
 | `GET` | `/api/card-types` | List all card types |
+| `GET` | `/api/search/parse` | Parse a search query into its predicate tree and problems |
+| `GET` | `/api/search/records` | Search records of the given card ids, for evaluating a parsed query |
 
 ### Game rooms
 

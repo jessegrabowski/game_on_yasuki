@@ -1,5 +1,6 @@
 from collections.abc import Iterator
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields, is_dataclass
+from datetime import date
 from typing import Literal
 
 from yasuki_core.search.vocabulary import PROXY_FORMAT
@@ -129,11 +130,10 @@ class InSet:
 
 @dataclass(frozen=True)
 class SetReleased:
-    """Printed in a set released on the ``comparison`` side of the release of ``reference``, a set
-    named as the database names it."""
+    """Printed in a set released on the ``comparison`` side of ``release_date``."""
 
     comparison: Comparison
-    reference: str
+    release_date: date
 
 
 @dataclass(frozen=True)
@@ -145,11 +145,10 @@ class InFormat:
 
 @dataclass(frozen=True)
 class FormatTimeline:
-    """Legal in a format that became legal on the ``comparison`` side of ``reference``, a format
-    named as the database names it."""
+    """Legal in a format that became legal on the ``comparison`` side of ``legal_from``."""
 
     comparison: Comparison
-    reference: str
+    legal_from: date
 
 
 @dataclass(frozen=True)
@@ -267,6 +266,29 @@ def _required_terms(predicate: Predicate | None) -> Iterator[Predicate]:
             yield from _required_terms(child)
     elif predicate is not None:
         yield predicate
+
+
+def predicate_json(predicate: Predicate | None) -> dict | None:
+    """
+    Encode a predicate as JSON-ready data that a backend outside Python evaluates.
+
+    Each predicate becomes an object whose ``type`` names its class and whose other keys are its
+    fields. Child predicates nest, tuples become lists and dates become ISO strings.
+    """
+    if predicate is None:
+        return None
+    encoded = {item.name: _json_value(getattr(predicate, item.name)) for item in fields(predicate)}
+    return {"type": type(predicate).__name__, **encoded}
+
+
+def _json_value(value):
+    if isinstance(value, tuple):
+        return [_json_value(item) for item in value]
+    if isinstance(value, date):
+        return value.isoformat()
+    if is_dataclass(value):
+        return predicate_json(value)
+    return value
 
 
 def combine(*queries: SearchQuery) -> SearchQuery:
