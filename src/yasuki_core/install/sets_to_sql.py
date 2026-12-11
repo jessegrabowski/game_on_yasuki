@@ -3,6 +3,7 @@ import logging
 import re
 import sys
 from pathlib import Path
+from typing import NamedTuple
 
 import psycopg
 
@@ -52,61 +53,89 @@ def set_slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", s).strip("_")
 
 
-def load_l5r_sets(set_info_path: Path, dsn: str) -> None:
-    """
-    Load set metadata from the arc-grouped set_info YAML into l5r_sets.
+class SetRow(NamedTuple):
+    set_name: str
+    set_slug: str
+    code: str | None
+    arc: str
+    release_date: datetime.date | None
+    digital: bool
+    featured_factions: str | None
+    size_raw: int | None
+    border: str | None
+    notes: str | None
 
-    One row per set name. A name that recurs across arcs (e.g. promotional cards) is kept once.
+
+def read_sets(set_info_path: Path) -> dict[str, SetRow]:
+    """
+    Read the arc-grouped set_info YAML into one row per set name.
+
+    A name that recurs across arcs (e.g. promotional cards) is kept once, from its first arc.
 
     Parameters
     ----------
     set_info_path : path
         Path to the arc-grouped set_info YAML.
-    dsn : str
-        PostgreSQL connection string.
+
+    Returns
+    -------
+    sets : dict of str to SetRow
+        The rows keyed by set name, in file order.
     """
     data = read_yaml(set_info_path)
-    rows: dict[str, tuple] = {}
+    sets: dict[str, SetRow] = {}
     for arc in data["arcs"]:
         for entry in arc.get("sets") or []:
             name = entry["set_name"].strip()
-            rows.setdefault(
+            sets.setdefault(
                 name,
-                (
-                    name,
-                    set_slug(name),
-                    entry.get("code"),
-                    arc["name"],
-                    coerce_date(entry.get("release_date")),
-                    bool(entry.get("digital", False)),
-                    entry.get("featured_factions"),
-                    coerce_int(entry.get("size")),
-                    entry.get("border"),
-                    entry.get("notes"),
+                SetRow(
+                    set_name=name,
+                    set_slug=set_slug(name),
+                    code=entry.get("code"),
+                    arc=arc["name"],
+                    release_date=coerce_date(entry.get("release_date")),
+                    digital=bool(entry.get("digital", False)),
+                    featured_factions=entry.get("featured_factions"),
+                    size_raw=coerce_int(entry.get("size")),
+                    border=entry.get("border"),
+                    notes=entry.get("notes"),
                 ),
             )
+    return sets
 
-    with psycopg.connect(dsn) as conn, conn.cursor() as cur:
-        # Self-migrate so the loader populates the column on databases created before it was added.
-        cur.execute("ALTER TABLE l5r_sets ADD COLUMN IF NOT EXISTS code TEXT")
-        cur.executemany(
-            """
-            INSERT INTO l5r_sets
-              (set_name, set_slug, code, arc, release_date, digital, featured_factions,
-               size_raw, border, notes)
-            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
-            ON CONFLICT (set_name) DO UPDATE SET
-              set_slug = EXCLUDED.set_slug, code = EXCLUDED.code, arc = EXCLUDED.arc,
-              release_date = EXCLUDED.release_date, digital = EXCLUDED.digital,
-              featured_factions = EXCLUDED.featured_factions, size_raw = EXCLUDED.size_raw,
-              border = EXCLUDED.border, notes = EXCLUDED.notes
-            """,
-            list(rows.values()),
-        )
-        conn.commit()
-    logger.info("Loaded %d sets", len(rows))
+
+def load_l5r_sets(sets: dict[str, SetRow], cur: psycopg.Cursor) -> None:
+    """
+    Upsert the set rows into l5r_sets.
+
+    Parameters
+    ----------
+    sets : dict of str to SetRow
+        The rows from :func:`read_sets`.
+    cur : psycopg.Cursor
+        Cursor inside the installer's transaction, which commits.
+    """
+    # Self-migrate so the loader populates the column on databases created before it was added.
+    cur.execute("ALTER TABLE l5r_sets ADD COLUMN IF NOT EXISTS code TEXT")
+    cur.executemany(
+        """
+        INSERT INTO l5r_sets
+          (set_name, set_slug, code, arc, release_date, digital, featured_factions,
+           size_raw, border, notes)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+        ON CONFLICT (set_name) DO UPDATE SET
+          set_slug = EXCLUDED.set_slug, code = EXCLUDED.code, arc = EXCLUDED.arc,
+          release_date = EXCLUDED.release_date, digital = EXCLUDED.digital,
+          featured_factions = EXCLUDED.featured_factions, size_raw = EXCLUDED.size_raw,
+          border = EXCLUDED.border, notes = EXCLUDED.notes
+        """,
+        list(sets.values()),
+    )
+    logger.info("Loaded %d sets", len(sets))
 
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
-    load_l5r_sets(Path(sys.argv[1]), sys.argv[2])
+    with psycopg.connect(sys.argv[2]) as conn, conn.cursor() as cur:
+        load_l5r_sets(read_sets(Path(sys.argv[1])), cur)

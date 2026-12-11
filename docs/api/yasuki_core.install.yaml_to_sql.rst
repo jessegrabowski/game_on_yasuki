@@ -7,7 +7,15 @@ yasuki_core.install.yaml_to_sql
 
 .. autosummary::
 
+    AbilityRow
+    CardEntry
+    CardFile
     CardRevision
+    Erratum
+    PrintRow
+    RevisionRow
+    StagedCards
+    StagedErratum
 
 .. rubric:: Functions
 
@@ -15,9 +23,10 @@ yasuki_core.install.yaml_to_sql
 
     ability_rows
     build_revisions
-    load_cards
     most_recent_printing
     parse_collector_numbers
+    stage_cards
+    write_cards
 
 .. automodule:: yasuki_core.install.yaml_to_sql
     :members:

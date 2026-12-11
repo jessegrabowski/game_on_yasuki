@@ -1,5 +1,7 @@
 import os
+import uuid
 from functools import cache
+from urllib.parse import urlsplit
 
 import psycopg
 import pytest
@@ -67,3 +69,16 @@ def accounts_conn():
         with conn.cursor() as cur:
             cur.execute(f"DROP SCHEMA IF EXISTS {schema} CASCADE")
         conn.close()
+
+
+@pytest.fixture
+def empty_database():
+    server_dsn = get_connection_string()
+    database = f"yasuki_test_{uuid.uuid4().hex[:8]}"
+    with psycopg.connect(server_dsn, autocommit=True) as conn:
+        conn.execute(f"CREATE DATABASE {database}")
+    try:
+        yield urlsplit(server_dsn)._replace(path=f"/{database}").geturl()
+    finally:
+        with psycopg.connect(server_dsn, autocommit=True) as conn:
+            conn.execute(f"DROP DATABASE IF EXISTS {database} WITH (FORCE)")

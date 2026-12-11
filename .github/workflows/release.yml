@@ -1,0 +1,126 @@
+name: Release
+
+# Run by hand with a version to draft a release, edit the draft on GitHub, then publish it.
+# Publishing tags the commit, deploys it to Railway, and announces it on Discord.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Semver without the v, e.g. 0.2.0"
+        required: true
+      since:
+        description: "Ref to collect PRs after. Defaults to the last v* tag."
+        required: false
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  draft:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: read
+    env:
+      VERSION: ${{ inputs.version }}
+      SINCE: ${{ inputs.since }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      # Publishing the draft tags and deploys its target, so a draft may only come from main.
+      - name: Check the branch and version
+        run: |
+          if [[ "$GITHUB_REF" != "refs/heads/main" ]]; then
+            echo "::error::run the release from main, not $GITHUB_REF"
+            exit 1
+          fi
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::version must be MAJOR.MINOR.PATCH without a leading v, got '$VERSION'"
+            exit 1
+          fi
+
+      - name: Write the notes
+        run: |
+          python .github/scripts/release_notes.py notes \
+            --repository "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --tag "v$VERSION" \
+            ${SINCE:+--since "$SINCE"} > notes.md
+
+      - name: Create the draft release
+        run: |
+          gh release create "v$VERSION" --draft \
+            --target "$GITHUB_SHA" \
+            --title "v$VERSION" \
+            --notes-file notes.md
+
+  deploy:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      # The push goes over a deploy key because GitHub refuses a GITHUB_TOKEN push that changes
+      # anything under .github/workflows/, which a release range often does.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ssh-key: ${{ secrets.PRODUCTION_DEPLOY_KEY }}
+          persist-credentials: true  # zizmor: ignore[artipacked] the push to production uses it
+
+      # A release can be created or edited by hand, so the checks the draft ran are repeated here.
+      - name: Check the release
+        run: |
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::release tag must be vMAJOR.MINOR.PATCH, got '$TAG'"
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "refs/tags/$TAG^{commit}" origin/main; then
+            echo "::error::$TAG is not on main"
+            exit 1
+          fi
+
+      # Railway deploys whatever lands on the production branch. A plain push only fast-forwards,
+      # so a release older than what production runs fails here instead of rolling the site back.
+      - name: Move production to the release
+        run: git push origin "refs/tags/$TAG^{commit}:refs/heads/production"
+
+  announce:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    env:
+      TITLE: ${{ github.event.release.name }}
+      URL: ${{ github.event.release.html_url }}
+      BODY: ${{ github.event.release.body }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_CHANGELOG_WEBHOOK }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Post to Discord
+        run: |
+          printf '%s' "$BODY" > notes.md
+          python .github/scripts/release_notes.py announce \
+            --title "$TITLE" --url "$URL" --body-file notes.md

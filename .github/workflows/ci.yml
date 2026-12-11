@@ -69,7 +69,7 @@ jobs:
           - subset-name: "Skills Tests"
             os: ubuntu-latest
             python-version: "3.12"
-            test-subset: "tests/yasuki_skills/ tests/hooks/"
+            test-subset: "tests/yasuki_skills/ tests/hooks/ tests/github_scripts/"
 
     name: ${{ matrix.subset-name }} (${{ matrix.os }} Python ${{ matrix.python-version }})
     runs-on: ${{ matrix.os }}

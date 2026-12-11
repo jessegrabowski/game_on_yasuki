@@ -322,3 +322,9 @@ CREATE INDEX idx_l5r_sets_arc           ON l5r_sets (arc);
 
 -- Revision-history lookups (card → its ordered revisions).
 CREATE INDEX idx_card_revisions_card    ON card_revisions (card_id);
+
+-- The source digest of the last full rebuild, so a deploy reloads only when the card data or the
+-- installer changed (install-db --if-changed).
+CREATE TABLE install_state (
+    source_digest TEXT NOT NULL
+);

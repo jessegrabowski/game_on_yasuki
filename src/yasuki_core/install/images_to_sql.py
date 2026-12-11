@@ -18,7 +18,7 @@ CARD_BACKS = [
 ]
 
 
-def load_print_images(images_dir: Path, dsn: str) -> None:
+def load_print_images(images_dir: Path, cur: psycopg.Cursor) -> None:
     """
     Populate ``print_images`` from the per-set image manifests.
 
@@ -31,52 +31,50 @@ def load_print_images(images_dir: Path, dsn: str) -> None:
     ----------
     images_dir : path
         Directory of per-set image manifests.
-    dsn : str
-        PostgreSQL connection string.
+    cur : psycopg.Cursor
+        Cursor inside the installer's transaction, which commits.
     """
     manifests = sorted(images_dir.glob("*.yaml"))
     rows: list[tuple] = []
     missing = 0
 
-    with psycopg.connect(dsn) as conn, conn.cursor() as cur:
-        cur.execute("SELECT print_id, card_id, printing_id FROM prints")
-        print_ids = {(card_id, pid): print_id for print_id, card_id, pid in cur.fetchall()}
+    cur.execute("SELECT print_id, card_id, printing_id FROM prints")
+    print_ids = {(card_id, pid): print_id for print_id, card_id, pid in cur.fetchall()}
 
-        for manifest in manifests:
-            data = read_yaml(manifest)
-            set_slug = manifest.stem
-            for image in data.get("images", []):
-                print_id = print_ids.get((image["card_id"], image["printing_id"]))
-                if print_id is None:
-                    missing += 1
-                    logger.warning(
-                        "No print for (%s, %s) in %s",
-                        image["card_id"],
-                        image["printing_id"],
-                        manifest.name,
+    for manifest in manifests:
+        data = read_yaml(manifest)
+        set_slug = manifest.stem
+        for image in data.get("images", []):
+            print_id = print_ids.get((image["card_id"], image["printing_id"]))
+            if print_id is None:
+                missing += 1
+                logger.warning(
+                    "No print for (%s, %s) in %s",
+                    image["card_id"],
+                    image["printing_id"],
+                    manifest.name,
+                )
+                continue
+            for image_index, file_info in enumerate(image["files"]):
+                rows.append(
+                    (
+                        print_id,
+                        image_index,
+                        file_info["role"],
+                        "master",
+                        file_info["sha256"],
+                        f"sets/{set_slug}/{file_info['file']}",
                     )
-                    continue
-                for image_index, file_info in enumerate(image["files"]):
-                    rows.append(
-                        (
-                            print_id,
-                            image_index,
-                            file_info["role"],
-                            "master",
-                            file_info["sha256"],
-                            f"sets/{set_slug}/{file_info['file']}",
-                        )
-                    )
+                )
 
-        cur.executemany(
-            """
-            INSERT INTO print_images (print_id, image_index, role, size, sha256, path)
-            VALUES (%s, %s, %s, %s, %s, %s)
-            ON CONFLICT (print_id, image_index, size) DO NOTHING
-            """,
-            rows,
-        )
-        conn.commit()
+    cur.executemany(
+        """
+        INSERT INTO print_images (print_id, image_index, role, size, sha256, path)
+        VALUES (%s, %s, %s, %s, %s, %s)
+        ON CONFLICT (print_id, image_index, size) DO NOTHING
+        """,
+        rows,
+    )
 
     logger.info(
         "Loaded %d print images from %d manifests (%d unmatched)",
@@ -86,58 +84,55 @@ def load_print_images(images_dir: Path, dsn: str) -> None:
     )
 
 
-def apply_errata_art(dsn: str) -> None:
+def apply_errata_art(cur: psycopg.Cursor) -> None:
     """Point each errata'd printing's front image at its current errata render (matched by set
     slug), so every art surface resolves the latest version. Preserve the pre-errata front on the
     card's revision 0 for the compare view.
     """
-    with psycopg.connect(dsn) as conn, conn.cursor() as cur:
+    cur.execute(
+        """
+        SELECT p.print_id, p.card_id, front.path, cr.image_path
+        FROM prints p
+        JOIN l5r_sets s ON s.set_id = p.set_id
+        JOIN print_images front
+            ON front.print_id = p.print_id AND front.role = 'front' AND front.size = 'master'
+        JOIN LATERAL (
+            SELECT image_path FROM card_revisions
+            WHERE card_id = p.card_id AND split_part(image_path, '/', 2) = s.set_slug
+            ORDER BY revision_index DESC
+            LIMIT 1
+        ) cr ON TRUE
+        """
+    )
+    printings = cur.fetchall()
+    for print_id, card_id, original_path, errata_path in printings:
         cur.execute(
-            """
-            SELECT p.print_id, p.card_id, front.path, cr.image_path
-            FROM prints p
-            JOIN l5r_sets s ON s.set_id = p.set_id
-            JOIN print_images front
-                ON front.print_id = p.print_id AND front.role = 'front' AND front.size = 'master'
-            JOIN LATERAL (
-                SELECT image_path FROM card_revisions
-                WHERE card_id = p.card_id AND split_part(image_path, '/', 2) = s.set_slug
-                ORDER BY revision_index DESC
-                LIMIT 1
-            ) cr ON TRUE
-            """
+            "UPDATE card_revisions SET image_path = %s "
+            "WHERE card_id = %s AND revision_index = 0 AND image_path IS NULL",
+            (original_path, card_id),
         )
-        printings = cur.fetchall()
-        for print_id, card_id, original_path, errata_path in printings:
-            cur.execute(
-                "UPDATE card_revisions SET image_path = %s "
-                "WHERE card_id = %s AND revision_index = 0 AND image_path IS NULL",
-                (original_path, card_id),
-            )
-            cur.execute(
-                "UPDATE print_images SET path = %s "
-                "WHERE print_id = %s AND role = 'front' AND size = 'master'",
-                (errata_path, print_id),
-            )
-        conn.commit()
+        cur.execute(
+            "UPDATE print_images SET path = %s "
+            "WHERE print_id = %s AND role = 'front' AND size = 'master'",
+            (errata_path, print_id),
+        )
     logger.info("Applied errata art to %d printing(s)", len(printings))
 
 
-def seed_card_backs(dsn: str) -> None:
+def seed_card_backs(cur: psycopg.Cursor) -> None:
     """Seed the five generic card backs (Fate/Dynasty x old/new, plus the Dynasty token back)."""
-    with psycopg.connect(dsn) as conn, conn.cursor() as cur:
-        cur.executemany(
-            """
-            INSERT INTO card_backs (deck, era, image_path) VALUES (%s, %s, %s)
-            ON CONFLICT (deck, era) DO UPDATE SET image_path = EXCLUDED.image_path
-            """,
-            CARD_BACKS,
-        )
-        conn.commit()
+    cur.executemany(
+        """
+        INSERT INTO card_backs (deck, era, image_path) VALUES (%s, %s, %s)
+        ON CONFLICT (deck, era) DO UPDATE SET image_path = EXCLUDED.image_path
+        """,
+        CARD_BACKS,
+    )
     logger.info("Seeded %d card backs", len(CARD_BACKS))
 
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
-    load_print_images(Path(sys.argv[1]), sys.argv[2])
-    seed_card_backs(sys.argv[2])
+    with psycopg.connect(sys.argv[2]) as conn, conn.cursor() as cur:
+        load_print_images(Path(sys.argv[1]), cur)
+        seed_card_backs(cur)

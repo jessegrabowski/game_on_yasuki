@@ -35,7 +35,8 @@ management, and configuration are plain REST. Live gameplay runs over the WebSoc
 | Method | Path | Description |
 |--------|------|-------------|
 | `GET` | `/` | API info and version |
-| `GET` | `/health` | Health check |
+| `GET` | `/health` | Liveness: the process is up |
+| `GET` | `/ready` | Readiness: the card database answers, so a deploy can take traffic (503 until then) |
 | `GET` | `/api/config` | Client configuration (image base URL) |
 | `GET` | `/rules` | Index of the committed rulebooks |
 | `GET` | `/rules/{name}` | The latest version of a rulebook as one page, each section anchored by its source id (`#ii-2-1`) |

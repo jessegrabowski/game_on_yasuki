@@ -34,22 +34,10 @@ services:
       db:
         condition: service_healthy
     entrypoint: ["/bin/sh", "-c"]
-    command:
-      - |
-        pixi run -e prod python -c "
-        import psycopg, sys
-        from yasuki_core.database import get_connection_string
-        dsn = get_connection_string()
-        conn = psycopg.connect(dsn)
-        cur = conn.cursor()
-        cur.execute(\"SELECT 1 FROM information_schema.tables WHERE table_name = 'cards'\")
-        if cur.fetchone():
-            cur.execute('SELECT COUNT(*) FROM cards')
-            if cur.fetchone()[0] > 0:
-                print('Database already seeded, nothing to do')
-                sys.exit(0)
-        sys.exit(1)
-        " || pixi run -e prod install-db && pixi run -e prod ensure-ro-role
+    # The same digest check the api entrypoint runs, so the api finds the database current and
+    # never needs to rebuild it, which a read-only api role could not do. install-db provisions
+    # the read-only role on every run.
+    command: ["pixi run -e prod install-db --if-changed"]
     restart: "no"
 
   api:

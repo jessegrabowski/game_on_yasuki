@@ -2,7 +2,12 @@
 dockerfilePath = "Dockerfile"
 
 [deploy]
-healthcheckPath = "/health"
-healthcheckTimeout = 60
+healthcheckPath = "/ready"
+# The window covers the card database rebuild the container runs before the server starts when a
+# release changed the card data, as well as the start itself.
+healthcheckTimeout = 300
+# Time between SIGTERM and SIGKILL for the deployment being replaced, so uvicorn finishes its
+# in-flight requests and closes its WebSockets cleanly.
+drainingSeconds = 30
 restartPolicyType = "ALWAYS"
 restartPolicyMaxRetries = 3
