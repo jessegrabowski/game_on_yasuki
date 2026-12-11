@@ -1,4 +1,5 @@
 import argparse
+import hashlib
 import os
 import sys
 from dataclasses import dataclass
@@ -9,7 +10,7 @@ import shutil
 import psycopg
 from psycopg import sql as pgsql
 
-from yasuki_core import DATABASE_DIR
+from yasuki_core.paths import DATABASE_DIR, PACKAGE_DIR
 from yasuki_core.database import get_connection_string, mask_dsn
 from yasuki_core.install import images_to_sql, sets_to_sql, yaml_to_sql
 from yasuki_core.install.format_metadata import populate_format_metadata
@@ -26,6 +27,20 @@ DEFAULT_IMAGES_PATH = DATABASE_DIR / "images"
 DEFAULT_SCHEMA_PATH = DATABASE_DIR / "schema.sql"
 DEFAULT_DSN = get_connection_string()
 
+# Everything under yasuki_core that decides what the installer writes: the card data, and the
+# modules the installer imports. A test holds this to the installer's actual imports.
+INSTALLER_SOURCES = (
+    "__init__.py",
+    "assets/database",
+    "card_identity.py",
+    "database.py",
+    "game_pieces",
+    "install",
+    "paths.py",
+    "search",
+    "yaml_io.py",
+)
+
 
 @dataclass
 class InstallerConfig:
@@ -37,12 +52,33 @@ class InstallerConfig:
     force: bool
     skip_sets: bool
     skip_cards: bool
+    if_changed: bool = False
     ensure_readonly_role: bool = False
     format_metadata_only: bool = False
 
 
 class InstallerError(RuntimeError):
     pass
+
+
+def source_digest(package_dir: Path, sources: Iterable[str]) -> str:
+    """
+    Hash the files under ``sources``, paths relative to ``package_dir``, into one hex digest.
+
+    Each file contributes its relative path and its bytes, so a rename changes the digest as surely
+    as an edit. Bytecode caches are skipped.
+    """
+    digest = hashlib.sha256()
+    for path in sorted(path for source in sources for path in _files_under(package_dir / source)):
+        digest.update(path.relative_to(package_dir).as_posix().encode())
+        digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
+def _files_under(root: Path) -> list[Path]:
+    if root.is_file():
+        return [root]
+    return [path for path in root.rglob("*") if path.is_file() and "__pycache__" not in path.parts]
 
 
 class Installer:
@@ -66,38 +102,76 @@ class Installer:
         self._validate_files()
         self._ensure_database_exists()
 
-        logger.info("Connecting to database")
-        with psycopg.connect(self.cfg.dsn, autocommit=False) as conn:
-            with conn.cursor() as cur:
-                if self._schema_exists(cur):
-                    if self.cfg.force:
-                        self._reset_schema(cur)
-                        self._apply_schema(cur)
-                    else:
-                        logger.info("Schema already exists, will upsert data")
-                else:
-                    self._apply_schema(cur)
-                conn.commit()
+        digest = source_digest(PACKAGE_DIR, INSTALLER_SOURCES)
 
-        if not self.cfg.skip_sets:
-            logger.info("Loading set metadata")
-            sets_to_sql.load_l5r_sets(self.cfg.sets_path, self.cfg.dsn)
+        if self.cfg.if_changed and self._stored_digest() == digest:
+            logger.info("Card database already matches its sources, nothing to reload")
         else:
-            logger.info("Skipping set metadata import")
+            # Every row is built before the transaction opens, so the locks the schema drop takes
+            # cover only the inserts.
+            sets = {} if self.cfg.skip_sets and self.cfg.skip_cards else self._read_sets()
+            staged = (
+                None if self.cfg.skip_cards else yaml_to_sql.stage_cards(self.cfg.cards_path, sets)
+            )
 
-        if not self.cfg.skip_cards:
-            logger.info("Loading cards")
-            yaml_to_sql.load_cards(self.cfg.cards_path, self.cfg.dsn)
-            logger.info("Loading print images")
-            images_to_sql.load_print_images(self.cfg.images_path, self.cfg.dsn)
-            images_to_sql.apply_errata_art(self.cfg.dsn)
-            images_to_sql.seed_card_backs(self.cfg.dsn)
-        else:
-            logger.info("Skipping card import")
+            logger.info("Connecting to database")
+            # One transaction from the schema drop to the last row: a server reading the database
+            # meanwhile waits on the drop's locks and then sees the new data, never an empty
+            # schema, and a failed load rolls back to the old data.
+            with psycopg.connect(self.cfg.dsn, autocommit=False) as conn, conn.cursor() as cur:
+                self._load(cur, digest, sets, staged)
 
         self._provision_readonly_role()
 
         logger.info("Database installation complete")
+
+    def _read_sets(self) -> dict[str, sets_to_sql.SetRow]:
+        logger.info("Reading set metadata")
+        return sets_to_sql.read_sets(self.cfg.sets_path)
+
+    def _load(
+        self,
+        cur,
+        digest: str,
+        sets: dict[str, sets_to_sql.SetRow],
+        staged: yaml_to_sql.StagedCards | None,
+    ) -> None:
+        schema_exists = self._schema_exists(cur)
+        rebuild = not schema_exists or self.cfg.force or self.cfg.if_changed
+        if schema_exists and rebuild:
+            self._reset_schema(cur)
+        if rebuild:
+            self._apply_schema(cur)
+        else:
+            logger.info("Schema already exists, will upsert data")
+
+        if not self.cfg.skip_sets:
+            logger.info("Loading set metadata")
+            sets_to_sql.load_l5r_sets(sets, cur)
+        else:
+            logger.info("Skipping set metadata import")
+
+        if staged is not None:
+            logger.info("Loading cards")
+            yaml_to_sql.write_cards(staged, cur)
+            logger.info("Loading print images")
+            images_to_sql.load_print_images(self.cfg.images_path, cur)
+            images_to_sql.apply_errata_art(cur)
+            images_to_sql.seed_card_backs(cur)
+        else:
+            logger.info("Skipping card import")
+
+        # An upsert over an existing schema keeps rows the sources no longer have, and a skipped
+        # import leaves tables empty, so only a full rebuild may claim to match the sources.
+        if rebuild and not (self.cfg.skip_sets or self.cfg.skip_cards):
+            cur.execute("INSERT INTO install_state (source_digest) VALUES (%s)", (digest,))
+
+    def _stored_digest(self) -> str | None:
+        with psycopg.connect(self.cfg.dsn, autocommit=True) as conn:
+            if conn.execute("SELECT to_regclass('install_state')").fetchone()[0] is None:
+                return None
+            row = conn.execute("SELECT source_digest FROM install_state").fetchone()
+        return row[0] if row else None
 
     def _validate_prerequisites(self) -> None:
         """Check if PostgreSQL tools are available on the system."""
@@ -119,7 +193,9 @@ class Installer:
         if not self.cfg.schema_path.exists():
             missing.append(f"Schema file: {self.cfg.schema_path}")
 
-        if not self.cfg.skip_sets and not self.cfg.sets_path.exists():
+        # The cards resolve their sets through set_info, so loading either needs the file.
+        needs_sets = not (self.cfg.skip_sets and self.cfg.skip_cards)
+        if needs_sets and not self.cfg.sets_path.exists():
             missing.append(f"Sets file: {self.cfg.sets_path}")
 
         if not self.cfg.skip_cards and not self.cfg.cards_path.exists():
@@ -260,8 +336,14 @@ def parse_args(argv: list[str]) -> InstallerConfig:
         default=DEFAULT_SCHEMA_PATH,
         help="Path to schema SQL (default: %(default)s)",
     )
-    parser.add_argument(
+    reload = parser.add_mutually_exclusive_group()
+    reload.add_argument(
         "--force", action="store_true", help="Reapply schema even if tables already exist"
+    )
+    reload.add_argument(
+        "--if-changed",
+        action="store_true",
+        help="Rebuild only when the card data or installer differ from the last full rebuild",
     )
     parser.add_argument("--skip-sets", action="store_true", help="Skip loading set metadata")
     parser.add_argument("--skip-cards", action="store_true", help="Skip loading card data")
@@ -276,6 +358,8 @@ def parse_args(argv: list[str]) -> InstallerConfig:
         help="Only (re)populate formats.arc/block/legal_from on an existing database, then exit",
     )
     args = parser.parse_args(argv)
+    if args.if_changed and (args.skip_sets or args.skip_cards):
+        parser.error("--if-changed rebuilds everything, so it cannot skip sets or cards")
 
     return InstallerConfig(
         dsn=args.dsn,
@@ -284,6 +368,7 @@ def parse_args(argv: list[str]) -> InstallerConfig:
         images_path=args.images,
         schema_path=args.schema,
         force=args.force,
+        if_changed=args.if_changed,
         skip_sets=args.skip_sets,
         skip_cards=args.skip_cards,
         ensure_readonly_role=args.ensure_readonly_role,

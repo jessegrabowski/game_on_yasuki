@@ -1,12 +1,12 @@
 import os
 from pathlib import Path
 
-_PACKAGE_DIR = Path(__file__).resolve().parent
+PACKAGE_DIR = Path(__file__).resolve().parent
 
-BUNDLED_IMAGES_DIR = _PACKAGE_DIR / "assets" / "images"
+BUNDLED_IMAGES_DIR = PACKAGE_DIR / "assets" / "images"
 DEFAULTS_DIR = BUNDLED_IMAGES_DIR / "defaults"
 OVERLAYS_DIR = BUNDLED_IMAGES_DIR / "overlays"
-FONTS_DIR = _PACKAGE_DIR / "assets" / "fonts"
+FONTS_DIR = PACKAGE_DIR / "assets" / "fonts"
 
 # Card-facing image paths are relative and resolved at render time by resolve_card_image_path. A
 # card carries the path it was printed with, not a filesystem location: an absolute one would be
@@ -20,12 +20,12 @@ TOKEN_BACK = Path("dynasty_back_token.jpg")
 _DEFAULT_SETS_DIR = Path.cwd() / "sets"
 SETS_DIR: Path = Path(os.environ.get("YASUKI_SETS_DIR", str(_DEFAULT_SETS_DIR)))
 
-DATABASE_DIR = _PACKAGE_DIR / "assets" / "database"
+DATABASE_DIR = PACKAGE_DIR / "assets" / "database"
 
-RULEBOOKS_DIR = _PACKAGE_DIR / "assets" / "rulebooks"
+RULEBOOKS_DIR = PACKAGE_DIR / "assets" / "rulebooks"
 RULEBOOK_ICONS_DIR = BUNDLED_IMAGES_DIR / "rulebook_icons"
 
-ART_LAYOUT_PATH = _PACKAGE_DIR / "assets" / "art_layout.json"
+ART_LAYOUT_PATH = PACKAGE_DIR / "assets" / "art_layout.json"
 
 
 def resolve_set_image_path(relative_path: str) -> Path | None:

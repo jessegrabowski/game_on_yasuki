@@ -17,6 +17,7 @@ yasuki_core.install.install_db
 
     main
     parse_args
+    source_digest
 
 .. automodule:: yasuki_core.install.install_db
     :members:

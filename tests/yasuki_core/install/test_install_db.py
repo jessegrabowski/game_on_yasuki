@@ -1,8 +1,12 @@
+import subprocess
+import sys
 from pathlib import Path
 
 import psycopg
+import pytest
 
 from yasuki_core.install import install_db
+from yasuki_core.paths import PACKAGE_DIR
 
 
 class DummyCursor:
@@ -123,3 +127,98 @@ def test_force_drop_calls_reset(monkeypatch):
     installer.run()
 
     assert called_reset
+
+
+def test_source_digest_tracks_contents_and_names_but_not_bytecode(tmp_path):
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "cards.yaml").write_text("a")
+    (tmp_path / "loader.py").write_text("b")
+    sources = ("data", "loader.py")
+    original = install_db.source_digest(tmp_path, sources)
+
+    (tmp_path / "data" / "__pycache__").mkdir()
+    (tmp_path / "data" / "__pycache__" / "loader.pyc").write_text("c")
+    assert install_db.source_digest(tmp_path, sources) == original
+
+    (tmp_path / "data" / "cards.yaml").write_text("changed")
+    assert install_db.source_digest(tmp_path, sources) != original
+
+    (tmp_path / "data" / "cards.yaml").write_text("a")
+    (tmp_path / "data" / "cards.yaml").rename(tmp_path / "data" / "renamed.yaml")
+    assert install_db.source_digest(tmp_path, sources) != original
+
+
+def test_installer_sources_cover_every_core_module_the_installer_imports():
+    imported = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "import sys, yasuki_core.install.install_db\n"
+            "print('\\n'.join(m.__file__ for n, m in sys.modules.items()"
+            " if n.startswith('yasuki_core') and m.__file__))",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.splitlines()
+    roots = [PACKAGE_DIR / source for source in install_db.INSTALLER_SOURCES]
+
+    uncovered = [
+        path
+        for path in map(Path, imported)
+        if not any(path == root or root in path.parents for root in roots)
+    ]
+
+    assert uncovered == []
+
+
+def _query(dsn: str, sql: str):
+    with psycopg.connect(dsn) as conn:
+        return conn.execute(sql).fetchall()
+
+
+@pytest.mark.db
+def test_if_changed_loads_once_skips_while_unchanged_and_rebuilds_on_a_new_digest(
+    empty_database, monkeypatch
+):
+    monkeypatch.delenv("POSTGRES_RO_USER", raising=False)
+    current = [(install_db.source_digest(PACKAGE_DIR, install_db.INSTALLER_SOURCES),)]
+    marker = "SELECT to_regclass('marks_an_unrebuilt_schema') IS NOT NULL"
+
+    assert install_db.main(["--dsn", empty_database, "--if-changed"]) == 0
+    assert _query(empty_database, "SELECT count(*) > 0 FROM cards") == [(True,)]
+    assert _query(empty_database, "SELECT source_digest FROM install_state") == current
+
+    with psycopg.connect(empty_database, autocommit=True) as conn:
+        conn.execute("CREATE TABLE marks_an_unrebuilt_schema ()")
+    assert install_db.main(["--dsn", empty_database, "--if-changed"]) == 0
+    assert _query(empty_database, marker) == [(True,)]
+
+    with psycopg.connect(empty_database, autocommit=True) as conn:
+        conn.execute("UPDATE install_state SET source_digest = 'from an older release'")
+    assert install_db.main(["--dsn", empty_database, "--if-changed"]) == 0
+    assert _query(empty_database, marker) == [(False,)]
+    assert _query(empty_database, "SELECT source_digest FROM install_state") == current
+
+
+@pytest.mark.db
+def test_a_rebuild_that_fails_mid_load_leaves_the_previous_data(
+    empty_database, monkeypatch, tmp_path
+):
+    monkeypatch.delenv("POSTGRES_RO_USER", raising=False)
+    assert install_db.main(["--dsn", empty_database]) == 0
+    before = _query(empty_database, "SELECT count(*) FROM cards")
+    (tmp_path / "imperial_edition.yaml").write_text(
+        "set: Imperial Edition\ncards:\n- title: Not A Card\n  types: [Nonsense]\n"
+    )
+
+    with pytest.raises(psycopg.errors.InvalidTextRepresentation):
+        install_db.main(["--dsn", empty_database, "--force", "--cards", str(tmp_path)])
+
+    assert _query(empty_database, "SELECT count(*) FROM cards") == before
+
+
+@pytest.mark.parametrize("skip", ["--skip-sets", "--skip-cards"])
+def test_if_changed_refuses_to_skip_part_of_the_rebuild(skip):
+    with pytest.raises(SystemExit):
+        install_db.parse_args(["--if-changed", skip])

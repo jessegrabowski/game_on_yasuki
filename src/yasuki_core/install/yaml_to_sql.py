@@ -2,8 +2,9 @@ import datetime
 import logging
 import re
 import sys
+from dataclasses import dataclass, field
 from pathlib import Path
-from typing import NamedTuple
+from typing import Any, NamedTuple, NotRequired, Required, TypedDict
 
 import psycopg
 from psycopg.types.json import Json
@@ -13,7 +14,7 @@ from yasuki_core.install.format_metadata import populate_format_metadata
 from yasuki_core import card_identity
 from yasuki_core.card_identity import card_slug
 from yasuki_core.install.card_index import LOCAL_SET_SUFFIX
-from yasuki_core.install.sets_to_sql import coerce_date, set_slug
+from yasuki_core.install.sets_to_sql import SetRow, coerce_date, read_sets, set_slug
 from yasuki_core.game_pieces.text_split import ability_keywords, split_text_box
 from yasuki_core.yaml_io import read_yaml
 from yasuki_core.install.utils import normalize_name
@@ -85,6 +86,125 @@ _RULES_TEXT_COL = _CARD_COLUMN_NAMES.index("rules_text")
 _STAT_COL = {col: _CARD_COLUMN_NAMES.index(col) for col in STAT_FIELDS}
 
 
+class Erratum(TypedDict, total=False):
+    date: Required[str | datetime.date]
+    text: Required[str]
+    source: str
+    source_url: str
+    art: str
+    notes: str
+    gold_cost: int
+    focus: int
+    force: int
+    chi: int
+    honor_requirement: int
+    personal_honor: int
+    province_strength: int
+    starting_honor: int
+    gold_production: int
+
+
+class StagedErratum(Erratum):
+    """An erratum with the set and the text of the printing it was issued on."""
+
+    set_slug: str
+    home_text: str
+
+
+class CardEntry(TypedDict, total=False):
+    """One entry of a set file's ``cards:`` list: a single printing of a card.
+
+    A stat is an integer, or a string such as ``"+2"`` or ``"*"`` that has no integer value.
+    """
+
+    title: Required[str]
+    id: str
+    subtitle: str
+    text: str
+    print_text: str
+    flavor_text: str
+    rarity: str
+    back_title: str
+    back_flavor: str
+    artist: str
+    designer: str
+    collector_number: str
+    publisher: str
+    publisher_url: str
+    errata_text: str
+    story: str
+    notes: str
+    legal_date: str | datetime.date
+    is_back: bool
+    is_unique: bool
+    is_proxy: bool
+    is_banned: bool
+    doublesided: bool
+    gold_cost: int | str
+    focus: int | str
+    force: int | str
+    chi: int | str
+    honor_requirement: int | str
+    personal_honor: int | str
+    province_strength: int | str
+    starting_honor: int | str
+    gold_production: int | str
+    clans: list[str]
+    types: list[str]
+    decks: list[str]
+    keywords: list[str]
+    legality: list[str]
+    creates: list[str]
+    grants: list[str]
+    errata: list[Erratum]
+
+
+class CardFile(TypedDict):
+    set: str
+    cards: NotRequired[list[CardEntry]]
+
+
+class PrintRow(NamedTuple):
+    card_id: str
+    printing_id: str
+    set_name: str
+    subtitle: str | None
+    rarity: str | None
+    flavor_text: str | None
+    rules_text: str | None
+    back_title: str | None
+    back_flavor: str | None
+    artist: str | None
+    designer: str | None
+    collector_number_raw: str | None
+    publisher: str | None
+    publisher_url: str | None
+    doublesided: bool
+    legal_date: datetime.date | None
+
+
+class RevisionRow(NamedTuple):
+    card_id: str
+    revision_index: int
+    effective_date: datetime.date | None
+    source: str | None
+    source_url: str | None
+    rules_text: str
+    stats: Json
+    image_path: str | None
+    notes: str | None
+
+
+class AbilityRow(NamedTuple):
+    card_id: str
+    position: int
+    designators: list[str]
+    keywords: list[str]
+    modifiers: list[str]
+    cost: str | None
+    rules_text: str
+
+
 class CardRevision(NamedTuple):
     revision_index: int
     effective_date: datetime.date | None
@@ -96,19 +216,17 @@ class CardRevision(NamedTuple):
     notes: str | None
 
 
-def build_revisions(original_text: str, errata: list[dict]) -> list[CardRevision]:
+def build_revisions(original_text: str, errata: list[StagedErratum]) -> list[CardRevision]:
     """Build a card's ordered revision list from its original rules text and its errata entries.
 
-    Each errata entry is a dict with ``date`` and ``text``, optionally ``source``, ``source_url``,
-    ``art`` and ``set_slug`` (which resolve the revision's image path), ``notes``, and any integer
-    stat overrides keyed by stat column. Revision 0 is the original text. Errata follow sorted by
-    effective date, so the last element is the current version.
+    Revision 0 is the original text. Errata follow sorted by effective date, so the last element is
+    the current version.
 
     Parameters
     ----------
     original_text : str
         The card's pre-errata rules text.
-    errata : list of dict
+    errata : list of StagedErratum
         The errata entries collected for the card, in any order.
 
     Returns
@@ -122,20 +240,20 @@ def build_revisions(original_text: str, errata: list[dict]) -> list[CardRevision
         If an errata entry has a missing or unparseable ``date``. Unlike an original printing, an
         erratum without a datable effective date is a data error, not a legitimate null.
     """
-    dated = []
+    dated: list[tuple[datetime.date, StagedErratum]] = []
     for entry in errata:
         date = coerce_date(entry.get("date"))
         if date is None:
             raise ValueError(
                 f"Errata entry has a missing or unparseable date {entry.get('date')!r}: "
-                f"{entry.get('text', '')[:60]!r}"
+                f"{entry['text'][:60]!r}"
             )
         dated.append((date, entry))
     dated.sort(key=lambda pair: pair[0])
 
     revisions = [CardRevision(0, None, None, None, original_text, {}, None, None)]
     for index, (date, entry) in enumerate(dated, start=1):
-        stats = {col: entry[col] for col in STAT_FIELDS if isinstance(entry.get(col), int)}
+        stats = {col: value for col in STAT_FIELDS if isinstance(value := entry.get(col), int)}
         art = entry.get("art")
         image_path = f"sets/{entry['set_slug']}/{art}" if art else None
         revisions.append(
@@ -153,7 +271,7 @@ def build_revisions(original_text: str, errata: list[dict]) -> list[CardRevision
     return revisions
 
 
-def _revision_baseline(errata: list[dict], fallback: str) -> str:
+def _revision_baseline(errata: list[StagedErratum], fallback: str) -> str:
     """The pre-errata text for revision 0: the ``home_text`` of the oldest erratum, the text on the
     printing that erratum was issued for, so the compare diffs against the right prior wording even
     when that printing is not the card's first-seen entry. Falls back to ``fallback`` when the
@@ -162,7 +280,7 @@ def _revision_baseline(errata: list[dict], fallback: str) -> str:
     return oldest.get("home_text") or fallback
 
 
-def _apply_current_revision(row: list, revisions: list[CardRevision]) -> None:
+def _apply_current_revision(row: list[Any], revisions: list[CardRevision]) -> None:
     """Mutate a cards row so its rules text and stats reflect the newest revision. Stat overrides
     accumulate in date order, so a stat an earlier errata changed sticks until a later one changes
     it again."""
@@ -185,7 +303,9 @@ def _experience_level(extended_title: str) -> int:
     return 0
 
 
-def _card_columns(card_id: str, extended_title: str, entry: dict) -> tuple[list, dict]:
+def _card_columns(
+    card_id: str, extended_title: str, entry: CardEntry
+) -> tuple[list[Any], dict[str, str]]:
     """Build the cards-table row for an entry, plus the `extra` payload for non-integer stats."""
     title = entry["title"]
     extra: dict[str, str] = {}
@@ -228,7 +348,7 @@ def _card_columns(card_id: str, extended_title: str, entry: dict) -> tuple[list,
     return row, extra
 
 
-def _print_columns(entry: dict, card_id: str, printing_id: str, set_id: int) -> tuple:
+def _print_columns(entry: CardEntry, card_id: str, printing_id: str, set_name: str) -> PrintRow:
     """Build the prints-table row for one YAML entry (one printing of a card).
 
     ``print_text`` is this printing's own rules wording, authored only where it differs from the
@@ -237,24 +357,24 @@ def _print_columns(entry: dict, card_id: str, printing_id: str, set_id: int) -> 
 
     Parameters
     ----------
-    entry : dict
+    entry : CardEntry
         A single card entry from a set's YAML ``cards`` list.
     card_id : str
         The card's canonical id.
     printing_id : str
         Within-card printing key (set slug, suffixed for repeats in one set).
-    set_id : int
-        Foreign key into ``l5r_sets``.
+    set_name : str
+        The printing's set, which the insert resolves to its ``l5r_sets`` id.
 
     Returns
     -------
-    row : tuple
-        Positional values matching the ``prints`` INSERT column list.
+    row : PrintRow
+        The values for the ``prints`` insert.
     """
-    return (
+    return PrintRow(
         card_id,
         printing_id,
-        set_id,
+        set_name,
         entry.get("subtitle"),
         entry.get("rarity"),
         entry.get("flavor_text"),
@@ -271,7 +391,7 @@ def _print_columns(entry: dict, card_id: str, printing_id: str, set_id: int) -> 
     )
 
 
-def _validate_creates(cards: dict, creates_links: set[tuple[str, str]]) -> None:
+def _validate_creates(cards: dict[str, list[Any]], creates_links: set[tuple[str, str]]) -> None:
     """Check every `creates:` edge before inserting it. Both endpoints must be loaded cards and a
     card may not create itself. A dangling id is a curation error in the source YAML, so fail loudly
     rather than silently dropping the edge."""
@@ -285,7 +405,7 @@ def _validate_creates(cards: dict, creates_links: set[tuple[str, str]]) -> None:
         raise ValueError(f"`creates:` has self-referential edges: {sorted(self_edges)}")
 
 
-def _validate_grants(cards: dict, grants_links: set[tuple[str, str]]) -> None:
+def _validate_grants(cards: dict[str, list[Any]], grants_links: set[tuple[str, str]]) -> None:
     """Check every `grants:` edge before inserting it: the creator must be a loaded card and the
     counter key must be in the catalogue, so a typo fails the load rather than a dangling FK."""
     bad_creators = {creator for creator, _ in grants_links if creator not in cards}
@@ -296,7 +416,9 @@ def _validate_grants(cards: dict, grants_links: set[tuple[str, str]]) -> None:
         raise ValueError(f"`grants:` references unknown counter keys: {sorted(bad_keys)}")
 
 
-def _link_and_validate_back_faces(cards: dict, card_names: dict, back_ids: set) -> None:
+def _link_and_validate_back_faces(
+    cards: dict[str, list[Any]], card_names: dict[str, str], back_ids: set[str]
+) -> None:
     """Point each front row at its back face. Every is_back card must have a front (is_back=False)
     card of the same name. The link is derived from that shared name, so its absence is a fatal
     data error, not something to paper over."""
@@ -314,7 +436,7 @@ def _link_and_validate_back_faces(cards: dict, card_names: dict, back_ids: set) 
         cards[front_id][_BACK_CARD_ID_COL] = back_id
 
 
-def most_recent_printing[T](dated: list[tuple[datetime.date | None, T]]) -> T | None:
+def most_recent_printing[T](dated: list[tuple[datetime.date | None, T]]) -> T:
     """The value from the most-recently-released printing (the MRP standard). A null date sorts
     oldest so a dated printing always wins over an undated one.
 
@@ -325,15 +447,18 @@ def most_recent_printing[T](dated: list[tuple[datetime.date | None, T]]) -> T | 
 
     Returns
     -------
-    object or None
-        The value on the newest printing, or None if there are no printings.
+    object
+        The value on the newest printing.
+
+    Raises
+    ------
+    ValueError
+        If ``dated`` is empty.
     """
-    if not dated:
-        return None
     return max(dated, key=lambda pair: pair[0] or datetime.date.min)[1]
 
 
-def ability_rows(card_id: str, text: str) -> list[tuple]:
+def ability_rows(card_id: str, text: str) -> list[AbilityRow]:
     """The ``card_abilities`` rows for one card's rules text, one per printed ability.
 
     Parameters
@@ -345,12 +470,11 @@ def ability_rows(card_id: str, text: str) -> list[tuple]:
 
     Returns
     -------
-    rows : list of tuple
-        ``(card_id, position, designators, keywords, modifiers, cost, rules_text)`` per ability, in
-        printed order. Empty when the text prints no ability.
+    rows : list of AbilityRow
+        One row per ability, in printed order. Empty when the text prints no ability.
     """
     return [
-        (
+        AbilityRow(
             card_id,
             position,
             list(ability.designators),
@@ -363,8 +487,8 @@ def ability_rows(card_id: str, text: str) -> list[tuple]:
     ]
 
 
-def _register_local_set(cur, set_name: str) -> tuple:
-    """Give a local-only set its own ``l5r_sets`` row and return the columns ``load_cards`` reads.
+def _register_local_set(cur, set_name: str) -> None:
+    """Give a local-only set its own ``l5r_sets`` row.
 
     Filed under a ``Local`` arc and marked digital, which keeps it out of the arc-ordered format
     lists a real set appears in.
@@ -374,216 +498,215 @@ def _register_local_set(cur, set_name: str) -> tuple:
         INSERT INTO l5r_sets (set_name, set_slug, arc, digital)
         VALUES (%s, %s, 'Local', TRUE)
         ON CONFLICT (set_name) DO UPDATE SET set_slug = EXCLUDED.set_slug
-        RETURNING set_id, set_slug, release_date
         """,
         (set_name, set_slug(set_name)),
     )
-    return cur.fetchone()
 
 
-def load_cards(cards_dir: Path, dsn: str) -> None:
+@dataclass
+class StagedCards:
+    """Every row the card tables receive, built from the YAML without touching the database."""
+
+    cards: dict[str, list[Any]] = field(default_factory=dict)
+    local_sets: list[str] = field(default_factory=list)
+    clan_links: set[tuple[str, str]] = field(default_factory=set)
+    type_links: set[tuple[str, str]] = field(default_factory=set)
+    deck_links: set[tuple[str, str]] = field(default_factory=set)
+    keywords: set[str] = field(default_factory=set)
+    keyword_links: set[tuple[str, str]] = field(default_factory=set)
+    inherited_links: set[tuple[str, str]] = field(default_factory=set)
+    creates_links: set[tuple[str, str]] = field(default_factory=set)
+    grants_links: set[tuple[str, str]] = field(default_factory=set)
+    formats: set[str] = field(default_factory=set)
+    legality_links: set[tuple[str, str]] = field(default_factory=set)
+    print_rows: list[PrintRow] = field(default_factory=list)
+    number_map: dict[tuple[str, str], list[tuple[str | None, int]]] = field(default_factory=dict)
+    revision_rows: list[RevisionRow] = field(default_factory=list)
+    ability_table: list[AbilityRow] = field(default_factory=list)
+    set_count: int = 0
+
+
+def stage_cards(cards_dir: Path, sets: dict[str, SetRow]) -> StagedCards:
     """
-    Load every per-set YAML file into the card tables.
+    Build every card-table row from the per-set YAML files.
 
     Cards are identified by their explicit `id` or, failing that, a slug of the extended title, and
     deduplicated across the sets they appear in. Each YAML entry contributes one printing. A card
-    with several printings in one set gets suffixed printing ids. Set names resolve to set ids via
-    l5r_sets.
+    with several printings in one set gets suffixed printing ids. A file whose set is not in
+    ``sets`` is skipped, unless it is a local set, which :func:`write_cards` registers.
 
     Parameters
     ----------
     cards_dir : path
         Directory of per-set YAML files.
-    dsn : str
-        PostgreSQL connection string.
+    sets : dict of str to ~yasuki_core.install.sets_to_sql.SetRow
+        The sets from :func:`~yasuki_core.install.sets_to_sql.read_sets`, keyed by name.
+
+    Returns
+    -------
+    staged : StagedCards
+        The rows, ready for :func:`write_cards`.
     """
     yaml_files = sorted(cards_dir.glob("*.yaml"))
     if not yaml_files:
         raise ValueError(f"No YAML files found in {cards_dir}")
 
-    cards: dict[str, list] = {}
+    staged = StagedCards(set_count=len(yaml_files))
+    cards = staged.cards
     card_names: dict[str, str] = {}
     back_ids: set[str] = set()
-    clan_links: set[tuple[str, str]] = set()
-    type_links: set[tuple[str, str]] = set()
-    deck_links: set[tuple[str, str]] = set()
-    keywords: set[str] = set()
-    keyword_links: set[tuple[str, str]] = set()
-    inherited_links: set[tuple[str, str]] = set()
-    creates_links: set[tuple[str, str]] = set()
-    grants_links: set[tuple[str, str]] = set()
-    formats: set[str] = set()
-    legality_links: set[tuple[str, str]] = set()
-    print_rows: list[tuple] = []
-    number_map: dict[tuple[str, str], list[tuple[str | None, int]]] = {}
     # Errata are collected across every entry of a card, keyed by card_id, so which per-set file a
     # card's canonical row happens to come from (filename sort order) never decides which errata
     # win.
-    errata_map: dict[str, list[dict]] = {}
+    errata_map: dict[str, list[StagedErratum]] = {}
 
     # The Most-Recent-Printing standard (CR, Cardinal Rule 2): a card is what its newest printing
     # says, not whichever set file happens to sort first. Every printing is collected, and the card
     # row is built from the newest once every file is read. Rules text folds separately, from the
     # newest printing that carries any.
-    printings: dict[str, list[tuple[datetime.date | None, dict]]] = {}
+    printings: dict[str, list[tuple[datetime.date | None, CardEntry]]] = {}
 
-    with psycopg.connect(dsn) as conn, conn.cursor() as cur:
-        cur.execute("SELECT set_name, set_id, set_slug, release_date FROM l5r_sets")
-        set_map = {name: (set_id, slug, date) for name, set_id, slug, date in cur.fetchall()}
+    for yaml_file in yaml_files:
+        data: CardFile = read_yaml(yaml_file)
+        set_name = data["set"]
+        if set_name in sets:
+            slug, set_date = sets[set_name].set_slug, sets[set_name].release_date
+        elif yaml_file.name.endswith(LOCAL_SET_SUFFIX):
+            staged.local_sets.append(set_name)
+            slug, set_date = set_slug(set_name), None
+        else:
+            logger.warning("Set %r not in set_info; skipping %s", set_name, yaml_file.name)
+            continue
 
-        for yaml_file in yaml_files:
-            data = read_yaml(yaml_file)
-            set_name = data["set"]
-            resolved = set_map.get(set_name)
-            if resolved is None and yaml_file.name.endswith(LOCAL_SET_SUFFIX):
-                resolved = set_map[set_name] = _register_local_set(cur, set_name)
-            if resolved is None:
-                logger.warning("Set %r not in l5r_sets; skipping %s", set_name, yaml_file.name)
-                continue
-            set_id, set_slug, set_date = resolved
+        printings_seen: dict[str, int] = {}
+        for entry in data.get("cards", []):
+            card_id = card_identity.card_id(entry)
+            printings.setdefault(card_id, []).append((set_date, entry))
 
-            printings_seen: dict[str, int] = {}
-            for entry in data.get("cards", []):
-                card_id = card_identity.card_id(entry)
-                printings.setdefault(card_id, []).append((set_date, entry))
+            for fmt in entry.get("legality", []):
+                staged.formats.add(fmt)
+                staged.legality_links.add((card_id, fmt))
 
-                for fmt in entry.get("legality", []):
-                    formats.add(fmt)
-                    legality_links.add((card_id, fmt))
-
-                for erratum in entry.get("errata", []):
-                    errata_map.setdefault(card_id, []).append(
-                        {**erratum, "set_slug": set_slug, "home_text": entry.get("text", "") or ""}
-                    )
-
-                # `creates:` (spawns a real card) and `grants:` (applies a counter) are card-level
-                # but unioned across printings so they load regardless of which printing carries
-                # them.
-                creates_links.update((card_id, tok) for tok in entry.get("creates", []))
-                grants_links.update((card_id, key) for key in entry.get("grants", []))
-
-                n = printings_seen.get(card_id, 0)
-                printings_seen[card_id] = n + 1
-                printing_id = set_slug if n == 0 else f"{set_slug}_{n + 1}"
-                print_rows.append(_print_columns(entry, card_id, printing_id, set_id))
-                number_map[(card_id, printing_id)] = parse_collector_numbers(
-                    entry.get("collector_number")
+            for erratum in entry.get("errata", []):
+                errata_map.setdefault(card_id, []).append(
+                    {**erratum, "set_slug": slug, "home_text": entry.get("text", "") or ""}
                 )
 
-        for card_id, dated_entries in printings.items():
-            entry = most_recent_printing(dated_entries)
-            cards[card_id], _ = _card_columns(card_id, card_identity.extended_title(entry), entry)
-            card_names[card_id] = entry["title"]
-            if entry.get("is_back"):
-                back_ids.add(card_id)
-            clan_links.update((card_id, c) for c in entry.get("clans", []))
-            type_links.update((card_id, t) for t in entry.get("types", []))
-            deck_links.update((card_id, d) for d in entry.get("decks", []))
-            for kw in entry.get("keywords", []):
-                keywords.add(kw)
-                keyword_links.add((card_id, kw))
+            # `creates:` (spawns a real card) and `grants:` (applies a counter) are card-level
+            # but unioned across printings so they load regardless of which printing carries
+            # them.
+            staged.creates_links.update((card_id, tok) for tok in entry.get("creates", []))
+            staged.grants_links.update((card_id, key) for key in entry.get("grants", []))
 
-        _link_and_validate_back_faces(cards, card_names, back_ids)
-        _validate_creates(cards, creates_links)
-        _validate_grants(cards, grants_links)
+            n = printings_seen.get(card_id, 0)
+            printings_seen[card_id] = n + 1
+            printing_id = slug if n == 0 else f"{slug}_{n + 1}"
+            staged.print_rows.append(_print_columns(entry, card_id, printing_id, set_name))
+            staged.number_map[(card_id, printing_id)] = parse_collector_numbers(
+                entry.get("collector_number")
+            )
 
-        # Set each card's standing rules text to its most-recent printing (MRP standard). This runs
-        # before errata folding so an erratum, being the newest revision, still wins over the
-        # printing.
-        for card_id, dated_entries in printings.items():
-            dated_texts = [
-                (date, entry["text"]) for date, entry in dated_entries if entry.get("text")
-            ]
-            if (text := most_recent_printing(dated_texts)) is not None:
-                cards[card_id][_RULES_TEXT_COL] = text
+    for card_id, dated_entries in printings.items():
+        entry = most_recent_printing(dated_entries)
+        cards[card_id], _ = _card_columns(card_id, card_identity.extended_title(entry), entry)
+        card_names[card_id] = entry["title"]
+        if entry.get("is_back"):
+            back_ids.add(card_id)
+        staged.clan_links.update((card_id, c) for c in entry.get("clans", []))
+        staged.type_links.update((card_id, t) for t in entry.get("types", []))
+        staged.deck_links.update((card_id, d) for d in entry.get("decks", []))
+        for kw in entry.get("keywords", []):
+            staged.keywords.add(kw)
+            staged.keyword_links.add((card_id, kw))
 
-        # Fold each errata'd card's newest revision onto its cards row so every existing read path
-        # serves the current text/stats, and stage the full ordered history for card_revisions.
-        revision_rows: list[tuple] = []
-        for card_id, entries in errata_map.items():
-            baseline = _revision_baseline(entries, cards[card_id][_RULES_TEXT_COL])
-            revisions = build_revisions(baseline, entries)
-            _apply_current_revision(cards[card_id], revisions)
-            for rev in revisions:
-                revision_rows.append(
-                    (
-                        card_id,
-                        rev.revision_index,
-                        rev.effective_date,
-                        rev.source,
-                        rev.source_url,
-                        rev.rules_text,
-                        Json(rev.stats),
-                        rev.image_path,
-                        rev.notes,
-                    )
+    _link_and_validate_back_faces(cards, card_names, back_ids)
+    _validate_creates(cards, staged.creates_links)
+    _validate_grants(cards, staged.grants_links)
+
+    # Set each card's standing rules text to its most-recent printing (MRP standard). This runs
+    # before errata folding so an erratum, being the newest revision, still wins over the
+    # printing.
+    for card_id, dated_entries in printings.items():
+        dated_texts = [(date, text) for date, entry in dated_entries if (text := entry.get("text"))]
+        if dated_texts:
+            cards[card_id][_RULES_TEXT_COL] = most_recent_printing(dated_texts)
+
+    # Fold each errata'd card's newest revision onto its cards row so every existing read path
+    # serves the current text/stats, and stage the full ordered history for card_revisions.
+    for card_id, entries in errata_map.items():
+        baseline = _revision_baseline(entries, cards[card_id][_RULES_TEXT_COL])
+        revisions = build_revisions(baseline, entries)
+        _apply_current_revision(cards[card_id], revisions)
+        for rev in revisions:
+            staged.revision_rows.append(
+                RevisionRow(
+                    card_id,
+                    rev.revision_index,
+                    rev.effective_date,
+                    rev.source,
+                    rev.source_url,
+                    rev.rules_text,
+                    Json(rev.stats),
+                    rev.image_path,
+                    rev.notes,
                 )
+            )
 
-        # Split after both folds so the table describes the text the cards row now carries.
-        ability_table = [
-            row
-            for card_id, columns in cards.items()
-            for row in ability_rows(card_id, columns[_RULES_TEXT_COL] or "")
-        ]
-        # The CR reads a Strategy with a Political ability as a Political Strategy, so an ability's
-        # keyword classifies its card. Read from the same folded text, and kept apart from the
-        # printed keywords.
-        for card_id, columns in cards.items():
-            for kw in ability_keywords(columns[_RULES_TEXT_COL] or ""):
-                keywords.add(kw)
-                inherited_links.add((card_id, kw))
+    # Split after both folds so the table describes the text the cards row now carries.
+    staged.ability_table = [
+        row
+        for card_id, columns in cards.items()
+        for row in ability_rows(card_id, columns[_RULES_TEXT_COL] or "")
+    ]
+    # The CR reads a Strategy with a Political ability as a Political Strategy, so an ability's
+    # keyword classifies its card. Read from the same folded text, and kept apart from the
+    # printed keywords.
+    for card_id, columns in cards.items():
+        for kw in ability_keywords(columns[_RULES_TEXT_COL] or ""):
+            staged.keywords.add(kw)
+            staged.inherited_links.add((card_id, kw))
 
-        _insert_all(
-            cur,
-            cards,
-            clan_links,
-            type_links,
-            deck_links,
-            keywords,
-            keyword_links,
-            inherited_links,
-            creates_links,
-            grants_links,
-            formats,
-            legality_links,
-            print_rows,
-            number_map,
-            revision_rows,
-            ability_table,
-        )
-        conn.commit()
+    return staged
 
+
+def write_cards(staged: StagedCards, cur: psycopg.Cursor) -> None:
+    """
+    Insert staged card rows, after the sets they print in are loaded.
+
+    Parameters
+    ----------
+    staged : StagedCards
+        The rows from :func:`stage_cards`.
+    cur : psycopg.Cursor
+        Cursor inside the installer's transaction, which commits.
+
+    Raises
+    ------
+    ValueError
+        If a printing's set is not in ``l5r_sets``.
+    """
+    for set_name in staged.local_sets:
+        _register_local_set(cur, set_name)
+    cur.execute("SELECT set_name FROM l5r_sets")
+    loaded = {set_name for (set_name,) in cur.fetchall()}
+    if missing := sorted({row.set_name for row in staged.print_rows} - loaded):
+        raise ValueError(f"Cards print in sets l5r_sets does not have: {', '.join(missing)}")
+    _insert_all(cur, staged)
     logger.info(
         "Loaded %d cards, %d printings, %d revisions, %d abilities from %d sets",
-        len(cards),
-        len(print_rows),
-        len(revision_rows),
-        len(ability_table),
-        len(yaml_files),
+        len(staged.cards),
+        len(staged.print_rows),
+        len(staged.revision_rows),
+        len(staged.ability_table),
+        staged.set_count,
     )
 
 
-def _insert_all(
-    cur,
-    cards,
-    clan_links,
-    type_links,
-    deck_links,
-    keywords,
-    keyword_links,
-    inherited_links,
-    creates_links,
-    grants_links,
-    formats,
-    legality_links,
-    print_rows,
-    number_map,
-    revision_rows,
-    ability_table,
-) -> None:
+def _insert_all(cur, staged: StagedCards) -> None:
     """Batch-insert the accumulated rows in dependency order, then resolve print numbers."""
     cur.executemany(
-        "INSERT INTO formats (name) VALUES (%s) ON CONFLICT DO NOTHING", [(f,) for f in formats]
+        "INSERT INTO formats (name) VALUES (%s) ON CONFLICT DO NOTHING",
+        [(f,) for f in staged.formats],
     )
     cur.executemany(
         "INSERT INTO counters (key, name, force, chi, gold_production, province_strength, "
@@ -606,7 +729,7 @@ def _insert_all(
     )
     cur.executemany(
         "INSERT INTO keywords (keyword) VALUES (%s) ON CONFLICT DO NOTHING",
-        [(k,) for k in keywords],
+        [(k,) for k in staged.keywords],
     )
     columns = ", ".join(_CARD_COLUMN_NAMES)
     placeholders = ", ".join(["%s"] * len(_CARD_COLUMN_NAMES))
@@ -615,7 +738,7 @@ def _insert_all(
         INSERT INTO cards ({columns}) VALUES ({placeholders})
         ON CONFLICT (card_id) DO NOTHING
         """,
-        list(cards.values()),
+        list(staged.cards.values()),
     )
     cur.executemany(
         """
@@ -624,45 +747,45 @@ def _insert_all(
         VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
         ON CONFLICT (card_id, revision_index) DO NOTHING
         """,
-        revision_rows,
+        staged.revision_rows,
     )
     cur.executemany(
         "INSERT INTO card_clans (card_id, clan) VALUES (%s, %s) ON CONFLICT DO NOTHING",
-        list(clan_links),
+        list(staged.clan_links),
     )
     cur.executemany(
         "INSERT INTO card_card_types (card_id, type) VALUES (%s, %s) ON CONFLICT DO NOTHING",
-        list(type_links),
+        list(staged.type_links),
     )
     cur.executemany(
         "INSERT INTO card_decks (card_id, deck) VALUES (%s, %s) ON CONFLICT DO NOTHING",
-        list(deck_links),
+        list(staged.deck_links),
     )
     cur.executemany(
         "INSERT INTO card_keywords (card_id, keyword, printed) VALUES (%s, %s, %s) "
         "ON CONFLICT DO NOTHING",
-        [(card_id, kw, True) for card_id, kw in keyword_links]
-        + [(card_id, kw, False) for card_id, kw in inherited_links - keyword_links],
+        [(card_id, kw, True) for card_id, kw in staged.keyword_links]
+        + [(card_id, kw, False) for card_id, kw in staged.inherited_links - staged.keyword_links],
     )
     cur.executemany(
         "INSERT INTO card_abilities "
         "(card_id, position, designators, keywords, modifiers, cost, rules_text) "
         "VALUES (%s, %s, %s, %s, %s, %s, %s) ON CONFLICT DO NOTHING",
-        ability_table,
+        staged.ability_table,
     )
     cur.executemany(
         "INSERT INTO card_legalities (card_id, format_name) VALUES (%s, %s) ON CONFLICT DO NOTHING",
-        list(legality_links),
+        list(staged.legality_links),
     )
     cur.executemany(
         "INSERT INTO card_creates (creator_card_id, created_card_id) VALUES (%s, %s) "
         "ON CONFLICT DO NOTHING",
-        list(creates_links),
+        list(staged.creates_links),
     )
     cur.executemany(
         "INSERT INTO card_grants_counter (creator_card_id, counter_key) VALUES (%s, %s) "
         "ON CONFLICT DO NOTHING",
-        list(grants_links),
+        list(staged.grants_links),
     )
 
     cur.executemany(
@@ -671,19 +794,22 @@ def _insert_all(
           card_id, printing_id, set_id, subtitle, rarity, flavor_text, rules_text, back_title,
           back_flavor, artist, designer, collector_number_raw, publisher, publisher_url, doublesided,
           legal_date
-        ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+        ) VALUES (
+          %s, %s, (SELECT set_id FROM l5r_sets WHERE set_name = %s),
+          %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s
+        )
         ON CONFLICT (card_id, printing_id) DO NOTHING
         """,
-        print_rows,
+        staged.print_rows,
     )
     cur.execute("SELECT print_id, card_id, printing_id FROM prints")
     print_ids = {
         (card_id, printing_id): print_id for print_id, card_id, printing_id in cur.fetchall()
     }
-    affected = [print_ids[key] for key in number_map if key in print_ids]
+    affected = [print_ids[key] for key in staged.number_map if key in print_ids]
     number_rows = [
         (print_ids[key], subset, value, position)
-        for key, numbers in number_map.items()
+        for key, numbers in staged.number_map.items()
         if key in print_ids
         for position, (subset, value) in enumerate(numbers)
     ]
@@ -705,4 +831,6 @@ def _insert_all(
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
-    load_cards(Path(sys.argv[1]), sys.argv[2])
+    staged = stage_cards(Path(sys.argv[1]), read_sets(Path(sys.argv[2])))
+    with psycopg.connect(sys.argv[3]) as conn, conn.cursor() as cur:
+        write_cards(staged, cur)

@@ -36,6 +36,15 @@ pixi run install-db --force     # drop + rebuild the card DB from the YAML
 Postgres. Without `--force` it is do-nothing-on-conflict, so use `--force` to pick up edits. The
 accounts database is separate and untouched by this.
 
+A rebuild runs in one transaction, from the schema drop to the last row. A server reading the
+database meanwhile waits on the drop's locks and then sees the new data, and a load that fails
+rolls back to the old data.
+
+`--if-changed` rebuilds only when the sources differ from the last full rebuild. Each full rebuild
+records a digest of the card data and of the modules the installer imports, `INSTALLER_SOURCES` in
+`install_db.py`, in the `install_state` table. The deployed container runs `install-db
+--if-changed` before the server starts, so a release reloads the cards whenever it changed them.
+
 ## How images resolve at read time
 
 A manifest stores a relative path `sets/<slug>/<file>`. `IMAGE_BASE_URL` is prefixed at read time:

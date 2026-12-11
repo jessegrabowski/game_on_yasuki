@@ -19,28 +19,9 @@ from yasuki_core.install.yaml_to_sql import (
     _RULES_TEXT_COL,
     _STAT_COL,
     _validate_creates,
+    StagedCards,
+    write_cards,
 )
-
-# The prints INSERT column order in yaml_to_sql._insert_all; the row tuple from _print_columns is
-# positional against it, so name-index the tuple to assert intent instead of a bare magic offset.
-_PRINT_COLS = [
-    "card_id",
-    "printing_id",
-    "set_id",
-    "subtitle",
-    "rarity",
-    "flavor_text",
-    "rules_text",
-    "back_title",
-    "back_flavor",
-    "artist",
-    "designer",
-    "collector_number_raw",
-    "publisher",
-    "publisher_url",
-    "doublesided",
-    "legal_date",
-]
 
 
 @pytest.mark.parametrize(
@@ -220,8 +201,9 @@ def test_most_recent_printing_treats_null_date_as_oldest():
     assert most_recent_printing(dated) == "dated printing"
 
 
-def test_most_recent_printing_returns_none_for_no_printings():
-    assert most_recent_printing([]) is None
+def test_most_recent_printing_refuses_a_card_with_no_printings():
+    with pytest.raises(ValueError):
+        most_recent_printing([])
 
 
 def test_print_columns_maps_print_text_to_rules_text_slot():
@@ -231,18 +213,18 @@ def test_print_columns_maps_print_text_to_rules_text_slot():
         "rarity": "Uncommon",
         "subtitle": "Soul of Bayushi Kurumi",
     }
-    row = dict(zip(_PRINT_COLS, _print_columns(entry, "cid", "some_set", 7)))
-    assert row["rules_text"] == "reworded on this printing"
-    assert row["flavor_text"] == "flavor"  # the printing's own text does not clobber flavor
-    assert row["subtitle"] == "Soul of Bayushi Kurumi"
-    assert (row["card_id"], row["printing_id"], row["set_id"]) == ("cid", "some_set", 7)
+    row = _print_columns(entry, "cid", "some_set", "Some Set")
+    assert row.rules_text == "reworded on this printing"
+    assert row.flavor_text == "flavor"  # the printing's own text does not clobber flavor
+    assert row.subtitle == "Soul of Bayushi Kurumi"
+    assert (row.card_id, row.printing_id, row.set_name) == ("cid", "some_set", "Some Set")
 
 
 def test_print_columns_absent_print_text_is_null():
     # No print_text => NULL, so readers fall back to the card's canonical (MRP + errata) text. The
     # card's own `text` field must not leak onto the printing.
-    row = dict(zip(_PRINT_COLS, _print_columns({"text": "card canonical"}, "cid", "some_set", 7)))
-    assert row["rules_text"] is None
+    row = _print_columns({"title": "Card", "text": "card canonical"}, "cid", "some_set", "Some Set")
+    assert row.rules_text is None
 
 
 def test_creates_edges_with_known_endpoints_pass():
@@ -298,3 +280,25 @@ def test_ability_rows_keep_printed_order_and_classifiers():
 
 def test_ability_rows_are_empty_for_a_card_with_only_traits():
     assert ability_rows("hida_izo", "Sincerity: Give Izo a +1F token for each token removed.") == []
+
+
+class _SetsOnlyCursor:
+    def __init__(self, set_names: list[str]):
+        self.set_names = set_names
+        self.statements: list[str] = []
+
+    def execute(self, statement, params=None):
+        self.statements.append(statement)
+
+    def fetchall(self):
+        return [(name,) for name in self.set_names]
+
+
+def test_write_cards_refuses_printings_in_a_set_the_database_lacks():
+    staged = StagedCards(print_rows=[_print_columns({}, "cid", "gone_set", "Gone Set")])
+    cur = _SetsOnlyCursor(["Imperial Edition"])
+
+    with pytest.raises(ValueError, match="Gone Set"):
+        write_cards(staged, cur)
+
+    assert cur.statements == ["SELECT set_name FROM l5r_sets"]
