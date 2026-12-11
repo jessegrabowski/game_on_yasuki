@@ -387,6 +387,10 @@ export const removeMessage = (id) => intentMessage({ op: 'REMOVE_CARD', card_id:
 // server does as one step so two clients claiming it at once cannot both end up holding it.
 export const takeFavorMessage = () => ({ type: 'TAKE_FAVOR' });
 
+// Not an intent either: pointing cards at a card changes nothing on the table, so the server only
+// broadcasts it for every client to draw and logs it.
+export const targetMessage = (sources, target) => ({ type: 'TARGET', target: { sources, target } });
+
 // A spawn drops down-right of its source card so it doesn't hide it; this is its canonical position.
 const DUPLICATE_OFFSET_PX = 18;
 const droppedPosition = (el, toCanon) => {
@@ -625,6 +629,11 @@ function cardMenuItems(
 
   // View is a local zoom of whatever face the card shows, available on any card the viewer can see.
   items.push({ label: '&View', onClick: () => viewCard(el) });
+  // Target arms a two-step pick like Attach: these cards, then the card they point at. Any seat may
+  // point any card on the battlefield or in a province.
+  if (canTarget(el)) {
+    items.push({ label: '&Target', onClick: (e, send, container) => beginTarget(targetIds, container) });
+  }
 
   // A hand card is played onto the board, not turned in place. "Play face down" lays it down as it
   // lands and peeks it back to you, so you keep sight of your own card (focusing in a duel) while the
@@ -769,7 +778,7 @@ function cardMenuItems(
       }
       sendItems.push(
         {
-          label: 'Send to Deck (&top)',
+          label: '&Send to Deck (top)',
           onClick: (e, send) =>
             fanOut(send, (cid, d) => d.side && moveCardIntent(cid, deckDest(seatOf(d), d.side))),
         },
@@ -1096,6 +1105,28 @@ function beginAttach(childEl, stage) {
   };
   attachStage = stage ?? null;
   attachStage?.classList?.add('attaching');
+}
+
+// A targeting in flight: a menu "Target" armed its source cards, and the next board click picks the
+// card they point at. Module-level for the same reason as pendingAttach.
+let pendingTarget = null;
+let targetStage = null;
+
+// Whether a card element may take part in a targeting: one on the battlefield or in a province, the
+// places both seats see a card stand.
+export const canTarget = (el) =>
+  !!(el?.classList?.contains?.('board-card') || el?.closest?.('[data-zone="province"]'));
+
+function beginTarget(sourceIds, stage) {
+  pendingTarget = { sourceIds };
+  targetStage = stage ?? null;
+  targetStage?.classList?.add('targeting');
+}
+
+function cancelTarget() {
+  targetStage?.classList?.remove('targeting');
+  targetStage = null;
+  pendingTarget = null;
 }
 
 function cancelAttach() {
@@ -1591,7 +1622,12 @@ function dragGhost(sourceEl) {
 // moves the whole group together. `boardEl` is the battlefield, used for position maths; `send`
 // receives a room-less client message. The selection outline rides on the card elements, which the
 // reconciling render reuses across snapshots, so it survives a re-render without re-applying.
-export function initBoardInteractions(root, boardEl, send, { onSearchDiscard, onCreateToken } = {}) {
+export function initBoardInteractions(
+  root,
+  boardEl,
+  send,
+  { onSearchDiscard, onCreateToken, arrows } = {},
+) {
   let drag = null;
   let marquee = null;
   let lastSent = 0;
@@ -1752,9 +1788,30 @@ export function initBoardInteractions(root, boardEl, send, { onSearchDiscard, on
     send(attachIntent(pending.childId, to));
   };
 
+  const endTarget = () => {
+    cancelTarget();
+    arrows?.stopAiming();
+  };
+
+  // Resolve an armed targeting against a board click: point the sources at the battlefield or
+  // province card under the pointer, leaving out a source that is the target itself. A non-left
+  // click, or a miss, only cancels.
+  const resolveTarget = (e) => {
+    const { sourceIds } = pendingTarget;
+    endTarget();
+    if (e.button !== 0) return;
+    const cardEl = e.target?.closest?.('[data-card-id]');
+    if (!canTarget(cardEl)) return;
+    const targetId = cardEl.dataset.cardId;
+    const sources = sourceIds.filter((id) => id !== targetId);
+    if (sources.length) send(targetMessage(sources, targetId));
+  };
+
   root.addEventListener('pointerdown', (e) => {
-    // An armed attach swallows the next board press to pick its parent, ahead of any drag/selection.
+    // An armed attach or targeting swallows the next board press to pick its card, ahead of any
+    // drag/selection.
     if (pendingAttach) return resolveAttach(e);
+    if (pendingTarget) return resolveTarget(e);
     if (e.button !== 0) return;
     // A press that starts on a deck pile grabs that deck's hidden top card (no card id to move by);
     // only the deck's owner may, and the drop resolves to a MOVE_DECK_TOP keyed by the deck.
@@ -1833,6 +1890,10 @@ export function initBoardInteractions(root, boardEl, send, { onSearchDiscard, on
 
   root.addEventListener('pointermove', (e) => {
     hovered = e.target;
+    if (pendingTarget) {
+      arrows?.aim(pendingTarget.sourceIds, e.clientX, e.clientY);
+      return;
+    }
     if (marquee) {
       marquee.moved = true;
       const rect = battleRect();
@@ -2099,13 +2160,17 @@ export function initBoardInteractions(root, boardEl, send, { onSearchDiscard, on
   // Hover-driven hotkeys on the card/deck under the pointer, gated to the viewer's own pieces and
   // suppressed while typing: F flip, B bow/unbow, I dishonor/rehonor (cards); D draw, S search
   // (decks). A card flag op applies to the whole selection when the hovered card is part of one,
-  // like its menu item.
+  // like its menu item. T arms a targeting from any card, owned or not, the same way.
   const DECK_HOTKEYS = new Set(['d', 's']);
   document.addEventListener('keydown', (e) => {
     // An armed attach owns the keyboard until it resolves: Escape cancels it, and every hover hotkey
     // is held back so a stray key can't act on a card mid-attach.
     if (pendingAttach) {
       if (e.key === 'Escape') cancelAttach();
+      return;
+    }
+    if (pendingTarget) {
+      if (e.key === 'Escape') endTarget();
       return;
     }
     // An open context menu owns the keyboard: its accelerators take over and the hover hotkeys yield.
@@ -2120,6 +2185,15 @@ export function initBoardInteractions(root, boardEl, send, { onSearchDiscard, on
       if (!cardEl) return;
       e.preventDefault();
       viewCard(cardEl);
+      return;
+    }
+    if (key === 't') {
+      if (!root.dataset.viewerSeat || drag || marquee) return;
+      const cardEl = hovered.closest?.('[data-card-id]');
+      if (!canTarget(cardEl)) return;
+      e.preventDefault();
+      const id = cardEl.dataset.cardId;
+      beginTarget(selected.size > 1 && selected.has(id) ? [...selected] : [id], root);
       return;
     }
     const deckEl = hovered.closest?.('[data-zone="deck"]');

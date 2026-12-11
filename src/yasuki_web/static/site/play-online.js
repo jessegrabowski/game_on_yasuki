@@ -25,6 +25,7 @@ import { openPlayersDialog } from './players-dialog.js';
 import { openTokenSearch } from './token-search.js';
 import { predictSnapshot } from './optimistic.js';
 import { buildAvatarElement } from './avatar.js';
+import { mountTargetArrows } from './target-arrows.js';
 import {
   CARD_WIDTH,
   PREVIEW_WIDTH,
@@ -289,6 +290,7 @@ export function init() {
   // SEARCH_DECK carries its "top N" inside the intent as `value`; mirror it here between the request
   // and the DECK_CONTENTS reply so it can cap the dialog (null = whole deck).
   let pendingDeckLimit = null;
+  let targetArrows = null;
   let imgBase = '/images';
   let debug = false;
   fetchConfig().then((config) => {
@@ -493,6 +495,11 @@ export function init() {
     client.events.addEventListener('LOG', (e) => {
       appendLogMessage(actionLog, e.detail.parts);
     });
+    client.events.addEventListener('TARGET', (e) => {
+      // The viewer's own seat sits at the near edge. An observer's board is drawn from P1's side.
+      const nearSeat = boardStage?.dataset.viewerSeat === 'P2' ? 'P2' : 'P1';
+      targetArrows?.add(e.detail.sources, e.detail.target, e.detail.seat === nearSeat);
+    });
     client.events.addEventListener('DECK_CONTENTS', (e) => {
       openDeckDialog({
         deck: e.detail.deck,
@@ -640,6 +647,7 @@ export function init() {
 
   const boardStage = document.getElementById('boardStage');
   if (boardStage && battlefield) {
+    targetArrows = mountTargetArrows(boardStage);
     // A SEARCH_DECK intent carries its top-N as `intent.value`; mirror it into pendingDeckLimit to
     // cap the DECK_CONTENTS dialog, but pass the message through untouched so the server logs it.
     initBoardInteractions(
@@ -656,7 +664,7 @@ export function init() {
         }
         sendToRoom({ ...message, room: currentRoom });
       },
-      { onSearchDiscard: openDiscardSearch, onCreateToken },
+      { onSearchDiscard: openDiscardSearch, onCreateToken, arrows: targetArrows },
     );
   }
 
