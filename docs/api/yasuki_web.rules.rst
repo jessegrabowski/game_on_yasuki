@@ -11,6 +11,7 @@ yasuki_web.rules
     changes_page
     changes_since_previous
     checked_version
+    current_rulebook
     depths
     diff_rows
     edition_changes_page

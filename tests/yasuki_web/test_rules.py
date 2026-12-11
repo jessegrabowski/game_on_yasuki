@@ -219,11 +219,14 @@ def test_changes_page_lists_each_kind_of_change_against_its_version():
 
 
 def test_rules_routes():
-    index = client.get("/rules")
+    landing = client.get("/rules", follow_redirects=False)
+    index = client.get("/rules/all")
     latest = client.get("/rules/three_dynasties")
 
+    assert landing.headers["location"] == "/rules/three_dynasties"
     assert 'href="/rules/three_dynasties"' in index.text
     assert latest.status_code == 200
+    assert 'href="/rules/all">Rules for other editions</a>' in latest.text
     assert 'id="ii-1"' in latest.text and 'href="#glossary-c16"' in latest.text
     assert "Content-Security-Policy" in latest.headers
     assert 'id="whats-new' not in latest.text
