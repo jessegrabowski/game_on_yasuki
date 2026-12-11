@@ -42,6 +42,7 @@ export function parsePlaySettings(raw) {
     cardWidth: within(stored?.cardWidth, CARD_WIDTH),
     previewWidth: within(stored?.previewWidth, PREVIEW_WIDTH),
     startRailCollapsed: stored?.startRailCollapsed === true,
+    muteChatToasts: stored?.muteChatToasts === true,
   };
 }
 

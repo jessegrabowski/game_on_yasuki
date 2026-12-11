@@ -999,6 +999,69 @@ describe('init (room client wiring)', () => {
     assert.equal(toggle.ariaLabel, 'Hide the side panel');
   });
 
+  it("counts and toasts others' chat while the rail is folded, and clears both on unfold", async (t) => {
+    const ws = await joinedRoom();
+    ws.deliver({ type: 'HELLO', room: 'r1', your_seat: 'P1', your_member: 'm1', players: ['Ada'] });
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const toggle = document.getElementById('railToggle');
+    const unread = document.getElementById('railUnread');
+    const toasts = document.getElementById('chatToasts');
+    ws.deliver({ type: 'CHAT', room: 'r1', from: 'Kenji', member: 'm2', text: 'before folding' });
+    assert.equal(unread.hidden, true);
+    toggle._emit('click', {});
+
+    ws.deliver({ type: 'CHAT', room: 'r1', from: 'Ada', member: 'm1', text: 'my own line' });
+    for (const text of ['one', 'two', 'three', 'four']) {
+      ws.deliver({ type: 'CHAT', room: 'r1', from: 'Kenji', member: 'm2', text });
+    }
+    assert.equal(unread.hidden, false);
+    assert.equal(unread.textContent, '4');
+    assert.equal(toggle.ariaLabel, 'Show the side panel (4 unread)');
+    assert.deepEqual(
+      toasts.children.map((toast) => toast.children[1].textContent),
+      ['two', 'three', 'four'],
+    );
+
+    t.mock.timers.tick(5000);
+    assert.equal(toasts.children.length, 0);
+
+    ws.deliver({ type: 'CHAT', room: 'r1', from: 'Kenji', member: 'm2', text: 'five' });
+    toasts.children[0]._emit('click', {});
+    assert.equal(document.querySelector('.room-body').classList.contains('rail-collapsed'), false);
+    assert.equal(unread.hidden, true);
+    assert.equal(toasts.children.length, 0);
+  });
+
+  it('counts but does not toast folded-rail chat once notifications are muted', async () => {
+    const ws = await joinedRoom();
+    const mute = document.getElementById('muteChatToastsInput');
+    mute.checked = true;
+    mute._emit('change', {});
+    document.getElementById('railToggle')._emit('click', {});
+
+    ws.deliver({ type: 'CHAT', room: 'r1', from: 'Kenji', member: 'm2', text: 'quiet please' });
+
+    assert.equal(document.getElementById('chatToasts').children.length, 0);
+    assert.equal(document.getElementById('railUnread').textContent, '1');
+  });
+
+  it('keeps a chat toast up while the pointer rests on it', async (t) => {
+    const ws = await joinedRoom();
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    document.getElementById('railToggle')._emit('click', {});
+    ws.deliver({ type: 'CHAT', room: 'r1', from: 'Kenji', member: 'm2', text: 'hold on' });
+    const toasts = document.getElementById('chatToasts');
+    const [toast] = toasts.children;
+
+    toast._emit('mouseenter', {});
+    t.mock.timers.tick(10000);
+    assert.equal(toasts.children.includes(toast), true);
+
+    toast._emit('mouseleave', {});
+    t.mock.timers.tick(5000);
+    assert.equal(toasts.children.includes(toast), false);
+  });
+
   describe('table settings', () => {
     const originalStorage = globalThis.localStorage;
     afterEach(() => {
@@ -1024,6 +1087,7 @@ describe('init (room client wiring)', () => {
         cardWidth: 100,
         previewWidth: 520,
         startRailCollapsed: false,
+        muteChatToasts: false,
       });
     });
 

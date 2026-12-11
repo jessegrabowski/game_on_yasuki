@@ -33,6 +33,23 @@ import {
   savePlaySettings,
 } from './play-settings.js';
 
+// How long a chat toast stays up, and how many stack at once before the oldest is dropped.
+const CHAT_TOAST_MS = 5000;
+const CHAT_TOAST_LIMIT = 3;
+
+function buildChatToast(line) {
+  const toast = document.createElement('div');
+  toast.className = 'chat-toast';
+  const sender = document.createElement('span');
+  sender.className = 'chat-sender';
+  sender.textContent = line.from;
+  const text = document.createElement('span');
+  text.className = 'chat-toast-text';
+  text.textContent = line.text;
+  toast.append(sender, text);
+  return toast;
+}
+
 // What the room tells a member when the server closes their socket with a code from websocket.py.
 const CLOSE_MESSAGES = {
   4030: 'The host removed you from the room.', // REMOVED_BY_HOST
@@ -466,6 +483,7 @@ export function init() {
     client.events.addEventListener('CHAT', (e) => {
       chatLines.push(e.detail);
       showChatLine(e.detail);
+      noticeChatLine(e.detail);
     });
     client.events.addEventListener('JUDGING', (e) => {
       if (!judgeStatus) return;
@@ -507,6 +525,7 @@ export function init() {
     roster = null;
     mutedMembers = new Set();
     chatLines = [];
+    clearChatNotices();
     if (judgeStatus) judgeStatus.hidden = true;
     if (playersButton) playersButton.hidden = true;
   }
@@ -676,15 +695,52 @@ export function init() {
     });
   }
 
+  const railUnread = document.getElementById('railUnread');
+  const chatToasts = document.getElementById('chatToasts');
+  let unreadChats = 0;
+  const labelRailToggle = () => {
+    if (!railToggle) return;
+    let label = railCollapsed ? 'Show the side panel' : 'Hide the side panel';
+    if (unreadChats) label += ` (${unreadChats} unread)`;
+    railToggle.ariaExpanded = String(!railCollapsed);
+    railToggle.ariaLabel = label;
+    railToggle.title = label;
+    if (railUnread) {
+      railUnread.hidden = !unreadChats;
+      railUnread.textContent = unreadChats > 9 ? '9+' : String(unreadChats);
+    }
+  };
+  function clearChatNotices() {
+    unreadChats = 0;
+    chatToasts?.replaceChildren();
+    labelRailToggle();
+  }
   const setRailCollapsed = (collapsed) => {
     railCollapsed = collapsed;
     roomBody?.classList.toggle('rail-collapsed', collapsed);
-    if (!railToggle) return;
-    const label = collapsed ? 'Show the side panel' : 'Hide the side panel';
-    railToggle.ariaExpanded = String(!collapsed);
-    railToggle.ariaLabel = label;
-    railToggle.title = label;
+    if (!collapsed) clearChatNotices();
+    labelRailToggle();
   };
+
+  // A line someone else says while the rail is folded counts as unread on the fold tab, and shows
+  // briefly as a toast in the board's corner unless toasts are muted or a drag is under way there.
+  function noticeChatLine(line) {
+    if (!railCollapsed || line.member === myMember || mutedMembers.has(line.member)) return;
+    unreadChats += 1;
+    labelRailToggle();
+    if (!chatToasts || settings.muteChatToasts || boardStage?.querySelector?.('.is-dragging')) return;
+    const toast = buildChatToast(line);
+    let timer = null;
+    const dismissLater = () => {
+      timer = setTimeout(() => toast.remove(), CHAT_TOAST_MS);
+    };
+    toast.addEventListener('mouseenter', () => clearTimeout(timer));
+    toast.addEventListener('mouseleave', dismissLater);
+    toast.addEventListener('click', () => setRailCollapsed(false));
+    chatToasts.appendChild(toast);
+    while (chatToasts.children.length > CHAT_TOAST_LIMIT) chatToasts.children[0].remove();
+    dismissLater();
+  }
   if (railToggle) {
     // The tab sits on the resizer: keep a press on it from starting a drag.
     railToggle.addEventListener('pointerdown', (e) => e.stopPropagation());
@@ -760,14 +816,17 @@ export function init() {
   fitPreviewSlider();
   globalThis.addEventListener?.('resize', fitPreviewSlider);
 
-  const startRailCollapsedInput = document.getElementById('startRailCollapsedInput');
-  if (startRailCollapsedInput) {
-    startRailCollapsedInput.checked = settings.startRailCollapsed;
-    startRailCollapsedInput.addEventListener('change', () => {
-      settings.startRailCollapsed = startRailCollapsedInput.checked;
+  const bindCheckbox = (id, key) => {
+    const input = document.getElementById(id);
+    if (!input) return;
+    input.checked = settings[key];
+    input.addEventListener('change', () => {
+      settings[key] = input.checked;
       savePlaySettings(settings);
     });
-  }
+  };
+  bindCheckbox('startRailCollapsedInput', 'startRailCollapsed');
+  bindCheckbox('muteChatToastsInput', 'muteChatToasts');
 
   if (settingsButton && settingsPanel) {
     const setSettingsOpen = (open) => {

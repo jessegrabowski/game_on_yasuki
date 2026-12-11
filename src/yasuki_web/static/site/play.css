@@ -320,6 +320,7 @@
 }
 
 .room-body {
+  position: relative;
   min-height: 0;
   display: grid;
   /* Rail starts narrow; the vertical resizer sets --rail-width (min 240px, board keeps >= 360px). */
@@ -417,6 +418,70 @@
 
 .rail-collapsed .rail-toggle:hover {
   background: var(--r-gold-soft);
+}
+
+.rail-unread {
+  position: absolute;
+  top: 0.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  border-radius: 8px;
+  background: var(--r-gold);
+  color: var(--r-panel);
+  font: 600 0.62rem/15px system-ui, sans-serif;
+  text-align: center;
+}
+
+.rail-unread[hidden] {
+  display: none;
+}
+
+/* Chat that arrives while the rail is folded, stacked in the board's top-right corner by the fold
+   strip. Only the toasts take pointer events, so the board under the empty stack stays usable. */
+.chat-toasts {
+  position: absolute;
+  top: 0.6rem;
+  right: calc(18px + 0.6rem);
+  z-index: 40;
+  display: grid;
+  gap: 0.4rem;
+  width: 260px;
+  pointer-events: none;
+}
+
+.room-body:not(.rail-collapsed) .chat-toasts {
+  display: none;
+}
+
+.chat-toast {
+  pointer-events: auto;
+  padding: 0.5rem 0.7rem;
+  background: var(--r-panel);
+  border: 1px solid var(--r-line);
+  border-left: 3px solid var(--r-gold);
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  font-size: 0.82rem;
+  color: var(--r-ink);
+  cursor: pointer;
+  animation: chat-toast-in 160ms ease-out;
+}
+
+.chat-toast-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+@keyframes chat-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
 }
 
 .board-stage {
