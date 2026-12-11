@@ -912,6 +912,8 @@
 
 .chat-link {
   color: var(--r-gold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .chat-form {
