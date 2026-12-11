@@ -108,8 +108,11 @@
     <div id="railResizer" class="rail-resizer" role="separator" aria-orientation="vertical"
          tabindex="0" aria-label="Resize the side panel">
       <button type="button" id="railToggle" class="rail-toggle" aria-controls="rail"
-              aria-expanded="true" aria-label="Hide the side panel" title="Hide the side panel"></button>
+              aria-expanded="true" aria-label="Hide the side panel" title="Hide the side panel">
+        <span id="railUnread" class="rail-unread" hidden></span>
+      </button>
     </div>
+    <div id="chatToasts" class="chat-toasts" aria-live="polite"></div>
 
     <aside id="rail" class="rail">
       <section class="pane">
