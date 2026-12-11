@@ -10,12 +10,7 @@ from yasuki_core.engine.rules.vocabulary.decisions import DecisionRequest, Decis
 from yasuki_core.engine.table import BATTLEFIELD, UNPLACED_BOARD_POS, ZoneKey, ZoneRole
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import Side
-from yasuki_core.game_pieces.prints import CardPrint, PersonalityPrint
-
-
-# The templates of the tokens a debug card can create, by token card id, as a deck load fetches
-# them for the cards it deals.
-TokenTemplates = tuple[tuple[str, CardPrint], ...]
+from yasuki_core.game_pieces.prints import CardPrint, PersonalityPrint, TokenTemplates
 
 
 @dataclass(frozen=True, slots=True)

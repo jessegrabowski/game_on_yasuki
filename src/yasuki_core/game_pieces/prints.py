@@ -182,3 +182,8 @@ class SenseiPrint(CardPrint):
 @dataclass(frozen=True, slots=True)
 class WindPrint(CardPrint):
     image_front: Path | None = DEFAULT_WIND
+
+
+# The templates of the tokens a card can create, by token card id, as a deck load fetches them for
+# the cards it deals.
+TokenTemplates = tuple[tuple[str, CardPrint], ...]

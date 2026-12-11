@@ -475,6 +475,7 @@ def _spawn_card(state: TableState, seat: PlayerId, intent: SpawnCard) -> list[Ev
     )
     if card is None:
         return []
+    state.creatable_tokens.update(intent.tokens)
     if intent.shown:
         card.show()
     state.seq += 1

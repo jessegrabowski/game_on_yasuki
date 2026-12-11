@@ -12,7 +12,7 @@ from yasuki_core.engine.table import (
     MoveDest,
     ZoneKey,
 )
-from yasuki_core.game_pieces.prints import CardPrint
+from yasuki_core.game_pieces.prints import CardPrint, TokenTemplates
 
 
 class IntentOp(str, Enum):
@@ -350,6 +350,10 @@ class SpawnCard:
     ``zone`` lands the card in one of the acting seat's own zones instead of the battlefield, where
     a card has no board position. A card in a hand is otherwise visible only to its owner, so
     ``shown`` marks one that every seat may identify where it sits.
+
+    ``tokens`` are the templates of the tokens a ``printed`` card can create, which a deck load
+    would have put on the table with it. They join the table's creatable tokens when the card
+    spawns.
     """
 
     card_id: str
@@ -359,6 +363,7 @@ class SpawnCard:
     printed: CardPrint | None = None
     zone: ZoneKey | None = None
     shown: bool = False
+    tokens: TokenTemplates = ()
     op: ClassVar[IntentOp] = IntentOp.SPAWN_CARD
 
 

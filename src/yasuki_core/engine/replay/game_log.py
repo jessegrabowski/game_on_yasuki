@@ -5,11 +5,15 @@ from yasuki_core.engine.debug import (
     DebugGold,
     DebugPersonality,
     DebugStep,
-    TokenTemplates,
     apply_debug,
 )
 from yasuki_core.engine.players import PlayerId
-from yasuki_core.engine.replay.serialization import decode_print, encode_print
+from yasuki_core.engine.replay.serialization import (
+    decode_print,
+    decode_token_templates,
+    encode_print,
+    encode_token_templates,
+)
 from yasuki_core.engine.replay.snapshot import (
     InitialRecord,
     build_initial_state,
@@ -250,14 +254,14 @@ def _encode_debug(step: DebugStep) -> dict:
                 "kind": "card",
                 "card_id": card_id,
                 "printed": encode_print(printed),
-                "tokens": _encode_tokens(tokens),
+                "tokens": encode_token_templates(tokens),
             }
         case DebugPersonality(card_id=card_id, printed=printed, tokens=tokens):
             return {
                 "kind": "personality",
                 "card_id": card_id,
                 "printed": encode_print(printed),
-                "tokens": _encode_tokens(tokens),
+                "tokens": encode_token_templates(tokens),
             }
     raise ValueError(f"no encoding for debug step {type(step).__name__}")
 
@@ -268,22 +272,15 @@ def _decode_debug(seat: PlayerId, payload: dict) -> DebugStep:
             return DebugGold(seat, payload["amount"])
         case "card":
             printed = decode_print(payload["printed"])
-            return DebugCard(seat, payload["card_id"], printed, _decode_tokens(payload))
+            return DebugCard(
+                seat, payload["card_id"], printed, decode_token_templates(payload.get("tokens", ()))
+            )
         case "personality":
             printed = decode_print(payload["printed"])
-            return DebugPersonality(seat, payload["card_id"], printed, _decode_tokens(payload))
+            return DebugPersonality(
+                seat, payload["card_id"], printed, decode_token_templates(payload.get("tokens", ()))
+            )
     raise ValueError(f"no debug step of kind {payload['kind']!r}")
-
-
-def _encode_tokens(tokens: TokenTemplates) -> list[list]:
-    return [[token_id, encode_print(printed)] for token_id, printed in tokens]
-
-
-def _decode_tokens(payload: dict) -> TokenTemplates:
-    """The token templates a debug card brought, none on a tape written before they were taped."""
-    return tuple(
-        (token_id, decode_print(printed)) for token_id, printed in payload.get("tokens", ())
-    )
 
 
 def _decode_input(payload: dict) -> GameInput:

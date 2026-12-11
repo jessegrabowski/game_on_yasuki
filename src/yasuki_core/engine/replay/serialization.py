@@ -69,6 +69,7 @@ from yasuki_core.game_pieces.prints import (
     RulebookPrint,
     SenseiPrint,
     StrongholdPrint,
+    TokenTemplates,
     WindPrint,
 )
 from yasuki_core.game_pieces.constants import Side, Element, Timing, AttachmentType
@@ -289,6 +290,16 @@ def decode_print(payload: dict) -> CardPrint:
     )
 
 
+def encode_token_templates(tokens: TokenTemplates) -> list[list]:
+    """Encode token templates as ``[token_id, print]`` pairs of JSON-ready plain data."""
+    return [[token_id, encode_print(printed)] for token_id, printed in tokens]
+
+
+def decode_token_templates(encoded: list[list]) -> TokenTemplates:
+    """Rebuild the token templates encoded by :func:`~.encode_token_templates`."""
+    return tuple((token_id, decode_print(printed)) for token_id, printed in encoded)
+
+
 def decode_card(payload: dict) -> L5RCard:
     """Rebuild the card encoded by ``encode_card``, dispatching on its ``__type__`` tag, which
     names the print it presents."""
@@ -468,6 +479,7 @@ def encode_intent(intent: Intent) -> dict:
                 ),
                 "zone": None if intent.zone is None else encode_zone_key(intent.zone),
                 "shown": intent.shown,
+                "tokens": encode_token_templates(intent.tokens),
             }
         case IntentOp.REMOVE_CARD:
             payload["card_id"] = intent.card_id
@@ -572,6 +584,7 @@ def decode_intent(payload: dict) -> Intent:
                 printed=decode_print(encoded_print) if encoded_print else None,
                 zone=decode_zone_key(encoded_zone) if encoded_zone else None,
                 shown=bool(payload.get("shown")),
+                tokens=decode_token_templates(payload.get("tokens", ())),
             )
         case IntentOp.REMOVE_CARD:
             return RemoveCard(payload["card_id"])

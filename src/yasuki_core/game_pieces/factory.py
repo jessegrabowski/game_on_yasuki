@@ -145,7 +145,7 @@ def side_of_record(record: dict) -> Side:
     return Side.DYNASTY if _section_for_type(card_type) == "dynasty" else Side.FATE
 
 
-def build_print(record: dict) -> CardPrint:
+def build_print(record: dict, *, creates: tuple[str, ...] = ()) -> CardPrint:
     """The print a database record describes, wearing the record's own art.
 
     The record has the ``get_card_by_id`` shape (the image as an ``image_path`` column, not a
@@ -157,10 +157,15 @@ def build_print(record: dict) -> CardPrint:
     ----------
     record : dict
         The card's full database record.
+    creates : tuple of str, optional
+        The token card ids the card can create. Default none.
     """
     card_type = (record.get("types") or [None])[0]
     return _build_print(
-        record, {"image_path": record.get("image_path")}, _section_for_type(card_type)
+        record,
+        {"image_path": record.get("image_path")},
+        _section_for_type(card_type),
+        creates=creates,
     )
 
 

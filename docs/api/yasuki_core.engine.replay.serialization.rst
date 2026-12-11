@@ -15,6 +15,7 @@ yasuki_core.engine.replay.serialization
     decode_move_dest
     decode_print
     decode_seat
+    decode_token_templates
     decode_zone_key
     encode_attach_target
     encode_card
@@ -24,6 +25,7 @@ yasuki_core.engine.replay.serialization
     encode_move_dest
     encode_print
     encode_seat
+    encode_token_templates
     encode_zone_key
 
 .. automodule:: yasuki_core.engine.replay.serialization
