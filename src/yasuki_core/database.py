@@ -1202,7 +1202,14 @@ def query_cards_page(
     select_sql, select_params = _card_select(query.active_format if query else None)
 
     count_sql = f"SELECT COUNT(*) AS n FROM cards c {_CROSS_FACE_JOIN} {where_clause}"
-    data_sql = f"{select_sql} {where_clause} {_order_by_clause(sort, order)} LIMIT %s OFFSET %s"
+    order_by = _order_by_clause(sort, order)
+    # The page is cut from bare card ids first, so the per-card default-print join in the select
+    # runs for the page alone, never for every match.
+    page_ids = (
+        f"SELECT c.card_id FROM cards c {_CROSS_FACE_JOIN} {where_clause} {order_by}"
+        " LIMIT %s OFFSET %s"
+    )
+    data_sql = f"{select_sql} WHERE c.card_id IN ({page_ids}) {order_by}"
     data_params = select_params + params + [limit, offset]
 
     with get_db_connection() as conn:

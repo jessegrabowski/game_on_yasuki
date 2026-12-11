@@ -1,3 +1,5 @@
+import re
+
 import pytest
 
 from yasuki_core.database import (
@@ -45,6 +47,16 @@ def _search(text: str):
 
 def _ids(text: str) -> set[str]:
     return {c["card_id"] for c in query_cards_filtered(_search(text))}
+
+
+def _phrase_only_on_one_side(rows: list[dict], *, text: str) -> tuple[str, str]:
+    """Find a card whose ``text`` column holds three words in a row its own rules text lacks."""
+    for row in rows:
+        own_text = (row["rules_text"] or "").lower()
+        for phrase in re.findall(r"(?=\b([A-Za-z]+ [A-Za-z]+ [A-Za-z]+)\b)", row[text] or ""):
+            if phrase.lower() not in own_text:
+                return row["card_id"], phrase
+    pytest.fail(f"no card has {text} wording its own rules text lacks")
 
 
 @pytest.fixture
@@ -208,6 +220,16 @@ class TestSQLFiltering:
             or (c.get("text") and "doji" in c["text"].lower())
             for c in cards
         )
+
+    @pytest.mark.parametrize("field", ["", "o:"])
+    def test_text_search_reads_the_back_face(self, field):
+        with get_db_connection() as conn, conn.cursor() as cur:
+            cur.execute(
+                "SELECT front.card_id, front.rules_text, back.rules_text AS back_text"
+                " FROM cards front JOIN cards back ON back.card_id = front.back_card_id"
+            )
+            front_id, phrase = _phrase_only_on_one_side(cur.fetchall(), text="back_text")
+        assert front_id in _ids(f'{field}"{phrase}" include:all')
 
     def test_filter_by_clan(self):
         cards = query_cards_filtered(_search("c:Crane"))
@@ -428,6 +450,16 @@ class TestPagination:
         ids1 = {c["card_id"] for c in page1}
         ids2 = {c["card_id"] for c in page2}
         assert ids1.isdisjoint(ids2)
+
+    def test_consecutive_pages_continue_one_sorted_listing(self):
+        query = _search("c:crane t:personality")
+        whole, _ = query_cards_page(query, limit=20, sort="force", order="desc")
+        first, _ = query_cards_page(query, limit=10, sort="force", order="desc")
+        second, _ = query_cards_page(query, limit=10, offset=10, sort="force", order="desc")
+
+        assert [c["card_id"] for c in first + second] == [c["card_id"] for c in whole]
+        forces = [c["force"] for c in whole if c["force"] is not None]
+        assert forces == sorted(forces, reverse=True)
 
     def test_offset_beyond_total_returns_empty(self):
         cards, total = query_cards_page(limit=10, offset=999999)

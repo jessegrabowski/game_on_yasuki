@@ -277,6 +277,9 @@ CREATE TABLE card_revisions (
 CREATE INDEX idx_cards_name_trgm        ON cards USING gin (name gin_trgm_ops);
 CREATE INDEX idx_cards_name_norm_trgm   ON cards USING gin (name_normalized gin_trgm_ops);
 CREATE INDEX idx_cards_rules_text_trgm  ON cards USING gin (rules_text gin_trgm_ops);
+CREATE INDEX idx_cards_extended_title_trgm ON cards USING gin (extended_title gin_trgm_ops);
+CREATE INDEX idx_cards_card_id_trgm     ON cards USING gin (card_id gin_trgm_ops);
+CREATE INDEX idx_cards_back_card_id     ON cards (back_card_id) WHERE back_card_id IS NOT NULL;
 CREATE INDEX idx_cards_rules_tsv        ON cards USING gin (rules_tsv);
 -- Partial: only the handful of printings that override their wording get indexed, so text search
 -- can reach an old printed phrasing the card's current text no longer contains.

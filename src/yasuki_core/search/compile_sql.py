@@ -45,20 +45,21 @@ _FLAG_SQL: dict[Flag, str] = {
 }
 
 # Rules text on either face, or any printing's own wording, so a reworded reprint's phrasing is
-# findable even when the card's current text dropped it.
-_RULES_TEXT = (
-    "((c.rules_text || ' ' || COALESCE(back.rules_text, '')) ILIKE %s ESCAPE '\\'"
-    " OR EXISTS (SELECT 1 FROM prints p WHERE p.card_id = c.card_id"
-    " AND p.rules_text ILIKE %s ESCAPE '\\'))"
+# findable even when the card's current text dropped it. Each source is its own arm of a UNION so
+# every arm can use its column's trigram index, which one OR across the columns cannot.
+_RULES_TEXT_ARMS = (
+    "SELECT card_id FROM cards WHERE rules_text ILIKE %s ESCAPE '\\'"
+    " UNION SELECT card_id FROM cards WHERE back_card_id IN"
+    " (SELECT card_id FROM cards WHERE rules_text ILIKE %s ESCAPE '\\')"
+    " UNION SELECT card_id FROM prints WHERE rules_text ILIKE %s ESCAPE '\\'"
 )
+_RULES_TEXT = f"c.card_id IN ({_RULES_TEXT_ARMS})"
 # A bare word: the extended title (which carries the subtitle the name omits), the id, or the
 # rules text.
 _BARE_TEXT = (
-    "(c.extended_title ILIKE %s ESCAPE '\\'"
-    " OR c.card_id ILIKE %s ESCAPE '\\'"
-    " OR (c.rules_text || ' ' || COALESCE(back.rules_text, '')) ILIKE %s ESCAPE '\\'"
-    " OR EXISTS (SELECT 1 FROM prints p WHERE p.card_id = c.card_id"
-    " AND p.rules_text ILIKE %s ESCAPE '\\'))"
+    "c.card_id IN (SELECT card_id FROM cards WHERE extended_title ILIKE %s ESCAPE '\\'"
+    " UNION SELECT card_id FROM cards WHERE card_id ILIKE %s ESCAPE '\\'"
+    f" UNION {_RULES_TEXT_ARMS})"
 )
 _PRINT_TEXT_COLUMNS = {
     "artist": "artist",
@@ -155,14 +156,14 @@ def compile_predicate_Contains(predicate: Contains) -> Fragment:
     pattern = f"%{escape_like(predicate.needle)}%"
     match predicate.field:
         case "bare":
-            return _BARE_TEXT, [pattern] * 4
+            return _BARE_TEXT, [pattern] * 5
         case "name":
             # The folded name lets ASCII input find accented titles (Shime finds Shimé).
             return "c.name_normalized ILIKE %s ESCAPE '\\'", [
                 f"%{escape_like(normalize_name(predicate.needle))}%"
             ]
         case "rules_text":
-            return _RULES_TEXT, [pattern, pattern]
+            return _RULES_TEXT, [pattern] * 3
         case "story":
             return "c.story ILIKE %s ESCAPE '\\'", [pattern]
         case _:

@@ -38,8 +38,8 @@ def test_a_stat_range_holds_both_bounds_on_one_face():
 
 def test_bare_text_reaches_per_print_rules_text():
     sql, params = compile_predicate(Contains("bare", "destroy"))
-    assert "EXISTS (SELECT 1 FROM prints p" in sql
-    assert params == ["%destroy%"] * 4
+    assert "SELECT card_id FROM prints WHERE rules_text ILIKE" in sql
+    assert params == ["%destroy%"] * 5
 
 
 def test_name_search_folds_accents():
