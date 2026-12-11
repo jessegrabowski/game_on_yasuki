@@ -1,4 +1,15 @@
 from yasuki_gui.ui.deck_builder.filter_dialog import FilterOptions, FilterDialog
+from yasuki_core.search.query import (
+    And,
+    ClanIs,
+    Contains,
+    DeckIs,
+    InFormat,
+    InSet,
+    Or,
+    StatRange,
+    TypeIs,
+)
 import tkinter as tk
 
 
@@ -37,6 +48,55 @@ def test_filter_options_clear():
     opts.clear()
     assert not opts.has_filters()
     assert opts.filters == {}
+
+
+def test_filter_options_and_the_filters_and_or_the_selections_within_one():
+    query = FilterOptions(
+        {
+            "legality": ("Legacy", ["legal"]),
+            "decks": ["Fate"],
+            "types": ["Personality", "Holding"],
+            "clans": ["Akasha"],
+            "force": (2, None),
+        }
+    ).to_query()
+
+    assert query.predicate == And(
+        (
+            InFormat(("Legacy",)),
+            DeckIs("Fate"),
+            Or((TypeIs("Personality"), TypeIs("Holding"))),
+            ClanIs(("naga", "akasha")),
+            StatRange("force", 2, None),
+        )
+    )
+    assert query.active_format == "Legacy"
+    assert query.includes == frozenset()
+
+
+def test_filter_options_without_a_format_pin_nothing():
+    query = FilterOptions(
+        {
+            "legality": (None, ["legal", "not_legal"]),
+            "sets": ["Imperial Edition", "Jade Edition"],
+            "rarities": ["Rare", "Fixed"],
+            "chi": (1, 3),
+        }
+    ).to_query()
+
+    assert query.predicate == And(
+        (
+            InSet(("Imperial Edition", "Jade Edition")),
+            Or((Contains("rarity", "Rare"), Contains("rarity", "Fixed"))),
+            StatRange("chi", 1, 3),
+        )
+    )
+    assert query.active_format is None
+
+
+def test_the_proxy_format_shows_the_cards_a_search_hides():
+    query = FilterOptions({"legality": ("Not Legal (Proxy)", ["not_legal"])}).to_query()
+    assert query.includes == {"all"}
 
 
 def test_filter_dialog_with_existing_options():

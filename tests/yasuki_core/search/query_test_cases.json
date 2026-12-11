@@ -4,40 +4,35 @@
     "relation": "complements",
     "references": [
       "is:cavalry"
-    ],
-    "broken": "a negated keyword term is dropped and matches every card"
+    ]
   },
   {
     "query": "-is:cavalry|shugenja",
     "relation": "complements",
     "references": [
       "is:cavalry|shugenja"
-    ],
-    "broken": "a negated keyword OR is dropped and matches every card"
+    ]
   },
   {
     "query": "-force>3",
     "relation": "complements",
     "references": [
       "force>3"
-    ],
-    "broken": "a negated stat comparison is dropped and matches every card"
+    ]
   },
   {
     "query": "-year:2005",
     "relation": "complements",
     "references": [
       "year:2005"
-    ],
-    "broken": "a negated year term is dropped and matches every card"
+    ]
   },
   {
     "query": "force>2 OR -force>2",
     "relation": "equals",
     "references": [
       ""
-    ],
-    "broken": "the dropped negated branch narrows the OR to force>2"
+    ]
   },
   {
     "query": "is:\"emerald champion\"|cavalry",
@@ -45,8 +40,7 @@
     "references": [
       "is:\"emerald champion\"",
       "is:cavalry"
-    ],
-    "broken": "quotes inside a piped value are searched as literal characters"
+    ]
   },
   {
     "query": "is:\"emerald champion\"&\"battle maiden\"",
@@ -54,8 +48,7 @@
     "references": [
       "is:\"emerald champion\"",
       "is:\"battle maiden\""
-    ],
-    "broken": "quotes inside an ampersanded value are searched as literal characters"
+    ]
   },
   {
     "query": "c:crane|lion",
@@ -63,8 +56,7 @@
     "references": [
       "c:crane",
       "c:lion"
-    ],
-    "broken": "only is: splits on the pipe, so this searches for a clan named crane|lion"
+    ]
   },
   {
     "query": "t:personality|holding",
@@ -72,8 +64,7 @@
     "references": [
       "t:personality",
       "t:holding"
-    ],
-    "broken": "only is: splits on the pipe, so this searches for a type named Personality|Holding"
+    ]
   },
   {
     "query": "is:cavalry|flip",
@@ -81,21 +72,18 @@
     "references": [
       "is:cavalry",
       "is:flip"
-    ],
-    "broken": "a piped is: value skips the flag lookup and searches flip as a keyword"
+    ]
   },
   {
     "query": "force>abc",
-    "relation": "empty",
-    "broken": "a non-numeric stat value is dropped and matches every card, where an unknown field matches nothing"
+    "relation": "empty"
   },
   {
     "query": "\"doji hoturi",
     "relation": "equals",
     "references": [
       "\"doji hoturi\""
-    ],
-    "broken": "an unclosed quote is searched as a literal character"
+    ]
   },
   {
     "query": "is:cavalry|",
@@ -103,6 +91,63 @@
     "references": [
       "is:cavalry"
     ]
+  },
+  {
+    "query": "NOT c:crane",
+    "relation": "complements",
+    "references": [
+      "c:crane"
+    ]
+  },
+  {
+    "query": "-(force>3)",
+    "relation": "complements",
+    "references": [
+      "force>3"
+    ]
+  },
+  {
+    "query": "-(story:ashman)",
+    "relation": "complements",
+    "references": [
+      "story:ashman"
+    ]
+  },
+  {
+    "query": "-(set:xyz)",
+    "relation": "empty"
+  },
+  {
+    "query": "-(foo:bar)",
+    "relation": "empty"
+  },
+  {
+    "query": "c:crane OR foo:bar",
+    "relation": "empty"
+  },
+  {
+    "query": "c:crane OR include:tokens",
+    "relation": "empty"
+  },
+  {
+    "query": "force:2|3",
+    "relation": "union",
+    "references": [
+      "force:2",
+      "force:3"
+    ]
+  },
+  {
+    "query": "year:2005-2006",
+    "relation": "union",
+    "references": [
+      "year:2005",
+      "year:2006"
+    ]
+  },
+  {
+    "query": "t:foo",
+    "relation": "empty"
   },
   {
     "query": "is:\"Emerald Champion\"",
@@ -751,6 +796,58 @@
     "references": [
       "is:shadowlands",
       "is:shugenja"
+    ]
+  },
+  {
+    "query": "set:promo",
+    "relation": "union",
+    "references": [
+      "set:\"Promotional – Imperial\"",
+      "set:\"Promotional – CWF\"",
+      "set:\"Promotional – Jade\"",
+      "set:\"Promotional – Gold\"",
+      "set:\"Promotional – Diamond\"",
+      "set:\"Promotional – Lotus\"",
+      "set:\"Promotional – Samurai\"",
+      "set:\"Promotional – Celestial\"",
+      "set:\"Promotional – Emperor\"",
+      "set:\"Promotional – Ivory\"",
+      "set:\"Promotional – Twenty Festivals\""
+    ]
+  },
+  {
+    "query": "set>promo",
+    "relation": "equals",
+    "references": [
+      "set>\"Promotional – Imperial\""
+    ]
+  },
+  {
+    "query": "not c:crane",
+    "relation": "equals",
+    "references": [
+      "NOT c:crane"
+    ]
+  },
+  {
+    "query": "c:crane or c:lion",
+    "relation": "equals",
+    "references": [
+      "c:crane OR c:lion"
+    ]
+  },
+  {
+    "query": "c:crane and t:personality",
+    "relation": "equals",
+    "references": [
+      "c:crane t:personality"
+    ]
+  },
+  {
+    "query": "format:proxy",
+    "relation": "equals",
+    "references": [
+      "format:\"Not Legal (Proxy)\" include:all"
     ]
   }
 ]

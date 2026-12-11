@@ -1354,6 +1354,11 @@
   user-select: none;
 }
 
+.token-search-problems {
+  padding: 0.25rem 0.4rem;
+  color: var(--r-ink-dim);
+}
+
 .token-search-result:hover {
   background: var(--r-gold-soft);
 }

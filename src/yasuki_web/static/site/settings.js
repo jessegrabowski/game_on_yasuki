@@ -261,8 +261,9 @@ function initAvatarEditor(user, imageBase) {
   searchInput.addEventListener('input', () => {
     clearTimeout(timer);
     timer = setTimeout(async () => {
-      const cards = await searchCards(searchInput.value.trim());
+      const { cards, problems } = await searchCards(searchInput.value.trim());
       results.replaceChildren(...cards.map((card) => cardResult(card, pickCard, status)));
+      if (problems.length) status.textContent = problems.join('. ');
     }, SEARCH_DEBOUNCE_MS);
   });
 

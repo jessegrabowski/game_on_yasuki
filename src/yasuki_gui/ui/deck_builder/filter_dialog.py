@@ -15,6 +15,22 @@ from yasuki_core.database import (
     query_stat_ranges,
     query_all_stat_type_mappings,
 )
+from yasuki_core.search.query import (
+    ClanIs,
+    Contains,
+    DeckIs,
+    InFormat,
+    InSet,
+    SearchQuery,
+    StatRange,
+    TypeIs,
+    all_of,
+    any_of,
+    implied_includes,
+    pinned_format,
+)
+from yasuki_core.search.parse import STATS
+from yasuki_core.search.vocabulary import clan_groups
 
 
 def _deck_to_display(deck: str) -> str:
@@ -57,6 +73,33 @@ class FilterOptions:
     def clear(self) -> None:
         """Remove all filters."""
         self.filters.clear()
+
+    def to_query(self) -> SearchQuery:
+        """
+        Build the search these filters describe: every filter must hold, and a multi-select filter
+        holds when any selected value does.
+
+        A selected format pins the active format, as it does in the search box. The legality
+        statuses only drive the dialog's checkboxes, because a card's legality in a format has no
+        status.
+        """
+        filters = self.filters
+        format_name = (filters.get("legality") or (None,))[0]
+        clans = clan_groups(filters.get("clans", ()))
+        predicate = all_of(
+            InFormat((format_name,)) if format_name else None,
+            InSet(tuple(filters["sets"])) if filters.get("sets") else None,
+            any_of(*(DeckIs(deck) for deck in filters.get("decks", ()))),
+            any_of(*(TypeIs(card_type) for card_type in filters.get("types", ()))),
+            any_of(*(ClanIs(clans[clan.lower()]) for clan in filters.get("clans", ()))),
+            any_of(*(Contains("rarity", rarity) for rarity in filters.get("rarities", ()))),
+            *(StatRange(name, *bounds) for name, bounds in filters.items() if name in STATS),
+        )
+        return SearchQuery(
+            predicate=predicate,
+            includes=implied_includes(predicate),
+            active_format=pinned_format(predicate),
+        )
 
 
 class FilterDialog:
@@ -1433,7 +1476,7 @@ class FilterDialog:
                         pass
 
             # Query database with current filters
-            count = count_cards_filtered(filter_options=filter_options)
+            count = count_cards_filtered(FilterOptions(filter_options).to_query())
 
             # Update label
             self.card_count_label.config(text=f"Current filters will return: {count} cards")

@@ -1,0 +1,20 @@
+yasuki_core.search.vocabulary
+=============================
+
+.. currentmodule:: yasuki_core.search.vocabulary
+
+.. rubric:: Classes
+
+.. autosummary::
+
+    Vocabulary
+
+.. rubric:: Functions
+
+.. autosummary::
+
+    clan_groups
+
+.. automodule:: yasuki_core.search.vocabulary
+    :members:
+    :undoc-members:

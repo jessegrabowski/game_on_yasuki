@@ -18,8 +18,9 @@ def client():
 
 def test_list_cards_shape(client):
     body = client.get("/api/cards?limit=3").json()
-    assert {"cards", "total", "has_more"} <= body.keys()
+    assert {"cards", "total", "has_more", "problems"} <= body.keys()
     assert isinstance(body["total"], int) and isinstance(body["has_more"], bool)
+    assert body["problems"] == []
     assert body["cards"], "expected at least one card"
     for card in body["cards"]:
         assert isinstance(card["card_id"], str) and card["card_id"]
@@ -212,6 +213,35 @@ def test_clan_matches_senseis(client):
     # Senseis carry clan as a keyword, not a clan field; the loader materialises it into card_clans
     # so clan: reaches them. (Previously every clan: query missed all senseis.)
     assert _total(client, "clan:Phoenix type:sensei include:all") > 0
+
+
+def test_a_search_naming_nothing_returns_no_cards_and_says_why(client):
+    body = client.get("/api/cards", params={"search": "t:foo c:crane"}).json()
+    assert body["cards"] == [] and body["total"] == 0
+    assert body["problems"] == ['no card type is named "foo"']
+
+
+def test_an_unknown_deck_param_is_a_problem_not_a_server_error(client):
+    response = client.get("/api/cards", params={"deck": "Sideboard"})
+    assert response.status_code == 200
+    assert response.json()["problems"] == ['no deck is named "Sideboard"']
+
+
+def test_an_overlong_search_is_rejected(client):
+    assert client.get("/api/cards", params={"search": "x" * 501}).status_code == 422
+
+
+def test_the_proxy_format_param_shows_the_proxies_it_holds(client):
+    by_param = client.get("/api/cards", params={"format": "Not Legal (Proxy)"}).json()
+    by_search = client.get("/api/cards", params={"search": "format:proxy"}).json()
+    assert by_param["total"] > 0
+    assert by_param["total"] == by_search["total"]
+
+
+def test_clans_report_a_filter_naming_nothing(client):
+    body = client.get("/api/clans", params={"card_type": "Spaceship"}).json()
+    assert body["clans"] == []
+    assert body["problems"] == ['no card type is named "Spaceship"']
 
 
 def test_clan_all_marks_all_clans_senseis(client):

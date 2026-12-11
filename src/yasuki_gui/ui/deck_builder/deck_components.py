@@ -5,7 +5,6 @@ import logging
 from yasuki_gui.ui.deck_builder.components import ScrollableListBox
 from yasuki_gui.ui.deck_builder.card_preview import format_card_display_name
 from yasuki_gui.ui.deck_builder.deck_data import card_in_side
-from yasuki_core.search import parse_and_build_query
 
 if TYPE_CHECKING:
     from yasuki_gui.ui.deck_builder.filter_dialog import FilterOptions
@@ -126,18 +125,7 @@ class FilteredCardList(ScrollableListBox):
         self.clear()
         self._card_ids = []
 
-        # Parse the search query using the query language
-        text_query, parsed_filters = parse_and_build_query(self._filter_query)
-
-        # Merge with dialog filters (dialog filters take precedence)
-        combined_filters = dict(parsed_filters)
-        if self._filter_options and self._filter_options.has_filters():
-            combined_filters.update(self._filter_options.filters)
-
-        # Convert combined filters back to FilterOptions-like dict, or None if empty
-        filter_dict = combined_filters if combined_filters else None
-
-        filtered = self._repository.filter_cards(text_query, filter_dict)
+        filtered = self._repository.filter_cards(self._filter_query, self._filter_options)
         for card in filtered:
             display_name = format_card_display_name(card)
             self.insert(tk.END, display_name)

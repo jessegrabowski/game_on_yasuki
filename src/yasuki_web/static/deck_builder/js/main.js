@@ -332,6 +332,12 @@ function searchCards() {
   fetchCards();
 }
 
+function showSearchProblems(problems) {
+  const box = $('searchProblems');
+  box.textContent = problems.join('. ');
+  box.classList.toggle('hidden', problems.length === 0);
+}
+
 async function fetchCards() {
   if (isFetching()) return;
   setFetching(true);
@@ -353,6 +359,7 @@ async function fetchCards() {
     const data = await fetchJSON(`${API}/cards?${params}`);
     updateResults(data.cards, data.has_more, offset > 0);
     $('filteredCount').textContent = data.total;
+    showSearchProblems(data.problems);
     renderCardList();
   } catch (e) {
     console.error('Failed to fetch cards:', e);

@@ -23,8 +23,11 @@
 <main class="doc">
   <h1>Search syntax</h1>
   <p class="doc-lead">
-    Combine any of the below. Terms are ANDed together unless you write <code>OR</code>; prefix a
-    term with <code>-</code> to negate it. Click any example to run it.
+    Combine any of the below. Terms are ANDed together unless you write <code>OR</code> (in any
+    case, like every operator, so quote a title containing "not" or "or"). Prefix a
+    term with <code>-</code> or <code>NOT</code> to negate it. A term naming a field, keyword, set
+    or format that does not exist finds nothing, and the search says which term it was. Click any
+    example to run it.
   </p>
 
   <nav class="doc-toc">
@@ -121,6 +124,7 @@
       </p>
       <p>
         Combine inside one term: <code>is:a|b</code> for either, <code>is:a&amp;b</code> for both.
+        This works on every field, so <code>c:crane|lion</code> finds either clan.
       </p>
     </div>
     <div class="doc-examples">
@@ -184,7 +188,8 @@
       <p>
         Proxies, tokens, bio cards, and other non-deck printings are hidden by default.
         <code>include:tokens</code> brings the token and other "Other" cards into the results;
-        <code>include:all</code> shows absolutely everything.
+        <code>include:all</code> shows absolutely everything. <code>format:proxy</code> shows the
+        proxies without asking.
       </p>
     </div>
     <div class="doc-examples">
@@ -199,12 +204,13 @@
     <div class="doc-text">
       <h2>Combining</h2>
       <p>
-        Stack terms to narrow a search; everything is ANDed. Negate with <code>-</code>, or branch
-        with <code>OR</code>.
+        Stack terms to narrow a search; everything is ANDed. Negate with <code>-</code> or
+        <code>NOT</code>, branch with <code>OR</code>, and group with parentheses.
       </p>
     </div>
     <div class="doc-examples">
       <a class="example">clan:Crane OR clan:Lion</a>
+      <a class="example">NOT c:crane</a>
       <a class="example">-type:event is:shugenja</a>
       <a class="example">c:Crab f>=4 format:diamond</a>
     </div>

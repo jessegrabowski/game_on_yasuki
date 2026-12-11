@@ -7,26 +7,33 @@ description: >
   field", "why does this query return nothing", "search for cards with", "the parser chokes on",
   "add an operator", and on any change under src/yasuki_core/search/. Read it before adding an
   operator, because a field usually has to be taught in two places, the parser that accepts it and
-  the compiler that maps it onto a column. A field accepted but not compiled fails silently with an
-  empty result. The schema the query runs against is the card-data skill; the HTTP endpoint
-  that serves it is play-server.
+  the compiler that maps it onto a column. Every term resolves against a vocabulary read from the
+  database, and a term naming nothing makes the whole query match no card and report why. The schema
+  the query runs against is the card-data skill; the HTTP endpoint that serves it is play-server.
 ---
 
 # The card search language
 
 ## Where it lives
 
-- `src/yasuki_core/search/parse_search.py`: the tokenizer and parser: fields, operators, values
-- `src/yasuki_core/search/boolean_query.py`: combining terms with and / or / not
-- `src/yasuki_core/search/compile_sql.py`: the parsed query as SQL against the card tables
+- `src/yasuki_core/search/parse.py`: the tokenizer and parser, which resolves every term against the
+  vocabulary and records a problem for any it cannot
+- `src/yasuki_core/search/query.py`: the predicate tree a parsed query is, and `SearchQuery`
+- `src/yasuki_core/search/vocabulary.py`: the names a search may use, loaded by
+  `load_search_vocabulary` in `src/yasuki_core/database.py`
+- `src/yasuki_core/search/compile_sql.py`: the predicate tree as SQL against the card tables
 - `src/yasuki_web/cards.py`: the HTTP surface that calls it
 
 ## What it does
 
-A query string becomes a parse tree, and the tree becomes SQL. The two halves are separate on
-purpose: the parser knows the language, the compiler knows the schema, and neither needs the other's
-vocabulary. That split is also the trap. Adding a field to the parser without mapping it in the
-compiler yields a query that parses, runs, and returns nothing, with no error anywhere.
+A query string becomes a tree of predicates, and the tree becomes SQL. The parser knows the language
+and the vocabulary, the compiler knows the schema, and the tree between them names no column, so a
+second backend can evaluate the same query. A new field needs a parser branch that lowers it to a
+predicate and, when no existing predicate says what it means, a new predicate class with a compiler
+case. `compile_predicate` raises for a predicate it has no case for, so a missed case fails loudly.
+
+A term naming something that does not exist adds a problem to the `SearchQuery`, and a query with
+any problem matches no card. The API returns the problems so the search box can show them.
 
 Field names are part of the public surface: the deck builder's search box and anyone's bookmarked
 query use them, so renaming one breaks saved queries.

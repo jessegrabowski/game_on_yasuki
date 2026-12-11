@@ -13,6 +13,7 @@ from anthropic.types import Usage
 from pydantic import BaseModel, ConfigDict, Field
 
 from yasuki_core.database import query_cards_filtered
+from yasuki_core.search.query import InFormat, SearchQuery
 from yasuki_core.rulebook import (
     ICON,
     Rulebook,
@@ -200,7 +201,8 @@ def judged_cards(format_name: str) -> tuple[JudgedCard, ...]:
     LookupError
         If no card is legal in ``format_name``, so that an unseeded database is not cached.
     """
-    records = query_cards_filtered(filter_options={"legality": (format_name, ["legal"])})
+    legal = SearchQuery(predicate=InFormat((format_name,)), active_format=format_name)
+    records = query_cards_filtered(legal)
     if not records:
         raise LookupError(f"No card is legal in {format_name}: reseed the card database")
     return tuple(

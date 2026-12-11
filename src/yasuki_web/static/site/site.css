@@ -204,6 +204,7 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: 0.04em;
 }
 .result-meta strong { color: var(--ink); font-weight: 600; }
+.result-meta .search-problems { color: var(--accent-ink); }
 
 .results-grid {
   max-width: 1180px;
