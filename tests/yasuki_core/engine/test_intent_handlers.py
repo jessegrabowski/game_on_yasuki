@@ -1319,14 +1319,12 @@ def test_spawn_card_creates_a_face_up_token_owned_by_the_creator():
     table.validate()
 
 
-def test_a_spawned_card_brings_the_tokens_it_creates_to_the_table():
+def test_spawn_card_with_tokens_makes_them_creatable():
     table = TableState.empty_two_seat()
     follower = CardPrint(name="Follower", printed_id="medium_follower", side=Side.FATE)
     creator = SpawnCard(
         card_id="spawn-1",
-        printed=PersonalityPrint(
-            name="Creator", printed_id="creator", side=Side.DYNASTY, creates=("medium_follower",)
-        ),
+        printed=PersonalityPrint(name="Creator", printed_id="creator", side=Side.DYNASTY),
         position=BoardPos(1.0, 2.0),
         tokens=(("medium_follower", follower),),
     )
