@@ -82,7 +82,7 @@ FLAGS: frozenset[Flag] = frozenset(get_args(Flag))
 INCLUDE_CATEGORIES: frozenset[IncludeCategory] = frozenset(get_args(IncludeCategory))
 NAMED_FIELDS = frozenset({"is", "type", "deck", "clan", "include"})
 
-_TERM = re.compile(r"^([a-zA-Z_]+)(>=|<=|=>|=<|>|<|:|=)(.+)$")
+_TERM = re.compile(r"^([a-zA-Z_]+)(>=|<=|=>|=<|!=|>|<|:|=)(.+)$")
 # A closed range such as `force:2-4`. Non-negative bounds only, so it never collides with a
 # negative value like `exp:-1`.
 _RANGE = re.compile(r"^(\d+)-(\d+)$")
@@ -307,6 +307,8 @@ class _Parser:
         if match is None:
             return Contains("bare", token)
         field, operator, value = match.groups()
+        if operator == "!=":
+            return negate(self._lower_value(field, ":", value, typed=token))
         return self._lower_value(field, operator, value, typed=token)
 
     def _lower_value(self, field: str, operator: str, value: str, *, typed: str):

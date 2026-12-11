@@ -48,7 +48,8 @@
       <h2>Plain text</h2>
       <p>
         Bare words match the card <b>name</b> and <b>rules text</b>. Wrap a phrase in quotes for an
-        exact match, or prefix it with <code>!</code> to exclude it.
+        phrase match, or prefix a quoted title with <code>!</code> to match that card name
+        exactly.
       </p>
     </div>
     <div class="doc-examples">
@@ -211,12 +212,14 @@
       <h2>Combining</h2>
       <p>
         Stack terms to narrow a search; everything is ANDed. Negate with <code>-</code> or
-        <code>NOT</code>, branch with <code>OR</code>, and group with parentheses.
+        <code>NOT</code>, or write <code>!=</code> for a field (<code>c!=crab</code> is
+        <code>-c:crab</code>). Branch with <code>OR</code>, and group with parentheses.
       </p>
     </div>
     <div class="doc-examples">
       <a class="example">clan:Crane OR clan:Lion</a>
       <a class="example">NOT c:crane</a>
+      <a class="example">c!=crab|lion</a>
       <a class="example">-type:event is:shugenja</a>
       <a class="example">c:Crab f>=4 format:diamond</a>
     </div>

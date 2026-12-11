@@ -880,5 +880,26 @@
   {
     "query": "r>promo",
     "relation": "empty"
+  },
+  {
+    "query": "r!=rare",
+    "relation": "equals",
+    "references": [
+      "-r:rare"
+    ]
+  },
+  {
+    "query": "c!=crab|lion",
+    "relation": "equals",
+    "references": [
+      "-c:crab|lion"
+    ]
+  },
+  {
+    "query": "force!=3",
+    "relation": "equals",
+    "references": [
+      "-force:3"
+    ]
   }
 ]
