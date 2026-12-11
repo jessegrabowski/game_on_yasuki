@@ -7,7 +7,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, HTTPException
 from fastapi import Path as PathParam
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 
 from yasuki_core.card_diff import unified_diff
 from yasuki_core.rulebook import (
@@ -31,6 +31,9 @@ from yasuki_core.rulebook import (
 router = APIRouter()
 
 SHELL_PATH = Path(__file__).parent / "static" / "site" / "rules.html"
+# The rulebook /rules redirects to.
+CURRENT_RULEBOOK = "three_dynasties"
+INDEX_URL = "/rules/all"
 TITLE_SUFFIX = " &mdash; Game on, Yasuki!"
 DEEPEST_HEADING = 5
 DIFF_GUTTERS = {"del": "-", "ins": "+", "context": " "}
@@ -420,7 +423,8 @@ def render_rulebook(
     )
     return (
         f'<main class="rules-page">{render_contents(rulebook.sections, depth)}'
-        f'<article class="rules-body"><h1>{escape(rulebook.title)}</h1>'
+        f'<article class="rules-body"><header class="rules-title"><h1>{escape(rulebook.title)}</h1>'
+        f'<a class="rules-editions-link" href="{INDEX_URL}">Rules for other editions</a></header>'
         f'<p class="doc-lead">{escape(version_label(rulebook))}.</p>'
         f"{render_versions(rulebook, versions, edition_changes)}{body}</article></main>"
     )
@@ -577,7 +581,12 @@ def edition_changes_page(name: str, version: str) -> str:
     return page(f"{chapter[0].title}, version {version}", render_edition_changes(rules, chapter))
 
 
-@router.get("/rules", response_class=HTMLResponse)
+@router.get("/rules")
+async def current_rulebook() -> RedirectResponse:
+    return RedirectResponse(f"/rules/{CURRENT_RULEBOOK}")
+
+
+@router.get(INDEX_URL, response_class=HTMLResponse)
 async def rules_index() -> str:
     latest = [load_rulebook(name, rulebook_versions(name)[-1]) for name in available_rulebooks()]
     return page("Rules", render_index(latest))

@@ -726,6 +726,26 @@ a { color: inherit; text-decoration: none; }
   .rules-page { grid-template-columns: 1fr; }
   .rules-toc { position: static; max-height: 40vh; }
 }
+.rules-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+}
+.rules-editions-link {
+  padding: 6px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+.rules-editions-link:hover {
+  background: var(--accent);
+  color: #fff;
+}
 .rules-body h1 {
   font-family: 'EB Garamond', Georgia, serif;
   font-weight: 500;
