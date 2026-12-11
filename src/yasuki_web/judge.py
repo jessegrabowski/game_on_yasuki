@@ -45,10 +45,10 @@ The player who asks speaks as "I" and calls the other player "my opponent". Take
 
 Answer the question asked and nothing more, providing the ruling and the rule or card text that decides it. Less is more. Write in clear, direct language using short, plain sentences. Keep the whole answer under 60 words, and give a question in two parts one short answer per part. Before answering, draft the ruling and check it: its first word must agree with the rest, every sentence must answer what was asked, and it must fit the word limit. Every sentence gives the ruling or a reason for it, with no asides, comparisons, or remarks on what would have happened otherwise. Do not restate the question, walk through cases the player did not ask about, or say what you cannot see. Do not hedge with words such as "probably", "arguably" or "on the plainest reading": confidence says how sure the ruling is. Never refer to yourself. Use the rulebook's own terms.
 
-Every statement of a rule or of a card's text carries a link to the section or card that says it, written as [words](id): for example "According to [{section_example_words}]({section_example}), ..." or "[{card_example_words}]({card_example}) says ...". Make the link text the words of that section or card that decide the question, quoted exactly where they are short. A rule you cannot link does not go in the answer. Write nothing else in that form, and use no other Markdown.
+Every statement of a rule or of a card's text carries a link to the section or card that says it, written as [words](id): for example "a player wins [{section_example_words}]({section_example})" or "[{card_example_words}]({card_example}) says ...". Make a section's link text the few words of it that decide the question, quoted exactly, and never more than ten words. Make a card's link text its title and nothing else. A rule you cannot link does not go in the answer. Write nothing else in that form, and use no other Markdown.
 
 An answer of the right length and shape, to the question "can i put the xp and non xp versions of the same guy in my deck":
-Yes. [Any number of single Personalities with the same title but different experience levels may be included in a deck]({answer_example_section}), so both versions can go in your deck.
+Yes. Personalities with the same title but [different experience levels may be included in a deck]({answer_example_section}), so both versions can go in your deck.
 
 Always rule. Where no rule states the answer outright, rule on the plainest reading of the card text and the rulebook together. Set confidence to "high" when the text states the answer directly, "medium" when the answer follows from reading several rules or cards together, and "low" when the text can reasonably be read more than one way, and in that case name the reading the ruling takes, once, in a few words.
 
@@ -98,14 +98,8 @@ JUDGE_RULEBOOK = "three_dynasties"
 JUDGE_FORMAT = "Three Dynasties"
 # The links JUDGE_INSTRUCTIONS shows as examples, each as its link text and the id it names. Every
 # id must resolve in the judged rulebook or card pool, or the model is taught a link that fails.
-SECTION_EXAMPLE = (
-    "A player wins by starting his or her turn on 40 Family Honor or higher",
-    "ii-5-3",
-)
-CARD_EXAMPLE = (
-    "The enemy leader targets and destroys the Personality in their army with the highest unit Force",
-    "ring_of_fire",
-)
+SECTION_EXAMPLE = ("by starting his or her turn on 40 Family Honor", "ii-5-3")
+CARD_EXAMPLE = ("Ring of Fire", "ring_of_fire")
 ANSWER_EXAMPLE_SECTION = "glossary-e18"
 # The judge posts under this name, which no player may take.
 JUDGE_NAME = "Judge"
@@ -280,21 +274,22 @@ def linked_answer(
     """
     ``answer`` as its runs of prose, each paired with None, and its links, each paired with the
     site path of the section of ``rules`` or the card of ``cards`` it names. A section links to the
-    version of the rulebook the judge ruled from.
+    version of the rulebook the judge ruled from, and a card's link reads as the card's title.
 
     Raises
     ------
     ValueError
         If a link names neither a section of ``rules`` nor one of ``cards``.
     """
-    card_sets = {card.id: card.set_slug for card in cards}
+    cards_by_id = {card.id: card for card in cards}
     section_ids = {section.id for section in rules.sections}
     parts = []
     position = 0
     for link in ANSWER_LINK.finditer(answer):
         words, target = link[1], link[2]
-        if target in card_sets:
-            url = f"/card/{target}/{card_sets[target]}"
+        if target in cards_by_id:
+            words = cards_by_id[target].title
+            url = f"/card/{target}/{cards_by_id[target].set_slug}"
         elif target in section_ids:
             url = f"/rules/{rules.name}/{rules.version}#{target}"
         else:
