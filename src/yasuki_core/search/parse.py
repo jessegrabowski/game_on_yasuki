@@ -1,5 +1,7 @@
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass
+from difflib import get_close_matches
 from typing import get_args
 
 from yasuki_core.search.query import (
@@ -354,19 +356,28 @@ class _Parser:
             case "is" if lowered in vocabulary.keywords:
                 return HasKeyword(lowered)
             case "is":
-                return self._problem(f'no card has the keyword "{value}"')
+                choices = (*vocabulary.keywords, *FLAGS)
+                return self._problem(
+                    f'no card has the keyword "{value}"' + _closest(value, choices)
+                )
             case "type" if lowered in vocabulary.card_types:
                 return TypeIs(vocabulary.card_types[lowered])
             case "type":
-                return self._problem(f'no card type is named "{value}"')
+                return self._problem(
+                    f'no card type is named "{value}"' + _listed(vocabulary.card_types.values())
+                )
             case "deck" if lowered in vocabulary.decks:
                 return DeckIs(vocabulary.decks[lowered])
             case "deck":
-                return self._problem(f'no deck is named "{value}"')
+                return self._problem(
+                    f'no deck is named "{value}"' + _listed(vocabulary.decks.values())
+                )
             case "clan" if lowered in vocabulary.clans:
                 return ClanIs(vocabulary.clans[lowered])
             case "clan":
-                return self._problem(f'no clan is named "{value}"')
+                return self._problem(
+                    f'no clan is named "{value}"' + _closest(value, vocabulary.clans)
+                )
             case "include" if lowered in INCLUDE_CATEGORIES:
                 return _Include(lowered, typed)
             case "include":
@@ -404,7 +415,9 @@ class _Parser:
     def _lower_set(self, operator: str, value: str):
         names = self.vocabulary.sets.get(value.lower())
         if names is None:
-            return self._problem(f'no set is named "{value}"')
+            return self._problem(
+                f'no set is named "{value}"' + _closest(value, self.vocabulary.sets)
+            )
         if operator in (":", "="):
             return InSet(names)
         dated = [name for name in names if name in self.vocabulary.dated_sets]
@@ -415,7 +428,9 @@ class _Parser:
     def _lower_format(self, operator: str, value: str):
         names = self.vocabulary.formats.get(value.lower())
         if names is None:
-            return self._problem(f'no format is named "{value}"')
+            return self._problem(
+                f'no format is named "{value}"' + _closest(value, self.vocabulary.formats)
+            )
         if operator in (":", "="):
             return InFormat(names)
         dated = [name for name in names if name in self.vocabulary.timeline_formats]
@@ -426,7 +441,8 @@ class _Parser:
     def _lower_rarity(self, operator: str, value: str):
         rarity = self.vocabulary.rarities.get(value.lower())
         if rarity is None:
-            return self._problem(f'no rarity is named "{value}"')
+            rarities = self.vocabulary.rarities.values()
+            return self._problem(f'no rarity is named "{value}"' + _listed(rarities))
         if operator in (":", "="):
             return RarityIs((rarity,))
         if rarity not in RARITY_LADDER:
@@ -443,6 +459,17 @@ class _Parser:
     def _problem(self, message: str) -> None:
         self.problems.append(message)
         return None
+
+
+def _listed(choices: Iterable[str]) -> str:
+    """Name every valid choice, for a field with few enough to read at a glance."""
+    return ". Try " + ", ".join(sorted(set(choices)))
+
+
+def _closest(value: str, choices: Iterable[str]) -> str:
+    """Suggest the valid choices spelled most like ``value``, for a field with too many to list."""
+    close = get_close_matches(value.lower(), list(choices), n=3)
+    return f". Did you mean {', '.join(close)}?" if close else ""
 
 
 def _is_keyword(token: str | None, word: str) -> bool:

@@ -170,16 +170,21 @@ def test_terms_resolve_against_the_vocabulary(text, predicate):
 @pytest.mark.parametrize(
     ("text", "problem"),
     [
-        ("t:foo", 'no card type is named "foo"'),
+        ("t:foo", 'no card type is named "foo". Try Holding, Personality'),
         ("is:kenshi", 'no card has the keyword "kenshi"'),
         ("c:spider", 'no clan is named "spider"'),
-        ("side:pregame", 'no deck is named "pregame"'),
+        ("side:pregame", 'no deck is named "pregame". Try Dynasty, Fate'),
+        ("is:cavlry", 'no card has the keyword "cavlry". Did you mean cavalry?'),
+        ("c:crain", 'no clan is named "crain". Did you mean crane?'),
         ("set:xyz", 'no set is named "xyz"'),
         ('s>"promo - undated"', 'set "promo - undated" has no release date to compare against'),
         ("all:cards", 'no field is named "all"'),
         ("format:xyz", 'no format is named "xyz"'),
-        ("r:p", 'no rarity is named "p"'),
-        ("r:mythic", 'no rarity is named "mythic"'),
+        ("r:p", 'no rarity is named "p". Try Common, Fixed, Premium, Promo, Rare, Uncommon'),
+        (
+            "r:mythic",
+            'no rarity is named "mythic". Try Common, Fixed, Premium, Promo, Rare, Uncommon',
+        ),
         ("r>=promo", "Promo is not on the Common, Uncommon, Rare ladder"),
         ("format>legacy", 'format "legacy" has no place on the arc timeline'),
         ("foo:bar", 'no field is named "foo"'),
@@ -234,6 +239,6 @@ def test_the_first_single_format_every_match_satisfies_pins_the_active_format(te
 
 def test_field_query_takes_its_value_whole():
     assert field_query("clan", "crane|lion", VOCABULARY).problems == (
-        'no clan is named "crane|lion"',
+        'no clan is named "crane|lion". Did you mean crane?',
     )
     assert field_query("format", "legacy", VOCABULARY).active_format == "Legacy"

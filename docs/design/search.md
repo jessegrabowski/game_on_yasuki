@@ -117,7 +117,8 @@ the query containing it, wherever the term sits. The search reports each mistake
 an unknown field (`foo:bar`), a value no card carries (`t:foo`, `is:kenshi`,
 `set:xyz`), a number that is not one (`force>abc`), an operator the field does not
 take (`o>bow`), and an `include:` under `OR` or `-`, where it cannot apply to the
-whole query. The names come from the card database when the server or client starts,
+whole query. A mistaken rarity, deck or card type lists the valid ones, and a mistaken
+clan, format, set or keyword suggests the closest spellings. The names come from the card database when the server or client starts,
 so a set or keyword added there is searchable after a restart, with no code change.
 
 ## From text to SQL

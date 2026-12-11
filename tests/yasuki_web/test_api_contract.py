@@ -218,13 +218,16 @@ def test_clan_matches_senseis(client):
 def test_a_search_naming_nothing_returns_no_cards_and_says_why(client):
     body = client.get("/api/cards", params={"search": "t:foo c:crane"}).json()
     assert body["cards"] == [] and body["total"] == 0
-    assert body["problems"] == ['no card type is named "foo"']
+    [problem] = body["problems"]
+    assert problem.startswith('no card type is named "foo". Try Ancestor, ')
 
 
 def test_an_unknown_deck_param_is_a_problem_not_a_server_error(client):
     response = client.get("/api/cards", params={"deck": "Sideboard"})
     assert response.status_code == 200
-    assert response.json()["problems"] == ['no deck is named "Sideboard"']
+    assert response.json()["problems"] == [
+        'no deck is named "Sideboard". Try Dynasty, Fate, Other, Pre-Game'
+    ]
 
 
 def test_an_overlong_search_is_rejected(client):
@@ -241,7 +244,8 @@ def test_the_proxy_format_param_shows_the_proxies_it_holds(client):
 def test_clans_report_a_filter_naming_nothing(client):
     body = client.get("/api/clans", params={"card_type": "Spaceship"}).json()
     assert body["clans"] == []
-    assert body["problems"] == ['no card type is named "Spaceship"']
+    [problem] = body["problems"]
+    assert problem.startswith('no card type is named "Spaceship". Try ')
 
 
 def test_clan_all_marks_all_clans_senseis(client):

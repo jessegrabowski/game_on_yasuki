@@ -86,14 +86,17 @@ async def list_cards(
             parse_query(search or "", vocabulary),
             _field_filters(vocabulary, deck=deck, clan=clan, card_type=card_type, format=format),
         )
-        results, total = await to_thread(
-            query_cards_page,
-            query,
-            limit=limit,
-            offset=offset,
-            sort=sort,
-            order=order,
-        )
+        if query.problems:
+            results, total = [], 0
+        else:
+            results, total = await to_thread(
+                query_cards_page,
+                query,
+                limit=limit,
+                offset=offset,
+                sort=sort,
+                order=order,
+            )
 
         return {
             "cards": results,
@@ -310,7 +313,7 @@ async def list_clans(
     try:
         vocabulary = await to_thread(load_search_vocabulary)
         query = _field_filters(vocabulary, card_type=card_type, format=format)
-        clans = await to_thread(query_clans_filtered, query)
+        clans = [] if query.problems else await to_thread(query_clans_filtered, query)
         return {"clans": clans, "count": len(clans), "problems": list(query.problems)}
     except Exception as e:
         logger.error(f"Error listing clans: {e}")
