@@ -5,7 +5,6 @@ from yasuki_core.engine.debug import (
     DebugGold,
     DebugPersonality,
     DebugStep,
-    TokenTemplates,
     apply_debug,
 )
 from yasuki_core.engine.players import PlayerId
@@ -28,6 +27,7 @@ from yasuki_core.engine.rules.vocabulary.actions import (
 )
 from yasuki_core.engine.rules.vocabulary.decisions import DecisionResponse
 from yasuki_core.engine.rules.turn import action_sequence, sequence
+from yasuki_core.game_pieces.prints import TokenTemplates
 
 
 @dataclass(frozen=True, slots=True)

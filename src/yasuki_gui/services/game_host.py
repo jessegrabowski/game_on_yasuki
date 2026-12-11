@@ -5,9 +5,9 @@ import psycopg
 from numpy.random import Generator
 
 from yasuki_core.database import get_creates_for_cards
-from yasuki_core.engine.debug import TokenTemplates
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.game_pieces.factory import build_token_templates
+from yasuki_core.game_pieces.prints import TokenTemplates
 from yasuki_core.engine.driver import Controls
 from yasuki_gui.services.game_runner import GameRunner
 from yasuki_core.bots.policies import MilitaryPolicy
