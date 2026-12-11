@@ -14,6 +14,7 @@ import logging
 import os
 import re
 import psycopg
+from psycopg_pool import PoolTimeout
 from yasuki_web import auth, cards, rooms, rules, saved_decks, websocket
 from yasuki_web.auth import require_approved
 from yasuki_web.config import allowed_origins
@@ -22,7 +23,12 @@ from yasuki_web.rate_limit import limiter
 from yasuki_web.websocket import evict_stale_rooms
 from yasuki_core.accounts.db import close_accounts_pool
 from yasuki_core.accounts.migrate import migrate as migrate_accounts_schema
-from yasuki_core.database import close_pool, get_card_by_id, get_prints_by_card_id
+from yasuki_core.database import (
+    close_pool,
+    get_card_by_id,
+    get_db_connection,
+    get_prints_by_card_id,
+)
 from yasuki_core.paths import BUNDLED_IMAGES_DIR, FONTS_DIR, SETS_DIR
 from html import escape as html_escape
 from typing import Annotated
@@ -357,3 +363,22 @@ if DECK_BUILDER_DIR.exists():
 @app.get("/health")
 async def health():
     return {"status": "healthy", "service": "game-on-yasuki"}
+
+
+# Railway's deploy health check: a new deployment takes traffic only once it can read cards.
+# /health stays a liveness check, so a server without a card database still reports it is up.
+@app.get("/ready")
+async def ready():
+    try:
+        has_cards = await asyncio.to_thread(_has_a_card)
+    except (psycopg.OperationalError, psycopg.errors.UndefinedTable, PoolTimeout) as error:
+        logger.warning("Not ready: the card database cannot be read: %s", error)
+        raise HTTPException(status_code=503, detail="Card database unavailable") from error
+    if not has_cards:
+        raise HTTPException(status_code=503, detail="Card database is empty")
+    return {"status": "ready"}
+
+
+def _has_a_card() -> bool:
+    with get_db_connection() as conn:
+        return conn.execute("SELECT 1 FROM cards LIMIT 1").fetchone() is not None

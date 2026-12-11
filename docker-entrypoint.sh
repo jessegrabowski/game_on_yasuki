@@ -33,7 +33,10 @@ fi
 MASKED_URL=$(echo "$DB_URL" | sed -E 's|(://[^:]+:)[^@]+(@)|\1****\2|')
 echo "Database URL: $MASKED_URL"
 
-echo "Starting database initialization in background..."
+# The card database is rebuilt before the server starts, and only when the card data or the
+# installer changed since the last rebuild. A failure exits here, so the deploy fails and the
+# previous deployment keeps serving: the rebuild is one transaction, so its data is untouched.
+echo "Checking the card database..."
 pixi run -e prod python -u -c "
 import time, sys, os
 import psycopg
@@ -56,23 +59,9 @@ else:
     print('[db-init] ERROR: Database not reachable after 15 attempts', file=sys.stderr)
     sys.exit(1)
 
-print('[db-init] Running database initialization...')
 from yasuki_core.install.install_db import main as install_main
-rc = 1
-try:
-    rc = install_main(['--dsn', db_url])
-except SystemExit as e:
-    rc = e.code if isinstance(e.code, int) else 1
-except Exception as e:
-    print(f'[db-init] Database init error: {e}')
-
-if rc == 0:
-    print('[db-init] Database initialization complete')
-else:
-    print(f'[db-init] Database init failed (exit code {rc})')
-" &
-DB_INIT_PID=$!
-echo "Database init running in background (PID $DB_INIT_PID)"
+sys.exit(install_main(['--dsn', db_url, '--if-changed']))
+"
 
 echo "Starting server..."
 exec "$@"

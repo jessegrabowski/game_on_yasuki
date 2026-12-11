@@ -23,6 +23,7 @@ yasuki_web.main
     lifespan
     play
     privacy
+    ready
     root
     settings
     syntax
