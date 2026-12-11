@@ -21,7 +21,7 @@ PACKAGE_PATHS = {
 UNPACKAGED_HEADING = "Other"
 CATEGORIES = (
     ("Major Changes", "major"),
-    ("New Features", "enhancement"),
+    ("New Features", "new-feature"),
     ("Bugfixes", "bug"),
     ("Documentation", "documentation"),
 )

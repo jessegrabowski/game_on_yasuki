@@ -65,7 +65,7 @@ def test_notes_nest_categories_under_packages(release_notes):
                 files=("src/yasuki_core/search/compile_sql.py", "src/yasuki_web/cards.py"),
                 title="Fix search",
             ),
-            pull_request(release_notes, 2, "enhancement", files=("Dockerfile",), title="Add chat"),
+            pull_request(release_notes, 2, "new-feature", files=("Dockerfile",), title="Add chat"),
             pull_request(release_notes, 3, "no-release-notes", files=("src/yasuki_gui/app.py",)),
             pull_request(
                 release_notes, 4, files=(".github/workflows/ci.yml",), title="Pin an action"

@@ -30,7 +30,7 @@ and so on for `yasuki_web`, `yasuki_gui` and `yasuki_skills`, with the Docker an
 counted as `yasuki_web` (`PACKAGE_PATHS` in `.github/scripts/release_notes.py`). A PR touching two
 packages is listed under both, and a PR touching none is listed under Other.
 
-The category comes from labels applied by hand: `major` for Major Changes, `enhancement` for New
+The category comes from labels applied by hand: `major` for Major Changes, `new-feature` for New
 Features, `bug` for Bugfixes and `documentation` for Documentation. Everything else is Maintenance.
 `no-release-notes` leaves a PR out of the notes.
 
