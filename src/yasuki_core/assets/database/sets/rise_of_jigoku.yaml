@@ -293,7 +293,6 @@ cards:
   keywords:
   - Sword
   - Two-Handed
-  - ''
   - Experienced
   - Weapon
   - Unique
@@ -3694,7 +3693,6 @@ cards:
   keywords:
   - One-Handed
   - Sword
-  - ''
   - Weapon
   text: '<b>Battle, :bow::</b> :melee: 2, with +1 strength if this Personality has 5 or more Chi.'
   gold_cost: 4
