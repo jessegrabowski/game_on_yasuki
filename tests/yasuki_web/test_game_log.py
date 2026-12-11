@@ -28,7 +28,7 @@ from yasuki_core.engine.intents import (
 from yasuki_core.engine.zones import ProvinceZone
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import Side
-from yasuki_web.game_log import describe_intent
+from yasuki_web.game_log import describe_intent, describe_target
 from yasuki_core.game_pieces.prints import CardPrint
 
 P1 = PlayerId.P1
@@ -408,4 +408,20 @@ def test_roll_dice_announces_the_face_and_die_size():
     assert _describe(table, RollDice(13, sides=20)) == [
         {"text": "Ada "},
         {"text": "rolled a 13 on a d20"},
+    ]
+
+
+def test_target_links_the_target_and_each_source_but_never_names_a_face_down_card():
+    table = TableState.empty_two_seat()
+    _board_card(table, card_id="kisada", name="Hida Kisada")
+    _board_card(table, card_id="sword", name="Sword")
+    _board_card(table, card_id="hidden", face_up=False)
+
+    assert describe_target(table, "Ada", ["sword", "hidden"], "kisada") == [
+        {"text": "Ada targets "},
+        {"card_id": "kisada", "name": "Hida Kisada"},
+        {"text": " with "},
+        {"card_id": "sword", "name": "Sword"},
+        {"text": ", "},
+        {"text": "a card"},
     ]

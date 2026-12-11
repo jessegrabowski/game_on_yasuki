@@ -10,6 +10,9 @@ from yasuki_core.engine.replay.serialization import decode_intent
 # seed rides on the intent log as a plain int.
 SEED_SPACE = 2**31
 
+# The most cards one targeting may point at a card, which is also the most arrows a client draws.
+MAX_TARGET_SOURCES = 32
+
 
 class JoinRequest(BaseModel):
     name: str = Field(min_length=1, max_length=50)
@@ -39,6 +42,15 @@ class ModerateRequest(BaseModel):
 
     action: Literal["SEAT", "UNSEAT", "KICK"]
     member: str = Field(max_length=16)
+
+
+class TargetRequest(BaseModel):
+    """Point each of ``sources`` at ``target``, a table gesture that changes no state."""
+
+    sources: list[Annotated[str, Field(max_length=64)]] = Field(
+        min_length=1, max_length=MAX_TARGET_SOURCES
+    )
+    target: str = Field(max_length=64)
 
 
 class CardMove(BaseModel):
@@ -131,7 +143,16 @@ def intent_from_envelope(envelope: IntentEnvelope, rng: Generator) -> Intent:
 
 class ClientMessage(BaseModel):
     type: Literal[
-        "JOIN", "INTENT", "CHAT", "LOAD_DECK", "READY", "RESET", "TAKE_FAVOR", "MODERATE", "PING"
+        "JOIN",
+        "INTENT",
+        "CHAT",
+        "LOAD_DECK",
+        "READY",
+        "RESET",
+        "TAKE_FAVOR",
+        "MODERATE",
+        "TARGET",
+        "PING",
     ]
     room: str = Field(max_length=64)
     join: JoinRequest | None = None
@@ -140,6 +161,7 @@ class ClientMessage(BaseModel):
     load_deck: LoadDeckRequest | None = None
     ready: ReadyRequest | None = None
     moderate: ModerateRequest | None = None
+    target: TargetRequest | None = None
     since_seq: int | None = None
 
 
@@ -216,6 +238,16 @@ class ServerJudging(BaseModel):
     model: str | None = None
 
 
+class ServerTarget(BaseModel):
+    """A seat pointing ``sources`` at ``target``, which every client draws as a fading arrow."""
+
+    type: Literal["TARGET"] = "TARGET"
+    room: str
+    seat: str
+    sources: list[str]
+    target: str
+
+
 class ServerLog(BaseModel):
     type: Literal["LOG"] = "LOG"
     room: str
@@ -245,5 +277,6 @@ ServerMessage = (
     | ServerChat
     | ServerJudging
     | ServerLog
+    | ServerTarget
     | ServerDeckContents
 )

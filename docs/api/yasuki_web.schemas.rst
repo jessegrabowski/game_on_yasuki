@@ -25,6 +25,8 @@ yasuki_web.schemas
     ServerLog
     ServerMembers
     ServerSnapshot
+    ServerTarget
+    TargetRequest
 
 .. rubric:: Functions
 

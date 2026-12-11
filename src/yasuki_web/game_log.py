@@ -44,6 +44,16 @@ def _card_segments(state: TableState, card_ids: tuple[str, ...]) -> list[dict]:
     return segments
 
 
+def describe_target(state: TableState, actor: str, sources: list[str], target: str) -> list[dict]:
+    """The log line for ``actor`` pointing ``sources`` at ``target``."""
+    return [
+        {"text": f"{actor} targets "},
+        _card_segment(state, target),
+        {"text": " with "},
+        *_card_segments(state, tuple(sources)),
+    ]
+
+
 def _side_word(state: TableState, card_id: str) -> str:
     """The card's side as a lowercase word ("fate"/"dynasty") for a generic, non-leaking
     reference."""

@@ -7,6 +7,7 @@ from yasuki_web.rooms import new_room, rooms
 from yasuki_web.schemas import IntentEnvelope
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import BoardPos, ZoneKey, ZoneRole
+from yasuki_core.engine.zones import ProvinceZone
 from yasuki_core.engine.intents import IntentOp
 from yasuki_core.engine.replay.intent_log import SessionEntry
 from yasuki_core.game_pieces.constants import IMPERIAL_FAVOR_ID, Side
@@ -427,3 +428,91 @@ def test_an_ordinary_card_leaving_a_hand_is_not_logged_as_a_favor_discard():
         "f1"
     ]
     assert "Ada discards the Imperial Favor" not in _log_lines(ws)
+
+
+def _table_with_cards():
+    room, first, second = _two_seat_room()
+    _spawn(room, first)
+    _spawn(room, first)
+    held = L5RCard.of(
+        FatePrint,
+        id="f1",
+        printed_id="f1",
+        name="Kharmic Strike",
+        side=Side.FATE,
+        owner=PlayerId.P1,
+    )
+    room.state.zones[ZoneKey(PlayerId.P1, ZoneRole.HAND)].add(held)
+    provinced = L5RCard.of(
+        PersonalityPrint,
+        id="d1",
+        printed_id="d1",
+        name="Hida Kisada",
+        side=Side.DYNASTY,
+        owner=PlayerId.P2,
+        face_up=True,
+    )
+    room.state.zones[ZoneKey(PlayerId.P2, ZoneRole.PROVINCE, 0)] = ProvinceZone(
+        owner=PlayerId.P2, cards=[provinced]
+    )
+    room.state.cards_by_id.update(f1=held, d1=provinced)
+    first_id, second_id = (card.id for card in room.state.battlefield.cards)
+    return room, first, second, first_id, second_id
+
+
+def _targets(ws):
+    return [m for m in ws.sent if m["type"] == "TARGET"]
+
+
+def _errors(ws):
+    return [m["message"] for m in ws.sent if m["type"] == "ERROR"]
+
+
+def test_target_reaches_both_seats_and_logs_without_a_new_snapshot():
+    room, first, second, hida, other = _table_with_cards()
+    seq = room.state.seq
+
+    asyncio.run(room.handle_target(first, [hida, hida, "d1", other], "d1"))
+
+    expected = {
+        "type": "TARGET",
+        "room": "r1",
+        "seat": "P1",
+        "sources": [hida, other],
+        "target": "d1",
+    }
+    assert _targets(first) == _targets(second) == [expected]
+    assert room.state.seq == seq
+    assert [m for m in second.sent if m["type"] == "LOG"][-1]["parts"] == [
+        {"text": "Ada targets "},
+        {"card_id": "d1", "name": "Hida Kisada"},
+        {"text": " with "},
+        {"card_id": hida, "name": "Hida"},
+        {"text": ", "},
+        {"card_id": other, "name": "Hida"},
+    ]
+
+
+def test_target_refuses_a_hand_card_an_unknown_card_and_a_card_pointed_only_at_itself():
+    room, first, second, hida, other = _table_with_cards()
+
+    asyncio.run(room.handle_target(first, ["f1"], hida))
+    asyncio.run(room.handle_target(first, [hida], "f1"))
+    asyncio.run(room.handle_target(first, ["gone"], hida))
+    asyncio.run(room.handle_target(first, [hida], hida))
+
+    assert _targets(second) == []
+    assert _errors(first) == ["Invalid target"] * 4
+
+
+def test_an_observer_cannot_target():
+    room, first, second, hida, other = _table_with_cards()
+    observer = FakeWS()
+    attach(room, observer, "Ren")
+    logged = len(room.log_history)
+
+    asyncio.run(room.handle_target(observer, [hida], other))
+
+    assert _targets(first) == []
+    assert _errors(observer) == ["Observers cannot change the table"]
+    assert len(room.log_history) == logged
