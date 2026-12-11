@@ -2258,3 +2258,129 @@ cards:
   chi: 0
   gold_cost: 0
   is_proxy: true
+- id: crane_magistrate_personality_3_3_3
+  title: Crane Magistrate
+  types:
+  - Personality
+  - Proxy
+  decks:
+  - Other
+  clans:
+  - Crane
+  keywords:
+  - Magistrate
+  - Samurai
+  force: 3
+  chi: 3
+  personal_honor: 3
+  gold_cost: 0
+  is_proxy: true
+- id: lion_samurai_scout_personality_1_1_2
+  title: Samurai Scout
+  types:
+  - Personality
+  - Proxy
+  decks:
+  - Other
+  clans:
+  - Lion
+  keywords:
+  - Samurai
+  - Scout
+  force: 1
+  chi: 1
+  personal_honor: 2
+  gold_cost: 0
+  is_proxy: true
+- id: lion_samurai_scout_personality_2_1_2
+  title: Samurai Scout
+  types:
+  - Personality
+  - Proxy
+  decks:
+  - Other
+  clans:
+  - Lion
+  keywords:
+  - Samurai
+  - Scout
+  force: 2
+  chi: 1
+  personal_honor: 2
+  gold_cost: 0
+  is_proxy: true
+- id: phoenix_dragon_channeler_personality_0_2_2
+  title: Dragon Channeler
+  types:
+  - Personality
+  - Proxy
+  decks:
+  - Other
+  clans:
+  - Phoenix
+  keywords:
+  - Dragon Channeler
+  - Shugenja
+  - Air
+  force: 0
+  chi: 2
+  personal_honor: 2
+  gold_cost: 3
+  is_proxy: true
+  text: '<b>Home Battle, :bow::</b> Straighten your target Dragon.'
+- id: scorpion_courtier_personality_0_2_1
+  title: Scorpion Courtier
+  types:
+  - Personality
+  - Proxy
+  decks:
+  - Other
+  clans:
+  - Scorpion
+  keywords:
+  - Courtier
+  force: 0
+  chi: 2
+  personal_honor: 1
+  gold_cost: 0
+  is_proxy: true
+- id: meishodo_expendable_item_plus1f_plus1c
+  title: Meishodo
+  types:
+  - Item
+  - Proxy
+  decks:
+  - Other
+  keywords:
+  - Meishodo
+  - Expendable
+  force: 1
+  chi: 1
+  gold_cost: 0
+  is_proxy: true
+- id: one_handed_weapon_item_plus1f_plus1c
+  title: One-Handed Weapon
+  types:
+  - Item
+  - Proxy
+  decks:
+  - Other
+  keywords:
+  - One-Handed
+  - Weapon
+  force: 1
+  chi: 1
+  gold_cost: 0
+  is_proxy: true
+- id: reconnaissance_terrain_strategy
+  title: Terrain
+  types:
+  - Strategy
+  - Proxy
+  decks:
+  - Other
+  keywords:
+  - Terrain
+  gold_cost: 0
+  is_proxy: true
+  text: You have Reconnaissance. Your opposed Personalities at this battlefield have +1F.

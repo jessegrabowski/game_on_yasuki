@@ -114,6 +114,8 @@ cards:
   publisher: Onyx Lives
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
 - title: Hototogitsu
+  grants:
+  - wealth
   types:
   - Event
   decks:
@@ -326,6 +328,8 @@ cards:
   publisher: Onyx Lives
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
 - title: Emerald Hills
+  grants:
+  - wealth
   types:
   - Holding
   decks:
@@ -539,6 +543,8 @@ cards:
   publisher: Onyx Lives
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
 - title: Imperial Assembly
+  grants:
+  - clout
   types:
   - Holding
   decks:
@@ -1103,6 +1109,8 @@ cards:
   publisher: Onyx Lives
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
 - title: Trading Hub
+  grants:
+  - wealth
   types:
   - Holding
   decks:
@@ -1704,6 +1712,8 @@ cards:
   publisher: Onyx Lives
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
 - title: Kuni Kinoju
+  grants:
+  - jade
   subtitle: Soul of Kuni Kiyoshi
   types:
   - Personality
@@ -2073,6 +2083,8 @@ cards:
   publisher: Onyx Lives
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
 - title: Daidoji Tomokazu
+  creates:
+  - medium_follower
   types:
   - Personality
   decks:
@@ -2210,6 +2222,8 @@ cards:
   publisher: Onyx Lives
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
 - title: Doji Kaishime
+  creates:
+  - crane_magistrate_personality_3_3_3
   types:
   - Personality
   decks:
@@ -3038,6 +3052,8 @@ cards:
   publisher: Onyx Lives
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
 - title: Togashi Basuke
+  grants:
+  - plus1f_plus1c
   types:
   - Personality
   decks:
@@ -3230,6 +3246,9 @@ cards:
   publisher: Onyx Lives
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
 - title: Togashi Tozuki
+  grants:
+  - fire
+  - plus1f_plus1c
   subtitle: Soul of Togashi Jusai
   types:
   - Personality
@@ -3582,6 +3601,8 @@ cards:
   publisher: Onyx Lives
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
 - title: Ikoma Kyoukai
+  creates:
+  - lion_samurai_scout_personality_1_1_2
   types:
   - Personality
   decks:
@@ -3662,6 +3683,8 @@ cards:
   publisher: Onyx Lives
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
 - title: Kitsu Yutomo
+  creates:
+  - ancestral_shiryo
   subtitle: Soul of Kitsu Yutaro
   types:
   - Personality
@@ -3879,6 +3902,8 @@ cards:
   publisher: Onyx Lives
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
 - title: Matsu Sho
+  creates:
+  - lion_samurai_scout_personality_2_1_2
   subtitle: Soul of Matsu Eishi
   types:
   - Personality
@@ -4667,6 +4692,8 @@ cards:
   publisher: Onyx Lives
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
 - title: Akashiro
+  creates:
+  - phoenix_dragon_channeler_personality_0_2_2
   types:
   - Personality
   decks:
@@ -5053,6 +5080,8 @@ cards:
   publisher: Onyx Lives
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
 - title: Jotei
+  grants:
+  - plus1f_plus1c
   subtitle: '"Isawa Keiji, Master of Void"'
   types:
   - Personality
@@ -5368,6 +5397,9 @@ cards:
   publisher: Onyx Lives
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
 - title: Bayushi Fusa
+  grants:
+  - minus1c
+  - minus3f_minus1c
   subtitle: Soul of Shosuro Adeiko
   types:
   - Personality
@@ -5733,6 +5765,8 @@ cards:
   publisher: Onyx Lives
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
 - title: Shosuro Taikan
+  creates:
+  - scorpion_courtier_personality_0_2_1
   subtitle: Soul of Shosuro Rokuta
   types:
   - Personality
@@ -6018,6 +6052,8 @@ cards:
   publisher: Onyx Lives
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
 - title: Iuchi Sotan
+  creates:
+  - meishodo_expendable_item_plus1f_plus1c
   types:
   - Personality
   decks:
@@ -6231,6 +6267,8 @@ cards:
   publisher: Onyx Lives
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
 - title: Shinjo Masahiro
+  creates:
+  - dak_hos_men
   subtitle: Soul of Shinjo Dak-ho
   types:
   - Personality
@@ -7248,6 +7286,8 @@ cards:
   publisher: Onyx Lives
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
 - title: Yopparai
+  grants:
+  - sake
   subtitle: Last of the Seppun
   types:
   - Personality
@@ -8429,6 +8469,8 @@ cards:
   publisher: Onyx Lives
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
 - title: Weapon Rack
+  creates:
+  - one_handed_weapon_item_plus1f_plus1c
   types:
   - Item
   decks:
@@ -11116,6 +11158,9 @@ cards:
   publisher: Onyx Lives
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
 - title: Sacred Watch Palace
+  creates:
+  - lion_samurai_scout_personality_1_1_2
+  - reconnaissance_terrain_strategy
   types:
   - Stronghold
   decks:

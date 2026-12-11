@@ -2222,6 +2222,7 @@ cracks_appear
 crane_clan_deckbacker
 crane_detachment
 crane_levies
+crane_magistrate_personality_3_3_3
 crane_master
 crane_tattoo
 crane_tradesman
@@ -6924,6 +6925,8 @@ lion_follower
 lion_master
 lion_mempo
 lion_rout_the_unicorn
+lion_samurai_scout_personality_1_1_2
+lion_samurai_scout_personality_2_1_2
 lion_scout
 lion_tattoo
 lion_warcats
@@ -7337,6 +7340,7 @@ megumi
 megumi_experienced
 megumis_guidance
 meishodo_amulet
+meishodo_expendable_item_plus1f_plus1c
 memorial
 memories_of_the_lost
 mempo_of_the_amethyst_champion
@@ -8356,6 +8360,7 @@ one_action_two_strikes
 one_after_another
 one_final_march
 one_final_stand
+one_handed_weapon_item_plus1f_plus1c
 one_koku
 one_last_battle
 one_life_one_action
@@ -8688,6 +8693,7 @@ phial_of_poison
 philosopher
 phoenix_clan_deckbacker
 phoenix_detachment
+phoenix_dragon_channeler_personality_0_2_2
 phoenix_library
 phoenix_master
 phoenix_tattoo
@@ -9044,6 +9050,7 @@ reckless_zeal
 reckoning_of_steel
 reclamation
 reconnaissance_scouts
+reconnaissance_terrain_strategy
 record_of_failure
 recovering_the_true_tao
 recovering_what_was_lost
@@ -9458,6 +9465,7 @@ scorn_the_weak
 scorpion_clan_coup_ig1
 scorpion_clan_coup_scw
 scorpion_clan_deckbacker
+scorpion_courtier_personality_0_2_1
 scorpion_courtiers
 scorpion_detachment
 scorpion_distracter
