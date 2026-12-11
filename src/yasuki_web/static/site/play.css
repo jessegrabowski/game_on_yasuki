@@ -274,6 +274,7 @@
 }
 
 .rail-resizer {
+  position: relative;
   display: grid;
   place-items: center;
   cursor: col-resize;
@@ -297,6 +298,71 @@
 .rail-resizer:focus-visible {
   outline: 2px solid var(--r-gold-soft);
   outline-offset: -2px;
+}
+
+/* A tab on the resizer folds the rail away. Folded, the tab fills the strip left behind, so a click
+   anywhere on it brings the rail back. */
+.rail-toggle {
+  position: absolute;
+  top: 0.6rem;
+  left: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 32px;
+  padding: 0;
+  transform: translateX(-50%);
+  border: 1px solid var(--r-line);
+  border-radius: 9px;
+  background: var(--r-panel);
+  color: var(--r-ink-dim);
+  cursor: pointer;
+}
+
+.rail-toggle::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateX(-1px) rotate(-45deg);
+}
+
+.rail-toggle:hover,
+.rail-toggle:focus-visible {
+  color: var(--r-gold);
+  border-color: var(--r-gold);
+  outline: none;
+}
+
+.room-body.rail-collapsed {
+  grid-template-columns: 1fr 18px 0;
+}
+
+.rail-collapsed .rail {
+  display: none;
+}
+
+.rail-collapsed .rail-resizer::before {
+  display: none;
+}
+
+.rail-collapsed .rail-toggle {
+  inset: 0;
+  width: auto;
+  height: auto;
+  transform: none;
+  border: none;
+  border-radius: 0;
+}
+
+.rail-collapsed .rail-toggle::before {
+  transform: translateX(1px) rotate(135deg);
+}
+
+.rail-collapsed .rail-toggle:hover {
+  background: var(--r-gold-soft);
 }
 
 .board-stage {
@@ -966,13 +1032,18 @@
 }
 
 @media (max-width: 860px) {
-  .room-body {
+  .room-body,
+  .room-body.rail-collapsed {
     grid-template-columns: 1fr;
     overflow-y: auto;
   }
 
   .rail-resizer {
     display: none;
+  }
+
+  .rail-collapsed .rail {
+    display: grid;
   }
 
   .board-stage {

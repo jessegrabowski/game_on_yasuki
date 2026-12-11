@@ -970,6 +970,26 @@ describe('init (room client wiring)', () => {
     assert.match(rail.style.gridTemplateRows, /^120px/);
   });
 
+  it('folds the rail, keeps its width through drags while folded, and unfolds it', async () => {
+    await joinedRoom();
+    const roomBody = document.querySelector('.room-body');
+    const resizer = document.getElementById('railResizer');
+    const toggle = document.getElementById('railToggle');
+    resizer._emit('pointerdown', { pointerId: 1 });
+    resizer._emit('pointermove', { clientX: -100 });
+    const widened = roomBody.style.getPropertyValue('--rail-width');
+
+    toggle._emit('click', {});
+    resizer._emit('pointermove', { clientX: 50 });
+    assert.equal(roomBody.classList.contains('rail-collapsed'), true);
+    assert.equal(roomBody.style.getPropertyValue('--rail-width'), widened);
+    assert.equal(toggle.ariaExpanded, 'false');
+
+    toggle._emit('click', {});
+    assert.equal(roomBody.classList.contains('rail-collapsed'), false);
+    assert.equal(toggle.ariaLabel, 'Hide the side panel');
+  });
+
   it('resizes via the keyboard and suppresses the arrow-key scroll', async () => {
     await joinedRoom();
     let prevented = 0;

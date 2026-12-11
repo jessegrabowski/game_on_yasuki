@@ -645,8 +645,11 @@ export function init() {
   const rail = document.getElementById('rail');
   const roomBody = document.querySelector('.room-body');
   const railResizer = document.getElementById('railResizer');
+  const railToggle = document.getElementById('railToggle');
+  let railCollapsed = false;
   if (roomBody && railResizer) {
     const setRailWidth = (width) => {
+      if (railCollapsed) return;
       const rect = roomBody.getBoundingClientRect();
       const clamped = Math.max(240, Math.min(rect.width - 360, width));
       roomBody.style.setProperty('--rail-width', `${clamped}px`);
@@ -660,6 +663,19 @@ export function init() {
         else return false;
         return true;
       },
+    });
+  }
+
+  if (roomBody && railToggle) {
+    // The tab sits on the resizer: keep a press on it from starting a drag.
+    railToggle.addEventListener('pointerdown', (e) => e.stopPropagation());
+    railToggle.addEventListener('click', () => {
+      railCollapsed = !railCollapsed;
+      roomBody.classList.toggle('rail-collapsed', railCollapsed);
+      const label = railCollapsed ? 'Show the side panel' : 'Hide the side panel';
+      railToggle.ariaExpanded = String(!railCollapsed);
+      railToggle.ariaLabel = label;
+      railToggle.title = label;
     });
   }
 
