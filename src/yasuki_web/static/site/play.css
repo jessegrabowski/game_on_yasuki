@@ -268,8 +268,8 @@
 .room-body {
   min-height: 0;
   display: grid;
-  /* Rail starts narrow; the vertical resizer widens it (min 240px, board keeps >= 360px). */
-  grid-template-columns: 1fr 8px 280px;
+  /* Rail starts narrow; the vertical resizer sets --rail-width (min 240px, board keeps >= 360px). */
+  grid-template-columns: 1fr 8px var(--rail-width, 280px);
   background: var(--r-panel);
 }
 

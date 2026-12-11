@@ -649,7 +649,7 @@ export function init() {
     const setRailWidth = (width) => {
       const rect = roomBody.getBoundingClientRect();
       const clamped = Math.max(240, Math.min(rect.width - 360, width));
-      roomBody.style.gridTemplateColumns = `1fr 8px ${clamped}px`;
+      roomBody.style.setProperty('--rail-width', `${clamped}px`);
     };
     initSeparator(railResizer, {
       onPointer: (e) => setRailWidth(roomBody.getBoundingClientRect().right - e.clientX),
