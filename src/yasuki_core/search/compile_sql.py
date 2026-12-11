@@ -20,6 +20,7 @@ from yasuki_core.search.query import (
     Nothing,
     Or,
     Predicate,
+    RarityIs,
     ReleaseYear,
     SearchQuery,
     SetReleased,
@@ -61,7 +62,6 @@ _BARE_TEXT = (
 )
 _PRINT_TEXT_COLUMNS = {
     "artist": "artist",
-    "rarity": "rarity",
     # A printing's special back (story scroll) keeps its prose in back_flavor.
     "flavor": "(COALESCE(flavor_text, '') || ' ' || COALESCE(back_flavor, ''))",
 }
@@ -211,6 +211,13 @@ def compile_predicate_DeckIs(predicate: DeckIs) -> Fragment:
 def compile_predicate_ClanIs(predicate: ClanIs) -> Fragment:
     clans = [*predicate.clans, ALL_CLANS_MARKER.lower()]
     return "c.card_id IN (SELECT card_id FROM card_clans WHERE lower(clan) = ANY(%s))", [clans]
+
+
+@compile_predicate.register
+def compile_predicate_RarityIs(predicate: RarityIs) -> Fragment:
+    return "c.card_id IN (SELECT card_id FROM prints WHERE rarity = ANY(%s))", [
+        list(predicate.rarities)
+    ]
 
 
 @compile_predicate.register

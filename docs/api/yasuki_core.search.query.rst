@@ -20,6 +20,7 @@ yasuki_core.search.query
     Not
     Nothing
     Or
+    RarityIs
     ReleaseYear
     SearchQuery
     SetReleased

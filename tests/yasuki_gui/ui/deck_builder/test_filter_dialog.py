@@ -2,11 +2,11 @@ from yasuki_gui.ui.deck_builder.filter_dialog import FilterOptions, FilterDialog
 from yasuki_core.search.query import (
     And,
     ClanIs,
-    Contains,
     DeckIs,
     InFormat,
     InSet,
     Or,
+    RarityIs,
     StatRange,
     TypeIs,
 )
@@ -87,7 +87,7 @@ def test_filter_options_without_a_format_pin_nothing():
     assert query.predicate == And(
         (
             InSet(("Imperial Edition", "Jade Edition")),
-            Or((Contains("rarity", "Rare"), Contains("rarity", "Fixed"))),
+            RarityIs(("Rare", "Fixed")),
             StatRange("chi", 1, 3),
         )
     )

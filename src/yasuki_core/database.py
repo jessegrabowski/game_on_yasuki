@@ -19,6 +19,7 @@ from yasuki_core.search.vocabulary import (
     CLAN_CANONICAL,
     Vocabulary,
     clan_groups,
+    rarity_names,
 )
 
 logger = logging.getLogger(__name__)
@@ -1270,6 +1271,8 @@ def load_search_vocabulary() -> Vocabulary:
             clans = clan_groups(row["clan"] for row in cur.fetchall())
             cur.execute("SELECT DISTINCT lower(keyword) AS keyword FROM card_keywords")
             keywords = frozenset(row["keyword"] for row in cur.fetchall())
+            cur.execute("SELECT DISTINCT rarity FROM prints WHERE rarity <> ''")
+            rarities = rarity_names(row["rarity"] for row in cur.fetchall())
             cur.execute(
                 "SELECT set_name, code, release_date FROM l5r_sets"
                 " ORDER BY release_date NULLS LAST, set_name"
@@ -1296,6 +1299,7 @@ def load_search_vocabulary() -> Vocabulary:
         decks=decks,
         clans=clans,
         keywords=keywords,
+        rarities=rarities,
         sets=sets,
         dated_sets=frozenset(row["set_name"] for row in set_rows if row["release_date"]),
         formats=formats,

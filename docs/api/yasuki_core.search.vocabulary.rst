@@ -14,6 +14,7 @@ yasuki_core.search.vocabulary
 .. autosummary::
 
     clan_groups
+    rarity_names
 
 .. automodule:: yasuki_core.search.vocabulary
     :members:

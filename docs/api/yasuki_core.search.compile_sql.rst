@@ -22,6 +22,7 @@ yasuki_core.search.compile_sql
     compile_predicate_Not
     compile_predicate_Nothing
     compile_predicate_Or
+    compile_predicate_RarityIs
     compile_predicate_ReleaseYear
     compile_predicate_SetReleased
     compile_predicate_StatIsDash

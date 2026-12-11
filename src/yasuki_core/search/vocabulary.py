@@ -3,6 +3,9 @@ from dataclasses import dataclass
 
 ALL_CLANS_MARKER = "All Clans"
 PROXY_FORMAT = "Not Legal (Proxy)"
+# The rarities that rank one another, scarcest last. Fixed, Promo and Premium say how a card was
+# distributed, so they have no place on it.
+RARITY_LADDER = ("Common", "Uncommon", "Rare")
 
 # Clans L5R renamed over its history, and short names a search may use. A filter on any name in a
 # group matches the whole group, and the first name is the one the deck-builder dropdown shows.
@@ -32,6 +35,8 @@ class Vocabulary:
         Clan, or any name in its alias group, to the lowercased names of the whole group.
     keywords : frozenset of str
         Every keyword a card carries.
+    rarities : mapping of str to str
+        Rarity, or a first letter only one rarity starts with, to its database spelling.
     sets : mapping of str to tuple of str
         Set name or code to the names of the sets it names, earliest release first. Several sets
         share a code.
@@ -47,6 +52,7 @@ class Vocabulary:
     decks: Mapping[str, str]
     clans: Mapping[str, tuple[str, ...]]
     keywords: frozenset[str]
+    rarities: Mapping[str, str]
     sets: Mapping[str, tuple[str, ...]]
     dated_sets: frozenset[str]
     formats: Mapping[str, tuple[str, ...]]
@@ -68,3 +74,20 @@ def clan_groups(clans: Iterable[str]) -> dict[str, tuple[str, ...]]:
         if any(name in groups for name in names):
             groups.update(dict.fromkeys(names, names))
     return groups
+
+
+def rarity_names(rarities: Iterable[str]) -> dict[str, str]:
+    """
+    Map every rarity, and every first letter only one rarity starts with, to the rarity.
+
+    Parameters
+    ----------
+    rarities : iterable of str
+        The rarities printings carry, as the database spells them.
+    """
+    names = {rarity.lower(): rarity for rarity in rarities}
+    by_letter: dict[str, list[str]] = {}
+    for rarity in names.values():
+        by_letter.setdefault(rarity[0].lower(), []).append(rarity)
+    shorthands = {letter: found[0] for letter, found in by_letter.items() if len(found) == 1}
+    return shorthands | names

@@ -34,6 +34,12 @@ name: `format:ivory`, `format:"Ivory Edition"` and
 `format:"A Brother's Destiny (Ivory Edition)"` find the same cards. `format:"A Brother's Destiny"`
 names both the Ivory Edition and Twenty Festivals formats and matches either.
 
+`rarity:` takes a rarity's full name, or its first letter when no other rarity shares it:
+`r:c` is `r:common`, while `r:p` is ambiguous between Promo and Premium. A card matches when any
+printing has the rarity. Common, Uncommon and Rare form a ladder that the numeric operators
+compare along, so `r>=uncommon` finds Uncommon and Rare printings. Fixed, Promo and Premium are
+not on it.
+
 ## Numeric fields
 
 `force` (`f`), `chi`, `focus`, `gold` (cost), `ph` (personal honor),

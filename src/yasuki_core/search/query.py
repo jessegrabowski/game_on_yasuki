@@ -4,7 +4,7 @@ from typing import Literal
 
 from yasuki_core.search.vocabulary import PROXY_FORMAT
 
-TextField = Literal["bare", "name", "rules_text", "artist", "flavor", "story", "rarity"]
+TextField = Literal["bare", "name", "rules_text", "artist", "flavor", "story"]
 Flag = Literal["unique", "banned", "flip", "errata"]
 Stat = Literal[
     "gold_cost",
@@ -98,6 +98,13 @@ class DeckIs:
 
 
 @dataclass(frozen=True)
+class RarityIs:
+    """Has a printing at one of ``rarities``, spelled as the database spells them."""
+
+    rarities: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class StatRange:
     """Either face prints ``stat`` within the closed range; a None bound is open."""
 
@@ -165,6 +172,7 @@ Predicate = (
     | TypeIs
     | ClanIs
     | DeckIs
+    | RarityIs
     | StatRange
     | StatIsDash
     | InSet

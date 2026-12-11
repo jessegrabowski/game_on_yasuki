@@ -18,6 +18,7 @@ from yasuki_core.search.query import (
     Not,
     Nothing,
     Or,
+    RarityIs,
     ReleaseYear,
     SearchQuery,
     SetReleased,
@@ -32,7 +33,7 @@ from yasuki_core.search.query import (
     negate,
     pinned_format,
 )
-from yasuki_core.search.vocabulary import Vocabulary
+from yasuki_core.search.vocabulary import RARITY_LADDER, Vocabulary
 
 FIELD_ALIASES = {
     "o": "text",
@@ -73,7 +74,6 @@ TEXT_FIELDS: dict[str, TextField] = {
     "artist": "artist",
     "flavor": "flavor",
     "story": "story",
-    "rarity": "rarity",
 }
 STATS: frozenset[Stat] = frozenset(get_args(Stat))
 FLAGS: frozenset[Flag] = frozenset(get_args(Flag))
@@ -335,6 +335,8 @@ class _Parser:
             return self._lower_set(operator, value)
         if canonical == "format":
             return self._lower_format(operator, value)
+        if canonical == "rarity":
+            return self._lower_rarity(operator, value)
         if canonical not in TEXT_FIELDS and canonical not in NAMED_FIELDS:
             return self._problem(f'no field is named "{field}"')
         if operator not in (":", "="):
@@ -420,6 +422,23 @@ class _Parser:
         if not dated:
             return self._problem(f'format "{value}" has no place on the arc timeline')
         return FormatTimeline(operator, dated[0])
+
+    def _lower_rarity(self, operator: str, value: str):
+        rarity = self.vocabulary.rarities.get(value.lower())
+        if rarity is None:
+            return self._problem(f'no rarity is named "{value}"')
+        if operator in (":", "="):
+            return RarityIs((rarity,))
+        if rarity not in RARITY_LADDER:
+            return self._problem(f"{rarity} is not on the {', '.join(RARITY_LADDER)} ladder")
+        rank = RARITY_LADDER.index(rarity)
+        ranks = {
+            ">": slice(rank + 1, None),
+            ">=": slice(rank, None),
+            "<": slice(None, rank),
+            "<=": slice(None, rank + 1),
+        }
+        return RarityIs(RARITY_LADDER[ranks[operator]])
 
     def _problem(self, message: str) -> None:
         self.problems.append(message)

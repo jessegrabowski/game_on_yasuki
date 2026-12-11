@@ -849,5 +849,36 @@
     "references": [
       "format:\"Not Legal (Proxy)\" include:all"
     ]
+  },
+  {
+    "query": "r:c",
+    "relation": "equals",
+    "references": [
+      "r:common"
+    ]
+  },
+  {
+    "query": "r>=uncommon",
+    "relation": "union",
+    "references": [
+      "r:uncommon",
+      "r:rare"
+    ]
+  },
+  {
+    "query": "r<rare",
+    "relation": "union",
+    "references": [
+      "r:common",
+      "r:uncommon"
+    ]
+  },
+  {
+    "query": "r:zzz",
+    "relation": "empty"
+  },
+  {
+    "query": "r>promo",
+    "relation": "empty"
   }
 ]

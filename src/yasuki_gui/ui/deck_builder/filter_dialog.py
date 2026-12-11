@@ -17,10 +17,10 @@ from yasuki_core.database import (
 )
 from yasuki_core.search.query import (
     ClanIs,
-    Contains,
     DeckIs,
     InFormat,
     InSet,
+    RarityIs,
     SearchQuery,
     StatRange,
     TypeIs,
@@ -92,7 +92,7 @@ class FilterOptions:
             any_of(*(DeckIs(deck) for deck in filters.get("decks", ()))),
             any_of(*(TypeIs(card_type) for card_type in filters.get("types", ()))),
             any_of(*(ClanIs(clans[clan.lower()]) for clan in filters.get("clans", ()))),
-            any_of(*(Contains("rarity", rarity) for rarity in filters.get("rarities", ()))),
+            RarityIs(tuple(filters["rarities"])) if filters.get("rarities") else None,
             *(StatRange(name, *bounds) for name, bounds in filters.items() if name in STATS),
         )
         return SearchQuery(

@@ -14,19 +14,21 @@ from yasuki_core.search.query import (
     Not,
     Nothing,
     Or,
+    RarityIs,
     ReleaseYear,
     SetReleased,
     StatIsDash,
     StatRange,
     TypeIs,
 )
-from yasuki_core.search.vocabulary import Vocabulary, clan_groups
+from yasuki_core.search.vocabulary import Vocabulary, clan_groups, rarity_names
 
 VOCABULARY = Vocabulary(
     card_types={"personality": "Personality", "holding": "Holding"},
     decks={"fate": "Fate", "dynasty": "Dynasty"},
     clans=clan_groups(["Crane", "Lion", "Naga"]),
     keywords=frozenset({"cavalry", "shugenja", "emerald champion", "battle maiden"}),
+    rarities=rarity_names(["Common", "Uncommon", "Rare", "Fixed", "Promo", "Premium"]),
     sets={
         "imperial edition": ("Imperial Edition",),
         "ie": ("Imperial Edition",),
@@ -150,6 +152,13 @@ def test_numeric_terms_become_closed_ranges(text, predicate):
         ("s:promo", InSet(("Promo - Imperial", "Promo - Jade", "Promo - Undated"))),
         ("s>promo", SetReleased(">", "Promo - Imperial")),
         ("format:legacy", InFormat(("Legacy",))),
+        ("r:common", RarityIs(("Common",))),
+        ("r:U", RarityIs(("Uncommon",))),
+        ("r>=uncommon", RarityIs(("Uncommon", "Rare"))),
+        ("r>common", RarityIs(("Uncommon", "Rare"))),
+        ("r<rare", RarityIs(("Common", "Uncommon"))),
+        ("r<=c", RarityIs(("Common",))),
+        ("r>rare", RarityIs(())),
         ('format:"A Brother\'s Destiny"', InFormat(("Ivory Edition", "Twenty Festivals"))),
         ('format>="A Brother\'s Destiny"', FormatTimeline(">=", "Ivory Edition")),
     ],
@@ -169,6 +178,9 @@ def test_terms_resolve_against_the_vocabulary(text, predicate):
         ('s>"promo - undated"', 'set "promo - undated" has no release date to compare against'),
         ("all:cards", 'no field is named "all"'),
         ("format:xyz", 'no format is named "xyz"'),
+        ("r:p", 'no rarity is named "p"'),
+        ("r:mythic", 'no rarity is named "mythic"'),
+        ("r>=promo", "Promo is not on the Common, Uncommon, Rare ladder"),
         ("format>legacy", 'format "legacy" has no place on the arc timeline'),
         ("foo:bar", 'no field is named "foo"'),
         ("force>abc", 'force needs a number, not "abc"'),
