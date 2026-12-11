@@ -14,7 +14,7 @@
 /* Left: the art and its cycle/flip controls. */
 .card-art {
   position: sticky;
-  top: 20px;
+  top: calc(var(--ribbon-height) + 20px);
 }
 .art-figure {
   margin: 0;
