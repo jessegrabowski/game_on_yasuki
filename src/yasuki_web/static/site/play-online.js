@@ -18,12 +18,20 @@ import {
   layoutAttachments,
   setBackArt,
   backArtBySide,
+  setCardSize,
 } from './board.js';
 import { openDeckDialog } from './deck-dialog.js';
 import { openPlayersDialog } from './players-dialog.js';
 import { openTokenSearch } from './token-search.js';
 import { predictSnapshot } from './optimistic.js';
 import { buildAvatarElement } from './avatar.js';
+import {
+  CARD_WIDTH,
+  PREVIEW_WIDTH,
+  previewWidthMax,
+  loadPlaySettings,
+  savePlaySettings,
+} from './play-settings.js';
 
 // What the room tells a member when the server closes their socket with a code from websocket.py.
 const CLOSE_MESSAGES = {
@@ -282,10 +290,12 @@ export function init() {
     .catch(() => {});
 
   // Load the generic per-side card backs so face-down cards render a real back, not a flat gradient.
+  let cardBacks = {};
   async function loadCardBacks(base) {
     try {
       const { backs } = await (await fetch('/api/card-backs')).json();
-      setBackArt(backArtBySide(backs, base));
+      cardBacks = backArtBySide(backs, base);
+      setBackArt(cardBacks);
     } catch (_) {
       // Leave the gradient fallback in place when the backs can't be fetched.
     }
@@ -666,16 +676,112 @@ export function init() {
     });
   }
 
-  if (roomBody && railToggle) {
+  const setRailCollapsed = (collapsed) => {
+    railCollapsed = collapsed;
+    roomBody?.classList.toggle('rail-collapsed', collapsed);
+    if (!railToggle) return;
+    const label = collapsed ? 'Show the side panel' : 'Hide the side panel';
+    railToggle.ariaExpanded = String(!collapsed);
+    railToggle.ariaLabel = label;
+    railToggle.title = label;
+  };
+  if (railToggle) {
     // The tab sits on the resizer: keep a press on it from starting a drag.
     railToggle.addEventListener('pointerdown', (e) => e.stopPropagation());
-    railToggle.addEventListener('click', () => {
-      railCollapsed = !railCollapsed;
-      roomBody.classList.toggle('rail-collapsed', railCollapsed);
-      const label = railCollapsed ? 'Show the side panel' : 'Hide the side panel';
-      railToggle.ariaExpanded = String(!railCollapsed);
-      railToggle.ariaLabel = label;
-      railToggle.title = label;
+    railToggle.addEventListener('click', () => setRailCollapsed(!railCollapsed));
+  }
+
+  const settings = loadPlaySettings();
+  const applyCardSize = () => {
+    if (!boardStage) return;
+    setCardSize(boardStage, settings.cardWidth);
+    if (lastSnapshot) renderSnapshot(lastSnapshot);
+  };
+  const applyPreviewSize = () => {
+    roomView?.style.setProperty('--preview-w', `${settings.previewWidth}px`);
+  };
+  applyCardSize();
+  applyPreviewSize();
+  setRailCollapsed(settings.startRailCollapsed);
+
+  const settingsButton = document.getElementById('settingsButton');
+  const settingsPanel = document.getElementById('settingsPanel');
+
+  // While the preview size slider has focus, a preview floats beside the panel at the chosen size,
+  // showing a card in play or in hand, else the dynasty back.
+  let sizePreview = null;
+  const showSizePreview = () => {
+    const face = boardStage?.querySelector?.('.board-card img, .hand-strip img')?.src;
+    const src = face ?? cardBacks.DYNASTY;
+    if (!src || !settingsPanel) return;
+    if (!sizePreview) {
+      sizePreview = document.createElement('img');
+      sizePreview.className = 'card-view settings-preview';
+      sizePreview.alt = '';
+      settingsPanel.parentNode?.appendChild(sizePreview);
+    }
+    sizePreview.src = src;
+  };
+  const hideSizePreview = () => {
+    sizePreview?.remove();
+    sizePreview = null;
+  };
+
+  const bindSlider = (prefix, range, key, apply) => {
+    const input = document.getElementById(`${prefix}Input`);
+    if (!input) return null;
+    input.min = String(range.min);
+    input.max = String(range.max);
+    input.value = String(settings[key]);
+    document.getElementById(`${prefix}Min`).textContent = `${range.min}px`;
+    document.getElementById(`${prefix}Max`).textContent = `${range.max}px`;
+    input.addEventListener('input', () => {
+      settings[key] = Number(input.value);
+      apply();
+      savePlaySettings(settings);
+    });
+    return input;
+  };
+  bindSlider('cardSize', CARD_WIDTH, 'cardWidth', applyCardSize);
+  const previewSizeInput = bindSlider('previewSize', PREVIEW_WIDTH, 'previewWidth', () => {
+    applyPreviewSize();
+    showSizePreview();
+  });
+  previewSizeInput?.addEventListener('blur', hideSizePreview);
+  // Stop the preview slider at the widest preview this window can show. The saved width is kept, so
+  // a taller window gives the larger preview back.
+  const fitPreviewSlider = () => {
+    if (!previewSizeInput) return;
+    const max = previewWidthMax(globalThis.innerHeight);
+    previewSizeInput.max = String(max);
+    previewSizeInput.value = String(Math.min(settings.previewWidth, max));
+    document.getElementById('previewSizeMax').textContent = `${max}px`;
+  };
+  fitPreviewSlider();
+  globalThis.addEventListener?.('resize', fitPreviewSlider);
+
+  const startRailCollapsedInput = document.getElementById('startRailCollapsedInput');
+  if (startRailCollapsedInput) {
+    startRailCollapsedInput.checked = settings.startRailCollapsed;
+    startRailCollapsedInput.addEventListener('change', () => {
+      settings.startRailCollapsed = startRailCollapsedInput.checked;
+      savePlaySettings(settings);
+    });
+  }
+
+  if (settingsButton && settingsPanel) {
+    const setSettingsOpen = (open) => {
+      settingsPanel.hidden = !open;
+      settingsButton.ariaExpanded = String(open);
+      if (!open) hideSizePreview();
+    };
+    settingsButton.addEventListener('click', () => setSettingsOpen(settingsPanel.hidden));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !settingsPanel.hidden) setSettingsOpen(false);
+    });
+    document.addEventListener('pointerdown', (e) => {
+      if (settingsPanel.hidden || e.target?.closest?.('#settingsPanel, #settingsButton')) return;
+      setSettingsOpen(false);
     });
   }
 

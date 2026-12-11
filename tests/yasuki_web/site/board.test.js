@@ -8,6 +8,7 @@ import {
   renderHand,
   renderPanel,
   dragPosition,
+  setCardSize,
   dragVisualPosition,
   grabOffset,
   handDropIndex,
@@ -769,6 +770,17 @@ describe('dragPosition', () => {
     assert.deepEqual(dragPosition(0, 0, board, { x: 50, y: 50 }), { x: 0, y: 0 });
     // 500 - 81 wide, 400 - 115 tall — a full card stays on the board.
     assert.deepEqual(dragPosition(9999, 9999, board, { x: 0, y: 0 }), { x: 419, y: 285 });
+  });
+
+  it('clamps to the card size the setting chose, and draws cards at that size', () => {
+    const stage = document.createElement('div');
+    setCardSize(stage, 100);
+    try {
+      assert.equal(stage.style.getPropertyValue('--card-h'), '142px');
+      assert.deepEqual(dragPosition(9999, 9999, board, { x: 0, y: 0 }), { x: 400, y: 258 });
+    } finally {
+      setCardSize(stage, 81);
+    }
   });
 });
 

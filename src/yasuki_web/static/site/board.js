@@ -738,8 +738,8 @@ function cardMenuItems(
       label: 'Detac&h',
       onClick: (e, send) => {
         const onProvince = !el.dataset.attachParent;
-        const left = (parseFloat(el.style.left) || 0) + (onProvince ? 0 : CARD_W);
-        const top = (parseFloat(el.style.top) || 0) - (onProvince ? CARD_H : 0);
+        const left = (parseFloat(el.style.left) || 0) + (onProvince ? 0 : cardSize.w);
+        const top = (parseFloat(el.style.top) || 0) - (onProvince ? cardSize.h : 0);
         const canon = toCanon(left, top);
         send(moveIntent(id, canon.x, canon.y));
         send(detachIntent(id));
@@ -821,9 +821,18 @@ function provinceMenuItems(owner, idx, viewer) {
   ];
 }
 
-// Card footprint, matching --card-w/--card-h in play.css.
-const CARD_W = 81;
-const CARD_H = 115;
+// The card footprint the board geometry uses. setCardSize keeps it and the --card-w/--card-h CSS
+// variables that draw cards in step.
+const CARD_ASPECT = 115 / 81;
+const cardSize = { w: 81, h: 115 };
+
+export function setCardSize(stage, width) {
+  cardSize.w = width;
+  cardSize.h = Math.round(width * CARD_ASPECT);
+  stage.style.setProperty('--card-w', `${cardSize.w}px`);
+  stage.style.setProperty('--card-h', `${cardSize.h}px`);
+}
+
 const DRAG_SEND_MS = 40;
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -835,14 +844,14 @@ const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 // address the unrotated box). Upright cards are unaffected, since their rect equals their box.
 export function grabOffset(rect, clientX, clientY) {
   return {
-    x: clientX - (rect.left + rect.width / 2 - CARD_W / 2),
-    y: clientY - (rect.top + rect.height / 2 - CARD_H / 2),
+    x: clientX - (rect.left + rect.width / 2 - cardSize.w / 2),
+    y: clientY - (rect.top + rect.height / 2 - cardSize.h / 2),
   };
 }
 
 // Top-left position for a card being dragged, in battlefield-local coordinates, clamped so the card
 // stays fully on the board. `grab` is the pointer's offset within the card at grab time.
-export function dragPosition(clientX, clientY, boardRect, grab, card = { w: CARD_W, h: CARD_H }) {
+export function dragPosition(clientX, clientY, boardRect, grab, card = cardSize) {
   return {
     x: Math.round(clamp(clientX - boardRect.left - grab.x, 0, boardRect.width - card.w)),
     y: Math.round(clamp(clientY - boardRect.top - grab.y, 0, boardRect.height - card.h)),
@@ -855,7 +864,7 @@ export function dragPosition(clientX, clientY, boardRect, grab, card = { w: CARD
 // card released on the board never rests partly under the hand.
 export function dragVisualPosition(clientX, clientY, boardRect, grab) {
   return {
-    x: Math.round(clamp(clientX - boardRect.left - grab.x, 0, boardRect.width - CARD_W)),
+    x: Math.round(clamp(clientX - boardRect.left - grab.x, 0, boardRect.width - cardSize.w)),
     y: Math.round(Math.max(0, clientY - boardRect.top - grab.y)),
   };
 }
@@ -868,12 +877,12 @@ export function dragVisualPosition(clientX, clientY, boardRect, grab) {
 export function canonicalToView(x, y, viewerIsP1, boardW, boardH) {
   const fx = viewerIsP1 ? x : 1 - x;
   const fy = viewerIsP1 ? y : 1 - y;
-  return { x: Math.round(fx * boardW - CARD_W / 2), y: Math.round(fy * boardH - CARD_H / 2) };
+  return { x: Math.round(fx * boardW - cardSize.w / 2), y: Math.round(fy * boardH - cardSize.h / 2) };
 }
 
 export function viewToCanonical(left, top, viewerIsP1, boardW, boardH) {
-  const fx = (left + CARD_W / 2) / boardW;
-  const fy = (top + CARD_H / 2) / boardH;
+  const fx = (left + cardSize.w / 2) / boardW;
+  const fy = (top + cardSize.h / 2) / boardH;
   return { x: viewerIsP1 ? fx : 1 - fx, y: viewerIsP1 ? fy : 1 - fy };
 }
 
@@ -887,7 +896,7 @@ const rectBetween = (sx, sy, cx, cy) => ({
 
 // Does a card footprint at (x, y) overlap the rectangle `r`?
 const cardInRect = (r, x, y) =>
-  x < r.x + r.w && x + CARD_W > r.x && y < r.y + r.h && y + CARD_H > r.y;
+  x < r.x + r.w && x + cardSize.w > r.x && y < r.y + r.h && y + cardSize.h > r.y;
 
 // Horizontal step between an owner's fanned-out loose battlefield cards, and the vertical gap a
 // deck-anchored card leaves between itself and its deck, both in pixels.
@@ -911,7 +920,7 @@ export function deckAnchor(tableau, battlefield, above, side) {
   const deckY = d.top - b.top;
   return {
     x: d.left - b.left,
-    y: above ? deckY - CARD_H - PREGAME_DECK_GAP : deckY + CARD_H + PREGAME_DECK_GAP,
+    y: above ? deckY - cardSize.h - PREGAME_DECK_GAP : deckY + cardSize.h + PREGAME_DECK_GAP,
   };
 }
 
@@ -926,8 +935,8 @@ export function pregameAnchor(tableau, battlefield, above) {
   const b = battlefield.getBoundingClientRect();
   const discardY = d.top - b.top;
   return {
-    x: d.left - b.left + CARD_W,
-    y: above ? discardY - CARD_H - PREGAME_DECK_GAP : discardY + CARD_H + PREGAME_DECK_GAP,
+    x: d.left - b.left + cardSize.w,
+    y: above ? discardY - cardSize.h - PREGAME_DECK_GAP : discardY + cardSize.h + PREGAME_DECK_GAP,
   };
 }
 
@@ -1614,8 +1623,8 @@ export function initBoardInteractions(root, boardEl, send, { onSearchDiscard, on
   const nextPlayPosition = () => {
     const rect = battleRect();
     const fan = (handPlays++ % HAND_PLAY_FAN_SLOTS) * PREGAME_FAN;
-    const x = clamp(Math.round((rect.width - CARD_W) / 2) + fan, 0, rect.width - CARD_W);
-    const y = Math.round(rect.height * HAND_PLAY_ROW - CARD_H / 2);
+    const x = clamp(Math.round((rect.width - cardSize.w) / 2) + fan, 0, rect.width - cardSize.w);
+    const y = Math.round(rect.height * HAND_PLAY_ROW - cardSize.h / 2);
     const canon = toCanon(x, y);
     return [canon.x, canon.y];
   };
@@ -1640,8 +1649,8 @@ export function initBoardInteractions(root, boardEl, send, { onSearchDiscard, on
   };
   // A group-drag member's clamped position after shifting its origin by the pointer delta.
   const memberPos = (member, dx, dy, rect) => ({
-    x: clamp(Math.round(member.originX + dx), 0, rect.width - CARD_W),
-    y: clamp(Math.round(member.originY + dy), 0, rect.height - CARD_H),
+    x: clamp(Math.round(member.originX + dx), 0, rect.width - cardSize.w),
+    y: clamp(Math.round(member.originY + dy), 0, rect.height - cardSize.h),
   });
 
   // The battlefield cards glued (transitively) behind `rootId`, walked via their data-attach-parent
