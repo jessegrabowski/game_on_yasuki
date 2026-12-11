@@ -1,4 +1,4 @@
-// The search dialog for a deck or a discard pile: the cards top-first, filterable by card title, with
+// The search dialog for a deck or a discard pile: the cards top-first, filterable by card search, with
 // a small preview of the selected one and buttons to take it. A deck (private) offers Pull to the
 // battlefield, Discard, or Bottom, and a footer that can shuffle on close to re-randomize the order
 // the search exposed. A discard (public, either player may search it) offers only Pull — and only
@@ -16,15 +16,57 @@ import {
   shuffleIntent,
   UNPLACED_POSITION,
 } from './board.js';
+import { matches } from './search-eval.js';
 
 const SIDE_LABELS = { FATE: 'Fate', DYNASTY: 'Dynasty' };
+const SEARCH_DEBOUNCE_MS = 200;
+const UNAVAILABLE = {
+  predicate: { type: 'Nothing' },
+  problems: ['Search is unavailable right now'],
+  records: new Map(),
+};
 
-const matchesTitle = (card, query) => (card.name ?? '').toLowerCase().includes(query);
+const getJson = async (url) => {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${url} answered ${response.status}`);
+  return response.json();
+};
+
+// The server parses a query into a predicate tree and serves each card's search record; the dialog
+// evaluates the one against the other for the cards it holds.
+const serverSearch = {
+  parse: (text) => getJson(`/api/search/parse?q=${encodeURIComponent(text)}`),
+  records: async (cardIds) => {
+    const params = new URLSearchParams(cardIds.map((cardId) => ['card_id', cardId]));
+    return (await getJson(`/api/search/records?${params}`)).records;
+  },
+};
+
+// A card passes when its record satisfies the predicate. One without a record passes only a query
+// that places no condition.
+const passes = (filter, card) => {
+  const record = filter.records.get(card.card_id);
+  return record ? matches(filter.predicate, record) : filter.predicate == null;
+};
+
+// A predicate this client cannot evaluate, such as a type added on the server since the page
+// loaded, would throw on every render, so it is caught once here and shown as unavailable.
+function evaluable(filter, cards) {
+  try {
+    cards.forEach((card) => passes(filter, card));
+    return filter;
+  } catch (error) {
+    console.error('deck search cannot evaluate the query', error);
+    return UNAVAILABLE;
+  }
+}
 
 // Open the dialog over the page. `cards` is top-first; `limit` caps the list to the top N (null =
 // whole pile). `kind` is 'deck' (default) or 'discard', which trims to Pull-only with no shuffle.
 // `canPull` gates the Pull button — false for an opponent's discard. `send` receives a room-less
-// client message. Returns { el, close }. Closes on the overlay, the × or footer buttons, or Escape.
+// client message. `search` parses a query and fetches search records, and defaults to the server's
+// (it's injectable for tests). Returns { el, close }. Closes on the overlay, the × or footer buttons,
+// or Escape.
 export function openDeckDialog({
   deck,
   cards,
@@ -34,6 +76,7 @@ export function openDeckDialog({
   onClose,
   kind = 'deck',
   canPull = true,
+  search = serverSearch,
 }) {
   const isDiscard = kind === 'discard';
   // Reordering writes to the pile, so it's offered only on one's own — always for a deck (its search
@@ -44,6 +87,15 @@ export function openDeckDialog({
   // The working list, capped to the chosen limit and kept top-first; a pulled card is spliced out.
   let pool = (cards ?? []).slice(0, limit ?? (cards ?? []).length);
   let query = '';
+  // The applied search: its predicate, its problems, and the records it is evaluated on. Null shows
+  // the whole pool. It lags `query` while a search is in flight, and dealing waits for it, since the
+  // list on screen is then not the list the box describes.
+  let filter = null;
+  let appliedQuery = '';
+  const pending = () => query !== appliedQuery;
+  let latestSearch = 0;
+  let debounce;
+  let recordsRequest = null;
   let selectedId = pool[0]?.id ?? null;
 
   const overlay = node('div', 'deck-dialog-overlay');
@@ -53,6 +105,7 @@ export function openDeckDialog({
   const close = () => {
     if (closed) return;
     closed = true;
+    clearTimeout(debounce);
     document.removeEventListener?.('keydown', onKey);
     overlay.remove();
     onClose?.();
@@ -71,11 +124,51 @@ export function openDeckDialog({
 
   const filterInput = node('input', 'deck-dialog-filter');
   filterInput.type = 'text';
-  filterInput.placeholder = 'Filter by title…';
+  filterInput.placeholder = 'Search, e.g. doji or t:personality force>2';
   filterInput.addEventListener('input', () => {
-    query = filterInput.value.trim().toLowerCase();
-    renderList();
+    const wasEmpty = !query;
+    query = filterInput.value.trim();
+    clearTimeout(debounce);
+    if (query) {
+      debounce = setTimeout(() => applySearch(query), SEARCH_DEBOUNCE_MS);
+    } else {
+      latestSearch += 1; // an emptied box outranks any search still in flight
+      filter = null;
+      appliedQuery = '';
+    }
+    // The rows change only when the box empties or reordering stops at its first keystroke.
+    if (wasEmpty || !query) renderList();
+    else renderPending();
   });
+
+  // The pool only shrinks, so the records of the cards it opened with cover every later search. A
+  // failed request is dropped so the next search retries it. A hidden card carries no card_id.
+  const poolCardIds = () =>
+    [...new Set(pool.map((card) => card.card_id).filter((cardId) => cardId != null))];
+  const poolRecords = () => {
+    recordsRequest ??= search
+      .records(poolCardIds())
+      .then((records) => new Map(records.map((record) => [record.card_id, record])))
+      .catch((error) => {
+        recordsRequest = null;
+        throw error;
+      });
+    return recordsRequest;
+  };
+
+  async function applySearch(text) {
+    const seq = ++latestSearch;
+    const next = await Promise.all([search.parse(text), poolRecords()])
+      .then(([parsed, records]) => ({ ...parsed, records }))
+      .catch((error) => {
+        console.error('deck search failed', error);
+        return UNAVAILABLE;
+      });
+    if (seq !== latestSearch || closed) return; // a newer search, or an emptied box, owns the list
+    filter = evaluable(next, pool);
+    appliedQuery = text;
+    renderList();
+  }
 
   const list = node('ul', 'deck-dialog-list');
   const previewImg = node('img', 'deck-dialog-preview-img');
@@ -125,7 +218,7 @@ export function openDeckDialog({
     if (e.target === overlay) close();
   });
 
-  const visible = () => (query ? pool.filter((card) => matchesTitle(card, query)) : pool);
+  const visible = () => (filter ? pool.filter((card) => passes(filter, card)) : pool);
 
   // Drag-to-reorder the pile, offered only on the full (unfiltered) list of one's own pile. The
   // dragged row follows the pointer slot-by-slot; on release the new top-first index is sent and the
@@ -173,7 +266,11 @@ export function openDeckDialog({
   function renderList() {
     const cards = visible();
     if (!cards.some((card) => card.id === selectedId)) selectedId = cards[0]?.id ?? null;
+    const problems = filter?.problems?.length
+      ? [node('li', 'deck-dialog-problems', filter.problems.join('. '))]
+      : [];
     list.replaceChildren(
+      ...problems,
       ...cards.map((card) => {
         const li = node('li', 'deck-dialog-name', card.name ?? '');
         li.dataset.cardId = card.id;
@@ -201,7 +298,13 @@ export function openDeckDialog({
       previewImg.removeAttribute('src');
     }
     previewImg.classList.toggle('is-empty', !selectedCard?.img);
-    for (const { btn, enabled } of dealButtons) btn.disabled = !enabled || !selectedCard;
+    renderPending();
+  }
+
+  function renderPending() {
+    const hasSelection = pool.some((card) => card.id === selectedId);
+    list.classList.toggle('is-pending', pending());
+    for (const { btn, enabled } of dealButtons) btn.disabled = !enabled || !hasSelection || pending();
   }
 
   function deal(makeIntent) {

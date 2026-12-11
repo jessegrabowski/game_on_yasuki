@@ -1354,7 +1354,12 @@
   user-select: none;
 }
 
-.token-search-problems {
+.deck-dialog-list.is-pending {
+  opacity: 0.6;
+}
+
+.token-search-problems,
+.deck-dialog-problems {
   padding: 0.25rem 0.4rem;
   color: var(--r-ink-dim);
 }

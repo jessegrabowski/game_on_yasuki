@@ -18,9 +18,10 @@ from yasuki_core.database import (
     query_types_by_deck,
     get_card_backs,
     load_search_vocabulary,
+    query_search_records,
 )
 from yasuki_core.search.parse import field_query, parse_query
-from yasuki_core.search.query import SearchQuery, combine
+from yasuki_core.search.query import SearchQuery, combine, predicate_json
 from yasuki_core.search.vocabulary import Vocabulary
 from yasuki_core.card_art import back_era_for_set, classify, load_art_layout
 from yasuki_core.card_diff import unified_diff
@@ -110,6 +111,49 @@ async def list_cards(
     except Exception as e:
         logger.error(f"Error listing cards: {e}")
         raise HTTPException(status_code=500, detail="Failed to retrieve cards")
+
+
+@router.get("/search/parse")
+@limiter.limit(_READ_RATE_LIMIT)
+async def parse_search(
+    request: Request,
+    q: Annotated[str, Query(max_length=500, description="Search query to parse")] = "",
+):
+    """
+    Parse a search query for a client that evaluates it against cards it already holds.
+
+    Returns the query's predicate as :func:`~yasuki_core.search.query.predicate_json` encodes it,
+    null when the query places no condition, and the ``problems`` that make it invalid. An invalid
+    query's predicate matches nothing. The whole-query settings, ``include:`` and the active format,
+    are left out, since they choose which cards a database search shows.
+    """
+    try:
+        query = parse_query(q, await to_thread(load_search_vocabulary))
+        return {"predicate": predicate_json(query.predicate), "problems": list(query.problems)}
+    except Exception as e:
+        logger.error(f"Error parsing search: {e}")
+        raise HTTPException(status_code=500, detail="Failed to parse search")
+
+
+@router.get("/search/records")
+@limiter.limit(_READ_RATE_LIMIT)
+async def search_records(
+    request: Request,
+    card_id: Annotated[list[str], Query(description="Card ids to fetch (repeatable)")] = [],
+):
+    """
+    Fetch the search record of each card, which a parsed predicate is evaluated against.
+
+    Records are those :func:`~yasuki_core.database.query_search_records` builds. An id with no card
+    is absent.
+    """
+    if len(card_id) > 200:
+        raise HTTPException(status_code=400, detail="Too many card ids (max 200)")
+    try:
+        return {"records": await to_thread(query_search_records, card_id)}
+    except Exception as e:
+        logger.error(f"Error fetching search records: {e}")
+        raise HTTPException(status_code=500, detail="Failed to retrieve search records")
 
 
 @router.get("/cards/lookup")

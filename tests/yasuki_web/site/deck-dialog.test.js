@@ -15,12 +15,26 @@ function deckContents() {
   return {
     deck: { owner: 'P1', side: 'FATE' },
     cards: [
-      { id: 't3', name: 'Top Card', img: 'sets/x/t3.jpg', side: 'FATE', hidden: false },
-      { id: 'm2', name: 'Mid Card', img: 'sets/x/m2.jpg', side: 'FATE', hidden: false },
-      { id: 'b1', name: 'Bottom Card', img: 'sets/x/b1.jpg', side: 'FATE', hidden: false },
+      { id: 't3', card_id: 'top', name: 'Top Card', img: 'sets/x/t3.jpg', side: 'FATE', hidden: false },
+      { id: 'm2', card_id: 'mid', name: 'Mid Card', img: 'sets/x/m2.jpg', side: 'FATE', hidden: false },
+      { id: 'b1', card_id: 'bottom', name: 'Bottom Card', img: 'sets/x/b1.jpg', side: 'FATE', hidden: false },
     ],
   };
 }
+
+// A search whose parse reads the query as a minimum Force, the way the server would encode force>=N,
+// over records giving each fixture card its own Force. Everything else in a record is empty.
+const FORCE = { top: 1, mid: 2, bottom: 3 };
+const forceSearch = (calls = []) => ({
+  parse: async (text) => {
+    calls.push(text);
+    if (text === 'bad') return { predicate: { type: 'Nothing' }, problems: ['no field is named "bad"'] };
+    return { predicate: { type: 'StatRange', stat: 'force', low: Number(text), high: null }, problems: [] };
+  },
+  records: async (cardIds) =>
+    cardIds.map((cardId) => ({ card_id: cardId, stats: { force: FORCE[cardId] }, back_stats: null })),
+});
+const settle = () => new Promise((resolve) => setImmediate(resolve));
 
 const open = (overrides = {}) => {
   const sent = [];
@@ -30,6 +44,7 @@ const open = (overrides = {}) => {
     cards: payload.cards,
     imgBase: '/images',
     send: (frame) => sent.push(frame),
+    search: forceSearch(),
     ...overrides,
   });
   return { handle, sent };
@@ -52,12 +67,139 @@ describe('openDeckDialog', () => {
     assert.equal(previewOf(handle.el).children[0].src, '/images/sets/x/t3.jpg');
   });
 
-  it('filters by title while preserving the underlying order', () => {
-    const { handle } = open();
+  const type = (handle, text) => {
     const filter = filterOf(handle.el);
-    filter.value = 'o'; // matches Top Card and Bottom Card, skips Mid Card
+    filter.value = text;
     filter._emit('input', {});
-    assert.deepEqual(names(handle.el), ['t3', 'b1']);
+  };
+
+  it('filters by the parsed search once typing pauses, preserving the pile order', async (t) => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const calls = [];
+    const { handle } = open({ search: forceSearch(calls) });
+
+    type(handle, '1');
+    type(handle, '2');
+    assert.deepEqual(names(handle.el), ['t3', 'm2', 'b1'], 'the list holds until a search lands');
+    t.mock.timers.tick(200);
+    await settle();
+
+    assert.deepEqual(calls, ['2'], 'only the query typing paused on is parsed');
+    assert.deepEqual(names(handle.el), ['m2', 'b1']);
+  });
+
+  it('fetches each distinct card record once, however many searches run', async (t) => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const requested = [];
+    const search = forceSearch();
+    const records = search.records;
+    search.records = (cardIds) => {
+      requested.push(cardIds);
+      return records(cardIds);
+    };
+    const copy = { id: 'm9', card_id: 'mid', name: 'Mid Card', img: 'sets/x/m2.jpg', side: 'FATE' };
+    const faceDown = { id: 'h1', side: 'FATE', hidden: true };
+    const { handle } = open({ search, cards: [...deckContents().cards, copy, faceDown] });
+
+    type(handle, '2');
+    t.mock.timers.tick(200);
+    await settle();
+    type(handle, '3');
+    t.mock.timers.tick(200);
+    await settle();
+
+    assert.deepEqual(requested, [['top', 'mid', 'bottom']]);
+    assert.deepEqual(names(handle.el), ['b1']);
+  });
+
+  it('holds dealing while a search is pending, so a click never takes a card the list hides', async (t) => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const { handle, sent } = open();
+    const pull = previewOf(handle.el).children[1];
+
+    type(handle, '3');
+    assert.equal(pull.disabled, true);
+    assert.ok(listOf(handle.el).classList.contains('is-pending'));
+    t.mock.timers.tick(200);
+    await settle();
+
+    assert.equal(pull.disabled, false);
+    pull._emit('click', {});
+    assert.equal(sent[0].intent.card_id, 'b1');
+  });
+
+  it('shows search as unavailable for a predicate the client cannot evaluate', async (t) => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    t.mock.method(console, 'error', () => {});
+    const search = forceSearch();
+    search.parse = async () => ({ predicate: { type: 'Telepathy' }, problems: [] });
+    const { handle } = open({ search });
+
+    type(handle, 'anything');
+    t.mock.timers.tick(200);
+    await settle();
+    listOf(handle.el).children[0]._emit('click', {});
+
+    assert.deepEqual(
+      listOf(handle.el).children.map((li) => li.textContent),
+      ['Search is unavailable right now'],
+    );
+  });
+
+  it('keeps the newest search when an older reply lands after it', async (t) => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    let releaseSlow;
+    const search = forceSearch();
+    const parse = search.parse;
+    search.parse = (text) =>
+      text === '1' ? new Promise((resolve) => (releaseSlow = () => resolve(parse(text)))) : parse(text);
+    const { handle } = open({ search });
+
+    type(handle, '1');
+    t.mock.timers.tick(200);
+    type(handle, '3');
+    t.mock.timers.tick(200);
+    await settle();
+    releaseSlow();
+    await settle();
+
+    assert.deepEqual(names(handle.el), ['b1']);
+  });
+
+  it('lists why a query is invalid above an empty list, and clearing the box shows every card', async (t) => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const { handle } = open();
+
+    type(handle, 'bad');
+    t.mock.timers.tick(200);
+    await settle();
+    assert.deepEqual(
+      listOf(handle.el).children.map((li) => li.textContent),
+      ['no field is named "bad"'],
+    );
+
+    type(handle, '');
+    assert.deepEqual(names(handle.el), ['t3', 'm2', 'b1']);
+  });
+
+  it('says search is unavailable when the server cannot answer, then retries the records', async (t) => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    t.mock.method(console, 'error', () => {});
+    const search = forceSearch();
+    const records = search.records;
+    let failures = 1;
+    search.records = (cardIds) => (failures-- > 0 ? Promise.reject(new Error('503')) : records(cardIds));
+    const { handle } = open({ search });
+
+    type(handle, '3');
+    t.mock.timers.tick(200);
+    await settle();
+    assert.equal(listOf(handle.el).children[0].textContent, 'Search is unavailable right now');
+
+    type(handle, '2');
+    t.mock.timers.tick(200);
+    await settle();
+    assert.deepEqual(names(handle.el), ['m2', 'b1']);
   });
 
   it('previews the card whose name is clicked', () => {
