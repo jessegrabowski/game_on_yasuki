@@ -1,4 +1,4 @@
-import { describe, it, beforeEach, mock } from 'node:test';
+import { describe, it, beforeEach, afterEach, mock } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { resetDOM } from '../deck_builder/dom-shim.js';
@@ -38,6 +38,7 @@ class FakeWebSocket {
 globalThis.fetch = mock.fn();
 globalThis.WebSocket = FakeWebSocket;
 globalThis.location = { protocol: 'http:', host: 'testserver' };
+globalThis.innerHeight = 1200;
 
 import {
   listRooms,
@@ -427,6 +428,14 @@ async function joinedRoom(overrides = {}) {
   ws.accept();
   ws.deliver({ type: 'HELLO', room: 'r1', your_seat: 'P1', players: ['Ada'] });
   return ws;
+}
+
+function fakeStorage(entries = {}) {
+  const map = new Map(Object.entries(entries));
+  return {
+    getItem: (key) => (map.has(key) ? map.get(key) : null),
+    setItem: (key, value) => map.set(key, String(value)),
+  };
 }
 
 const logText = () =>
@@ -988,6 +997,127 @@ describe('init (room client wiring)', () => {
     toggle._emit('click', {});
     assert.equal(roomBody.classList.contains('rail-collapsed'), false);
     assert.equal(toggle.ariaLabel, 'Hide the side panel');
+  });
+
+  describe('table settings', () => {
+    const originalStorage = globalThis.localStorage;
+    afterEach(() => {
+      globalThis.localStorage = originalStorage;
+    });
+
+    it('resizes cards and previews from the sliders and remembers them', async () => {
+      globalThis.localStorage = fakeStorage();
+      await joinedRoom();
+      const cardSize = document.getElementById('cardSizeInput');
+      const previewSize = document.getElementById('previewSizeInput');
+
+      cardSize.value = '100';
+      cardSize._emit('input', {});
+      previewSize.value = '520';
+      previewSize._emit('input', {});
+
+      const stage = document.getElementById('boardStage');
+      assert.equal(stage.style.getPropertyValue('--card-w'), '100px');
+      assert.equal(stage.style.getPropertyValue('--card-h'), '142px');
+      assert.equal(document.getElementById('roomView').style.getPropertyValue('--preview-w'), '520px');
+      assert.deepEqual(JSON.parse(globalThis.localStorage.getItem('yasuki.play-settings.v1')), {
+        cardWidth: 100,
+        previewWidth: 520,
+        startRailCollapsed: false,
+      });
+    });
+
+    it('labels each slider end with its pixel range', async () => {
+      await joinedRoom();
+
+      assert.equal(document.getElementById('cardSizeMin').textContent, '60px');
+      assert.equal(document.getElementById('cardSizeMax').textContent, '130px');
+      assert.equal(document.getElementById('previewSizeMin').textContent, '240px');
+      assert.equal(document.getElementById('previewSizeMax').textContent, '640px');
+    });
+
+    it('stops the preview slider at the widest preview the window can show', async () => {
+      globalThis.localStorage = fakeStorage({
+        'yasuki.play-settings.v1': JSON.stringify({ previewWidth: 600 }),
+      });
+      globalThis.innerHeight = 600;
+      try {
+        await joinedRoom();
+      } finally {
+        globalThis.innerHeight = 1200;
+      }
+      const previewSize = document.getElementById('previewSizeInput');
+
+      assert.equal(previewSize.max, '360');
+      assert.equal(previewSize.value, '360');
+      assert.equal(document.getElementById('previewSizeMax').textContent, '360px');
+      assert.equal(JSON.parse(globalThis.localStorage.getItem('yasuki.play-settings.v1')).previewWidth, 600);
+    });
+
+    it('refits the preview slider when the window grows, back to the saved width', async () => {
+      globalThis.localStorage = fakeStorage({
+        'yasuki.play-settings.v1': JSON.stringify({ previewWidth: 600 }),
+      });
+      const resizeHandlers = [];
+      globalThis.addEventListener = (type, handler) => type === 'resize' && resizeHandlers.push(handler);
+      globalThis.innerHeight = 600;
+      try {
+        await joinedRoom();
+        globalThis.innerHeight = 1200;
+        resizeHandlers.forEach((handler) => handler());
+      } finally {
+        delete globalThis.addEventListener;
+        globalThis.innerHeight = 1200;
+      }
+      const previewSize = document.getElementById('previewSizeInput');
+
+      assert.equal(previewSize.max, '640');
+      assert.equal(previewSize.value, '600');
+      assert.equal(document.getElementById('previewSizeMax').textContent, '640px');
+    });
+
+    it('shows a card back at the preview size while the slider has focus', async () => {
+      const topbar = document.createElement('header');
+      topbar.appendChild(document.getElementById('settingsPanel'));
+      await joinedRoom({
+        'GET /api/card-backs': () => ok({ backs: { Dynasty: { new: 'backs/dynasty.webp' } } }),
+      });
+      const previewSize = document.getElementById('previewSizeInput');
+
+      previewSize.value = '300';
+      previewSize._emit('input', {});
+      const [sample] = topbar.children.filter((child) => child.className.includes('card-view'));
+      assert.equal(sample.src, '/images/backs/dynasty.webp');
+
+      previewSize._emit('blur', {});
+      assert.equal(topbar.children.includes(sample), false);
+    });
+
+    it('folds the side panel on load when the saved settings say to', async () => {
+      globalThis.localStorage = fakeStorage({
+        'yasuki.play-settings.v1': JSON.stringify({ startRailCollapsed: true }),
+      });
+      await joinedRoom();
+
+      assert.equal(document.querySelector('.room-body').classList.contains('rail-collapsed'), true);
+      assert.equal(document.getElementById('startRailCollapsedInput').checked, true);
+    });
+
+    it('opens the settings panel from its button and closes it on a click elsewhere', async () => {
+      const panel = document.getElementById('settingsPanel');
+      panel.hidden = true;
+      await joinedRoom();
+      const button = document.getElementById('settingsButton');
+
+      button._emit('click', {});
+      assert.equal(panel.hidden, false);
+      assert.equal(button.ariaExpanded, 'true');
+
+      document._emit('pointerdown', { target: { closest: () => panel } });
+      assert.equal(panel.hidden, false);
+      document._emit('pointerdown', { target: { closest: () => null } });
+      assert.equal(panel.hidden, true);
+    });
   });
 
   it('resizes via the keyboard and suppresses the arrow-key scroll', async () => {

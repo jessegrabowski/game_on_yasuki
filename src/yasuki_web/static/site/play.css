@@ -134,6 +134,8 @@
 }
 
 .room-topbar {
+  --settings-panel-w: 270px;
+  position: relative;
   display: flex;
   align-items: center;
   gap: 1.25rem;
@@ -214,6 +216,58 @@
 
 .room-actions {
   display: flex;
+  gap: 0.5rem;
+}
+
+.settings-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 1.25rem;
+  z-index: 55;
+  display: grid;
+  gap: 0.9rem;
+  width: var(--settings-panel-w);
+  padding: 0.9rem 1rem;
+  background: var(--r-panel);
+  border: 1px solid var(--r-line);
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  font-size: 0.85rem;
+  color: var(--r-ink);
+}
+
+.settings-panel[hidden] {
+  display: none;
+}
+
+.settings-row {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.settings-row input,
+.settings-check input {
+  accent-color: var(--r-gold);
+}
+
+.settings-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -0.2rem;
+  font-size: 0.7rem;
+  color: var(--r-ink-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The preview size slider's sample, beside the settings panel at the top bar's edge. */
+.settings-preview {
+  top: calc(100% + 6px);
+  right: calc(1.25rem + var(--settings-panel-w) + 12px);
+}
+
+.settings-check {
+  display: flex;
+  align-items: center;
   gap: 0.5rem;
 }
 
@@ -1081,10 +1135,12 @@
 .card-view {
   position: absolute;
   z-index: 60;
-  /* Cap the width so the aspect-derived height (~1.42x) can never exceed the viewport; otherwise a
-     full-size preview of a hand card is taller than the screen and hangs off the bottom even after
-     board.js clamps it. 60dvh of width keeps the height around 85dvh, leaving room for the margin. */
-  width: min(400px, 60dvh);
+  /* The preview size setting sets --preview-w. Cap the width (PREVIEW_HEIGHT_SHARE in
+     play-settings.js matches the 60dvh) so the aspect-derived height (~1.42x) can never exceed the
+     viewport; otherwise a full-size preview of a hand card is taller than the screen and hangs off
+     the bottom even after board.js clamps it. 60dvh of width keeps the height around 85dvh, leaving
+     room for the margin. */
+  width: min(var(--preview-w, 400px), 60dvh);
   aspect-ratio: 81 / 115;
   border-radius: 10px;
   box-shadow: 0 10px 34px rgba(0, 0, 0, 0.55);

@@ -66,7 +66,23 @@
       <button type="button" id="readyButton" class="btn">Ready</button>
       <button type="button" id="newGameButton" class="btn" hidden>New game</button>
       <button type="button" id="playersButton" class="btn btn-ghost" hidden>Players</button>
+      <button type="button" id="settingsButton" class="btn btn-ghost" aria-controls="settingsPanel"
+              aria-expanded="false">Settings</button>
       <button type="button" id="leaveRoom" class="btn btn-ghost">Leave table</button>
+    </div>
+    <div id="settingsPanel" class="settings-panel" role="group" aria-label="Table settings" hidden>
+      <label class="settings-row">Card size
+        <input type="range" id="cardSizeInput" step="1">
+        <span class="settings-scale"><span id="cardSizeMin"></span><span id="cardSizeMax"></span></span>
+      </label>
+      <label class="settings-row">Preview size
+        <input type="range" id="previewSizeInput" step="10">
+        <span class="settings-scale"><span id="previewSizeMin"></span><span id="previewSizeMax"></span></span>
+      </label>
+      <label class="settings-check">
+        <input type="checkbox" id="startRailCollapsedInput">
+        Start with the side panel folded
+      </label>
     </div>
   </header>
 
