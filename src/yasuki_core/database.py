@@ -1308,9 +1308,13 @@ def load_search_vocabulary() -> Vocabulary:
         keywords=keywords,
         rarities=rarities,
         sets=sets,
-        dated_sets=frozenset(row["set_name"] for row in set_rows if row["release_date"]),
+        set_release_dates={
+            row["set_name"]: row["release_date"] for row in set_rows if row["release_date"]
+        },
         formats=formats,
-        timeline_formats=frozenset(row["name"] for row in format_rows if row["legal_from"]),
+        format_legal_from={
+            row["name"]: row["legal_from"] for row in format_rows if row["legal_from"]
+        },
     )
 
 

@@ -658,7 +658,7 @@ def test_search_vocabulary_lists_every_set_a_shared_code_names_earliest_first():
 
     promos = vocabulary.sets["promo"]
     assert len(promos) > 1
-    assert promos[0] in vocabulary.dated_sets
+    assert promos[0] in vocabulary.set_release_dates
     assert vocabulary.sets[promos[0].lower()] == (promos[0],)
     assert vocabulary.card_types["personality"] == "Personality"
     assert vocabulary.formats["legacy"] == ("Legacy",)

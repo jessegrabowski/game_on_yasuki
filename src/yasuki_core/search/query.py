@@ -1,5 +1,6 @@
 from collections.abc import Iterator
 from dataclasses import dataclass, field
+from datetime import date
 from typing import Literal
 
 from yasuki_core.search.vocabulary import PROXY_FORMAT
@@ -129,11 +130,10 @@ class InSet:
 
 @dataclass(frozen=True)
 class SetReleased:
-    """Printed in a set released on the ``comparison`` side of the release of ``reference``, a set
-    named as the database names it."""
+    """Printed in a set released on the ``comparison`` side of ``release_date``."""
 
     comparison: Comparison
-    reference: str
+    release_date: date
 
 
 @dataclass(frozen=True)
@@ -145,11 +145,10 @@ class InFormat:
 
 @dataclass(frozen=True)
 class FormatTimeline:
-    """Legal in a format that became legal on the ``comparison`` side of ``reference``, a format
-    named as the database names it."""
+    """Legal in a format that became legal on the ``comparison`` side of ``legal_from``."""
 
     comparison: Comparison
-    reference: str
+    legal_from: date
 
 
 @dataclass(frozen=True)
