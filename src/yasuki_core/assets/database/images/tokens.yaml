@@ -66,6 +66,12 @@ images:
   - role: front
     file: courtier_of_otosan_uchi_proxy.jpg
     sha256: b7110ad6cb3273660fd5cda70668758b22b02dfe3f5834c9a47c8e8e1bd46032
+- card_id: crane_magistrate_personality_3_3_3
+  printing_id: tokens
+  files:
+  - role: front
+    file: crane_magistrate_personality_3_3_3.jpg
+    sha256: 8c74133f97ee2d3b11a401090861d83071f2286c01d920133d19a01d659028fc
 - card_id: dark_moto_riders
   printing_id: tokens
   files:
@@ -174,6 +180,18 @@ images:
   - role: front
     file: large_orochi_follower_proxy.jpg
     sha256: 4ab8bd8bb2992d019bf4f060818154feeda9d7883ca8b5caa7d9ecf1dc5fef45
+- card_id: lion_samurai_scout_personality_1_1_2
+  printing_id: tokens
+  files:
+  - role: front
+    file: lion_samurai_scout_personality_1_1_2.jpg
+    sha256: 6d0ad8246467653b3ea2e8eb0101704f39751052af9c905df6b308ddc6d0ceab
+- card_id: lion_samurai_scout_personality_2_1_2
+  printing_id: tokens
+  files:
+  - role: front
+    file: lion_samurai_scout_personality_2_1_2.jpg
+    sha256: e9477133aaf9f0696ddc09548c736528614709201cf5d79b8b64d4efaaf3674d
 - card_id: mantis_sailor_gs
   printing_id: tokens
   files:
@@ -186,6 +204,12 @@ images:
   - role: front
     file: mantis_veteran_proxy.jpg
     sha256: 74ad2515771c2255d11e30865304cc3b4333f2788754b7b72eeeaf9d0a704a4a
+- card_id: meishodo_expendable_item_plus1f_plus1c
+  printing_id: tokens
+  files:
+  - role: front
+    file: meishodo_expendable_item_plus1f_plus1c.jpg
+    sha256: 511502ce3f22da20e0dfc049587517178f768373b33059d719d39d4052a97b9f
 - card_id: mercenary
   printing_id: tokens
   files:
@@ -234,12 +258,24 @@ images:
   - role: front
     file: obsidian_legionnaire_proxy.jpg
     sha256: 3f9c2567d039e0ca6293e6d0855d3914aa5a6fc07499448db97450b935f8b574
+- card_id: one_handed_weapon_item_plus1f_plus1c
+  printing_id: tokens
+  files:
+  - role: front
+    file: one_handed_weapon_item_plus1f_plus1c.jpg
+    sha256: 543fb131be842c4c3e2d881e381d40fff1569964c4002189a89d136ce38d7634
 - card_id: orochi_follower
   printing_id: tokens
   files:
   - role: front
     file: orochi_follower_proxy.jpg
     sha256: c6aa0bbf4001169116ee756329f7ff0e45c4dc792cc60cd76c6f4f41faa30aa7
+- card_id: phoenix_dragon_channeler_personality_0_2_2
+  printing_id: tokens
+  files:
+  - role: front
+    file: phoenix_dragon_channeler_personality_0_2_2.jpg
+    sha256: 8638b33de7c1dd7fc78065350a20b54296b3e68631718e07e98e56d7dbbbdf85
 - card_id: pirate
   printing_id: tokens
   files:
@@ -252,6 +288,12 @@ images:
   - role: front
     file: quality_steel_proxy.jpg
     sha256: 3bd8f6fec8cb66f51a9d0944e201390053246cd4834f04a355a08604e0dc8957
+- card_id: reconnaissance_terrain_strategy
+  printing_id: tokens
+  files:
+  - role: front
+    file: reconnaissance_terrain_strategy.jpg
+    sha256: 74d9e7dc3441f4a5e537f98933c76900eb342151427654eeec6447510ccd2287
 - card_id: ryoko_owari_guard
   printing_id: tokens
   files:
@@ -294,6 +336,12 @@ images:
   - role: front
     file: scorched_earth_cr2_proxy.jpg
     sha256: 6c069222539a8caf76043eb2e4898c82b5a95333ccecf4b313227b0880fa0768
+- card_id: scorpion_courtier_personality_0_2_1
+  printing_id: tokens
+  files:
+  - role: front
+    file: scorpion_courtier_personality_0_2_1.jpg
+    sha256: 918bc5b4141d1210dd4b5b2ae68e1505d00fa63de2004d151a85c2eb75e8a430
 - card_id: shidare_no_oni_uprooted
   printing_id: tokens
   files:
