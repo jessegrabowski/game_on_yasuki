@@ -223,11 +223,11 @@ def _card_select(active_format: str | None = None) -> tuple[str, list]:
         params.
     """
     if active_format:
-        # Resolve the active format once (by name or block alias, matching whatever the search
+        # Resolve the active format once (by any name it answers to, matching whatever the search
         # parser emitted) so the print ordering below can reference its arc and era.
         format_join = (
             "\n    LEFT JOIN LATERAL (SELECT f.arc, f.legal_from FROM formats f"
-            " WHERE lower(f.name) = lower(%s) OR lower(f.block) = lower(%s) LIMIT 1) af ON true"
+            " WHERE lower(%s) = ANY(f.search_names) LIMIT 1) af ON true"
         )
         # Keys: in-arc first; earliest in-arc / newest in-era otherwise; future-arc prints last.
         order_clause = (
@@ -238,7 +238,7 @@ def _card_select(active_format: str | None = None) -> tuple[str, list]:
             " '-infinity'::date) > af.legal_from),"
             " s.release_date DESC NULLS LAST, p.print_id, pi.image_index"
         )
-        select_params = [active_format, active_format]
+        select_params = [active_format]
     else:
         format_join = ""
         order_clause = "ORDER BY s.release_date NULLS LAST, p.print_id, pi.image_index"

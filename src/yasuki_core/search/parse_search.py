@@ -431,10 +431,10 @@ def build_filter_options(parsed: ParsedQuery) -> tuple[str, dict]:
             if excluded:
                 filter_options["set_filters_excludes"] = excluded
         elif field == "format":
-            # Legality by format, resolved in the database against formats.block / legal_from. Emit
-            # each (operator, value) verbatim: the value may be a short alias (`diamond`) or a full
-            # name, and the operator may be exact or an inequality against the format timeline. A
-            # negated term forbids membership via the *_excludes twin (strict set complement, so
+            # Legality by format, resolved in the database against formats.search_names / legal_from.
+            # Emit each (operator, value) verbatim: the value may be any name the format answers to,
+            # and the operator may be exact or an inequality against the format timeline. A negated
+            # term forbids membership via the *_excludes twin (strict set complement, so
             # -format>=diamond means "legal in no format at or after diamond", not "legal in some
             # earlier format").
             specs = [

@@ -29,6 +29,11 @@ Values with spaces need quotes: `set:"Imperial Edition"`. `year:` matches a card
 release year against any printing's set, and takes the numeric operators
 (`year:2005`, `year>=2010`, `year<2000`).
 
+`format:` takes a format's full name, its one-word arc name, its story name or its edition
+name: `format:ivory`, `format:"Ivory Edition"` and
+`format:"A Brother's Destiny (Ivory Edition)"` find the same cards. `format:"A Brother's Destiny"`
+names both the Ivory Edition and Twenty Festivals formats and matches either.
+
 ## Numeric fields
 
 `force` (`f`), `chi`, `focus`, `gold` (cost), `ph` (personal honor),

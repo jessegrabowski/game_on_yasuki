@@ -157,6 +157,7 @@ CREATE TABLE l5r_sets (
 CREATE TABLE formats (
   name        TEXT PRIMARY KEY,   -- e.g. 'Age of Enlightenment (Lotus)'
   block       TEXT,               -- e.g. 'Lotus'
+  search_names TEXT[] NOT NULL DEFAULT '{}',  -- every name format: accepts, lowercased
   arc         TEXT,               -- joins to l5r_sets.arc
   legal_from  DATE,
   legal_until DATE
