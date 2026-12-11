@@ -1,3 +1,5 @@
+import pytest
+
 from yasuki_gui.ui.deck_builder.filter_dialog import FilterOptions, FilterDialog
 from yasuki_core.search.query import (
     And,
@@ -5,6 +7,7 @@ from yasuki_core.search.query import (
     DeckIs,
     InFormat,
     InSet,
+    Not,
     Or,
     RarityIs,
     StatRange,
@@ -95,8 +98,22 @@ def test_filter_options_without_a_format_pin_nothing():
 
 
 def test_the_proxy_format_shows_the_cards_a_search_hides():
-    query = FilterOptions({"legality": ("Not Legal (Proxy)", ["not_legal"])}).to_query()
+    query = FilterOptions({"legality": ("Not Legal (Proxy)", ["legal"])}).to_query()
     assert query.includes == {"all"}
+
+
+@pytest.mark.parametrize(
+    ("statuses", "predicate"),
+    [
+        (["legal"], InFormat(("Legacy",))),
+        (["not_legal"], Not(InFormat(("Legacy",)))),
+        (["legal", "not_legal"], None),
+    ],
+)
+def test_legality_statuses_pick_the_cards_legal_in_the_format_or_not(statuses, predicate):
+    query = FilterOptions({"legality": ("Legacy", statuses)}).to_query()
+    assert query.predicate == predicate
+    assert query.active_format == "Legacy"
 
 
 def test_filter_dialog_with_existing_options():
@@ -115,6 +132,24 @@ def test_filter_dialog_with_existing_options():
         assert dialog.current_options == existing_opts
 
         # Clean up
+        dialog.win.destroy()
+    finally:
+        root.destroy()
+
+
+@pytest.mark.parametrize(
+    ("legality", "state"),
+    [(None, tk.DISABLED), (("Clan Wars (Imperial)", ["legal"]), tk.NORMAL)],
+)
+def test_legality_statuses_are_enabled_only_with_a_format_selected(legality, state):
+    root = tk.Tk()
+    try:
+        options = FilterOptions({"legality": legality} if legality else {})
+        dialog = FilterDialog(root, current_options=options)
+        dialog._update_card_count()
+
+        assert [str(check.cget("state")) for check in dialog.legality_checks] == [state, state]
+
         dialog.win.destroy()
     finally:
         root.destroy()
