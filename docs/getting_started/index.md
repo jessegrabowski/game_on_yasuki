@@ -8,4 +8,5 @@ Install the toolchain, seed the card database, and launch the desktop client or 
 setup
 running
 docker
+releasing
 ```
