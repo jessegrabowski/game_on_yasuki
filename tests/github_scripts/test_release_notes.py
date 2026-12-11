@@ -102,6 +102,29 @@ def test_discord_messages_stay_under_the_limit_and_break_between_lines(release_n
     assert "\n".join(messages).splitlines()[1:] == body.splitlines()
 
 
+def test_announce_posts_as_a_discord_bot_without_link_previews_or_pings(release_notes, monkeypatch):
+    payloads = []
+    user_agents = []
+
+    def urlopen(request, timeout):
+        payloads.append(json.loads(request.data))
+        user_agents.append(request.get_header("User-agent"))
+        return io.BytesIO()
+
+    monkeypatch.setattr(urllib.request, "urlopen", urlopen)
+
+    release_notes.announce("https://discord.test/hook", "v1.0.0", "https://example.test", "- one")
+
+    assert payloads == [
+        {
+            "content": "**v1.0.0** https://example.test\n- one",
+            "allowed_mentions": {"parse": []},
+            "flags": 4,
+        }
+    ]
+    assert user_agents[0].startswith("DiscordBot (https://")
+
+
 def test_announce_waits_out_a_rate_limit_and_resends(release_notes, monkeypatch):
     posted = []
     waits = []

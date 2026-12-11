@@ -28,6 +28,10 @@ CATEGORIES = (
 MAINTENANCE_HEADING = "Maintenance"
 EXCLUDED_LABEL = "no-release-notes"
 DISCORD_MESSAGE_LIMIT = 2000
+# Discord's SUPPRESS_EMBEDS message flag. Without it every link in the notes gets a preview card.
+DISCORD_SUPPRESS_EMBEDS = 1 << 2
+# Discord asks every client for a User-Agent of the form "DiscordBot ($url, $versionNumber)".
+DISCORD_USER_AGENT = "DiscordBot (https://github.com/jessegrabowski/game_on_yasuki, 1.0)"
 DISCORD_POST_ATTEMPTS = 5
 DISCORD_TIMEOUT_SECONDS = 30
 TOO_MANY_REQUESTS = 429
@@ -155,8 +159,14 @@ def announce(webhook_url: str, title: str, url: str, body: str) -> None:
     for message in discord_messages(title, url, body):
         request = urllib.request.Request(
             webhook_url,
-            data=json.dumps({"content": message, "allowed_mentions": {"parse": []}}).encode(),
-            headers={"Content-Type": "application/json", "User-Agent": "yasuki-release-notes"},
+            data=json.dumps(
+                {
+                    "content": message,
+                    "allowed_mentions": {"parse": []},
+                    "flags": DISCORD_SUPPRESS_EMBEDS,
+                }
+            ).encode(),
+            headers={"Content-Type": "application/json", "User-Agent": DISCORD_USER_AGENT},
         )
         _post_waiting_out_rate_limits(request)
 
