@@ -366,8 +366,8 @@
 }
 
 .board-stage {
-  /* One card footprint, shared by every card and slot. Keep in sync with CARD_W/CARD_H in board.js,
-     which clamps drags to the same size. */
+  /* One card footprint, shared by every card and slot. setCardSize in board.js overrides these from
+     the card size setting, keeping its drag geometry at the same size. */
   --card-w: 81px;
   --card-h: 115px;
   position: relative;
