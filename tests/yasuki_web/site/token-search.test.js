@@ -2,7 +2,7 @@ import { describe, it, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { resetDOM } from '../deck_builder/dom-shim.js';
-import { openTokenSearch } from '../../../src/yasuki_web/static/site/token-search.js';
+import { openTokenSearch, withTokens } from '../../../src/yasuki_web/static/site/token-search.js';
 
 beforeEach(() => {
   resetDOM();
@@ -50,6 +50,21 @@ describe('openTokenSearch', () => {
     assert.ok(queries.at(-1).query.includes('include:all'), 'token/proxy cards are surfaced');
     assert.match(previewImgOf(handle.el).src, /sets\/c1\.jpg$/, 'the first card is previewed');
     assert.equal(createBtnOf(handle.el).disabled, false, 'Create is enabled once a card is previewed');
+  });
+
+  it('keeps include:all outside an OR in the typed query', () => {
+    assert.equal(withTokens('t:proxy OR t:token'), '(t:proxy OR t:token) include:all');
+    assert.equal(withTokens(''), 'include:all');
+  });
+
+  it('lists why a query is invalid above the results', async () => {
+    const { handle } = open({
+      searchPage: async () => ({ cards: [], hasMore: false, problems: ['no field is named "foo"'] }),
+    });
+    formOf(handle.el)._emit('submit', { preventDefault() {} });
+    await flush();
+
+    assert.equal(listOf(handle.el).children[0].textContent, 'no field is named "foo"');
   });
 
   it('spawns the previewed card via the Create button', async () => {

@@ -24,6 +24,7 @@ yasuki_core.database
     get_prints_by_card_id
     get_rulebook_proxies
     init_pool
+    load_search_vocabulary
     mask_dsn
     query_all_cards
     query_all_clans

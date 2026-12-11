@@ -17,8 +17,11 @@ from yasuki_core.database import (
     query_all_types,
     query_types_by_deck,
     get_card_backs,
+    load_search_vocabulary,
 )
-from yasuki_core.search.compile_sql import build_search_filters
+from yasuki_core.search.parse import field_query, parse_query
+from yasuki_core.search.query import SearchQuery, combine
+from yasuki_core.search.vocabulary import Vocabulary
 from yasuki_core.card_art import back_era_for_set, classify, load_art_layout
 from yasuki_core.card_diff import unified_diff
 from yasuki_core.card_identity import name_index, resolve_name
@@ -43,7 +46,8 @@ async def list_cards(
     search: Annotated[
         str | None,
         Query(
-            description="Search query (supports Scryfall-style syntax: clan:Crane type:personality force>3)"
+            max_length=500,
+            description="Search query (supports Scryfall-style syntax: clan:Crane type:personality force>3)",
         ),
     ] = None,
     deck: Annotated[str | None, Query(description="Filter by deck type: dynasty or fate")] = None,
@@ -72,30 +76,27 @@ async def list_cards(
     - -type:event: negation
     - a OR b, (a b) OR (c d): OR logic and parenthesised grouping
 
-    The deck, clan, and card_type query params still work for backwards compatibility. Each is an
-    independent constraint ANDed with the parsed search query.
+    The deck, clan, card_type and format query params are each a constraint ANDed with the parsed
+    search query. A search naming anything that does not exist returns no cards and lists why in
+    ``problems``.
     """
     try:
-        filter_options = build_search_filters(search) if search else {}
-
-        if deck:
-            filter_options.setdefault("decks", []).append(deck)
-        if clan:
-            filter_options.setdefault("clans", []).append(clan)
-        if card_type:
-            filter_options.setdefault("types", []).append(card_type)
-        if format:
-            filter_options["legality"] = (format, None)
-            filter_options.setdefault("_active_format", format)
-
-        results, total = await to_thread(
-            query_cards_page,
-            filter_options=filter_options if filter_options else None,
-            limit=limit,
-            offset=offset,
-            sort=sort,
-            order=order,
+        vocabulary = await to_thread(load_search_vocabulary)
+        query = combine(
+            parse_query(search or "", vocabulary),
+            _field_filters(vocabulary, deck=deck, clan=clan, card_type=card_type, format=format),
         )
+        if query.problems:
+            results, total = [], 0
+        else:
+            results, total = await to_thread(
+                query_cards_page,
+                query,
+                limit=limit,
+                offset=offset,
+                sort=sort,
+                order=order,
+            )
 
         return {
             "cards": results,
@@ -103,6 +104,7 @@ async def list_cards(
             "limit": limit,
             "offset": offset,
             "has_more": offset + limit < total,
+            "problems": list(query.problems),
         }
 
     except Exception as e:
@@ -279,6 +281,19 @@ async def list_deck_types(request: Request):
         raise HTTPException(status_code=500, detail="Failed to retrieve deck types")
 
 
+def _field_filters(
+    vocabulary: Vocabulary,
+    *,
+    deck: str | None = None,
+    clan: str | None = None,
+    card_type: str | None = None,
+    format: str | None = None,
+) -> SearchQuery:
+    """AND one filter per form control the request supplied."""
+    controls = (("deck", deck), ("clan", clan), ("type", card_type), ("format", format))
+    return combine(*(field_query(field, value, vocabulary) for field, value in controls if value))
+
+
 @router.get("/clans")
 @limiter.limit(_READ_RATE_LIMIT)
 async def list_clans(
@@ -296,13 +311,10 @@ async def list_clans(
     matching card, so the deck builder can offer only the clans selectable under the other active
     filters."""
     try:
-        filter_options: dict = {}
-        if card_type:
-            filter_options.setdefault("types", []).append(card_type)
-        if format:
-            filter_options["legality"] = (format, None)
-        clans = await to_thread(query_clans_filtered, "", filter_options or None)
-        return {"clans": clans, "count": len(clans)}
+        vocabulary = await to_thread(load_search_vocabulary)
+        query = _field_filters(vocabulary, card_type=card_type, format=format)
+        clans = [] if query.problems else await to_thread(query_clans_filtered, query)
+        return {"clans": clans, "count": len(clans), "problems": list(query.problems)}
     except Exception as e:
         logger.error(f"Error listing clans: {e}")
         raise HTTPException(status_code=500, detail="Failed to retrieve clans")

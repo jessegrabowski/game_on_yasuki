@@ -13,6 +13,7 @@ let sort = 'name';
 let order = 'asc';
 let offset = 0;
 let total = 0;
+let problems = [];
 let loading = false;
 let exhausted = false;
 
@@ -45,6 +46,10 @@ function tileHTML(card) {
 }
 
 function renderMeta() {
+  if (problems.length) {
+    resultMeta.innerHTML = `<span class="search-problems">${esc(problems.join('. '))}</span>`;
+    return;
+  }
   if (total === 0) {
     resultMeta.textContent = query ? 'No cards match that search.' : '';
     return;
@@ -69,6 +74,7 @@ async function loadMore() {
     if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
     const body = await res.json();
     total = body.total ?? 0;
+    problems = body.problems;
     const cards = body.cards || [];
     grid.insertAdjacentHTML('beforeend', cards.map(tileHTML).join(''));
     offset += cards.length;

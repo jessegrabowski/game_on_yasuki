@@ -1,3 +1,5 @@
+import re
+
 import pytest
 
 from yasuki_core.database import (
@@ -23,12 +25,13 @@ from yasuki_core.database import (
     get_rulebook_proxies,
     RULEBOOK_PROXY_IDS,
 )
-from yasuki_core.search.compile_sql import build_search_filters
 from yasuki_core.game_pieces.constants import Side
 from yasuki_core.game_pieces.factory import build_print
 from yasuki_core.game_pieces.prints import RulebookPrint
 from yasuki_core.paths import SETS_DIR, resolve_set_image_path
-from yasuki_core.search import parse_and_build_query
+from yasuki_core.database import load_search_vocabulary
+from yasuki_core.search.parse import field_query, parse_query
+from yasuki_core.search.query import combine
 
 # Card images are gitignored and served from R2, so they're absent in CI and fresh clones; only
 # assert on-disk existence when the local image tree is actually populated.
@@ -36,6 +39,24 @@ _IMAGES_PRESENT = SETS_DIR.exists() and any(SETS_DIR.iterdir())
 
 
 pytestmark = pytest.mark.db
+
+
+def _search(text: str):
+    return parse_query(text, load_search_vocabulary())
+
+
+def _ids(text: str) -> set[str]:
+    return {c["card_id"] for c in query_cards_filtered(_search(text))}
+
+
+def _phrase_only_on_one_side(rows: list[dict], *, text: str) -> tuple[str, str]:
+    """Find a card whose ``text`` column holds three words in a row its own rules text lacks."""
+    for row in rows:
+        own_text = (row["rules_text"] or "").lower()
+        for phrase in re.findall(r"(?=\b([A-Za-z]+ [A-Za-z]+ [A-Za-z]+)\b)", row[text] or ""):
+            if phrase.lower() not in own_text:
+                return row["card_id"], phrase
+    pytest.fail(f"no card has {text} wording its own rules text lacks")
 
 
 @pytest.fixture
@@ -183,10 +204,7 @@ def test_get_prints_by_card_id(kuni_yori_cards):
 
 
 class TestSQLFiltering:
-    """Test SQL-based card filtering."""
-
     def test_query_all_cards_no_filters(self):
-        """Should return all cards when no filters applied."""
         count = count_cards_filtered()
         assert count > 0
         cards, total = query_cards_page(limit=5)
@@ -194,8 +212,7 @@ class TestSQLFiltering:
         assert all("card_id" in c and "name" in c for c in cards)
 
     def test_text_search(self):
-        """Should filter by card name, ID, or rules text."""
-        cards = query_cards_filtered(text_query="Doji")
+        cards = query_cards_filtered(_search("Doji"))
         assert len(cards) > 0
         assert all(
             "doji" in c["name"].lower()
@@ -204,117 +221,89 @@ class TestSQLFiltering:
             for c in cards
         )
 
+    @pytest.mark.parametrize("field", ["", "o:"])
+    def test_text_search_reads_the_back_face(self, field):
+        with get_db_connection() as conn, conn.cursor() as cur:
+            cur.execute(
+                "SELECT front.card_id, front.rules_text, back.rules_text AS back_text"
+                " FROM cards front JOIN cards back ON back.card_id = front.back_card_id"
+            )
+            front_id, phrase = _phrase_only_on_one_side(cur.fetchall(), text="back_text")
+        assert front_id in _ids(f'{field}"{phrase}" include:all')
+
     def test_filter_by_clan(self):
-        """Should filter by clan membership, plus the universal All Clans senseis any clan leads."""
-        cards = query_cards_filtered(filter_options={"clans": ["Crane"]})
+        cards = query_cards_filtered(_search("c:Crane"))
         assert len(cards) > 0
         assert all({"Crane", "All Clans"} & set(c["clans"] or []) for c in cards)
 
     def test_filter_by_clan_is_case_insensitive(self):
-        """clan:crane should match the same cards as clan:Crane."""
-        lower = {c["card_id"] for c in query_cards_filtered(filter_options={"clans": ["crane"]})}
-        proper = {c["card_id"] for c in query_cards_filtered(filter_options={"clans": ["Crane"]})}
+        lower = _ids("c:crane")
+        proper = _ids("c:Crane")
         assert lower and lower == proper
 
     def test_filter_by_type(self):
-        """Should filter by card type."""
-        cards = query_cards_filtered(filter_options={"types": ["Personality"]})
+        cards = query_cards_filtered(_search("t:Personality"))
         assert len(cards) > 0
         assert all("Personality" in c["types"] for c in cards)
 
     def test_filter_by_deck(self):
-        """Should filter by deck type."""
-        cards = query_cards_filtered(filter_options={"decks": ["Fate"]})
+        cards = query_cards_filtered(_search("side:Fate"))
         assert len(cards) > 0
         assert all("Fate" in c["decks"] for c in cards)
 
     def test_filter_by_unique(self):
-        """Should filter by is_unique boolean."""
-        cards = query_cards_filtered(filter_options={"is_unique": True})
+        cards = query_cards_filtered(_search("is:unique"))
         assert len(cards) > 0
         assert all(c["is_unique"] is True for c in cards)
 
     def test_combined_filters(self):
-        """Should apply multiple filters together."""
-        cards = query_cards_filtered(
-            filter_options={
-                "clans": ["Crane"],
-                "types": ["Personality"],
-            }
-        )
+        cards = query_cards_filtered(_search("c:Crane t:Personality"))
         assert len(cards) > 0
-        assert all("Crane" in (c["clans"] or []) and "Personality" in c["types"] for c in cards)
+        assert all(
+            {"Crane", "All Clans"} & set(c["clans"] or []) and "Personality" in c["types"]
+            for c in cards
+        )
 
     def test_name_search_is_accent_insensitive(self):
-        """ASCII input finds accented titles (and vice versa) via the folded name column."""
-        ascii_hits = {
-            c["name"]
-            for c in query_cards_filtered(filter_options=build_search_filters("name:attache"))
-        }
-        accent_hits = {
-            c["name"]
-            for c in query_cards_filtered(filter_options=build_search_filters("name:Attaché"))
-        }
+        ascii_hits = {c["name"] for c in query_cards_filtered(_search("name:attache"))}
+        accent_hits = {c["name"] for c in query_cards_filtered(_search("name:Attaché"))}
         assert "Naga Attaché" in ascii_hits
         assert ascii_hits == accent_hits
 
     def test_year_release_filter(self):
         """year: matches cards by release era. A wider inequality is a superset of a narrower
         one."""
-        from_2010 = count_cards_filtered(
-            filter_options=build_search_filters("year>=2010 include:all")
-        )
-        from_2000 = count_cards_filtered(
-            filter_options=build_search_filters("year>=2000 include:all")
-        )
+        from_2010 = count_cards_filtered(_search("year>=2010 include:all"))
+        from_2000 = count_cards_filtered(_search("year>=2000 include:all"))
         assert from_2010 > 0
         assert from_2000 >= from_2010
-        exact = query_cards_filtered(filter_options=build_search_filters("year:2005"))
+        exact = query_cards_filtered(_search("year:2005"))
         assert exact
 
     def test_presence_flags_filter(self):
-        """is:flip finds double-faced cards. is:flip and -is:flip partition the catalog."""
-        flip = query_cards_filtered(filter_options=build_search_filters("is:flip"))
+        flip = query_cards_filtered(_search("is:flip"))
         assert flip and all(c["back_card_id"] for c in flip)
-        errata = query_cards_filtered(filter_options=build_search_filters("is:errata include:all"))
+        errata = query_cards_filtered(_search("is:errata include:all"))
         assert errata
-        everything = count_cards_filtered(filter_options=build_search_filters("include:all"))
-        flip_all = count_cards_filtered(filter_options=build_search_filters("is:flip include:all"))
-        not_flip = count_cards_filtered(filter_options=build_search_filters("-is:flip include:all"))
+        everything = count_cards_filtered(_search("include:all"))
+        flip_all = count_cards_filtered(_search("is:flip include:all"))
+        not_flip = count_cards_filtered(_search("-is:flip include:all"))
         assert flip_all + not_flip == everything
 
     def test_experience_rank_filter(self):
-        """exp:/experience: filter by version rank, and exp<1 / exp>=1 partition the catalog."""
-        base = {
-            c["card_id"]
-            for c in query_cards_filtered(filter_options=build_search_filters("exp:0 include:all"))
-        }
+        base = {c["card_id"] for c in query_cards_filtered(_search("exp:0 include:all"))}
         experienced = {
-            c["card_id"]
-            for c in query_cards_filtered(
-                filter_options=build_search_filters("experience>=1 include:all")
-            )
+            c["card_id"] for c in query_cards_filtered(_search("experience>=1 include:all"))
         }
-        everything = {
-            c["card_id"]
-            for c in query_cards_filtered(filter_options=build_search_filters("include:all"))
-        }
-        below = {
-            c["card_id"]
-            for c in query_cards_filtered(filter_options=build_search_filters("exp<1 include:all"))
-        }
+        everything = {c["card_id"] for c in query_cards_filtered(_search("include:all"))}
+        below = {c["card_id"] for c in query_cards_filtered(_search("exp<1 include:all"))}
         assert base and experienced
         assert base.isdisjoint(experienced)
         assert below | experienced == everything
 
     def test_grouped_or_returns_the_union(self):
-        """A grouped cross-field OR is exactly the union of its two AND groups."""
-
         def ids(query):
-            return {
-                c["card_id"]
-                for c in query_cards_filtered(filter_options=build_search_filters(query))
-            }
+            return {c["card_id"] for c in query_cards_filtered(_search(query))}
 
         crane_courtiers = ids("c:crane is:courtier")
         lion_commanders = ids("c:lion is:commander")
@@ -323,102 +312,69 @@ class TestSQLFiltering:
         assert combined == crane_courtiers | lion_commanders
 
     def test_dialog_filter_ands_with_the_search_box(self):
-        """A dialog dropdown constraint ANDs with the search box (SIGN-OFF B), not ORs."""
-        with_dialog = build_search_filters("t:personality")
-        with_dialog.setdefault("clans", []).append("Crane")
-        dialog_ids = {c["card_id"] for c in query_cards_filtered(filter_options=with_dialog)}
-        search_ids = {
-            c["card_id"]
-            for c in query_cards_filtered(
-                filter_options=build_search_filters("t:personality c:crane")
-            )
-        }
-        assert dialog_ids and dialog_ids == search_ids
+        with_dialog = combine(
+            _search("t:personality"), field_query("clan", "Crane", load_search_vocabulary())
+        )
+        dialog_ids = {c["card_id"] for c in query_cards_filtered(with_dialog)}
+        assert dialog_ids and dialog_ids == _ids("t:personality c:crane")
 
     def test_exact_name_match_isolates_one_card(self):
         """!\"Doji Hoturi\" returns only cards named exactly that: every experience version, and
         nothing whose name merely contains the phrase."""
-        exact = query_cards_filtered(filter_options={"name_exact": ["Doji Hoturi"]})
-        substring = query_cards_filtered(text_query="Doji Hoturi")
+        exact = query_cards_filtered(_search('!"Doji Hoturi"'))
+        substring = query_cards_filtered(_search('"Doji Hoturi"'))
         assert len(exact) > 1  # multiple experience versions share the name
         assert all(c["name"] == "Doji Hoturi" for c in exact)
         # The substring search is strictly broader (e.g. "Doji Hoturi, Seven Thunder").
         assert len(substring) > len(exact)
 
     def test_negated_exact_match_drops_that_card(self):
-        """-!"Doji Hoturi" excludes exactly the cards named that, keeping everything else."""
         all_ids = {c["card_id"] for c in query_cards_filtered()}
-        named = {
-            c["card_id"]
-            for c in query_cards_filtered(filter_options={"name_exact": ["Doji Hoturi"]})
-        }
-        kept = {
-            c["card_id"]
-            for c in query_cards_filtered(filter_options={"name_exact_excludes": ["Doji Hoturi"]})
-        }
+        named = _ids('!"Doji Hoturi"')
+        kept = _ids('-!"Doji Hoturi"')
         assert named
         assert kept == all_ids - named
 
     def test_negated_bare_word_excludes_matches(self):
-        """-word drops every card the positive bare word would have matched."""
-        crane = {c["card_id"] for c in query_cards_filtered(filter_options={"clans": ["Crane"]})}
-        with_honor = {c["card_id"] for c in query_cards_filtered(text_query="honor")}
-        kept = {
-            c["card_id"]
-            for c in query_cards_filtered(
-                filter_options={"clans": ["Crane"], "bare_excludes": ["honor"]}
-            )
-        }
+        crane = _ids("c:Crane")
+        with_honor = _ids("honor")
+        kept = _ids("c:Crane -honor")
         assert kept == crane - with_honor
         assert kept != crane  # the exclusion actually removed something
 
     def test_stray_dash_does_not_blank_results(self):
-        """A trailing '-' (mid-typing in live search) must not collapse the result set to empty."""
-        crane = len(query_cards_filtered(text_query="crane"))
-        text, filters = parse_and_build_query("crane -")
-        with_dash = len(query_cards_filtered(text_query=text, filter_options=filters))
+        crane = len(query_cards_filtered(_search("crane")))
+        with_dash = len(query_cards_filtered(_search("crane -")))
         assert crane > 0
         assert with_dash == crane
 
     def test_exclude_type_drops_exactly_that_type(self):
-        """types_excludes should remove exactly the excluded type and keep everything else."""
         all_ids = {c["card_id"] for c in query_cards_filtered()}
-        sensei_ids = {
-            c["card_id"] for c in query_cards_filtered(filter_options={"types": ["Sensei"]})
-        }
-        kept = {
-            c["card_id"]
-            for c in query_cards_filtered(filter_options={"types_excludes": ["Sensei"]})
-        }
+        sensei_ids = _ids("t:Sensei")
+        kept = _ids("-t:Sensei")
         assert sensei_ids, "fixture has no senseis, so the exclusion proves nothing"
         assert kept == all_ids - sensei_ids
 
     def test_clan_with_excluded_type_is_the_reported_regression(self):
         """c:crane -t:sensei returned all Crane cards before the fix. The -t: was silently
         dropped."""
-        cards = query_cards_filtered(
-            filter_options={"clans": ["Crane"], "types_excludes": ["Sensei"]}
-        )
+        cards = query_cards_filtered(_search("c:crane -t:sensei"))
         assert len(cards) > 0
         assert all({"Crane", "All Clans"} & set(c["clans"] or []) for c in cards)
         assert all("Sensei" not in c["types"] for c in cards)
 
     def test_exclude_clan_also_drops_all_clans_senseis(self):
-        """-clan:crane is the strict complement, so All Clans senseis (legal as Crane) drop too."""
-        cards = query_cards_filtered(filter_options={"clans_excludes": ["Crane"]})
+        cards = query_cards_filtered(_search("-c:Crane"))
         assert len(cards) > 0
         assert all(not {"Crane", "All Clans"} & set(c["clans"] or []) for c in cards)
 
     def test_negated_format_with_unknown_reference_matches_nothing(self):
-        """A typo'd -format:<unknown> must fail closed to empty, not match the whole card pool."""
-        cards = query_cards_filtered(
-            filter_options={"format_filters_excludes": [(":", "no_such_format_xyz")]}
-        )
-        assert cards == []
+        query = _search("-format:no_such_format_xyz")
+        assert query.problems
+        assert query_cards_filtered(query) == []
 
     def test_text_search_with_filters(self):
-        """Should combine text search with property filters."""
-        cards = query_cards_filtered(text_query="Doji", filter_options={"types": ["Personality"]})
+        cards = query_cards_filtered(_search("Doji t:Personality"))
         assert len(cards) > 0
         for card in cards:
             assert (
@@ -429,26 +385,14 @@ class TestSQLFiltering:
             assert "Personality" in card["types"]
 
     def test_filter_by_legality(self):
-        """Should filter by format legality using subquery."""
-        cards = query_cards_filtered(
-            filter_options={"legality": ("A Brother's Destiny (Ivory Edition)", None)}
-        )
-        assert isinstance(cards, list)
-        assert all("card_id" in c for c in cards)
+        ivory = count_cards_filtered(_search('format:"Ivory Edition"'))
+        assert 0 < ivory < count_cards_filtered()
 
     def test_no_matches_returns_empty_list(self):
-        """Should return empty list when no cards match filters."""
-        cards = query_cards_filtered(text_query="XYZ_IMPOSSIBLE_MATCH_9999")
+        cards = query_cards_filtered(_search("XYZ_IMPOSSIBLE_MATCH_9999"))
         assert cards == []
 
-    def test_none_filter_value_ignored(self):
-        """Should ignore filters with None values."""
-        all_count = count_cards_filtered()
-        filtered_count = count_cards_filtered(filter_options={"clan": None})
-        assert all_count == filtered_count
-
     def test_results_include_image_path(self):
-        """Should include an image_path of the served form sets/<slug>/<file> (or None)."""
         cards, _ = query_cards_page(limit=5)
         for card in cards:
             assert "image_path" in card
@@ -477,16 +421,14 @@ class TestCardBacks:
 
 
 class TestLikeEscaping:
-    """Verify that LIKE/ILIKE wildcard characters are escaped in user input."""
-
     def test_percent_search_does_not_match_all(self):
         all_count = count_cards_filtered()
-        pct_count = count_cards_filtered(text_query="%")
+        pct_count = count_cards_filtered(_search("%"))
         assert pct_count < all_count
 
     def test_underscore_search_does_not_match_single_chars(self):
         all_count = count_cards_filtered()
-        under_count = count_cards_filtered(text_query="___")
+        under_count = count_cards_filtered(_search("___"))
         assert under_count < all_count
 
     def test_search_cards_percent(self):
@@ -496,8 +438,6 @@ class TestLikeEscaping:
 
 
 class TestPagination:
-    """Test SQL-level pagination via query_cards_page."""
-
     def test_custom_limit(self):
         cards, total = query_cards_page(limit=10)
         assert len(cards) == 10
@@ -511,6 +451,16 @@ class TestPagination:
         ids2 = {c["card_id"] for c in page2}
         assert ids1.isdisjoint(ids2)
 
+    def test_consecutive_pages_continue_one_sorted_listing(self):
+        query = _search("c:crane t:personality")
+        whole, _ = query_cards_page(query, limit=20, sort="force", order="desc")
+        first, _ = query_cards_page(query, limit=10, sort="force", order="desc")
+        second, _ = query_cards_page(query, limit=10, offset=10, sort="force", order="desc")
+
+        assert [c["card_id"] for c in first + second] == [c["card_id"] for c in whole]
+        forces = [c["force"] for c in whole if c["force"] is not None]
+        assert forces == sorted(forces, reverse=True)
+
     def test_offset_beyond_total_returns_empty(self):
         cards, total = query_cards_page(limit=10, offset=999999)
         assert cards == []
@@ -518,33 +468,28 @@ class TestPagination:
 
     def test_filters_reduce_total(self):
         _, all_total = query_cards_page(limit=1)
-        _, crane_total = query_cards_page(
-            filter_options={"clans": ["Crane"]},
-            limit=1,
-        )
+        _, crane_total = query_cards_page(_search("c:Crane"), limit=1)
         assert 0 < crane_total < all_total
 
     def test_text_query_with_pagination(self):
-        cards, total = query_cards_page(text_query="Doji", limit=5)
+        cards, total = query_cards_page(_search("Doji"), limit=5)
         assert total > 0
         assert len(cards) == 5
 
     def test_no_matches_returns_zero(self):
-        cards, total = query_cards_page(text_query="XYZ_IMPOSSIBLE_9999", limit=10)
+        cards, total = query_cards_page(_search("XYZ_IMPOSSIBLE_9999"), limit=10)
         assert cards == []
         assert total == 0
 
 
 class TestCountCardsFiltered:
-    """Test count-only query (no data fetch)."""
-
     def test_count_with_filter(self):
-        count = count_cards_filtered(filter_options={"clans": ["Crane"]})
-        cards = query_cards_filtered(filter_options={"clans": ["Crane"]})
+        count = count_cards_filtered(_search("c:Crane"))
+        cards = query_cards_filtered(_search("c:Crane"))
         assert count == len(cards)
 
     def test_count_no_match(self):
-        assert count_cards_filtered(text_query="XYZ_IMPOSSIBLE_9999") == 0
+        assert count_cards_filtered(_search("XYZ_IMPOSSIBLE_9999")) == 0
 
 
 class TestRandomCards:
@@ -622,38 +567,24 @@ def test_query_types_with_stat_invalid():
 
 
 @pytest.mark.parametrize(
-    "filter_options",
+    ("text", "keyword"),
     [
-        {"keywords": ["cavalry"]},
-        {"keywords": ["cavalry", "experienced"]},
-        {"keywords": ["cavalry"], "clans": ["Unicorn"], "force": (3, None)},
-        {"is_unique": True},
-        {"is_unique": True, "keywords": ["experienced"]},
-    ],
-    ids=[
-        "single_keyword",
-        "multiple_keywords",
-        "keyword_with_other_filters",
-        "is_unique_alone",
-        "is_unique_and_keyword",
+        ("is:cavalry", "Cavalry"),
+        ("is:cavalry c:Unicorn f>=3", "Cavalry"),
+        ("is:unique is:experienced", "Experienced"),
     ],
 )
-def test_keyword_and_unique_filters(filter_options):
-    """Test that keyword and is_unique filters produce valid results."""
-    results = query_cards_filtered("", filter_options)
+def test_keyword_filters_return_cards_with_the_keyword(text, keyword):
+    results = query_cards_filtered(_search(text))
 
-    assert isinstance(results, list)
-    if filter_options.get("is_unique"):
-        for card in results:
-            assert card.get("is_unique") is True
+    assert results
+    assert all(keyword in (c["keywords"] or []) for c in results)
 
 
 def test_double_faced_search_matches_back_returns_front():
     # The Dark Capital of the Spider's back face says "lose 2 Honor less" (the front says "1 Honor
     # less"). A rules search for the back's text must still return the front card, never a back row.
-    ids = {
-        c["card_id"] for c in query_cards_filtered("", {"rules_text_contains": ["2 Honor less"]})
-    }
+    ids = {c["card_id"] for c in query_cards_filtered(_search('o:"2 Honor less"'))}
     assert "the_dark_capital_of_the_spider" in ids
     assert not any(i.endswith("__back") for i in ids)
 
@@ -661,7 +592,7 @@ def test_double_faced_search_matches_back_returns_front():
 def test_double_faced_stat_matches_either_face():
     # Dark Capital's province_strength is 7 on the front, 9 on the back; ps:9 must find it via the
     # back and return the front.
-    ids = {c["card_id"] for c in query_cards_filtered("", {"province_strength": (9, 9)})}
+    ids = _ids("ps:9")
     assert "the_dark_capital_of_the_spider" in ids
     assert not any(i.endswith("__back") for i in ids)
 
@@ -669,12 +600,12 @@ def test_double_faced_stat_matches_either_face():
 def test_cross_face_filter_works_through_pagination_and_count():
     # A numeric filter yields a cross-face condition referencing the joined `back` row, so the
     # paginated data query and both COUNT queries must carry that join and agree on the total.
-    options = {"province_strength": (9, 9)}
-    cards, total = query_cards_page("", options, limit=60, offset=0)
+    query = _search("ps:9")
+    cards, total = query_cards_page(query, limit=60, offset=0)
     ids = {c["card_id"] for c in cards}
     assert "the_dark_capital_of_the_spider" in ids
     assert not any(i.endswith("__back") for i in ids)
-    assert count_cards_filtered("", options) == total
+    assert count_cards_filtered(query) == total
 
 
 def test_get_back_faces_returns_the_backs_the_fronts_link_with_their_prints():
@@ -718,14 +649,25 @@ def test_printing_level_special_back():
     assert clan["back_title"] is None and clan["back_flavor_text"] is None
 
 
+def test_flavor_search_reads_a_print_whose_only_flavor_is_its_back():
+    assert "kyuden_kitsune" in _ids('ft:"And I am twenty-one"')
+
+
+def test_search_vocabulary_lists_every_set_a_shared_code_names_earliest_first():
+    vocabulary = load_search_vocabulary()
+
+    promos = vocabulary.sets["promo"]
+    assert len(promos) > 1
+    assert promos[0] in vocabulary.dated_sets
+    assert vocabulary.sets[promos[0].lower()] == (promos[0],)
+    assert vocabulary.card_types["personality"] == "Personality"
+    assert vocabulary.formats["legacy"] == ("Legacy",)
+    assert "cavalry" in vocabulary.keywords
+
+
 def test_scroll_prose_searchable_via_flavor():
     # A scroll's prose lives in back_flavor and is reachable through flavor: like printed flavor.
-    ids = {
-        c["card_id"]
-        for c in query_cards_filtered(
-            filter_options={"flavor": ["Togashi Hoshi led the Dragon army"]}
-        )
-    }
+    ids = _ids('ft:"Togashi Hoshi led the Dragon army"')
     assert "iron_mountain" in ids
 
 
@@ -733,9 +675,7 @@ def test_name_sort_groups_experience_versions_by_base_name():
     # A character's experience versions sort together by base name (an epithet like "Seven Thunder"
     # must not split the line), then by experience: Inexperienced < base < Exp < Exp2 < Exp3. So the
     # "Experienced 2CW" epithet version lands between Exp2 and Exp3, not after Exp3.
-    cards, _ = query_cards_page(
-        text_query="Bayushi Kachiko", filter_options={"types": ["Personality"]}
-    )
+    cards, _ = query_cards_page(_search('"Bayushi Kachiko" t:Personality'))
     titles = [c["extended_title"] for c in cards]
     line = [
         "Bayushi Kachiko • Inexperienced",

@@ -12,15 +12,16 @@ const SCROLL_MARGIN_PX = 60; // load the next page once the list scrolls within 
 // or cleared — is remembered across opens within the session, since the next token is often the same.
 let lastQuery = 't:proxy';
 
-// include:all surfaces token/proxy/non-deck cards (e.g. t:proxy) the default search hides.
-const withTokens = (query) => (query ? `${query} include:all` : 'include:all');
+// include:all surfaces token/proxy/non-deck cards (e.g. t:proxy) the default search hides. The
+// parentheses keep it outside any OR the typed query has, where it would apply to one branch only.
+export const withTokens = (query) => (query ? `(${query}) include:all` : 'include:all');
 
 const fetchPage = async (query, offset) => {
   const res = await fetch(
     `/api/cards?search=${encodeURIComponent(query)}&limit=${PAGE}&offset=${offset}`,
   );
   const data = await res.json();
-  return { cards: data.cards ?? [], hasMore: !!data.has_more };
+  return { cards: data.cards ?? [], hasMore: !!data.has_more, problems: data.problems ?? [] };
 };
 
 // Open the search over the board; the previewed card spawns as a token at `position` (board-local).
@@ -134,6 +135,9 @@ export function openTokenSearch({ imgBase, position, send, searchPage = fetchPag
     loading = false;
     if (!page) return;
     if (reset) list.replaceChildren();
+    if (reset && page.problems?.length) {
+      list.append(node('li', 'token-search-problems', page.problems.join('. ')));
+    }
     const rows = page.cards.map(resultRow);
     list.append(...rows);
     offset += page.cards.length;

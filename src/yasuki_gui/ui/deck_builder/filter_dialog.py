@@ -1,5 +1,6 @@
 import tkinter as tk
 from tkinter import messagebox
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from typing import Any
 from yasuki_core.database import (
@@ -15,6 +16,23 @@ from yasuki_core.database import (
     query_stat_ranges,
     query_all_stat_type_mappings,
 )
+from yasuki_core.search.query import (
+    ClanIs,
+    DeckIs,
+    InFormat,
+    InSet,
+    Not,
+    Predicate,
+    RarityIs,
+    SearchQuery,
+    StatRange,
+    TypeIs,
+    all_of,
+    any_of,
+    implied_includes,
+)
+from yasuki_core.search.parse import STATS
+from yasuki_core.search.vocabulary import clan_groups
 
 
 def _deck_to_display(deck: str) -> str:
@@ -57,6 +75,39 @@ class FilterOptions:
     def clear(self) -> None:
         """Remove all filters."""
         self.filters.clear()
+
+    def to_query(self) -> SearchQuery:
+        """
+        Build the search these filters describe: every filter must hold, and a multi-select filter
+        holds when any selected value does.
+
+        A selected format sets the active format. Its legality statuses pick the cards legal in it,
+        the cards not legal in it, or both.
+        """
+        filters = self.filters
+        format_name, statuses = filters.get("legality") or (None, ())
+        clans = clan_groups(filters.get("clans", ()))
+        predicate = all_of(
+            _legality(format_name, statuses),
+            InSet(tuple(filters["sets"])) if filters.get("sets") else None,
+            any_of(*(DeckIs(deck) for deck in filters.get("decks", ()))),
+            any_of(*(TypeIs(card_type) for card_type in filters.get("types", ()))),
+            any_of(*(ClanIs(clans[clan.lower()]) for clan in filters.get("clans", ()))),
+            RarityIs(tuple(filters["rarities"])) if filters.get("rarities") else None,
+            *(StatRange(name, *bounds) for name, bounds in filters.items() if name in STATS),
+        )
+        return SearchQuery(
+            predicate=predicate,
+            includes=implied_includes(predicate),
+            active_format=format_name,
+        )
+
+
+def _legality(format_name: str | None, statuses: Sequence[str]) -> Predicate | None:
+    if not format_name or set(statuses) == {"legal", "not_legal"}:
+        return None
+    legal = InFormat((format_name,))
+    return Not(legal) if "not_legal" in statuses else legal
 
 
 class FilterDialog:
@@ -179,15 +230,21 @@ class FilterDialog:
         legality_frame = tk.LabelFrame(parent, text="Legality", padx=8, pady=8)
         legality_frame.pack(fill="x", pady=(8, 0))
 
-        tk.Checkbutton(
-            legality_frame, text="Legal", variable=self.legal_var, command=self._update_card_count
-        ).pack(anchor="w")
-        tk.Checkbutton(
-            legality_frame,
-            text="Not Legal",
-            variable=self.not_legal_var,
-            command=self._update_card_count,
-        ).pack(anchor="w")
+        self.legality_checks = [
+            tk.Checkbutton(
+                legality_frame, text=text, variable=variable, command=self._update_card_count
+            )
+            for text, variable in (("Legal", self.legal_var), ("Not Legal", self.not_legal_var))
+        ]
+        for check in self.legality_checks:
+            check.pack(anchor="w")
+        self._sync_legality_checks()
+
+    def _sync_legality_checks(self) -> None:
+        """Enable the legality statuses only while a format is selected, the one they apply to."""
+        state = tk.NORMAL if self._get_selected_format() else tk.DISABLED
+        for check in self.legality_checks:
+            check.configure(state=state)
 
     def _create_arc_box(self, parent: tk.Frame) -> None:
         """Create the Arc formats box."""
@@ -1232,37 +1289,9 @@ class FilterDialog:
     def _apply(self) -> None:
         """Apply filter settings and close dialog."""
         new_options = FilterOptions()
-
-        # Get selected format from any listbox
-        format_name = None
-
-        # Check each listbox for selection
-        if self.arc_listbox.curselection():
-            idx = self.arc_listbox.curselection()[0]
-            format_name = self.arc_listbox.get(idx)
-        elif self.formats_listbox.curselection():
-            idx = self.formats_listbox.curselection()[0]
-            format_name = self.formats_listbox.get(idx)
-        elif self.misc_listbox.curselection():
-            idx = self.misc_listbox.curselection()[0]
-            format_name = self.misc_listbox.get(idx)
-
-        # Get selected legality statuses
+        format_name = self._get_selected_format()
         statuses = self._get_selected_statuses()
-
-        # Special handling for "Not Legal (Proxy)" format
-        # This format specifically contains not_legal cards, so we should always include that status
-        if format_name == "Not Legal (Proxy)" and "not_legal" not in statuses:
-            statuses.append("not_legal")
-
-        # Check if user wants non-default legality filtering
-        # Default is: Legal=True, Not Legal=False
-        is_default_legality = self.legal_var.get() and not self.not_legal_var.get()
-
-        # Apply legality filter if:
-        # 1. A format is selected, OR
-        # 2. Legality is non-default (user wants specific legality filtering)
-        if format_name or not is_default_legality:
+        if format_name:
             if not statuses:
                 messagebox.showwarning(
                     "No Status Selected",
@@ -1351,6 +1380,7 @@ class FilterDialog:
 
     def _update_card_count(self) -> None:
         """Update the card count label based on current filter selections."""
+        self._sync_legality_checks()
         # Skip updates during bulk operations to avoid performance issues
         if self._updating_filters:
             return
@@ -1370,19 +1400,10 @@ class FilterDialog:
             # Build filter options from current UI state
             filter_options = {}
 
-            # Get format and legality
             format_name = self._get_selected_format()
             statuses = self._get_selected_statuses()
-
-            # Special handling for "Not Legal (Proxy)" format
-            if format_name == "Not Legal (Proxy)" and "not_legal" not in statuses:
-                statuses.append("not_legal")
-
-            # Only add legality filter if format is selected or legality is non-default
-            is_default_legality = self.legal_var.get() and not self.not_legal_var.get()
-            if format_name or not is_default_legality:
-                if statuses:
-                    filter_options["legality"] = (format_name, statuses)
+            if format_name and statuses:
+                filter_options["legality"] = (format_name, statuses)
 
             # Get set selections
             selected_sets = [self.set_listbox.get(i) for i in self.set_listbox.curselection()]
@@ -1433,7 +1454,7 @@ class FilterDialog:
                         pass
 
             # Query database with current filters
-            count = count_cards_filtered(filter_options=filter_options)
+            count = count_cards_filtered(FilterOptions(filter_options).to_query())
 
             # Update label
             self.card_count_label.config(text=f"Current filters will return: {count} cards")

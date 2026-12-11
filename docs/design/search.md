@@ -34,6 +34,12 @@ name: `format:ivory`, `format:"Ivory Edition"` and
 `format:"A Brother's Destiny (Ivory Edition)"` find the same cards. `format:"A Brother's Destiny"`
 names both the Ivory Edition and Twenty Festivals formats and matches either.
 
+`rarity:` takes a rarity's full name, or its first letter when no other rarity shares it:
+`r:c` is `r:common`, while `r:p` is ambiguous between Promo and Premium. A card matches when any
+printing has the rarity. Common, Uncommon and Rare form a ladder that the numeric operators
+compare along, so `r>=uncommon` finds Uncommon and Rare printings. Fixed, Promo and Premium are
+not on it.
+
 ## Numeric fields
 
 `force` (`f`), `chi`, `focus`, `gold` (cost), `ph` (personal honor),
@@ -48,6 +54,7 @@ Experienced 2 and up.
 | `>=` | Greater or equal | `force>=4` |
 | `<` | Less than | `chi<2` |
 | `<=` | Less or equal | `gold<=3` |
+| `!=` | Not equal, on any field: `r!=rare` is `-r:rare` | `force!=3` |
 | `N-M` | Inclusive range | `force:2-4` |
 
 ## Keyword filters
@@ -65,15 +72,18 @@ Besides keywords and `is:unique`/`is:banned`, two card flags are searchable:
 
 ## Combining terms
 
-Terms are ANDed by default. Use `OR` for alternatives, `(...)` to group, `-` to
-exclude, and `!"..."` for an exact card-name match:
+Terms are ANDed by default. Use `OR` for alternatives, `(...)` to group, `-` or
+`NOT` to exclude, and `!"..."` for an exact card-name match:
 
 ```
 clan:Crane type:personality force>3            # all three (AND)
 clan:Crane OR clan:Lion                         # either clan
 (c:crane is:courtier) OR (c:lion is:samurai)    # Crane courtiers or Lion samurai
-is:shugenja|courtier                            # either keyword (is: pipe)
+is:shugenja|courtier                            # either keyword
+c:crane|lion                                    # either clan
+is:"emerald champion"&"battle maiden"           # both keywords
 clan:Crane -type:event                          # Crane, excluding events
+NOT c:crane                                     # every card outside the Crane
 -(c:crab OR c:scorpion)                         # neither clan
 -doji                                           # exclude cards matching "doji"
 "Doji Hoturi"                                   # substring phrase
@@ -81,7 +91,13 @@ clan:Crane -type:event                          # Crane, excluding events
 ```
 
 `AND` binds tighter than `OR`, so `a OR b c` means `a OR (b AND c)`. Parentheses
-override that. Queries are case-insensitive (`clan:crane` = `clan:Crane`).
+override that. Queries are case-insensitive (`clan:crane` = `clan:Crane`), and so
+are the operators: `and`, `or` and `not` work like `AND`, `OR` and `NOT`. To search
+for a title containing one of those words, quote it: `"not this day"`.
+
+Within one field, `|` separates alternatives and `&` joins values that must all
+hold, with `&` binding tighter. Both work on every field, and a `|` or `&` inside
+quotes is part of the value.
 
 A card's name is its title, and a subtitle is not part of it (CR, Card Subtitles). An exact match
 takes either form: `!"Hida Kozan"` finds every card titled Hida Kozan, and
@@ -89,11 +105,32 @@ takes either form: `!"Hida Kozan"` finds every card titled Hida Kozan, and
 search the subtitle too.
 
 `-` works on any field: `-type:event`, `-clan:crane`, `-artist:Urbach`,
-`-format>=diamond`. For an inequality it is the strict complement of the positive
-filter. `-format>=diamond` means "legal in **no** format at or after diamond"
-(cards that rotated out earlier), not "legal in some earlier format". An
-unresolvable reference in a negated `format`/`set` term (a typo like `-set:xyz`)
-matches nothing rather than everything.
+`-format>=diamond`. A negated term matches exactly the cards the term does not,
+including cards that print no value for the field. For an inequality that makes it
+the strict complement of the positive filter. `-format>=diamond` means "legal in
+**no** format at or after diamond" (cards that rotated out earlier), not "legal in
+some earlier format".
+
+## Mistakes
+
+A term that names something that does not exist matches no card, and neither does
+the query containing it, wherever the term sits. The search reports each mistake:
+an unknown field (`foo:bar`), a value no card carries (`t:foo`, `is:kenshi`,
+`set:xyz`), a number that is not one (`force>abc`), an operator the field does not
+take (`o>bow`), and an `include:` under `OR` or `-`, where it cannot apply to the
+whole query. A mistaken rarity, deck or card type lists the valid ones, and a mistaken
+clan, format, set or keyword suggests the closest spellings. The names come from the card database when the server or client starts,
+so a set or keyword added there is searchable after a restart, with no code change.
+
+## From text to SQL
+
+{func}`~yasuki_core.search.parse.parse_query` reads the query against a
+{class}`~yasuki_core.search.vocabulary.Vocabulary` loaded from the card database
+and returns a {class}`~yasuki_core.search.query.SearchQuery`: a tree of
+predicates from {mod}`yasuki_core.search.query`, the whole-query settings, and
+the mistakes found. {func}`~yasuki_core.search.compile_sql.build_card_filter`
+turns it into a SQL `WHERE` clause. The tree names no column, so another
+backend can evaluate the same query.
 
 ## Examples
 
@@ -107,4 +144,4 @@ is:cavalry clan:Unicorn force>=3          # Unicorn cavalry rush
 t:personality gold<=2 -is:unique          # cheap non-unique personalities
 ```
 
-The search box and the filter dialog combine. Queries parse alongside any active dialog filters.
+The search box and the filter dialog combine with AND: a card must satisfy both.

@@ -227,6 +227,10 @@ body {
   gap: 6px;
 }
 .search-row input { flex: 1; }
+.search-problems {
+  font-size: 0.8rem;
+  color: var(--accent-ink);
+}
 .filter-row {
   display: flex;
   gap: 6px;

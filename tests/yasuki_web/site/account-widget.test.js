@@ -75,14 +75,19 @@ describe('updateDisplayName', () => {
 });
 
 describe('searchCards', () => {
-  it('returns the cards array for a query', async () => {
-    fetch.mock.mockImplementation(() => respond({ cards: [{ card_id: 'doji' }] }));
-    assert.deepEqual(await searchCards('doji'), [{ card_id: 'doji' }]);
+  it('returns the cards and problems for a query', async () => {
+    fetch.mock.mockImplementation(() =>
+      respond({ cards: [{ card_id: 'doji' }], problems: ['no set is named "xyz"'] }),
+    );
+    assert.deepEqual(await searchCards('doji'), {
+      cards: [{ card_id: 'doji' }],
+      problems: ['no set is named "xyz"'],
+    });
     assert.match(fetch.mock.calls[0].arguments[0], /\/api\/cards\?search=doji&limit=24/);
   });
 
   it('skips the request and returns empty for a blank query', async () => {
-    assert.deepEqual(await searchCards('  '.trim()), []);
+    assert.deepEqual(await searchCards('  '.trim()), { cards: [], problems: [] });
     assert.equal(fetch.mock.calls.length, 0);
   });
 });

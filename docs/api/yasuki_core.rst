@@ -152,10 +152,10 @@ yasuki_core
     yasuki_core.paths <yasuki_core.paths>
     yasuki_core.rulebook <yasuki_core.rulebook>
     yasuki_core.ruleset <yasuki_core.ruleset>
-    yasuki_core.search <yasuki_core.search>
-    yasuki_core.search.boolean_query <yasuki_core.search.boolean_query>
     yasuki_core.search.compile_sql <yasuki_core.search.compile_sql>
-    yasuki_core.search.parse_search <yasuki_core.search.parse_search>
+    yasuki_core.search.parse <yasuki_core.search.parse>
+    yasuki_core.search.query <yasuki_core.search.query>
+    yasuki_core.search.vocabulary <yasuki_core.search.vocabulary>
     yasuki_core.sim.cli <yasuki_core.sim.cli>
     yasuki_core.sim.harness <yasuki_core.sim.harness>
     yasuki_core.sim.metrics <yasuki_core.sim.metrics>

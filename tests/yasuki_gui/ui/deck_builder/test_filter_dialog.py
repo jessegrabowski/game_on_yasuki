@@ -1,4 +1,18 @@
+import pytest
+
 from yasuki_gui.ui.deck_builder.filter_dialog import FilterOptions, FilterDialog
+from yasuki_core.search.query import (
+    And,
+    ClanIs,
+    DeckIs,
+    InFormat,
+    InSet,
+    Not,
+    Or,
+    RarityIs,
+    StatRange,
+    TypeIs,
+)
 import tkinter as tk
 
 
@@ -39,6 +53,69 @@ def test_filter_options_clear():
     assert opts.filters == {}
 
 
+def test_filter_options_and_the_filters_and_or_the_selections_within_one():
+    query = FilterOptions(
+        {
+            "legality": ("Legacy", ["legal"]),
+            "decks": ["Fate"],
+            "types": ["Personality", "Holding"],
+            "clans": ["Akasha"],
+            "force": (2, None),
+        }
+    ).to_query()
+
+    assert query.predicate == And(
+        (
+            InFormat(("Legacy",)),
+            DeckIs("Fate"),
+            Or((TypeIs("Personality"), TypeIs("Holding"))),
+            ClanIs(("naga", "akasha")),
+            StatRange("force", 2, None),
+        )
+    )
+    assert query.active_format == "Legacy"
+    assert query.includes == frozenset()
+
+
+def test_filter_options_without_a_format_pin_nothing():
+    query = FilterOptions(
+        {
+            "legality": (None, ["legal", "not_legal"]),
+            "sets": ["Imperial Edition", "Jade Edition"],
+            "rarities": ["Rare", "Fixed"],
+            "chi": (1, 3),
+        }
+    ).to_query()
+
+    assert query.predicate == And(
+        (
+            InSet(("Imperial Edition", "Jade Edition")),
+            RarityIs(("Rare", "Fixed")),
+            StatRange("chi", 1, 3),
+        )
+    )
+    assert query.active_format is None
+
+
+def test_the_proxy_format_shows_the_cards_a_search_hides():
+    query = FilterOptions({"legality": ("Not Legal (Proxy)", ["legal"])}).to_query()
+    assert query.includes == {"all"}
+
+
+@pytest.mark.parametrize(
+    ("statuses", "predicate"),
+    [
+        (["legal"], InFormat(("Legacy",))),
+        (["not_legal"], Not(InFormat(("Legacy",)))),
+        (["legal", "not_legal"], None),
+    ],
+)
+def test_legality_statuses_pick_the_cards_legal_in_the_format_or_not(statuses, predicate):
+    query = FilterOptions({"legality": ("Legacy", statuses)}).to_query()
+    assert query.predicate == predicate
+    assert query.active_format == "Legacy"
+
+
 def test_filter_dialog_with_existing_options():
     """Test that FilterDialog can be created with existing filter options without errors."""
     root = tk.Tk()
@@ -55,6 +132,24 @@ def test_filter_dialog_with_existing_options():
         assert dialog.current_options == existing_opts
 
         # Clean up
+        dialog.win.destroy()
+    finally:
+        root.destroy()
+
+
+@pytest.mark.parametrize(
+    ("legality", "state"),
+    [(None, tk.DISABLED), (("Clan Wars (Imperial)", ["legal"]), tk.NORMAL)],
+)
+def test_legality_statuses_are_enabled_only_with_a_format_selected(legality, state):
+    root = tk.Tk()
+    try:
+        options = FilterOptions({"legality": legality} if legality else {})
+        dialog = FilterDialog(root, current_options=options)
+        dialog._update_card_count()
+
+        assert [str(check.cget("state")) for check in dialog.legality_checks] == [state, state]
+
         dialog.win.destroy()
     finally:
         root.destroy()

@@ -31,16 +31,18 @@ export async function updateDisplayName(displayName) {
   return { ok: false, error: await _errorMessage(res) };
 }
 
-// Card name/text search, capped — for the avatar card picker. Returns the cards array (empty on
-// any failure).
+// Card name/text search, capped — for the avatar card picker. Returns { cards, problems }, both
+// empty on any failure; problems says why a query is invalid.
 export async function searchCards(query) {
-  if (!query) return [];
+  const none = { cards: [], problems: [] };
+  if (!query) return none;
   try {
     const res = await fetch(`/api/cards?search=${encodeURIComponent(query)}&limit=24`);
-    if (!res.ok) return [];
-    return (await res.json()).cards ?? [];
+    if (!res.ok) return none;
+    const body = await res.json();
+    return { cards: body.cards ?? [], problems: body.problems ?? [] };
   } catch {
-    return [];
+    return none;
   }
 }
 

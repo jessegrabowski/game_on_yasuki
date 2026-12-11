@@ -1,12 +1,20 @@
 from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING
 
-from yasuki_core.database import query_all_cards, get_prints_by_card_id, query_cards_filtered
+from yasuki_core.database import (
+    get_prints_by_card_id,
+    load_search_vocabulary,
+    query_all_cards,
+    query_cards_filtered,
+)
 from yasuki_core.card_art import CustomPrint, custom_print_id
 from yasuki_gui.ui.deck_builder.custom_art import custom_print_record
+from yasuki_core.search.parse import parse_query
+from yasuki_core.search.query import SearchQuery, combine
 
 if TYPE_CHECKING:
     from yasuki_gui.ui.deck_builder.filter_dialog import FilterOptions
+
 
 _CARDS_CACHE: list[dict] | None = None
 
@@ -326,45 +334,22 @@ class DeckBuilderRepository:
         """Return the recipe behind a synthetic custom-print id, or None for a real print."""
         return self._custom_prints.get(print_id)
 
-    def filter_cards(
-        self,
-        query: str,
-        filter_options: "FilterOptions | dict | None" = None,
-    ) -> list[dict]:
+    def filter_cards(self, text: str, filter_options: "FilterOptions | None" = None) -> list[dict]:
         """
-        Filter cards by search query and optional property filters.
-
-        Uses SQL-based filtering for optimal performance.
-        Sorts results by name, then by experience level within each name group.
+        Find the cards matching a search, sorted by name and then experience level.
 
         Parameters
         ----------
-        query : str
-            Search query (case-insensitive)
-        filter_options : FilterOptions, dict, or None
-            Filter options containing property constraints.
-            Can be FilterOptions object or dict of filters.
-
-        Returns
-        -------
-        filtered : list of dict
-            Cards matching the query and filters, sorted by name and experience level
+        text : str
+            The search box's query.
+        filter_options : FilterOptions, optional
+            The filter dialog's selections, ANDed with the query.
         """
-        # Convert FilterOptions to dict for database query
-        filter_dict = None
+        query = parse_query(text, load_search_vocabulary())
         if filter_options:
-            if isinstance(filter_options, dict):
-                filter_dict = filter_options
-            elif hasattr(filter_options, "has_filters") and filter_options.has_filters():
-                filter_dict = filter_options.filters
-
-        # Performance optimization: use cached cards when no query and no filters
-        # This avoids expensive database query when showing all cards
-        if not query and not filter_dict:
-            # Return cached cards sorted by name and experience
+            query = combine(query, filter_options.to_query())
+        if query == SearchQuery():
             return sorted(self._all_cards, key=_card_sort_key)
 
-        cards = query_cards_filtered(text_query=query, filter_options=filter_dict)
-
-        # Sort by name and experience level (SQL sorts by name, we refine with experience)
+        cards = query_cards_filtered(query)
         return sorted(cards, key=_card_sort_key)

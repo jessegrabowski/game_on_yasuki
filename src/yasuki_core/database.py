@@ -2,6 +2,7 @@ import os
 import re
 from contextlib import contextmanager
 from collections.abc import Generator
+from functools import cache
 
 import psycopg
 from psycopg.rows import dict_row
@@ -11,12 +12,14 @@ import logging
 
 from yasuki_core.card_identity import card_slug, current_id
 from yasuki_core.game_pieces.constants import RULEBOOK_PROXY_IDS
-from yasuki_core.search.compile_sql import (
+from yasuki_core.search.compile_sql import build_card_filter, escape_like
+from yasuki_core.search.query import SearchQuery
+from yasuki_core.search.vocabulary import (
     ALL_CLANS_MARKER,
     CLAN_CANONICAL,
-    active_format_from_options,
-    build_card_filter,
-    escape_like,
+    Vocabulary,
+    clan_groups,
+    rarity_names,
 )
 
 logger = logging.getLogger(__name__)
@@ -211,8 +214,8 @@ def _card_select(active_format: str | None = None) -> tuple[str, list]:
     Parameters
     ----------
     active_format : str, optional
-        Format name or its short block alias (e.g. ``"shattered"``) whose arc and era the default
-        print should reflect. When omitted, the default print is chosen by release date alone.
+        Name of the format whose arc and era the default print should reflect. When omitted, the
+        default print is chosen by release date alone.
 
     Returns
     -------
@@ -223,11 +226,10 @@ def _card_select(active_format: str | None = None) -> tuple[str, list]:
         params.
     """
     if active_format:
-        # Resolve the active format once (by any name it answers to, matching whatever the search
-        # parser emitted) so the print ordering below can reference its arc and era.
+        # Resolve the active format once so the print ordering below can reference its arc and era.
         format_join = (
             "\n    LEFT JOIN LATERAL (SELECT f.arc, f.legal_from FROM formats f"
-            " WHERE lower(%s) = ANY(f.search_names) LIMIT 1) af ON true"
+            " WHERE f.name = %s) af ON true"
         )
         # Keys: in-arc first; earliest in-arc / newest in-era otherwise; future-arc prints last.
         order_clause = (
@@ -793,28 +795,25 @@ def query_all_clans() -> list[str]:
             return results
 
 
-def query_clans_filtered(text_query: str = "", filter_options: dict | None = None) -> list[str]:
+def query_clans_filtered(query: SearchQuery | None = None) -> list[str]:
     """
-    Fetch the distinct clans among cards matching the given filters.
+    Fetch the distinct clans among cards matching a query.
 
-    Powers the deck builder's clan dropdown. The ``clans`` filter and the universal "All Clans"
-    marker are both excluded, leaving the selectable clans that have a matching card.
+    Powers the deck builder's clan dropdown. The universal "All Clans" marker is excluded, leaving
+    the selectable clans that have a matching card.
 
     Parameters
     ----------
-    text_query : str
-        Free-text search applied to name, id, and rules text, matching ``query_cards_page``.
-    filter_options : dict, optional
-        Property filters in the same format ``query_cards_page`` accepts. The ``clans`` key is
-        ignored.
+    query : SearchQuery, optional
+        The cards to collect clans from. A query naming a clan narrows the list to that clan, so
+        the dropdown's own selection belongs outside it. Default every deck card.
 
     Returns
     -------
     clans : list of str
         Clan names with at least one matching card, sorted alphabetically.
     """
-    options = {k: v for k, v in filter_options.items() if k != "clans"} if filter_options else None
-    where_clause, params = build_card_filter(text_query, options)
+    where_clause, params = build_card_filter(query)
     sql = (
         f"SELECT DISTINCT cc.clan FROM cards c {_CROSS_FACE_JOIN}"
         f" JOIN card_clans cc ON cc.card_id = c.card_id {where_clause}"
@@ -1099,33 +1098,22 @@ def query_sets_by_format(format_name: str) -> list[str]:
             return [row["set_name"] for row in cur.fetchall()]
 
 
-def query_cards_filtered(
-    text_query: str = "",
-    filter_options: dict | None = None,
-) -> list[dict]:
+def query_cards_filtered(query: SearchQuery | None = None) -> list[dict]:
     """
-    Query cards with dynamic SQL-based filtering.
-
-    Returns all matching rows. For paginated access, use
-    ``query_cards_page`` instead.
+    Query every card matching a search. For paginated access, use ``query_cards_page``.
 
     Parameters
     ----------
-    text_query : str
-        Search query for card name or ID (case-insensitive)
-    filter_options : dict, optional
-        Dictionary of property filters. Keys are property names, values are
-        constraints.  Special filters:
-        - "legality": tuple of (format_name, list of statuses)
-        - Other keys map directly to card table columns
+    query : SearchQuery, optional
+        The search. Default every deck card.
 
     Returns
     -------
     cards : list of dict
-        Card records matching all filter criteria, sorted by name
+        Card records matching the search, sorted by name.
     """
-    where_clause, params = build_card_filter(text_query, filter_options)
-    select_sql, select_params = _card_select(active_format_from_options(filter_options))
+    where_clause, params = build_card_filter(query)
+    select_sql, select_params = _card_select(query.active_format if query else None)
     sql = f"{select_sql} {where_clause} ORDER BY c.name"
     params = select_params + params
 
@@ -1175,8 +1163,7 @@ def _order_by_clause(sort: str, order: str) -> str:
 
 
 def query_cards_page(
-    text_query: str = "",
-    filter_options: dict | None = None,
+    query: SearchQuery | None = None,
     *,
     limit: int = 100,
     offset: int = 0,
@@ -1191,10 +1178,8 @@ def query_cards_page(
 
     Parameters
     ----------
-    text_query : str
-        Search query for card name or ID (case-insensitive)
-    filter_options : dict, optional
-        Property filters (same format as ``query_cards_filtered``)
+    query : SearchQuery, optional
+        The search. Default every deck card.
     limit : int
         Maximum rows to return (default 100)
     offset : int
@@ -1213,11 +1198,18 @@ def query_cards_page(
     total : int
         Total number of cards matching the filters (for pagination metadata)
     """
-    where_clause, params = build_card_filter(text_query, filter_options)
-    select_sql, select_params = _card_select(active_format_from_options(filter_options))
+    where_clause, params = build_card_filter(query)
+    select_sql, select_params = _card_select(query.active_format if query else None)
 
     count_sql = f"SELECT COUNT(*) AS n FROM cards c {_CROSS_FACE_JOIN} {where_clause}"
-    data_sql = f"{select_sql} {where_clause} {_order_by_clause(sort, order)} LIMIT %s OFFSET %s"
+    order_by = _order_by_clause(sort, order)
+    # The page is cut from bare card ids first, so the per-card default-print join in the select
+    # runs for the page alone, never for every match.
+    page_ids = (
+        f"SELECT c.card_id FROM cards c {_CROSS_FACE_JOIN} {where_clause} {order_by}"
+        " LIMIT %s OFFSET %s"
+    )
+    data_sql = f"{select_sql} WHERE c.card_id IN ({page_ids}) {order_by}"
     data_params = select_params + params + [limit, offset]
 
     with get_db_connection() as conn:
@@ -1238,35 +1230,88 @@ def query_cards_page(
     return cards, total
 
 
-def count_cards_filtered(
-    text_query: str = "",
-    filter_options: dict | None = None,
-) -> int:
+def count_cards_filtered(query: SearchQuery | None = None) -> int:
     """
-    Count cards matching filters without fetching row data.
+    Count the cards matching a search without fetching row data.
 
     Skips the lateral print join, making it significantly cheaper than
     ``query_cards_filtered`` when only the count is needed.
 
     Parameters
     ----------
-    text_query : str
-        Search query for card name or ID (case-insensitive)
-    filter_options : dict, optional
-        Property filters (same format as ``query_cards_filtered``)
+    query : SearchQuery, optional
+        The search. Default every deck card.
 
     Returns
     -------
     count : int
         Number of matching cards
     """
-    where_clause, params = build_card_filter(text_query, filter_options)
+    where_clause, params = build_card_filter(query)
     sql = f"SELECT COUNT(*) AS n FROM cards c {_CROSS_FACE_JOIN} {where_clause}"
 
     with get_db_connection() as conn:
         with conn.cursor() as cur:
             cur.execute(sql, params)
             return cur.fetchone()["n"]
+
+
+@cache
+def load_search_vocabulary() -> Vocabulary:
+    """
+    Read every name a search may use from the card database, once per process.
+
+    A reseed of the card database reaches searches after the process restarts.
+
+    Raises
+    ------
+    LookupError
+        If the card database is not seeded, so that an empty vocabulary is never cached.
+    """
+    with get_db_connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute("SELECT unnest(enum_range(NULL::card_type))::text AS name")
+            card_types = {row["name"].lower(): row["name"] for row in cur.fetchall()}
+            cur.execute("SELECT unnest(enum_range(NULL::deck_type))::text AS name")
+            decks = {row["name"].lower(): row["name"] for row in cur.fetchall()}
+            cur.execute("SELECT DISTINCT clan FROM card_clans")
+            clans = clan_groups(row["clan"] for row in cur.fetchall())
+            cur.execute("SELECT DISTINCT lower(keyword) AS keyword FROM card_keywords")
+            keywords = frozenset(row["keyword"] for row in cur.fetchall())
+            cur.execute("SELECT DISTINCT rarity FROM prints WHERE rarity <> ''")
+            rarities = rarity_names(row["rarity"] for row in cur.fetchall())
+            cur.execute(
+                "SELECT set_name, code, release_date FROM l5r_sets"
+                " ORDER BY release_date NULLS LAST, set_name"
+            )
+            set_rows = cur.fetchall()
+            cur.execute(
+                "SELECT name, search_names, legal_from FROM formats"
+                " ORDER BY legal_from NULLS LAST, name"
+            )
+            format_rows = cur.fetchall()
+    if not set_rows or not keywords:
+        raise LookupError("The card database has no sets or keywords. Run pixi run install-db.")
+
+    sets: dict[str, tuple[str, ...]] = {}
+    for row in set_rows:
+        for key in {name.lower() for name in (row["set_name"], row["code"]) if name}:
+            sets[key] = (*sets.get(key, ()), row["set_name"])
+    formats: dict[str, tuple[str, ...]] = {}
+    for row in format_rows:
+        for name in row["search_names"] or (row["name"].lower(),):
+            formats[name] = (*formats.get(name, ()), row["name"])
+    return Vocabulary(
+        card_types=card_types,
+        decks=decks,
+        clans=clans,
+        keywords=keywords,
+        rarities=rarities,
+        sets=sets,
+        dated_sets=frozenset(row["set_name"] for row in set_rows if row["release_date"]),
+        formats=formats,
+        timeline_formats=frozenset(row["name"] for row in format_rows if row["legal_from"]),
+    )
 
 
 def query_random_cards(
