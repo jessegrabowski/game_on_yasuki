@@ -66,6 +66,10 @@ _NUMERIC_STATS = (
 # excludes the exact operators, which take a different code path.
 _RANGE_OPS = {">": ">", ">=": ">=", "<": "<", "<=": "<="}
 
+# A `format:` reference matched against every name the format answers to (formats.search_names
+# holds them lowercased). One placeholder.
+_FORMAT_NAMED = "lower(%s) = ANY(search_names)"
+
 # `is:` presence flags -> the nullable column whose being-populated they test. Keys are hardcoded,
 # so interpolating the column into `c.<col> IS NOT NULL` is injection-safe.
 _PRESENCE_COLUMNS = {"is_flip": "back_card_id", "has_errata": "errata_text"}
@@ -212,7 +216,7 @@ def _emit_condition(property_name: str, value) -> tuple[list[str], list]:
             )
             params.append(list(formats))
     elif property_name in ("format_filters", "format_filters_excludes"):
-        # Each (operator, value) resolves the value against a format's name or short block alias.
+        # Each (operator, value) resolves the value against any name the format answers to.
         # Exact operators match that one format; inequalities compare every format's legal_from to
         # the reference format's, selecting one side of the arc timeline. The *_excludes twin is the
         # strict set complement (NOT IN). -format>=diamond means "legal in no format at or after
@@ -225,33 +229,28 @@ def _emit_condition(property_name: str, value) -> tuple[list[str], list]:
                 match_sql = (
                     "SELECT cl.card_id FROM card_legalities cl"
                     " JOIN formats f ON f.name = cl.format_name"
-                    " WHERE lower(f.name) = lower(%s) OR lower(f.block) = lower(%s)"
+                    f" WHERE {_FORMAT_NAMED}"
                 )
-                guard_sql = (
-                    "EXISTS (SELECT 1 FROM formats"
-                    " WHERE lower(name) = lower(%s) OR lower(block) = lower(%s))"
-                )
+                guard_sql = f"EXISTS (SELECT 1 FROM formats WHERE {_FORMAT_NAMED})"
             elif op in _RANGE_OPS:
                 match_sql = (
                     "SELECT cl.card_id FROM card_legalities cl"
                     " JOIN formats f ON f.name = cl.format_name"
                     f" WHERE f.legal_from {_RANGE_OPS[op]} (SELECT legal_from FROM formats"
-                    " WHERE (lower(name) = lower(%s) OR lower(block) = lower(%s))"
-                    " AND legal_from IS NOT NULL LIMIT 1)"
+                    f" WHERE {_FORMAT_NAMED} AND legal_from IS NOT NULL LIMIT 1)"
                 )
                 guard_sql = (
-                    "EXISTS (SELECT 1 FROM formats"
-                    " WHERE (lower(name) = lower(%s) OR lower(block) = lower(%s))"
+                    f"EXISTS (SELECT 1 FROM formats WHERE {_FORMAT_NAMED}"
                     " AND legal_from IS NOT NULL)"
                 )
             else:
                 continue
             if excludes:
                 conditions.append(f"({guard_sql} AND c.card_id NOT IN ({match_sql}))")
-                params.extend([format_value] * 4)
+                params.extend([format_value, format_value])
             else:
                 conditions.append(f"c.card_id IN ({match_sql})")
-                params.extend([format_value, format_value])
+                params.append(format_value)
     elif property_name in ("set_filters", "set_filters_excludes"):
         # Each (operator, value) resolves the value against a set's full name or short code. Exact
         # operators match that set; inequalities compare every set's release_date to the reference

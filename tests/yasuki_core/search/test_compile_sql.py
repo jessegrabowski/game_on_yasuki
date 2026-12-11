@@ -1,5 +1,12 @@
+import html
+import json
+import re
+from functools import cache
+from pathlib import Path
+
 import pytest
 
+from yasuki_core.database import query_cards_filtered
 from yasuki_core.search.compile_sql import (
     build_card_filter,
     build_search_filters,
@@ -9,8 +16,14 @@ from yasuki_core.search.compile_sql import (
 from yasuki_core.search.boolean_query import parse_query
 from yasuki_core.search.parse_search import parse_token
 
-# build_card_filter is a pure (clause, params) builder. No database needed, so these run
-# everywhere, unlike the DB-backed tests in test_database.py.
+REPO = Path(__file__).parents[3]
+
+# Each case relates a query to reference queries (or to nothing) instead of naming card ids, so it
+# stays valid whatever cards the database carries, and any search backend can be held to it.
+QUERY_TEST_CASES = json.loads((Path(__file__).parent / "query_test_cases.json").read_text())
+
+# build_card_filter is a pure (clause, params) builder. No database needed, so the clause tests
+# run everywhere. Only the query test cases at the end read Postgres.
 
 _PRINT_EXISTS = "EXISTS (SELECT 1 FROM prints p WHERE p.card_id = c.card_id"
 
@@ -217,3 +230,59 @@ def test_build_search_filters_emits_predicate_and_directives():
 
 def test_build_search_filters_empty_query_is_empty():
     assert build_search_filters("") == {}
+
+
+@cache
+def _matches(query: str) -> frozenset[str]:
+    options = build_search_filters(query)
+    return frozenset(card["card_id"] for card in query_cards_filtered(filter_options=options))
+
+
+def _case(case: dict):
+    marks = [pytest.mark.db]
+    if "broken" in case:
+        marks.append(pytest.mark.xfail(reason=case["broken"], strict=True))
+    return pytest.param(case, id=case["query"], marks=marks)
+
+
+@pytest.mark.parametrize("case", [_case(case) for case in QUERY_TEST_CASES])
+def test_query_test_case(case):
+    found = _matches(case["query"])
+    references = [_matches(query) for query in case.get("references", ())]
+    assert all(references), "an empty reference proves nothing"
+    everything = _matches("")
+
+    match case["relation"]:
+        case "empty":
+            assert not found
+        case "narrows":
+            assert found and found < everything
+        case "equals":
+            assert found == references[0]
+        case "within":
+            assert found and found <= references[0]
+        case "complements":
+            assert found and found.isdisjoint(references[0])
+            assert found | references[0] == everything
+        case "intersection":
+            assert found and found == frozenset.intersection(*references)
+        case "union":
+            assert found == frozenset.union(*references)
+        case "extends":
+            assert found > references[0]
+        case _:
+            pytest.fail(f"unknown relation {case['relation']!r}")
+
+
+def _documented_queries() -> set[str]:
+    search_page = (REPO / "docs/design/search.md").read_text()
+    blocks = re.findall(r"^```[^\n]*\n(.*?)^```", search_page, re.S | re.M)
+    fenced = {line.split("#")[0].strip() for block in blocks for line in block.splitlines()} - {""}
+    syntax_page = (REPO / "src/yasuki_web/static/site/syntax.html").read_text()
+    clickable = {html.unescape(q) for q in re.findall(r'<a class="example">(.*?)</a>', syntax_page)}
+    assert fenced and clickable, "a docs page yielded no examples, so the regex no longer fits it"
+    return fenced | clickable
+
+
+def test_every_documented_example_is_a_query_test_case():
+    assert _documented_queries() - {case["query"] for case in QUERY_TEST_CASES} == set()

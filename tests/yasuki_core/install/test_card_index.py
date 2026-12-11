@@ -4,12 +4,14 @@ import yaml
 from yasuki_core.card_identity import current_id, retired_ids
 from yasuki_core.install.card_index import (
     DEFAULT_CARDS_PATH,
+    LOCAL_SET_SUFFIX,
     card_ids,
     iter_set_entries,
     read_index,
     untagged_title_ties,
     write_index,
 )
+from yasuki_core.yaml_io import read_yaml
 
 
 def write_set(cards_dir, name, cards):
@@ -283,3 +285,25 @@ def test_a_shared_title_in_a_set_with_no_short_id_names_its_file(tmp_path):
 
 def test_no_committed_card_shares_a_title_without_its_sets_id():
     assert untagged_title_ties() == []
+
+
+def _blank_list_items(node, path):
+    if isinstance(node, dict):
+        for key, value in node.items():
+            yield from _blank_list_items(value, f"{path}.{key}")
+    elif isinstance(node, list):
+        for index, item in enumerate(node):
+            if isinstance(item, str) and not item.strip():
+                yield f"{path}[{index}]"
+            yield from _blank_list_items(item, f"{path}[{index}]")
+
+
+def test_no_committed_card_lists_a_blank_value():
+    blanks = [
+        f"{path.name}: {entry['title']}{location}"
+        for path in sorted(DEFAULT_CARDS_PATH.glob("*.yaml"))
+        if not path.name.endswith(LOCAL_SET_SUFFIX)
+        for entry in read_yaml(path).get("cards", [])
+        for location in _blank_list_items(entry, "")
+    ]
+    assert blanks == []

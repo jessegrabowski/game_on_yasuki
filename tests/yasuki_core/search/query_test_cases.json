@@ -1,0 +1,756 @@
+[
+  {
+    "query": "-is:cavalry",
+    "relation": "complements",
+    "references": [
+      "is:cavalry"
+    ],
+    "broken": "a negated keyword term is dropped and matches every card"
+  },
+  {
+    "query": "-is:cavalry|shugenja",
+    "relation": "complements",
+    "references": [
+      "is:cavalry|shugenja"
+    ],
+    "broken": "a negated keyword OR is dropped and matches every card"
+  },
+  {
+    "query": "-force>3",
+    "relation": "complements",
+    "references": [
+      "force>3"
+    ],
+    "broken": "a negated stat comparison is dropped and matches every card"
+  },
+  {
+    "query": "-year:2005",
+    "relation": "complements",
+    "references": [
+      "year:2005"
+    ],
+    "broken": "a negated year term is dropped and matches every card"
+  },
+  {
+    "query": "force>2 OR -force>2",
+    "relation": "equals",
+    "references": [
+      ""
+    ],
+    "broken": "the dropped negated branch narrows the OR to force>2"
+  },
+  {
+    "query": "is:\"emerald champion\"|cavalry",
+    "relation": "union",
+    "references": [
+      "is:\"emerald champion\"",
+      "is:cavalry"
+    ],
+    "broken": "quotes inside a piped value are searched as literal characters"
+  },
+  {
+    "query": "is:\"emerald champion\"&\"battle maiden\"",
+    "relation": "intersection",
+    "references": [
+      "is:\"emerald champion\"",
+      "is:\"battle maiden\""
+    ],
+    "broken": "quotes inside an ampersanded value are searched as literal characters"
+  },
+  {
+    "query": "c:crane|lion",
+    "relation": "union",
+    "references": [
+      "c:crane",
+      "c:lion"
+    ],
+    "broken": "only is: splits on the pipe, so this searches for a clan named crane|lion"
+  },
+  {
+    "query": "t:personality|holding",
+    "relation": "union",
+    "references": [
+      "t:personality",
+      "t:holding"
+    ],
+    "broken": "only is: splits on the pipe, so this searches for a type named Personality|Holding"
+  },
+  {
+    "query": "is:cavalry|flip",
+    "relation": "union",
+    "references": [
+      "is:cavalry",
+      "is:flip"
+    ],
+    "broken": "a piped is: value skips the flag lookup and searches flip as a keyword"
+  },
+  {
+    "query": "force>abc",
+    "relation": "empty",
+    "broken": "a non-numeric stat value is dropped and matches every card, where an unknown field matches nothing"
+  },
+  {
+    "query": "\"doji hoturi",
+    "relation": "equals",
+    "references": [
+      "\"doji hoturi\""
+    ],
+    "broken": "an unclosed quote is searched as a literal character"
+  },
+  {
+    "query": "is:cavalry|",
+    "relation": "equals",
+    "references": [
+      "is:cavalry"
+    ]
+  },
+  {
+    "query": "is:\"Emerald Champion\"",
+    "relation": "equals",
+    "references": [
+      "is:\"emerald champion\""
+    ]
+  },
+  {
+    "query": "-(is:cavalry)",
+    "relation": "complements",
+    "references": [
+      "is:cavalry"
+    ]
+  },
+  {
+    "query": "-is:unique",
+    "relation": "complements",
+    "references": [
+      "is:unique"
+    ]
+  },
+  {
+    "query": "Doji",
+    "relation": "narrows"
+  },
+  {
+    "query": "clan:Crane type:personality",
+    "relation": "intersection",
+    "references": [
+      "clan:Crane",
+      "type:personality"
+    ]
+  },
+  {
+    "query": "force>3 is:unique",
+    "relation": "intersection",
+    "references": [
+      "force>3",
+      "is:unique"
+    ]
+  },
+  {
+    "query": "name:Hoturi",
+    "relation": "within",
+    "references": [
+      "Hoturi"
+    ]
+  },
+  {
+    "query": "o:battle",
+    "relation": "within",
+    "references": [
+      "battle"
+    ]
+  },
+  {
+    "query": "t:personality",
+    "relation": "narrows"
+  },
+  {
+    "query": "c:Crane",
+    "relation": "equals",
+    "references": [
+      "clan:crane"
+    ]
+  },
+  {
+    "query": "s:\"Imperial Edition\"",
+    "relation": "narrows"
+  },
+  {
+    "query": "r:rare",
+    "relation": "narrows"
+  },
+  {
+    "query": "deck:fate",
+    "relation": "narrows"
+  },
+  {
+    "query": "format:\"Ivory Edition\"",
+    "relation": "equals",
+    "references": [
+      "format:ivory"
+    ]
+  },
+  {
+    "query": "format:\"A Brother's Destiny\"",
+    "relation": "union",
+    "references": [
+      "format:ivory",
+      "format:20f"
+    ]
+  },
+  {
+    "query": "format:\"Onyx Edition\"",
+    "relation": "equals",
+    "references": [
+      "format:onyx"
+    ]
+  },
+  {
+    "query": "format:\"A Brother's Destiny (Ivory Edition)\"",
+    "relation": "equals",
+    "references": [
+      "format:ivory"
+    ]
+  },
+  {
+    "query": "format:\"Rain of Blood\"",
+    "relation": "equals",
+    "references": [
+      "format:diamond"
+    ]
+  },
+  {
+    "query": "format:\"Diamond Edition\"",
+    "relation": "equals",
+    "references": [
+      "format:diamond"
+    ]
+  },
+  {
+    "query": "format>\"Rain of Blood\"",
+    "relation": "equals",
+    "references": [
+      "format>diamond"
+    ]
+  },
+  {
+    "query": "format:Ivory",
+    "relation": "equals",
+    "references": [
+      "format:\"A Brother's Destiny (Ivory Edition)\""
+    ]
+  },
+  {
+    "query": "year>=2010",
+    "relation": "narrows"
+  },
+  {
+    "query": "year:2005",
+    "relation": "narrows"
+  },
+  {
+    "query": "year<2000",
+    "relation": "narrows"
+  },
+  {
+    "query": "focus:2",
+    "relation": "narrows"
+  },
+  {
+    "query": "force>3",
+    "relation": "narrows"
+  },
+  {
+    "query": "force>=4",
+    "relation": "equals",
+    "references": [
+      "force>3"
+    ]
+  },
+  {
+    "query": "chi<2",
+    "relation": "narrows"
+  },
+  {
+    "query": "gold<=3",
+    "relation": "narrows"
+  },
+  {
+    "query": "force:2-4",
+    "relation": "intersection",
+    "references": [
+      "force>=2",
+      "force<=4"
+    ]
+  },
+  {
+    "query": "is:unique",
+    "relation": "narrows"
+  },
+  {
+    "query": "is:experienced",
+    "relation": "narrows"
+  },
+  {
+    "query": "is:cavalry",
+    "relation": "narrows"
+  },
+  {
+    "query": "is:kensai",
+    "relation": "narrows"
+  },
+  {
+    "query": "is:shugenja",
+    "relation": "narrows"
+  },
+  {
+    "query": "is:shugenja is:shadowlands",
+    "relation": "intersection",
+    "references": [
+      "is:shugenja",
+      "is:shadowlands"
+    ]
+  },
+  {
+    "query": "is:banned",
+    "relation": "narrows"
+  },
+  {
+    "query": "is:flip",
+    "relation": "narrows"
+  },
+  {
+    "query": "is:errata",
+    "relation": "narrows"
+  },
+  {
+    "query": "clan:Crane type:personality force>3",
+    "relation": "intersection",
+    "references": [
+      "clan:Crane",
+      "type:personality",
+      "force>3"
+    ]
+  },
+  {
+    "query": "clan:Crane OR clan:Lion",
+    "relation": "union",
+    "references": [
+      "clan:Crane",
+      "clan:Lion"
+    ]
+  },
+  {
+    "query": "(c:crane is:courtier) OR (c:lion is:samurai)",
+    "relation": "union",
+    "references": [
+      "c:crane is:courtier",
+      "c:lion is:samurai"
+    ]
+  },
+  {
+    "query": "is:shugenja|courtier",
+    "relation": "union",
+    "references": [
+      "is:shugenja",
+      "is:courtier"
+    ]
+  },
+  {
+    "query": "clan:Crane -type:event",
+    "relation": "intersection",
+    "references": [
+      "clan:Crane",
+      "-type:event"
+    ]
+  },
+  {
+    "query": "-type:event",
+    "relation": "complements",
+    "references": [
+      "type:event"
+    ]
+  },
+  {
+    "query": "-(c:crab OR c:scorpion)",
+    "relation": "complements",
+    "references": [
+      "c:crab OR c:scorpion"
+    ]
+  },
+  {
+    "query": "-doji",
+    "relation": "complements",
+    "references": [
+      "doji"
+    ]
+  },
+  {
+    "query": "\"Doji Hoturi\"",
+    "relation": "narrows"
+  },
+  {
+    "query": "!\"Doji Hoturi\"",
+    "relation": "within",
+    "references": [
+      "\"Doji Hoturi\""
+    ]
+  },
+  {
+    "query": "is:cavalry OR c:crane t:personality",
+    "relation": "equals",
+    "references": [
+      "is:cavalry OR (c:crane t:personality)"
+    ]
+  },
+  {
+    "query": "clan:crane",
+    "relation": "equals",
+    "references": [
+      "clan:Crane"
+    ]
+  },
+  {
+    "query": "!\"Hida Kozan\"",
+    "relation": "narrows"
+  },
+  {
+    "query": "!\"Hida Kozan, Voice of the Empress\"",
+    "relation": "within",
+    "references": [
+      "!\"Hida Kozan\""
+    ]
+  },
+  {
+    "query": "-clan:crane",
+    "relation": "complements",
+    "references": [
+      "clan:crane"
+    ]
+  },
+  {
+    "query": "-artist:Urbach",
+    "relation": "complements",
+    "references": [
+      "artist:Urbach"
+    ]
+  },
+  {
+    "query": "-format>=diamond",
+    "relation": "complements",
+    "references": [
+      "format>=diamond"
+    ]
+  },
+  {
+    "query": "-set:xyz",
+    "relation": "empty"
+  },
+  {
+    "query": "c:Crane t:personality f>=4",
+    "relation": "intersection",
+    "references": [
+      "c:Crane",
+      "t:personality",
+      "f>=4"
+    ]
+  },
+  {
+    "query": "gold<=2 -type:holding",
+    "relation": "intersection",
+    "references": [
+      "gold<=2",
+      "-type:holding"
+    ]
+  },
+  {
+    "query": "c:crane t:personality is:shugenja|courtier",
+    "relation": "intersection",
+    "references": [
+      "c:crane",
+      "t:personality",
+      "is:shugenja|courtier"
+    ]
+  },
+  {
+    "query": "(c:dragon OR c:phoenix) t:personality f>=3",
+    "relation": "intersection",
+    "references": [
+      "c:dragon OR c:phoenix",
+      "t:personality",
+      "f>=3"
+    ]
+  },
+  {
+    "query": "is:unique t:personality chi>=2",
+    "relation": "intersection",
+    "references": [
+      "is:unique",
+      "t:personality",
+      "chi>=2"
+    ]
+  },
+  {
+    "query": "is:cavalry clan:Unicorn force>=3",
+    "relation": "intersection",
+    "references": [
+      "is:cavalry",
+      "clan:Unicorn",
+      "force>=3"
+    ]
+  },
+  {
+    "query": "t:personality gold<=2 -is:unique",
+    "relation": "intersection",
+    "references": [
+      "t:personality",
+      "gold<=2",
+      "-is:unique"
+    ]
+  },
+  {
+    "query": "c:Crane t:personality",
+    "relation": "intersection",
+    "references": [
+      "c:Crane",
+      "t:personality"
+    ]
+  },
+  {
+    "query": "honor",
+    "relation": "narrows"
+  },
+  {
+    "query": "!\"unique\"",
+    "relation": "empty"
+  },
+  {
+    "query": "type:holding",
+    "relation": "narrows"
+  },
+  {
+    "query": "a:Urbach ft:honor",
+    "relation": "intersection",
+    "references": [
+      "a:Urbach",
+      "ft:honor"
+    ]
+  },
+  {
+    "query": "story:\"Paul Ashman\"",
+    "relation": "narrows"
+  },
+  {
+    "query": "chi>=2 gold<=3",
+    "relation": "intersection",
+    "references": [
+      "chi>=2",
+      "gold<=3"
+    ]
+  },
+  {
+    "query": "ph>=3 clan:Lion",
+    "relation": "intersection",
+    "references": [
+      "ph>=3",
+      "clan:Lion"
+    ]
+  },
+  {
+    "query": "hr:-",
+    "relation": "narrows"
+  },
+  {
+    "query": "hr:- t:personality",
+    "relation": "intersection",
+    "references": [
+      "hr:-",
+      "t:personality"
+    ]
+  },
+  {
+    "query": "is:cavalry|naval",
+    "relation": "union",
+    "references": [
+      "is:cavalry",
+      "is:naval"
+    ]
+  },
+  {
+    "query": "is:shugenja&shadowlands",
+    "relation": "equals",
+    "references": [
+      "is:shugenja is:shadowlands"
+    ]
+  },
+  {
+    "query": "format:diamond",
+    "relation": "equals",
+    "references": [
+      "format:\"Rain of Blood (Diamond)\""
+    ]
+  },
+  {
+    "query": "format:imperial",
+    "relation": "narrows"
+  },
+  {
+    "query": "format:jade",
+    "relation": "narrows"
+  },
+  {
+    "query": "format:gold",
+    "relation": "narrows"
+  },
+  {
+    "query": "format:lotus",
+    "relation": "narrows"
+  },
+  {
+    "query": "format:samurai",
+    "relation": "narrows"
+  },
+  {
+    "query": "format:celestial",
+    "relation": "narrows"
+  },
+  {
+    "query": "format:emperor",
+    "relation": "narrows"
+  },
+  {
+    "query": "format:ivory",
+    "relation": "narrows"
+  },
+  {
+    "query": "format:onyx",
+    "relation": "narrows"
+  },
+  {
+    "query": "format:shattered",
+    "relation": "narrows"
+  },
+  {
+    "query": "format:modern",
+    "relation": "narrows"
+  },
+  {
+    "query": "format:legacy",
+    "relation": "narrows"
+  },
+  {
+    "query": "format>celestial",
+    "relation": "narrows"
+  },
+  {
+    "query": "format>=gold format<=diamond",
+    "relation": "intersection",
+    "references": [
+      "format>=gold",
+      "format<=diamond"
+    ]
+  },
+  {
+    "query": "set:GE",
+    "relation": "equals",
+    "references": [
+      "set:\"Gold Edition\""
+    ]
+  },
+  {
+    "query": "set:\"Gold Edition\" is:unique",
+    "relation": "intersection",
+    "references": [
+      "set:\"Gold Edition\"",
+      "is:unique"
+    ]
+  },
+  {
+    "query": "set>=GE",
+    "relation": "narrows"
+  },
+  {
+    "query": "set<=DE",
+    "relation": "narrows"
+  },
+  {
+    "query": "set>=GE set<=DE",
+    "relation": "intersection",
+    "references": [
+      "set>=GE",
+      "set<=DE"
+    ]
+  },
+  {
+    "query": "type:follower include:tokens",
+    "relation": "extends",
+    "references": [
+      "type:follower"
+    ]
+  },
+  {
+    "query": "is:cavalry include:all",
+    "relation": "extends",
+    "references": [
+      "is:cavalry"
+    ]
+  },
+  {
+    "query": "-type:event is:shugenja",
+    "relation": "intersection",
+    "references": [
+      "-type:event",
+      "is:shugenja"
+    ]
+  },
+  {
+    "query": "c:Crab f>=4 format:diamond",
+    "relation": "intersection",
+    "references": [
+      "c:Crab",
+      "f>=4",
+      "format:diamond"
+    ]
+  },
+  {
+    "query": "clan:Crane type:personality force>3 is:shadowlands",
+    "relation": "intersection",
+    "references": [
+      "clan:Crane",
+      "type:personality",
+      "force>3",
+      "is:shadowlands"
+    ]
+  },
+  {
+    "query": "chi>=2",
+    "relation": "narrows"
+  },
+  {
+    "query": "is:shadowlands",
+    "relation": "narrows"
+  },
+  {
+    "query": "-clan:Crab",
+    "relation": "complements",
+    "references": [
+      "clan:Crab"
+    ]
+  },
+  {
+    "query": "c:Crab t:personality f>=4",
+    "relation": "intersection",
+    "references": [
+      "c:Crab",
+      "t:personality",
+      "f>=4"
+    ]
+  },
+  {
+    "query": "is:shadowlands is:shugenja",
+    "relation": "intersection",
+    "references": [
+      "is:shadowlands",
+      "is:shugenja"
+    ]
+  }
+]
