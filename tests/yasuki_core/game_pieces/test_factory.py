@@ -662,6 +662,19 @@ def test_a_ring_reads_its_element_off_its_keyword():
     assert build_print(record).element is Element.AIR
 
 
+def test_build_print_carries_the_tokens_the_card_creates():
+    record = {
+        "card_id": "daidoji_tomokazu",
+        "name": "Daidoji Tomokazu",
+        "extended_title": "Daidoji Tomokazu",
+        "types": ["Personality"],
+        "decks": ["Dynasty"],
+        "text": "",
+    }
+
+    assert build_print(record, creates=("medium_follower",)).creates == ("medium_follower",)
+
+
 def _other_proxy_record(card_id: str) -> dict:
     return {
         "card_id": card_id,

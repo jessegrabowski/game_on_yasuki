@@ -1319,6 +1319,30 @@ def test_spawn_card_creates_a_face_up_token_owned_by_the_creator():
     table.validate()
 
 
+def test_a_spawned_card_brings_the_tokens_it_creates_to_the_table():
+    table = TableState.empty_two_seat()
+    follower = CardPrint(name="Follower", printed_id="medium_follower", side=Side.FATE)
+    creator = SpawnCard(
+        card_id="spawn-1",
+        printed=PersonalityPrint(
+            name="Creator", printed_id="creator", side=Side.DYNASTY, creates=("medium_follower",)
+        ),
+        position=BoardPos(1.0, 2.0),
+        tokens=(("medium_follower", follower),),
+    )
+    apply_intent(table, PlayerId.P1, creator)
+
+    events = apply_intent(
+        table,
+        PlayerId.P1,
+        SpawnCard(card_id="spawn-2", token_id="medium_follower", position=BoardPos(3.0, 4.0)),
+    )
+
+    assert table.creatable_tokens["medium_follower"] is follower
+    assert events[0].cards == ("spawn-2",)
+    table.validate()
+
+
 def test_spawn_card_with_token_id_copies_the_full_template():
     table = TableState.empty_two_seat()
     table.creatable_tokens["ghul"] = PersonalityPrint(

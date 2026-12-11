@@ -744,10 +744,14 @@ class GameRoom:
                     ServerError(room=self.room_id, message="Unknown card", debug=True).model_dump(),
                 )
                 return
+            creates_map, token_records = await asyncio.to_thread(
+                get_creates_for_cards, [record["card_id"]]
+            )
             intent = SpawnCard(
                 card_id=envelope.card_id,
                 position=BoardPos(*envelope.position),
-                printed=build_print(record),
+                printed=build_print(record, creates=tuple(creates_map.get(record["card_id"], ()))),
+                tokens=tuple(build_token_templates(token_records).items()),
             )
         else:
             try:
@@ -773,6 +777,8 @@ class GameRoom:
             # move (a hidden drag source, a card nudged to its drop point) snaps back.
             await self._send_snapshot(ws, seat)
             return
+        if isinstance(intent, SpawnCard):
+            self._token_names.update((tid, printed.name) for tid, printed in intent.tokens)
         await self.broadcast_snapshots()
         if discarding_favor:
             await self.log([{"text": f"{self._name_of(ws)} discards the Imperial Favor"}])

@@ -479,6 +479,7 @@ def encode_intent(intent: Intent) -> dict:
                 ),
                 "zone": None if intent.zone is None else encode_zone_key(intent.zone),
                 "shown": intent.shown,
+                "tokens": encode_token_templates(intent.tokens),
             }
         case IntentOp.REMOVE_CARD:
             payload["card_id"] = intent.card_id
@@ -583,6 +584,7 @@ def decode_intent(payload: dict) -> Intent:
                 printed=decode_print(encoded_print) if encoded_print else None,
                 zone=decode_zone_key(encoded_zone) if encoded_zone else None,
                 shown=bool(payload.get("shown")),
+                tokens=decode_token_templates(payload.get("tokens", ())),
             )
         case IntentOp.REMOVE_CARD:
             return RemoveCard(payload["card_id"])

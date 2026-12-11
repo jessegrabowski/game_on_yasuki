@@ -136,6 +136,9 @@ from yasuki_core.game_pieces.prints import (
                 name="Token", printed_id="token", side=Side.DYNASTY, force=2, chi=2
             ),
             position=BoardPos(5.0, 6.0),
+            tokens=(
+                ("follower", CardPrint(name="Follower", printed_id="follower", side=Side.FATE)),
+            ),
         ),
         SpawnCard(card_id="tok2", token_id="some_token", position=BoardPos(0.0, 0.0)),
         SpawnCard(card_id="tok3", source_card_id="c1", position=BoardPos(7.0, 8.0)),

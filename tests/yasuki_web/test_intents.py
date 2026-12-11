@@ -334,3 +334,26 @@ def test_a_new_game_draws_a_new_seed(room):
     room._clear_table()
 
     assert room.game_seed != first
+
+
+def test_a_searched_card_spawns_with_its_create_menu(monkeypatch, room):
+    creator = {"card_id": "creator", "name": "Creator", "types": ["Personality"], "text": ""}
+    follower = {"card_id": "follower", "name": "Follower", "types": ["Follower"], "text": ""}
+    monkeypatch.setattr(ws_module, "get_card_by_id", lambda card_id: creator)
+    monkeypatch.setattr(
+        ws_module,
+        "get_creates_for_cards",
+        lambda card_ids: ({"creator": ["follower"]}, {"follower": follower}),
+    )
+    ada, kenji = _seat_two(room)
+
+    asyncio.run(
+        room.handle_intent(
+            ada,
+            IntentEnvelope(op=IntentOp.SPAWN_CARD, print_card_id="creator", position=[0.5, 0.5]),
+        )
+    )
+
+    snapshot = next(m for m in reversed(kenji.sent) if m["type"] == "SNAPSHOT")["snapshot"]
+    assert snapshot["battlefield"][0]["creates"] == [{"id": "follower", "name": "Follower"}]
+    assert "follower" in room.state.creatable_tokens
