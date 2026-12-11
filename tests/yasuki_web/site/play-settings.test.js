@@ -7,7 +7,12 @@ import {
   savePlaySettings,
 } from '../../../src/yasuki_web/static/site/play-settings.js';
 
-const INITIAL = { cardWidth: 81, previewWidth: 400, startRailCollapsed: false };
+const INITIAL = {
+  cardWidth: 81,
+  previewWidth: 400,
+  startRailCollapsed: false,
+  muteChatToasts: false,
+};
 
 function fakeStorage() {
   const map = new Map();
@@ -35,6 +40,7 @@ describe('parsePlaySettings', () => {
       cardWidth: 130,
       previewWidth: 240,
       startRailCollapsed: true,
+      muteChatToasts: false,
     });
   });
 });
@@ -50,7 +56,7 @@ describe('previewWidthMax', () => {
 describe('play settings persistence', () => {
   it('round-trips saved settings', () => {
     globalThis.localStorage = fakeStorage();
-    const settings = { cardWidth: 96, previewWidth: 520, startRailCollapsed: true };
+    const settings = { cardWidth: 96, previewWidth: 520, startRailCollapsed: true, muteChatToasts: true };
 
     savePlaySettings(settings);
 

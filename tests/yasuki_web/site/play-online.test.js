@@ -1032,6 +1032,19 @@ describe('init (room client wiring)', () => {
     assert.equal(toasts.children.length, 0);
   });
 
+  it('counts but does not toast folded-rail chat once notifications are muted', async () => {
+    const ws = await joinedRoom();
+    const mute = document.getElementById('muteChatToastsInput');
+    mute.checked = true;
+    mute._emit('change', {});
+    document.getElementById('railToggle')._emit('click', {});
+
+    ws.deliver({ type: 'CHAT', room: 'r1', from: 'Kenji', member: 'm2', text: 'quiet please' });
+
+    assert.equal(document.getElementById('chatToasts').children.length, 0);
+    assert.equal(document.getElementById('railUnread').textContent, '1');
+  });
+
   it('keeps a chat toast up while the pointer rests on it', async (t) => {
     const ws = await joinedRoom();
     t.mock.timers.enable({ apis: ['setTimeout'] });
@@ -1074,6 +1087,7 @@ describe('init (room client wiring)', () => {
         cardWidth: 100,
         previewWidth: 520,
         startRailCollapsed: false,
+        muteChatToasts: false,
       });
     });
 

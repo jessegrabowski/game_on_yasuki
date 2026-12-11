@@ -723,12 +723,12 @@ export function init() {
   };
 
   // A line someone else says while the rail is folded counts as unread on the fold tab, and shows
-  // briefly as a toast in the board's corner unless a drag is under way there.
+  // briefly as a toast in the board's corner unless toasts are muted or a drag is under way there.
   function noticeChatLine(line) {
     if (!railCollapsed || line.member === myMember || mutedMembers.has(line.member)) return;
     unreadChats += 1;
     labelRailToggle();
-    if (!chatToasts || boardStage?.querySelector?.('.is-dragging')) return;
+    if (!chatToasts || settings.muteChatToasts || boardStage?.querySelector?.('.is-dragging')) return;
     const toast = buildChatToast(line);
     let timer = null;
     const dismissLater = () => {
@@ -816,14 +816,17 @@ export function init() {
   fitPreviewSlider();
   globalThis.addEventListener?.('resize', fitPreviewSlider);
 
-  const startRailCollapsedInput = document.getElementById('startRailCollapsedInput');
-  if (startRailCollapsedInput) {
-    startRailCollapsedInput.checked = settings.startRailCollapsed;
-    startRailCollapsedInput.addEventListener('change', () => {
-      settings.startRailCollapsed = startRailCollapsedInput.checked;
+  const bindCheckbox = (id, key) => {
+    const input = document.getElementById(id);
+    if (!input) return;
+    input.checked = settings[key];
+    input.addEventListener('change', () => {
+      settings[key] = input.checked;
       savePlaySettings(settings);
     });
-  }
+  };
+  bindCheckbox('startRailCollapsedInput', 'startRailCollapsed');
+  bindCheckbox('muteChatToastsInput', 'muteChatToasts');
 
   if (settingsButton && settingsPanel) {
     const setSettingsOpen = (open) => {
