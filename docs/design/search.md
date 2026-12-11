@@ -48,7 +48,7 @@ Experienced 2 and up.
 ## Keyword filters
 
 `is:<keyword>` (alias `has:`) matches any card keyword: `is:unique`,
-`is:experienced`, `is:cavalry`, `is:kenshi`, `is:shugenja`, and so on. Multiple
+`is:experienced`, `is:cavalry`, `is:kensai`, `is:shugenja`, and so on. Multiple
 keyword filters use AND, so a card must have all of them:
 
 ```
@@ -83,7 +83,7 @@ takes either form: `!"Hida Kozan"` finds every card titled Hida Kozan, and
 `!"Hida Kozan, Voice of the Empress"` finds the one with that subtitle. `name:` and a bare word
 search the subtitle too.
 
-`-` works on any field: `-type:event`, `-clan:crane`, `-artist:Hara`,
+`-` works on any field: `-type:event`, `-clan:crane`, `-artist:Urbach`,
 `-format>=diamond`. For an inequality it is the strict complement of the positive
 filter. `-format>=diamond` means "legal in **no** format at or after diamond"
 (cards that rotated out earlier), not "legal in some earlier format". An
