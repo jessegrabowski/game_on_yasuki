@@ -69,6 +69,7 @@ from yasuki_core.game_pieces.prints import (
     RulebookPrint,
     SenseiPrint,
     StrongholdPrint,
+    TokenTemplates,
     WindPrint,
 )
 from yasuki_core.game_pieces.constants import Side, Element, Timing, AttachmentType
@@ -287,6 +288,16 @@ def decode_print(payload: dict) -> CardPrint:
     return print_cls(
         **{key: _decode_value(value) for key, value in payload.items() if key != "__type__"}
     )
+
+
+def encode_token_templates(tokens: TokenTemplates) -> list[list]:
+    """Encode token templates as ``[token_id, print]`` pairs of JSON-ready plain data."""
+    return [[token_id, encode_print(printed)] for token_id, printed in tokens]
+
+
+def decode_token_templates(encoded: list[list]) -> TokenTemplates:
+    """Rebuild the token templates encoded by :func:`~.encode_token_templates`."""
+    return tuple((token_id, decode_print(printed)) for token_id, printed in encoded)
 
 
 def decode_card(payload: dict) -> L5RCard:
