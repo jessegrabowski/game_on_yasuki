@@ -850,7 +850,7 @@
 
 .action-log li {
   padding: 0.22rem 0;
-  font-size: 0.92rem;
+  font-size: 0.75rem;
   font-style: italic;
   color: var(--r-ink-dim);
   border-bottom: 1px solid var(--r-line-soft);
