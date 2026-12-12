@@ -574,6 +574,10 @@ export const discardDest = (owner, side) => ({
   kind: 'zone',
   zone: { owner, role: side === 'FATE' ? 'fate_discard' : 'dynasty_discard', idx: null },
 });
+export const banishDest = (owner, side) => ({
+  kind: 'zone',
+  zone: { owner, role: side === 'FATE' ? 'fate_banish' : 'dynasty_banish', idx: null },
+});
 export const deckDest = (owner, side) => ({ kind: 'deck', deck: { owner, side } });
 
 const SEP = { separator: true };
@@ -788,6 +792,11 @@ function cardMenuItems(
             fanOut(send, (cid, d) => d.side && moveCardIntent(cid, deckDest(seatOf(d), d.side), null, true)),
         },
       );
+      sendItems.push({
+        label: 'Send to Ban&ish',
+        onClick: (e, send) =>
+          fanOut(send, (cid, d) => d.side && moveCardIntent(cid, banishDest(seatOf(d), d.side))),
+      });
     }
     pushGroup(sendItems);
   }

@@ -2193,6 +2193,7 @@ describe('initBoardInteractions — context menu', () => {
       'Send to Discard',
       'Send to Deck (top)',
       'Send to Deck (bottom)',
+      'Send to Banish',
     ]);
   });
 
@@ -2367,6 +2368,7 @@ describe('initBoardInteractions — context menu', () => {
       'Send to Discard',
       'Send to Deck (top)',
       'Send to Deck (bottom)',
+      'Send to Banish',
     ]);
   });
 
@@ -2467,6 +2469,16 @@ describe('initBoardInteractions — context menu', () => {
     const labels = menuLabels(root);
     assert.ok(!labels.includes('Send to Discard'), 'it is already in the discard');
     assert.ok(labels.includes('Send to Deck (top)'), 'but it can still go back to the deck');
+  });
+
+  it('sends a card to its own side banish pile', () => {
+    const card = fakeCard('c1', { side: 'DYNASTY', owner: 'P1' });
+    root._emit('contextmenu', rightClick({ card }));
+    clickMenuItem(root, 'Send to Banish');
+    assert.deepEqual(sent[0].intent.to, {
+      kind: 'zone',
+      zone: { owner: 'P1', role: 'dynasty_banish', idx: null },
+    });
   });
 
   it('offers only dishonor (no flip or bow) on a card in a discard pile', () => {
