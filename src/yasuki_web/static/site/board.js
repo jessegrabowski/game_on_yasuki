@@ -272,12 +272,21 @@ function pile(label, count, topCard, imgBase, deck) {
   return tile;
 }
 
-// A discard pile drop zone showing its top (public) card and count.
-function discard(label, cards, owner, role, imgBase) {
-  const tile = pile(label, cards.length, cards.at(-1), imgBase);
+// A seat's `side` ('fate' or 'dynasty') discard pile as a drop zone showing its top (public) card
+// and count, plus a badge counting the same side's banish pile, which has no place of its own on
+// the table. The badge shows only when non-zero.
+function discard(zone, owner, side, imgBase) {
+  const cards = zone(`${side}_discard`);
+  const banishedCount = zone(`${side}_banish`).length;
+  const tile = pile('Discard', cards.length, cards.at(-1), imgBase);
   tile.dataset.zone = 'discard';
   tile.dataset.owner = owner;
-  tile.dataset.role = role;
+  tile.dataset.role = `${side}_discard`;
+  if (banishedCount > 0) {
+    const badge = node('span', 'pile-banished', String(banishedCount));
+    badge.title = `${banishedCount} banished`;
+    tile.append(badge);
+  }
   return tile;
 }
 
@@ -316,12 +325,12 @@ export function renderTableau(container, seatName, snapshot, imgBase) {
   const dynasty = deck('dynasty');
   frame.left.replaceChildren(
     pile('Dynasty', dynasty.count, dynasty.top, imgBase, { owner: seatName, side: 'DYNASTY' }),
-    discard('Discard', zone('dynasty_discard'), seatName, 'dynasty_discard', imgBase),
+    discard(zone, seatName, 'dynasty', imgBase),
   );
 
   const fate = deck('fate');
   frame.right.replaceChildren(
-    discard('Discard', zone('fate_discard'), seatName, 'fate_discard', imgBase),
+    discard(zone, seatName, 'fate', imgBase),
     pile('Fate', fate.count, fate.top, imgBase, { owner: seatName, side: 'FATE' }),
   );
 

@@ -556,6 +556,16 @@ describe('renderTableau', () => {
     assert.equal(fate.dataset.side, 'FATE');
   });
 
+  it("badges each discard with its side's banish count, only once something is banished", () => {
+    const area = document.createElement('div');
+    const snap = seatSnapshot();
+    snap.zones['P1:dynasty_banish'] = [card({ id: 'b1' }), card({ id: 'b2' })];
+    renderTableau(area, 'P1', snap, '/images');
+    const badge = (pileEl) => pileEl.children.find((c) => c.className === 'pile-banished');
+    assert.equal(badge(area.children[0].children[1]).textContent, '2');
+    assert.equal(badge(area.children[2].children[0]), undefined);
+  });
+
   it("shows each deck's side card back when its backs are loaded", () => {
     setBackArt({
       DYNASTY: '/img/sets/backs/dynasty_new.jpg',
