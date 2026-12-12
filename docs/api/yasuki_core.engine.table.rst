@@ -26,6 +26,7 @@ yasuki_core.engine.table
     owns_zone
     province_holding
     province_keys
+    recorded_controller
     unit_members
     zone_accepts
     zone_owned_by_card

@@ -18,7 +18,13 @@ Every reader is that short, because the relation is the answer. {func}`~.attachm
 the other way, and {func}`~.unit_of` is a Personality plus what that scan returns.
 
 `TableState.attachments` is how the table draws the stack. Reading it in a rules function is a bug
-even when the answer happens to match.
+even when the answer happens to match. The manual surface goes the other way:
+{func}`~.follow_stack_into_units` writes `units` from the stack on every Attach, Detach and card
+leaving play, putting an attachment in the unit of the first Personality its stack reaches, so a
+unit built by hand on the online table is a real unit. That holds across seats, but on the manual
+table it never moves control: {func}`~.controls_card` reads {func}`~.recorded_controller`, which
+only Give control changes. Province attachments are not derived, since the manual table reads
+nothing from them.
 
 ## Asking who is where
 

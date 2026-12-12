@@ -19,6 +19,7 @@ yasuki_core.engine.ops
     discard_province
     draw_to_hand
     fill_province
+    follow_stack_into_units
     gain_province
     move_card
     move_unit

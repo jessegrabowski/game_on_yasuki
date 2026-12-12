@@ -15,10 +15,10 @@ from yasuki_core.engine.table import (
     TableState,
     ZoneKey,
     ZoneRole,
-    controller_of,
     controls_card,
     owns_deck,
     owns_zone,
+    recorded_controller,
     zone_accepts,
     zone_owned_by_card,
 )
@@ -208,7 +208,7 @@ def _adjust_counter(state: TableState, seat: PlayerId, intent: AdjustCounter) ->
 def _give_control(state: TableState, seat: PlayerId, intent: GiveControl) -> list[Event]:
     card = state.cards_by_id.get(intent.card_id)
     # Only the controller may give a face-up card away.
-    if card is None or not card.face_up or controller_of(state, card) != seat:
+    if card is None or not card.face_up or recorded_controller(state, card) != seat:
         return []
     # Only a card in play may change control, which the table validates. A card's ownership never
     # changes (CR, Card ownership), so this records control and leaves the owner alone, and the
@@ -538,6 +538,7 @@ def _attach(state: TableState, seat: PlayerId, intent: Attach) -> list[Event]:
             cursor = state.attachments.get(cursor)
     if not ops.stack(state, child, target):
         return []
+    ops.follow_stack_into_units(state, child)
     state.seq += 1
     return [Event(state.seq, seat, intent, (child.id,))]
 
@@ -548,6 +549,7 @@ def _detach(state: TableState, seat: PlayerId, intent: Detach) -> list[Event]:
         return []
     if not ops.unstack(state, card):
         return []
+    ops.follow_stack_into_units(state, card)
     state.seq += 1
     return [Event(state.seq, seat, intent, (card.id,))]
 
