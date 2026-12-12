@@ -1530,9 +1530,11 @@ function openNotePrompt(cardEl, send) {
 }
 
 // Choose the menu for a right-click: a deck pile shows deck actions (even though its top card carries
-// a card id); a discard pile shows Search (either player may search either pile) plus the top card's
-// menu; an occupied province shows the card's menu plus the province lifecycle ops; an empty province
-// shows just those ops; any other card shows the card menu. Returns [] for an empty target.
+// a card id); a discard pile shows Search (anyone in the room may search either pile) plus the top
+// card's menu; an occupied province shows the card's menu plus the province lifecycle ops; an empty
+// province shows just those ops; any other card shows the card menu. An observer holds no seat and
+// can change nothing, so it gets only View on a card and Search on a discard. Returns [] for an
+// empty target.
 function menuItemsFor(
   target,
   viewer,
@@ -1543,12 +1545,17 @@ function menuItemsFor(
   const zoneEl = target?.closest?.('[data-zone]');
   const zone = zoneEl?.dataset.zone;
   const cardEl = target?.closest?.('[data-card-id]');
+  const search = [];
+  if (zone === 'discard' && onSearchDiscard) {
+    const { owner, role } = zoneEl.dataset;
+    search.push({ label: '&Search…', onClick: () => onSearchDiscard(owner, role) });
+  }
+  if (!viewer) {
+    const view = cardEl ? [{ label: '&View', onClick: () => viewCard(cardEl) }] : [];
+    return [...view, ...search];
+  }
   if (zone === 'deck') return deckMenuItems(zoneEl, viewer);
   if (zone === 'discard') {
-    const { owner, role } = zoneEl.dataset;
-    const search = onSearchDiscard
-      ? [{ label: '&Search…', onClick: () => onSearchDiscard(owner, role) }]
-      : [];
     if (!cardEl) return search;
     const card = cardMenuItems(cardEl, viewer, targetIds, lookup, toCanon, nextPlayPosition);
     return search.length ? [...card, SEP, ...search] : card;
@@ -2107,8 +2114,6 @@ export function initBoardInteractions(
   }
 
   root.addEventListener('contextmenu', (e) => {
-    // An observer can change nothing, so it gets no menu.
-    if (!root.dataset.viewerSeat) return;
     // Right-clicking a card that is part of a multi-selection targets the whole selection;
     // otherwise the menu defaults to just the clicked card.
     const id = e.target?.closest?.('[data-card-id]')?.dataset.cardId;

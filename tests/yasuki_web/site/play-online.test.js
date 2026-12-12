@@ -357,6 +357,12 @@ describe('discardSearchProps', () => {
     assert.equal(props.canPull, false);
   });
 
+  it('forbids an observer, who holds no seat, from pulling from either pile', () => {
+    const observing = { ...snapshot, your_seat: null };
+    assert.equal(discardSearchProps(observing, 'P1', 'fate_discard').canPull, false);
+    assert.equal(discardSearchProps(observing, 'P2', 'dynasty_discard').canPull, false);
+  });
+
   it('yields an empty list for a missing snapshot or pile', () => {
     assert.deepEqual(discardSearchProps(null, 'P1', 'fate_discard').cards, []);
     assert.deepEqual(discardSearchProps(snapshot, 'P1', 'dynasty_discard').cards, []);
