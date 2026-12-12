@@ -132,9 +132,23 @@ export function appendChatMessage(logEl, sender, text, parts = null) {
 }
 
 // Render a game-log line from its segments: prose as plain spans, each referenced card as a link
-// (data-card-id) the room wires up to highlight the card on the board.
-export function appendLogMessage(logEl, parts) {
+// (data-card-id) the room wires up to highlight the card on the board. A count also carries `rows`,
+// drawn under the line as an indented tree, each row a label and a value; a row whose value does
+// not count is struck through.
+export function appendLogMessage(logEl, parts, rows = null) {
   const li = document.createElement('li');
+  appendLogParts(li, parts);
+  if (rows?.length) {
+    const tree = document.createElement('ul');
+    tree.className = 'log-tree';
+    for (const row of rows) tree.appendChild(logTreeRow(row));
+    li.appendChild(tree);
+  }
+  logEl.appendChild(li);
+  logEl.scrollTop = logEl.scrollHeight;
+}
+
+function appendLogParts(el, parts) {
   for (const part of parts) {
     const span = document.createElement('span');
     if (part.card_id) {
@@ -144,10 +158,22 @@ export function appendLogMessage(logEl, parts) {
     } else {
       span.textContent = part.text;
     }
-    li.appendChild(span);
+    el.appendChild(span);
   }
-  logEl.appendChild(li);
-  logEl.scrollTop = logEl.scrollHeight;
+}
+
+function logTreeRow({ depth, parts, value, counts }) {
+  const row = document.createElement('li');
+  row.className = `log-tree-row${depth === 0 ? ' is-total' : ''}${counts ? '' : ' is-struck'}`;
+  row.style.setProperty('--depth', String(depth));
+  const label = document.createElement('span');
+  label.className = 'log-tree-label';
+  appendLogParts(label, parts);
+  const amount = document.createElement('span');
+  amount.className = 'log-tree-value';
+  amount.textContent = String(value);
+  row.append(label, amount);
+  return row;
 }
 
 export function chatFrame(room, text) {
@@ -494,7 +520,7 @@ export function init() {
       if (e.detail.working) judgeStatus.textContent = `Waiting for response from ${e.detail.model}...`;
     });
     client.events.addEventListener('LOG', (e) => {
-      appendLogMessage(actionLog, e.detail.parts);
+      appendLogMessage(actionLog, e.detail.parts, e.detail.rows);
     });
     client.events.addEventListener('TARGET', (e) => {
       // The viewer's own seat sits at the near edge. An observer's board is drawn from P1's side.

@@ -28,7 +28,9 @@ from yasuki_core.engine.intents import (
 from yasuki_core.engine.zones import ProvinceZone
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import Side
-from yasuki_web.game_log import describe_intent, describe_target
+from yasuki_web.counting import Count, CountRow, Tally
+from yasuki_web.game_log import describe_count, describe_intent, describe_target
+from yasuki_web.schemas import CountedStat
 from yasuki_core.game_pieces.prints import CardPrint
 
 P1 = PlayerId.P1
@@ -425,3 +427,37 @@ def test_target_links_the_target_and_each_source_but_never_names_a_face_down_car
         {"text": ", "},
         {"text": "a card"},
     ]
+
+
+def test_count_draws_a_tree_of_seat_totals_units_and_their_cards():
+    table = TableState.empty_two_seat("Ada", "Bo")
+    kisada = _board_card(table, card_id="kisada", name="Hida Kisada")
+    sword = _board_card(table, card_id="sword", name="Sword")
+    toku = _board_card(table, card_id="toku", name="Toku")
+    unit = CountRow(kisada, 5, True, (CountRow(kisada, 3, True), CountRow(sword, 2, True)))
+    count = Count(
+        CountedStat.FORCE,
+        (Tally(P1, (unit,)), Tally(PlayerId.P2, (CountRow(toku, 2, False),))),
+        face_down=2,
+    )
+
+    parts, rows = describe_count(table, "Ada", count)
+
+    assert parts == [{"text": "Ada counts printed Force (2 face-down cards left out)"}]
+    assert [(row["depth"], row["parts"], row["value"], row["counts"]) for row in rows] == [
+        (0, [{"text": "Ada"}], 5, True),
+        (1, [{"card_id": "kisada", "name": "Hida Kisada"}], 5, True),
+        (2, [{"text": "Force"}], 3, True),
+        (2, [{"card_id": "sword", "name": "Sword"}], 2, True),
+        (0, [{"text": "Bo"}], 0, True),
+        (1, [{"card_id": "toku", "name": "Toku"}], 2, False),
+    ]
+
+
+def test_count_over_nothing_says_so():
+    count = Count(CountedStat.GOLD, (), face_down=0)
+
+    assert describe_count(TableState.empty_two_seat(), "Ada", count) == (
+        [{"text": "Ada counts printed Gold: nothing to count"}],
+        [],
+    )

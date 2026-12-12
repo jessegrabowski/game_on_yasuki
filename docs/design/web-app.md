@@ -144,6 +144,34 @@ A target names at most 32 sources and changes nothing on the table. The server c
 card stands on the battlefield or in a Province, drops a source that is the target itself,
 broadcasts the gesture and logs it.
 
+**Count (a printed stat over selected battlefield cards):**
+```json
+{
+  "type": "COUNT",
+  "room": "room-id",
+  "count": {
+    "stat": "FORCE",
+    "card_ids": ["card-id-1", "card-id-2"]
+  }
+}
+```
+
+`stat` is `FORCE` or `GOLD`. A count names at most 200 cards and changes nothing on the table. The
+server ignores any id not on the battlefield, totals the printed stat per controlling seat and logs
+the result.
+Force counts each unit a selected card belongs to once, as it would contribute at battle resolution.
+Gold counts the selected Holdings and Strongholds, a Stronghold with its seat's Sensei, and a bowed
+one adds nothing.
+Face-down cards, whether selected or met in a counted unit, are left out and reported only as a
+number.
+
+The log entry is a `LOG` message whose `rows` the client draws as a tree under the headline: each
+seat's total, then each unit or card that seat controls, then the cards a unit or a Stronghold is
+made of, where the row for the unit's own Personality or the Stronghold's own Gold is labeled by
+the stat. A row is `{"depth", "parts", "value", "counts"}`, and a row whose value does not count
+toward the total, such as a bowed Personality's, keeps its printed value and is drawn struck through.
+Other log lines carry no `rows`.
+
 **Ping (keepalive):**
 ```json
 {

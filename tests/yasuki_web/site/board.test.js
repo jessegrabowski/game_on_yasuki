@@ -2831,6 +2831,59 @@ describe('initBoardInteractions — context menu', () => {
     });
   });
 
+  // Select c1 and c2 on the battlefield, then right-click the empty table.
+  const openCountMenu = () => {
+    const cards = [fakeCard('c1', { owner: 'P1' }), fakeCard('c2', { owner: 'P1' })];
+    board.querySelectorAll = (sel) => (sel === '.board-card' ? cards : []);
+    root._emit('pointerdown', onCard(cards[0]));
+    root._emit('pointerup', onZone({ zone: 'battlefield' }));
+    root._emit('pointerdown', onCard(cards[1], { ctrlKey: true }));
+    root._emit('pointerup', onZone({ zone: 'battlefield' }));
+    root._emit('contextmenu', rightClick({ zone: { zone: 'battlefield' } }));
+  };
+
+  it('opens the Count submenu beside its item on hover and counts the selection', () => {
+    openCountMenu();
+    const countItem = activeMenu(root).children.find((li) => li.textContent === 'Count…');
+    countItem._emit('pointerenter', {});
+    const submenu = countItem.children.find((c) => c.className === 'board-menu board-submenu');
+    assert.deepEqual(submenu.children.map((li) => li.textContent), ['Force', 'Gold']);
+    submenu.children[1]._emit('click', {});
+    assert.deepEqual(sent.at(-1), { type: 'COUNT', count: { stat: 'GOLD', card_ids: ['c1', 'c2'] } });
+    assert.equal(activeMenu(root), undefined);
+  });
+
+  it('closes the Count submenu when the pointer moves to another item', () => {
+    openCountMenu();
+    const [unbow, , count] = activeMenu(root).children;
+    count._emit('pointerenter', {});
+    unbow._emit('pointerenter', {});
+    assert.ok(!count.children.some((c) => c.className === 'board-menu board-submenu'));
+  });
+
+  it('steps back out of the Count submenu on Escape and keeps the menu open', () => {
+    openCountMenu();
+    const count = activeMenu(root).children.find((li) => li.textContent === 'Count…');
+    pressKey('c');
+    pressKey('Escape');
+    assert.ok(!count.children.some((c) => c.className === 'board-menu board-submenu'));
+    assert.ok(activeMenu(root), 'the top-level menu stays open');
+    pressKey('f');
+    assert.deepEqual(sent.at(-1), { type: 'TAKE_FAVOR' }, 'its own accelerators answer again');
+  });
+
+  it('offers no Count without a selection', () => {
+    root._emit('contextmenu', rightClick({ zone: { zone: 'battlefield' } }));
+    assert.ok(!menuLabels(root).includes('Count…'));
+  });
+
+  it('reaches a count from the keyboard, C then F', () => {
+    openCountMenu();
+    pressKey('c');
+    pressKey('f');
+    assert.deepEqual(sent.at(-1), { type: 'COUNT', count: { stat: 'FORCE', card_ids: ['c1', 'c2'] } });
+  });
+
   it('sends nothing from Unbow all when the viewer controls no bowed card', () => {
     root.querySelectorAll = () => [fakeCard('theirs', { bowed: true, owner: 'P2' })];
     root._emit('contextmenu', rightClick({ zone: { zone: 'battlefield' } }));

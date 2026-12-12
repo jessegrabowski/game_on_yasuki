@@ -379,12 +379,12 @@ class RemoveCard:
 class Attach:
     """Stack a battlefield card behind another card or a province, so it renders behind the parent.
 
-    Presentation only, and deliberately unconstrained: the manual surface has no rules
-    interpretation, so any card you control may be stacked behind any target, and doing so puts
-    nothing in a unit. ``to`` is a parent card id or a province ``ZoneKey``. The child keeps its own
-    board position. The vertical shift that stacks it behind the parent is a rendering concern, not
-    stored here. Re-stacking on the same target, a self-attach, or one that would form a cycle
-    produces no event.
+    Deliberately unconstrained: any card you control may be stacked behind any target. Unit
+    membership follows the stack: an attachment, and every attachment stacked behind it, joins the
+    unit of the first Personality its stack reaches. ``to`` is a parent card id or a province
+    ``ZoneKey``. The child keeps its own board position. The vertical shift that stacks it behind
+    the parent is a rendering concern, not stored here. Re-stacking on the same target, a
+    self-attach, or one that would form a cycle produces no event.
     """
 
     card_id: str
@@ -395,6 +395,7 @@ class Attach:
 @dataclass(frozen=True, slots=True)
 class Detach:
     """Unstack a card from the parent it renders behind, leaving anything stacked on it in place.
+    The card and the attachments stacked behind it leave the unit they no longer reach.
     Owner-gated. A card that is not stacked produces no event."""
 
     card_id: str

@@ -306,6 +306,7 @@ def sensei(
     *,
     printed_id: str | None = None,
     keywords: tuple[str, ...] = (),
+    gold_production: int = 0,
 ) -> L5RCard:
     """A Sensei. Like a Stronghold and a Wind it starts in play, so tests put it there directly."""
     return L5RCard.of(
@@ -316,6 +317,7 @@ def sensei(
         owner=owner,
         printed_id=f"{owner.name}-sensei" if printed_id is None else printed_id,
         keywords=keywords,
+        gold_production=gold_production,
     )
 
 

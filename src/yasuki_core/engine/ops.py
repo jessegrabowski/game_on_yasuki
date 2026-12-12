@@ -21,7 +21,7 @@ from yasuki_core.engine.table import (
 from yasuki_core.engine.zones import FocusZone, ProvinceZone
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import Side
-from yasuki_core.game_pieces.prints import CardPrint, PersonalityPrint
+from yasuki_core.game_pieces.prints import AttachmentPrint, CardPrint, PersonalityPrint
 
 # The fundamental table mutations: pure, in-place changes to a TableState with no ownership gates,
 # no version bump, and no event building. The manual sim (intents.apply_intent) wraps these with
@@ -47,14 +47,17 @@ def remove_from_location(state: TableState, card: L5RCard) -> None:
 def _clear_relations(state: TableState, card_id: str) -> None:
     """Drop ``card_id`` from every relation in both roles: its own link to a parent, and anything
     hung off it. Called when the card leaves the battlefield, so nothing ever references a card that
-    is no longer in play."""
+    is no longer in play. The cards it unstacks leave the unit their stack no longer reaches."""
     state.attachments.pop(card_id, None)
-    for child in [c for c, parent in state.attachments.items() if parent == card_id]:
+    unstacked = [c for c, parent in state.attachments.items() if parent == card_id]
+    for child in unstacked:
         del state.attachments[child]
     state.units.pop(card_id, None)
     for member in [c for c, personality in state.units.items() if personality == card_id]:
         del state.units[member]
     state.province_attachments.pop(card_id, None)
+    for child in unstacked:
+        follow_stack_into_units(state, state.cards_by_id[child])
 
 
 def bring_to_top(state: TableState, card: L5RCard) -> None:
@@ -235,7 +238,8 @@ def stack(state: TableState, card: L5RCard, target: AttachTarget) -> bool:
     """Stack ``card`` behind ``target`` (a card id or province zone key) so it renders behind that
     parent. Returns whether the graph changed. Re-stacking on the same target is a no-op.
 
-    Rendering only. :func:`~.attach_to_personality` is what puts a card in a unit.
+    Rendering only. :func:`~.follow_stack_into_units` derives unit membership from the stack on the
+    manual table, and :func:`~.attach_to_personality` is what puts a card in a unit.
     """
     if state.attachments.get(card.id) == target:
         return False
@@ -270,6 +274,45 @@ def attach_to_personality(state: TableState, card: L5RCard, personality: L5RCard
     state.units[card.id] = personality.id
     state.province_attachments.pop(card.id, None)
     return True
+
+
+def follow_stack_into_units(state: TableState, root: L5RCard) -> None:
+    """Bring the unit membership of ``root`` and everything stacked behind it in line with the
+    stack: an attachment belongs to the first Personality its stack reaches, whoever controls him,
+    and to no unit when the stack reaches none (CR, Unit). The manual table's derivation, run by
+    every change to the stack. Province attachments are not derived, since the manual table reads
+    nothing from them."""
+    for card in _stacked_under(state, root):
+        if not isinstance(card.printed, AttachmentPrint):
+            continue
+        personality = _stack_personality(state, card)
+        if personality is None:
+            state.units.pop(card.id, None)
+        else:
+            attach_to_personality(state, card, personality)
+
+
+def _stacked_under(state: TableState, root: L5RCard) -> list[L5RCard]:
+    """``root`` and every card stacked behind it, directly or through other cards."""
+    stacked = [root]
+    for card in stacked:
+        stacked.extend(
+            state.cards_by_id[child_id]
+            for child_id, parent in state.attachments.items()
+            if parent == card.id
+        )
+    return stacked
+
+
+def _stack_personality(state: TableState, card: L5RCard) -> L5RCard | None:
+    """The first Personality met walking up the stack from ``card``'s parent, or None."""
+    cursor = state.attachments.get(card.id)
+    while isinstance(cursor, str):
+        parent = state.cards_by_id[cursor]
+        if isinstance(parent.printed, PersonalityPrint):
+            return parent
+        cursor = state.attachments.get(cursor)
+    return None
 
 
 def attach_to_province(state: TableState, card: L5RCard, zone_key: ZoneKey) -> bool:

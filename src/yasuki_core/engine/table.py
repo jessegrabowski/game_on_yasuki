@@ -165,8 +165,9 @@ class TableState:
         Which card or province a card sits behind on the table, keyed by the card on top. This is
         presentation, not rules: the manual sandbox lets a player stack anything on anything, so a
         Follower parked behind a Stronghold is a legal entry here and means nothing to the rules
-        layer, which never reads it. Only battlefield cards appear as children. A card leaving the
-        battlefield drops its entry and unstacks whatever sits on it.
+        layer, which never reads it. Only the manual surface writes it, and it keeps ``units`` in
+        step through :func:`~.follow_stack_into_units`. Only battlefield cards appear as children. A
+        card leaving the battlefield drops its entry and unstacks whatever sits on it.
     units : dict mapping str to str
         Unit membership, keyed by the attached card id and naming the Personality it is attached to.
         A Personality together with the cards attached to him makes up a unit (CR, Unit).
@@ -207,9 +208,11 @@ class TableState:
     # home". See the class docstring, and read it through location_of rather than directly.
     locations: dict[str, Location] = field(default_factory=dict)
     # Control, also rules truth and also partial: absent means "its owner". Read it through
-    # controller_of, which applies the CR's two exceptions, rather than directly.
+    # controller_of, which applies the CR's two exceptions, or on the manual table through
+    # recorded_controller, rather than directly.
     controllers: dict[str, PlayerId] = field(default_factory=dict)
-    # Presentation stacking, external to the frozen card. See the class docstring.
+    # Table stacking, external to the frozen card, from which the manual surface derives units.
+    # See the class docstring.
     attachments: dict[str, "AttachTarget"] = field(default_factory=dict)
     # The two rules relations. Kept apart because they are apart in the rules. One map with a
     # `str | ZoneKey` value cannot express that a Follower may never be a parent.
@@ -436,9 +439,18 @@ def province_holding(state: TableState, seat: PlayerId, card_id: str) -> ZoneKey
     return None
 
 
+def recorded_controller(state: TableState, card: L5RCard) -> PlayerId:
+    """The seat recorded as controlling ``card``: its owner, unless control was given away.
+
+    The manual table's reading of control. Unlike :func:`controller_of` it applies neither CR
+    exception, so stacking a card into a unit or onto a Province never moves it to another seat.
+    """
+    return state.controllers.get(card.id, card.owner)
+
+
 def controls_card(state: TableState, seat: PlayerId, card_id: str) -> bool:
-    """Return whether ``seat`` may act on the card. Only a card's controller may use its abilities
-    or use it to pay costs (CR, Card control). False if the card is unknown.
+    """Return whether ``seat`` may act on the card on the manual table, which is whether it is the
+    :func:`recorded_controller`. False if the card is unknown.
 
     Control and ownership part only for a card in play, so this answers the same as ownership for
     one in a hand, a deck or a Province.
@@ -446,7 +458,7 @@ def controls_card(state: TableState, seat: PlayerId, card_id: str) -> bool:
     card = state.cards_by_id.get(card_id)
     if card is None:
         return False
-    return controller_of(state, card) == seat
+    return recorded_controller(state, card) == seat
 
 
 def owns_zone(state: TableState, seat: PlayerId, zone_key: ZoneKey) -> bool:

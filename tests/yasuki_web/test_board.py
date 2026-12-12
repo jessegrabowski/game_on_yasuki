@@ -4,7 +4,7 @@ import pytest
 
 from yasuki_web.websocket import GameRoom, PendingDeck, active_game_rooms
 from yasuki_web.rooms import new_room, rooms
-from yasuki_web.schemas import IntentEnvelope
+from yasuki_web.schemas import CountedStat, IntentEnvelope
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import BoardPos, ZoneKey, ZoneRole
 from yasuki_core.engine.zones import ProvinceZone
@@ -514,5 +514,33 @@ def test_an_observer_cannot_target():
     asyncio.run(room.handle_target(observer, [hida], other))
 
     assert _targets(first) == []
+    assert _errors(observer) == ["Observers cannot change the table"]
+    assert len(room.log_history) == logged
+
+
+def test_count_logs_the_printed_total_to_the_room_without_a_new_snapshot():
+    room, first, second, hida, other = _table_with_cards()
+    seq = room.state.seq
+    sent = len(second.sent)
+
+    asyncio.run(room.handle_count(first, CountedStat.FORCE, [hida, "gone"]))
+
+    assert room.state.seq == seq
+    assert [m["type"] for m in second.sent[sent:]] == ["LOG"]
+    assert second.sent[-1]["parts"] == [{"text": "Ada counts printed Force"}]
+    assert [row["parts"] for row in second.sent[-1]["rows"]] == [
+        [{"text": "Ada"}],
+        [{"card_id": hida, "name": "Hida"}],
+    ]
+
+
+def test_an_observer_cannot_count():
+    room, first, second, hida, other = _table_with_cards()
+    observer = FakeWS()
+    attach(room, observer, "Ren")
+    logged = len(room.log_history)
+
+    asyncio.run(room.handle_count(observer, CountedStat.FORCE, [hida]))
+
     assert _errors(observer) == ["Observers cannot change the table"]
     assert len(room.log_history) == logged

@@ -14,6 +14,7 @@ from yasuki_core.engine.table import (
     ZoneKey,
     ZoneRole,
     controller_of,
+    controls_card,
 )
 from yasuki_core.engine.intents import (
     MoveCard,
@@ -57,11 +58,18 @@ from yasuki_core.engine.intents import (
 from yasuki_core.engine.intent_handlers import apply_intent
 from yasuki_core.engine.zones import ProvinceZone
 from yasuki_core.game_pieces.cards import L5RCard
-from yasuki_core.game_pieces.constants import Side
+from yasuki_core.game_pieces.constants import AttachmentType, Side
 from yasuki_core.game_pieces.counters import WEALTH
 from yasuki_core.game_pieces.prints import CardPrint, DynastyPrint, FatePrint, PersonalityPrint
 
-from tests.yasuki_core.engine.builders import fate_card, register, token_template
+from tests.yasuki_core.engine.builders import (
+    attachment,
+    fate_card,
+    personality,
+    put_in_play,
+    register,
+    token_template,
+)
 
 
 def _fate(card_id: str, owner: PlayerId = PlayerId.P1) -> L5RCard:
@@ -1679,27 +1687,118 @@ def test_attach_records_a_card_to_card_relationship():
     table.validate()
 
 
-def test_attach_stacks_for_rendering_and_builds_no_unit():
-    """The manual surface has no rules interpretation: stacking a card behind a Personality on the
-    table does not put it in his unit, so nothing the sandbox does can reach the rules layer."""
+def test_attach_puts_an_attachment_in_the_unit_of_the_personality_it_stacks_behind():
     table = TableState.empty_two_seat()
-    hero = L5RCard.of(
-        PersonalityPrint,
-        id="hero",
-        printed_id="hero",
-        name="Hero",
-        side=Side.DYNASTY,
-        owner=PlayerId.P1,
-    )
-    item = _fate("item")
-    _on_battlefield(table, hero)
-    _on_battlefield(table, item)
+    put_in_play(table, personality("hero"))
+    put_in_play(table, attachment("item"))
 
     apply_intent(table, PlayerId.P1, Attach("item", "hero"))
 
     assert table.attachments == {"item": "hero"}
-    assert table.units == {}
+    assert table.units == {"item": "hero"}
     assert table.province_attachments == {}
+    table.validate()
+
+
+def test_attach_reaches_the_personality_through_a_stacked_follower():
+    table = TableState.empty_two_seat()
+    put_in_play(table, personality("hero"))
+    put_in_play(table, attachment("ashigaru", attachment_type=AttachmentType.FOLLOWER))
+    put_in_play(table, attachment("spear"))
+    apply_intent(table, PlayerId.P1, Attach("spear", "ashigaru"))
+    assert table.units == {}
+
+    apply_intent(table, PlayerId.P1, Attach("ashigaru", "hero"))
+
+    assert table.units == {"ashigaru": "hero", "spear": "hero"}
+    table.validate()
+
+
+def test_attach_puts_nothing_in_a_unit_without_a_personality_or_an_attachment():
+    table = TableState.empty_two_seat()
+    put_in_play(table, personality("hero"))
+    put_in_play(table, personality("ally"))
+    _on_battlefield(table, _dynasty("mine"))
+    put_in_play(table, attachment("item"))
+
+    apply_intent(table, PlayerId.P1, Attach("ally", "hero"))
+    apply_intent(table, PlayerId.P1, Attach("item", "mine"))
+
+    assert table.units == {}
+
+
+def test_detach_takes_the_card_and_what_it_carries_out_of_the_unit():
+    table = TableState.empty_two_seat()
+    put_in_play(table, personality("hero"))
+    put_in_play(table, attachment("ashigaru", attachment_type=AttachmentType.FOLLOWER))
+    put_in_play(table, attachment("spear"))
+    apply_intent(table, PlayerId.P1, Attach("ashigaru", "hero"))
+    apply_intent(table, PlayerId.P1, Attach("spear", "ashigaru"))
+
+    apply_intent(table, PlayerId.P1, Detach("ashigaru"))
+
+    assert table.attachments == {"spear": "ashigaru"}
+    assert table.units == {}
+    table.validate()
+
+
+def test_attach_behind_the_other_seats_personality_forms_a_unit_but_keeps_control():
+    table = TableState.empty_two_seat()
+    put_in_play(table, personality("toku", owner=PlayerId.P2))
+    put_in_play(table, attachment("item"))
+
+    apply_intent(table, PlayerId.P1, Attach("item", "toku"))
+
+    assert table.units == {"item": "toku"}
+    assert controls_card(table, PlayerId.P1, "item")
+    assert apply_intent(table, PlayerId.P1, Detach("item"))
+    assert table.units == {}
+
+
+def test_giving_a_personality_away_leaves_his_attachments_with_their_controller():
+    table = TableState.empty_two_seat()
+    put_in_play(table, personality("hero"))
+    put_in_play(table, attachment("item"))
+    apply_intent(table, PlayerId.P1, Attach("item", "hero"))
+
+    apply_intent(table, PlayerId.P1, GiveControl("hero"))
+
+    assert controls_card(table, PlayerId.P2, "hero")
+    assert controls_card(table, PlayerId.P1, "item")
+
+
+def test_a_card_leaving_play_from_mid_stack_takes_what_it_carried_out_of_the_unit():
+    table = TableState.empty_two_seat()
+    put_in_play(table, personality("hero"))
+    put_in_play(table, attachment("ashigaru", attachment_type=AttachmentType.FOLLOWER))
+    put_in_play(table, attachment("spear"))
+    apply_intent(table, PlayerId.P1, Attach("ashigaru", "hero"))
+    apply_intent(table, PlayerId.P1, Attach("spear", "ashigaru"))
+
+    apply_intent(
+        table, PlayerId.P1, MoveCard("ashigaru", ZoneKey(PlayerId.P1, ZoneRole.FATE_DISCARD))
+    )
+
+    assert table.attachments == {}
+    assert table.units == {}
+    table.validate()
+
+
+@pytest.mark.parametrize(
+    ("target", "unit"),
+    [("ally", {"item": "ally"}), (ZoneKey(PlayerId.P1, ZoneRole.PROVINCE, 0), {})],
+)
+def test_restacking_an_attachment_moves_it_to_the_unit_its_new_stack_reaches(target, unit):
+    table = TableState.empty_two_seat()
+    table.zones[ZoneKey(PlayerId.P1, ZoneRole.PROVINCE, 0)] = ProvinceZone(owner=PlayerId.P1)
+    put_in_play(table, personality("hero"))
+    put_in_play(table, personality("ally"))
+    put_in_play(table, attachment("item"))
+    apply_intent(table, PlayerId.P1, Attach("item", "hero"))
+
+    apply_intent(table, PlayerId.P1, Attach("item", target))
+
+    assert table.units == unit
     table.validate()
 
 

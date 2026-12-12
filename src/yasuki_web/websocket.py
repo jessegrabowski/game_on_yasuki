@@ -33,6 +33,7 @@ from yasuki_web.judge import (
 from yasuki_web.schemas import (
     ChatPart,
     ClientMessage,
+    CountedStat,
     IntentEnvelope,
     intent_from_envelope,
     RoomMember,
@@ -47,7 +48,8 @@ from yasuki_web.schemas import (
     ServerDeckContents,
 )
 from yasuki_web.snapshot import RoomStatus, SeatStatus, serialize_snapshot, serialize_deck_cards
-from yasuki_web.game_log import describe_intent, describe_target
+from yasuki_web.counting import count_printed
+from yasuki_web.game_log import describe_count, describe_intent, describe_target
 from yasuki_web.rooms import RoomState, rooms
 
 from yasuki_core.engine.players import PlayerId
@@ -962,6 +964,13 @@ class GameRoom:
         await self._broadcast(payload)
         await self.log(describe_target(self.state, self._name_of(ws), pointing, target))
 
+    async def handle_count(self, ws: WebSocket, stat: CountedStat, card_ids: list[str]):
+        """Log the acting seat's printed count of ``stat`` over the selected cards."""
+        if await self._acting_seat(ws) is None:
+            return
+        count = count_printed(self.state, stat, card_ids)
+        await self.log(*describe_count(self.state, self._name_of(ws), count))
+
     def _table_card_ids(self) -> set[str]:
         ids = {card.id for card in self.state.battlefield.cards}
         ids.update(
@@ -1231,9 +1240,10 @@ class GameRoom:
         except Exception:
             logger.exception("Could not record a judge question from room %s", self.room_id)
 
-    async def log(self, parts: list[dict]):
-        """Store and broadcast a game-log line (text and card-link segments) to the whole room."""
-        payload = ServerLog(room=self.room_id, parts=parts).model_dump()
+    async def log(self, parts: list[dict], rows: list[dict] | None = None):
+        """Store and broadcast a game-log line (text and card-link segments), with the tree of
+        ``rows`` drawn under it when given, to the whole room."""
+        payload = ServerLog(room=self.room_id, parts=parts, rows=rows).model_dump(exclude_none=True)
         self._append_capped(self.log_history, payload)
         await self._broadcast(payload)
 
@@ -1466,6 +1476,12 @@ async def websocket_endpoint(websocket: WebSocket, room_id: str):
                     if message.target is not None:
                         await game_room.handle_target(
                             websocket, message.target.sources, message.target.target
+                        )
+
+                elif message.type == "COUNT":
+                    if message.count is not None:
+                        await game_room.handle_count(
+                            websocket, message.count.stat, message.count.card_ids
                         )
 
                 elif message.type == "PING":

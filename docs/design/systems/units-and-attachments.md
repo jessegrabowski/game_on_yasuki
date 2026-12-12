@@ -18,7 +18,13 @@ Every reader is that short, because the relation is the answer. {func}`~.attachm
 the other way, and {func}`~.unit_of` is a Personality plus what that scan returns.
 
 `TableState.attachments` is how the table draws the stack. Reading it in a rules function is a bug
-even when the answer happens to match.
+even when the answer happens to match. The manual surface goes the other way:
+{func}`~.follow_stack_into_units` writes `units` from the stack on every Attach, Detach and card
+leaving play, putting an attachment in the unit of the first Personality its stack reaches, so a
+unit built by hand on the online table is a real unit. That holds across seats, but on the manual
+table it never moves control: {func}`~.controls_card` reads {func}`~.recorded_controller`, which
+only Give control changes. Province attachments are not derived, since the manual table reads
+nothing from them.
 
 ## Asking who is where
 
@@ -45,20 +51,22 @@ in the unit with a Force of its own. An Item or a Spell hands the Personality a 
 which is already inside his effective Force. That modifier is also the Item's own Force, so a token
 on the Item raises both, since a token conveys its bonus to the card it is on (CR, Token).
 
-That distinction is the whole of the battle-resolution rule in {func}`~.unit_force`:
+That distinction is the whole of the battle-resolution rule, which {func}`~.unit_force` and
+{func}`~.printed_unit_contributions` both ask of every card:
 
-```python
-# An Item's modifier is already inside the Personality's effective Force, so dropping him drops
-# what his Items lend him, which is what the rule says happens.
-total = 0 if personality.bowed else effective_force(game, personality)
-return total + sum(
-    effective_force(game, follower) for follower in followers if not follower.bowed
-)
+```{literalinclude} ../../../src/yasuki_core/engine/rules/units/composition.py
+:pyobject: _contributes
+:language: python
 ```
 
 Outside resolution every card in the unit counts, bowed or not. Inside it a bowed Personality and a
 bowed Follower contribute nothing unless they are Elite (ShE datasheet, Elite), while a bowed Item
 still lends its Force, because that Force is already the Personality's own.
+
+{func}`~.unit_force` reads effective Force and keywords off a `GameState`.
+{func}`~.printed_unit_contributions` reads printed values alone, card by card, and
+{func}`~.printed_unit_force` totals them. The online table's Count uses both, since no action
+resolves through the engine there and so no modifier is ever recorded.
 
 {func}`~.unit_keywords` intersects: the unit has the keywords the Personality and every Follower
 share. Items and Spells take no part. Infantry is never a member of the set, being the absence of

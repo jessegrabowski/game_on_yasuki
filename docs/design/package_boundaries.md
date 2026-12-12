@@ -48,8 +48,6 @@ module in it imports `engine/` or `game_pieces/`, and no GUI module imports it.
 `bots/` is 1,313 lines and has six importers, all of which take `Agent`, `Policy` or `Controls`.
 The dependency on the engine is real and one-way.
 
-A fourth is worth stating with its evidence rather than asserting. `yasuki_web` imports nothing
-under `engine/rules/`, so the whole rules layer is GUI-only, which makes moving it out from under
-`engine/` arguable on the same grounds as the three above. It is also 8,000-odd lines and the
-substrate it sits on is shared with the manual intent surface that both front-ends drive, so the
-move is larger than the others and the evidence here is a starting point rather than a conclusion.
+The rules layer under `engine/` is not a candidate. `yasuki_web` reads it to count printed Force
+on the online table (`counting.py` calls `printed_unit_force` from `rules/units/`), and the
+substrate it sits on is shared with the manual intent surface that both front-ends drive.
