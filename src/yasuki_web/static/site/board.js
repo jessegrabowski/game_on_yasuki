@@ -2479,15 +2479,22 @@ export function initBoardInteractions(
 // survives the inner-DOM swap each SNAPSHOT does. Binding only the local panel is what keeps the
 // opponent's honor read-only. `send` receives a room-less client message.
 export function initPanelHonor(panel, send) {
+  bindStepper(panel, '.panel-honor', (delta) => send(honorIntent(delta)));
+}
+
+// A click or wheel-up steps the element matching `selector` up by one; a right-click, middle-click
+// or wheel-down steps it down. `step` receives the delta and the stepped element.
+function bindStepper(container, selector, step) {
   const adjust = (e, delta) => {
-    if (!e.target?.closest?.('.panel-honor')) return;
+    const stepped = e.target?.closest?.(selector);
+    if (!stepped) return;
     e.preventDefault?.();
-    send(honorIntent(delta));
+    step(delta, stepped);
   };
-  panel.addEventListener('click', (e) => adjust(e, 1));
-  panel.addEventListener('contextmenu', (e) => adjust(e, -1));
-  panel.addEventListener('auxclick', (e) => {
+  container.addEventListener('click', (e) => adjust(e, 1));
+  container.addEventListener('contextmenu', (e) => adjust(e, -1));
+  container.addEventListener('auxclick', (e) => {
     if (e.button === 1) adjust(e, -1);
   });
-  panel.addEventListener('wheel', (e) => adjust(e, e.deltaY < 0 ? 1 : -1));
+  container.addEventListener('wheel', (e) => adjust(e, e.deltaY < 0 ? 1 : -1));
 }
