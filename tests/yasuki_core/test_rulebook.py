@@ -1,6 +1,6 @@
 import pytest
 
-from yasuki_core.paths import RULEBOOK_ICONS_DIR
+from yasuki_core.paths import DATABASE_DIR, RULEBOOK_ICONS_DIR
 from yasuki_core.rulebook import (
     ICON,
     ICONS,
@@ -47,6 +47,13 @@ def test_every_icon_in_a_committed_version_has_an_image():
 
         assert set(ICON.findall(text)) <= set(ICONS)
     assert images == set(ICONS)
+
+
+@pytest.mark.parametrize(
+    "set_file", sorted((DATABASE_DIR / "sets").glob("*.yaml")), ids=lambda path: path.stem
+)
+def test_every_icon_in_card_text_has_an_image(set_file):
+    assert set(ICON.findall(set_file.read_text(encoding="utf-8"))) <= set(ICONS)
 
 
 def test_every_committed_version_links_only_to_its_own_sections():
