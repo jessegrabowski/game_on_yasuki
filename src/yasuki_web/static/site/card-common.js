@@ -29,6 +29,20 @@ export const esc = (s) =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 
+// Draw the icon tokens in escaped card text, `:bow:`, as the rules page draws them (icon_image in
+// yasuki_web/rules.py). `icons` maps each token to its label, its image, and whether it prints as a
+// silhouette. A token with no icon stays as written.
+export const iconHtml = (html, icons) =>
+  html.replace(/:([a-z0-9_]+):/g, (match, token) => {
+    const icon = icons[token];
+    if (!icon) return match;
+    const silhouette = icon.silhouette ? ' silhouette' : '';
+    return (
+      `<img class="rule-icon${silhouette} icon-${token}" src="${esc(icon.src)}" ` +
+      `alt="[${esc(icon.label)}]" title="${esc(icon.label)}">`
+    );
+  });
+
 export const displayName = (card) => {
   const title = card.extended_title || card.name || '';
   return card.is_unique ? '◆ ' + title : title;

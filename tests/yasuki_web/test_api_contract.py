@@ -1,3 +1,6 @@
+import json
+import re
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -350,6 +353,16 @@ def test_card_page_renders_og_tags(client):
     assert "sets/shattered_empire/refugees.jpg" in pinned
 
     assert client.get("/card/no_such_card_zzz").status_code == 404
+
+
+def test_card_page_carries_the_rulebook_icons(client):
+    html = client.get("/card/refugees").text
+    table = re.search(r'<script type="application/json" id="cardIcons">(.*?)</script>', html)
+    assert json.loads(table.group(1))["bow"] == {
+        "label": "bow",
+        "silhouette": True,
+        "src": "/images/rulebook_icons/bow.webp",
+    }
 
 
 def test_card_backs_shape(client):

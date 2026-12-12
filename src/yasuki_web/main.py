@@ -10,6 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from contextlib import asynccontextmanager
 from pathlib import Path
 import asyncio
+import json
 import logging
 import os
 import re
@@ -30,6 +31,7 @@ from yasuki_core.database import (
     get_prints_by_card_id,
 )
 from yasuki_core.paths import BUNDLED_IMAGES_DIR, FONTS_DIR, SETS_DIR
+from yasuki_core.rulebook import ICONS
 from html import escape as html_escape
 from typing import Annotated
 
@@ -315,6 +317,20 @@ def _card_meta_tags(card: dict, print_: dict | None, canonical: str, request: Re
     return "\n".join(tags)
 
 
+# The rulebook's icon table, which card text shares, for card.js to draw ``:bow:`` and the rest as
+# the rules page does. Escaping ``<`` keeps the JSON from closing the script element it sits in.
+CARD_ICONS_JSON = json.dumps(
+    {
+        token: {
+            "label": label,
+            "silhouette": token in rules.SILHOUETTES,
+            "src": rules.ICON_URL.format(token=token),
+        }
+        for token, label in ICONS.items()
+    }
+).replace("<", "\\u003c")
+
+
 async def _render_card_page(card_id: str, set_slug: str | None, request: Request) -> HTMLResponse:
     card = await asyncio.to_thread(get_card_by_id, card_id)
     if not card:
@@ -330,6 +346,7 @@ async def _render_card_page(card_id: str, set_slug: str | None, request: Request
 
     shell = (SITE_DIR / "card.html").read_text(encoding="utf-8")
     html = shell.replace("<!--META-->", _card_meta_tags(card, selected, canonical, request))
+    html = html.replace("<!--ICONS-->", CARD_ICONS_JSON)
     return HTMLResponse(html)
 
 
