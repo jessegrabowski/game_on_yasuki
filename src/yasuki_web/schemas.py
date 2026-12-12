@@ -16,6 +16,8 @@ SEED_SPACE = 2**31
 MAX_TARGET_SOURCES = 32
 # The most cards one count may cover, well above both armies at a battle.
 MAX_COUNTED_CARDS = 200
+# The largest magnitude an intent's delta or value may carry, above any honor total or tally.
+WIRE_INT_LIMIT = 9999
 
 # A client adds or removes one counter per message. Every client draws the tally token by token, so
 # an unbounded step from one seat could make the board unrenderable for the whole room.
@@ -103,8 +105,8 @@ class IntentEnvelope(BaseModel):
     zone: dict | None = None
     x: float | None = None
     y: float | None = None
-    delta: int | None = None
-    value: int | None = None
+    delta: int | None = Field(None, ge=-WIRE_INT_LIMIT, le=WIRE_INT_LIMIT)
+    value: int | None = Field(None, ge=-WIRE_INT_LIMIT, le=WIRE_INT_LIMIT)
     # A card's free-text note (SET_NOTE); bounded so a note stays a short label, not a payload.
     text: str | None = Field(None, max_length=200)
     # ADJUST_COUNTER: the counter's key in the catalogue, as the intent log names it.
