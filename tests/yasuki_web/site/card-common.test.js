@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 globalThis.fetch = mock.fn();
 
-const { displayName, fallbackSrc, fetchImageBase, fetchConfig } = await import(
+const { displayName, fallbackSrc, fetchImageBase, fetchConfig, iconHtml } = await import(
   '../../../src/yasuki_web/static/site/card-common.js'
 );
 
@@ -26,6 +26,26 @@ describe('displayName', () => {
 
   it('returns an empty string when the card has no title', () => {
     assert.equal(displayName({}), '');
+  });
+});
+
+describe('iconHtml', () => {
+  const icons = {
+    bow: { label: 'bow', silhouette: true, src: '/images/rulebook_icons/bow.webp' },
+    g2: { label: '2 Gold', silhouette: false, src: '/images/rulebook_icons/g2.webp' },
+  };
+
+  it('draws each known token as its rulebook icon', () => {
+    assert.equal(
+      iconHtml('<b>Battle:</b> :bow: and :g2:', icons),
+      '<b>Battle:</b> <img class="rule-icon silhouette icon-bow" src="/images/rulebook_icons/bow.webp" ' +
+        'alt="[bow]" title="bow"> and <img class="rule-icon icon-g2" ' +
+        'src="/images/rulebook_icons/g2.webp" alt="[2 Gold]" title="2 Gold">',
+    );
+  });
+
+  it('leaves a token with no icon as written', () => {
+    assert.equal(iconHtml('Pay :g5:', icons), 'Pay :g5:');
   });
 });
 

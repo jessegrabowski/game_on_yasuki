@@ -1,4 +1,4 @@
-import { esc, fallbackSrc, fetchImageBase } from './card-common.js';
+import { esc, fallbackSrc, fetchImageBase, iconHtml } from './card-common.js';
 
 const STAT_LABELS = [
   ['force', 'Force'],
@@ -14,12 +14,17 @@ const STAT_LABELS = [
 
 const $ = (id) => document.getElementById(id);
 
-// Card text is curated data that carries simple inline markup (<b>, <i>, <br>). Escape everything,
-// then re-enable just that subset so the formatting renders without trusting arbitrary HTML.
+// The server writes the rulebook's icon table into the page.
+const ICONS = JSON.parse($('cardIcons').textContent);
+
+// Card text is curated data that carries simple inline markup (<b>, <i>, <br>) and icon tokens
+// (:bow:). Escape everything, then re-enable just that subset so the formatting renders without
+// trusting arbitrary HTML.
 function safeRules(text) {
-  return esc(text)
+  const html = esc(text)
     .replace(/\n/g, '<br>')
     .replace(/&lt;(\/?(?:b|i|em|u|br))\s*\/?&gt;/gi, '<$1>');
+  return iconHtml(html, ICONS);
 }
 
 let imgBase = '/images';
