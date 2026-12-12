@@ -23,7 +23,16 @@ from yasuki_web.schemas import (
 )
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import DeckKey, ZoneKey, ZoneRole, BATTLEFIELD, BoardPos
-from yasuki_core.engine.intents import IntentOp, MoveCard, MoveDeckTop, Raise, SearchDeck, SpawnCard
+from yasuki_core.engine.intents import (
+    AdjustCounter,
+    IntentOp,
+    MoveCard,
+    MoveDeckTop,
+    Raise,
+    SearchDeck,
+    SpawnCard,
+)
+from yasuki_core.game_pieces.counters import WEALTH
 from yasuki_core.game_pieces.constants import Side
 
 
@@ -208,6 +217,24 @@ def test_create_token_envelope_builds_a_token_spawn():
     assert intent_from_envelope(env, default_rng(0)) == SpawnCard(
         card_id="spawn-1", token_id="jackal_pack", position=BoardPos(1.0, 2.0)
     )
+
+
+def test_adjust_counter_envelope_names_the_counter_by_key():
+    env = IntentEnvelope(op=IntentOp.ADJUST_COUNTER, card_id="c1", name="wealth", delta=1)
+    assert intent_from_envelope(env, default_rng(0)) == AdjustCounter("c1", WEALTH, 1)
+
+
+@pytest.mark.parametrize("delta", [None, 0, 2, -2, 10**10])
+def test_adjust_counter_envelope_rejects_anything_but_one_token(delta):
+    env = IntentEnvelope(op=IntentOp.ADJUST_COUNTER, card_id="c1", name="wealth", delta=delta)
+    with pytest.raises(ValueError):
+        intent_from_envelope(env, default_rng(0))
+
+
+def test_adjust_counter_envelope_rejects_an_unknown_counter():
+    env = IntentEnvelope(op=IntentOp.ADJUST_COUNTER, card_id="c1", name="gold_bars", delta=1)
+    with pytest.raises(KeyError):
+        intent_from_envelope(env, default_rng(0))
 
 
 def test_server_snapshot_wraps_the_view():

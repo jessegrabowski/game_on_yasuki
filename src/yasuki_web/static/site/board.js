@@ -58,14 +58,15 @@ function fallbackArt(card, imgBase) {
   return byType || backFor(card) || null;
 }
 
+const showsBack = (card) => card.hidden || (card.face_up === false && !(card.peeked || card.shown));
+
 // Show a card's face: its front art, or — while face-down — the generic back for its side. A hidden
 // stub carries no front, and a face-down card draws its back too — unless this viewer has been let in
 // to identify it (their own peek, or the owner showing it to them), in which case the redaction sends
 // the front and we draw it, with the peek/show cue riding as a class. No back art loaded falls back to
 // the CSS gradient.
 function applyFace(el, card, imgBase) {
-  const disclosed = card.peeked || card.shown;
-  if (card.hidden || (card.face_up === false && !disclosed)) {
+  if (showsBack(card)) {
     el.classList.add('face-down');
     const back = backFor(card);
     if (back) el.appendChild(backImage(back));
@@ -91,6 +92,49 @@ function applyFace(el, card, imgBase) {
   if (card.art) swapArt(img, card, imgBase);
   // A note rides any face-up card (battlefield or a public discard); textContent keeps it CSP-safe.
   if (card.note) el.appendChild(node('div', 'card-note', card.note));
+}
+
+export const WEALTH = 'wealth';
+// The highest Gold coin the rulebook icons draw. A larger tally is shown as several coins summing to it.
+const MAX_COIN = 10;
+
+// The coin values that show `count` tokens: one coin up to MAX_COIN, then as many full coins as needed
+// with the remainder last.
+export function coinValues(count) {
+  const values = Array(Math.floor(count / MAX_COIN)).fill(MAX_COIN);
+  if (count % MAX_COIN) values.push(count % MAX_COIN);
+  return values;
+}
+
+const wealthOf = (card) => card?.counters?.[WEALTH] ?? 0;
+
+// The coin overlay each card element currently carries, so a tally change swaps only the overlay and
+// leaves the face (and its cached art-swap composite) alone.
+const coinOverlays = new WeakMap();
+
+// Draw the card's Wealth over its face, replacing any earlier overlay. A face the viewer sees as a
+// back carries none.
+function patchCoins(el, card) {
+  coinOverlays.get(el)?.remove();
+  coinOverlays.delete(el);
+  const count = wealthOf(card);
+  if (count === 0 || showsBack(card)) return;
+  const coins = wealthCoins(count);
+  el.appendChild(coins);
+  coinOverlays.set(el, coins);
+}
+
+// The card's Wealth tokens, drawn as the Gold coin the card text prints, carrying their number.
+function wealthCoins(count) {
+  const coins = node('div', 'wealth-coins');
+  coins.title = `${count} Wealth token${count === 1 ? '' : 's'}`;
+  for (const value of coinValues(count)) {
+    const coin = node('img', 'wealth-coin');
+    coin.src = `/images/rulebook_icons/g${value}.webp`;
+    coin.alt = '';
+    coins.appendChild(coin);
+  }
+  return coins;
 }
 
 // The art-swap spec the deck-builder canvas consumes, assembled from a card's own print (the
@@ -168,6 +212,10 @@ function tagCard(el, card) {
   el.dataset.img = card.img ?? '';
   // The tokens this card can create (id + name), for the per-card "Create" menu items.
   el.dataset.creates = card.creates ? JSON.stringify(card.creates) : '';
+  // The counters this card puts on cards in play, for the "Add ... token" item, and the Wealth it holds,
+  // for the "Remove Wealth token" item.
+  el.dataset.grants = (card.grants ?? []).join(',');
+  el.dataset.wealth = String(wealthOf(card));
   // pregame (stronghold/sensei/wind) cards are setup pieces tied to a seat — they cannot change hands.
   el.dataset.pregame = card.pregame ? '1' : '';
   el.dataset.doubleFaced = card.back_card_id ? '1' : '';
@@ -182,8 +230,8 @@ function tagCard(el, card) {
 // Exported so the reconcile diff and the shape-drift guard key off the same list.
 export const CARD_FIELDS = [
   'name', 'img', 'card_type', 'side', 'owner', 'pregame', 'token', 'bowed', 'face_up', 'dishonorable',
-  'shown', 'peeked', 'hidden', 'back_card_id', 'showing_back', 'art', 'note', 'creates', 'x', 'y',
-  'attached', 'attachParent',
+  'shown', 'peeked', 'hidden', 'back_card_id', 'showing_back', 'art', 'note', 'creates', 'counters',
+  'grants', 'x', 'y', 'attached', 'attachParent',
 ];
 
 // Fields that change a card's drawn face (front/back image, peek/show disclosure, note); when none of
@@ -218,6 +266,9 @@ export function patchCard(el, view, prev, imgBase) {
   if (!prev || faceChanged(prev, view)) {
     el.replaceChildren();
     applyFace(el, view, imgBase);
+    patchCoins(el, view);
+  } else if (wealthOf(prev) !== wealthOf(view)) {
+    patchCoins(el, view);
   }
 }
 
@@ -529,6 +580,9 @@ export const reorderPileIntent = (pile, id, index) =>
 // Negative-sentinel battlefield position for a card dealt without real coordinates; placeUnplacedCards
 // recognizes x < 0 and lays the card out by the owner's deck (mirrors the server's _UNPLACED_BOARD_POS).
 export const UNPLACED_POSITION = [-1, -1];
+// Put `delta` tokens of `counter` on a card (negative takes them off); the server floors the count at 0.
+export const adjustCounterIntent = (id, counter, delta) =>
+  intentMessage({ op: 'ADJUST_COUNTER', card_id: id, name: counter, delta });
 // Adjust the acting seat's honor by a signed amount; the server clamps the bounds.
 export const honorIntent = (delta) => intentMessage({ op: 'SET_HONOR', delta });
 
@@ -714,6 +768,27 @@ function cardMenuItems(
       })),
     );
   }
+  // "Add Wealth token" arms a pick like Target: the next click on a face-up card gives it one. The
+  // rules decide which cards may receive it, so any face-up card may. Only the card's controller
+  // offers it (CR, Card control). "Remove Wealth token" takes one off any face-up card showing some,
+  // wherever it lies, since either seat may adjust a public card's counters and a card leaving a
+  // province keeps them.
+  const wealthItems = [];
+  const grantsWealth = (el.dataset.grants || '').split(',').includes(WEALTH);
+  const controlled = !el.dataset.controller || el.dataset.controller === viewer;
+  if (controlled && !faceDown && grantsWealth && (onBattlefield || inProvince)) {
+    wealthItems.push({
+      label: 'Add &Wealth token',
+      onClick: (e, send, container) => beginGrant(id, WEALTH, container),
+    });
+  }
+  if (!faceDown && Number(el.dataset.wealth) > 0) {
+    wealthItems.push({
+      label: 'Remove Wealth to&ken',
+      onClick: (e, send) => send(adjustCounterIntent(id, WEALTH, -1)),
+    });
+  }
+  pushGroup(wealthItems);
   // Show and Peek fan one message per qualifying selected card. Show also always covers the clicked
   // card — it may be a hand card, which the battlefield-only face-down gate would otherwise skip.
   const viewerOwns = (d) => !d.owner || d.owner === viewer;
@@ -1152,6 +1227,23 @@ function cancelTarget() {
   targetStage?.classList?.remove('targeting');
   targetStage = null;
   pendingTarget = null;
+}
+
+// A counter grant in flight: a menu "Add ... token" armed it, and the next board click picks the face-up
+// card that receives the token. Module-level for the same reason as pendingAttach.
+let pendingGrant = null;
+let grantStage = null;
+
+function beginGrant(sourceId, counter, stage) {
+  pendingGrant = { sourceId, counter };
+  grantStage = stage ?? null;
+  grantStage?.classList?.add('targeting');
+}
+
+function cancelGrant() {
+  grantStage?.classList?.remove('targeting');
+  grantStage = null;
+  pendingGrant = null;
 }
 
 function cancelAttach() {
@@ -1905,11 +1997,28 @@ export function initBoardInteractions(
     if (sources.length) send(targetMessage(sources, targetId));
   };
 
+  const endGrant = () => {
+    cancelGrant();
+    arrows?.stopAiming();
+  };
+
+  // Resolve an armed grant against a board click: give one token to the face-up battlefield or
+  // province card under the pointer. A non-left click, or a miss, only cancels.
+  const resolveGrant = (e) => {
+    const { counter } = pendingGrant;
+    endGrant();
+    if (e.button !== 0) return;
+    const cardEl = e.target?.closest?.('[data-card-id]');
+    if (!canTarget(cardEl) || isFaceDown(cardEl)) return;
+    send(adjustCounterIntent(cardEl.dataset.cardId, counter, 1));
+  };
+
   root.addEventListener('pointerdown', (e) => {
-    // An armed attach or targeting swallows the next board press to pick its card, ahead of any
-    // drag/selection.
+    // An armed attach, targeting, or grant swallows the next board press to pick its card, ahead of
+    // any drag/selection.
     if (pendingAttach) return resolveAttach(e);
     if (pendingTarget) return resolveTarget(e);
+    if (pendingGrant) return resolveGrant(e);
     if (e.button !== 0) return;
     // A press that starts on a deck pile grabs that deck's hidden top card (no card id to move by);
     // only the deck's owner may, and the drop resolves to a MOVE_DECK_TOP keyed by the deck.
@@ -1988,8 +2097,8 @@ export function initBoardInteractions(
 
   root.addEventListener('pointermove', (e) => {
     hovered = e.target;
-    if (pendingTarget) {
-      arrows?.aim(pendingTarget.sourceIds, e.clientX, e.clientY);
+    if (pendingTarget || pendingGrant) {
+      arrows?.aim(pendingTarget?.sourceIds ?? [pendingGrant.sourceId], e.clientX, e.clientY);
       return;
     }
     if (marquee) {
@@ -2270,6 +2379,10 @@ export function initBoardInteractions(
     }
     if (pendingTarget) {
       if (e.key === 'Escape') endTarget();
+      return;
+    }
+    if (pendingGrant) {
+      if (e.key === 'Escape') endGrant();
       return;
     }
     // An open context menu owns the keyboard: its accelerators take over and the hover hotkeys yield.

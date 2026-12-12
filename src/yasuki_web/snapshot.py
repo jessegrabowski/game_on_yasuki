@@ -117,6 +117,10 @@ def _card(
         card["art"] = face.art_swap
     if view.note:
         card["note"] = view.note
+    if view.counters:
+        card["counters"] = dict(view.counters)
+    if view.grants:
+        card["grants"] = list(view.grants)
     if token_names and view.creates:
         card["creates"] = [{"id": tid, "name": token_names.get(tid, tid)} for tid in view.creates]
     return card

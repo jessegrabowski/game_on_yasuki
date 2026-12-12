@@ -24,9 +24,11 @@ from yasuki_core.engine.intents import (
     ReorderPile,
     SetNote,
     GiveControl,
+    AdjustCounter,
 )
 from yasuki_core.engine.zones import ProvinceZone
 from yasuki_core.game_pieces.cards import L5RCard
+from yasuki_core.game_pieces.counters import WEALTH
 from yasuki_core.game_pieces.constants import Side
 from yasuki_web.counting import Count, CountRow, Tally
 from yasuki_web.game_log import describe_count, describe_intent, describe_target
@@ -261,6 +263,18 @@ def test_give_control_names_the_battlefield_card():
     segments = _describe(table, GiveControl("c1"), ("c1",))
     assert segments[1] == {"text": "gave control of "}
     assert segments[-1] == {"card_id": "c1", "name": "Hida Kisada"}
+
+
+def test_adjusting_a_counter_names_the_token_and_the_card():
+    table = TableState.empty_two_seat()
+    _board_card(table, "c1", "Hida Kisada")
+    added = _describe(table, AdjustCounter("c1", WEALTH, 1), ("c1",))
+    removed = _describe(table, AdjustCounter("c1", WEALTH, -1), ("c1",))
+    assert added[1:] == [
+        {"text": "put a Wealth token on "},
+        {"card_id": "c1", "name": "Hida Kisada"},
+    ]
+    assert removed[1] == {"text": "took a Wealth token off "}
 
 
 def test_spawn_links_the_new_card():
