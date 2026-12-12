@@ -80,6 +80,8 @@ function fakeCard(
     creates = '',
     grants = '',
     wealth = 0,
+    printedId = '',
+    cardType = '',
     x = null,
     y = null,
   } = {},
@@ -109,6 +111,8 @@ function fakeCard(
     creates,
     grants,
     wealth: String(wealth),
+    printedId,
+    cardType,
   };
   if (doubleFaced) dataset.doubleFaced = '1';
   const style = {};
@@ -3755,6 +3759,51 @@ describe('initBoardInteractions -- wealth tokens', () => {
     root._emit('contextmenu', rightClick({ zone: { zone: 'discard', owner: 'P1' }, card: discarded }));
     clickMenuItem(root, 'Remove Wealth token');
     assert.deepEqual(sent, [adjustCounterIntent('c1', 'wealth', -1)]);
+  });
+
+  describe('Hototogitsu', () => {
+    const ALL_HOLDINGS = 'Add a Wealth token to all Holdings you control';
+    const province = { dataset: { zone: 'province', owner: 'P1', idx: '0' } };
+    const hototogitsu = (overrides = {}) =>
+      fakeCard('hoto', {
+        owner: 'P1',
+        printedId: 'hototogitsu_experienced',
+        grants: 'wealth',
+        onBattlefield: false,
+        province,
+        ...overrides,
+      });
+
+    it('gives one Wealth token to each face-up Holding the viewer controls', () => {
+      const board = document.getElementById('battlefield');
+      const cards = [
+        fakeCard('farm', { owner: 'P1', cardType: 'Holding' }),
+        fakeCard('taken', { owner: 'P2', controller: 'P1', cardType: 'Holding' }),
+        fakeCard('theirs', { owner: 'P2', cardType: 'Holding' }),
+        fakeCard('down', { owner: 'P1', cardType: 'Holding', faceUp: false }),
+        fakeCard('kisada', { owner: 'P1', cardType: 'Personality' }),
+      ];
+      board.querySelectorAll = (sel) => (sel === '.board-card' ? cards : []);
+      root._emit('contextmenu', rightClick({ zone: province.dataset, card: hototogitsu() }));
+      clickMenuItem(root, ALL_HOLDINGS);
+      assert.deepEqual(sent, [
+        adjustCounterIntent('farm', 'wealth', 1),
+        adjustCounterIntent('taken', 'wealth', 1),
+      ]);
+    });
+
+    it("is offered only on the viewer's own face-up Hototogitsu", () => {
+      for (const el of [
+        hototogitsu({ owner: 'P2' }),
+        hototogitsu({ faceUp: false }),
+        market({ onBattlefield: false, province }),
+      ]) {
+        root._emit('contextmenu', rightClick({ zone: province.dataset, card: el }));
+        assert.ok(!menuLabels(root).includes(ALL_HOLDINGS));
+      }
+      root._emit('contextmenu', rightClick({ zone: province.dataset, card: hototogitsu() }));
+      assert.ok(menuLabels(root).includes('Add Wealth token'), 'the single-card pick stays alongside');
+    });
   });
 
   it("takes a Wealth token off any card holding one, the opponent's included", () => {

@@ -95,6 +95,7 @@ function applyFace(el, card, imgBase) {
 }
 
 export const WEALTH = 'wealth';
+const HOTOTOGITSU = 'hototogitsu_experienced';
 // The highest Gold coin the rulebook icons draw. A larger tally is shown as several coins summing to it.
 const MAX_COIN = 10;
 
@@ -189,6 +190,8 @@ async function swapArt(img, card, imgBase) {
 // its other fields stay empty.
 function tagCard(el, card) {
   el.dataset.cardId = card.id;
+  el.dataset.printedId = card.card_id ?? '';
+  el.dataset.cardType = card.card_type ?? '';
   el.dataset.bowed = card.bowed ? '1' : '';
   el.dataset.dishonorable = card.dishonorable ? '1' : '';
   el.dataset.side = card.side ?? '';
@@ -666,6 +669,7 @@ function cardMenuItems(
   lookup = () => null,
   toCanon,
   nextPlayPosition,
+  boardCards = [],
 ) {
   const id = el.dataset.cardId;
   const side = el.dataset.side || '';
@@ -786,6 +790,21 @@ function cardMenuItems(
     wealthItems.push({
       label: 'Remove Wealth to&ken',
       onClick: (e, send) => send(adjustCounterIntent(id, WEALTH, -1)),
+    });
+  }
+  // Hototogitsu (Three Dynasties): "Give each of your Holdings a Wealth token." One token per face-up
+  // Holding the viewer controls on the battlefield, each sent as the same single-token change.
+  if (controlled && !faceDown && el.dataset.printedId === HOTOTOGITSU) {
+    wealthItems.push({
+      label: 'Add a Wealth token to a&ll Holdings you control',
+      onClick: (e, send) => {
+        for (const card of boardCards) {
+          const holding = card.cardType === 'Holding' && card.faceUp === '1';
+          if (holding && (card.controller || card.owner) === viewer) {
+            send(adjustCounterIntent(card.cardId, WEALTH, 1));
+          }
+        }
+      },
     });
   }
   pushGroup(wealthItems);
@@ -1717,12 +1736,22 @@ function menuItemsFor(
   viewer,
   targetIds,
   lookup,
-  { onSearchPile, onCreateToken, spawnAt, toCanon, nextPlayPosition, selection = [] } = {},
+  {
+    onSearchPile,
+    onCreateToken,
+    spawnAt,
+    toCanon,
+    nextPlayPosition,
+    selection = [],
+    boardCards = [],
+  } = {},
 ) {
   const zoneEl = target?.closest?.('[data-zone]');
   const zone = zoneEl?.dataset.zone;
   const cardEl = target?.closest?.('[data-card-id]');
   const search = zone === 'discard' ? pileSearchItems(zoneEl, onSearchPile) : [];
+  const cardItems = () =>
+    cardMenuItems(cardEl, viewer, targetIds, lookup, toCanon, nextPlayPosition, boardCards);
   if (!viewer) {
     const view = cardEl ? [{ label: '&View', onClick: () => viewCard(cardEl) }] : [];
     return [...view, ...search];
@@ -1730,16 +1759,16 @@ function menuItemsFor(
   if (zone === 'deck') return deckMenuItems(zoneEl, viewer);
   if (zone === 'discard') {
     if (!cardEl) return search;
-    const card = cardMenuItems(cardEl, viewer, targetIds, lookup, toCanon, nextPlayPosition);
+    const card = cardItems();
     return search.length ? [...card, SEP, ...search] : card;
   }
   if (zone === 'province') {
     const province = provinceMenuItems(zoneEl.dataset.owner, Number(zoneEl.dataset.idx), viewer);
     if (!cardEl) return province;
-    const card = cardMenuItems(cardEl, viewer, targetIds, lookup, toCanon, nextPlayPosition);
+    const card = cardItems();
     return province.length ? [...card, SEP, ...province] : card;
   }
-  if (cardEl) return cardMenuItems(cardEl, viewer, targetIds, lookup, toCanon, nextPlayPosition);
+  if (cardEl) return cardItems();
   if (zone === 'battlefield') return battlefieldMenuItems(viewer, onCreateToken, spawnAt, selection);
   return [];
 }
@@ -2332,6 +2361,7 @@ export function initBoardInteractions(
       toCanon,
       nextPlayPosition,
       selection: [...selected],
+      boardCards: datasets,
     });
     if (!items.length) return;
     e.preventDefault();
