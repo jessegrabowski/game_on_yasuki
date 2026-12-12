@@ -874,6 +874,44 @@
   background: none;
 }
 
+/* An item that opens a submenu carries a chevron, and stays lit while its submenu is open. */
+.board-menu li.has-submenu {
+  position: relative;
+  padding-right: 1.8rem;
+}
+
+.board-menu li.has-submenu::after {
+  content: "";
+  position: absolute;
+  right: 0.8rem;
+  top: 50%;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.board-menu li.is-open {
+  background: var(--r-gold-soft);
+}
+
+/* The submenu hangs off its item's right edge, its first item level with the item. */
+.board-menu .board-submenu {
+  top: calc(-0.3rem - 1px);
+  left: 100%;
+  cursor: default;
+}
+
+.board-menu .board-submenu.opens-left {
+  left: auto;
+  right: 100%;
+}
+
+.board-menu .board-submenu li:hover {
+  background: var(--r-gold-soft);
+}
+
 /* ── Table layout: seat bars (avatar + honor + hand) frame the battlefield; each seat's decks,
    pre-game cards, and provinces sit on the battlefield itself, as on the desktop table. ──────────── */
 
@@ -1211,6 +1249,58 @@
   font-style: italic;
   color: var(--r-ink-dim);
   border-bottom: 1px solid var(--r-line-soft);
+}
+
+/* A count's tree: seat totals at the root, units and cards indented beneath on guide lines, values
+   in a right-hand column. A row that does not count keeps its printed value, struck through. */
+.log-tree {
+  margin: 0.3rem 0 0.1rem;
+  padding: 0;
+  list-style: none;
+  font-style: normal;
+}
+
+/* One guide per ancestor level, drawn as a background so a parent's line runs unbroken past its
+   children's rows. */
+.action-log .log-tree-row {
+  --indent: 0.85rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.08rem 0 0.08rem calc(var(--depth) * var(--indent));
+  border-bottom: none;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--r-line) 0 1px,
+    transparent 1px var(--indent)
+  );
+  background-position: 0.3rem 0;
+  background-size: calc(var(--depth) * var(--indent) - 0.3rem) 100%;
+  background-repeat: no-repeat;
+  font-style: normal;
+  color: var(--r-ink);
+}
+
+.action-log .log-tree-row.is-total {
+  margin-top: 0.2rem;
+  font-weight: 600;
+}
+
+.log-tree-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.log-tree-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.log-tree-row.is-struck {
+  color: var(--r-ink-dim);
+}
+
+.log-tree-row.is-struck .log-tree-value {
+  text-decoration: line-through;
 }
 
 .log-card-link {

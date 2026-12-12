@@ -246,6 +246,22 @@ describe('appendLogMessage', () => {
     assert.equal(segments[1].textContent, 'Hida Kisada');
   });
 
+  it('draws count rows as an indented tree, striking a row that does not count', () => {
+    const log = document.getElementById('actionLog');
+    appendLogMessage(log, [{ text: 'Ada counts printed Force' }], [
+      { depth: 0, parts: [{ text: 'Ada' }], value: 5, counts: true },
+      { depth: 1, parts: [{ card_id: 'c1', name: 'Hida Kisada' }], value: 3, counts: false },
+    ]);
+
+    const [total, unit] = log.children[0].children[1].children;
+    assert.equal(total.className, 'log-tree-row is-total');
+    assert.equal(unit.className, 'log-tree-row is-struck');
+    assert.equal(unit.style.getPropertyValue('--depth'), '1');
+    const [label, value] = unit.children;
+    assert.equal(label.children[0].dataset.cardId, 'c1');
+    assert.equal(value.textContent, '3');
+  });
+
   it('renders an unknown card ("a card") as plain text, not a link', () => {
     const log = document.getElementById('actionLog');
     appendLogMessage(log, [{ text: 'Ada drew a card' }]);

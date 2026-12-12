@@ -400,6 +400,13 @@ export const takeFavorMessage = () => ({ type: 'TAKE_FAVOR' });
 // broadcasts it for every client to draw and logs it.
 export const targetMessage = (sources, target) => ({ type: 'TARGET', target: { sources, target } });
 
+// Not an intent: a count reads the table and changes nothing, so the server only logs its printed
+// total of `stat` (FORCE or GOLD) over the selected cards.
+export const countMessage = (stat, cardIds) => ({
+  type: 'COUNT',
+  count: { stat, card_ids: cardIds },
+});
+
 // A spawn drops down-right of its source card so it doesn't hide it; this is its canonical position.
 const DUPLICATE_OFFSET_PX = 18;
 const droppedPosition = (el, toCanon) => {
@@ -1264,50 +1271,96 @@ export function clampMenuPosition(left, top, menuW, menuH, containerW, container
 }
 
 // Open the context menu at the click point with a prebuilt item list. Each item is a separator, a
-// `{label, message}` (clicking sends the message), or a `{label, onClick}` (clicking runs the handler
-// with the click event, `send`, and the container — used to open a flyout). The menu mounts on
-// `container` — the whole board stage, not the battlefield, whose `overflow: hidden` would clip it and
-// whose stacking layer sits below the hand strip — then clampMenuPosition shifts it to stay on screen.
+// `{label, message}` (clicking sends the message), a `{label, onClick}` (clicking runs the handler
+// with the click event, `send`, and the container — used to open a flyout), or a
+// `{label, submenu}` (hovering, clicking, or its accelerator opens the submenu's items in a list
+// attached to the item's side). The menu mounts on `container` — the whole board stage, not the
+// battlefield, whose `overflow: hidden` would clip it and whose stacking layer sits below the hand
+// strip — then clampMenuPosition shifts it to stay on screen.
 function openMenu(container, items, clientX, clientY, send) {
   closeMenu();
   const rect = container.getBoundingClientRect();
-  const menu = document.createElement('ul');
-  menu.className = 'board-menu';
+  // The accelerators of the innermost open list: the menu's own, or its open submenu's.
+  let keys = null;
+  let openSub = null;
 
   const trigger = (item, e) => {
     closeMenu();
     if (item.onClick) item.onClick(e, send, container);
     else send(item.message);
   };
-  const byKey = new Map();
 
-  for (const { item, text, key, at } of assignAccelerators(items)) {
-    const li = document.createElement('li');
-    if (item.separator) {
-      li.className = 'menu-sep';
-    } else {
+  const closeSubmenu = () => {
+    if (!openSub) return;
+    openSub.list.remove();
+    openSub.li.classList.remove('is-open');
+    keys = openSub.parentKeys;
+    openSub = null;
+  };
+
+  // Attach the submenu beside its item, flipped to the left when it would overflow the container's
+  // right edge and lifted when it would overflow the bottom.
+  const openSubmenu = (li, item, parentKeys) => {
+    if (openSub?.li === li) return;
+    closeSubmenu();
+    const { list, byKey } = buildList(item.submenu, 'board-menu board-submenu', false);
+    li.classList.add('is-open');
+    li.appendChild(list);
+    const itemRect = li.getBoundingClientRect();
+    const listRect = list.getBoundingClientRect();
+    list.classList.toggle('opens-left', itemRect.right + listRect.width > rect.right);
+    const overflow = itemRect.top + listRect.height - rect.bottom;
+    if (overflow > 0) list.style.top = `${-overflow}px`;
+    openSub = { li, list, parentKeys };
+    keys = byKey;
+  };
+
+  // `topLevel` lists close an open submenu when the pointer moves onto one of their other items.
+  const buildList = (entries, className, topLevel) => {
+    const list = document.createElement('ul');
+    list.className = className;
+    const byKey = new Map();
+    for (const { item, text, key, at } of assignAccelerators(entries)) {
+      const li = document.createElement('li');
+      if (item.separator) {
+        li.className = 'menu-sep';
+        list.appendChild(li);
+        continue;
+      }
       if (at >= 0) {
         if (at > 0) li.appendChild(node('span', null, text.slice(0, at)));
         li.appendChild(node('span', 'menu-key', text[at]));
         if (at + 1 < text.length) li.appendChild(node('span', null, text.slice(at + 1)));
       } else {
-        li.textContent = text;
+        li.appendChild(node('span', null, text));
       }
-      li.addEventListener('click', (e) => trigger(item, e));
-      if (key) byKey.set(key, item);
+      const activate = item.submenu ? () => openSubmenu(li, item, byKey) : (e) => trigger(item, e);
+      if (item.submenu) {
+        li.classList.add('has-submenu');
+        li.addEventListener('pointerenter', activate);
+      } else if (topLevel) {
+        li.addEventListener('pointerenter', closeSubmenu);
+      }
+      li.addEventListener('click', activate);
+      if (key) byKey.set(key, activate);
+      list.appendChild(li);
     }
-    menu.appendChild(li);
-  }
+    return { list, byKey };
+  };
 
-  // A single key fires its underlined item; Escape dismisses. Accelerators reach even the "destructive"
-  // actions, but only once the menu is open — they are never bare hover hotkeys.
+  const { list: menu, byKey } = buildList(items, 'board-menu', true);
+  keys = byKey;
+
+  // A single key fires its underlined item in the innermost open list; Escape steps back out of a
+  // submenu, then dismisses. Accelerators reach even the "destructive" actions, but only once the
+  // menu is open — they are never bare hover hotkeys.
   menuKeyHandler = (e) => {
-    if (e.key === 'Escape') return closeMenu();
+    if (e.key === 'Escape') return openSub ? closeSubmenu() : closeMenu();
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    const item = byKey.get(e.key.toLowerCase());
-    if (!item) return;
+    const activate = keys.get(e.key.toLowerCase());
+    if (!activate) return;
     e.preventDefault();
-    trigger(item, e);
+    activate(e);
   };
   document.addEventListener?.('keydown', menuKeyHandler);
 
@@ -1572,7 +1625,7 @@ function menuItemsFor(
   viewer,
   targetIds,
   lookup,
-  { onSearchPile, onCreateToken, spawnAt, toCanon, nextPlayPosition } = {},
+  { onSearchPile, onCreateToken, spawnAt, toCanon, nextPlayPosition, selection = [] } = {},
 ) {
   const zoneEl = target?.closest?.('[data-zone]');
   const zone = zoneEl?.dataset.zone;
@@ -1595,7 +1648,7 @@ function menuItemsFor(
     return province.length ? [...card, SEP, ...province] : card;
   }
   if (cardEl) return cardMenuItems(cardEl, viewer, targetIds, lookup, toCanon, nextPlayPosition);
-  if (zone === 'battlefield') return battlefieldMenuItems(viewer, onCreateToken, spawnAt);
+  if (zone === 'battlefield') return battlefieldMenuItems(viewer, onCreateToken, spawnAt, selection);
   return [];
 }
 
@@ -1605,7 +1658,7 @@ function menuItemsFor(
 // opens a chooser to flip a coin or roll a die, whose result the server announces to both seats (and
 // which also hosts the local draw-odds calculator). Create token (when wired) opens a card search and
 // spawns the choice as a token at the click point.
-function battlefieldMenuItems(viewer, onCreateToken, spawnAt) {
+function battlefieldMenuItems(viewer, onCreateToken, spawnAt, selection) {
   // An owner-less ('') card is public and actionable by anyone, mirroring the server's
   // controls_card. Control rather than ownership, since only a controller may act (CR, Card control).
   const controlledByViewer = (el) => !el.dataset.controller || el.dataset.controller === viewer;
@@ -1621,6 +1674,16 @@ function battlefieldMenuItems(viewer, onCreateToken, spawnAt) {
     },
     { label: '&Randomize…', onClick: (e, send) => openRandomizePrompt(send) },
   ];
+  // Count reads printed values off the selected cards, so it is offered only over a selection.
+  if (selection.length) {
+    items.push({
+      label: '&Count…',
+      submenu: [
+        { label: '&Force', message: countMessage('FORCE', selection) },
+        { label: '&Gold', message: countMessage('GOLD', selection) },
+      ],
+    });
+  }
   if (onCreateToken) items.push({ label: 'Create &token…', onClick: () => onCreateToken(spawnAt) });
   items.push({ label: 'Take the Imperial &Favor', onClick: (e, send) => send(takeFavorMessage()) });
   return items;
@@ -2159,6 +2222,7 @@ export function initBoardInteractions(
       spawnAt,
       toCanon,
       nextPlayPosition,
+      selection: [...selected],
     });
     if (!items.length) return;
     e.preventDefault();
