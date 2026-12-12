@@ -15,6 +15,7 @@ yasuki_web
     yasuki_web.auth <yasuki_web.auth>
     yasuki_web.cards <yasuki_web.cards>
     yasuki_web.config <yasuki_web.config>
+    yasuki_web.dev_room <yasuki_web.dev_room>
     yasuki_web.game_log <yasuki_web.game_log>
     yasuki_web.judge <yasuki_web.judge>
     yasuki_web.main <yasuki_web.main>
