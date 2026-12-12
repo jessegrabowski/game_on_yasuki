@@ -10,6 +10,7 @@ import {
 const INITIAL = {
   cardWidth: 81,
   previewWidth: 400,
+  forceCounterSize: 17,
   startRailCollapsed: false,
   muteChatToasts: false,
   opponentsAdjustForce: true,
@@ -38,6 +39,7 @@ describe('parsePlaySettings', () => {
     const stored = JSON.stringify({
       cardWidth: 500,
       previewWidth: 10,
+      forceCounterSize: 99,
       startRailCollapsed: true,
       opponentsAdjustForce: false,
     });
@@ -45,6 +47,7 @@ describe('parsePlaySettings', () => {
     assert.deepEqual(parsePlaySettings(stored), {
       cardWidth: 130,
       previewWidth: 240,
+      forceCounterSize: 40,
       startRailCollapsed: true,
       muteChatToasts: false,
       opponentsAdjustForce: false,
@@ -66,6 +69,7 @@ describe('play settings persistence', () => {
     const settings = {
       cardWidth: 96,
       previewWidth: 520,
+      forceCounterSize: 24,
       startRailCollapsed: true,
       muteChatToasts: true,
       opponentsAdjustForce: false,

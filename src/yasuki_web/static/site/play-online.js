@@ -32,6 +32,7 @@ import { mountTargetArrows } from './target-arrows.js';
 import {
   CARD_WIDTH,
   PREVIEW_WIDTH,
+  FORCE_COUNTER_SIZE,
   previewWidthMax,
   loadPlaySettings,
   savePlaySettings,
@@ -826,8 +827,12 @@ export function init() {
   const applyPreviewSize = () => {
     roomView?.style.setProperty('--preview-w', `${settings.previewWidth}px`);
   };
+  const applyForceCounterSize = () => {
+    forceCounter?.style.setProperty('--force-counter-size', `${settings.forceCounterSize}px`);
+  };
   applyCardSize();
   applyPreviewSize();
+  applyForceCounterSize();
   setRailCollapsed(settings.startRailCollapsed);
 
   const settingsButton = document.getElementById('settingsButton');
@@ -874,6 +879,7 @@ export function init() {
     showSizePreview();
   });
   previewSizeInput?.addEventListener('blur', hideSizePreview);
+  bindSlider('forceCounterSize', FORCE_COUNTER_SIZE, 'forceCounterSize', applyForceCounterSize);
   // Stop the preview slider at the widest preview this window can show. The saved width is kept, so
   // a taller window gives the larger preview back.
   const fitPreviewSlider = () => {

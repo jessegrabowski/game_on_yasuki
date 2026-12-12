@@ -1083,7 +1083,7 @@
   border-radius: 6px;
   background: var(--r-panel);
   box-shadow: 0 2px 8px rgba(60, 48, 28, 0.12);
-  font: 600 1.05rem/1 "EB Garamond", serif;
+  font: 600 var(--force-counter-size, 17px) / 1 "EB Garamond", serif;
   font-variant-numeric: tabular-nums;
   user-select: none;
 }
@@ -1095,8 +1095,8 @@
 .force-counter-seat {
   display: grid;
   place-items: center;
-  min-width: 2.4rem;
-  padding: 0.35rem 0.5rem;
+  min-width: 2.3em;
+  padding: 0.33em 0.48em;
   color: var(--r-ink-dim);
 }
 
