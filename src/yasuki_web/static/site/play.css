@@ -507,8 +507,166 @@
 .board-stage.attaching,
 .board-stage.attaching .board-card,
 .board-stage.attaching .zone-card,
-.board-stage.attaching .province {
+.board-stage.attaching .province,
+.board-stage.targeting,
+.board-stage.targeting .board-card,
+.board-stage.targeting .zone-card {
   cursor: crosshair;
+}
+
+/* Targeting arrows (target-arrows.js), drawn over every card but under the menus. Arrows from the
+   seat at the near (bottom) edge of the viewer's board are vermilion, from the far seat indigo. Each
+   arrow draws itself on, sends a glint running toward its target while a ring pulses there, and
+   fades over the tail of its lifetime, which target-arrows.js sets as the animation duration. */
+.target-arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 18;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.target-arrow {
+  --arrow-color: #c23b22;
+  --arrow-edge: #7a1f10;
+  animation: target-arrow-life ease-in forwards;
+}
+
+.target-arrow.far {
+  --arrow-color: #4b3f9e;
+  --arrow-edge: #26205c;
+}
+
+.target-arrow .arrow-stop-faint {
+  stop-color: var(--arrow-color);
+  stop-opacity: 0.35;
+}
+
+.target-arrow .arrow-stop-solid {
+  stop-color: var(--arrow-color);
+  stop-opacity: 1;
+}
+
+.target-arrow .arrow-halo {
+  fill: none;
+  stroke: var(--arrow-color);
+  stroke-width: 12;
+  stroke-linecap: round;
+  opacity: 0.16;
+}
+
+.target-arrow .arrow-shaft {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: target-arrow-draw 320ms cubic-bezier(0.3, 0.7, 0.4, 1) both;
+}
+
+.target-arrow .arrow-glint {
+  fill: none;
+  stroke: #fff6e0;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 2;
+  opacity: 0.85;
+  animation: target-arrow-glint 1.3s linear 320ms infinite both;
+}
+
+.target-arrow .arrow-socket {
+  fill: var(--arrow-color);
+  stroke: #fff6e0;
+  stroke-width: 1.5;
+}
+
+.target-arrow .arrow-head {
+  fill: var(--arrow-color);
+  stroke: var(--arrow-edge);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  animation: target-arrow-appear 120ms ease-out 260ms both;
+}
+
+.target-arrow .arrow-ring {
+  fill: none;
+  stroke: var(--arrow-color);
+  stroke-width: 3;
+  animation: target-arrow-ring 1.3s ease-out 260ms infinite both;
+}
+
+/* The preview while a target is being picked: dashed, dimmer, and without the lifetime fade. */
+.target-arrow.aiming {
+  animation: none;
+  opacity: 0.75;
+}
+
+.target-arrow.aiming .arrow-shaft {
+  stroke-dasharray: 0.03 0.02;
+  animation: none;
+}
+
+.target-arrow.aiming :is(.arrow-glint, .arrow-ring) {
+  display: none;
+}
+
+.target-arrow.aiming .arrow-head {
+  animation: none;
+}
+
+@keyframes target-arrow-life {
+  0%,
+  82% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes target-arrow-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes target-arrow-glint {
+  from {
+    stroke-dashoffset: 0.1;
+  }
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+@keyframes target-arrow-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes target-arrow-ring {
+  from {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+    stroke-width: 7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .target-arrow :is(.arrow-shaft, .arrow-glint, .arrow-head, .arrow-ring) {
+    animation: none;
+  }
+
+  .target-arrow .arrow-glint {
+    display: none;
+  }
 }
 
 .battlefield {

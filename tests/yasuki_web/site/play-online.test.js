@@ -458,6 +458,30 @@ describe('init (room client wiring)', () => {
     assert.match(document.getElementById('playerList').textContent, /Ada/);
   });
 
+  it('colors a TARGET arrow by whether its seat sits at the near edge of this board', async () => {
+    globalThis.requestAnimationFrame = () => 0;
+    const ws = await joinedRoom();
+    // Each arrow schedules its own fade, which a real timer would hold the test run open for.
+    mock.timers.enable({ apis: ['setTimeout'] });
+    try {
+      const stage = document.getElementById('boardStage');
+      const arrowClasses = () =>
+        stage.children
+          .find((child) => child.getAttribute('class') === 'target-arrows')
+          .children.map((group) => group.getAttribute('class'));
+
+      // No seat yet, as an observer: the board is drawn from P1's side.
+      ws.deliver({ type: 'TARGET', room: 'r1', seat: 'P1', sources: ['a'], target: 'b' });
+      stage.dataset.viewerSeat = 'P2';
+      ws.deliver({ type: 'TARGET', room: 'r1', seat: 'P1', sources: ['a'], target: 'b' });
+
+      assert.deepEqual(arrowClasses(), ['target-arrow near', 'target-arrow far']);
+    } finally {
+      mock.timers.reset();
+      delete globalThis.requestAnimationFrame;
+    }
+  });
+
   it('routes inbound SNAPSHOT, CHAT, and LOG frames to the panes', async () => {
     const ws = await joinedRoom();
     ws.deliver({

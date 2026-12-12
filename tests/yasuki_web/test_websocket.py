@@ -82,6 +82,18 @@ def test_unknown_action_kind_rejected(client):
         assert exc.value.code == 1003
 
 
+def test_a_target_frame_reaches_the_room(client):
+    room_id = _make_room(client)
+    with client.websocket_connect(f"/ws/{room_id}") as ws:
+        ws.send_json({"type": "JOIN", "room": room_id, "join": {"name": "Ada"}})
+        for _ in range(4):  # HELLO, MEMBERS, STATE broadcast, LOG "Ada joined"
+            ws.receive_json()
+        target = {"sources": ["gone"], "target": "missing"}
+        ws.send_json({"type": "TARGET", "room": room_id, "target": target})
+        error = ws.receive_json()
+        assert (error["type"], error["message"]) == ("ERROR", "Invalid target")
+
+
 def test_message_flood_is_throttled(client):
     # The token bucket holds WS_MSG_BURST messages; a faster-than-refill flood drains it and closes.
     room_id = _make_room(client)

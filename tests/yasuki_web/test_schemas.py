@@ -10,11 +10,13 @@ from yasuki_web.schemas import (
     ClientMessage,
     IntentEnvelope,
     intent_from_envelope,
+    MAX_TARGET_SOURCES,
     ServerChat,
     ServerDeckContents,
     ServerError,
     ServerLog,
     ServerSnapshot,
+    TargetRequest,
 )
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import DeckKey, ZoneKey, ZoneRole, BATTLEFIELD, BoardPos
@@ -26,6 +28,31 @@ def test_chat_client_message_parses():
     msg = ClientMessage.model_validate({"type": "CHAT", "room": "r1", "chat": {"text": "hi"}})
     assert msg.type == "CHAT"
     assert msg.chat.text == "hi"
+
+
+def test_target_client_message_parses():
+    msg = ClientMessage.model_validate(
+        {"type": "TARGET", "room": "r1", "target": {"sources": ["a"], "target": "b"}}
+    )
+    assert msg.target == TargetRequest(sources=["a"], target="b")
+
+
+@pytest.mark.parametrize(
+    "sources,target,valid",
+    [
+        ([], "b", False),
+        (["a"] * MAX_TARGET_SOURCES, "b", True),
+        (["a"] * (MAX_TARGET_SOURCES + 1), "b", False),
+        (["a" * 65], "b", False),
+        (["a"], "b" * 65, False),
+    ],
+)
+def test_target_request_bounds(sources, target, valid):
+    if valid:
+        assert TargetRequest(sources=sources, target=target).sources == sources
+    else:
+        with pytest.raises(ValidationError):
+            TargetRequest(sources=sources, target=target)
 
 
 @pytest.mark.parametrize("length,valid", [(0, False), (1, True), (500, True), (501, False)])

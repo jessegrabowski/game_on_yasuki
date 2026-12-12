@@ -128,6 +128,22 @@ room, which closes every connection to it with `4410`.
 }
 ```
 
+**Target (point cards on the battlefield or in a Province at another such card):**
+```json
+{
+  "type": "TARGET",
+  "room": "room-id",
+  "target": {
+    "sources": ["card-id-1", "card-id-2"],
+    "target": "card-id-3"
+  }
+}
+```
+
+A target names at most 32 sources and changes nothing on the table. The server checks that every
+card stands on the battlefield or in a Province, drops a source that is the target itself,
+broadcasts the gesture and logs it.
+
 **Ping (keepalive):**
 ```json
 {
@@ -164,6 +180,21 @@ room, which closes every connection to it with `4410`.
   ]
 }
 ```
+
+**Target (to every member, after a seated player's `TARGET`):**
+```json
+{
+  "type": "TARGET",
+  "room": "room-id",
+  "seat": "P1",
+  "sources": ["card-id-1", "card-id-2"],
+  "target": "card-id-3"
+}
+```
+
+Each client draws an arrow from every source to the target and fades it out after five seconds. The
+arrow is vermilion for the seat at the near edge of that client's board (its own seat, or P1 for an
+observer) and indigo for the far one.
 
 **State Update:**
 ```json

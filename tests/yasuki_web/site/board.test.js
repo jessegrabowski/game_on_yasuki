@@ -29,6 +29,7 @@ import {
   drawIntent,
   honorIntent,
   initBoardInteractions,
+  targetMessage,
   initPanelHonor,
   highlightCard,
   placeUnplacedCards,
@@ -2174,6 +2175,7 @@ describe('initBoardInteractions — context menu', () => {
     // Peek; no "Remove" either (only tokens remove).
     assert.deepEqual(menuLabels(root), [
       'View',
+      'Target',
       'Flip',
       'Bow',
       'Dishonor',
@@ -2484,7 +2486,7 @@ describe('initBoardInteractions — context menu', () => {
     // Manipulating a card you don't control is server-rejected, so an opponent's face-up card offers
     // only the two owner-agnostic actions: View (look) and Duplicate (make your own token copy).
     root._emit('contextmenu', rightClick({ card: fakeCard('c1', { side: 'FATE', owner: 'P2' }) }));
-    assert.deepEqual(menuLabels(root), ['View', 'Duplicate']);
+    assert.deepEqual(menuLabels(root), ['View', 'Target', 'Duplicate']);
   });
 
   it('keeps the in-play actions on an owner-less public card (anyone may manipulate it)', () => {
@@ -2631,7 +2633,7 @@ describe('initBoardInteractions — context menu', () => {
 
   it('reaches a destructive action by accelerator, running its onClick', () => {
     root._emit('contextmenu', rightClick({ card: fakeCard('c1', { side: 'FATE', owner: 'P1' }) }));
-    pressKey('t'); // Send to Deck (top), an onClick item rather than a plain message
+    pressKey('s'); // Send to Deck (top), an onClick item rather than a plain message
     assert.equal(sent[0].intent.op, 'MOVE_CARD');
     assert.deepEqual(sent[0].intent.to, { kind: 'deck', deck: { owner: 'P1', side: 'FATE' } });
   });
@@ -2646,7 +2648,8 @@ describe('initBoardInteractions — context menu', () => {
   it('underlines the existing hover-hotkey letters and falls back when a letter is taken', () => {
     root._emit('contextmenu', rightClick({ card: fakeCard('c1', { side: 'FATE', owner: 'P1' }) }));
     assert.equal(accelOf('Flip'), 'F', 'F coincides with the bare flip hotkey');
-    assert.equal(accelOf('Send to Deck (top)'), 't');
+    assert.equal(accelOf('Target'), 'T');
+    assert.equal(accelOf('Send to Deck (top)'), 'S');
     assert.equal(accelOf('Send to Deck (bottom)'), 'o', "bottom's first letter B is taken by Bow");
   });
 
@@ -3348,5 +3351,161 @@ describe('initBoardInteractions — dragging an attached stack', () => {
     assert.deepEqual(offset(child, host), [0, -24]);
     assert.deepEqual(offset(grandchild, host), [0, -48]);
     assert.ok(child.classList.contains('dragging') && grandchild.classList.contains('dragging'));
+  });
+});
+
+describe('initBoardInteractions — target', () => {
+  let root;
+  let board;
+  let sent;
+  let aims;
+
+  const fakeArrows = () => ({
+    aim: (sourceIds) => aims.push(sourceIds),
+    stopAiming: () => aims.push(null),
+  });
+
+  beforeEach(() => {
+    root = document.getElementById('boardStage');
+    root.dataset.viewerSeat = 'P1';
+    board = document.getElementById('battlefield');
+    sent = [];
+    aims = [];
+    initBoardInteractions(root, board, (message) => sent.push(message), { arrows: fakeArrows() });
+  });
+
+  const armTarget = (sourceEl) => {
+    root._emit('contextmenu', rightClick({ card: sourceEl }));
+    clickMenuItem(root, 'Target');
+  };
+
+  it('points a card at the battlefield card clicked next', () => {
+    armTarget(fakeCard('sword', { owner: 'P1' }));
+    root._emit('pointerdown', onCard(fakeCard('kisada', { owner: 'P2' })));
+    assert.deepEqual(sent, [{ type: 'TARGET', target: { sources: ['sword'], target: 'kisada' } }]);
+  });
+
+  it("offers Target on an opponent's card and on a province card, but not in a hand", () => {
+    root._emit('contextmenu', rightClick({ card: fakeCard('theirs', { owner: 'P2' }) }));
+    assert.ok(menuLabels(root).includes('Target'));
+    const inProvince = fakeCard('pc', {
+      owner: 'P1',
+      onBattlefield: false,
+      province: { dataset: { zone: 'province', owner: 'P1', idx: '0' } },
+    });
+    root._emit('contextmenu', rightClick({ zone: { zone: 'province', owner: 'P1', idx: '0' }, card: inProvince }));
+    assert.ok(menuLabels(root).includes('Target'));
+    const inHand = fakeCard('h1', { side: 'FATE', owner: 'P1', onBattlefield: false, inHand: true });
+    root._emit('contextmenu', rightClick({ zone: { zone: 'hand', owner: 'P1' }, card: inHand }));
+    assert.ok(!menuLabels(root).includes('Target'));
+  });
+
+  it('points the whole selection, leaving out a selected card that is itself the target', () => {
+    const c1 = fakeCard('c1', { owner: 'P1' });
+    const c2 = fakeCard('c2', { owner: 'P1' });
+    const c3 = fakeCard('c3', { owner: 'P1' });
+    board.querySelectorAll = (sel) => (sel === '.board-card' ? [c1, c2, c3] : []);
+    for (const [el, ctrlKey] of [[c1, false], [c2, true], [c3, true]]) {
+      root._emit('pointerdown', onCard(el, { ctrlKey }));
+      root._emit('pointerup', onZone({ zone: 'battlefield' }));
+    }
+    sent.length = 0;
+
+    armTarget(c1);
+    root._emit('pointerdown', onCard(c3));
+
+    assert.deepEqual(sent, [targetMessage(['c1', 'c2'], 'c3')]);
+  });
+
+  it('arms from the T hotkey over any card, the opponent\'s included', () => {
+    root._emit('pointermove', onCard(fakeCard('kisada', { owner: 'P2' })));
+    document._emit('keydown', { key: 't', preventDefault() {} });
+    root._emit('pointerdown', onCard(fakeCard('sword', { owner: 'P1' })));
+    assert.deepEqual(sent, [targetMessage(['kisada'], 'sword')]);
+  });
+
+  it('arms the whole selection from the T hotkey over a selected card', () => {
+    const c1 = fakeCard('c1', { owner: 'P1' });
+    const c2 = fakeCard('c2', { owner: 'P1' });
+    board.querySelectorAll = (sel) => (sel === '.board-card' ? [c1, c2] : []);
+    root._emit('pointerdown', onCard(c1));
+    root._emit('pointerup', onZone({ zone: 'battlefield' }));
+    root._emit('pointerdown', onCard(c2, { ctrlKey: true }));
+    root._emit('pointerup', onZone({ zone: 'battlefield' }));
+    sent.length = 0;
+
+    root._emit('pointermove', onCard(c2));
+    document._emit('keydown', { key: 't', preventDefault() {} });
+    root._emit('pointerdown', onCard(fakeCard('kisada', { owner: 'P2' })));
+
+    assert.deepEqual(sent, [targetMessage(['c1', 'c2'], 'kisada')]);
+  });
+
+  it('ignores the T hotkey for an observer', () => {
+    root.dataset.viewerSeat = '';
+    root._emit('pointermove', onCard(fakeCard('sword', { owner: 'P1' })));
+    document._emit('keydown', { key: 't', preventDefault() {} });
+    root.dataset.viewerSeat = 'P1';
+
+    root._emit('pointerdown', onCard(fakeCard('kisada', { owner: 'P2' })));
+
+    assert.deepEqual(sent, []);
+  });
+
+  it('ignores the T hotkey in the middle of a drag', () => {
+    const sword = fakeCard('sword', { owner: 'P1' });
+    root._emit('pointerdown', onCard(sword));
+    document._emit('keydown', { key: 't', preventDefault() {} });
+    root._emit('pointerup', onZone({ zone: 'battlefield' }));
+    sent.length = 0;
+
+    root._emit('pointerdown', onCard(fakeCard('kisada', { owner: 'P2' })));
+
+    assert.deepEqual(sent, []);
+  });
+
+  it('keeps T off Send to Deck (top) in a hand menu, where Target is absent', () => {
+    const inHand = fakeCard('h1', { side: 'FATE', owner: 'P1', onBattlefield: false, inHand: true });
+    root._emit('contextmenu', rightClick({ zone: { zone: 'hand', owner: 'P1' }, card: inHand }));
+    document._emit('keydown', { key: 't', preventDefault() {} });
+    assert.deepEqual(sent, []);
+  });
+
+  it('ignores the T hotkey over a hand card', () => {
+    root._emit('pointermove', onCard(fakeCard('h1', { owner: 'P1', onBattlefield: false, inHand: true })));
+    document._emit('keydown', { key: 't', preventDefault() {} });
+    root._emit('pointerdown', onCard(fakeCard('kisada', { owner: 'P2' })));
+    assert.equal(sent.length, 0);
+  });
+
+  it('previews from the sources while aiming and clears the preview once resolved', () => {
+    armTarget(fakeCard('sword', { owner: 'P1' }));
+    root._emit('pointermove', { clientX: 60, clientY: 70, target: { closest: () => null } });
+    root._emit('pointerdown', onCard(fakeCard('kisada', { owner: 'P2' })));
+    assert.deepEqual(aims, [['sword'], null]);
+  });
+
+  it('cancels on Escape, on a miss, a right-click, the source itself, and a hand card', () => {
+    const sword = fakeCard('sword', { owner: 'P1' });
+    const kisada = fakeCard('kisada', { owner: 'P2' });
+    const misses = [
+      () => document._emit('keydown', { key: 'Escape', preventDefault() {} }),
+      () => root._emit('pointerdown', offCard()),
+      () => root._emit('pointerdown', onCard(kisada, { button: 2 })),
+      () => root._emit('pointerdown', onCard(sword)),
+      () =>
+        root._emit(
+          'pointerdown',
+          onCard(fakeCard('h1', { owner: 'P1', onBattlefield: false, inHand: true })),
+        ),
+    ];
+    for (const miss of misses) {
+      armTarget(sword);
+      miss();
+      assert.equal(root.classList.contains('targeting'), false, 'the stage drops its crosshair');
+      root._emit('pointerdown', onCard(kisada));
+      root._emit('pointerup', onZone({ zone: 'battlefield' }));
+    }
+    assert.deepEqual(sent, [], 'the click after each cancel targets nothing');
   });
 });

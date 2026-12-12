@@ -66,7 +66,10 @@ function makeElement(tag) {
     _listeners: listeners,
     _emit(evt, event) { (listeners[evt] || []).forEach((fn) => fn(event)); },
     setPointerCapture() {},
-    removeAttribute(name) { delete el[name]; },
+    attributes: {},
+    setAttribute(name, value) { el.attributes[name] = String(value); },
+    getAttribute(name) { return el.attributes[name] ?? null; },
+    removeAttribute(name) { delete el[name]; delete el.attributes[name]; },
     querySelector(sel) { return null; },
     querySelectorAll(sel) { return []; },
     scrollIntoView() {},
@@ -94,6 +97,7 @@ globalThis.document = {
     return _elements[sel];
   },
   createElement(tag) { return makeElement(tag); },
+  createElementNS(namespace, tag) { return makeElement(tag); },
   querySelectorAll() { return []; },
   addEventListener(evt, fn) { (_docListeners[evt] ||= []).push(fn); },
   removeEventListener(evt, fn) {

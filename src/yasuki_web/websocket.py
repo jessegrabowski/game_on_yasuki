@@ -43,10 +43,11 @@ from yasuki_web.schemas import (
     ServerChat,
     ServerJudging,
     ServerLog,
+    ServerTarget,
     ServerDeckContents,
 )
 from yasuki_web.snapshot import RoomStatus, SeatStatus, serialize_snapshot, serialize_deck_cards
-from yasuki_web.game_log import describe_intent
+from yasuki_web.game_log import describe_intent, describe_target
 from yasuki_web.rooms import RoomState, rooms
 
 from yasuki_core.engine.players import PlayerId
@@ -940,6 +941,37 @@ class GameRoom:
             line += f" from {self.state.seats[taken_from].name}"
         await self.log([{"text": line}])
 
+    async def handle_target(self, ws: WebSocket, sources: list[str], target: str):
+        """Broadcast and log the acting seat pointing ``sources`` at ``target``, dropping a source
+        that is the target itself. Refuse a card that is neither on the battlefield nor in a
+        Province."""
+        seat = await self._acting_seat(ws)
+        if seat is None:
+            return
+        pointing = [card_id for card_id in dict.fromkeys(sources) if card_id != target]
+        on_table = self._table_card_ids()
+        if not pointing or target not in on_table or not on_table.issuperset(pointing):
+            await _send(
+                ws,
+                ServerError(room=self.room_id, message="Invalid target", debug=True).model_dump(),
+            )
+            return
+        payload = ServerTarget(
+            room=self.room_id, seat=seat.name, sources=pointing, target=target
+        ).model_dump()
+        await self._broadcast(payload)
+        await self.log(describe_target(self.state, self._name_of(ws), pointing, target))
+
+    def _table_card_ids(self) -> set[str]:
+        ids = {card.id for card in self.state.battlefield.cards}
+        ids.update(
+            card.id
+            for key, zone in self.state.zones.items()
+            if key.role is ZoneRole.PROVINCE
+            for card in zone.cards
+        )
+        return ids
+
     def _clear_table(self):
         names = {seat: info.name for seat, info in self.state.seats.items()}
         prev_seq = self.state.seq
@@ -1428,6 +1460,12 @@ async def websocket_endpoint(websocket: WebSocket, room_id: str):
                     if message.moderate is not None:
                         await game_room.handle_moderate(
                             websocket, message.moderate.action, message.moderate.member
+                        )
+
+                elif message.type == "TARGET":
+                    if message.target is not None:
+                        await game_room.handle_target(
+                            websocket, message.target.sources, message.target.target
                         )
 
                 elif message.type == "PING":

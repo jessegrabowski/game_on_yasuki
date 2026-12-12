@@ -8,6 +8,7 @@ yasuki_web.game_log
 .. autosummary::
 
     describe_intent
+    describe_target
 
 .. automodule:: yasuki_web.game_log
     :members:
