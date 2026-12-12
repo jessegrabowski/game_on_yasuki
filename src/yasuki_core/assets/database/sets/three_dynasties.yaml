@@ -46,7 +46,7 @@ cards:
   - Dynasty
   keywords:
   - Unique
-  text: Destroy the Personality in play with the highest total unit Force <i>(you choose if tied).</i>
+  text: Destroy the Personality in play with the highest total unit Force <i>(you choose if tied)</i>.
     Their controller draws two cards.
   is_unique: true
   legality:
@@ -258,8 +258,8 @@ cards:
   - Dynasty
   keywords:
   - Court
-  text: '<b>Battle/Open:</b> If any player has lost Honor this turn from another player’s card: Give your
-    target Human Personality +3F.'
+  text: '<b>Battle/Open:</b> If any player has lost Honor this turn from another player''s card: Give
+    your target Human Personality +3F.'
   gold_cost: 2
   gold_production: 2
   legality:
@@ -650,7 +650,7 @@ cards:
   keywords:
   - Forest
   - Unique
-  text: '<b>Political Sun Open</b>: Destroy this Holding: Rehonor one or more target dishonorable Personalities
+  text: '<b>Political Sun Open:</b> Destroy this Holding: Rehonor one or more target dishonorable Personalities
     and gain Honor equal to the highest printed Personal Honor among them.'
   gold_cost: 2
   gold_production: 2
@@ -1386,7 +1386,7 @@ cards:
   - Hero
   - Samurai
   - Unique
-  text: <b>Battle:</b> Bow a target enemy card without attachments. Destroy it if Kyuso’s army is outnumbered.
+  text: <b>Battle:</b> Bow a target enemy card without attachments. Destroy it if Kyuso's army is outnumbered.
   gold_cost: 8
   force: 6
   chi: 2
@@ -1669,7 +1669,7 @@ cards:
   - Magistrate
   - Shugenja
   text: 'After a turn ends, if another player played any :shadowlands: cards during that turn: Permanently
-    give Doru +3F.<br><b>Reaction:</b> After your Crab Clan Personality is chosen as an action’s target:
+    give Doru +3F.<br><b>Reaction:</b> After your Crab Clan Personality is chosen as an action''s target:
     The player taking the action must discard a card or its effects are negated.'
   gold_cost: 8
   force: 4
@@ -1696,7 +1696,7 @@ cards:
   - Shugenja
   - Conqueror
   text: '<b>Battle:</b> A target dishonorable or :shadowlands: Personality contributes no Force during
-    this battle’s resolution. If the target is :shadowlands:, you may bow a card in their unit.'
+    this battle''s resolution. If the target is :shadowlands:, you may bow a card in their unit.'
   gold_cost: 7
   force: 4
   chi: 3
@@ -2123,7 +2123,7 @@ cards:
   - Samurai
   - Scout
   - Yojimbo
-  text: <b>Battle:</b> Bow zero or more different cards in a target enemy Personality’s unit up to the
+  text: <b>Battle:</b> Bow zero or more different cards in a target enemy Personality's unit up to the
     number of Recon actions you have taken this turn.
   gold_cost: 6
   force: 4
@@ -7414,7 +7414,7 @@ cards:
   - Follower
   decks:
   - Fate
-  text: '<i>(Equip traits trigger when this card is Equipped).</i><br>Equip: Search your Fate deck and
+  text: '<i>(Equip traits trigger when this card is Equipped.)</i><br>Equip: Search your Fate deck and
     discard pile for a Brothers in Arms, show it, and put it in your hand.'
   gold_cost: 3
   focus: 3
@@ -9557,7 +9557,7 @@ cards:
   - Fate
   keywords:
   - Political
-  text: <b>Open:</b> Reduce all Honor gains and losses from actions by 1 <i>(this turn).</i><br><b>Open:</b>
+  text: <b>Open:</b> Reduce all Honor gains and losses from actions by 1 <i>(this turn)</i>.<br><b>Open:</b>
     Target two Personalites controlled by the same player. The targets cannot assign or move to the same
     battlefield <i>(this turn)</i>.
   focus: 1
@@ -9574,7 +9574,7 @@ cards:
   decks:
   - Fate
   text: <b>Battle:</b> Move home your target Personality. As they move, straighten their unit and you
-    may straighten one of your other units <i>(at any location).</i>
+    may straighten one of your other units <i>(at any location)</i>.
   focus: 4
   legality:
   - Three Dynasties
@@ -9784,8 +9784,8 @@ cards:
   - Fate
   keywords:
   - Bushido Virtue
-  text: <b>Battle/Open :</b> Straighten your target Personality. If this was taken as a <b>Battle</b>
-    action and the target has 3 or more Personal Honor, give them +2F and gain 1 Honor.
+  text: <b>Battle/Open:</b> Straighten your target Personality. If this was taken as a <b>Battle</b> action
+    and the target has 3 or more Personal Honor, give them +2F and gain 1 Honor.
   focus: 3
   legality:
   - Three Dynasties
@@ -10159,7 +10159,7 @@ cards:
   - Fate
   keywords:
   - Assassin
-  text: <b>Open:</b> Target another player's unbowed Personality to create a Raid Attack. The target’s
+  text: <b>Open:</b> Target another player's unbowed Personality to create a Raid Attack. The target's
     controller must assign them to defend, and cannot assign other Personalities, to its battlefield.
     After the battle ends, if you won it, destroy the target and lose Honor equal to half your Starting
     Family Honor, rounded up.
@@ -11384,7 +11384,7 @@ cards:
   text: You have a +1 Lobby bonus for each card in the active player's hand. You may discard a card to
     Lobby as a <b>Moon Open</b> action.<br><b>Political Open, :bow:, :favor::</b> Name a card. Negate
     new effects from Strategies with that title, and cards with that title may not be attached <i>(this
-    turn).</i>
+    turn)</i>.
   legality:
   - Three Dynasties
   rarity: Fixed
