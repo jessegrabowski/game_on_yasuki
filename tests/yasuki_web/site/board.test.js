@@ -2860,6 +2860,19 @@ describe('initBoardInteractions — discard search', () => {
     assert.deepEqual(searches, [['P2', 'fate_banish']]);
   });
 
+  it("searches a hovered discard on S and its side's banish on B, for an observer too", () => {
+    root.dataset.viewerSeat = '';
+    const pile = { dataset: { zone: 'discard', owner: 'P2', role: 'dynasty_discard' } };
+    const overPile = { closest: (sel) => (sel === '[data-zone="discard"]' ? pile : null) };
+    root._emit('pointermove', { target: overPile });
+    document._emit('keydown', { key: 's', preventDefault() {} });
+    document._emit('keydown', { key: 'b', preventDefault() {} });
+    assert.deepEqual(searches, [
+      ['P2', 'dynasty_discard'],
+      ['P2', 'dynasty_banish'],
+    ]);
+  });
+
   it("searches the same side's banish pile from a discard", () => {
     const pile = { zone: 'discard', owner: 'P2', role: 'dynasty_discard' };
     root._emit('contextmenu', rightClick({ zone: pile }));

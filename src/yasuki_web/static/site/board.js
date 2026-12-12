@@ -2183,8 +2183,10 @@ export function initBoardInteractions(
 
   // Hover-driven hotkeys on the card/deck under the pointer, gated to the viewer's own pieces and
   // suppressed while typing: F flip, B bow/unbow, I dishonor/rehonor (cards); D draw, S search
-  // (decks). A card flag op applies to the whole selection when the hovered card is part of one,
-  // like its menu item. T arms a targeting from any card, owned or not, the same way.
+  // (decks); S search the discard, B search the same side's banish (any discard, observers too,
+  // since both piles are public). A card flag op applies to the whole selection when the hovered
+  // card is part of one, like its menu item. T arms a targeting from any card, owned or not, the
+  // same way.
   const DECK_HOTKEYS = new Set(['d', 's']);
   document.addEventListener('keydown', (e) => {
     // An armed attach owns the keyboard until it resolves: Escape cancels it, and every hover hotkey
@@ -2218,6 +2220,13 @@ export function initBoardInteractions(
       e.preventDefault();
       const id = cardEl.dataset.cardId;
       beginTarget(selected.size > 1 && selected.has(id) ? [...selected] : [id], root);
+      return;
+    }
+    const pileEl = hovered.closest?.('[data-zone="discard"]');
+    if (pileEl && onSearchPile && (key === 's' || key === 'b')) {
+      const { owner, role } = pileEl.dataset;
+      e.preventDefault();
+      onSearchPile(owner, key === 's' ? role : banishRoleOf(role));
       return;
     }
     const deckEl = hovered.closest?.('[data-zone="deck"]');
