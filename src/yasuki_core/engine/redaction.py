@@ -29,6 +29,8 @@ CardView = L5RCard | HiddenCard
 class SeatView:
     name: str
     honor: int
+    force_counter: int
+    force_counter_open: bool
     ready: bool
     connected: bool
     avatar: dict | None = None
@@ -82,6 +84,7 @@ class ViewSnapshot:
     # than by its owner, which never changes (CR, Card control and Card ownership).
     controllers: dict[str, PlayerId] = field(default_factory=dict)
     province_counters: dict["ZoneKey", dict[str, int]] = field(default_factory=dict)
+    force_counter_shown: bool = False
 
 
 # Zones whose contents are public to both seats.
@@ -186,7 +189,15 @@ def redact(state: TableState, viewer: PlayerId | None) -> ViewSnapshot:
         what is public: no hand, no peek, and every shown card.
     """
     seats = {
-        seat: SeatView(info.name, info.honor, info.ready, info.connected, info.avatar)
+        seat: SeatView(
+            name=info.name,
+            honor=info.honor,
+            force_counter=info.force_counter,
+            force_counter_open=info.force_counter_open,
+            ready=info.ready,
+            connected=info.connected,
+            avatar=info.avatar,
+        )
         for seat, info in state.seats.items()
     }
     peeked_ids: set[str] = set()
@@ -227,4 +238,5 @@ def redact(state: TableState, viewer: PlayerId | None) -> ViewSnapshot:
         locations=dict(state.locations),
         controllers=dict(state.controllers),
         province_counters={key: dict(held) for key, held in state.province_counters.items()},
+        force_counter_shown=state.force_counter_shown,
     )

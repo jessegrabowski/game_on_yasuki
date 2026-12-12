@@ -43,6 +43,11 @@ from yasuki_core.engine.intents import (
     DiscardProvince,
     CreateProvince,
     SetHonor,
+    SetForceCounter,
+    ShowForceCounter,
+    HideForceCounter,
+    OpenForceCounter,
+    CloseForceCounter,
     SetNote,
     GiveControl,
     SpawnCard,
@@ -234,6 +239,10 @@ def _script(state: TableState, log: IntentLog) -> None:
         (PlayerId.P2, Draw(DeckKey(PlayerId.P2, Side.DYNASTY))),  # no province -> battlefield
         (PlayerId.P1, SetHonor(delta=-2)),
         (PlayerId.P2, SetHonor(value=5)),
+        (PlayerId.P1, SetForceCounter(PlayerId.P1, delta=4)),
+        (PlayerId.P1, SetForceCounter(PlayerId.P2, delta=1)),
+        (PlayerId.P2, ShowForceCounter()),
+        (PlayerId.P2, CloseForceCounter()),
         (PlayerId.P1, DiscardProvince(ZoneKey(PlayerId.P1, ZoneRole.PROVINCE, 0))),
     ]
     for seat, intent in moves:
@@ -656,6 +665,12 @@ def test_session_entries_ride_the_tape_but_are_skipped_by_replay():
         CreateProvince(),
         SetHonor(delta=3),
         SetHonor(value=-1),
+        SetForceCounter(PlayerId.P2, delta=2),
+        SetForceCounter(PlayerId.P1, value=0),
+        ShowForceCounter(),
+        HideForceCounter(),
+        OpenForceCounter(),
+        CloseForceCounter(),
         SpawnCard(
             card_id="tok1",
             printed=CardPrint(name="Token", printed_id="token", side=Side.DYNASTY),

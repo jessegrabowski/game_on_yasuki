@@ -1139,7 +1139,42 @@ describe('init (room client wiring)', () => {
         previewWidth: 520,
         startRailCollapsed: false,
         muteChatToasts: false,
+        opponentsAdjustForce: true,
       });
+    });
+
+    it("closes the viewer's Force counter while the setting says so, asking once per mismatch", async () => {
+      globalThis.localStorage = fakeStorage();
+      const ws = await joinedRoom();
+      const seated = (open) =>
+        ws.deliver({
+          type: 'SNAPSHOT',
+          room: 'r1',
+          snapshot: {
+            your_seat: 'P1',
+            seats: {
+              P1: { name: 'Ada', force_counter_open: open },
+              P2: { name: 'Kenji', force_counter_open: true },
+            },
+          },
+        });
+      const requests = () =>
+        ws.sent
+          .map((m) => m.intent?.op)
+          .filter((op) => op === 'OPEN_FORCE_COUNTER' || op === 'CLOSE_FORCE_COUNTER');
+
+      seated(true);
+      assert.deepEqual(requests(), []);
+
+      const allow = document.getElementById('opponentsAdjustForceInput');
+      allow.checked = false;
+      allow._emit('change', {});
+      seated(true);
+      assert.deepEqual(requests(), ['CLOSE_FORCE_COUNTER']);
+
+      seated(false);
+      seated(true);
+      assert.deepEqual(requests(), ['CLOSE_FORCE_COUNTER', 'CLOSE_FORCE_COUNTER']);
     });
 
     it('labels each slider end with its pixel range', async () => {

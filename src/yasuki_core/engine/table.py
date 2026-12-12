@@ -121,6 +121,10 @@ class SeatInfo:
     # Honor Requirement of its own Clan Alignment's Personalities for the rest of the game
     # (CR, Honor Requirement). Latched: nothing clears it.
     lost_honor_from_elsewhere: bool = False
+    # A tally the player keeps of their army's Force on the manual table. No rule reads it.
+    force_counter: int = 0
+    # Whether the other seat may adjust this seat's Force counter.
+    force_counter_open: bool = True
     ready: bool = False
     connected: bool = False
     avatar: dict | None = None  # the user's avatar spec; None falls back to the name's initials
@@ -191,6 +195,8 @@ class TableState:
         Identity map over every card on the table, for fast intent lookup.
     creatable_tokens : dict mapping str to CardPrint
         Token templates the loaded decks can create, keyed by token card id, resolved at deck load.
+    force_counter_shown : bool
+        Whether the table shows the seats' Force counters, to both seats at once.
     seq : int
         Monotonic view version, bumped on every state change: by ``apply_intent`` for game intents
         and by :meth:`bump_version` for non-intent seat metadata, so no two distinct broadcasts
@@ -224,6 +230,7 @@ class TableState:
     # A SpawnCard naming a token_id copies the matching template onto the battlefield, so spawning a
     # creatable token needs no live database call.
     creatable_tokens: dict[str, CardPrint] = field(default_factory=dict)
+    force_counter_shown: bool = False
     seq: int = 0
 
     @classmethod

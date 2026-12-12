@@ -588,6 +588,18 @@ export const adjustCounterIntent = (id, counter, delta) =>
   intentMessage({ op: 'ADJUST_COUNTER', card_id: id, name: counter, delta });
 // Adjust the acting seat's honor by a signed amount; the server clamps the bounds.
 export const honorIntent = (delta) => intentMessage({ op: 'SET_HONOR', delta });
+// Adjust a seat's Force counter; the server floors it at zero and refuses the other seat's counter
+// while that seat keeps it closed.
+export const stepForceCounterIntent = (seat, delta) =>
+  intentMessage({ op: 'SET_FORCE_COUNTER', seat, delta });
+export const setForceCounterIntent = (seat, value) =>
+  intentMessage({ op: 'SET_FORCE_COUNTER', seat, value });
+// Let the other seat adjust the viewer's Force counter, or stop it.
+export const forceCounterOpenIntent = (open) =>
+  intentMessage({ op: open ? 'OPEN_FORCE_COUNTER' : 'CLOSE_FORCE_COUNTER' });
+// Show or hide both seats' Force counters, on both seats' tables.
+export const showForceCounterIntent = (shown) =>
+  intentMessage({ op: shown ? 'SHOW_FORCE_COUNTER' : 'HIDE_FORCE_COUNTER' });
 
 // Build a MOVE_CARD destination from a drop target's data attributes (set on each drop zone).
 function zoneDest(el) {
@@ -1744,6 +1756,7 @@ function menuItemsFor(
     nextPlayPosition,
     selection = [],
     boardCards = [],
+    forceCounterShown = false,
   } = {},
 ) {
   const zoneEl = target?.closest?.('[data-zone]');
@@ -1769,7 +1782,9 @@ function menuItemsFor(
     return province.length ? [...card, SEP, ...province] : card;
   }
   if (cardEl) return cardItems();
-  if (zone === 'battlefield') return battlefieldMenuItems(viewer, onCreateToken, spawnAt, selection);
+  if (zone === 'battlefield') {
+    return battlefieldMenuItems(viewer, { onCreateToken, spawnAt, selection, forceCounterShown });
+  }
   return [];
 }
 
@@ -1779,7 +1794,7 @@ function menuItemsFor(
 // opens a chooser to flip a coin or roll a die, whose result the server announces to both seats (and
 // which also hosts the local draw-odds calculator). Create token (when wired) opens a card search and
 // spawns the choice as a token at the click point.
-function battlefieldMenuItems(viewer, onCreateToken, spawnAt, selection) {
+function battlefieldMenuItems(viewer, { onCreateToken, spawnAt, selection, forceCounterShown }) {
   // An owner-less ('') card is public and actionable by anyone, mirroring the server's
   // controls_card. Control rather than ownership, since only a controller may act (CR, Card control).
   const controlledByViewer = (el) => !el.dataset.controller || el.dataset.controller === viewer;
@@ -1807,6 +1822,10 @@ function battlefieldMenuItems(viewer, onCreateToken, spawnAt, selection) {
   }
   if (onCreateToken) items.push({ label: 'Create &token…', onClick: () => onCreateToken(spawnAt) });
   items.push({ label: 'Take the Imperial &Favor', onClick: (e, send) => send(takeFavorMessage()) });
+  items.push({
+    label: forceCounterShown ? 'Hide Force cou&nters' : 'Show Force cou&nters',
+    message: showForceCounterIntent(!forceCounterShown),
+  });
   return items;
 }
 
@@ -2362,6 +2381,7 @@ export function initBoardInteractions(
       nextPlayPosition,
       selection: [...selected],
       boardCards: datasets,
+      forceCounterShown: root.dataset.forceCounterShown === '1',
     });
     if (!items.length) return;
     e.preventDefault();
@@ -2482,6 +2502,81 @@ export function initPanelHonor(panel, send) {
   bindStepper(panel, '.panel-honor', (delta) => send(honorIntent(delta)));
 }
 
+// How long the viewer's Force counter waits after its last step or typed digit before sending, so a
+// streak of clicks, a scroll or a typed number is one change on the server and one line in the log.
+export const FORCE_COUNTER_SETTLE_MS = 400;
+// The most digits a typed Force count takes, which keeps it inside the server's integer bound.
+const FORCE_COUNTER_DIGITS = 4;
+
+// Wire the Force counter's halves as steppers like honor, bound once on the counter's persistent
+// container. Only a half marked editable steps. Steps show at once and reach the server as one
+// change per seat when that seat's streak settles. Digits typed while hovering an editable half set
+// that count outright, sent when the typing settles. A press on the counter stops at it, so the
+// board never reads it as a press on the table.
+export function initForceCounter(container, send) {
+  const editable = '.force-counter-seat.is-editable';
+  const halfOf = (seat) => [...container.children].find((half) => half.dataset.seat === seat);
+  const streaks = new Map();
+  let typed = null;
+  let hoveredSeat = null;
+
+  const commitTyped = () => {
+    if (!typed) return;
+    clearTimeout(typed.timer);
+    send(setForceCounterIntent(typed.seat, Number(typed.digits)));
+    typed = null;
+  };
+  const dropStreak = (seat) => {
+    clearTimeout(streaks.get(seat)?.timer);
+    streaks.delete(seat);
+  };
+
+  container.addEventListener('pointerdown', (e) => e.stopPropagation());
+  container.addEventListener('pointerover', (e) => {
+    hoveredSeat = e.target?.closest?.(editable)?.dataset.seat ?? null;
+  });
+  container.addEventListener('pointerleave', () => {
+    hoveredSeat = null;
+  });
+
+  bindStepper(container, editable, (delta, half) => {
+    const seat = half.dataset.seat;
+    if (typed?.seat === seat) commitTyped();
+    const shown = half.children[0];
+    let streak = streaks.get(seat);
+    if (!streak) {
+      const count = Number(shown.textContent);
+      streak = { from: count, to: count, timer: null };
+      streaks.set(seat, streak);
+    }
+    streak.to = Math.max(0, streak.to + delta);
+    shown.textContent = String(streak.to);
+    clearTimeout(streak.timer);
+    streak.timer = setTimeout(() => {
+      streaks.delete(seat);
+      const change = streak.to - streak.from;
+      if (change) send(stepForceCounterIntent(seat, change));
+    }, FORCE_COUNTER_SETTLE_MS);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!hoveredSeat || e.ctrlKey || e.metaKey || e.altKey || isTypingTarget(e.target)) return;
+    if (!/^[0-9]$/.test(e.key)) return;
+    // The pointer can rest on a half that a later render made read-only, or on a counter since
+    // hidden, without moving off it.
+    const half = halfOf(hoveredSeat);
+    if (container.hidden || !half?.className.includes('is-editable')) return;
+    e.preventDefault();
+    if (typed && typed.seat !== hoveredSeat) commitTyped();
+    dropStreak(hoveredSeat);
+    typed ??= { seat: hoveredSeat, digits: '', timer: null };
+    if (typed.digits.length < FORCE_COUNTER_DIGITS) typed.digits += e.key;
+    halfOf(typed.seat).children[0].textContent = String(Number(typed.digits));
+    clearTimeout(typed.timer);
+    typed.timer = setTimeout(commitTyped, FORCE_COUNTER_SETTLE_MS);
+  });
+}
+
 // A click or wheel-up steps the element matching `selector` up by one; a right-click, middle-click
 // or wheel-down steps it down. `step` receives the delta and the stepped element.
 function bindStepper(container, selector, step) {
@@ -2497,4 +2592,22 @@ function bindStepper(container, selector, step) {
     if (e.button === 1) adjust(e, -1);
   });
   container.addEventListener('wheel', (e) => adjust(e, e.deltaY < 0 ? 1 : -1));
+}
+
+// Both seats' Force counters on the table's right edge, the `far` seat's above the midline and the
+// `near` seat's below it. A seated `viewer` steps their own half, and the other seat's while that
+// seat keeps it open.
+export function renderForceCounter(container, { shown, seats, near, far, viewer }) {
+  container.hidden = !shown;
+  if (!shown) return;
+  const seatCount = (seatId, side) => {
+    const seat = seats[seatId];
+    const editable = Boolean(viewer) && (seatId === viewer || seat?.force_counter_open !== false);
+    const half = node('div', `force-counter-seat ${side} ${editable ? 'is-editable' : 'read-only'}`);
+    half.dataset.seat = seatId;
+    half.append(node('span', 'force-counter-value', String(seat?.force_counter ?? 0)));
+    if (seat?.name) half.title = `${seat.name} Force`;
+    return half;
+  };
+  container.replaceChildren(seatCount(far, 'opponent'), seatCount(near, 'self'));
 }

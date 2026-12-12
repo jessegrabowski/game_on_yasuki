@@ -31,6 +31,9 @@ import {
   initBoardInteractions,
   targetMessage,
   initPanelHonor,
+  initForceCounter,
+  renderForceCounter,
+  FORCE_COUNTER_SETTLE_MS,
   highlightCard,
   placeUnplacedCards,
   layoutAttachments,
@@ -2167,6 +2170,7 @@ describe('initBoardInteractions — context menu', () => {
   beforeEach(() => {
     root = document.getElementById('boardStage');
     root.dataset.viewerSeat = 'P1';
+    root.dataset.forceCounterShown = '';
     board = document.getElementById('battlefield');
     sent = [];
     initBoardInteractions(root, board, (message) => sent.push(message));
@@ -2720,11 +2724,22 @@ describe('initBoardInteractions — context menu', () => {
 
   it('offers the empty-battlefield items on distinct accelerators', () => {
     root._emit('contextmenu', rightClick({ zone: { zone: 'battlefield' } }));
-    const labels = ['Unbow all', 'Randomize…', 'Take the Imperial Favor'];
+    const labels = ['Unbow all', 'Randomize…', 'Take the Imperial Favor', 'Show Force counters'];
     assert.deepEqual(menuLabels(root), labels);
     const keys = labels.map(accelOf);
-    assert.deepEqual(keys, ['w', 'R', 'F']);
+    assert.deepEqual(keys, ['w', 'R', 'F', 'n']);
     assert.equal(new Set(keys).size, keys.length, 'no two items share an accelerator');
+  });
+
+  it('shows the Force counters, then offers to hide them once the table shows them', () => {
+    root._emit('contextmenu', rightClick({ zone: { zone: 'battlefield' } }));
+    clickMenuItem(root, 'Show Force counters');
+    assert.deepEqual(sent.at(-1), { type: 'INTENT', intent: { op: 'SHOW_FORCE_COUNTER' } });
+
+    root.dataset.forceCounterShown = '1';
+    root._emit('contextmenu', rightClick({ zone: { zone: 'battlefield' } }));
+    clickMenuItem(root, 'Hide Force counters');
+    assert.deepEqual(sent.at(-1), { type: 'INTENT', intent: { op: 'HIDE_FORCE_COUNTER' } });
   });
 
   it('takes the Favor with a room message rather than an intent', () => {
@@ -3086,6 +3101,169 @@ describe('initPanelHonor', () => {
     opponent._emit('click', { target: { closest: () => true }, preventDefault: () => (fired = true) });
     assert.equal(fired, false);
     assert.equal(sent.length, 0);
+  });
+});
+
+describe('renderForceCounter', () => {
+  const seats = {
+    P1: { name: 'Ada', force_counter: 7, force_counter_open: true },
+    P2: { name: 'Kenji', force_counter: 4, force_counter_open: true },
+  };
+  const editableSeats = (counter) =>
+    counter.children.filter((half) => half.className.includes('is-editable')).map((half) => half.dataset.seat);
+
+  it("puts the far seat's count above the near seat's and lets the viewer step both while open", () => {
+    const counter = document.getElementById('forceCounter');
+    renderForceCounter(counter, { shown: true, seats, near: 'P1', far: 'P2', viewer: 'P1' });
+
+    const [far, near] = counter.children;
+    assert.equal(counter.hidden, false);
+    assert.deepEqual([far.textContent, near.textContent], ['4', '7']);
+    assert.deepEqual(editableSeats(counter), ['P2', 'P1']);
+  });
+
+  it("leaves a closed seat's count to that seat", () => {
+    const counter = document.getElementById('forceCounter');
+    const closed = { ...seats, P2: { ...seats.P2, force_counter_open: false } };
+    renderForceCounter(counter, { shown: true, seats: closed, near: 'P1', far: 'P2', viewer: 'P1' });
+    assert.deepEqual(editableSeats(counter), ['P1']);
+
+    renderForceCounter(counter, { shown: true, seats: closed, near: 'P2', far: 'P1', viewer: 'P2' });
+    assert.deepEqual(editableSeats(counter), ['P1', 'P2']);
+  });
+
+  it('steps nothing for an observer and hides when the table hides it', () => {
+    const counter = document.getElementById('forceCounter');
+    renderForceCounter(counter, { shown: true, seats, near: 'P1', far: 'P2', viewer: undefined });
+    assert.deepEqual(editableSeats(counter), []);
+
+    renderForceCounter(counter, { shown: false, seats, near: 'P1', far: 'P2', viewer: 'P1' });
+    assert.equal(counter.hidden, true);
+  });
+});
+
+describe('initForceCounter', () => {
+  let counter;
+  let mine;
+  let theirs;
+  let sent;
+
+  // An event whose target resolves to the viewer's rendered half, or to nothing a stepper matches.
+  const on = (half, overrides = {}) => ({
+    target: { closest: (sel) => (half && sel === '.force-counter-seat.is-editable' ? half : null) },
+    preventDefault() {},
+    ...overrides,
+  });
+
+  beforeEach((t) => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    counter = document.getElementById('forceCounterStepper');
+    renderForceCounter(counter, {
+      shown: true,
+      seats: {
+        P1: { name: 'Ada', force_counter: 2, force_counter_open: true },
+        P2: { name: 'Kenji', force_counter: 4, force_counter_open: true },
+      },
+      near: 'P1',
+      far: 'P2',
+      viewer: 'P1',
+    });
+    [theirs, mine] = counter.children;
+    sent = [];
+    initForceCounter(counter, (message) => sent.push(message));
+  });
+
+  it('shows each step at once and sends the streak as one change once it settles', (t) => {
+    counter._emit('click', on(mine));
+    counter._emit('wheel', on(mine, { deltaY: -3 }));
+    counter._emit('wheel', on(mine, { deltaY: -3 }));
+    counter._emit('contextmenu', on(mine));
+    counter._emit('contextmenu', on(null));
+
+    assert.equal(mine.textContent, '4');
+    assert.deepEqual(sent, []);
+
+    t.mock.timers.tick(FORCE_COUNTER_SETTLE_MS);
+    assert.deepEqual(sent.map((m) => m.intent), [{ op: 'SET_FORCE_COUNTER', seat: 'P1', delta: 2 }]);
+  });
+
+  it('stops at zero and sends nothing for a streak that ends where it began', (t) => {
+    for (let i = 0; i < 5; i += 1) counter._emit('wheel', on(mine, { deltaY: 3 }));
+    assert.equal(mine.textContent, '0');
+    t.mock.timers.tick(FORCE_COUNTER_SETTLE_MS);
+    assert.deepEqual(sent.map((m) => m.intent), [{ op: 'SET_FORCE_COUNTER', seat: 'P1', delta: -2 }]);
+
+    counter._emit('click', on(mine));
+    counter._emit('contextmenu', on(mine));
+    t.mock.timers.tick(FORCE_COUNTER_SETTLE_MS);
+    assert.equal(sent.length, 1);
+  });
+
+  it('keeps a separate streak for each seat', (t) => {
+    counter._emit('click', on(mine));
+    counter._emit('click', on(theirs));
+    counter._emit('click', on(theirs));
+    t.mock.timers.tick(FORCE_COUNTER_SETTLE_MS);
+
+    assert.deepEqual(
+      sent.map((m) => m.intent),
+      [
+        { op: 'SET_FORCE_COUNTER', seat: 'P1', delta: 1 },
+        { op: 'SET_FORCE_COUNTER', seat: 'P2', delta: 2 },
+      ],
+    );
+  });
+
+  const type = (key, target = { tagName: 'DIV' }) =>
+    document._emit('keydown', { key, target, preventDefault() {} });
+
+  it('sets the hovered count to the number typed, once the typing settles', (t) => {
+    counter._emit('pointerover', on(theirs));
+    type('1');
+    type('2');
+    assert.equal(theirs.textContent, '12');
+    assert.deepEqual(sent, []);
+
+    t.mock.timers.tick(FORCE_COUNTER_SETTLE_MS);
+    assert.deepEqual(sent.map((m) => m.intent), [{ op: 'SET_FORCE_COUNTER', seat: 'P2', value: 12 }]);
+  });
+
+  it('ignores digits over a half since made read-only, or a counter since hidden', (t) => {
+    counter._emit('pointerover', on(theirs));
+    theirs.className = 'force-counter-seat opponent read-only';
+    type('3');
+    counter._emit('pointerover', on(mine));
+    counter.hidden = true;
+    type('3');
+    t.mock.timers.tick(FORCE_COUNTER_SETTLE_MS);
+
+    assert.deepEqual(sent, []);
+    assert.deepEqual([theirs.textContent, mine.textContent], ['4', '2']);
+  });
+
+  it('replaces an unsent step streak with the typed count', (t) => {
+    counter._emit('click', on(mine));
+    counter._emit('pointerover', on(mine));
+    type('5');
+    t.mock.timers.tick(FORCE_COUNTER_SETTLE_MS);
+    assert.deepEqual(sent.map((m) => m.intent), [{ op: 'SET_FORCE_COUNTER', seat: 'P1', value: 5 }]);
+  });
+
+  it('ignores digits off the counter and while typing into a field', (t) => {
+    type('3');
+    counter._emit('pointerover', on(mine));
+    type('3', { tagName: 'INPUT' });
+    counter._emit('pointerleave', {});
+    type('3');
+    t.mock.timers.tick(FORCE_COUNTER_SETTLE_MS);
+    assert.deepEqual(sent, []);
+    assert.equal(mine.textContent, '2');
+  });
+
+  it('keeps a press on the counter from reaching the board', () => {
+    let stopped = false;
+    counter._emit('pointerdown', { stopPropagation: () => (stopped = true) });
+    assert.ok(stopped);
   });
 });
 

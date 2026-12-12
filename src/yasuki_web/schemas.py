@@ -107,6 +107,8 @@ class IntentEnvelope(BaseModel):
     y: float | None = None
     delta: int | None = Field(None, ge=-WIRE_INT_LIMIT, le=WIRE_INT_LIMIT)
     value: int | None = Field(None, ge=-WIRE_INT_LIMIT, le=WIRE_INT_LIMIT)
+    # SET_FORCE_COUNTER: whose counter to adjust.
+    seat: Literal["P1", "P2"] | None = None
     # A card's free-text note (SET_NOTE); bounded so a note stays a short label, not a payload.
     text: str | None = Field(None, max_length=200)
     # ADJUST_COUNTER: the counter's key in the catalogue, as the intent log names it.
@@ -162,6 +164,7 @@ def intent_from_envelope(envelope: IntentEnvelope, rng: Generator) -> Intent:
             "seed": seed,
             "delta": envelope.delta,
             "value": envelope.value,
+            "seat": envelope.seat,
             "text": envelope.text,
             "name": envelope.name,
             "token_id": envelope.token_id,

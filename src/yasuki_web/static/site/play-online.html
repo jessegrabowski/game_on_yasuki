@@ -80,6 +80,10 @@
         <span class="settings-scale"><span id="previewSizeMin"></span><span id="previewSizeMax"></span></span>
       </label>
       <label class="settings-check">
+        <input type="checkbox" id="opponentsAdjustForceInput">
+        Opponents can adjust my Force counter
+      </label>
+      <label class="settings-check">
         <input type="checkbox" id="startRailCollapsedInput">
         Start with the side panel folded
       </label>
@@ -99,6 +103,7 @@
 
       <div class="table">
         <div id="battlefield" class="battlefield" data-zone="battlefield"></div>
+        <div id="forceCounter" class="force-counter" aria-label="Force counters" hidden></div>
         <div id="opponentTableau" class="tableau opponent" aria-label="Opponent decks and provinces"></div>
         <div id="selfTableau" class="tableau self" aria-label="Your decks and provinces"></div>
       </div>

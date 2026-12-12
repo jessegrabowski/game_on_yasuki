@@ -12,6 +12,7 @@ const INITIAL = {
   previewWidth: 400,
   startRailCollapsed: false,
   muteChatToasts: false,
+  opponentsAdjustForce: true,
 };
 
 function fakeStorage() {
@@ -34,13 +35,19 @@ describe('parsePlaySettings', () => {
   });
 
   it('keeps each stored number inside its slider range', () => {
-    const stored = JSON.stringify({ cardWidth: 500, previewWidth: 10, startRailCollapsed: true });
+    const stored = JSON.stringify({
+      cardWidth: 500,
+      previewWidth: 10,
+      startRailCollapsed: true,
+      opponentsAdjustForce: false,
+    });
 
     assert.deepEqual(parsePlaySettings(stored), {
       cardWidth: 130,
       previewWidth: 240,
       startRailCollapsed: true,
       muteChatToasts: false,
+      opponentsAdjustForce: false,
     });
   });
 });
@@ -56,7 +63,13 @@ describe('previewWidthMax', () => {
 describe('play settings persistence', () => {
   it('round-trips saved settings', () => {
     globalThis.localStorage = fakeStorage();
-    const settings = { cardWidth: 96, previewWidth: 520, startRailCollapsed: true, muteChatToasts: true };
+    const settings = {
+      cardWidth: 96,
+      previewWidth: 520,
+      startRailCollapsed: true,
+      muteChatToasts: true,
+      opponentsAdjustForce: false,
+    };
 
     savePlaySettings(settings);
 

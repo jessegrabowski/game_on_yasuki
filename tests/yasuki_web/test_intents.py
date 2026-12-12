@@ -110,6 +110,19 @@ def test_accepted_intent_mutates_logs_and_broadcasts_to_both(room):
     assert any(m["type"] == "SNAPSHOT" for m in kenji.sent)
 
 
+def test_the_force_counters_cross_the_wire_as_the_client_sends_them(room):
+    ada, kenji = _seat_two(room)
+
+    asyncio.run(room.handle_intent(kenji, IntentEnvelope(op=IntentOp.SHOW_FORCE_COUNTER)))
+    raise_adas = IntentEnvelope(op=IntentOp.SET_FORCE_COUNTER, seat="P1", delta=1)
+    asyncio.run(room.handle_intent(kenji, raise_adas))
+
+    snapshot = next(m for m in reversed(ada.sent) if m["type"] == "SNAPSHOT")["snapshot"]
+    assert snapshot["force_counter_shown"]
+    assert snapshot["seats"]["P1"]["force_counter"] == 1
+    assert ada.sent[-1]["parts"][-1] == {"text": "raised Ada's Force counter to 1"}
+
+
 def test_opponent_targeting_intent_is_rejected_and_unlogged(room):
     ada, kenji = _seat_two(room)
     _hand_card(room, PlayerId.P2, name="Theirs")  # belongs to Kenji

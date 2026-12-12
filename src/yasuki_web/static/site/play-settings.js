@@ -43,6 +43,7 @@ export function parsePlaySettings(raw) {
     previewWidth: within(stored?.previewWidth, PREVIEW_WIDTH),
     startRailCollapsed: stored?.startRailCollapsed === true,
     muteChatToasts: stored?.muteChatToasts === true,
+    opponentsAdjustForce: stored?.opponentsAdjustForce !== false,
   };
 }
 

@@ -32,6 +32,9 @@ yasuki_core.engine.ops
     return_home
     reveal_provinces
     set_controller
+    set_force_counter
+    set_force_counter_open
+    set_force_counter_shown
     set_honor
     set_location
     set_lost_honor_from_elsewhere

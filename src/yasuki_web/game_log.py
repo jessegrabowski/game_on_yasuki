@@ -147,13 +147,16 @@ def describe_intent(state: TableState, actor: str, intent: Intent, event: Event)
         The event it produced, whose ``cards`` name the affected cards.
     """
     op = intent.op
-    # Cosmetic-only ops (free repositioning, stacking-order raise) are not surfaced in the log.
+    # Cosmetic-only ops (free repositioning, stacking-order raise) and a seat's Force counter
+    # preference, which the client syncs on every deal, are not surfaced in the log.
     if op in (
         IntentOp.SET_CARD_POS,
         IntentOp.SET_CARD_POSITIONS,
         IntentOp.REORDER_HAND,
         IntentOp.RAISE,
         IntentOp.SET_NOTE,
+        IntentOp.OPEN_FORCE_COUNTER,
+        IntentOp.CLOSE_FORCE_COUNTER,
     ):
         return []
 
@@ -228,6 +231,18 @@ def describe_intent(state: TableState, actor: str, intent: Intent, event: Event)
             if intent.delta > 0:
                 return [lead, {"text": f"put a {token} on "}, _card_segment(state, intent.card_id)]
             return [lead, {"text": f"took a {token} off "}, _card_segment(state, intent.card_id)]
+        case IntentOp.SET_FORCE_COUNTER:
+            counted = state.seats[intent.seat]
+            whose = "their" if intent.seat is event.seat else f"{counted.name}'s"
+            if intent.value is not None:
+                verb = "set"
+            else:
+                verb = "raised" if intent.delta > 0 else "lowered"
+            return [lead, {"text": f"{verb} {whose} Force counter to {counted.force_counter}"}]
+        case IntentOp.SHOW_FORCE_COUNTER:
+            return [lead, {"text": "showed the Force counters"}]
+        case IntentOp.HIDE_FORCE_COUNTER:
+            return [lead, {"text": "hid the Force counters"}]
         case IntentOp.GIVE_CONTROL:
             return [lead, {"text": "gave control of "}, _card_segment(state, intent.card_id)]
         case IntentOp.SPAWN_CARD:

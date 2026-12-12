@@ -1,3 +1,6 @@
+import pytest
+
+from yasuki_core.engine.intent_handlers import apply_intent
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import TableState, BoardPos, BATTLEFIELD, ZoneKey, ZoneRole, DeckKey
 from yasuki_core.engine.intents import (
@@ -6,6 +9,9 @@ from yasuki_core.engine.intents import (
     SetCardPos,
     Bow,
     Dishonor,
+    SetForceCounter,
+    ShowForceCounter,
+    HideForceCounter,
     Flip,
     Show,
     Unshow,
@@ -74,6 +80,34 @@ def test_bow_links_a_public_battlefield_card():
         {"text": "bowed "},
         {"card_id": "c1", "name": "Hida Kisada"},
     ]
+
+
+@pytest.mark.parametrize(
+    ("intent", "text"),
+    [
+        (SetForceCounter(P1, delta=3), "raised their Force counter to 10"),
+        (SetForceCounter(P1, delta=-1), "lowered their Force counter to 6"),
+        (SetForceCounter(P1, value=0), "set their Force counter to 0"),
+        (SetForceCounter(PlayerId.P2, delta=2), "raised Kenji's Force counter to 2"),
+    ],
+)
+def test_a_force_counter_change_logs_the_seats_new_count(intent, text):
+    table = TableState.empty_two_seat("Ada", "Kenji")
+    table.seats[P1].force_counter = 7
+
+    [event] = apply_intent(table, P1, intent)
+
+    assert describe_intent(table, "Ada", intent, event) == [{"text": "Ada "}, {"text": text}]
+
+
+def test_showing_then_hiding_the_force_counters_logs_each():
+    table = TableState.empty_two_seat()
+    lines = []
+    for intent in (ShowForceCounter(), HideForceCounter()):
+        [event] = apply_intent(table, P1, intent)
+        lines.append(describe_intent(table, "Ada", intent, event)[-1]["text"])
+
+    assert lines == ["showed the Force counters", "hid the Force counters"]
 
 
 def test_dishonor_and_rehonor_each_log_their_own_direction():

@@ -603,6 +603,38 @@ def set_honor(
     return True
 
 
+def set_force_counter(
+    state: TableState, seat: PlayerId, *, delta: int | None = None, value: int | None = None
+) -> bool:
+    """Adjust ``seat``'s Force counter by ``delta`` or to ``value``, floored at zero. Returns
+    whether it changed."""
+    info = state.seats[seat]
+    requested = info.force_counter + delta if delta is not None else value
+    new_count = max(0, requested)
+    if new_count == info.force_counter:
+        return False
+    info.force_counter = new_count
+    return True
+
+
+def set_force_counter_open(state: TableState, seat: PlayerId, *, is_open: bool) -> bool:
+    """Let the other seat adjust ``seat``'s Force counter, or stop it. Returns whether that
+    changed."""
+    info = state.seats[seat]
+    if info.force_counter_open == is_open:
+        return False
+    info.force_counter_open = is_open
+    return True
+
+
+def set_force_counter_shown(state: TableState, *, shown: bool) -> bool:
+    """Show or hide the seats' Force counters. Returns whether that changed."""
+    if state.force_counter_shown == shown:
+        return False
+    state.force_counter_shown = shown
+    return True
+
+
 def set_lost_honor_from_elsewhere(state: TableState, seat: PlayerId) -> bool:
     """Record that something other than ``seat``'s own cards has cost it Honor. Returns whether it
     changed."""
