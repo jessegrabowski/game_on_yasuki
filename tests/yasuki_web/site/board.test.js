@@ -2852,6 +2852,14 @@ describe('initBoardInteractions — discard search', () => {
     assert.deepEqual(searches, [['P1', 'fate_discard']]);
   });
 
+  it("lets an observer search any seat's banish pile", () => {
+    root.dataset.viewerSeat = '';
+    root._emit('contextmenu', rightClick({ zone: discardZone('P2') }));
+    assert.deepEqual(menuLabels(root), ['Search Discard…', 'Search Banish…']);
+    clickMenuItem(root, 'Search Banish…');
+    assert.deepEqual(searches, [['P2', 'fate_banish']]);
+  });
+
   it("searches the same side's banish pile from a discard", () => {
     const pile = { zone: 'discard', owner: 'P2', role: 'dynasty_discard' };
     root._emit('contextmenu', rightClick({ zone: pile }));

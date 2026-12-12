@@ -1541,8 +1541,8 @@ function openNotePrompt(cardEl, send) {
 // The banish pile has no place on the table, so it is searched from its side's discard.
 const banishRoleOf = (discardRole) => discardRole.replace('_discard', '_banish');
 
-// Search a discard pile or its side's banish pile. Both are public, so either player may search
-// either seat's piles.
+// Search a discard pile or its side's banish pile. Both are public, so every viewer gets these,
+// observers too.
 function pileSearchItems(zoneEl, onSearchPile) {
   if (!onSearchPile) return [];
   const { owner, role } = zoneEl.dataset;
