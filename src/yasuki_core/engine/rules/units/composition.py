@@ -1,8 +1,13 @@
+from collections.abc import Callable, Sequence
+from typing import NamedTuple
+
+from yasuki_core.engine.rules.stats.calculation import printed_stat
 from yasuki_core.engine.rules.stats.card_values import effective_force
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.units.membership import attachments_of
 from yasuki_core.engine.rules.vocabulary import keywords
+from yasuki_core.engine.rules.vocabulary.modifiers import Stat
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import AttachmentType
 from yasuki_core.game_pieces.prints import AttachmentPrint, PersonalityPrint
@@ -47,22 +52,126 @@ def unit_force(game: GameState, personality: L5RCard, *, in_battle_resolution: b
         Whether the total is being taken during a battle's resolution, which is the only time bowing
         changes it. Default False.
     """
-    followers = followers_of(game, personality)
-    if not in_battle_resolution:
-        return effective_force(game, personality) + sum(
-            effective_force(game, follower) for follower in followers
-        )
     # An Item's modifier is already inside the Personality's effective Force, so dropping him drops
     # what his Items lend him, which is what the rule says happens.
-    total = effective_force(game, personality) if _contributes(game, personality) else 0
-    return total + sum(
-        effective_force(game, follower) for follower in followers if _contributes(game, follower)
+    return _unit_total(
+        personality,
+        followers_of(game, personality),
+        personality_force=effective_force(game, personality),
+        follower_force=lambda follower: effective_force(game, follower),
+        is_elite=lambda card: keywords.ELITE in effective_keywords(game, card),
+        in_battle_resolution=in_battle_resolution,
     )
 
 
-def _contributes(game: GameState, card: L5RCard) -> bool:
-    """Whether ``card`` contributes its Force at battle resolution: unbowed, or Elite."""
-    return not card.bowed or keywords.ELITE in effective_keywords(game, card)
+class ForceContribution(NamedTuple):
+    """One card's printed Force as a unit total takes it, and whether it counts toward that total."""
+
+    card: L5RCard
+    force: int
+    counts: bool
+
+
+def printed_unit_contributions(
+    personality: L5RCard,
+    attachments: Sequence[L5RCard],
+    *,
+    in_battle_resolution: bool,
+) -> tuple[ForceContribution, ...]:
+    """What each card in the unit ``personality`` leads with ``attachments`` brings to its printed
+    Force: his own Force, each Item's and Spell's modifier, then each Follower's own Force. Bowing
+    and the printed Elite keyword decide what counts as in :func:`unit_force`, so an Item or Spell
+    counts exactly when its Personality does. No modifier, counter or granted keyword is read.
+
+    Parameters
+    ----------
+    personality : L5RCard
+        The Personality leading the unit.
+    attachments : sequence of L5RCard
+        The cards attached to him.
+    in_battle_resolution : bool
+        Whether bowed cards drop out, as they do during a battle's resolution.
+    """
+
+    def counts(card: L5RCard) -> bool:
+        return _contributes(
+            card,
+            is_elite=lambda held: keywords.ELITE in held.keywords,
+            in_battle_resolution=in_battle_resolution,
+        )
+
+    leads = counts(personality)
+    return (
+        ForceContribution(personality, personality.force, leads),
+        *(
+            ForceContribution(card, printed_stat(card, Stat.FORCE) or 0, leads)
+            for card in attachments
+            if not is_follower(card)
+        ),
+        *(
+            ForceContribution(card, card.force, counts(card))
+            for card in attachments
+            if is_follower(card)
+        ),
+    )
+
+
+def printed_unit_force(
+    personality: L5RCard,
+    attachments: Sequence[L5RCard],
+    *,
+    in_battle_resolution: bool,
+) -> int:
+    """The total of :func:`printed_unit_contributions`, with the Personality's Force and his Items'
+    and Spells' modifiers floored at zero together, as a stat is (CR, Minimums and Maximums).
+
+    Parameters
+    ----------
+    personality : L5RCard
+        The Personality leading the unit.
+    attachments : sequence of L5RCard
+        The cards attached to him.
+    in_battle_resolution : bool
+        Whether bowed cards drop out, as they do during a battle's resolution.
+    """
+    counted = [
+        contribution
+        for contribution in printed_unit_contributions(
+            personality, attachments, in_battle_resolution=in_battle_resolution
+        )
+        if contribution.counts
+    ]
+    led = sum(contribution.force for contribution in counted if not is_follower(contribution.card))
+    return max(0, led) + sum(
+        contribution.force for contribution in counted if is_follower(contribution.card)
+    )
+
+
+def _unit_total(
+    personality: L5RCard,
+    followers: Sequence[L5RCard],
+    *,
+    personality_force: int,
+    follower_force: Callable[[L5RCard], int],
+    is_elite: Callable[[L5RCard], bool],
+    in_battle_resolution: bool,
+) -> int:
+    """The unit total: ``personality_force``, which includes what his Items lend him, plus each
+    Follower's ``follower_force``, counting only the cards :func:`_contributes` admits."""
+
+    def counts(card: L5RCard) -> bool:
+        return _contributes(card, is_elite=is_elite, in_battle_resolution=in_battle_resolution)
+
+    total = personality_force if counts(personality) else 0
+    return total + sum(follower_force(follower) for follower in followers if counts(follower))
+
+
+def _contributes(
+    card: L5RCard, *, is_elite: Callable[[L5RCard], bool], in_battle_resolution: bool
+) -> bool:
+    """Whether ``card`` adds its Force to a unit total: always outside battle resolution, and inside
+    it only unbowed or Elite."""
+    return not in_battle_resolution or not card.bowed or is_elite(card)
 
 
 def unit_keywords(game: GameState, personality: L5RCard) -> frozenset[str]:

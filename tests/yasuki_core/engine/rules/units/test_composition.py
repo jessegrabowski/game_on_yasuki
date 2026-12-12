@@ -2,7 +2,14 @@ import pytest
 
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Modifier, Stat
-from yasuki_core.engine.rules.units.composition import followers_of, unit_force, unit_keywords
+from yasuki_core.engine.rules.units.composition import (
+    followers_of,
+    printed_unit_contributions,
+    printed_unit_force,
+    unit_force,
+    unit_keywords,
+)
+from yasuki_core.engine.rules.units.membership import attachments_of
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.game_pieces.constants import AttachmentType
 
@@ -58,6 +65,53 @@ def test_unit_force_across_every_bowed_combination(
 
     assert unit_force(game, hero) == outside
     assert unit_force(game, hero, in_battle_resolution=True) == in_battle
+
+
+@pytest.mark.parametrize("hero_bowed,follower_bowed,item_bowed,outside,in_battle", _CASES)
+def test_printed_unit_force_follows_the_same_bowed_rule(
+    hero_bowed, follower_bowed, item_bowed, outside, in_battle
+):
+    game, hero = _unit(hero_bowed=hero_bowed, follower_bowed=follower_bowed, item_bowed=item_bowed)
+    members = attachments_of(game, hero)
+
+    assert printed_unit_force(hero, members, in_battle_resolution=False) == outside
+    assert printed_unit_force(hero, members, in_battle_resolution=True) == in_battle
+
+
+def test_printed_contributions_order_the_unit_and_an_item_counts_with_its_personality():
+    game, hero = _unit(hero_bowed=True, follower_bowed=False, item_bowed=False)
+
+    contributions = printed_unit_contributions(
+        hero, attachments_of(game, hero), in_battle_resolution=True
+    )
+
+    assert [(c.card.id, c.force, c.counts) for c in contributions] == [
+        ("hero", 3, False),
+        ("item", 2, False),
+        ("foll", 5, True),
+    ]
+
+
+def test_printed_unit_force_reads_no_modifier():
+    game, hero = _unit(hero_bowed=False, follower_bowed=False, item_bowed=False)
+    game.ongoing.append(Modifier("curse", hero.id, Stat.FORCE, -3, Duration.UNTIL_END_OF_TURN))
+
+    assert unit_force(game, hero) == 7
+    assert printed_unit_force(hero, attachments_of(game, hero), in_battle_resolution=False) == 10
+
+
+def test_printed_unit_force_counts_a_bowed_personality_printed_elite():
+    hero = personality("hero", force=1, keywords=(keywords.ELITE,))
+    hero.bow()
+
+    assert printed_unit_force(hero, (), in_battle_resolution=True) == 1
+
+
+def test_printed_unit_force_floors_the_personality_at_zero():
+    hero = personality("hero", force=1)
+    cursed = attachment("cursed", force_modifier=-3)
+
+    assert printed_unit_force(hero, (cursed,), in_battle_resolution=False) == 0
 
 
 def test_a_bowed_item_still_reaches_an_unbowed_personality_in_battle():

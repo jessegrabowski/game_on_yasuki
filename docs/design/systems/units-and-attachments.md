@@ -51,20 +51,22 @@ in the unit with a Force of its own. An Item or a Spell hands the Personality a 
 which is already inside his effective Force. That modifier is also the Item's own Force, so a token
 on the Item raises both, since a token conveys its bonus to the card it is on (CR, Token).
 
-That distinction is the whole of the battle-resolution rule in {func}`~.unit_force`:
+That distinction is the whole of the battle-resolution rule, which {func}`~.unit_force` and
+{func}`~.printed_unit_contributions` both ask of every card:
 
-```python
-# An Item's modifier is already inside the Personality's effective Force, so dropping him drops
-# what his Items lend him, which is what the rule says happens.
-total = 0 if personality.bowed else effective_force(game, personality)
-return total + sum(
-    effective_force(game, follower) for follower in followers if not follower.bowed
-)
+```{literalinclude} ../../../src/yasuki_core/engine/rules/units/composition.py
+:pyobject: _contributes
+:language: python
 ```
 
 Outside resolution every card in the unit counts, bowed or not. Inside it a bowed Personality and a
 bowed Follower contribute nothing unless they are Elite (ShE datasheet, Elite), while a bowed Item
 still lends its Force, because that Force is already the Personality's own.
+
+{func}`~.unit_force` reads effective Force and keywords off a `GameState`.
+{func}`~.printed_unit_contributions` reads printed values alone, card by card, and
+{func}`~.printed_unit_force` totals them. The online table's Count uses both, since no action
+resolves through the engine there and so no modifier is ever recorded.
 
 {func}`~.unit_keywords` intersects: the unit has the keywords the Personality and every Follower
 share. Items and Spells take no part. Infantry is never a member of the set, being the absence of
