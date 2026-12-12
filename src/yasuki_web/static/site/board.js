@@ -1538,27 +1538,37 @@ function openNotePrompt(cardEl, send) {
   input.focus?.();
 }
 
-// Choose the menu for a right-click: a deck pile shows deck actions (even though its top card carries
-// a card id); a discard pile shows Search (anyone in the room may search either pile) plus the top
-// card's menu; an occupied province shows the card's menu plus the province lifecycle ops; an empty
-// province shows just those ops; any other card shows the card menu. An observer holds no seat and
-// can change nothing, so it gets only View on a card and Search on a discard. Returns [] for an
-// empty target.
+// The banish pile has no place on the table, so it is searched from its side's discard.
+const banishRoleOf = (discardRole) => discardRole.replace('_discard', '_banish');
+
+// Search a discard pile or its side's banish pile. Both are public, so either player may search
+// either seat's piles.
+function pileSearchItems(zoneEl, onSearchPile) {
+  if (!onSearchPile) return [];
+  const { owner, role } = zoneEl.dataset;
+  return [
+    { label: '&Search Discard…', onClick: () => onSearchPile(owner, role) },
+    { label: 'Search &Banish…', onClick: () => onSearchPile(owner, banishRoleOf(role)) },
+  ];
+}
+
+// Choose the menu for a right-click: a deck pile shows deck actions (even though its top card
+// carries a card id); a discard pile shows the discard and banish searches (either player may
+// search either pile) plus the top card's menu; an occupied province shows the card's menu plus the
+// province lifecycle ops; an empty province shows just those ops; any other card shows the card
+// menu. An observer holds no seat and can change nothing, so it gets only View on a card and the
+// searches on a discard. Returns [] for an empty target.
 function menuItemsFor(
   target,
   viewer,
   targetIds,
   lookup,
-  { onSearchDiscard, onCreateToken, spawnAt, toCanon, nextPlayPosition } = {},
+  { onSearchPile, onCreateToken, spawnAt, toCanon, nextPlayPosition } = {},
 ) {
   const zoneEl = target?.closest?.('[data-zone]');
   const zone = zoneEl?.dataset.zone;
   const cardEl = target?.closest?.('[data-card-id]');
-  const search = [];
-  if (zone === 'discard' && onSearchDiscard) {
-    const { owner, role } = zoneEl.dataset;
-    search.push({ label: '&Search…', onClick: () => onSearchDiscard(owner, role) });
-  }
+  const search = zone === 'discard' ? pileSearchItems(zoneEl, onSearchPile) : [];
   if (!viewer) {
     const view = cardEl ? [{ label: '&View', onClick: () => viewCard(cardEl) }] : [];
     return [...view, ...search];
@@ -1642,7 +1652,7 @@ export function initBoardInteractions(
   root,
   boardEl,
   send,
-  { onSearchDiscard, onCreateToken, arrows } = {},
+  { onSearchPile, onCreateToken, arrows } = {},
 ) {
   let drag = null;
   let marquee = null;
@@ -2135,7 +2145,7 @@ export function initBoardInteractions(
     const board = battleRect();
     const spawnAt = toCanon(e.clientX - board.left, e.clientY - board.top);
     const items = menuItemsFor(e.target, root.dataset.viewerSeat || '', targetIds, lookup, {
-      onSearchDiscard,
+      onSearchPile,
       onCreateToken,
       spawnAt,
       toCanon,

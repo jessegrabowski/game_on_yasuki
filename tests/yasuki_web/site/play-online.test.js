@@ -56,7 +56,7 @@ import {
   resetFrame,
   seatControlState,
   initSeparator,
-  discardSearchProps,
+  pileSearchProps,
   init,
 } from '../../../src/yasuki_web/static/site/play-online.js';
 import { RECONNECT_DELAY_MS } from '../../../src/yasuki_web/static/site/ws-client.js';
@@ -332,7 +332,7 @@ describe('seatControlState', () => {
   });
 });
 
-describe('discardSearchProps', () => {
+describe('pileSearchProps', () => {
   const snapshot = {
     your_seat: 'P1',
     zones: {
@@ -342,7 +342,7 @@ describe('discardSearchProps', () => {
   };
 
   it('lists own fate discard top-first and allows pulling', () => {
-    const props = discardSearchProps(snapshot, 'P1', 'fate_discard');
+    const props = pileSearchProps(snapshot, 'P1', 'fate_discard');
     assert.deepEqual(props.deck, { owner: 'P1', side: 'FATE' });
     assert.deepEqual(
       props.cards.map((card) => card.id),
@@ -352,20 +352,25 @@ describe('discardSearchProps', () => {
   });
 
   it('derives the dynasty side and forbids pulling from the opponent pile', () => {
-    const props = discardSearchProps(snapshot, 'P2', 'dynasty_discard');
+    const props = pileSearchProps(snapshot, 'P2', 'dynasty_discard');
     assert.equal(props.deck.side, 'DYNASTY');
     assert.equal(props.canPull, false);
   });
 
   it('forbids an observer, who holds no seat, from pulling from either pile', () => {
     const observing = { ...snapshot, your_seat: null };
-    assert.equal(discardSearchProps(observing, 'P1', 'fate_discard').canPull, false);
-    assert.equal(discardSearchProps(observing, 'P2', 'dynasty_discard').canPull, false);
+    assert.equal(pileSearchProps(observing, 'P1', 'fate_discard').canPull, false);
+    assert.equal(pileSearchProps(observing, 'P2', 'dynasty_discard').canPull, false);
+  });
+
+  it('opens a banish pile as its own kind', () => {
+    assert.equal(pileSearchProps(snapshot, 'P1', 'fate_banish').kind, 'banish');
+    assert.equal(pileSearchProps(snapshot, 'P1', 'fate_discard').kind, 'discard');
   });
 
   it('yields an empty list for a missing snapshot or pile', () => {
-    assert.deepEqual(discardSearchProps(null, 'P1', 'fate_discard').cards, []);
-    assert.deepEqual(discardSearchProps(snapshot, 'P1', 'dynasty_discard').cards, []);
+    assert.deepEqual(pileSearchProps(null, 'P1', 'fate_discard').cards, []);
+    assert.deepEqual(pileSearchProps(snapshot, 'P1', 'dynasty_discard').cards, []);
   });
 });
 

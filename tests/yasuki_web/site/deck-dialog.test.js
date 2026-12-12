@@ -345,6 +345,19 @@ describe('openDeckDialog — discard mode', () => {
     });
   });
 
+  it('titles a banish pile and reorders within it', () => {
+    const { handle, sent } = openDiscard({ kind: 'banish' });
+    assert.match(titleOf(handle.el).textContent, /Fate banish — 3 cards/);
+    const rows = listOf(handle.el).children;
+    rows[0]._emit('pointerdown', {});
+    document._emit('pointermove', { clientY: 999 });
+    document._emit('pointerup', { clientY: 999 });
+    assert.deepEqual(sent.find((frame) => frame.intent.op === 'REORDER_PILE').intent.to, {
+      kind: 'zone',
+      zone: { owner: 'P1', role: 'fate_banish', idx: null },
+    });
+  });
+
   it('disables Pull on an opponent discard (canPull false)', () => {
     const { handle } = openDiscard({ canPull: false });
     assert.equal(previewOf(handle.el).children[1].disabled, true);

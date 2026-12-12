@@ -2839,22 +2839,29 @@ describe('initBoardInteractions — discard search', () => {
     root.dataset.viewerSeat = 'P1';
     searches = [];
     initBoardInteractions(root, document.getElementById('battlefield'), () => {}, {
-      onSearchDiscard: (owner, role) => searches.push([owner, role]),
+      onSearchPile: (owner, role) => searches.push([owner, role]),
     });
   });
 
   const discardZone = (owner) => ({ zone: 'discard', owner, role: 'fate_discard' });
 
-  it('offers Search on an empty discard and routes it to onSearchDiscard', () => {
+  it('offers both searches on an empty discard and routes Search Discard to onSearchPile', () => {
     root._emit('contextmenu', rightClick({ zone: discardZone('P1') }));
-    assert.deepEqual(menuLabels(root), ['Search…']);
-    clickMenuItem(root, 'Search…');
+    assert.deepEqual(menuLabels(root), ['Search Discard…', 'Search Banish…']);
+    clickMenuItem(root, 'Search Discard…');
     assert.deepEqual(searches, [['P1', 'fate_discard']]);
+  });
+
+  it("searches the same side's banish pile from a discard", () => {
+    const pile = { zone: 'discard', owner: 'P2', role: 'dynasty_discard' };
+    root._emit('contextmenu', rightClick({ zone: pile }));
+    clickMenuItem(root, 'Search Banish…');
+    assert.deepEqual(searches, [['P2', 'dynasty_banish']]);
   });
 
   it('lets a player search the opponent discard too', () => {
     root._emit('contextmenu', rightClick({ zone: discardZone('P2') }));
-    clickMenuItem(root, 'Search…');
+    clickMenuItem(root, 'Search Discard…');
     assert.deepEqual(searches, [['P2', 'fate_discard']]);
   });
 
@@ -2862,8 +2869,8 @@ describe('initBoardInteractions — discard search', () => {
     root.dataset.viewerSeat = '';
     const card = fakeCard('c1', { side: 'FATE', owner: 'P2', inDiscard: true });
     root._emit('contextmenu', rightClick({ zone: discardZone('P2'), card }));
-    assert.deepEqual(menuLabels(root), ['View', 'Search…']);
-    clickMenuItem(root, 'Search…');
+    assert.deepEqual(menuLabels(root), ['View', 'Search Discard…', 'Search Banish…']);
+    clickMenuItem(root, 'Search Discard…');
     assert.deepEqual(searches, [['P2', 'fate_discard']]);
   });
 
@@ -2872,7 +2879,7 @@ describe('initBoardInteractions — discard search', () => {
     root._emit('contextmenu', rightClick({ zone: discardZone('P1'), card }));
     const labels = menuLabels(root);
     assert.ok(labels.includes('View'), 'the top card menu is still there');
-    assert.ok(labels.includes('Search…'), 'and Search is appended');
+    assert.ok(labels.includes('Search Discard…'), 'and the pile searches are appended');
   });
 });
 
