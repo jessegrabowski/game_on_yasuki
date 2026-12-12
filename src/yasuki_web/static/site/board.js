@@ -272,12 +272,21 @@ function pile(label, count, topCard, imgBase, deck) {
   return tile;
 }
 
-// A discard pile drop zone showing its top (public) card and count.
-function discard(label, cards, owner, role, imgBase) {
-  const tile = pile(label, cards.length, cards.at(-1), imgBase);
+// A seat's `side` ('fate' or 'dynasty') discard pile as a drop zone showing its top (public) card
+// and count, plus a badge counting the same side's banish pile, which has no place of its own on
+// the table. The badge shows only when non-zero.
+function discard(zone, owner, side, imgBase) {
+  const cards = zone(`${side}_discard`);
+  const banishedCount = zone(`${side}_banish`).length;
+  const tile = pile('Discard', cards.length, cards.at(-1), imgBase);
   tile.dataset.zone = 'discard';
   tile.dataset.owner = owner;
-  tile.dataset.role = role;
+  tile.dataset.role = `${side}_discard`;
+  if (banishedCount > 0) {
+    const badge = node('span', 'pile-banished', String(banishedCount));
+    badge.title = `${banishedCount} banished`;
+    tile.append(badge);
+  }
   return tile;
 }
 
@@ -316,12 +325,12 @@ export function renderTableau(container, seatName, snapshot, imgBase) {
   const dynasty = deck('dynasty');
   frame.left.replaceChildren(
     pile('Dynasty', dynasty.count, dynasty.top, imgBase, { owner: seatName, side: 'DYNASTY' }),
-    discard('Discard', zone('dynasty_discard'), seatName, 'dynasty_discard', imgBase),
+    discard(zone, seatName, 'dynasty', imgBase),
   );
 
   const fate = deck('fate');
   frame.right.replaceChildren(
-    discard('Discard', zone('fate_discard'), seatName, 'fate_discard', imgBase),
+    discard(zone, seatName, 'fate', imgBase),
     pile('Fate', fate.count, fate.top, imgBase, { owner: seatName, side: 'FATE' }),
   );
 
@@ -574,6 +583,10 @@ export const discardDest = (owner, side) => ({
   kind: 'zone',
   zone: { owner, role: side === 'FATE' ? 'fate_discard' : 'dynasty_discard', idx: null },
 });
+export const banishDest = (owner, side) => ({
+  kind: 'zone',
+  zone: { owner, role: side === 'FATE' ? 'fate_banish' : 'dynasty_banish', idx: null },
+});
 export const deckDest = (owner, side) => ({ kind: 'deck', deck: { owner, side } });
 
 const SEP = { separator: true };
@@ -788,6 +801,11 @@ function cardMenuItems(
             fanOut(send, (cid, d) => d.side && moveCardIntent(cid, deckDest(seatOf(d), d.side), null, true)),
         },
       );
+      sendItems.push({
+        label: 'Send to Ban&ish',
+        onClick: (e, send) =>
+          fanOut(send, (cid, d) => d.side && moveCardIntent(cid, banishDest(seatOf(d), d.side))),
+      });
     }
     pushGroup(sendItems);
   }
@@ -1529,27 +1547,37 @@ function openNotePrompt(cardEl, send) {
   input.focus?.();
 }
 
-// Choose the menu for a right-click: a deck pile shows deck actions (even though its top card carries
-// a card id); a discard pile shows Search (anyone in the room may search either pile) plus the top
-// card's menu; an occupied province shows the card's menu plus the province lifecycle ops; an empty
-// province shows just those ops; any other card shows the card menu. An observer holds no seat and
-// can change nothing, so it gets only View on a card and Search on a discard. Returns [] for an
-// empty target.
+// The banish pile has no place on the table, so it is searched from its side's discard.
+const banishRoleOf = (discardRole) => discardRole.replace('_discard', '_banish');
+
+// Search a discard pile or its side's banish pile. Both are public, so every viewer gets these,
+// observers too.
+function pileSearchItems(zoneEl, onSearchPile) {
+  if (!onSearchPile) return [];
+  const { owner, role } = zoneEl.dataset;
+  return [
+    { label: '&Search Discard…', onClick: () => onSearchPile(owner, role) },
+    { label: 'Search &Banish…', onClick: () => onSearchPile(owner, banishRoleOf(role)) },
+  ];
+}
+
+// Choose the menu for a right-click: a deck pile shows deck actions (even though its top card
+// carries a card id); a discard pile shows the discard and banish searches (either player may
+// search either pile) plus the top card's menu; an occupied province shows the card's menu plus the
+// province lifecycle ops; an empty province shows just those ops; any other card shows the card
+// menu. An observer holds no seat and can change nothing, so it gets only View on a card and the
+// searches on a discard. Returns [] for an empty target.
 function menuItemsFor(
   target,
   viewer,
   targetIds,
   lookup,
-  { onSearchDiscard, onCreateToken, spawnAt, toCanon, nextPlayPosition } = {},
+  { onSearchPile, onCreateToken, spawnAt, toCanon, nextPlayPosition } = {},
 ) {
   const zoneEl = target?.closest?.('[data-zone]');
   const zone = zoneEl?.dataset.zone;
   const cardEl = target?.closest?.('[data-card-id]');
-  const search = [];
-  if (zone === 'discard' && onSearchDiscard) {
-    const { owner, role } = zoneEl.dataset;
-    search.push({ label: '&Search…', onClick: () => onSearchDiscard(owner, role) });
-  }
+  const search = zone === 'discard' ? pileSearchItems(zoneEl, onSearchPile) : [];
   if (!viewer) {
     const view = cardEl ? [{ label: '&View', onClick: () => viewCard(cardEl) }] : [];
     return [...view, ...search];
@@ -1633,7 +1661,7 @@ export function initBoardInteractions(
   root,
   boardEl,
   send,
-  { onSearchDiscard, onCreateToken, arrows } = {},
+  { onSearchPile, onCreateToken, arrows } = {},
 ) {
   let drag = null;
   let marquee = null;
@@ -2126,7 +2154,7 @@ export function initBoardInteractions(
     const board = battleRect();
     const spawnAt = toCanon(e.clientX - board.left, e.clientY - board.top);
     const items = menuItemsFor(e.target, root.dataset.viewerSeat || '', targetIds, lookup, {
-      onSearchDiscard,
+      onSearchPile,
       onCreateToken,
       spawnAt,
       toCanon,
@@ -2164,8 +2192,10 @@ export function initBoardInteractions(
 
   // Hover-driven hotkeys on the card/deck under the pointer, gated to the viewer's own pieces and
   // suppressed while typing: F flip, B bow/unbow, I dishonor/rehonor (cards); D draw, S search
-  // (decks). A card flag op applies to the whole selection when the hovered card is part of one,
-  // like its menu item. T arms a targeting from any card, owned or not, the same way.
+  // (decks); S search the discard, B search the same side's banish (any discard, observers too,
+  // since both piles are public). A card flag op applies to the whole selection when the hovered
+  // card is part of one, like its menu item. T arms a targeting from any card, owned or not, the
+  // same way.
   const DECK_HOTKEYS = new Set(['d', 's']);
   document.addEventListener('keydown', (e) => {
     // An armed attach owns the keyboard until it resolves: Escape cancels it, and every hover hotkey
@@ -2199,6 +2229,13 @@ export function initBoardInteractions(
       e.preventDefault();
       const id = cardEl.dataset.cardId;
       beginTarget(selected.size > 1 && selected.has(id) ? [...selected] : [id], root);
+      return;
+    }
+    const pileEl = hovered.closest?.('[data-zone="discard"]');
+    if (pileEl && onSearchPile && (key === 's' || key === 'b')) {
+      const { owner, role } = pileEl.dataset;
+      e.preventDefault();
+      onSearchPile(owner, key === 's' ? role : banishRoleOf(role));
       return;
     }
     const deckEl = hovered.closest?.('[data-zone="deck"]');

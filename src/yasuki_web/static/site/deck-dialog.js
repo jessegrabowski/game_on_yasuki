@@ -1,12 +1,14 @@
-// The search dialog for a deck or a discard pile: the cards top-first, filterable by card search, with
-// a small preview of the selected one and buttons to take it. A deck (private) offers Pull to the
-// battlefield, Discard, or Bottom, and a footer that can shuffle on close to re-randomize the order
-// the search exposed. A discard (public, either player may search it) offers only Pull — and only
-// from one's own pile (`canPull`). Built with createElement (no innerHTML, no inline styles) so it
-// stays CSP-safe under the page's style-src 'self'. It stays open after a deal so several cards can be
-// taken in one sitting; the dealt card leaves the list and the rest keep their order.
+// The search dialog for a deck, a discard or a banish pile: the cards top-first, filterable by card
+// search, with a small preview of the selected one and buttons to take it. A deck (private) offers
+// Pull to the battlefield, Discard, or Bottom, and a footer that can shuffle on close to
+// re-randomize the order the search exposed. A discard or banish pile (public, anyone may search
+// it) offers only Pull, and only from one's own pile (`canPull`). Built with createElement (no
+// innerHTML, no inline styles) so it stays CSP-safe under the page's style-src 'self'. It stays
+// open after a deal so several cards can be taken in one sitting; the dealt card leaves the list
+// and the rest keep their order.
 
 import {
+  banishDest,
   deckDest,
   discardDest,
   listDropIndex,
@@ -61,12 +63,14 @@ function evaluable(filter, cards) {
   }
 }
 
+const PILE_DESTS = { deck: deckDest, discard: discardDest, banish: banishDest };
+
 // Open the dialog over the page. `cards` is top-first; `limit` caps the list to the top N (null =
-// whole pile). `kind` is 'deck' (default) or 'discard', which trims to Pull-only with no shuffle.
-// `canPull` gates the Pull button — false for an opponent's discard. `send` receives a room-less
-// client message. `search` parses a query and fetches search records, and defaults to the server's
-// (it's injectable for tests). Returns { el, close }. Closes on the overlay, the × or footer buttons,
-// or Escape.
+// whole pile). `kind` is 'deck' (default), 'discard' or 'banish'; the last two trim to Pull-only
+// with no shuffle. `canPull` gates the Pull button — false for an opponent's pile. `send` receives
+// a room-less client message. `search` parses a query and fetches search records, and defaults to
+// the server's (it's injectable for tests). Returns { el, close }. Closes on the overlay, the × or
+// footer buttons, or Escape.
 export function openDeckDialog({
   deck,
   cards,
@@ -78,12 +82,12 @@ export function openDeckDialog({
   canPull = true,
   search = serverSearch,
 }) {
-  const isDiscard = kind === 'discard';
+  const isPublicPile = kind !== 'deck';
   // Reordering writes to the pile, so it's offered only on one's own — always for a deck (its search
-  // is owner-only), and for a discard when `canPull` says it's the viewer's. The target is the pile's
-  // own dest, and the reorder index is the top-first slot the dialog shows.
-  const canReorder = isDiscard ? canPull : true;
-  const pileDest = isDiscard ? discardDest(deck.owner, deck.side) : deckDest(deck.owner, deck.side);
+  // is owner-only), and for a public pile when `canPull` says it's the viewer's. The target is the
+  // pile's own dest, and the reorder index is the top-first slot the dialog shows.
+  const canReorder = isPublicPile ? canPull : true;
+  const pileDest = PILE_DESTS[kind](deck.owner, deck.side);
   // The working list, capped to the chosen limit and kept top-first; a pulled card is spliced out.
   let pool = (cards ?? []).slice(0, limit ?? (cards ?? []).length);
   let query = '';
@@ -173,10 +177,11 @@ export function openDeckDialog({
   const list = node('ul', 'deck-dialog-list');
   const previewImg = node('img', 'deck-dialog-preview-img');
 
-  // Pull deals the card to the battlefield via the unplaced sentinel, which the client routes to the
-  // fate or dynasty side; Discard and Bottom (deck only) use plain destinations. Each deal removes the
-  // card from the list and keeps the dialog open. A discard offers Pull alone, gated by `canPull`.
-  const dealActions = isDiscard
+  // Pull deals the card to the battlefield via the unplaced sentinel, which the client routes to
+  // the fate or dynasty side; Discard and Bottom (deck only) use plain destinations. Each deal
+  // removes the card from the list and keeps the dialog open. A public pile offers Pull alone,
+  // gated by `canPull`.
+  const dealActions = isPublicPile
     ? [{ label: 'Pull', dest: { kind: 'battlefield' }, position: UNPLACED_POSITION, enabled: canPull }]
     : [
         { label: 'Pull', dest: { kind: 'battlefield' }, position: UNPLACED_POSITION },
@@ -201,8 +206,8 @@ export function openDeckDialog({
   footerClose.addEventListener('click', close);
   const footer = node('div', 'deck-dialog-footer');
   footer.append(footerClose);
-  // Only a deck re-randomizes on close; a discard has no hidden order to restore.
-  if (!isDiscard) {
+  // Only a deck re-randomizes on close; a public pile has no hidden order to restore.
+  if (!isPublicPile) {
     const footerShuffle = node('button', 'deck-dialog-btn', 'Close and shuffle');
     footerShuffle.type = 'button';
     footerShuffle.addEventListener('click', () => {
@@ -260,7 +265,7 @@ export function openDeckDialog({
 
   function renderTitle() {
     const side = SIDE_LABELS[deck.side] ?? deck.side ?? '';
-    title.textContent = `${side} ${isDiscard ? 'discard' : 'deck'} — ${pool.length} cards`.trim();
+    title.textContent = `${side} ${kind} — ${pool.length} cards`.trim();
   }
 
   function renderList() {

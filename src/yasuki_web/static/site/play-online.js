@@ -226,12 +226,13 @@ export function initSeparator(handle, { onPointer, onKey }) {
   });
 }
 
-// The openDeckDialog props for searching a discard pile from a snapshot. The pile (`owner:role`, e.g.
-// `P1:fate_discard`) is public, so its cards come straight from the snapshot — listed top-first (the
-// snapshot is bottom-first) and pullable only from one's own pile.
-export function discardSearchProps(snapshot, owner, role) {
+// The openDeckDialog props for searching a discard or banish pile from a snapshot. The pile
+// (`owner:role`, e.g. `P1:fate_discard`) is public, so its cards come straight from the snapshot —
+// listed top-first (the snapshot is bottom-first) and pullable only from one's own pile.
+export function pileSearchProps(snapshot, owner, role) {
   const cards = snapshot?.zones?.[`${owner}:${role}`] ?? [];
   return {
+    kind: role.endsWith('_banish') ? 'banish' : 'discard',
     deck: { owner, side: role.startsWith('fate') ? 'FATE' : 'DYNASTY' },
     cards: [...cards].reverse(),
     canPull: owner === snapshot?.your_seat,
@@ -624,13 +625,12 @@ export function init() {
   );
   newGameButton?.addEventListener('click', () => sendToRoom(resetFrame(currentRoom)));
 
-  // Open the search dialog over a discard pile, fed from the latest snapshot (the pile is public, so
-  // no server reveal is needed). The server also rejects a move of an opponent's card, backing the
-  // per-pile Pull gate.
-  const openDiscardSearch = (owner, role) => {
+  // Open the search dialog over a discard or banish pile, fed from the latest snapshot (the pile is
+  // public, so no server reveal is needed). The server also rejects a move of an opponent's card,
+  // backing the per-pile Pull gate.
+  const openPileSearch = (owner, role) => {
     openDeckDialog({
-      kind: 'discard',
-      ...discardSearchProps(lastSnapshot, owner, role),
+      ...pileSearchProps(lastSnapshot, owner, role),
       imgBase,
       send: (frame) => sendToRoom({ ...frame, room: currentRoom }),
     });
@@ -664,7 +664,7 @@ export function init() {
         }
         sendToRoom({ ...message, room: currentRoom });
       },
-      { onSearchDiscard: openDiscardSearch, onCreateToken, arrows: targetArrows },
+      { onSearchPile: openPileSearch, onCreateToken, arrows: targetArrows },
     );
   }
 

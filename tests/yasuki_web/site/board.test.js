@@ -556,6 +556,16 @@ describe('renderTableau', () => {
     assert.equal(fate.dataset.side, 'FATE');
   });
 
+  it("badges each discard with its side's banish count, only once something is banished", () => {
+    const area = document.createElement('div');
+    const snap = seatSnapshot();
+    snap.zones['P1:dynasty_banish'] = [card({ id: 'b1' }), card({ id: 'b2' })];
+    renderTableau(area, 'P1', snap, '/images');
+    const badge = (pileEl) => pileEl.children.find((c) => c.className === 'pile-banished');
+    assert.equal(badge(area.children[0].children[1]).textContent, '2');
+    assert.equal(badge(area.children[2].children[0]), undefined);
+  });
+
   it("shows each deck's side card back when its backs are loaded", () => {
     setBackArt({
       DYNASTY: '/img/sets/backs/dynasty_new.jpg',
@@ -2193,6 +2203,7 @@ describe('initBoardInteractions — context menu', () => {
       'Send to Discard',
       'Send to Deck (top)',
       'Send to Deck (bottom)',
+      'Send to Banish',
     ]);
   });
 
@@ -2367,6 +2378,7 @@ describe('initBoardInteractions — context menu', () => {
       'Send to Discard',
       'Send to Deck (top)',
       'Send to Deck (bottom)',
+      'Send to Banish',
     ]);
   });
 
@@ -2467,6 +2479,16 @@ describe('initBoardInteractions — context menu', () => {
     const labels = menuLabels(root);
     assert.ok(!labels.includes('Send to Discard'), 'it is already in the discard');
     assert.ok(labels.includes('Send to Deck (top)'), 'but it can still go back to the deck');
+  });
+
+  it('sends a card to its own side banish pile', () => {
+    const card = fakeCard('c1', { side: 'DYNASTY', owner: 'P1' });
+    root._emit('contextmenu', rightClick({ card }));
+    clickMenuItem(root, 'Send to Banish');
+    assert.deepEqual(sent[0].intent.to, {
+      kind: 'zone',
+      zone: { owner: 'P1', role: 'dynasty_banish', idx: null },
+    });
   });
 
   it('offers only dishonor (no flip or bow) on a card in a discard pile', () => {
@@ -2827,22 +2849,50 @@ describe('initBoardInteractions — discard search', () => {
     root.dataset.viewerSeat = 'P1';
     searches = [];
     initBoardInteractions(root, document.getElementById('battlefield'), () => {}, {
-      onSearchDiscard: (owner, role) => searches.push([owner, role]),
+      onSearchPile: (owner, role) => searches.push([owner, role]),
     });
   });
 
   const discardZone = (owner) => ({ zone: 'discard', owner, role: 'fate_discard' });
 
-  it('offers Search on an empty discard and routes it to onSearchDiscard', () => {
+  it('offers both searches on an empty discard and routes Search Discard to onSearchPile', () => {
     root._emit('contextmenu', rightClick({ zone: discardZone('P1') }));
-    assert.deepEqual(menuLabels(root), ['Search…']);
-    clickMenuItem(root, 'Search…');
+    assert.deepEqual(menuLabels(root), ['Search Discard…', 'Search Banish…']);
+    clickMenuItem(root, 'Search Discard…');
     assert.deepEqual(searches, [['P1', 'fate_discard']]);
+  });
+
+  it("lets an observer search any seat's banish pile", () => {
+    root.dataset.viewerSeat = '';
+    root._emit('contextmenu', rightClick({ zone: discardZone('P2') }));
+    assert.deepEqual(menuLabels(root), ['Search Discard…', 'Search Banish…']);
+    clickMenuItem(root, 'Search Banish…');
+    assert.deepEqual(searches, [['P2', 'fate_banish']]);
+  });
+
+  it("searches a hovered discard on S and its side's banish on B, for an observer too", () => {
+    root.dataset.viewerSeat = '';
+    const pile = { dataset: { zone: 'discard', owner: 'P2', role: 'dynasty_discard' } };
+    const overPile = { closest: (sel) => (sel === '[data-zone="discard"]' ? pile : null) };
+    root._emit('pointermove', { target: overPile });
+    document._emit('keydown', { key: 's', preventDefault() {} });
+    document._emit('keydown', { key: 'b', preventDefault() {} });
+    assert.deepEqual(searches, [
+      ['P2', 'dynasty_discard'],
+      ['P2', 'dynasty_banish'],
+    ]);
+  });
+
+  it("searches the same side's banish pile from a discard", () => {
+    const pile = { zone: 'discard', owner: 'P2', role: 'dynasty_discard' };
+    root._emit('contextmenu', rightClick({ zone: pile }));
+    clickMenuItem(root, 'Search Banish…');
+    assert.deepEqual(searches, [['P2', 'dynasty_banish']]);
   });
 
   it('lets a player search the opponent discard too', () => {
     root._emit('contextmenu', rightClick({ zone: discardZone('P2') }));
-    clickMenuItem(root, 'Search…');
+    clickMenuItem(root, 'Search Discard…');
     assert.deepEqual(searches, [['P2', 'fate_discard']]);
   });
 
@@ -2850,8 +2900,8 @@ describe('initBoardInteractions — discard search', () => {
     root.dataset.viewerSeat = '';
     const card = fakeCard('c1', { side: 'FATE', owner: 'P2', inDiscard: true });
     root._emit('contextmenu', rightClick({ zone: discardZone('P2'), card }));
-    assert.deepEqual(menuLabels(root), ['View', 'Search…']);
-    clickMenuItem(root, 'Search…');
+    assert.deepEqual(menuLabels(root), ['View', 'Search Discard…', 'Search Banish…']);
+    clickMenuItem(root, 'Search Discard…');
     assert.deepEqual(searches, [['P2', 'fate_discard']]);
   });
 
@@ -2860,7 +2910,7 @@ describe('initBoardInteractions — discard search', () => {
     root._emit('contextmenu', rightClick({ zone: discardZone('P1'), card }));
     const labels = menuLabels(root);
     assert.ok(labels.includes('View'), 'the top card menu is still there');
-    assert.ok(labels.includes('Search…'), 'and Search is appended');
+    assert.ok(labels.includes('Search Discard…'), 'and the pile searches are appended');
   });
 });
 
