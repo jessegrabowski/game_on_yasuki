@@ -297,6 +297,8 @@ nitpick_ignore_regex = [
     ("py:.*", r"pathlib\._local\..*"),
     ("py:.*", r"psycopg\..*"),
     ("py:.*", r"anthropic\..*"),
+    ("py:.*", r"websockets\..*"),
+    ("py:.*", r"httpx\..*"),
     ("py:.*", r"numpy\..*"),
     ("py:.*", r"tk\..*"),
     ("py:.*", r"PIL(\..*)?"),

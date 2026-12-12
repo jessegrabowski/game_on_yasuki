@@ -48,7 +48,7 @@ skipped unless you pass `--force`, which is how a local edit survives.
 
 ## The roster
 
-Eight skills, named for the work rather than for the source directory it happens in.
+Nine skills, named for the work rather than for the source directory it happens in.
 
 | Skill | Use it when you are |
 |---|---|
@@ -58,6 +58,7 @@ Eight skills, named for the work rather than for the source directory it happens
 | `card-data` | Adding a set, correcting a card, issuing an erratum, adding card art |
 | `card-search` | Changing the query language or what it compiles to |
 | `play-server` | Working on rooms, the websocket play protocol, or the deck-builder backend |
+| `test-rooms` | Setting up a local room to look at: scripted players, a dealt table, chat from someone else |
 | `desktop-client` | Working on the Tkinter board: rendering, input, the in-client deck builder |
 | `accounts` | Working on login, sessions, saved decks, roles, or the accounts database |
 

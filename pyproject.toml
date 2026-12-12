@@ -19,7 +19,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-web = ["fastapi>=0.115", "uvicorn>=0.30", "slowapi>=0.1.9", "PyJWT[crypto]>=2.8", "httpx>=0.27", "anthropic>=2.19"]
+web = ["fastapi>=0.115", "uvicorn>=0.30", "slowapi>=0.1.9", "PyJWT[crypto]>=2.8", "httpx>=0.27", "anthropic>=2.19", "websockets>=14"]
 gui = ["reportlab>=4.0"]
 sim = ["pyarrow>=17"]
 docs = ["sphinx>=8.1", "numpydoc>=1.8", "myst-parser>=4.0", "pydata-sphinx-theme>=0.16", "sphinx-design>=0.6", "sphinx-copybutton>=0.5", "sphinxcontrib-mermaid>=1.0"]
@@ -100,6 +100,7 @@ slowapi = ">=0.1.9"
 pyjwt = { version = ">=2.8", extras = ["crypto"] }
 httpx = ">=0.27"
 anthropic = ">=2.19"
+websockets = ">=14"
 
 [tool.pixi.feature.dev.dependencies]
 pytest = "*"
@@ -170,6 +171,7 @@ install-skills = "python -m yasuki_skills.cli"
 card-coverage = "python -m yasuki_core.install.coverage_report"
 sim = "python -m yasuki_core.sim.cli"
 sync-images = "python scripts/sync_images.py"
+test-room = "python -m yasuki_web.dev_room"
 api = "python -c \"import os; os.execvp('uvicorn', ['uvicorn', 'yasuki_web.main:app', '--host', '0.0.0.0', '--port', os.environ.get('PORT', '8000'), '--proxy-headers', '--forwarded-allow-ips', os.environ.get('TRUSTED_PROXY_IPS', '127.0.0.1'), '--limit-concurrency', '100'])\""
 # Local development: same as `api` but loads .env (account secrets, dev login) via uvicorn's dotenv.
 api-dev = "python -c \"import os; os.execvp('uvicorn', ['uvicorn', 'yasuki_web.main:app', '--host', '0.0.0.0', '--port', os.environ.get('PORT', '8000'), '--proxy-headers', '--forwarded-allow-ips', os.environ.get('TRUSTED_PROXY_IPS', '127.0.0.1'), '--limit-concurrency', '100', '--env-file', '.env'])\""

@@ -2160,9 +2160,15 @@ describe('initBoardInteractions — context menu', () => {
 
   const pressKey = (key) => document._emit('keydown', { key, preventDefault() {} });
 
-  it('opens no menu for an observer, who holds no seat', () => {
+  it('offers an observer, who holds no seat, only View on a card', () => {
     root.dataset.viewerSeat = '';
     root._emit('contextmenu', rightClick({ card: fakeCard('c1', { side: 'FATE', owner: '' }) }));
+    assert.deepEqual(menuLabels(root), ['View']);
+  });
+
+  it('opens no menu for an observer on the empty battlefield', () => {
+    root.dataset.viewerSeat = '';
+    root._emit('contextmenu', rightClick({ zone: { zone: 'battlefield' } }));
     assert.equal(activeMenu(root), undefined);
   });
 
@@ -2836,6 +2842,15 @@ describe('initBoardInteractions — discard search', () => {
 
   it('lets a player search the opponent discard too', () => {
     root._emit('contextmenu', rightClick({ zone: discardZone('P2') }));
+    clickMenuItem(root, 'Search…');
+    assert.deepEqual(searches, [['P2', 'fate_discard']]);
+  });
+
+  it('lets an observer view the top card and search a discard', () => {
+    root.dataset.viewerSeat = '';
+    const card = fakeCard('c1', { side: 'FATE', owner: 'P2', inDiscard: true });
+    root._emit('contextmenu', rightClick({ zone: discardZone('P2'), card }));
+    assert.deepEqual(menuLabels(root), ['View', 'Search…']);
     clickMenuItem(root, 'Search…');
     assert.deepEqual(searches, [['P2', 'fate_discard']]);
   });
