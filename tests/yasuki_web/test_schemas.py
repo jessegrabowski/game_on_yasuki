@@ -8,8 +8,11 @@ from yasuki_core.engine.intents import flip_coin, roll_dice
 from yasuki_web.schemas import (
     ChatRequest,
     ClientMessage,
+    CountedStat,
+    CountRequest,
     IntentEnvelope,
     intent_from_envelope,
+    MAX_COUNTED_CARDS,
     MAX_TARGET_SOURCES,
     ServerChat,
     ServerDeckContents,
@@ -35,6 +38,26 @@ def test_target_client_message_parses():
         {"type": "TARGET", "room": "r1", "target": {"sources": ["a"], "target": "b"}}
     )
     assert msg.target == TargetRequest(sources=["a"], target="b")
+
+
+def test_count_client_message_parses():
+    msg = ClientMessage.model_validate(
+        {"type": "COUNT", "room": "r1", "count": {"stat": "GOLD", "card_ids": ["a"]}}
+    )
+    assert msg.count == CountRequest(stat=CountedStat.GOLD, card_ids=["a"])
+
+
+@pytest.mark.parametrize(
+    "card_ids,valid",
+    [([], False), (["a"] * MAX_COUNTED_CARDS, True), (["a"] * (MAX_COUNTED_CARDS + 1), False)],
+)
+def test_count_request_bounds(card_ids, valid):
+    request = {"stat": "FORCE", "card_ids": card_ids}
+    if valid:
+        CountRequest.model_validate(request)
+    else:
+        with pytest.raises(ValidationError):
+            CountRequest.model_validate(request)
 
 
 @pytest.mark.parametrize(
@@ -85,8 +108,8 @@ def test_server_error_carries_a_debug_flag():
     assert payload["debug"] is True
 
 
-def test_server_log_serializes():
-    assert ServerLog(room="r1", parts=[{"text": "Ada joined"}]).model_dump() == {
+def test_server_log_serializes_without_rows_when_it_has_none():
+    assert ServerLog(room="r1", parts=[{"text": "Ada joined"}]).model_dump(exclude_none=True) == {
         "type": "LOG",
         "room": "r1",
         "parts": [{"text": "Ada joined"}],

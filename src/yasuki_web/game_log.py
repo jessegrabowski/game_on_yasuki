@@ -5,6 +5,9 @@ from yasuki_core.engine.intents import (
     IntentOp,
 )
 from yasuki_core.engine.redaction import card_identity_public
+from yasuki_core.game_pieces.cards import L5RCard
+from yasuki_web.counting import Count, CountRow
+from yasuki_web.schemas import CountedStat
 
 _FLAG_VERB = {
     IntentOp.BOW: "bowed",
@@ -52,6 +55,49 @@ def describe_target(state: TableState, actor: str, sources: list[str], target: s
         {"text": " with "},
         *_card_segments(state, tuple(sources)),
     ]
+
+
+_COUNTED_WORD = {CountedStat.FORCE: "Force", CountedStat.GOLD: "Gold"}
+
+
+def describe_count(state: TableState, actor: str, count: Count) -> tuple[list[dict], list[dict]]:
+    """The log entry for ``actor`` counting a printed stat over a selection.
+
+    Returns
+    -------
+    parts : list of dict
+        The headline, noting how many face-down cards were left out.
+    rows : list of dict
+        The tree under it, one row per seat holding its total, then each unit or card beneath it,
+        then each card a row is made of. A row carries ``depth``, its label ``parts``, its
+        ``value`` and whether that value ``counts``.
+    """
+    stat_word = _COUNTED_WORD[count.stat]
+    headline = f"{actor} counts printed {stat_word}"
+    if not count.tallies:
+        headline += ": nothing to count"
+    if count.face_down:
+        noun = "card" if count.face_down == 1 else "cards"
+        headline += f" ({count.face_down} face-down {noun} left out)"
+    rows = []
+    for tally in count.tallies:
+        seat = {"text": state.seats[tally.seat].name}
+        rows.append({"depth": 0, "parts": [seat], "value": tally.total, "counts": True})
+        for row in tally.rows:
+            rows.extend(_count_rows(state, row, stat_word, depth=1))
+    return [{"text": headline}], rows
+
+
+def _count_rows(
+    state: TableState, row: CountRow, stat_word: str, depth: int, parent: L5RCard | None = None
+) -> list[dict]:
+    # A card's own share of the row it heads is labeled by the stat, so a long title is not
+    # printed twice.
+    label = {"text": stat_word} if row.card is parent else _card_segment(state, row.card.id)
+    rows = [{"depth": depth, "parts": [label], "value": row.value, "counts": row.counts}]
+    for part in row.breakdown:
+        rows.extend(_count_rows(state, part, stat_word, depth + 1, parent=row.card))
+    return rows
 
 
 def _side_word(state: TableState, card_id: str) -> str:

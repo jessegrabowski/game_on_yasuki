@@ -1,5 +1,7 @@
-from pydantic import BaseModel, Field
+from enum import StrEnum
 from typing import Annotated, Literal
+
+from pydantic import BaseModel, Field
 
 from numpy.random import Generator
 
@@ -12,6 +14,8 @@ SEED_SPACE = 2**31
 
 # The most cards one targeting may point at a card, which is also the most arrows a client draws.
 MAX_TARGET_SOURCES = 32
+# The most cards one count may cover, well above both armies at a battle.
+MAX_COUNTED_CARDS = 200
 
 
 class JoinRequest(BaseModel):
@@ -51,6 +55,20 @@ class TargetRequest(BaseModel):
         min_length=1, max_length=MAX_TARGET_SOURCES
     )
     target: str = Field(max_length=64)
+
+
+class CountedStat(StrEnum):
+    FORCE = "FORCE"
+    GOLD = "GOLD"
+
+
+class CountRequest(BaseModel):
+    """Count a printed stat over the selected battlefield cards."""
+
+    stat: CountedStat
+    card_ids: list[Annotated[str, Field(max_length=64)]] = Field(
+        min_length=1, max_length=MAX_COUNTED_CARDS
+    )
 
 
 class CardMove(BaseModel):
@@ -152,6 +170,7 @@ class ClientMessage(BaseModel):
         "TAKE_FAVOR",
         "MODERATE",
         "TARGET",
+        "COUNT",
         "PING",
     ]
     room: str = Field(max_length=64)
@@ -162,6 +181,7 @@ class ClientMessage(BaseModel):
     ready: ReadyRequest | None = None
     moderate: ModerateRequest | None = None
     target: TargetRequest | None = None
+    count: CountRequest | None = None
     since_seq: int | None = None
 
 
@@ -253,6 +273,9 @@ class ServerLog(BaseModel):
     room: str
     # Ordered segments: {"text": str} for prose, {"card_id": str, "name": str} for a card link.
     parts: list[dict]
+    # A tree drawn under the line, as {"depth": int, "parts": [...], "value": int, "counts": bool}
+    # rows in reading order. Only a count carries one.
+    rows: list[dict] | None = None
 
 
 class ServerDeckContents(BaseModel):

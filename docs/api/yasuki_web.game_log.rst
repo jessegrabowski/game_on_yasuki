@@ -7,6 +7,7 @@ yasuki_web.game_log
 
 .. autosummary::
 
+    describe_count
     describe_intent
     describe_target
 

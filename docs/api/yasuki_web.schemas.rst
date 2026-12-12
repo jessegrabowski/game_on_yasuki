@@ -11,6 +11,8 @@ yasuki_web.schemas
     ChatPart
     ChatRequest
     ClientMessage
+    CountRequest
+    CountedStat
     IntentEnvelope
     JoinRequest
     LoadDeckRequest
