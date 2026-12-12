@@ -1,6 +1,6 @@
 import pytest
 
-from yasuki_core.database import get_creates_for_cards
+from yasuki_core.database import get_card_by_id, get_creates_for_cards
 from yasuki_core.decklist import parse_deck_yaml
 
 from yasuki_core.paths import DYNASTY_BACK, FATE_BACK
@@ -394,6 +394,13 @@ def test_get_creates_for_cards_offers_only_spawnable_cards():
 
 
 @pytest.mark.db
+def test_a_card_record_carries_the_counters_it_grants():
+    record = get_card_by_id("courts_of_otosan_uchi")
+    assert "wealth" in record["grants"]
+    assert "wealth" in build_print(record).grants
+
+
+@pytest.mark.db
 def test_art_swap_carries_the_donor_print_and_both_frames():
     # Building the swap classifies both prints' eras, which reads set release dates from the
     # database.
@@ -455,6 +462,12 @@ def test_a_print_without_art_yields_no_front_image():
     }
     r = resolve_decklist(parse_deck_yaml("name: T\nFate:\n  - No Art"), [record], PlayerId.P1)
     assert r.fate[0].image_front is None
+
+
+def test_a_print_carries_the_record_grants():
+    record = {"card_id": "market", "name": "Market", "types": ["Holding"], "grants": ["wealth"]}
+    assert build_print(record).grants == ("wealth",)
+    assert build_print({**record, "grants": None}).grants == ()
 
 
 def test_unknown_name_is_reported_and_not_built():

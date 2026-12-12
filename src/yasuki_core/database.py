@@ -187,6 +187,9 @@ _CARD_COLUMNS = """
         (SELECT array_agg(keyword ORDER BY keyword) FROM card_keywords k
             WHERE k.card_id = c.card_id AND k.printed)
             AS keywords,
+        (SELECT array_agg(counter_key ORDER BY counter_key) FROM card_grants_counter g
+            WHERE g.creator_card_id = c.card_id)
+            AS grants,
         c.rules_text AS text,
         c.story,
         c.gold_cost, c.focus, c.force, c.chi,

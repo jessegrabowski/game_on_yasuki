@@ -45,6 +45,8 @@ class CardPrint:
     traits: tuple[str, ...] = ()
     card_type: str | None = None
     creates: tuple[str, ...] = ()
+    # The counter keys the card puts on cards in play, as ``card_grants_counter`` records them.
+    grants: tuple[str, ...] = ()
     text: str = ""
     is_unique: bool = False
     image_front: Path | None = None
@@ -57,7 +59,7 @@ class CardPrint:
     art_swap: dict | None = field(default=None, compare=False)
 
     def __post_init__(self):
-        for name in ("clans", "keywords", "traits", "creates"):
+        for name in ("clans", "keywords", "traits", "creates", "grants"):
             value = getattr(self, name)
             if not isinstance(value, tuple):
                 object.__setattr__(self, name, tuple(value))

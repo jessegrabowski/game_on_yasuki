@@ -350,6 +350,7 @@ def _build_print(
         keywords=tuple(record.get("keywords") or ()),
         card_type=card_type,
         creates=creates,
+        grants=tuple(record.get("grants") or ()),
         text=record.get("text") or "",
         is_unique=bool(record.get("is_unique")),
         image_front=Path(image_path) if image_path else None,

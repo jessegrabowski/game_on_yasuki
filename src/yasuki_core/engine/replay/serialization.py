@@ -120,6 +120,7 @@ _BASE_PRINT_FIELDS = (
     "traits",
     "card_type",
     "creates",
+    "grants",
     "text",
     "is_unique",
     "image_front",
