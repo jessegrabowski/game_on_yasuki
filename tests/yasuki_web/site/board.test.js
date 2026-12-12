@@ -3707,7 +3707,7 @@ describe('initBoardInteractions -- wealth tokens', () => {
     assert.equal(root.classList.contains('targeting'), false);
   });
 
-  it('offers Add Wealth token only on an own face-up card that grants Wealth', () => {
+  it('offers Add Wealth token only on a face-up card the viewer controls that grants Wealth', () => {
     for (const el of [
       market({ owner: 'P2' }),
       market({ faceUp: false }),
@@ -3761,6 +3761,14 @@ describe('initBoardInteractions -- wealth tokens', () => {
     assert.deepEqual(sent, [adjustCounterIntent('c1', 'wealth', -1)]);
   });
 
+  it("takes a Wealth token off any card holding one, the opponent's included", () => {
+    root._emit('contextmenu', rightClick({ card: fakeCard('kisada', { owner: 'P2', wealth: 2 }) }));
+    clickMenuItem(root, 'Remove Wealth token');
+    assert.deepEqual(sent, [adjustCounterIntent('kisada', 'wealth', -1)]);
+    root._emit('contextmenu', rightClick({ card: fakeCard('bare', { owner: 'P1' }) }));
+    assert.ok(!menuLabels(root).includes('Remove Wealth token'));
+  });
+
   describe('Hototogitsu', () => {
     const ALL_HOLDINGS = 'Add a Wealth token to all Holdings you control';
     const province = { dataset: { zone: 'province', owner: 'P1', idx: '0' } };
@@ -3804,13 +3812,5 @@ describe('initBoardInteractions -- wealth tokens', () => {
       root._emit('contextmenu', rightClick({ zone: province.dataset, card: hototogitsu() }));
       assert.ok(menuLabels(root).includes('Add Wealth token'), 'the single-card pick stays alongside');
     });
-  });
-
-  it("takes a Wealth token off any card holding one, the opponent's included", () => {
-    root._emit('contextmenu', rightClick({ card: fakeCard('kisada', { owner: 'P2', wealth: 2 }) }));
-    clickMenuItem(root, 'Remove Wealth token');
-    assert.deepEqual(sent, [adjustCounterIntent('kisada', 'wealth', -1)]);
-    root._emit('contextmenu', rightClick({ card: fakeCard('bare', { owner: 'P1' }) }));
-    assert.ok(!menuLabels(root).includes('Remove Wealth token'));
   });
 });
