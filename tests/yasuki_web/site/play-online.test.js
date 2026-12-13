@@ -35,8 +35,20 @@ class FakeWebSocket {
   }
 }
 
+class FakeResizeObserver {
+  static instances = [];
+  constructor(callback) {
+    this.callback = callback;
+    FakeResizeObserver.instances.push(this);
+  }
+  observe(target) {
+    this.target = target;
+  }
+}
+
 globalThis.fetch = mock.fn();
 globalThis.WebSocket = FakeWebSocket;
+globalThis.ResizeObserver = FakeResizeObserver;
 globalThis.location = { protocol: 'http:', host: 'testserver' };
 globalThis.innerHeight = 1200;
 
@@ -74,6 +86,7 @@ beforeEach(() => {
   fetch.mock.resetCalls();
   fetch.mock.restore();
   FakeWebSocket.instances = [];
+  FakeResizeObserver.instances = [];
 });
 
 describe('rooms-api', () => {
@@ -1028,6 +1041,24 @@ describe('init (room client wiring)', () => {
     document.getElementById('railSplitter')._emit('pointerdown', { pointerId: 1 });
     document.getElementById('railSplitter')._emit('pointermove', { clientY: 150 });
     assert.match(rail.style.gridTemplateRows, /^120px/);
+  });
+
+  it('re-renders the board when the battlefield changes size', async () => {
+    const ws = await joinedRoom();
+    ws.deliver({
+      type: 'SNAPSHOT',
+      room: 'r1',
+      snapshot: {
+        seats: {},
+        battlefield: [{ id: 'c1', name: 'X', img: 'a.jpg', x: 1, y: 2, face_up: true }],
+      },
+    });
+    const battlefield = document.getElementById('battlefield');
+    battlefield.replaceChildren();
+
+    const observer = FakeResizeObserver.instances.find((o) => o.target === battlefield);
+    observer.callback([]);
+    assert.equal(battlefield.children.length, 1);
   });
 
   it('folds the rail, keeps its width through drags while folded, and unfolds it', async () => {
