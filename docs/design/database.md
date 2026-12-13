@@ -109,6 +109,14 @@ its current text **or** in any printing's `print_text`, so an old reprint's phra
 even after the card's current wording drops it. `text:` is unchanged by this. Leave it as the card's
 current wording. `print_text` is a pure additive override.
 
+Each `prints` row also carries what its own entry states: `title`, `printed_text` (the entry's
+`text:`), the nine stat columns, `is_unique`, `story` and `notes`. A stat with no integer value is
+NULL and kept under `<col>_raw` in `prints.extra`, as on `cards`. The entry's `clans`, `types`,
+`decks` and `keywords` fill `print_clans`, `print_types`, `print_decks` and `print_keywords`, and its
+`legality` list fills `print_legalities`. These are copied from the entry alone, with no MRP fold and
+no errata, so two printings of a card can disagree. No reader uses them yet: every read path still
+serves the `cards` row.
+
 ### Issue an Errata (a Revision)
 
 Errata are a **revision time-axis, orthogonal to printings**, so a card can have many printings
