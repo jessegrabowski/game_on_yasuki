@@ -242,6 +242,32 @@ CREATE TABLE print_legalities (
   PRIMARY KEY (print_id, format_name)
 );
 
+-- What each printing's own entry lists, parallel to the card-keyed tables above. print_keywords
+-- holds the keywords the entry lists and none inherited from an ability.
+CREATE TABLE print_clans (
+  print_id INTEGER NOT NULL REFERENCES prints(print_id) ON DELETE CASCADE,
+  clan     TEXT NOT NULL,
+  PRIMARY KEY (print_id, clan)
+);
+
+CREATE TABLE print_types (
+  print_id INTEGER NOT NULL REFERENCES prints(print_id) ON DELETE CASCADE,
+  type     card_type NOT NULL,
+  PRIMARY KEY (print_id, type)
+);
+
+CREATE TABLE print_decks (
+  print_id INTEGER NOT NULL REFERENCES prints(print_id) ON DELETE CASCADE,
+  deck     deck_type NOT NULL,
+  PRIMARY KEY (print_id, deck)
+);
+
+CREATE TABLE print_keywords (
+  print_id INTEGER NOT NULL REFERENCES prints(print_id) ON DELETE CASCADE,
+  keyword  TEXT NOT NULL REFERENCES keywords(keyword) ON DELETE CASCADE,
+  PRIMARY KEY (print_id, keyword)
+);
+
 -- Every image a printing carries, in source order. `role` is front / back / alt; `sha256` is the
 -- image's content hash; `path` is its sets/<set_slug>/<file> location.
 CREATE TABLE print_images (

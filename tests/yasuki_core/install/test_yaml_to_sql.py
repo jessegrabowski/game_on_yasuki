@@ -286,6 +286,38 @@ def test_stage_cards_keeps_each_printings_own_text_and_stats(tmp_path):
     assert staged.cards["iron_mine"][_RULES_TEXT_COL] == "new wording"
 
 
+def test_stage_cards_links_keywords_to_each_print(tmp_path):
+    staged = _stage_two_printings(
+        tmp_path,
+        older={"title": "Iron Mine", "keywords": ["Mine"], "clans": ["Crab"], "types": ["Holding"]},
+        newer={"title": "Iron Mine", "keywords": ["Mine", "Iron"], "decks": ["Dynasty"]},
+    )
+
+    assert staged.print_keyword_links == {
+        ("iron_mine", "old_set", "Mine"),
+        ("iron_mine", "new_set", "Mine"),
+        ("iron_mine", "new_set", "Iron"),
+    }
+    assert staged.print_clan_links == {("iron_mine", "old_set", "Crab")}
+    assert staged.print_type_links == {("iron_mine", "old_set", "Holding")}
+    assert staged.print_deck_links == {("iron_mine", "new_set", "Dynasty")}
+    assert staged.keyword_links == {("iron_mine", "Mine"), ("iron_mine", "Iron")}
+
+
+def test_stage_cards_stages_print_legalities(tmp_path):
+    staged = _stage_two_printings(
+        tmp_path,
+        older={"title": "Iron Mine", "legality": ["Legacy"]},
+        newer={"title": "Iron Mine", "legality": ["Legacy", "Shattered Empire"]},
+    )
+
+    assert staged.print_legality_links == {
+        ("iron_mine", "old_set", "Legacy"),
+        ("iron_mine", "new_set", "Legacy"),
+        ("iron_mine", "new_set", "Shattered Empire"),
+    }
+
+
 def test_creates_edges_with_known_endpoints_pass():
     cards = {"akodo_kage": None, "token_plus1f": None}
     _validate_creates(cards, {("akodo_kage", "token_plus1f")})

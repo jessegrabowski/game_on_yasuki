@@ -560,6 +560,11 @@ class StagedCards:
     formats: set[str] = field(default_factory=set)
     legality_links: set[tuple[str, str]] = field(default_factory=set)
     print_rows: list[PrintRow] = field(default_factory=list)
+    print_clan_links: set[tuple[str, str, str]] = field(default_factory=set)
+    print_type_links: set[tuple[str, str, str]] = field(default_factory=set)
+    print_deck_links: set[tuple[str, str, str]] = field(default_factory=set)
+    print_keyword_links: set[tuple[str, str, str]] = field(default_factory=set)
+    print_legality_links: set[tuple[str, str, str]] = field(default_factory=set)
     number_map: dict[tuple[str, str], list[tuple[str | None, int]]] = field(default_factory=dict)
     revision_rows: list[RevisionRow] = field(default_factory=list)
     ability_table: list[AbilityRow] = field(default_factory=list)
@@ -645,6 +650,7 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow]) -> StagedCards:
             staged.number_map[(card_id, printing_id)] = parse_collector_numbers(
                 entry.get("collector_number")
             )
+            _stage_print_links(staged, entry, card_id, printing_id)
 
     for card_id, dated_entries in printings.items():
         entry = most_recent_printing(dated_entries)
@@ -707,6 +713,21 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow]) -> StagedCards:
             staged.inherited_links.add((card_id, kw))
 
     return staged
+
+
+def _stage_print_links(
+    staged: StagedCards, entry: CardEntry, card_id: str, printing_id: str
+) -> None:
+    """Stage what one entry lists for its own printing, keyed ``(card_id, printing_id, value)``."""
+    staged.print_clan_links.update((card_id, printing_id, c) for c in entry.get("clans", []))
+    staged.print_type_links.update((card_id, printing_id, t) for t in entry.get("types", []))
+    staged.print_deck_links.update((card_id, printing_id, d) for d in entry.get("decks", []))
+    staged.print_legality_links.update(
+        (card_id, printing_id, fmt) for fmt in entry.get("legality", [])
+    )
+    for kw in entry.get("keywords", []):
+        staged.keywords.add(kw)
+        staged.print_keyword_links.add((card_id, printing_id, kw))
 
 
 def write_cards(staged: StagedCards, cur: psycopg.Cursor) -> None:
@@ -865,6 +886,18 @@ def _insert_all(cur, staged: StagedCards) -> None:
             "INSERT INTO print_numbers (print_id, subset, number_int, position) "
             "VALUES (%s, %s, %s, %s)",
             number_rows,
+        )
+
+    for table, column, links in (
+        ("print_clans", "clan", staged.print_clan_links),
+        ("print_types", "type", staged.print_type_links),
+        ("print_decks", "deck", staged.print_deck_links),
+        ("print_keywords", "keyword", staged.print_keyword_links),
+        ("print_legalities", "format_name", staged.print_legality_links),
+    ):
+        cur.executemany(
+            f"INSERT INTO {table} (print_id, {column}) VALUES (%s, %s) ON CONFLICT DO NOTHING",
+            [(print_ids[card_id, printing_id], value) for card_id, printing_id, value in links],
         )
 
     # Sets are already loaded, so each format's arc and chronological legal_from can be resolved
