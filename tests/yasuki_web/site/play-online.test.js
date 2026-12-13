@@ -1119,27 +1119,68 @@ describe('init (room client wiring)', () => {
       globalThis.localStorage = originalStorage;
     });
 
-    it('resizes cards and previews from the sliders and remembers them', async () => {
+    it('resizes cards, previews and the Force counter from the sliders and remembers them', async () => {
       globalThis.localStorage = fakeStorage();
       await joinedRoom();
       const cardSize = document.getElementById('cardSizeInput');
       const previewSize = document.getElementById('previewSizeInput');
+      const forceCounterSize = document.getElementById('forceCounterSizeInput');
 
       cardSize.value = '100';
       cardSize._emit('input', {});
       previewSize.value = '520';
       previewSize._emit('input', {});
+      forceCounterSize.value = '30';
+      forceCounterSize._emit('input', {});
 
       const stage = document.getElementById('boardStage');
       assert.equal(stage.style.getPropertyValue('--card-w'), '100px');
       assert.equal(stage.style.getPropertyValue('--card-h'), '142px');
       assert.equal(document.getElementById('roomView').style.getPropertyValue('--preview-w'), '520px');
+      const counter = document.getElementById('forceCounter');
+      assert.equal(counter.style.getPropertyValue('--force-counter-size'), '30px');
       assert.deepEqual(JSON.parse(globalThis.localStorage.getItem('yasuki.play-settings.v1')), {
         cardWidth: 100,
         previewWidth: 520,
+        forceCounterSize: 30,
         startRailCollapsed: false,
         muteChatToasts: false,
+        opponentsAdjustForce: true,
       });
+    });
+
+    it("closes the viewer's Force counter while the setting says so, asking once per mismatch", async () => {
+      globalThis.localStorage = fakeStorage();
+      const ws = await joinedRoom();
+      const seated = (open) =>
+        ws.deliver({
+          type: 'SNAPSHOT',
+          room: 'r1',
+          snapshot: {
+            your_seat: 'P1',
+            seats: {
+              P1: { name: 'Ada', force_counter_open: open },
+              P2: { name: 'Kenji', force_counter_open: true },
+            },
+          },
+        });
+      const requests = () =>
+        ws.sent
+          .map((m) => m.intent?.op)
+          .filter((op) => op === 'OPEN_FORCE_COUNTER' || op === 'CLOSE_FORCE_COUNTER');
+
+      seated(true);
+      assert.deepEqual(requests(), []);
+
+      const allow = document.getElementById('opponentsAdjustForceInput');
+      allow.checked = false;
+      allow._emit('change', {});
+      seated(true);
+      assert.deepEqual(requests(), ['CLOSE_FORCE_COUNTER']);
+
+      seated(false);
+      seated(true);
+      assert.deepEqual(requests(), ['CLOSE_FORCE_COUNTER', 'CLOSE_FORCE_COUNTER']);
     });
 
     it('labels each slider end with its pixel range', async () => {

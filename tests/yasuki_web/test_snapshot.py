@@ -326,6 +326,7 @@ def test_deck_reports_count_only_when_face_down():
 def test_seats_are_public():
     table = TableState.empty_two_seat("Ada", "Kenji")
     table.seats[P1].honor = 14
+    table.seats[P1].force_counter = 9
     table.seats[P2].ready = True
 
     seats = _serialized(table, P2)["seats"]
@@ -333,6 +334,8 @@ def test_seats_are_public():
     assert seats["P1"] == {
         "name": "Ada",
         "honor": 14,
+        "force_counter": 9,
+        "force_counter_open": True,
         "ready": False,
         "connected": False,
         "avatar": None,
@@ -340,6 +343,13 @@ def test_seats_are_public():
         "wants_new_game": False,
     }
     assert seats["P2"]["ready"] is True
+
+
+def test_whether_the_force_counters_show_reaches_every_viewer():
+    table = TableState.empty_two_seat("Ada", "Kenji")
+    table.force_counter_shown = True
+
+    assert all(_serialized(table, viewer)["force_counter_shown"] for viewer in (P1, P2, None))
 
 
 def test_seat_avatar_is_public():

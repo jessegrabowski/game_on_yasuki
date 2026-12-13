@@ -3,6 +3,8 @@ const KEY = 'yasuki.play-settings.v1';
 // The ranges the settings sliders offer, in pixels of card and preview width.
 export const CARD_WIDTH = { min: 60, max: 130, initial: 81 };
 export const PREVIEW_WIDTH = { min: 240, max: 640, initial: 400 };
+// The Force counter's numeral size, in pixels.
+export const FORCE_COUNTER_SIZE = { min: 12, max: 40, initial: 17 };
 // The cap .card-view in play.css puts on a preview's width, as a share of the window height (its
 // 60dvh), so that the taller card it draws stays on screen.
 const PREVIEW_HEIGHT_SHARE = 0.6;
@@ -41,8 +43,10 @@ export function parsePlaySettings(raw) {
   return {
     cardWidth: within(stored?.cardWidth, CARD_WIDTH),
     previewWidth: within(stored?.previewWidth, PREVIEW_WIDTH),
+    forceCounterSize: within(stored?.forceCounterSize, FORCE_COUNTER_SIZE),
     startRailCollapsed: stored?.startRailCollapsed === true,
     muteChatToasts: stored?.muteChatToasts === true,
+    opponentsAdjustForce: stored?.opponentsAdjustForce !== false,
   };
 }
 

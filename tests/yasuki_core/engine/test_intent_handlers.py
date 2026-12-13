@@ -50,6 +50,10 @@ from yasuki_core.engine.intents import (
     DiscardProvince,
     CreateProvince,
     SetHonor,
+    SetForceCounter,
+    ShowForceCounter,
+    HideForceCounter,
+    CloseForceCounter,
     SpawnCard,
     RemoveCard,
     flip_coin,
@@ -1272,6 +1276,42 @@ def test_set_honor_no_op_when_unchanged():
 
     assert events == []
     assert table.seq == 0
+
+
+def test_force_counter_steps_the_named_seat_and_floors_at_zero():
+    table = TableState.empty_two_seat()
+
+    apply_intent(table, PlayerId.P2, SetForceCounter(PlayerId.P2, value=3))
+    apply_intent(table, PlayerId.P2, SetForceCounter(PlayerId.P2, delta=-5))
+
+    assert table.seats[PlayerId.P2].force_counter == 0
+    assert table.seats[PlayerId.P1].force_counter == 0
+    assert apply_intent(table, PlayerId.P2, SetForceCounter(PlayerId.P2, delta=-1)) == []
+
+
+def test_a_seat_adjusts_the_other_seats_force_counter_only_while_it_is_open():
+    table = TableState.empty_two_seat()
+
+    apply_intent(table, PlayerId.P1, SetForceCounter(PlayerId.P2, delta=4))
+    assert table.seats[PlayerId.P2].force_counter == 4
+
+    apply_intent(table, PlayerId.P2, CloseForceCounter())
+    assert apply_intent(table, PlayerId.P1, SetForceCounter(PlayerId.P2, delta=1)) == []
+    apply_intent(table, PlayerId.P2, SetForceCounter(PlayerId.P2, delta=1))
+
+    assert table.seats[PlayerId.P2].force_counter == 5
+    assert apply_intent(table, PlayerId.P2, CloseForceCounter()) == []
+
+
+def test_showing_and_hiding_the_force_counters_is_shared_and_idempotent():
+    table = TableState.empty_two_seat()
+
+    apply_intent(table, PlayerId.P1, ShowForceCounter())
+    assert table.force_counter_shown
+    assert apply_intent(table, PlayerId.P2, ShowForceCounter()) == []
+
+    apply_intent(table, PlayerId.P2, HideForceCounter())
+    assert not table.force_counter_shown
 
 
 def test_set_honor_only_affects_acting_seat():

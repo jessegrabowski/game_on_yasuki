@@ -14,6 +14,7 @@ from yasuki_web.schemas import (
     intent_from_envelope,
     MAX_COUNTED_CARDS,
     MAX_TARGET_SOURCES,
+    WIRE_INT_LIMIT,
     ServerChat,
     ServerDeckContents,
     ServerError,
@@ -94,6 +95,24 @@ def test_chat_text_length_bounds(length, valid):
     else:
         with pytest.raises(ValidationError):
             ChatRequest(text="N" * length)
+
+
+@pytest.mark.parametrize(
+    "field,number,valid",
+    [
+        ("value", WIRE_INT_LIMIT, True),
+        ("value", WIRE_INT_LIMIT + 1, False),
+        ("delta", -WIRE_INT_LIMIT, True),
+        ("delta", -WIRE_INT_LIMIT - 1, False),
+    ],
+)
+def test_intent_integer_bounds(field, number, valid):
+    envelope = {"op": "SET_HONOR", field: number}
+    if valid:
+        assert getattr(IntentEnvelope.model_validate(envelope), field) == number
+    else:
+        with pytest.raises(ValidationError):
+            IntentEnvelope.model_validate(envelope)
 
 
 def test_server_chat_serializes_sender_as_from_and_sends_a_line_without_links_without_them():
@@ -224,7 +243,7 @@ def test_adjust_counter_envelope_names_the_counter_by_key():
     assert intent_from_envelope(env, default_rng(0)) == AdjustCounter("c1", WEALTH, 1)
 
 
-@pytest.mark.parametrize("delta", [None, 0, 2, -2, 10**10])
+@pytest.mark.parametrize("delta", [None, 0, 2, -2])
 def test_adjust_counter_envelope_rejects_anything_but_one_token(delta):
     env = IntentEnvelope(op=IntentOp.ADJUST_COUNTER, card_id="c1", name="wealth", delta=delta)
     with pytest.raises(ValueError):

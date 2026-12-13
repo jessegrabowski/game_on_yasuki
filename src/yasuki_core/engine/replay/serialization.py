@@ -42,6 +42,11 @@ from yasuki_core.engine.intents import (
     DiscardProvince,
     CreateProvince,
     SetHonor,
+    SetForceCounter,
+    ShowForceCounter,
+    HideForceCounter,
+    OpenForceCounter,
+    CloseForceCounter,
     SetNote,
     AdjustCounter,
     GiveControl,
@@ -384,6 +389,8 @@ def encode_seat(info: SeatInfo) -> dict:
         "name": info.name,
         "honor": info.honor,
         "lost_honor_from_elsewhere": info.lost_honor_from_elsewhere,
+        "force_counter": info.force_counter,
+        "force_counter_open": info.force_counter_open,
         "ready": info.ready,
         "connected": info.connected,
     }
@@ -467,8 +474,19 @@ def encode_intent(intent: Intent) -> dict:
             payload["zone"] = encode_zone_key(intent.zone)
         case IntentOp.CREATE_PROVINCE:
             pass
+        case IntentOp.SET_FORCE_COUNTER:
+            payload["seat"] = intent.seat.name
+            payload["delta"] = intent.delta
+            payload["value"] = intent.value
         case IntentOp.SET_HONOR:
             payload |= {"delta": intent.delta, "value": intent.value}
+        case (
+            IntentOp.SHOW_FORCE_COUNTER
+            | IntentOp.HIDE_FORCE_COUNTER
+            | IntentOp.OPEN_FORCE_COUNTER
+            | IntentOp.CLOSE_FORCE_COUNTER
+        ):
+            pass
         case IntentOp.SPAWN_CARD:
             payload |= {
                 "card_id": intent.card_id,
@@ -572,6 +590,18 @@ def decode_intent(payload: dict) -> Intent:
             return CreateProvince()
         case IntentOp.SET_HONOR:
             return SetHonor(delta=payload["delta"], value=payload["value"])
+        case IntentOp.SET_FORCE_COUNTER:
+            return SetForceCounter(
+                PlayerId[payload["seat"]], delta=payload["delta"], value=payload["value"]
+            )
+        case IntentOp.SHOW_FORCE_COUNTER:
+            return ShowForceCounter()
+        case IntentOp.HIDE_FORCE_COUNTER:
+            return HideForceCounter()
+        case IntentOp.OPEN_FORCE_COUNTER:
+            return OpenForceCounter()
+        case IntentOp.CLOSE_FORCE_COUNTER:
+            return CloseForceCounter()
         case IntentOp.SPAWN_CARD:
             encoded_print = payload.get("printed")
             encoded_zone = payload.get("zone")

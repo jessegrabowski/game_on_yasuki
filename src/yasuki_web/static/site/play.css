@@ -1069,6 +1069,51 @@
   min-height: 0;
 }
 
+/* Both seats' Force counters on the table's right edge, centered on the midline: the opponent's
+   half above it and the viewer's below. Above the battlefield's cards, below a dragged one. */
+.force-counter {
+  position: absolute;
+  right: 0.6rem;
+  top: 50%;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(-50%);
+  border: 1px solid var(--r-line);
+  border-radius: 6px;
+  background: var(--r-panel);
+  box-shadow: 0 2px 8px rgba(60, 48, 28, 0.12);
+  font: 600 var(--force-counter-size, 17px) / 1 "EB Garamond", serif;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.force-counter[hidden] {
+  display: none;
+}
+
+.force-counter-seat {
+  display: grid;
+  place-items: center;
+  min-width: 2.3em;
+  padding: 0.33em 0.48em;
+  color: var(--r-ink-dim);
+}
+
+.force-counter-seat.self {
+  border-top: 1px solid var(--r-gold-soft);
+  color: var(--r-gold);
+}
+
+.force-counter-seat.is-editable {
+  cursor: pointer;
+}
+
+.force-counter-seat.is-editable:hover {
+  background: var(--r-gold);
+  color: #fff;
+}
+
 /* A seat's decks (left), pre-game cards, provinces (center), and discards/fate deck (right), laid
    across one edge of the battlefield. Gaps pass pointer events through to the cards beneath. */
 .tableau {

@@ -42,6 +42,11 @@ class IntentOp(str, Enum):
     DISCARD_PROVINCE = "DISCARD_PROVINCE"
     CREATE_PROVINCE = "CREATE_PROVINCE"
     SET_HONOR = "SET_HONOR"
+    SET_FORCE_COUNTER = "SET_FORCE_COUNTER"
+    SHOW_FORCE_COUNTER = "SHOW_FORCE_COUNTER"
+    HIDE_FORCE_COUNTER = "HIDE_FORCE_COUNTER"
+    OPEN_FORCE_COUNTER = "OPEN_FORCE_COUNTER"
+    CLOSE_FORCE_COUNTER = "CLOSE_FORCE_COUNTER"
     SET_NOTE = "SET_NOTE"
     ADJUST_COUNTER = "ADJUST_COUNTER"
     GIVE_CONTROL = "GIVE_CONTROL"
@@ -337,6 +342,53 @@ class SetHonor:
 
 
 @dataclass(frozen=True, slots=True)
+class SetForceCounter:
+    """Adjust ``seat``'s Force counter, a tally a player keeps of their army's Force, by a relative
+    ``delta`` or to an absolute ``value``. The counter never goes below zero. A seat adjusts the
+    other seat's counter only while that seat keeps it open.
+
+    Exactly one of ``delta`` or ``value`` must be given.
+    """
+
+    seat: PlayerId
+    delta: int | None = None
+    value: int | None = None
+    op: ClassVar[IntentOp] = IntentOp.SET_FORCE_COUNTER
+
+    def __post_init__(self):
+        if (self.delta is None) == (self.value is None):
+            raise ValueError("SetForceCounter requires exactly one of delta or value")
+
+
+@dataclass(frozen=True, slots=True)
+class ShowForceCounter:
+    """Show both seats' Force counters on the table, to both seats."""
+
+    op: ClassVar[IntentOp] = IntentOp.SHOW_FORCE_COUNTER
+
+
+@dataclass(frozen=True, slots=True)
+class HideForceCounter:
+    """Hide both seats' Force counters from the table, for both seats."""
+
+    op: ClassVar[IntentOp] = IntentOp.HIDE_FORCE_COUNTER
+
+
+@dataclass(frozen=True, slots=True)
+class OpenForceCounter:
+    """Let the other seat adjust the acting seat's Force counter."""
+
+    op: ClassVar[IntentOp] = IntentOp.OPEN_FORCE_COUNTER
+
+
+@dataclass(frozen=True, slots=True)
+class CloseForceCounter:
+    """Keep the acting seat's Force counter to the acting seat alone."""
+
+    op: ClassVar[IntentOp] = IntentOp.CLOSE_FORCE_COUNTER
+
+
+@dataclass(frozen=True, slots=True)
 class SpawnCard:
     """Put a new public, face-up token on the shared battlefield, copied from a source card.
 
@@ -476,6 +528,11 @@ Intent = (
     | DiscardProvince
     | CreateProvince
     | SetHonor
+    | SetForceCounter
+    | ShowForceCounter
+    | HideForceCounter
+    | OpenForceCounter
+    | CloseForceCounter
     | SpawnCard
     | RemoveCard
     | Attach

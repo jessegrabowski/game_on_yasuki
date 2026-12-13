@@ -160,11 +160,14 @@ def serialize_snapshot(
     return {
         "seq": snapshot.seq,
         "your_seat": snapshot.viewer.name if snapshot.viewer is not None else None,
+        "force_counter_shown": snapshot.force_counter_shown,
         "dealt": room.dealt,
         "seats": {
             seat.name: {
                 "name": view.name,
                 "honor": view.honor,
+                "force_counter": view.force_counter,
+                "force_counter_open": view.force_counter_open,
                 "ready": view.ready,
                 "connected": view.connected,
                 "avatar": view.avatar,

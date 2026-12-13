@@ -11,6 +11,7 @@ yasuki_core.engine.intents
     Attach
     Bow
     CardFlagIntent
+    CloseForceCounter
     CreateProvince
     DestroyProvince
     Detach
@@ -24,9 +25,11 @@ yasuki_core.engine.intents
     FlipDeckTop
     FlipFace
     GiveControl
+    HideForceCounter
     IntentOp
     MoveCard
     MoveDeckTop
+    OpenForceCounter
     Peek
     Raise
     Rehonor
@@ -37,9 +40,11 @@ yasuki_core.engine.intents
     SearchDeck
     SetCardPos
     SetCardPositions
+    SetForceCounter
     SetHonor
     SetNote
     Show
+    ShowForceCounter
     Shuffle
     SpawnCard
     Unbow

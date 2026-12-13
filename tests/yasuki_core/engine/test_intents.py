@@ -25,6 +25,11 @@ from yasuki_core.engine.intents import (
     DiscardProvince,
     CreateProvince,
     SetHonor,
+    SetForceCounter,
+    ShowForceCounter,
+    HideForceCounter,
+    OpenForceCounter,
+    CloseForceCounter,
     Attach,
     Detach,
 )
@@ -61,6 +66,11 @@ from yasuki_core.game_pieces.constants import Side
         ),
         (CreateProvince(), IntentOp.CREATE_PROVINCE),
         (SetHonor(value=5), IntentOp.SET_HONOR),
+        (SetForceCounter(PlayerId.P1, delta=1), IntentOp.SET_FORCE_COUNTER),
+        (ShowForceCounter(), IntentOp.SHOW_FORCE_COUNTER),
+        (HideForceCounter(), IntentOp.HIDE_FORCE_COUNTER),
+        (OpenForceCounter(), IntentOp.OPEN_FORCE_COUNTER),
+        (CloseForceCounter(), IntentOp.CLOSE_FORCE_COUNTER),
         (Attach(card_id="c", to="p"), IntentOp.ATTACH),
         (Attach(card_id="c", to=ZoneKey(PlayerId.P1, ZoneRole.PROVINCE, 0)), IntentOp.ATTACH),
         (Detach(card_id="c"), IntentOp.DETACH),
@@ -82,3 +92,10 @@ def test_set_honor_requires_exactly_one_target():
         SetHonor()
     with pytest.raises(ValueError, match="exactly one"):
         SetHonor(delta=1, value=1)
+
+
+def test_set_force_counter_requires_exactly_one_target():
+    with pytest.raises(ValueError, match="exactly one"):
+        SetForceCounter(PlayerId.P1)
+    with pytest.raises(ValueError, match="exactly one"):
+        SetForceCounter(PlayerId.P1, delta=1, value=1)

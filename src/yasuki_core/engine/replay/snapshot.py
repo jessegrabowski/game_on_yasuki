@@ -64,6 +64,8 @@ class InitialRecord:
     creatable_tokens : dict mapping str to CardPrint
         Token templates the loaded decks can create, keyed by token card id, so a replayed token
         spawn resolves against the same templates without a database call.
+    force_counter_shown : bool
+        Whether the table showed the seats' Force counters.
     setup_seeds : dict mapping str to int
         Named RNG seeds used during setup that no logged entry carries.
     """
@@ -80,6 +82,7 @@ class InitialRecord:
     controllers: dict[str, PlayerId] = field(default_factory=dict)
     province_counters: dict[ZoneKey, dict[str, int]] = field(default_factory=dict)
     creatable_tokens: dict[str, CardPrint] = field(default_factory=dict)
+    force_counter_shown: bool = False
     setup_seeds: dict[str, int] = field(default_factory=dict)
 
     @classmethod
@@ -113,6 +116,7 @@ class InitialRecord:
             controllers=dict(state.controllers),
             province_counters={key: dict(held) for key, held in state.province_counters.items()},
             creatable_tokens=dict(state.creatable_tokens),
+            force_counter_shown=state.force_counter_shown,
             setup_seeds=dict(setup_seeds or {}),
         )
 
@@ -141,6 +145,7 @@ def build_initial_state(initial: InitialRecord) -> TableState:
     state.controllers = dict(initial.controllers)
     state.province_counters = {key: dict(held) for key, held in initial.province_counters.items()}
     state.creatable_tokens = dict(initial.creatable_tokens)
+    state.force_counter_shown = initial.force_counter_shown
     return state
 
 
@@ -184,6 +189,7 @@ def encode_initial(initial: InitialRecord) -> dict:
         "creatable_tokens": {
             tid: encode_print(printed) for tid, printed in initial.creatable_tokens.items()
         },
+        "force_counter_shown": initial.force_counter_shown,
         "setup_seeds": dict(initial.setup_seeds),
     }
 
@@ -240,5 +246,7 @@ def decode_initial(payload: dict) -> InitialRecord:
         controllers=controllers,
         province_counters=province_counters,
         creatable_tokens=creatable_tokens,
+        # A log without the field replays with the counters hidden.
+        force_counter_shown=payload.get("force_counter_shown", False),
         setup_seeds=dict(payload["setup_seeds"]),
     )

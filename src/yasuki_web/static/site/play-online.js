@@ -10,6 +10,9 @@ import {
   renderHand,
   renderPanel,
   initPanelHonor,
+  renderForceCounter,
+  initForceCounter,
+  forceCounterOpenIntent,
   initBoardInteractions,
   highlightCard,
   deckAnchor,
@@ -29,6 +32,7 @@ import { mountTargetArrows } from './target-arrows.js';
 import {
   CARD_WIDTH,
   PREVIEW_WIDTH,
+  FORCE_COUNTER_SIZE,
   previewWidthMax,
   loadPlaySettings,
   savePlaySettings,
@@ -295,6 +299,7 @@ export function init() {
   const selfHand = document.getElementById('selfHand');
   const opponentPanel = document.getElementById('opponentPanel');
   const selfPanel = document.getElementById('selfPanel');
+  const forceCounter = document.getElementById('forceCounter');
   const deckButton = document.getElementById('deckButton');
   const deckFileInput = document.getElementById('deckFileInput');
   const readyButton = document.getElementById('readyButton');
@@ -434,6 +439,17 @@ export function init() {
     if (opponentHand) opponentHand.dataset.owner = opponent;
     renderPanel(selfPanel, seats[near] ?? {}, { editable: Boolean(you), imgBase });
     renderPanel(opponentPanel, seats[opponent] ?? {}, { editable: false, imgBase });
+    const forceCounterShown = Boolean(snapshot.force_counter_shown);
+    if (boardStage) boardStage.dataset.forceCounterShown = forceCounterShown ? '1' : '';
+    if (forceCounter) {
+      renderForceCounter(forceCounter, {
+        shown: forceCounterShown,
+        seats,
+        near,
+        far: opponent,
+        viewer: you,
+      });
+    }
     const anchorFor = (owner, isViewer, group) => {
       const tableau = isViewer ? selfTableau : opponentTableau;
       if (group === 'PREGAME') return pregameAnchor(tableau, battlefield, isViewer);
@@ -508,6 +524,7 @@ export function init() {
       }
       lastSnapshot = snapshot;
       renderSnapshot(snapshot);
+      syncForceCounterOpen();
     });
     client.events.addEventListener('CHAT', (e) => {
       chatLines.push(e.detail);
@@ -600,6 +617,23 @@ export function init() {
   const sendToRoom = (frame) => {
     if (client && currentRoom) client.send(frame);
   };
+
+  // Keep the viewer's seat open or closed to the other seat's Force counter steps, as the setting
+  // says. A new game deals a fresh table, so every snapshot is checked, and a request already in
+  // flight is not repeated.
+  let requestedForceCounterOpen = null;
+  function syncForceCounterOpen() {
+    const seat = lastSnapshot?.seats?.[lastSnapshot.your_seat];
+    if (!seat) return;
+    const wanted = settings.opponentsAdjustForce;
+    if (seat.force_counter_open === wanted) {
+      requestedForceCounterOpen = null;
+      return;
+    }
+    if (requestedForceCounterOpen === wanted) return;
+    requestedForceCounterOpen = wanted;
+    sendToRoom({ ...forceCounterOpenIntent(wanted), room: currentRoom });
+  }
 
   const submitDeck = (yaml, filename = null) => {
     const text = yaml?.trim();
@@ -698,6 +732,9 @@ export function init() {
   if (selfPanel) {
     initPanelHonor(selfPanel, (message) => sendToRoom({ ...message, room: currentRoom }));
   }
+  if (forceCounter) {
+    initForceCounter(forceCounter, (message) => sendToRoom({ ...message, room: currentRoom }));
+  }
 
   actionLog?.addEventListener('click', (e) => {
     const link = e.target?.closest?.('.log-card-link');
@@ -790,8 +827,12 @@ export function init() {
   const applyPreviewSize = () => {
     roomView?.style.setProperty('--preview-w', `${settings.previewWidth}px`);
   };
+  const applyForceCounterSize = () => {
+    forceCounter?.style.setProperty('--force-counter-size', `${settings.forceCounterSize}px`);
+  };
   applyCardSize();
   applyPreviewSize();
+  applyForceCounterSize();
   setRailCollapsed(settings.startRailCollapsed);
 
   const settingsButton = document.getElementById('settingsButton');
@@ -838,6 +879,7 @@ export function init() {
     showSizePreview();
   });
   previewSizeInput?.addEventListener('blur', hideSizePreview);
+  bindSlider('forceCounterSize', FORCE_COUNTER_SIZE, 'forceCounterSize', applyForceCounterSize);
   // Stop the preview slider at the widest preview this window can show. The saved width is kept, so
   // a taller window gives the larger preview back.
   const fitPreviewSlider = () => {
@@ -850,17 +892,19 @@ export function init() {
   fitPreviewSlider();
   globalThis.addEventListener?.('resize', fitPreviewSlider);
 
-  const bindCheckbox = (id, key) => {
+  const bindCheckbox = (id, key, apply = () => {}) => {
     const input = document.getElementById(id);
     if (!input) return;
     input.checked = settings[key];
     input.addEventListener('change', () => {
       settings[key] = input.checked;
+      apply();
       savePlaySettings(settings);
     });
   };
   bindCheckbox('startRailCollapsedInput', 'startRailCollapsed');
   bindCheckbox('muteChatToastsInput', 'muteChatToasts');
+  bindCheckbox('opponentsAdjustForceInput', 'opponentsAdjustForce', syncForceCounterOpen);
 
   if (settingsButton && settingsPanel) {
     const setSettingsOpen = (open) => {

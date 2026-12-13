@@ -50,6 +50,11 @@ from yasuki_core.engine.intents import (
     SetCardPos,
     SetCardPositions,
     SetHonor,
+    SetForceCounter,
+    ShowForceCounter,
+    HideForceCounter,
+    OpenForceCounter,
+    CloseForceCounter,
     SetNote,
     Show,
     Shuffle,
@@ -446,6 +451,34 @@ def _set_honor(state: TableState, seat: PlayerId, intent: SetHonor) -> list[Even
     return [Event(state.seq, seat, intent)]
 
 
+def _set_force_counter(state: TableState, seat: PlayerId, intent: SetForceCounter) -> list[Event]:
+    if intent.seat is not seat and not state.seats[intent.seat].force_counter_open:
+        return []
+    if not ops.set_force_counter(state, intent.seat, delta=intent.delta, value=intent.value):
+        return []
+    state.seq += 1
+    return [Event(state.seq, seat, intent)]
+
+
+def _set_force_counter_open(
+    state: TableState, seat: PlayerId, intent: OpenForceCounter | CloseForceCounter
+) -> list[Event]:
+    is_open = intent.op is IntentOp.OPEN_FORCE_COUNTER
+    if not ops.set_force_counter_open(state, seat, is_open=is_open):
+        return []
+    state.seq += 1
+    return [Event(state.seq, seat, intent)]
+
+
+def _set_force_counter_shown(
+    state: TableState, seat: PlayerId, intent: ShowForceCounter | HideForceCounter
+) -> list[Event]:
+    if not ops.set_force_counter_shown(state, shown=intent.op is IntentOp.SHOW_FORCE_COUNTER):
+        return []
+    state.seq += 1
+    return [Event(state.seq, seat, intent)]
+
+
 def _spawn_card(state: TableState, seat: PlayerId, intent: SpawnCard) -> list[Event]:
     if intent.card_id in state.cards_by_id:
         return []
@@ -595,6 +628,11 @@ _HANDLERS = {
     IntentOp.DISCARD_PROVINCE: _discard_province,
     IntentOp.CREATE_PROVINCE: _create_province,
     IntentOp.SET_HONOR: _set_honor,
+    IntentOp.SET_FORCE_COUNTER: _set_force_counter,
+    IntentOp.SHOW_FORCE_COUNTER: _set_force_counter_shown,
+    IntentOp.HIDE_FORCE_COUNTER: _set_force_counter_shown,
+    IntentOp.OPEN_FORCE_COUNTER: _set_force_counter_open,
+    IntentOp.CLOSE_FORCE_COUNTER: _set_force_counter_open,
     IntentOp.SPAWN_CARD: _spawn_card,
     IntentOp.REMOVE_CARD: _remove_card,
     IntentOp.ATTACH: _attach,
