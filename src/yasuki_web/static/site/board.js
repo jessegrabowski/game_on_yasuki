@@ -2531,6 +2531,7 @@ export function initForceCounter(container, send) {
     send(setForceCounterIntent(typed.seat, Number(typed.digits)));
     typed = null;
   };
+
   container.addEventListener('pointerdown', (e) => e.stopPropagation());
   container.addEventListener('pointerover', (e) => {
     hoveredSeat = e.target?.closest?.(editable)?.dataset.seat ?? null;

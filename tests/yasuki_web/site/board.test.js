@@ -3101,6 +3101,17 @@ describe('initPanelHonor', () => {
     assert.equal(sent.length, 1);
   });
 
+  it('carries a streak across a snapshot that redraws the panel', (t) => {
+    panel._emit('click', onHonor());
+    renderPanel(panel, { name: 'Ada', honor: 10 }, { editable: true });
+    honorEl = panel.children[1].children[1];
+    panel._emit('click', onHonor());
+    assert.equal(honorEl.textContent, '12');
+
+    t.mock.timers.tick(STEP_SETTLE_MS);
+    assert.deepEqual(sent.map((m) => m.intent), [{ op: 'SET_HONOR', delta: 2 }]);
+  });
+
   it('ignores clicks away from the honor span', () => {
     panel._emit('click', { target: { closest: () => null }, preventDefault() {} });
     assert.equal(sent.length, 0);
