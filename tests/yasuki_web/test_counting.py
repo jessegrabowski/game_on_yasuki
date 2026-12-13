@@ -194,18 +194,21 @@ def test_gold_strikes_a_bowed_holding_and_breaks_a_stronghold_down_with_its_sens
     ]
 
 
-def test_gold_adds_what_each_counter_grants():
+def test_gold_adds_every_counters_gold_and_floors_a_card_at_zero():
     table = TableState.empty_two_seat()
     keep = put_in_play(table, stronghold(P1, gold_production=5))
     tutor = put_in_play(table, sensei(P1, gold_production=1))
     mine = put_in_play(table, holding("mine", gold_production=2))
+    barren = put_in_play(table, holding("barren", gold_production=1))
     keep.adjust_counter(WEALTH.key, 1)
-    tutor.adjust_counter(WEALTH.key, 1)
+    tutor.adjust_counter("plus1gp", 1)
     mine.adjust_counter(WEALTH.key, 2)
+    mine.adjust_counter("minus1gp", 1)
+    barren.adjust_counter("minus2gp", 1)
 
-    count = count_printed(table, CountedStat.GOLD, [keep.id, "mine"])
+    count = count_printed(table, CountedStat.GOLD, [keep.id, "mine", "barren"])
 
-    assert _totals(count) == [(P1, 12)]
-    stronghold_row, holding_row = count.tallies[0].rows
-    assert _rows(stronghold_row.breakdown) == [(keep.id, 6, True), ("P1-sensei", 2, True)]
-    assert _rows([holding_row]) == [("mine", 4, True)]
+    assert _totals(count) == [(P1, 11)]
+    stronghold_row, *holdings = count.tallies[0].rows
+    assert _rows(stronghold_row.breakdown) == [(keep.id, 6, True), (tutor.id, 2, True)]
+    assert _rows(holdings) == [("mine", 3, True), ("barren", 0, True)]

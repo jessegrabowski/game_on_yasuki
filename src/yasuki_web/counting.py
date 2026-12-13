@@ -56,9 +56,10 @@ def count_printed(state: TableState, stat: CountedStat, card_ids: list[str]) -> 
     Force counts each unit a selected card belongs to once, led by its Personality, as its army
     would contribute it at battle resolution: a bowed card drops out unless Elite. Gold counts the
     selected Holdings and Strongholds, a Stronghold with its seat's Sensei, each with the Gold its
-    counters add, and a bowed one drops out. A card that drops out keeps its row, marked as not counting. Any other selected card, and
-    any id not on the battlefield, adds nothing. Face-down cards are left out, whether selected or
-    met in a counted unit, since the count is shown to both seats.
+    counters add, and a bowed one drops out. A card that drops out keeps its row, marked as not
+    counting. Any other selected card, and any id not on the battlefield, adds nothing. Face-down
+    cards are left out, whether selected or met in a counted unit, since the count is shown to both
+    seats.
     """
     on_battlefield = {card.id: card for card in state.battlefield.cards}
     selected = [
@@ -142,7 +143,6 @@ def _stronghold_row(state: TableState, stronghold: L5RCard) -> CountRow:
 
 
 def _gold_production(card: L5RCard) -> int:
-    """Printed Gold Production plus every counter's per-count Gold delta, floored at zero."""
     counter_gold = sum(
         counter_from_key(key).gold_production * count for key, count in card.counters.items()
     )
