@@ -1,5 +1,6 @@
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility
@@ -48,7 +49,7 @@ def _library_game(deck=("a", "b", "c", "d")) -> EngineSession:
     state.decks[FATE].cards = [
         register(state, fate_card(card_id, P1)) for card_id in reversed(deck)
     ]
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)  # Action -> Battle
     end_phase(session)  # Battle -> Dynasty
     return session
@@ -141,7 +142,7 @@ def _temple_game(*deck: L5RCard) -> EngineSession:
     put_in_play(state, register(state, holding("temple", printed_id="remote_temple")))
     state.zones[ZoneKey(P1, ZoneRole.HAND)].add(register(state, fate_card("held", P1)))
     state.decks[FATE].cards = [register(state, card) for card in deck]
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _ring(card_id: str) -> L5RCard:

@@ -1,5 +1,6 @@
 from dataclasses import replace
 
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.rulebook.cycle import is_cycle
@@ -34,7 +35,7 @@ def _dynasty_phase(production: int = 6) -> EngineSession:
     """A session parked in the Dynasty phase, where recruits and discards are both on offer."""
     table = dealt_table()
     put_in_play(table, holding("purse", owner=P1, gold_production=production))
-    session = EngineSession.start(table, P1, seed=1)
+    session = EngineSession.start(table, P1, seed=1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     end_phase(session)
     return session
@@ -190,7 +191,7 @@ def _economy_phase(production: int = 8) -> EngineSession:
     which every economy ability here is."""
     table = dealt_table()
     put_in_play(table, holding("purse", owner=P1, gold_production=production))
-    return EngineSession.start(table, P1, seed=1)
+    return EngineSession.start(table, P1, seed=1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _action_phase(production: int = 8, farm_gp: int = 1) -> EngineSession:
@@ -593,7 +594,7 @@ def test_it_declines_verdant_wilds_for_a_producer_smaller_than_itself():
 def _opening(*productions: int) -> EngineSession:
     """A session on P1's opening turn in the Action phase, one face-up Province card per
     production. Cycle is on offer here and nowhere else."""
-    session = EngineSession.start(dealt_table(), P1, seed=1)
+    session = EngineSession.start(dealt_table(), P1, seed=1, ruleset=ruleset.SHATTERED_EMPIRE)
     for index, production in enumerate(productions):
         province_card(session.game, f"pv{index}", seat=P1, gold_production=production, index=index)
     return session

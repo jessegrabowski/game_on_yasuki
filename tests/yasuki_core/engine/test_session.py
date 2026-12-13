@@ -2,6 +2,7 @@ import pytest
 
 from tests.yasuki_core.engine.builders import end_phase, holding, pay, put_in_play, sensei
 from tests.yasuki_core.engine.rules.cards.test_rise_of_jigoku import _modest_farm_game
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT, RECRUIT_AND_PROCLAIM
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import TableState, UNPLACED_BOARD_POS, ZoneKey, ZoneRole, DeckKey
@@ -84,7 +85,9 @@ def _to_pending_discard(session: EngineSession) -> None:
 
 
 def test_start_opens_a_playable_first_turn():
-    session = EngineSession.start(_dealt_table(), PlayerId.P1, seed=9)
+    session = EngineSession.start(
+        _dealt_table(), PlayerId.P1, seed=9, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     view = session.project(PlayerId.P1)
     assert view.turn == 1
     assert view.active is PlayerId.P1
@@ -93,7 +96,7 @@ def test_start_opens_a_playable_first_turn():
 
 
 def test_legal_actions_offers_pass_to_the_active_seat_only():
-    session = EngineSession.start(_dealt_table(), PlayerId.P1)
+    session = EngineSession.start(_dealt_table(), PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     assert session.legal_actions(PlayerId.P1) == [Pass()]
     assert session.legal_actions(PlayerId.P2) == []
 
@@ -120,7 +123,7 @@ def test_gold_is_not_a_free_action_outside_a_payment():
     # offers nothing on its own. Only Pass is free.
     state = _dealt_table()
     _gold_source(state, "P1-mine", 3)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     assert session.legal_actions(PlayerId.P1) == [Pass()]
 
 
@@ -157,7 +160,7 @@ def test_recruit_is_offered_only_in_dynasty_for_an_affordable_face_up_holding():
     state = _dealt_table()
     _gold_source(state, "P1-SH", 8)  # an unbowed producer to pay with
     _holding_in_province(state, "P1-buy", gold_cost=5)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert ActivateAbility("P1-buy", RECRUIT) not in session.legal_actions(
         PlayerId.P1
@@ -170,7 +173,7 @@ def test_recruit_is_withheld_when_the_seat_cannot_cover_the_cost():
     state = _dealt_table()
     _gold_source(state, "P1-SH", 3)  # only 3 producible
     _holding_in_province(state, "P1-buy", gold_cost=5)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _in_dynasty(session)
     assert ActivateAbility("P1-buy", RECRUIT) not in session.legal_actions(PlayerId.P1)
 
@@ -230,7 +233,7 @@ def _stronghold(state, clan: str) -> L5RCard:
 def test_recruiting_a_card_that_costs_nothing_asks_no_payment():
     state = _dealt_table()
     _personality_in_province(state, "P1-person", gold_cost=0)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _in_dynasty(session)
 
     session.act(PlayerId.P1, ActivateAbility("P1-person", RECRUIT))
@@ -256,7 +259,7 @@ def test_recruit_pays_then_brings_the_personality_into_play_unbowed_and_refills(
     ]
     _gold_source(state, "P1-SH", 8)
     _personality_in_province(state, "P1-person", gold_cost=5, personal_honor=2)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert ActivateAbility("P1-person", RECRUIT) not in session.legal_actions(
         PlayerId.P1
@@ -285,7 +288,7 @@ def test_recruit_is_withheld_for_a_personality_above_the_seats_family_honor():
     _gold_source(state, "P1-SH", 8)
     _personality_in_province(state, "P1-proud", honor_requirement=3)
     _personality_in_province(state, "P1-humble", honor_requirement=2, idx=1)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _in_dynasty(session)
 
     actions = session.legal_actions(PlayerId.P1)
@@ -301,7 +304,7 @@ def test_dash_honor_requirement_recruits_at_negative_family_honor():
     _gold_source(state, "P1-SH", 8)
     _personality_in_province(state, "P1-dash", honor_requirement=None)
     _personality_in_province(state, "P1-zero", honor_requirement=0, idx=1)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _in_dynasty(session)
 
     actions = session.legal_actions(PlayerId.P1)
@@ -315,7 +318,7 @@ def test_a_waiver_in_play_recruits_a_personality_above_the_seats_family_honor():
     _gold_source(state, "P1-SH", 8)
     put_in_play(state, sensei(PlayerId.P1, printed_id="mishime_sensei"))
     _personality_in_province(state, "P1-proud", honor_requirement=5)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _in_dynasty(session)
 
     # Mishime Sensei's controller may ignore Honor Requirements, so an HR-5 Personality is
@@ -330,7 +333,7 @@ def test_proclaim_is_offered_only_for_an_own_clan_personality():
     _personality_in_province(state, "P1-crab", clan="Crab")
     _personality_in_province(state, "P1-crane", clan="Crane", idx=1)
     _personality_in_province(state, "P1-ronin", idx=2)  # clanless: Unaligned is never own-clan
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _in_dynasty(session)
 
     actions = session.legal_actions(PlayerId.P1)
@@ -349,7 +352,7 @@ def test_proclaim_adds_personal_honor_and_is_once_per_turn():
     _gold_source(state, "P1-SH", 8)
     _personality_in_province(state, "P1-first", clan="Crab", gold_cost=2, personal_honor=2)
     _personality_in_province(state, "P1-second", clan="Crab", personal_honor=1, idx=1)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _in_dynasty(session)
 
     session.act(PlayerId.P1, ActivateAbility("P1-first", RECRUIT_AND_PROCLAIM))
@@ -371,7 +374,7 @@ def test_proclaim_is_available_again_on_the_seats_next_turn():
     _gold_source(state, "P1-SH", 8)
     _personality_in_province(state, "P1-first", clan="Crab", personal_honor=2)
     _personality_in_province(state, "P1-second", clan="Crab", personal_honor=1, idx=1)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _in_dynasty(session)
     session.act(PlayerId.P1, ActivateAbility("P1-first", RECRUIT_AND_PROCLAIM))
     assert ActivateAbility("P1-second", RECRUIT_AND_PROCLAIM) not in session.legal_actions(
@@ -393,7 +396,7 @@ def test_cancel_of_a_proclaim_payment_leaves_the_proclaim_available():
     _stronghold(state, clan="Crab")
     _gold_source(state, "P1-SH", 8)
     _personality_in_province(state, "P1-person", clan="Crab", personal_honor=2, gold_cost=1)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _in_dynasty(session)
 
     session.act(PlayerId.P1, ActivateAbility("P1-person", RECRUIT_AND_PROCLAIM))
@@ -421,7 +424,7 @@ def test_recruit_pays_then_brings_the_holding_into_play_bowed_and_refills():
     ]
     _gold_source(state, "P1-SH", 8)
     _holding_in_province(state, "P1-buy", gold_cost=5)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _in_dynasty(session)
 
     session.act(PlayerId.P1, ActivateAbility("P1-buy", RECRUIT))
@@ -464,7 +467,7 @@ def test_dynasty_discard_is_offered_for_any_face_up_province_card_in_dynasty():
     province = ProvinceZone(owner=PlayerId.P1)
     province.add(person)
     state.zones[ZoneKey(PlayerId.P1, ZoneRole.PROVINCE, 1)] = province
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     discard_junk = ActivateAbility("P1-junk", DYNASTY_DISCARD)
     discard_person = ActivateAbility("P1-person", DYNASTY_DISCARD)
@@ -495,7 +498,7 @@ def test_dynasty_discard_moves_the_card_to_the_discard_and_refills():
         )
     ]
     _holding_in_province(state, "P1-junk", gold_cost=9)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _in_dynasty(session)
 
     session.act(PlayerId.P1, ActivateAbility("P1-junk", DYNASTY_DISCARD))
@@ -524,7 +527,7 @@ def test_dynasty_discard_survives_a_replay():
         )
     ]
     _holding_in_province(state, "P1-junk", gold_cost=9)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _in_dynasty(session)
     session.act(PlayerId.P1, ActivateAbility("P1-junk", DYNASTY_DISCARD))
 
@@ -549,7 +552,7 @@ def test_jade_works_funds_and_pays_a_jade_recruit_at_its_premium_rate():
     )
     state.battlefield.add(works)
     _holding_in_province(state, "P1-jade", gold_cost=5, keywords=("Jade",))
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _in_dynasty(session)
 
     # Affordability counts Jade Works as 5 toward a Jade card, so the 5-cost recruit is offered.
@@ -570,7 +573,7 @@ def test_cancel_backs_out_of_a_recruit_payment_committing_nothing():
     state = _dealt_table()
     _gold_source(state, "P1-SH", 8)
     holding = _holding_in_province(state, "P1-buy", gold_cost=5)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _in_dynasty(session)
 
     session.act(PlayerId.P1, ActivateAbility("P1-buy", RECRUIT))
@@ -597,7 +600,7 @@ def test_cancel_rejects_a_seat_that_is_not_being_asked():
     state = _dealt_table()
     _gold_source(state, "P1-SH", 8)
     _holding_in_province(state, "P1-buy", gold_cost=5)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _in_dynasty(session)
     session.act(PlayerId.P1, ActivateAbility("P1-buy", RECRUIT))
 
@@ -606,7 +609,7 @@ def test_cancel_rejects_a_seat_that_is_not_being_asked():
 
 
 def test_cancel_of_a_forced_end_of_turn_discard_is_rejected():
-    session = EngineSession.start(_dealt_table(), PlayerId.P1)
+    session = EngineSession.start(_dealt_table(), PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _to_pending_discard(session)
     assert isinstance(session.game.pending, ChooseDiscard)
 
@@ -616,7 +619,7 @@ def test_cancel_of_a_forced_end_of_turn_discard_is_rejected():
 
 
 def test_act_pass_moves_the_phase_and_rejects_an_actor_without_the_opportunity():
-    session = EngineSession.start(_dealt_table(), PlayerId.P1)
+    session = EngineSession.start(_dealt_table(), PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     assert session.project(PlayerId.P1).phase is Phase.BATTLE
     # Nobody but the active seat may act in the Battle phase, so P2 holds no opportunity there.
@@ -625,7 +628,7 @@ def test_act_pass_moves_the_phase_and_rejects_an_actor_without_the_opportunity()
 
 
 def test_pending_decision_blocks_actions_and_reaches_its_answerer():
-    session = EngineSession.start(_dealt_table(), PlayerId.P1)
+    session = EngineSession.start(_dealt_table(), PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _to_pending_discard(session)
 
     # A pending decision suspends free actions for everyone.
@@ -641,7 +644,7 @@ def test_pending_decision_blocks_actions_and_reaches_its_answerer():
 
 
 def test_submit_resolves_the_decision_and_passes_the_turn():
-    session = EngineSession.start(_dealt_table(), PlayerId.P1)
+    session = EngineSession.start(_dealt_table(), PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _to_pending_discard(session)
     victim = session.project(PlayerId.P1).pending
     assert isinstance(victim, ChooseDiscard)
@@ -656,7 +659,7 @@ def test_submit_resolves_the_decision_and_passes_the_turn():
 def test_a_rejected_answer_leaves_the_question_pending():
     """Well-formed but illegal: the card is a candidate, and by the time the handler runs it has
     left the hand."""
-    session = EngineSession.start(_dealt_table(), PlayerId.P1)
+    session = EngineSession.start(_dealt_table(), PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _to_pending_discard(session)
     queued = list(session.game.stack)
     table = session.game.table
@@ -695,7 +698,7 @@ def test_an_action_that_raises_is_unwound_from_the_tape():
     province = ProvinceZone(owner=PlayerId.P1)
     province.add(junk)
     state.zones[ZoneKey(PlayerId.P1, ZoneRole.PROVINCE, 0)] = province
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _in_dynasty(session)
     taped = len(session.log.entries)
 
@@ -709,7 +712,7 @@ def test_an_action_that_raises_is_unwound_from_the_tape():
 
 
 def test_an_end_of_turn_discard_over_queued_work_is_refused_and_unwound():
-    session = EngineSession.start(_dealt_table(), PlayerId.P1)
+    session = EngineSession.start(_dealt_table(), PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _to_pending_discard(session)
     queued = list(session.game.stack)
     session.game.stack.append(FightNextBattle())
@@ -723,7 +726,7 @@ def test_an_end_of_turn_discard_over_queued_work_is_refused_and_unwound():
 
 
 def test_submit_without_a_pending_decision_raises():
-    session = EngineSession.start(_dealt_table(), PlayerId.P1)
+    session = EngineSession.start(_dealt_table(), PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     with pytest.raises(RuntimeError):
         session.submit(PlayerId.P1, DecisionResponse(()))
 
@@ -732,7 +735,7 @@ def test_a_game_that_ordered_two_triggers_replays_to_the_live_game():
     state = TableState.empty_two_seat()
     for card_id in ("P1-farm-a", "P1-farm-b"):
         put_in_play(state, _register(state, holding(card_id, printed_id="rice_farm")))
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     assert isinstance(session.game.pending, ChooseNextTrigger)
 
     session.submit(PlayerId.P1, DecisionResponse(("P1-farm-b",)))
@@ -741,7 +744,7 @@ def test_a_game_that_ordered_two_triggers_replays_to_the_live_game():
 
 
 def test_session_log_replays_to_the_live_game():
-    session = EngineSession.start(_dealt_table(), PlayerId.P1)
+    session = EngineSession.start(_dealt_table(), PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _to_pending_discard(session)
     discard = session.game.table.zones[ZoneKey(PlayerId.P1, ZoneRole.HAND)].cards[0].id
     session.submit(PlayerId.P1, DecisionResponse((discard,)))
@@ -765,7 +768,7 @@ def test_undo_last_reverses_a_dynasty_discard_and_cannot_repeat():
         )
     ]
     _holding_in_province(state, "P1-junk", gold_cost=9)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _in_dynasty(session)
     session.act(PlayerId.P1, ActivateAbility("P1-junk", DYNASTY_DISCARD))
 
@@ -779,7 +782,7 @@ def test_undo_last_reverses_a_dynasty_discard_and_cannot_repeat():
 def test_undo_last_is_a_noop_without_a_trailing_discard():
     state = _dealt_table()
     _holding_in_province(state, "P1-junk", gold_cost=9)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _in_dynasty(session)  # the last logged action is a Pass, not a discard
 
     assert session.undo_last(PlayerId.P1) is False
@@ -789,7 +792,7 @@ def test_undo_last_does_not_reverse_a_recruit():
     state = _dealt_table()
     _gold_source(state, "P1-SH", 8)
     _holding_in_province(state, "P1-buy", gold_cost=5)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _in_dynasty(session)
     session.act(PlayerId.P1, ActivateAbility("P1-buy", RECRUIT))
     pay(session, PlayerId.P1)  # pay -> the holding enters play
@@ -833,7 +836,7 @@ def test_proclaim_gains_the_honor_the_personality_is_worth_now():
     _stronghold(state, "Crab")
     person = _personality_in_province(state, "P1-person", clan="Crab", personal_honor=2)
     person.adjust_counter("plus2ph", 1)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _in_dynasty(session)
     before = session.game.table.seats[PlayerId.P1].honor
 
@@ -889,7 +892,7 @@ def test_equip_pays_before_choosing_the_target_then_attaches_the_card():
     _gold_source(state, "P1-SH", 8)
     hero = _personality_in_play(state, "P1-hero")
     _attachment_in_hand(state, "P1-katana", gold_cost=3, keywords=("Weapon",))
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(PlayerId.P1, Equip("P1-katana"))
     pending = session.project(PlayerId.P1).pending
@@ -913,7 +916,7 @@ def test_cancel_at_the_equip_target_unwinds_the_cost_already_paid():
     _gold_source(state, "P1-SH", 8)
     _personality_in_play(state, "P1-hero")
     katana = _attachment_in_hand(state, "P1-katana", gold_cost=3, keywords=("Weapon",))
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.act(PlayerId.P1, Equip("P1-katana"))
     pay(session, PlayerId.P1)
     assert isinstance(session.game.pending, ChooseEquipTarget)
@@ -933,7 +936,7 @@ def test_equip_is_withheld_when_the_seat_cannot_cover_the_cost():
     _gold_source(state, "P1-SH", 1)
     _personality_in_play(state, "P1-hero")
     _attachment_in_hand(state, "P1-katana", gold_cost=3, keywords=("Weapon",))
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert Equip("P1-katana") not in session.legal_actions(PlayerId.P1)
 
@@ -944,7 +947,7 @@ def test_equip_is_not_offered_onto_an_opponents_personality():
     _gold_source(state, "P1-SH", 8)
     _personality_in_play(state, "P2-hero", owner=PlayerId.P2)
     _attachment_in_hand(state, "P1-katana", gold_cost=3, keywords=("Weapon",))
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert Equip("P1-katana") not in session.legal_actions(PlayerId.P1)
 
@@ -960,7 +963,7 @@ def test_a_second_weapon_is_offered_only_to_a_kensai():
         state.zones[ZoneKey(PlayerId.P1, ZoneRole.HAND)].cards.remove(first)
         state.battlefield.add(first)
         ops.attach_to_personality(state, first, state.cards_by_id[holder])
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(PlayerId.P1, Equip("P1-second"))
     pay(session, PlayerId.P1)
@@ -988,7 +991,7 @@ def test_only_an_attachment_is_offered_for_equip():
         ),
     )
     state.zones[ZoneKey(PlayerId.P1, ZoneRole.HAND)].add(strategy)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert Equip("P1-strategy") not in session.legal_actions(PlayerId.P1)
 
@@ -1000,7 +1003,7 @@ def test_equip_is_an_open_action():
     _gold_source(state, "P1-SH", 8)
     _personality_in_play(state, "P1-hero")
     _attachment_in_hand(state, "P1-katana", gold_cost=3, keywords=("Weapon",))
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert Equip("P1-katana") in session.legal_actions(PlayerId.P1)
 
@@ -1010,7 +1013,7 @@ def test_an_equip_replays_to_the_same_board():
     _gold_source(state, "P1-SH", 8)
     _personality_in_play(state, "P1-hero")
     _attachment_in_hand(state, "P1-katana", gold_cost=3, keywords=("Weapon",))
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.act(PlayerId.P1, Equip("P1-katana"))
     pay(session, PlayerId.P1)
     session.submit(PlayerId.P1, DecisionResponse(("P1-hero",)))
@@ -1038,7 +1041,7 @@ def test_equipping_announces_that_the_card_entered_play():
     _attachment_in_hand(
         state, "P1-katana", gold_cost=3, keywords=("Weapon",), printed_id="records_its_arrival"
     )
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(PlayerId.P1, Equip("P1-katana"))
     pay(session, PlayerId.P1)
@@ -1054,7 +1057,7 @@ def test_recruiting_a_fortification_attaches_it_to_the_province_it_came_from():
     state = _dealt_table()
     _gold_source(state, "P1-SH", 8)
     _holding_in_province(state, "P1-wall", gold_cost=2, keywords=("Fortification",))
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _in_dynasty(session)
 
     session.act(PlayerId.P1, ActivateAbility("P1-wall", RECRUIT))
@@ -1073,7 +1076,7 @@ def test_a_plain_holding_is_not_attached_to_its_province():
     state = _dealt_table()
     _gold_source(state, "P1-SH", 8)
     _holding_in_province(state, "P1-farm", gold_cost=2)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _in_dynasty(session)
 
     session.act(PlayerId.P1, ActivateAbility("P1-farm", RECRUIT))
@@ -1101,7 +1104,7 @@ def test_a_fortification_stays_on_its_province_when_the_slot_refills_behind_it()
     ]
     _gold_source(state, "P1-SH", 8)
     _holding_in_province(state, "P1-wall", gold_cost=2, keywords=("Fortification",))
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _in_dynasty(session)
 
     session.act(PlayerId.P1, ActivateAbility("P1-wall", RECRUIT))

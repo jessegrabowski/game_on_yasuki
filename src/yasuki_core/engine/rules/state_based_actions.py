@@ -1,7 +1,6 @@
 from collections.abc import Callable
 from typing import NamedTuple
 
-from yasuki_core import ruleset
 from yasuki_core.engine.players import Rulebook
 from yasuki_core.engine.registrar import FlagRegistry, HandlerRegistry
 from yasuki_core.engine.rules.board.counts_as import RULEBOOK
@@ -218,14 +217,14 @@ register_threshold_shift = THRESHOLD_SHIFTS.make_register()
 
 def honor_victory_threshold(game: GameState) -> int:
     """The Family Honor a seat starts its turn on to win an Honor Victory."""
-    return ruleset.ACTIVE.honor_victory_at + sum(
+    return game.ruleset.honor_victory_at + sum(
         shift.honor_victory_at for shift in _threshold_shifts(game)
     )
 
 
 def dishonor_threshold(game: GameState) -> int:
     """The Family Honor at or below which a seat ending its turn loses by Dishonor."""
-    return ruleset.ACTIVE.dishonor_loss_at + sum(
+    return game.ruleset.dishonor_loss_at + sum(
         shift.dishonor_loss_at for shift in _threshold_shifts(game)
     )
 

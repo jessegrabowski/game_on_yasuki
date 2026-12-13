@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.vocabulary.actions import (
     ActivateAbility,
@@ -38,7 +39,7 @@ def _peddler_game(*, other_production: int = 0, cards_in_deck: int = 1) -> Engin
     state.decks[DeckKey(P1, Side.FATE)].cards = [
         register(state, fate_card(f"fd{i}", P1)) for i in range(cards_in_deck)
     ]
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _hand(session: EngineSession) -> list[str]:
@@ -130,7 +131,7 @@ def _challenge_battle() -> EngineSession:
             ),
         )
     )
-    session = EngineSession.start(state, ATTACKER)
+    session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(ATTACKER, DeclareAttack())
     session.submit(ATTACKER, DecisionResponse(("bushi@0",)))

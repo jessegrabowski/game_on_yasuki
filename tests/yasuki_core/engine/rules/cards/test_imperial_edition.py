@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.vocabulary.actions import (
     ActivateAbility,
@@ -50,7 +51,7 @@ def _gardens_game():
     """The Gardens in play, in the Action phase a Limited ability is taken in."""
     game = two_seat_game()
     put_in_play(game, holding("gardens", printed_id="fantastic_gardens", name="the Gardens"))
-    return EngineSession.start(game.table, P1)
+    return EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_bowing_the_gardens_gains_two_honor():
@@ -129,7 +130,7 @@ def _sneak_attack_battle(*, holder: PlayerId = ATTACKER) -> EngineSession:
             ),
         )
     )
-    session = EngineSession.start(state, ATTACKER)
+    session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(ATTACKER, DeclareAttack())
     session.submit(ATTACKER, DecisionResponse(("raider@0", "scout@1")))
@@ -237,7 +238,7 @@ def _touch_game(*, caster_chi=3, victims=((4, True),)):
 
 def test_touch_of_death_destroys_a_bowed_personality_with_lower_chi():
     game = _touch_game(caster_chi=4, victims=((3, True),))
-    session = EngineSession.start(game.table, P1)
+    session = EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(P1, ActivateAbility("spell"))
     session.submit(P1, DecisionResponse(("victim0",)))
@@ -253,7 +254,7 @@ def test_touch_of_death_does_not_target_a_personality_with_higher_chi():
     "Equal or lower" is measured against the caster, so a hardier Personality is out of reach.
     """
     game = _touch_game(caster_chi=2)  # the victim's Chi 4 is above it
-    session = EngineSession.start(game.table, P1)
+    session = EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert ActivateAbility("spell") not in session.legal_actions(P1)
 
@@ -261,7 +262,7 @@ def test_touch_of_death_does_not_target_a_personality_with_higher_chi():
 def test_touch_of_death_targets_a_personality_with_equal_chi():
     """The boundary the card names. An off-by-one here would exclude every equal-Chi target."""
     game = _touch_game(caster_chi=3, victims=((3, True),))
-    session = EngineSession.start(game.table, P1)
+    session = EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert ActivateAbility("spell") in session.legal_actions(P1)
 
@@ -269,7 +270,7 @@ def test_touch_of_death_targets_a_personality_with_equal_chi():
 def test_touch_of_death_does_not_target_an_unbowed_personality():
     # Chi 4 against a caster of 5, so only the standing puts him out of reach.
     game = _touch_game(caster_chi=5, victims=((4, False),))
-    session = EngineSession.start(game.table, P1)
+    session = EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert ActivateAbility("spell") not in session.legal_actions(P1)
 
@@ -277,7 +278,7 @@ def test_touch_of_death_does_not_target_an_unbowed_personality():
 def test_touch_of_death_is_withheld_while_its_shugenja_is_bowed():
     """His bow is the cost, so an already-bowed Shugenja cannot pay it whatever the target's Chi."""
     game = _touch_game(caster_chi=5)
-    session = EngineSession.start(game.table, P1)
+    session = EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.game.table.cards_by_id["caster"].bow()
 
     assert ActivateAbility("spell") not in session.legal_actions(P1)
@@ -285,7 +286,7 @@ def test_touch_of_death_is_withheld_while_its_shugenja_is_bowed():
 
 def test_touch_of_death_replays_to_the_same_board():
     game = _touch_game(caster_chi=4, victims=((3, True),))
-    session = EngineSession.start(game.table, P1)
+    session = EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.act(P1, ActivateAbility("spell"))
     session.submit(P1, DecisionResponse(("victim0",)))
 
@@ -320,7 +321,7 @@ def _poisoned_weapon_duel(*, chi: int = 5) -> EngineSession:
         ),
     )
     state.zones[ZoneKey(P2, ZoneRole.HAND)].add(weapon)
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _strike_the_duel(session: EngineSession) -> None:
@@ -415,7 +416,7 @@ def _ambush_session(*, attacker_force: int = 4, defender_force: int = 2) -> Engi
         ),
     )
     state.zones[ZoneKey(AMBUSHER, ZoneRole.HAND)].add(card)
-    return EngineSession.start(state, AMBUSHER)
+    return EngineSession.start(state, AMBUSHER, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _play_ambush(session: EngineSession, *, theirs: str = "victim") -> None:

@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.rulebook.recruit import recruit_card
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT
 from yasuki_core.engine.players import PlayerId
@@ -90,7 +91,7 @@ def _dynasty_phase(*in_play: L5RCard, province: L5RCard) -> EngineSession:
     zone = ProvinceZone(owner=P1)
     zone.add(province)
     state.zones[ZoneKey(P1, ZoneRole.PROVINCE, 0)] = zone
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     end_phase(session)
     return session
@@ -176,7 +177,7 @@ def test_a_unique_attachment_beside_its_copy_is_not_offered_to_equip():
     put_in_play(state, personality("hero"))
     attached(state, _unique_item("worn"), "hero")
     state.zones[ZoneKey(P1, ZoneRole.HAND)].add(register(state, _unique_item("spare")))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert Equip("spare") not in session.legal_actions(P1)
 
@@ -231,7 +232,7 @@ def test_an_entry_from_hand_is_withheld_beside_its_copy():
     put_in_play(state, stronghold(P1))
     put_in_play(state, register(state, _ring("worn")))
     state.zones[ZoneKey(P1, ZoneRole.HAND)].add(register(state, _ring("held")))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert PlayStrategy("held") not in session.legal_actions(P1)
 

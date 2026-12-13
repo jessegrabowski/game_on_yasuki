@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.abilities.costs import no_cost
 from yasuki_core.engine.rules.abilities.model import Ability
@@ -60,7 +61,7 @@ def test_equipping_the_sword_gains_an_honor():
     put_in_play(state, personality("bearer"))
     put_in_play(state, holding("mine", gold_production=2))
     state.zones[ZoneKey(P1, ZoneRole.HAND)].add(register(state, _blessed_sword()))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(P1, Equip("sword"))
     pay(session, P1)
@@ -76,7 +77,7 @@ def test_equipping_the_sword_to_a_dishonorable_bearer_rehonors_him_instead():
     put_in_play(state, personality("bearer")).dishonor()
     put_in_play(state, holding("mine", gold_production=2))
     state.zones[ZoneKey(P1, ZoneRole.HAND)].add(register(state, _blessed_sword()))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(P1, Equip("sword"))
     pay(session, P1)
@@ -92,7 +93,7 @@ def test_the_sword_is_destroyed_to_negate_its_bearers_dishonoring():
         put_in_play(state, personality("bearer"))
         attached(state, _blessed_sword(), "bearer")
         put_in_play(state, personality("courtier", owner=P2, printed_id=DISHONOR_PROBE))
-        session = EngineSession.start(state, P2)
+        session = EngineSession.start(state, P2, ruleset=ruleset.SHATTERED_EMPIRE)
         session.act(P2, ActivateAbility("courtier"))
         session.submit(P2, DecisionResponse(("bearer",)))
         assert session.game.round.kind is RoundKind.INTERRUPT
@@ -113,7 +114,7 @@ def test_the_sword_is_not_offered_against_another_personalitys_dishonoring():
         attached(state, _blessed_sword(), "bearer")
         put_in_play(state, personality("bystander"))
         put_in_play(state, personality("courtier", owner=P2, printed_id=DISHONOR_PROBE))
-        session = EngineSession.start(state, P2)
+        session = EngineSession.start(state, P2, ruleset=ruleset.SHATTERED_EMPIRE)
         session.act(P2, ActivateAbility("courtier"))
 
         session.submit(P2, DecisionResponse(("bystander",)))

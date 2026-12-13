@@ -1,5 +1,6 @@
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility, DeclareAttack, Equip, Pass
 from yasuki_core.engine.rules.vocabulary.game_events import EnteredPlay
@@ -44,7 +45,7 @@ def battle():
     put_in_play(state, personality("reserve", owner=ATTACKER, force=2))
     put_in_play(state, personality("guard", owner=DEFENDER, force=2))
     put_in_play(state, personality("watch", owner=DEFENDER, force=1))
-    session = EngineSession.start(state, ATTACKER)
+    session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(ATTACKER, DeclareAttack())
     session.submit(ATTACKER, DecisionResponse(("raider@0",)))
@@ -114,7 +115,7 @@ def test_nothing_is_attackable_outside_a_battle():
     state = TableState.empty_two_seat()
     province_card(state, "def-prov0", seat=DEFENDER, index=0)
     put_in_play(state, personality("guard", owner=DEFENDER, force=2))
-    session = EngineSession.start(state, ATTACKER)
+    session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
 
     source = personality("raider", owner=ATTACKER, force=3)
     put_in_play(session.game, source)
@@ -214,7 +215,7 @@ def _roburo_battle():
     province_card(state, "def-prov0", seat=DEFENDER, index=0)
     put_in_play(state, personality("roburo", owner=ATTACKER, printed_id="daigotsu_roburo", force=4))
     put_in_play(state, personality("guard", owner=DEFENDER, force=2))
-    session = EngineSession.start(state, ATTACKER)
+    session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(ATTACKER, DeclareAttack())
     session.submit(ATTACKER, DecisionResponse(("roburo@0",)))
@@ -243,7 +244,7 @@ def test_roburo_is_offered_only_inside_a_battle():
     state = TableState.empty_two_seat()
     province_card(state, "def-prov0", seat=DEFENDER, index=0)
     put_in_play(state, personality("roburo", owner=ATTACKER, printed_id="daigotsu_roburo", force=4))
-    session = EngineSession.start(state, ATTACKER)
+    session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert ActivateAbility("roburo") not in session.legal_actions(ATTACKER)
 
@@ -261,7 +262,7 @@ def test_haramaki_do_attacks_from_the_personality_it_is_attached_to():
         "hero",
     )
     put_in_play(state, personality("guard", owner=DEFENDER, force=2))
-    session = EngineSession.start(state, ATTACKER)
+    session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(ATTACKER, DeclareAttack())
     session.submit(ATTACKER, DecisionResponse(("hero@0",)))
@@ -294,7 +295,7 @@ def _follower_battle(printed_id, *, follower_force=1):
         "hero",
     )
     put_in_play(state, personality("guard", owner=DEFENDER, force=2))
-    session = EngineSession.start(state, ATTACKER)
+    session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(ATTACKER, DeclareAttack())
     session.submit(ATTACKER, DecisionResponse(("hero@0",)))
@@ -329,7 +330,7 @@ def _equip_from_hand(printed_id, *, gold=6):
         "troops", attachment_type=AttachmentType.FOLLOWER, force=1, printed_id=printed_id
     )
     state.zones[ZoneKey(ATTACKER, ZoneRole.HAND)].add(register(state, troops))
-    return EngineSession.start(state, ATTACKER)
+    return EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 @pytest.mark.parametrize(
@@ -388,7 +389,7 @@ def test_ashigaru_spearmen_offers_nothing_when_it_arrives_any_other_way():
         ),
         "hero",
     )
-    session = EngineSession.start(state, ATTACKER)
+    session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
 
     triggers.fire(session.game, EnteredPlay("troops", from_hand=False))
 
@@ -402,7 +403,7 @@ def _melee_battle(printed_id):
     province_card(state, "def-prov0", seat=DEFENDER, index=0)
     put_in_play(state, personality("hero", owner=ATTACKER, printed_id=printed_id, force=4))
     put_in_play(state, personality("guard", owner=DEFENDER, force=2))
-    session = EngineSession.start(state, ATTACKER)
+    session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(ATTACKER, DeclareAttack())
     session.submit(ATTACKER, DecisionResponse(("hero@0",)))
@@ -461,7 +462,7 @@ def test_the_exquisite_nagamaki_destroys_a_defender_and_bows_to_pay():
         "hero",
     )
     put_in_play(state, personality("guard", owner=DEFENDER, force=2))
-    session = EngineSession.start(state, ATTACKER)
+    session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(ATTACKER, DeclareAttack())
     session.submit(ATTACKER, DecisionResponse(("hero@0",)))
@@ -502,7 +503,7 @@ def _defending_unit(*followers):
             ),
             "guard",
         )
-    session = EngineSession.start(state, ATTACKER)
+    session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(ATTACKER, DeclareAttack())
     session.submit(ATTACKER, DecisionResponse(("raider@0",)))
@@ -715,7 +716,7 @@ def _jade_legion_attacks(*, defender_keywords=()):
         "hero",
     )
     put_in_play(state, personality("guard", owner=DEFENDER, force=2, keywords=defender_keywords))
-    session = EngineSession.start(state, ATTACKER)
+    session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(ATTACKER, DeclareAttack())
     session.submit(ATTACKER, DecisionResponse(("hero@0",)))

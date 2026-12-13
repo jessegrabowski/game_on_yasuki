@@ -2,6 +2,7 @@ from dataclasses import dataclass
 
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.abilities.model import Ability, CardLocation, itself
@@ -95,7 +96,7 @@ def _session(*, gold_cost: int = 1, production: int = 2) -> tuple[EngineSession,
     state = TableState.empty_two_seat()
     put_in_play(state, holding("farm", owner=SEAT, gold_production=production))
     card = _strategy(state, gold_cost=gold_cost)
-    return EngineSession.start(state, SEAT), card
+    return EngineSession.start(state, SEAT, ruleset=ruleset.SHATTERED_EMPIRE), card
 
 
 def _hand(session: EngineSession) -> list[str]:
@@ -147,7 +148,7 @@ def test_a_strategy_beyond_the_seats_gold_is_not_offered():
 def test_a_strategy_with_no_legal_target_is_not_offered():
     state = TableState.empty_two_seat()
     card = _strategy(state)  # nothing in play for it to target
-    session = EngineSession.start(state, SEAT)
+    session = EngineSession.start(state, SEAT, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert PlayStrategy(card.id) not in session.legal_actions(SEAT)
 
@@ -204,7 +205,7 @@ def test_the_target_is_the_one_the_seat_chose():
     put_in_play(state, holding("first", owner=SEAT, gold_production=3))
     put_in_play(state, holding("second", owner=SEAT, gold_production=0))
     card = _strategy(state)
-    session = EngineSession.start(state, SEAT)
+    session = EngineSession.start(state, SEAT, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(SEAT, PlayStrategy(card.id))
     while session.game.pending is not None:
@@ -249,7 +250,7 @@ def test_an_untargeted_strategy_still_resolves_before_it_is_discarded():
         ),
     )
     state.zones[ZoneKey(SEAT, ZoneRole.HAND)].add(card)
-    session = EngineSession.start(state, SEAT)
+    session = EngineSession.start(state, SEAT, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(SEAT, PlayStrategy(card.id))
     while session.game.pending is not None:
@@ -337,7 +338,7 @@ def test_a_strategy_resolves_before_it_is_discarded_rather_than_after():
         ),
     )
     state.zones[ZoneKey(SEAT, ZoneRole.HAND)].add(card)
-    session = EngineSession.start(state, SEAT)
+    session = EngineSession.start(state, SEAT, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(SEAT, PlayStrategy(card.id))
     while session.game.pending is not None:
@@ -366,7 +367,7 @@ def test_a_strategy_that_put_itself_into_play_is_not_discarded():
         ),
     )
     state.zones[ZoneKey(SEAT, ZoneRole.HAND)].add(card)
-    session = EngineSession.start(state, SEAT)
+    session = EngineSession.start(state, SEAT, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(SEAT, PlayStrategy(card.id))
     while session.game.pending is not None:
@@ -418,7 +419,7 @@ def _two_ability_strategy_session() -> tuple[EngineSession, L5RCard]:
         ),
     )
     state.zones[ZoneKey(SEAT, ZoneRole.HAND)].add(card)
-    return EngineSession.start(state, SEAT), card
+    return EngineSession.start(state, SEAT, ruleset=ruleset.SHATTERED_EMPIRE), card
 
 
 def test_both_of_a_strategys_abilities_are_offered():

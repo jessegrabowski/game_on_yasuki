@@ -1,5 +1,6 @@
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.vocabulary.locations import CardLocation
 from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId
@@ -71,7 +72,7 @@ def _game(hand: int = 0, fate_deck: int = 1) -> GameState:
                 ),
             )
         )
-    return GameState.start(state, PlayerId.P1)
+    return GameState.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _advance_to_end_of_turn(game: GameState) -> None:
@@ -133,7 +134,12 @@ def test_a_proclaimed_recruit_announces_its_honor_gain(reacting):
     put_in_play(game.table, holding("P1-watcher", printed_id="honor_probe"))
     samurai = put_in_play(game.table, personality("P1-samurai", personal_honor=3))
     seen: list[HonorChanged] = []
-    reacting(HonorChanged, "honor_probe", lambda ctx: seen.append(ctx.event) or [])
+
+    def record_seen(ctx) -> list:
+        seen.append(ctx.event)
+        return []
+
+    reacting(HonorChanged, "honor_probe", record_seen)
 
     resolve_action_effects(game, recruit.proclaim_gain_effects(game, samurai))
 
@@ -189,7 +195,7 @@ def _responder_game() -> GameState:
             gold_production=2,
         ),
     )
-    game = GameState.start(state, PlayerId.P1)
+    game = GameState.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     game.action_events[:] = [CardDiscarded("some-fate", Side.FATE, PlayerId.P1, CardLocation.HAND)]
     return game
 
@@ -220,7 +226,7 @@ def _discount_game(*, clan=None, first_player=PlayerId.P1, in_play=()):
     )
     for card in in_play:
         put_in_play(state, card)
-    return GameState.start(state, first_player)
+    return GameState.start(state, first_player, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _holding(printed_id: str, gold_cost: int, clan: str | None = None) -> L5RCard:

@@ -28,7 +28,7 @@ from tests.yasuki_core.engine.builders import focus_card, personality, put_in_pl
 from tests.yasuki_core.engine.rules.conftest import probe_ability
 from tests.yasuki_core.engine.rules.duel.conftest import (
     PRE_GOLD_FOCUSING,
-    focusing,
+    focused_by,
 )
 
 P1, P2 = PlayerId.P1, PlayerId.P2
@@ -56,6 +56,7 @@ def _duel_game(
     *,
     held: dict[PlayerId, int] | None = None,
     deck: dict[PlayerId, int] | None = None,
+    arc: ruleset.Ruleset = ruleset.SHATTERED_EMPIRE,
 ) -> EngineSession:
     """P1's challenger and P2's rival at 3 Chi each, holding ``held`` cards of Focus Value 1 and with
     ``deck`` of them in each Fate deck."""
@@ -73,7 +74,7 @@ def _duel_game(
             state.decks[DeckKey(seat, Side.FATE)].cards.append(
                 register(state, focus_card(f"{seat.name}-d{i}", seat, 1))
             )
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=arc)
 
 
 def _in_play(session: EngineSession) -> set[str]:
@@ -89,13 +90,12 @@ def _challenge(session: EngineSession) -> None:
 def either_procedure(request):
     """Play the duel under each focus procedure in turn. Every test taking this fixture asserts what
     the two eras agree on, and the ones below it assert where they differ."""
-    with focusing(request.param):
-        yield request.param
+    return focused_by(request.param)
 
 
 def test_the_challenged_seat_focuses_first_and_the_option_alternates(either_procedure):
     with probe_ability(FOCUS_PROBE, DUEL_ABILITY):
-        session = _duel_game(held={P1: 2, P2: 2})
+        session = _duel_game(held={P1: 2, P2: 2}, arc=either_procedure)
         _challenge(session)
 
         assert session.game.pending.seat is P2
@@ -109,7 +109,7 @@ def test_the_challenged_seat_focuses_first_and_the_option_alternates(either_proc
 
 def test_a_focused_card_is_face_down_and_read_by_its_owner_alone(either_procedure):
     with probe_ability(FOCUS_PROBE, DUEL_ABILITY):
-        session = _duel_game(held={P1: 1, P2: 1})
+        session = _duel_game(held={P1: 1, P2: 1}, arc=either_procedure)
         _challenge(session)
 
         session.submit(P2, DecisionResponse((focus_token("P2-h0"),)))
@@ -124,7 +124,7 @@ def test_a_strike_reveals_both_stacks_and_ends_the_duel(either_procedure):
     # A card each in reserve, so the strike is a choice rather than the loop striking for a seat
     # that has run out of cards to focus.
     with probe_ability(FOCUS_PROBE, DUEL_ABILITY):
-        session = _duel_game(held={P1: 2, P2: 2})
+        session = _duel_game(held={P1: 2, P2: 2}, arc=either_procedure)
         _challenge(session)
         session.submit(P2, DecisionResponse((focus_token("P2-h0"),)))
         session.submit(P1, DecisionResponse((focus_token("P1-h0"),)))
@@ -144,7 +144,7 @@ def test_a_strike_reveals_both_stacks_and_ends_the_duel(either_procedure):
 
 def test_the_focused_cards_count_toward_the_totals_either_way(either_procedure):
     with probe_ability(FOCUS_PROBE, DUEL_ABILITY):
-        session = _duel_game(held={P1: 2, P2: 2})
+        session = _duel_game(held={P1: 2, P2: 2}, arc=either_procedure)
         _challenge(session)
         session.submit(P2, DecisionResponse((focus_token("P2-h0"),)))
         session.submit(P1, DecisionResponse((focus_token("P1-h0"),)))
@@ -159,7 +159,7 @@ def test_the_focused_cards_count_toward_the_totals_either_way(either_procedure):
 
 def test_a_duel_replays_from_its_tape_either_way(either_procedure):
     with probe_ability(FOCUS_PROBE, DUEL_ABILITY):
-        session = _duel_game(held={P1: 1, P2: 1})
+        session = _duel_game(held={P1: 1, P2: 1}, arc=either_procedure)
         _challenge(session)
         session.submit(P2, DecisionResponse((focus_token("P2-h0"),)))
         session.submit(P1, DecisionResponse((STRIKE,)))
@@ -170,69 +170,62 @@ def test_a_duel_replays_from_its_tape_either_way(either_procedure):
 
 def test_only_the_shipped_procedure_offers_the_top_of_the_deck():
     with probe_ability(FOCUS_PROBE, DUEL_ABILITY):
-        with focusing(TWENTY_FESTIVALS_FOCUSING):
-            session = _duel_game(held={P2: 1}, deck={P2: 1})
-            _challenge(session)
-            assert DECK_TOP in session.game.pending.candidates
+        session = _duel_game(held={P2: 1}, deck={P2: 1}, arc=focused_by(TWENTY_FESTIVALS_FOCUSING))
+        _challenge(session)
+        assert DECK_TOP in session.game.pending.candidates
 
-        with focusing(PRE_GOLD_FOCUSING):
-            session = _duel_game(held={P2: 1}, deck={P2: 1})
-            _challenge(session)
-            assert isinstance(session.game.pending, FocusOrStrike)
-            assert DECK_TOP not in session.game.pending.candidates
+        session = _duel_game(held={P2: 1}, deck={P2: 1}, arc=focused_by(PRE_GOLD_FOCUSING))
+        _challenge(session)
+        assert isinstance(session.game.pending, FocusOrStrike)
+        assert DECK_TOP not in session.game.pending.candidates
 
 
 def test_a_fifth_focus_is_legal_only_where_the_procedure_sets_no_limit():
     with probe_ability(FOCUS_PROBE, DUEL_ABILITY):
-        with focusing(TWENTY_FESTIVALS_FOCUSING):
-            session = _duel_game(held={P1: 6, P2: 6})
-            _challenge(session)
-            for index in range(TWENTY_FESTIVALS_FOCUSING.focus_limit):
-                session.submit(P2, DecisionResponse((focus_token(f"P2-h{index}"),)))
-                session.submit(P1, DecisionResponse((focus_token(f"P1-h{index}"),)))
-            assert session.game.duel.step is DuelStep.ENDED
+        session = _duel_game(held={P1: 6, P2: 6}, arc=focused_by(TWENTY_FESTIVALS_FOCUSING))
+        _challenge(session)
+        for index in range(TWENTY_FESTIVALS_FOCUSING.focus_limit):
+            session.submit(P2, DecisionResponse((focus_token(f"P2-h{index}"),)))
+            session.submit(P1, DecisionResponse((focus_token(f"P1-h{index}"),)))
+        assert session.game.duel.step is DuelStep.ENDED
 
-        with focusing(PRE_GOLD_FOCUSING):
-            session = _duel_game(held={P1: 6, P2: 6})
-            _challenge(session)
-            for index in range(5):
-                session.submit(P2, DecisionResponse((focus_token(f"P2-h{index}"),)))
-                session.submit(P1, DecisionResponse((focus_token(f"P1-h{index}"),)))
-            assert session.game.duel.focuses(P2) == 5
-            assert session.game.duel.step is DuelStep.FOCUSING
+        session = _duel_game(held={P1: 6, P2: 6}, arc=focused_by(PRE_GOLD_FOCUSING))
+        _challenge(session)
+        for index in range(5):
+            session.submit(P2, DecisionResponse((focus_token(f"P2-h{index}"),)))
+            session.submit(P1, DecisionResponse((focus_token(f"P1-h{index}"),)))
+        assert session.game.duel.focuses(P2) == 5
+        assert session.game.duel.step is DuelStep.FOCUSING
 
 
 def test_only_the_pre_gold_procedure_destroys_the_loser_by_rulebook():
     with probe_ability(FOCUS_PROBE, DUEL_ABILITY):
-        with focusing(TWENTY_FESTIVALS_FOCUSING):
-            session = _duel_game(held={P1: 1, P2: 1})
-            _challenge(session)
-            session.submit(P2, DecisionResponse((focus_token("P2-h0"),)))
-            session.submit(P1, DecisionResponse((STRIKE,)))
-            assert session.game.duel.outcome.losers == (P1,)
-            assert "challenger" in _in_play(session)
+        session = _duel_game(held={P1: 1, P2: 1}, arc=focused_by(TWENTY_FESTIVALS_FOCUSING))
+        _challenge(session)
+        session.submit(P2, DecisionResponse((focus_token("P2-h0"),)))
+        session.submit(P1, DecisionResponse((STRIKE,)))
+        assert session.game.duel.outcome.losers == (P1,)
+        assert "challenger" in _in_play(session)
 
-        with focusing(PRE_GOLD_FOCUSING):
-            session = _duel_game(held={P1: 1, P2: 1})
-            _challenge(session)
-            session.submit(P2, DecisionResponse((focus_token("P2-h0"),)))
-            session.submit(P1, DecisionResponse((STRIKE,)))
-            assert session.game.duel.outcome.losers == (P1,)
-            assert "challenger" not in _in_play(session)
+        session = _duel_game(held={P1: 1, P2: 1}, arc=focused_by(PRE_GOLD_FOCUSING))
+        _challenge(session)
+        session.submit(P2, DecisionResponse((focus_token("P2-h0"),)))
+        session.submit(P1, DecisionResponse((STRIKE,)))
+        assert session.game.duel.outcome.losers == (P1,)
+        assert "challenger" not in _in_play(session)
 
 
 def test_the_focus_value_lands_on_the_duel_stat_only_where_the_arc_says_so():
     with probe_ability(FOCUS_PROBE, DUEL_ABILITY):
-        with focusing(PRE_GOLD_FOCUSING):
-            session = _duel_game(held={P1: 1, P2: 1})
-            _challenge(session)
-            session.submit(P2, DecisionResponse((focus_token("P2-h0"),)))
+        session = _duel_game(held={P1: 1, P2: 1}, arc=focused_by(PRE_GOLD_FOCUSING))
+        _challenge(session)
+        session.submit(P2, DecisionResponse((focus_token("P2-h0"),)))
 
-            # The bonus is on the Personality the moment the card is focused, which a card reading
-            # his Chi mid-duel can see, and the reveal adds nothing further.
-            duel = session.game.duel
-            rival = session.game.table.cards_by_id["rival"]
-            assert focusing_rules.focus_value(session.game.table.cards_by_id["P2-h0"]) == 1
-            assert resolution.duel_stat(session.game, rival) == 4
-            assert ruleset.ACTIVE.focus_procedure.focus_total(session.game, duel, P2) == 0
-            assert resolution.duel_total(session.game, duel, P2) == 4
+        # The bonus is on the Personality the moment the card is focused, which a card reading
+        # his Chi mid-duel can see, and the reveal adds nothing further.
+        duel = session.game.duel
+        rival = session.game.table.cards_by_id["rival"]
+        assert focusing_rules.focus_value(session.game.table.cards_by_id["P2-h0"]) == 1
+        assert resolution.duel_stat(session.game, rival) == 4
+        assert session.game.ruleset.focus_procedure.focus_total(session.game, duel, P2) == 0
+        assert resolution.duel_total(session.game, duel, P2) == 4

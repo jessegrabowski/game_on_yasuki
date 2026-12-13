@@ -1,5 +1,6 @@
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.battle import resolution
 from yasuki_core.engine.rules.turn.structure import Phase
@@ -18,7 +19,7 @@ def _session():
     province_card(state, "atk-prov0", seat=P1, index=0)
     province_card(state, "prov0", seat=P2, index=0)
     put_in_play(state, personality("host", owner=P1, force=3))
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 @pytest.mark.parametrize(

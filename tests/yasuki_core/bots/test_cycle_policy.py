@@ -1,5 +1,6 @@
 from dataclasses import replace
 
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.rulebook.cycle import is_cycle
@@ -27,7 +28,7 @@ P1 = PlayerId.P1
 def _opening(*productions: int) -> EngineSession:
     """A session on P1's opening turn in the Action phase, one face-up Province card per
     production. Cycle is on offer here and nowhere else."""
-    session = EngineSession.start(dealt_table(), P1, seed=1)
+    session = EngineSession.start(dealt_table(), P1, seed=1, ruleset=ruleset.SHATTERED_EMPIRE)
     for index, production in enumerate(productions):
         province_card(session.game, f"pv{index}", seat=P1, gold_production=production, index=index)
     return session
@@ -74,7 +75,7 @@ def test_every_card_the_deck_beats_goes_back_in_a_settled_order():
     # More than one card can be worth replacing, and the harness reruns a seed expecting the same
     # game. The ids run against Province order on purpose: sorting is only observable when the two
     # disagree, so pv0/pv1 naming would pass whether or not the answer is sorted at all.
-    session = EngineSession.start(dealt_table(), P1, seed=1)
+    session = EngineSession.start(dealt_table(), P1, seed=1, ruleset=ruleset.SHATTERED_EMPIRE)
     province_card(session.game, "z-weak", seat=P1, gold_production=0, index=0)
     province_card(session.game, "a-weak", seat=P1, gold_production=1, index=1)
 
@@ -161,7 +162,7 @@ def test_it_declines_cycle_when_the_opening_already_beats_the_deck():
 def test_it_buys_like_the_economic_policy_when_cycle_is_not_on_offer():
     # The other half of the policy: everything that is not the cycle decision has to reach the
     # buying policy, which a fallback hardcoded to Pass would satisfy in the Action phase alone.
-    session = EngineSession.start(dealt_table(), P1, seed=1)
+    session = EngineSession.start(dealt_table(), P1, seed=1, ruleset=ruleset.SHATTERED_EMPIRE)
     put_in_play(session.game, holding("purse", owner=P1, gold_production=6))
     province_card(session.game, "buyme", seat=P1, gold_cost=3, gold_production=4, index=0)
     end_phase(session)  # Action -> Battle

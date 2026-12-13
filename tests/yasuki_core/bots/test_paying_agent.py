@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT
 from yasuki_core.engine.players import PlayerId, Rulebook
 from yasuki_core.bots.agents import AutoAgent, PayingAgent
@@ -49,7 +50,7 @@ def test_it_answers_a_non_payment_decision_exactly_as_the_placeholder_does():
 def test_a_plain_recruit_is_paid_for_and_leaves_the_producer_alive():
     """The ordinary path: enough production to cover the cost, so the producer bows without paying
     the price a boost would carry."""
-    session = EngineSession.start(dealt_table(), P1, seed=1)
+    session = EngineSession.start(dealt_table(), P1, seed=1, ruleset=ruleset.SHATTERED_EMPIRE)
     put_in_play(session.game, holding("mine", owner=P1, gold_production=4))
     province_card(session.game, "target", seat=P1, gold_cost=3)
     controls = {seat: Controls(EconomicPolicy(), PayingAgent()) for seat in PlayerId}
@@ -70,7 +71,7 @@ def _grant_only_game() -> EngineSession:
     """
     table = dealt_table()
     put_in_play(table, holding("of", owner=P1, printed_id="outlying_farms", gold_production=2))
-    session = EngineSession.start(table, P1, seed=1)
+    session = EngineSession.start(table, P1, seed=1, ruleset=ruleset.SHATTERED_EMPIRE)
     province_card(session.game, "target", seat=P1, gold_cost=4)
     return session
 
@@ -107,7 +108,7 @@ def test_a_grant_is_declined_when_plain_production_covers_the_cost():
     The window still opens. The agent answers no and the Farm lives."""
     table = dealt_table()
     put_in_play(table, holding("of", owner=P1, printed_id="outlying_farms", gold_production=2))
-    session = EngineSession.start(table, P1)
+    session = EngineSession.start(table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     province_card(session.game, "target", seat=P1, gold_cost=2)
     end_phase(session)
     end_phase(session)
@@ -127,7 +128,7 @@ def test_it_keeps_answering_until_the_cost_is_met():
     state = dealt_table()
     for name in ("a", "b", "c"):
         put_in_play(state, holding(name, owner=P1, gold_production=1))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     province_card(session.game, "target", seat=P1, gold_cost=3)
     end_phase(session)
     end_phase(session)
@@ -146,7 +147,7 @@ def test_it_stops_as_soon_as_the_pool_covers_the_cost():
     state = dealt_table()
     for name in ("a", "b"):
         put_in_play(state, holding(name, owner=P1, gold_production=3))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     province_card(session.game, "target", seat=P1, gold_cost=5)
     end_phase(session)
     end_phase(session)
@@ -167,7 +168,7 @@ def test_it_takes_the_grant_on_a_later_round_when_the_smallest_producer_cannot()
     state = dealt_table()
     put_in_play(state, holding("small", owner=P1, gold_production=1))
     put_in_play(state, holding("of", owner=P1, printed_id="outlying_farms", gold_production=2))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     province_card(session.game, "target", seat=P1, gold_cost=5)
     end_phase(session)
     end_phase(session)

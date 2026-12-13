@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility
 from yasuki_core.engine.rules.vocabulary.decisions import Confirm, DecisionResponse
@@ -53,7 +54,7 @@ def _wisdom_game(
         state.decks[DeckKey(PlayerId.P2, Side.FATE)].cards.append(
             _ring(state, card_id, PlayerId.P2)
         )
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _hand_of(session, seat):

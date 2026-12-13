@@ -1,5 +1,7 @@
 import dataclasses
 
+import pytest
+
 from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.gold.production import GOLD_HANDLERS, gold_handler
@@ -51,15 +53,11 @@ def test_gold_reach_splits_the_producers_that_still_need_a_target():
         GOLD_HANDLERS.pop("reach_probe", None)
 
 
-def test_the_off_clan_surcharge_follows_the_active_ruleset(monkeypatch):
-    # Read at call time rather than frozen at import, so swapping the arc swaps the price with it.
-    game = two_seat_game()
+@pytest.mark.parametrize("surcharge", [2, 7])
+def test_the_off_clan_surcharge_follows_the_games_ruleset(surcharge):
+    arc = dataclasses.replace(ruleset.SHATTERED_EMPIRE, off_clan_surcharge=surcharge)
+    game = two_seat_game(arc=arc)
     put_in_play(game, stronghold(PlayerId.P1, clan="lion"))
     off_clan = put_in_play(game, holding("P1-crane", owner=PlayerId.P1, gold_cost=4, clan="crane"))
 
-    base = recruit_cost(game, off_clan)
-    monkeypatch.setattr(
-        ruleset, "ACTIVE", dataclasses.replace(ruleset.ACTIVE, off_clan_surcharge=7)
-    )
-
-    assert recruit_cost(game, off_clan) == base - ruleset.SHATTERED_EMPIRE.off_clan_surcharge + 7
+    assert recruit_cost(game, off_clan) == 4 + surcharge

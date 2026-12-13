@@ -1,5 +1,6 @@
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import TableState
 from yasuki_core.engine.rules.rulebook.dynasty_discard import DYNASTY_DISCARD
@@ -32,7 +33,7 @@ def _session():
         state, holding("farm", printed_id="plain_farm", keywords=("Farm",), gold_production=2)
     )
     province_card(state, "prov", printed_id="plain_holding")
-    return EngineSession.start(state, PlayerId.P1)
+    return EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _to_dynasty(session):
@@ -174,7 +175,7 @@ def follow_up_session():
         probe_ability("chosen_probe", _open_probe(_doing_nothing)),
         probe_ability("other_probe", _open_probe(_doing_nothing)),
     ):
-        session = EngineSession.start(state, PlayerId.P1)
+        session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
         session.act(PlayerId.P1, ActivateAbility("granter", "probe"))
         yield session
 
@@ -228,7 +229,7 @@ def test_what_waits_on_the_additional_action_resolves_once_it_is_spent(spend):
         probe_ability("granter_probe", _open_probe(_granting_with_a_delayed_bow)),
         probe_ability("chosen_probe", _open_probe(_doing_nothing)),
     ):
-        session = EngineSession.start(state, PlayerId.P1)
+        session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
         session.act(PlayerId.P1, ActivateAbility("granter", "probe"))
 
         assert not session.game.table.cards_by_id["other"].bowed
@@ -258,7 +259,7 @@ def test_a_follow_up_spent_on_another_limited_one_keeps_what_was_granted_for_the
         probe_ability("chosen_probe", _open_probe(_granting_a_second_follow_up)),
         probe_ability("other_probe", _open_probe(_doing_nothing)),
     ):
-        session = EngineSession.start(state, PlayerId.P1)
+        session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
         session.act(PlayerId.P1, ActivateAbility("granter", "probe"))
 
         granted = KeywordGrant("chosen", "chosen", "Probe", ADDITIONAL_ACTION_SPENT)

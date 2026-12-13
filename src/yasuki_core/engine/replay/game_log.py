@@ -1,5 +1,7 @@
 from dataclasses import dataclass, field
 
+from yasuki_core import ruleset
+from yasuki_core.ruleset import Ruleset
 from yasuki_core.engine.debug import (
     DebugCard,
     DebugGold,
@@ -112,6 +114,8 @@ class GameLog:
         The dealt table at game start.
     first_player : PlayerId
         The seat that takes the first turn.
+    ruleset : :class:`~yasuki_core.ruleset.Ruleset`
+        The rules the game is played under. A tape replayed under another ruleset is another game.
     seed : int
         The master RNG seed for deterministic replay. Default 0.
     entries : list of Act or Answer
@@ -120,6 +124,7 @@ class GameLog:
 
     initial: InitialRecord
     first_player: PlayerId
+    ruleset: Ruleset
     seed: int = 0
     entries: list[GameInput] = field(default_factory=list)
 
@@ -129,9 +134,11 @@ class GameLog:
 
 
 def build_game(log: GameLog) -> GameState:
-    """Rebuild the starting :class:`~.GameState` from ``log``: its snapshot table, first player, and
-    seed, with the first turn's start-of-turn housekeeping already run."""
-    game = GameState.start(build_initial_state(log.initial), log.first_player, seed=log.seed)
+    """Rebuild the starting :class:`~.GameState` from ``log``: its snapshot table, first player,
+    ruleset and seed, with the first turn's start-of-turn housekeeping already run."""
+    game = GameState.start(
+        build_initial_state(log.initial), log.first_player, ruleset=log.ruleset, seed=log.seed
+    )
     sequence.begin_game(game)
     return game
 
@@ -215,6 +222,7 @@ def game_log_to_dict(log: GameLog) -> dict:
     return {
         "initial": encode_initial(log.initial),
         "first_player": log.first_player.name,
+        "ruleset": log.ruleset.name,
         "seed": log.seed,
         "entries": [_encode_input(entry) for entry in log.entries],
     }
@@ -225,6 +233,7 @@ def game_log_from_dict(payload: dict) -> GameLog:
     return GameLog(
         initial=decode_initial(payload["initial"]),
         first_player=PlayerId[payload["first_player"]],
+        ruleset=ruleset.named(payload["ruleset"]),
         seed=payload["seed"],
         entries=[_decode_input(entry) for entry in payload["entries"]],
     )

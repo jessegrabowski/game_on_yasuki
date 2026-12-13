@@ -47,7 +47,12 @@ def _dynasty_discard(game, card_id: str) -> None:
 
 def test_a_dynasty_discard_announces_the_discard_once(reacting):
     heard = []
-    reacting(CardDiscarded, "refill_probe", lambda ctx: heard.append(ctx.event) or [])
+
+    def record_heard(ctx) -> list:
+        heard.append(ctx.event)
+        return []
+
+    reacting(CardDiscarded, "refill_probe", record_heard)
     game = _game()
 
     _dynasty_discard(game, "P1-victim")
@@ -59,7 +64,12 @@ def test_a_reaction_to_a_discard_sees_the_province_still_empty(reacting):
     """The rules resolve what the card leaving triggered before refilling, so a reaction that reads
     the Province must not already see its replacement."""
     seen = []
-    reacting(CardDiscarded, "refill_probe", lambda ctx: seen.append(_held(ctx)) or [])
+
+    def record_seen(ctx) -> list:
+        seen.append(_held(ctx))
+        return []
+
+    reacting(CardDiscarded, "refill_probe", record_seen)
     game = _game()
 
     _dynasty_discard(game, "P1-victim")

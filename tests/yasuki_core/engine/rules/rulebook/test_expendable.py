@@ -1,5 +1,6 @@
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.effects import Destroy, Discard
 from yasuki_core.engine.rules.stats.keyword_grants import KEYWORD_GRANTS, keyword_grant
@@ -33,7 +34,7 @@ def _expendable_game(*, card_keywords=(keywords.EXPENDABLE,), owner=P1):
         game.table.decks[DeckKey(seat, Side.FATE)].cards = [
             register(game.table, fate_card(f"{seat.name}-d{index}", seat)) for index in range(4)
         ]
-    return EngineSession.start(game.table, P1)
+    return EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _held(session, seat) -> int:

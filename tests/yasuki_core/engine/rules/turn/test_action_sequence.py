@@ -1,5 +1,6 @@
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.abilities.costs import no_cost
 from yasuki_core.engine.rules.abilities.model import Ability
@@ -91,7 +92,7 @@ def _resolve_unrelated_option_probe(game, source_id, chosen, seat):
 
 
 def test_answering_another_option_question_leaves_the_declared_options_alone():
-    session = EngineSession.start(TableState.empty_two_seat(), P1)
+    session = EngineSession.start(TableState.empty_two_seat(), P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.game.options_declared = ("Invest 2",)
     asked = AskOption(
         P1, ("Gain 1 Honor", "Lose 1 Honor"), "Gain or lose?", "unrelated_option_probe", "probe"
@@ -108,7 +109,7 @@ def test_a_chosen_target_is_recorded_on_the_action():
     put_in_play(state, personality("bearer"))
     put_in_play(state, personality("bystander"))
     attached(state, attachment("tanto", printed_id="dull_tanto"), "bearer")
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(P1, ActivateAbility("tanto"))
     session.submit(P1, DecisionResponse(("bystander",)))
@@ -119,7 +120,7 @@ def test_a_chosen_target_is_recorded_on_the_action():
 def test_every_card_an_untargeted_ability_hits_is_recorded_on_the_action():
     state = TableState.empty_two_seat()
     put_in_play(state, holding("traders", printed_id="moto_traders"))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(P1, ActivateAbility("traders"))
 
@@ -153,7 +154,7 @@ def test_a_responses_own_target_is_not_recorded_on_the_action_it_answers():
         put_in_play(state, holding("traders", printed_id="moto_traders"))
         put_in_play(state, personality("responder", printed_id=RESPONSE_PROBE))
         put_in_play(state, personality("bystander"))
-        session = EngineSession.start(state, P1)
+        session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
         session.act(P1, ActivateAbility("traders"))
 
         session.act(P1, ActivateAbility("responder"))

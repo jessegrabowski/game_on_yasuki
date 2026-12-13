@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility
 from yasuki_core.engine.rules.units.membership import attachments_of
@@ -41,7 +42,7 @@ def _suiteiru_game(*, victim_chi: int = 3, victim_id: str | None = None, bearers
     put_in_play(game, personality("victim", printed_id=victim_id, chi=victim_chi))
     for index in range(bearers):
         put_in_play(game, personality(f"bearer{index}", force=2, chi=2))
-    return EngineSession.start(game.table, P1)
+    return EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _followers_on(game, personality_id: str) -> int:
@@ -132,7 +133,7 @@ def test_destroying_the_last_bearer_asks_nothing():
         force=1,
     )
     put_in_play(game, personality("suiteiru", printed_id="suiteiru_no_oni", force=5, chi=3))
-    session = EngineSession.start(game.table, P1)
+    session = EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(P1, ActivateAbility("suiteiru"))
     session.submit(P1, DecisionResponse(("suiteiru",)))

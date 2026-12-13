@@ -1,5 +1,6 @@
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.effects import PutIntoPlay
 from yasuki_core.engine.rules.rulebook.joining import JOIN_RESTRICTIONS, register_join_restriction
@@ -51,7 +52,7 @@ def test_a_card_that_will_not_join_a_player_is_not_offered_for_recruit():
     state = TableState.empty_two_seat()
     put_in_play(state, stronghold(P1, gold_production=5))
     province_card(state, "stray", printed_id=RESTRICTED, gold_cost=2)
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     end_phase(session)
 

@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.vocabulary.actions import PlayStrategy
 from yasuki_core.engine.rules.vocabulary.decisions import ChooseCards, DecisionResponse
@@ -38,7 +39,7 @@ def _shadows_game(deck: tuple[str, ...] = ("a", "b", "c", "d", "e")) -> EngineSe
     state.decks[FATE].cards = [
         register(state, fate_card(card_id, P1)) for card_id in reversed(deck)
     ]
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _fate_deck(session: EngineSession) -> list[str]:

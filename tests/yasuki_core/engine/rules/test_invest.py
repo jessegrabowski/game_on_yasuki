@@ -2,6 +2,7 @@ import json
 
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT, RECRUIT_WITH_INVEST
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import DeckKey, TableState, ZoneKey, ZoneRole
@@ -94,7 +95,7 @@ def _invest_game(holding_id: str, printed_id: str, gold_cost: int, producer_gp: 
     province = ProvinceZone(owner=PlayerId.P1)
     province.add(holding)
     state.zones[ZoneKey(PlayerId.P1, ZoneRole.PROVINCE, 0)] = province
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)  # Action -> Battle
     end_phase(session)  # Battle -> Dynasty
     return session

@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.turn import sequence
@@ -256,6 +257,7 @@ def combat_segment(
     in_hand: list[L5RCard] | None = None,
     attachments: tuple[tuple[L5RCard, str], ...] = (),
     defender_passes: bool = True,
+    arc: ruleset.Ruleset = ruleset.SHATTERED_EMPIRE,
 ) -> EngineSession:
     """The Combat Segment at battlefield 0 of ``attacker``'s attack, with ``cards`` in play and each
     seat's Personalities assigned by id to the battlefield index given, the defender passed, so the
@@ -282,7 +284,7 @@ def combat_segment(
     for card in in_hand or []:
         register(state, card)
         state.zones[ZoneKey(card.owner, ZoneRole.HAND)].add(card)
-    session = EngineSession.start(state, attacker)
+    session = EngineSession.start(state, attacker, ruleset=arc)
     end_phase(session)
     session.act(attacker, DeclareAttack())
     assigned = {
@@ -426,9 +428,11 @@ def datasheet_favor_ability(key: str, seat: PlayerId = PlayerId.P1) -> ActivateA
     return ActivateAbility(rulebook_proxy_id(seat, ONYX_FAVOR_PROXY_ID), key)
 
 
-def two_seat_game(first_player: PlayerId = PlayerId.P1) -> GameState:
+def two_seat_game(
+    first_player: PlayerId = PlayerId.P1, *, arc: ruleset.Ruleset = ruleset.SHATTERED_EMPIRE
+) -> GameState:
     """An empty two-seat game, the starting point for tests that build their own board."""
-    return GameState.start(TableState.empty_two_seat(), first_player)
+    return GameState.start(TableState.empty_two_seat(), first_player, ruleset=arc)
 
 
 def dealt_table(*, fate_deck: int = 1, hand: int | None = None) -> TableState:

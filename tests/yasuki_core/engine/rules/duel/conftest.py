@@ -1,4 +1,3 @@
-from contextlib import contextmanager
 from dataclasses import dataclass, replace
 
 from yasuki_core import ruleset
@@ -76,19 +75,9 @@ class PreGoldFocusing:
 PRE_GOLD_FOCUSING = PreGoldFocusing()
 
 
-@contextmanager
-def focusing(procedure: FocusProcedure):
-    """Play under ``procedure`` for the body of a ``with`` and restore the live ruleset after.
-
-    ``ruleset.ACTIVE`` is a module global, so a procedure left behind would decide every later duel
-    in the process.
-    """
-    live = ruleset.ACTIVE
-    ruleset.ACTIVE = replace(live, focus_procedure=procedure)
-    try:
-        yield
-    finally:
-        ruleset.ACTIVE = live
+def focused_by(procedure: FocusProcedure) -> ruleset.Ruleset:
+    """The shipped ruleset with its duels focused by ``procedure``."""
+    return replace(ruleset.SHATTERED_EMPIRE, focus_procedure=procedure)
 
 
 def enemy_personalities(game, source):
@@ -107,7 +96,13 @@ CHALLENGE_ABILITY = Ability(
 )
 
 
-def duel_focusing(card: L5RCard, *, mine_chi: int, theirs_chi: int = 3) -> EngineSession:
+def duel_focusing(
+    card: L5RCard,
+    *,
+    mine_chi: int,
+    theirs_chi: int = 3,
+    arc: ruleset.Ruleset = ruleset.SHATTERED_EMPIRE,
+) -> EngineSession:
     """A duel between P1's challenger and P2's rival with ``card`` the only thing P1 focuses.
 
     The challenge comes from :data:`CHALLENGE_ABILITY`, so the caller holds the probe registered
@@ -121,7 +116,7 @@ def duel_focusing(card: L5RCard, *, mine_chi: int, theirs_chi: int = 3) -> Engin
     put_in_play(state, personality("rival", owner=PlayerId.P2, chi=theirs_chi))
     for held in (card, focus_card("P2-plain", PlayerId.P2, 1)):
         state.zones[ZoneKey(held.owner, ZoneRole.HAND)].add(register(state, held))
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=arc)
     session.act(PlayerId.P1, ActivateAbility("challenger"))
     session.submit(PlayerId.P1, DecisionResponse(("rival",)))
     session.submit(PlayerId.P2, DecisionResponse((focus_token("P2-plain"),)))

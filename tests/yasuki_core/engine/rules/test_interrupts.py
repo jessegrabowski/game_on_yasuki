@@ -2,6 +2,7 @@ from dataclasses import replace
 
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT_AND_PROCLAIM, is_recruit
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.replay.game_log import replay
@@ -453,7 +454,7 @@ def _proclaim_session(
     for seat, count in honor_cards.items():
         for index in range(count):
             _honor_card(table, f"{seat.name}-honor{index}", seat)
-    session = EngineSession.start(table, P1, seed=4)
+    session = EngineSession.start(table, P1, seed=4, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     end_phase(session)
     proclaim = next(
@@ -561,7 +562,12 @@ def test_the_honor_interrupt_is_once_per_action_for_a_seat():
 def test_the_interrupting_discard_is_announced_to_the_board(reacting):
     session = _proclaim_session({P2: 1}, watcher="discard_probe")
     seen: list[str] = []
-    reacting(CardDiscarded, "discard_probe", lambda ctx: seen.append(ctx.event.card_id) or [])
+
+    def record_seen(ctx) -> list:
+        seen.append(ctx.event.card_id)
+        return []
+
+    reacting(CardDiscarded, "discard_probe", record_seen)
 
     _discard_to_interrupt(session, P2, "P2-honor0", HONOR_DOWN)
 
@@ -572,7 +578,7 @@ def test_an_abilitys_gain_is_interruptible():
     table = dealt_table(hand=0)
     put_in_play(table, holding("P1-garden", printed_id="poorly_placed_garden"))
     _honor_card(table, "P2-honor0", P2)
-    session = EngineSession.start(table, P1, seed=4)
+    session = EngineSession.start(table, P1, seed=4, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(P1, ActivateAbility("P1-garden"))
 
@@ -591,7 +597,7 @@ def test_a_loss_a_card_prevents_is_not_offered_to_the_honor_interrupt(mishime, o
     if mishime:
         put_in_play(table, sensei(P1, printed_id="mishime_sensei"))
     _honor_card(table, "P2-honor0", P2)
-    session = EngineSession.start(table, P1)
+    session = EngineSession.start(table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.game.table.cards_by_id["disgraced"].dishonor()
 
     session.act(P1, PlayStrategy("forget"))
@@ -655,7 +661,7 @@ def _fear_announced(
             _courage_card(state, f"{seat.name}-courage{index}", seat)
     for card_id, printed_id, owner, *text in strategies:
         _strategy(state, card_id, printed_id, owner, text=text[0] if text else "")
-    session = EngineSession.start(state, ATTACKER)
+    session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(ATTACKER, DeclareAttack())
     session.submit(ATTACKER, DecisionResponse(("raider@0",)))
@@ -882,9 +888,12 @@ def test_a_played_interrupt_rejoins_the_cascade_where_the_fear_stood(reacting):
         {}, strategies=(OKURA,), probe="fear_then_honor_probe", watcher="destroyed_probe"
     )
     honor_seen: list[int] = []
-    reacting(
-        Destroyed, "destroyed_probe", lambda ctx: honor_seen.append(_honor(session, ATTACKER)) or []
-    )
+
+    def record_honor_seen(ctx) -> list:
+        honor_seen.append(_honor(session, ATTACKER))
+        return []
+
+    reacting(Destroyed, "destroyed_probe", record_honor_seen)
 
     session.act(DEFENDER, PlayInterrupt("okura"))
 
@@ -1023,7 +1032,7 @@ def test_a_cost_is_not_open_to_the_interrupt_step_but_the_effect_is():
 
 
 def test_a_delayed_change_at_the_end_of_the_turn_asks_nobody():
-    game = GameState.start(dealt_table(hand=0), P1)
+    game = GameState.start(dealt_table(hand=0), P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _honor_card(game.table, "P2-honor0", P2)
     game.action = DeclareAttack()
     game.delayed.append((END_OF_TURN, GainHonor(P1, -2)))
@@ -1189,7 +1198,7 @@ def _substitution_session(*, probe_cost: int = 0) -> EngineSession:
     """P2 has announced the probe against P1's victim through a session, so the tape holds the
     action a cancel unwinds to."""
     table = _substitution_game(probe_cost=probe_cost).table
-    session = EngineSession.start(table, P2)
+    session = EngineSession.start(table, P2, ruleset=ruleset.SHATTERED_EMPIRE)
     session.act(P2, ActivateAbility("P2-src"))
     session.submit(P2, DecisionResponse(("P1-victim",)))
     assert _asked(session) is P1
@@ -1298,7 +1307,7 @@ def test_backing_out_of_which_effect_unwinds_the_interrupt():
     game = two_seat_game()
     put_in_play(game, holding("P1-h", printed_id="two_gains_probe"))
     _honor_card(game.table, "P2-honor0", P2)
-    session = EngineSession.start(game.table, P1)
+    session = EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.act(P1, ActivateAbility("P1-h"))
     session.act(P2, PlayInterrupt("P2-honor0", "honor"))
     assert isinstance(session.game.pending, ChooseInterruptEffect)
@@ -1358,7 +1367,7 @@ def test_an_abilitys_effects_are_built_once_so_a_modification_finds_what_it_answ
     game = two_seat_game()
     put_in_play(game, holding("P1-h", printed_id="board_reading_probe"))
     _honor_card(game.table, "P2-honor0", P2)
-    session = EngineSession.start(game.table, P1)
+    session = EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.act(P1, ActivateAbility("P1-h"))
     session.submit(P1, DecisionResponse(("P1-h",)))
     assert _asked(session) is P2
@@ -1402,7 +1411,7 @@ def test_an_unstoppable_action_entitles_no_other_seat_to_interrupt():
     game = two_seat_game()
     put_in_play(game, holding("P1-h", printed_id="unstoppable_probe"))
     _honor_card(game.table, "P2-honor0", P2)
-    session = EngineSession.start(game.table, P1)
+    session = EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(P1, ActivateAbility("P1-h"))
 
@@ -1415,7 +1424,7 @@ def test_an_unstoppable_action_still_opens_the_step_for_its_own_seat():
     put_in_play(game, holding("P1-h", printed_id="unstoppable_probe"))
     _honor_card(game.table, "P1-honor0", P1)
     _honor_card(game.table, "P2-honor0", P2)
-    session = EngineSession.start(game.table, P1)
+    session = EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(P1, ActivateAbility("P1-h"))
 
@@ -1557,7 +1566,7 @@ def test_a_seat_with_no_unit_at_the_battle_is_not_offered_a_rulebook_interrupt()
     put_in_play(state, personality("raider", owner=ATTACKER, printed_id="battle_gain_probe"))
     put_in_play(state, personality("guard", owner=DEFENDER, force=2))
     _honor_card(state, "P2-honor0", DEFENDER)
-    session = EngineSession.start(state, ATTACKER)
+    session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(ATTACKER, DeclareAttack())
     session.submit(ATTACKER, DecisionResponse(("raider@0",)))
@@ -1606,7 +1615,7 @@ def test_cancelling_the_actions_own_question_unwinds_the_action_past_the_step():
     state = TableState.empty_two_seat()
     put_in_play(state, holding("P1-src", printed_id="gain_then_choose_probe"))
     _honor_card(state, "P1-honor0", P1)
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.act(P1, ActivateAbility("P1-src"))
     assert _asked(session) is P1
     session.act(P1, Pass())
@@ -1626,7 +1635,7 @@ def test_cancelling_the_actions_own_question_is_refused_once_another_seat_interr
     state = TableState.empty_two_seat()
     put_in_play(state, holding("P1-src", printed_id="gain_then_choose_probe"))
     _honor_card(state, "P2-honor0", P2)
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.act(P1, ActivateAbility("P1-src"))
     _discard_to_interrupt(session, P2, "P2-honor0", HONOR_DOWN)
     assert isinstance(session.game.pending, ChooseCards)

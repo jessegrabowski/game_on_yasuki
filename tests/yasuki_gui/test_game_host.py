@@ -3,6 +3,7 @@ from pathlib import Path
 import pytest
 from numpy.random import default_rng
 
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.game_pieces.prints import StrongholdPrint
 from yasuki_gui.services.game_host import GameHost
@@ -21,7 +22,7 @@ MISSING = DEMO_DECK_PATH.parent / "no_such_deck.yaml"
 
 
 def _host(human: Path = LOW_HONOR, opponent: Path = HIGH_HONOR) -> GameHost:
-    return GameHost(human, opponent, rng=default_rng(7))
+    return GameHost(human, opponent, rng=default_rng(7), ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _stronghold_name(host: GameHost, seat: PlayerId) -> str:
@@ -95,7 +96,7 @@ def test_a_failed_load_does_not_strand_the_next_one_on_the_bad_deck():
 def test_an_unreadable_opening_falls_back_to_the_placeholder_decks():
     """The client still has to open without a database, so the opening deal degrades where a
     deliberate deck load raises."""
-    host = GameHost(MISSING, MISSING, rng=default_rng(7))
+    host = GameHost(MISSING, MISSING, rng=default_rng(7), ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert _stronghold_name(host, PlayerId.P1) == "P1 Stronghold"
 
@@ -111,4 +112,4 @@ def test_a_defect_in_the_deal_is_not_hidden_by_the_fallback():
     """The opening deal degrades for an unreachable database or an unreadable decklist and for
     nothing else, so a broken deal surfaces instead of opening on placeholder cards."""
     with pytest.raises(TypeError):
-        GameHost(LOW_HONOR, HIGH_HONOR, rng=_BrokenRng())
+        GameHost(LOW_HONOR, HIGH_HONOR, rng=_BrokenRng(), ruleset=ruleset.SHATTERED_EMPIRE)

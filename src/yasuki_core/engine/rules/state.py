@@ -1,4 +1,5 @@
 from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
 
 from numpy.random import Generator, default_rng
 
@@ -22,6 +23,10 @@ from yasuki_core.engine.rules.turn.structure import (
 )
 from yasuki_core.engine.rules.vocabulary.victory import VictoryRule
 from yasuki_core.engine.rules.vocabulary.work import Modification, WorkItem
+
+# The ruleset module builds on engine modules that import this one.
+if TYPE_CHECKING:
+    from yasuki_core.ruleset import Ruleset
 
 
 def rules_at_start(table: TableState, seat: PlayerId) -> frozenset[VictoryRule]:
@@ -86,6 +91,9 @@ class GameState:
     gold : dict mapping PlayerId to int
         Each seat's transient gold pool. Gold produced during a cost payment pools here for further
         costs in the same phase and is cleared at the end of every phase.
+    ruleset : :class:`~yasuki_core.ruleset.Ruleset`
+        The rules this game is played under, fixed at game start. Every rule that differs by arc is
+        read from here.
     favor_holder : PlayerId or None
         The seat holding the Imperial Favor, or None if no one holds it. Default None.
     loser : PlayerId or None
@@ -268,6 +276,7 @@ class GameState:
     phase: Phase
     round: ActionRound
     gold: dict[PlayerId, int]
+    ruleset: "Ruleset"
     favor_holder: PlayerId | None = None
     loser: PlayerId | None = None
     loss_reason: str | None = None
@@ -326,7 +335,9 @@ class GameState:
         return self.loser is not None or self.winner is not None
 
     @classmethod
-    def start(cls, table: TableState, first_player: PlayerId, *, seed: int = 0) -> "GameState":
+    def start(
+        cls, table: TableState, first_player: PlayerId, *, ruleset: "Ruleset", seed: int = 0
+    ) -> "GameState":
         """Begin a game on ``table``: turn 1, ``first_player`` active, the Action phase, and an
         empty gold pool for every seat.
 
@@ -336,6 +347,8 @@ class GameState:
             The dealt board to play on.
         first_player : PlayerId
             The seat taking the first turn.
+        ruleset : :class:`~yasuki_core.ruleset.Ruleset`
+            The rules the game is played under.
         seed : int, optional
             Seeds the game's generator and is recorded in its log, which is what lets replay
             rebuild an identical one. Default 0.
@@ -348,6 +361,7 @@ class GameState:
             phase=Phase.ACTION,
             round=ActionRound(PHASE_TIMINGS[Phase.ACTION], priority=first_player),
             gold={seat: 0 for seat in table.seats},
+            ruleset=ruleset,
             active_rules={seat: rules_at_start(table, seat) for seat in table.seats},
             seed=seed,
             rng=default_rng(seed),

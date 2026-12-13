@@ -1,5 +1,6 @@
-from dataclasses import fields, is_dataclass
+from dataclasses import fields, is_dataclass, replace
 
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId, Rulebook
 from yasuki_core.engine.table import TableState, ZoneKey, ZoneRole, DeckKey
 from yasuki_core.game_pieces.constants import AttachmentType, Side
@@ -10,7 +11,7 @@ from yasuki_core.engine.redaction import HiddenCard, redact
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.battle.records import AttackPhase, BattlefieldInfo, BattleOutcome
 from yasuki_core.engine.rules.turn.structure import RESPONSE_TIMINGS, ActionRound, Phase, RoundKind
-from yasuki_core.engine.rules.vocabulary.segments import BattleSegment
+from yasuki_core.engine.rules.vocabulary.segments import BattleSegment, Segment
 from yasuki_core.engine.rules.vocabulary.decisions import ChooseDiscard
 from yasuki_core.engine import ops
 from yasuki_core.engine.rules import triggers
@@ -44,7 +45,9 @@ from tests.yasuki_core.engine.builders import (
 
 
 def _game() -> GameState:
-    return GameState.start(TableState.empty_two_seat(), PlayerId.P1, seed=7)
+    return GameState.start(
+        TableState.empty_two_seat(), PlayerId.P1, seed=7, ruleset=ruleset.SHATTERED_EMPIRE
+    )
 
 
 def test_rules_fields_are_public_to_both_seats():
@@ -732,6 +735,30 @@ def test_a_battlefield_with_no_outcome_names_nothing_destroyed():
     view = project(game, PlayerId.P1)
 
     assert view.attack.battlefields[0].destroyed_names == ()
+
+
+def test_an_attack_is_shown_in_the_words_and_sequence_of_the_games_ruleset():
+    renamed = replace(
+        ruleset.SHATTERED_EMPIRE,
+        segment_names={**ruleset.SHATTERED_EMPIRE.segment_names, Segment.FIGHT: "Resolve Battles"},
+        battle_segments=(BattleSegment.COMBAT, BattleSegment.RESOLUTION),
+        battle_segment_names={BattleSegment.COMBAT: "Melee", BattleSegment.RESOLUTION: "Outcome"},
+    )
+    game = two_seat_game(arc=renamed)
+    game.attack = AttackPhase(
+        attacker=PlayerId.P1,
+        defender=PlayerId.P2,
+        battlefields=(BattlefieldInfo(province=ZoneKey(PlayerId.P2, ZoneRole.PROVINCE, 0)),),
+        segment=Segment.FIGHT,
+        current=0,
+        battle_segment=BattleSegment.COMBAT,
+    )
+
+    attack = project(game, PlayerId.P1).attack
+
+    assert attack.segment_name == "Resolve Battles"
+    assert attack.battle_segment_name == "Melee"
+    assert attack.battle_segments == (BattleSegment.COMBAT, BattleSegment.RESOLUTION)
 
 
 def test_a_response_step_over_a_battles_resolution_names_the_segment():

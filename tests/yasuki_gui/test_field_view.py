@@ -1,5 +1,6 @@
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import (
     BoardPos,
@@ -208,7 +209,7 @@ class TestOffBoardReads:
         )
         state.cards_by_id["P2-h"] = held
         state.zones[ZoneKey(PlayerId.P2, ZoneRole.HAND)].add(held)
-        session = EngineSession.start(state, PlayerId.P1)
+        session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
         field.render_snapshot(session.project(PlayerId.P1).table, PlayerId.P1)
 
         # P1 reads the opponent's public counts through the projection...
@@ -237,7 +238,7 @@ class TestRulesModeRender:
         state.cards_by_id["P2-bf"] = secret
         state.battlefield.add(secret)
         state.positions["P2-bf"] = BoardPos(10.0, 10.0)
-        session = EngineSession.start(state, PlayerId.P1)
+        session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
         field.render_snapshot(session.project(PlayerId.P1).table, PlayerId.P1)
         return field
 
@@ -276,7 +277,7 @@ class TestRulesModeRender:
             state.battlefield.add(card)
             state.positions[card.id] = UNPLACED_BOARD_POS
         state.units["P1-katana"] = "P1-hero"
-        session = EngineSession.start(state, PlayerId.P1)
+        session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
         field.render_snapshot(session.project(PlayerId.P1).table, PlayerId.P1)
 
         hero_sprite = field.sprites[card_tag("P1-hero")]
@@ -327,7 +328,10 @@ class TestRulesModeRender:
         field, _ = loaded
         seat = field.seat
         state = self._unit_board(seat, ("katana", "banner"))
-        field.render_snapshot(EngineSession.start(state, seat).project(seat).table, seat)
+        field.render_snapshot(
+            EngineSession.start(state, seat, ruleset=ruleset.SHATTERED_EMPIRE).project(seat).table,
+            seat,
+        )
 
         drawn = [entry[0].id for entry in field._unit_draw_order(list(field._render_battlefield()))]
         assert drawn == ["banner", "katana", "hero"]
@@ -344,11 +348,17 @@ class TestRulesModeRender:
         seat = field.seat
 
         bare = self._unit_board(seat, ())
-        field.render_snapshot(EngineSession.start(bare, seat).project(seat).table, seat)
+        field.render_snapshot(
+            EngineSession.start(bare, seat, ruleset=ruleset.SHATTERED_EMPIRE).project(seat).table,
+            seat,
+        )
         alone = field.sprites[card_tag("hero")].y
 
         laden = self._unit_board(seat, ("katana", "banner"))
-        field.render_snapshot(EngineSession.start(laden, seat).project(seat).table, seat)
+        field.render_snapshot(
+            EngineSession.start(laden, seat, ruleset=ruleset.SHATTERED_EMPIRE).project(seat).table,
+            seat,
+        )
 
         assert field.sprites[card_tag("hero")].y == alone + 2 * ATTACH_STACK_OFFSET
         assert field.sprites[card_tag("banner")].y == alone  # the stack tops out where he stood
@@ -361,11 +371,17 @@ class TestRulesModeRender:
         far = next(other for other in PlayerId if other is not seat)
 
         bare = self._unit_board(far, ())
-        field.render_snapshot(EngineSession.start(bare, seat).project(seat).table, seat)
+        field.render_snapshot(
+            EngineSession.start(bare, seat, ruleset=ruleset.SHATTERED_EMPIRE).project(seat).table,
+            seat,
+        )
         alone = field.sprites[card_tag("hero")].y
 
         laden = self._unit_board(far, ("katana", "banner"))
-        field.render_snapshot(EngineSession.start(laden, seat).project(seat).table, seat)
+        field.render_snapshot(
+            EngineSession.start(laden, seat, ruleset=ruleset.SHATTERED_EMPIRE).project(seat).table,
+            seat,
+        )
 
         assert field.sprites[card_tag("hero")].y == alone
 
@@ -393,7 +409,10 @@ class TestRulesModeRender:
         for index in range(4):  # empty_two_seat builds no Provinces; the layout needs the row
             state.zones[ZoneKey(seat, ZoneRole.PROVINCE, index)] = ProvinceZone(owner=seat)
         state.province_attachments[wall.id] = province
-        field.render_snapshot(EngineSession.start(state, seat).project(seat).table, seat)
+        field.render_snapshot(
+            EngineSession.start(state, seat, ruleset=ruleset.SHATTERED_EMPIRE).project(seat).table,
+            seat,
+        )
 
         rendered = list(field._render_battlefield())
         assert "wall" not in field._home_positions(rendered, *field._canvas_size())
@@ -433,7 +452,12 @@ class TestRulesModeRender:
             state.positions[card_id] = UNPLACED_BOARD_POS
             state.province_attachments[card_id] = province
         viewer = field.seat
-        field.render_snapshot(EngineSession.start(state, viewer).project(viewer).table, viewer)
+        field.render_snapshot(
+            EngineSession.start(state, viewer, ruleset=ruleset.SHATTERED_EMPIRE)
+            .project(viewer)
+            .table,
+            viewer,
+        )
         return province
 
     def test_a_second_fortification_draws_behind_the_first(self, loaded):
@@ -508,7 +532,7 @@ class TestRulesModeRender:
             state.battlefield.add(card)
             state.positions[card.id] = UNPLACED_BOARD_POS
         state.units["P1-katana"] = "P1-hero"
-        session = EngineSession.start(state, PlayerId.P1)
+        session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
         field.render_snapshot(session.project(PlayerId.P1).table, PlayerId.P1)
 
         rendered = list(field._render_battlefield())
@@ -523,7 +547,7 @@ class TestRulesModeRender:
             state.cards_by_id[card.id] = card
             state.battlefield.add(card)
             state.positions[card.id] = UNPLACED_BOARD_POS
-        session = EngineSession.start(state, PlayerId.P1)
+        session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
         field.render_snapshot(session.project(PlayerId.P1).table, PlayerId.P1)
         return field._home_positions(list(field._render_battlefield()), *field._canvas_size())
 
@@ -662,7 +686,7 @@ class TestRulesModeRender:
             state.battlefield.add(copy)
             state.positions[copy.id] = UNPLACED_BOARD_POS
 
-        session = EngineSession.start(state, PlayerId.P1)
+        session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
         table = session.game.table
         if modified.get("attached"):
             charm = L5RCard.of(
@@ -774,7 +798,7 @@ class TestRulesModeRender:
             state.cards_by_id[copy.id] = copy
             state.battlefield.add(copy)
             state.positions[copy.id] = UNPLACED_BOARD_POS
-        session = EngineSession.start(state, PlayerId.P1)
+        session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
         session.game.table.cards_by_id["P1-b"].set_note("dishonored")
         view = session.project(PlayerId.P1)
         field.render_snapshot(view.table, PlayerId.P1, view.stats)
@@ -807,7 +831,7 @@ class TestRulesModeRender:
             state.cards_by_id[copy.id] = copy
             state.battlefield.add(copy)
             state.positions[copy.id] = UNPLACED_BOARD_POS
-        session = EngineSession.start(state, PlayerId.P1)
+        session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
         def row():
             view = session.project(PlayerId.P1)
@@ -838,7 +862,7 @@ class TestRulesModeRender:
             state.cards_by_id[copy.id] = copy
             state.battlefield.add(copy)
             state.positions[copy.id] = UNPLACED_BOARD_POS
-        session = EngineSession.start(state, PlayerId.P1)
+        session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
         for card_id in ("P1-a", "P1-b"):
             session.game.table.cards_by_id[card_id].set_note("dishonored")
         view = session.project(PlayerId.P1)
@@ -865,7 +889,7 @@ class TestRulesModeRender:
         state.cards_by_id["P2-bf"] = secret
         state.battlefield.add(secret)
         state.positions["P2-bf"] = UNPLACED_BOARD_POS
-        session = EngineSession.start(state, PlayerId.P1)
+        session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
         field.render_snapshot(session.project(PlayerId.P1).table, PlayerId.P1)
 
         assert isinstance(field.sprites[card_tag("P2-bf")].card, HiddenFace)
@@ -893,7 +917,7 @@ class TestRulesModeRender:
             state.battlefield.add(copy)
             state.positions[card_id] = UNPLACED_BOARD_POS
         state.controllers["seized"] = PlayerId.P1
-        session = EngineSession.start(state, PlayerId.P1)
+        session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
         view = session.project(PlayerId.P1)
         field.render_snapshot(view.table, PlayerId.P1, view.stats)
 
@@ -1183,7 +1207,7 @@ class TestDividingCreationsOnTheBoard:
         put_in_play(game, personality("suiteiru", printed_id="suiteiru_no_oni", force=5, chi=3))
         put_in_play(game, personality("victim", chi=3))
         put_in_play(game, personality("bearer", chi=2))
-        session = EngineSession.start(game.table, PlayerId.P1)
+        session = EngineSession.start(game.table, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
         session.act(PlayerId.P1, ActivateAbility("suiteiru"))
         session.submit(PlayerId.P1, DecisionResponse(("victim",)))
         pending = session.game.pending

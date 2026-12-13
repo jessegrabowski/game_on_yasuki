@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.abilities.costs import (
     BOW_WAIVERS,
@@ -66,7 +67,7 @@ def test_a_cost_that_pauses_resolves_before_the_ability_target():
     put_in_play(
         state, holding("tgt", printed_id="plain_farm", keywords=("Farm",), gold_production=2)
     )
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(PlayerId.P1, ActivateAbility("src"))
     assert isinstance(session.game.pending, ChooseCards)  # the cost's choice comes first

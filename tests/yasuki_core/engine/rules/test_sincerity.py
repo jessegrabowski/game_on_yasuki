@@ -1,5 +1,6 @@
 import json
 
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import DeckKey, TableState, ZoneKey, ZoneRole
 from yasuki_core.engine.zones import ProvinceZone
@@ -110,7 +111,7 @@ def test_sincerity_accrual_replays_through_a_full_turn():
     province.add(card)
     state.zones[ZoneKey(PlayerId.P1, ZoneRole.PROVINCE, 0)] = province
 
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     for _ in range(3):  # Action -> Battle -> Dynasty -> end of P1's turn
         end_phase(session)
 

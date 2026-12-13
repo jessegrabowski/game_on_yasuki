@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility
 from yasuki_core.engine.rules.vocabulary.decisions import (
@@ -28,7 +29,7 @@ def _temples_game() -> EngineSession:
         fate_card("deep", P1),
     ]
     state.decks[FATE].cards = [register(state, card) for card in reversed(deck)]
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _name(session: EngineSession, named: str) -> None:

@@ -101,7 +101,7 @@ def _board():
     )
     province_card(state, "cheap", printed_id="plain_holding", gold_cost=1, index=0)
     province_card(state, "dear", printed_id="other_holding", gold_cost=3, index=1)
-    return EngineSession.start(state, PlayerId.P1)
+    return EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _dynasty(session):
@@ -183,7 +183,7 @@ def test_is_legal_and_the_enumeration_agree_across_a_driven_game():
     # The fixtures above are hand-built and shallow. This walks real boards (refills, bowed
     # producers, spent gold, a used Legacy) and checks the two never diverge on any of them.
     table, first = build_state_from_deck(DECK, rng=np.random.default_rng(11))
-    session = EngineSession.start(table, first, seed=11)
+    session = EngineSession.start(table, first, seed=11, ruleset=ruleset.SHATTERED_EMPIRE)
     controls = {seat: Controls(make_policy("economic"), make_agent("paying")) for seat in PlayerId}
 
     checked = 0
@@ -218,7 +218,7 @@ def test_gold_reach_counts_a_bow_time_boost_the_seat_could_opt_into():
     # whether a Recruit is offered at all. `maximum_gold_production` is where that lives.
     state = TableState.empty_two_seat()
     put_in_play(state, holding("outlying", printed_id="outlying_farms", gold_production=3))
-    game = EngineSession.start(state, PlayerId.P1).game
+    game = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE).game
 
     reach = gold_reach(game, PlayerId.P1)
 
@@ -234,7 +234,7 @@ def test_gold_reach_leaves_a_producer_that_reads_its_target_variable():
     put_in_play(state, holding("farm", printed_id="plain_farm", gold_production=3))
     province_card(state, "jadecard", printed_id="plain_holding", keywords=("Jade",), gold_cost=1)
     province_card(state, "plain", printed_id="other_holding", gold_cost=1, index=1)
-    game = EngineSession.start(state, PlayerId.P1).game
+    game = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE).game
 
     reach = gold_reach(game, PlayerId.P1)
 
@@ -260,7 +260,7 @@ def test_a_recruit_reachable_only_by_a_self_grant_is_still_offered():
     is not in the list, the board gives no reason, and a policy never sees it."""
     state = TableState.empty_two_seat()
     put_in_play(state, holding("outlying", printed_id="outlying_farms", gold_production=2))
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     province_card(session.game, "target", seat=PlayerId.P1, gold_cost=4)
     end_phase(session)
     end_phase(session)
@@ -357,7 +357,7 @@ def _in_hand(state: TableState, card_id: str, printed_id: str):
 def test_an_ability_that_acts_from_the_hand_is_found_there():
     state = TableState.empty_two_seat()
     card = _in_hand(state, "strategy", "test_acts_from_hand")
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     open_timing = frozenset({ActionTiming.OPEN})
 
     found = playable(session.game, PlayerId.P1, open_timing)
@@ -372,7 +372,7 @@ def test_an_ability_that_acts_from_play_is_not_found_in_the_hand():
     every ability that already works."""
     state = TableState.empty_two_seat()
     _in_hand(state, "not_yet", "test_acts_from_play")
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     open_timing = frozenset({ActionTiming.OPEN})
 
     assert playable(session.game, PlayerId.P1, open_timing) == []
@@ -383,7 +383,7 @@ def test_a_card_in_hand_is_never_activated_in_play():
     Gold Cost and goes to the discard, neither of which that action does."""
     state = TableState.empty_two_seat()
     card = _in_hand(state, "strategy", "test_acts_from_hand")
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert ActivateAbility(card.id) not in session.legal_actions(PlayerId.P1)
 
@@ -391,7 +391,7 @@ def test_a_card_in_hand_is_never_activated_in_play():
 def test_an_ability_that_acts_from_a_province_is_offered_there():
     state = TableState.empty_two_seat()
     card = province_card(state, "event", printed_id="test_acts_from_province")
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert ActivateAbility(card.id) in session.legal_actions(PlayerId.P1)
 
@@ -401,7 +401,7 @@ def test_an_ability_that_acts_from_a_province_is_not_offered_face_down():
     what starts in a Province, so this is the state a refill leaves behind mid-game."""
     state = TableState.empty_two_seat()
     province_card(state, "event", printed_id="test_acts_from_province")
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.game.table.cards_by_id["event"].turn_face_down()
 
     assert ActivateAbility("event") not in session.legal_actions(PlayerId.P1)
@@ -411,7 +411,7 @@ def test_an_ability_that_acts_from_a_province_is_not_offered_in_play():
     """The scope says where the card acts from, so it excludes as well as it includes."""
     state = TableState.empty_two_seat()
     put_in_play(state, holding("event", printed_id="test_acts_from_province"))
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert ActivateAbility("event") not in session.legal_actions(PlayerId.P1)
 
@@ -421,7 +421,7 @@ def test_a_province_ability_is_not_offered_for_another_seats_card():
     Asking P2 instead would pass on P2 having no actions at all."""
     state = TableState.empty_two_seat()
     province_card(state, "event", printed_id="test_acts_from_province", seat=PlayerId.P2)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert ActivateAbility("event") not in session.legal_actions(PlayerId.P1)
 
@@ -434,7 +434,7 @@ def test_an_ability_in_play_is_not_offered_from_a_province():
         state, "millet", printed_id="millet_farm", keywords=("Farm",), gold_production=1
     )
     put_in_play(state, holding("farm", printed_id="plain_farm", keywords=("Farm",)))
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert ActivateAbility(card.id) not in session.legal_actions(PlayerId.P1)
 
@@ -461,7 +461,7 @@ def test_an_ability_may_act_from_more_than_one_place(in_play):
         put_in_play(state, holding("event", printed_id="test_acts_from_either"))
     else:
         province_card(state, "event", printed_id="test_acts_from_either")
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert ActivateAbility("event") in session.legal_actions(PlayerId.P1)
 
@@ -493,7 +493,7 @@ def _two_ability_game():
     state = TableState.empty_two_seat()
     put_in_play(state, holding("src", printed_id="test_two_abilities"))
     put_in_play(state, holding("tgt", printed_id="plain_farm", gold_production=2))
-    return EngineSession.start(state, PlayerId.P1)
+    return EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_both_of_a_cards_abilities_are_offered():
@@ -552,7 +552,7 @@ def test_a_round_offers_only_the_abilities_its_designator_permits():
         state = TableState.empty_two_seat()
         put_in_play(state, holding("src", printed_id="test_split_designators"))
         put_in_play(state, holding("tgt", printed_id="plain_farm", gold_production=2))
-        session = EngineSession.start(state, PlayerId.P1)
+        session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
         offered = [
             action
@@ -581,7 +581,7 @@ def test_a_spell_on_a_shugenja_may_be_cast():
         attachment("spell", attachment_type=AttachmentType.SPELL, printed_id="test_acts_from_play"),
         caster.id,
     )
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     offered = activatable(session.game, PlayerId.P1, frozenset({ActionTiming.OPEN}))
 
@@ -599,7 +599,7 @@ def test_a_spell_is_not_cast_from_a_personality_who_is_no_shugenja():
         attachment("spell", attachment_type=AttachmentType.SPELL, printed_id="test_acts_from_play"),
         bushi.id,
     )
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert activatable(session.game, PlayerId.P1, frozenset({ActionTiming.OPEN})) == []
 
@@ -626,7 +626,7 @@ def test_a_bowed_card_offers_nothing():
     what stops it. This ability costs nothing at all."""
     state = TableState.empty_two_seat()
     put_in_play(state, holding("probe", printed_id="test_bows_to_act"))
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     assert ActivateAbility("probe") in session.legal_actions(PlayerId.P1)
 
     session.game.table.cards_by_id["probe"].bow()
@@ -639,7 +639,7 @@ def test_a_tireless_ability_survives_its_card_being_bowed():
     on is bowed" (CR, Tireless)."""
     state = TableState.empty_two_seat()
     put_in_play(state, holding("probe", printed_id="test_acts_while_bowed"))
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.game.table.cards_by_id["probe"].bow()
 
     assert ActivateAbility("probe") in session.legal_actions(PlayerId.P1)
@@ -666,7 +666,7 @@ def test_a_bowed_card_earns_its_seat_no_absent_opportunity():
     card's ability cannot be used, so it is no reason to open one."""
     state = TableState.empty_two_seat()
     put_in_play(state, holding("probe", printed_id="test_absent_probe"))
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     assert has_absent_ability(session.game, PlayerId.P1)
 
     session.game.table.cards_by_id["probe"].bow()
@@ -677,7 +677,7 @@ def test_a_bowed_card_earns_its_seat_no_absent_opportunity():
 def test_a_bowed_tireless_card_still_earns_the_absent_opportunity():
     state = TableState.empty_two_seat()
     put_in_play(state, holding("probe", printed_id="test_absent_tireless_probe"))
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.game.table.cards_by_id["probe"].bow()
 
     assert has_absent_ability(session.game, PlayerId.P1)
@@ -697,7 +697,7 @@ def _game_with_stronghold_clan(clan: str | None) -> GameState:
             clan=clan,
         ),
     )
-    return GameState.start(state, PlayerId.P1)
+    return GameState.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_recruit_cost_adds_the_off_clan_surcharge_only_for_a_different_clan():
@@ -724,7 +724,7 @@ def test_recruit_cost_adds_the_off_clan_surcharge_only_for_a_different_clan():
     )
 
     assert legality.recruit_cost(game, same) == 4
-    assert legality.recruit_cost(game, other) == 4 + ruleset.ACTIVE.off_clan_surcharge
+    assert legality.recruit_cost(game, other) == 4 + ruleset.SHATTERED_EMPIRE.off_clan_surcharge
 
 
 def test_recruit_cost_charges_no_surcharge_when_clan_alignment_is_unknown():
@@ -782,7 +782,7 @@ def test_recruit_cost_surcharges_a_personality_aligned_to_another_clan():
     game = _game_with_stronghold_clan("Scorpion")
     assert (
         legality.recruit_cost(game, _personality(("Crane",)))
-        == 5 + ruleset.ACTIVE.off_clan_surcharge
+        == 5 + ruleset.SHATTERED_EMPIRE.off_clan_surcharge
     )
 
 
@@ -802,13 +802,13 @@ def test_a_stronghold_printing_several_clans_surcharges_none_of_them():
             clans=("Lion", "Crane"),
         ),
     )
-    game = GameState.start(state, PlayerId.P1)
+    game = GameState.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert legality.recruit_cost(game, _personality(("Lion",))) == 5
     assert legality.recruit_cost(game, _personality(("Crane",))) == 5
     assert (
         legality.recruit_cost(game, _personality(("Scorpion",)))
-        == 5 + ruleset.ACTIVE.off_clan_surcharge
+        == 5 + ruleset.SHATTERED_EMPIRE.off_clan_surcharge
     )
 
 
@@ -849,7 +849,7 @@ def _discount_game(*, clan=None, first_player=PlayerId.P1, in_play=()):
     )
     for card in in_play:
         put_in_play(state, card)
-    return GameState.start(state, first_player)
+    return GameState.start(state, first_player, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _holding(printed_id: str, gold_cost: int, clan: str | None = None) -> L5RCard:
@@ -920,7 +920,9 @@ def test_recruit_discount_stacks_additively_with_the_off_clan_surcharge():
         "moto_traders", gold_cost=5, clan="Unicorn"
     )  # off-clan from the Crab stronghold
     # Both apply and sum: +2 off-clan surcharge, -1 Merchant Caravan discount.
-    assert legality.recruit_cost(game, traders) == 5 + ruleset.ACTIVE.off_clan_surcharge - 1
+    assert (
+        legality.recruit_cost(game, traders) == 5 + ruleset.SHATTERED_EMPIRE.off_clan_surcharge - 1
+    )
 
 
 def _use(session: EngineSession, card_id: str) -> None:
@@ -936,7 +938,7 @@ def test_an_ability_in_play_is_once_per_turn_unless_repeatable():
     state = TableState.empty_two_seat()
     put_in_play(state, holding("once", printed_id="test_acts_from_play"))
     put_in_play(state, holding("again", printed_id="test_repeats_in_play"))
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     _use(session, "once")
     _use(session, "again")
@@ -949,7 +951,7 @@ def test_an_ability_in_play_is_once_per_turn_unless_repeatable():
 def test_a_granted_additional_use_offers_a_used_ability_once_more():
     state = TableState.empty_two_seat()
     put_in_play(state, holding("once", printed_id="test_acts_from_play"))
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _use(session, "once")
 
     resolve_effects(
@@ -964,7 +966,7 @@ def test_a_granted_additional_use_offers_a_used_ability_once_more():
 def test_a_used_ability_is_offered_again_next_turn():
     state = TableState.empty_two_seat()
     put_in_play(state, holding("once", printed_id="test_acts_from_play"))
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _use(session, "once")
     end_turn(session)
     end_turn(session)
@@ -976,7 +978,7 @@ def test_a_used_ability_is_offered_again_next_turn():
 def test_using_one_keyed_ability_leaves_the_cards_other_one_offered():
     state = TableState.empty_two_seat()
     put_in_play(state, holding("twice", printed_id="test_two_keyed_abilities"))
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(PlayerId.P1, ActivateAbility("twice", "first"))
     session.submit(PlayerId.P1, DecisionResponse(("twice",)))
@@ -988,13 +990,11 @@ def test_using_one_keyed_ability_leaves_the_cards_other_one_offered():
     assert ActivateAbility("twice", "second") in offered
 
 
-def test_an_arc_without_the_rule_lets_every_ability_repeat(monkeypatch):
-    monkeypatch.setattr(
-        ruleset, "ACTIVE", dataclasses.replace(ruleset.ACTIVE, abilities_once_per_turn=False)
-    )
+def test_an_arc_without_the_rule_lets_every_ability_repeat():
+    arc = dataclasses.replace(ruleset.SHATTERED_EMPIRE, abilities_once_per_turn=False)
     state = TableState.empty_two_seat()
     put_in_play(state, holding("once", printed_id="test_acts_from_play"))
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=arc)
 
     _use(session, "once")
 
@@ -1013,7 +1013,7 @@ def test_dynasty_discard_is_offered_on_each_face_up_province_card_and_no_face_do
     state = TableState.empty_two_seat()
     province_card(state, "shown", index=0)
     province_card(state, "hidden", index=1)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     # Turned down after the start, which reveals every Province.
     session.game.table.cards_by_id["hidden"].turn_face_down()
 
@@ -1025,10 +1025,10 @@ def test_dynasty_discard_is_offered_on_each_face_up_province_card_and_no_face_do
 
 
 def test_dynasty_discard_is_not_rationed_by_the_once_per_turn_rule():
-    assert ruleset.ACTIVE.abilities_once_per_turn
+    assert ruleset.SHATTERED_EMPIRE.abilities_once_per_turn
     state = TableState.empty_two_seat()
     province_card(state, "junk")
-    session = _dynasty(EngineSession.start(state, PlayerId.P1))
+    session = _dynasty(EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE))
     session.act(PlayerId.P1, ActivateAbility("junk", DYNASTY_DISCARD))
     junk = session.game.table.cards_by_id["junk"]
 
@@ -1112,7 +1112,7 @@ def _in_discard(state: TableState, card_id: str, printed_id: str) -> L5RCard:
 def test_only_an_ability_that_acts_from_the_discard_pile_is_found_there(printed_id, offered):
     state = TableState.empty_two_seat()
     card = _in_discard(state, "discarded", printed_id)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert (ActivateAbility(card.id) in session.legal_actions(PlayerId.P1)) is offered
 
@@ -1137,7 +1137,7 @@ for _key, _limit_key in (("printed", None), ("copy", "printed")):
 def test_a_copy_counting_its_uses_under_the_printed_key_spends_the_printed_ability():
     state = TableState.empty_two_seat()
     put_in_play(state, holding("shared", printed_id="test_shared_limit"))
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(PlayerId.P1, ActivateAbility("shared", "copy"))
 
@@ -1148,7 +1148,7 @@ def test_a_copy_counting_its_uses_under_the_printed_key_spends_the_printed_abili
 def _discard_copy_for_the_named_card(game, card, context):
     if card.id != context[0]:
         return None
-    (printed,) = printed_abilities(card)
+    (printed,) = printed_abilities(game, card)
     return dataclasses.replace(printed, key="copy", located_at=(CardLocation.DISCARD,))
 
 
@@ -1159,7 +1159,7 @@ def test_a_seat_grant_offers_its_one_card_an_ability_from_the_discard_pile():
         put_in_play(state, holding("granter", printed_id="discard_grant_probe"))
         named = _in_discard(state, "named", "test_acts_from_play")
         other = _in_discard(state, "other", "test_acts_from_play")
-        session = EngineSession.start(state, PlayerId.P1)
+        session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
         session.game.ongoing.append(
             SeatAbilityGrant("granter", PlayerId.P1, (named.id,), ADDITIONAL_ACTION_SPENT)
         )

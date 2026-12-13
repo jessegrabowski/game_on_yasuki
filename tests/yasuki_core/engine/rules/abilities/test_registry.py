@@ -575,33 +575,31 @@ def _probe_card(printed_id: str) -> L5RCard:
     )
 
 
-def test_an_ability_naming_a_ruleset_is_read_only_while_it_is_active(monkeypatch):
+def test_an_ability_naming_a_ruleset_is_read_only_in_a_game_under_it():
     plain = _ABILITIES["millet_farm"][0]
     register_ability("scope_probe", replace(plain, label="ShE", ruleset=SHE))
     register_ability("scope_probe", replace(plain, label="Imperial", ruleset=IMPERIAL))
 
     try:
-        game = two_seat_game()
         card = _probe_card("scope_probe")
-        assert [held.label for held in abilities_for(game, card)] == ["ShE"]
+        shattered = two_seat_game(arc=ruleset.SHATTERED_EMPIRE)
+        imperial = two_seat_game(arc=ruleset.IMPERIAL)
 
-        monkeypatch.setattr(ruleset, "ACTIVE", ruleset.IMPERIAL)
-        assert [held.label for held in abilities_for(game, card)] == ["Imperial"]
+        assert [held.label for held in abilities_for(shattered, card)] == ["ShE"]
+        assert [held.label for held in abilities_for(imperial, card)] == ["Imperial"]
     finally:
         _ABILITIES.pop("scope_probe")
 
 
-def test_an_ability_naming_no_ruleset_is_read_under_every_one(monkeypatch):
+def test_an_ability_naming_no_ruleset_is_read_under_every_one():
     plain = _ABILITIES["millet_farm"][0]
     register_ability("scope_probe", plain)
 
     try:
-        game = two_seat_game()
         card = _probe_card("scope_probe")
-        assert abilities_for(game, card) == (plain,)
 
-        monkeypatch.setattr(ruleset, "ACTIVE", ruleset.IMPERIAL)
-        assert abilities_for(game, card) == (plain,)
+        assert abilities_for(two_seat_game(arc=ruleset.SHATTERED_EMPIRE), card) == (plain,)
+        assert abilities_for(two_seat_game(arc=ruleset.IMPERIAL), card) == (plain,)
     finally:
         _ABILITIES.pop("scope_probe")
 
@@ -625,7 +623,7 @@ def test_ability_registrations_lists_what_is_in_force_under_one_ruleset():
     register_ability("scope_probe", replace(plain, ruleset=IMPERIAL))
 
     try:
-        assert "scope_probe" not in ability_registrations()
+        assert "scope_probe" not in ability_registrations(ruleset_name=SHE)
         assert ability_registrations(ruleset_name=IMPERIAL)["scope_probe"] == (
             replace(plain, ruleset=IMPERIAL),
         )

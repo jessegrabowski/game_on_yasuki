@@ -1,5 +1,6 @@
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT, RECRUIT_WITH_INVEST
 from yasuki_core.engine.players import PlayerId, Rulebook
 from yasuki_core.engine.rules import legality
@@ -110,7 +111,7 @@ def _jomei_game():
     put_in_play(game, personality("jomei", printed_id="chuda_jomei", name="Chuda Jomei"))
     put_in_play(game, personality("monk", keywords=("Monk",)))
     put_in_play(game, personality("oni", keywords=("Nonhuman", "Oni")))
-    return EngineSession.start(game.table, P1)
+    return EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_chuda_jomei_costs_three_honor_to_enter_play():
@@ -161,7 +162,7 @@ def _kengun_game():
     put_in_play(game, holding("grounds", printed_id="kengun_grounds", name="Kengun Grounds"))
     put_in_play(game, personality("tainted", force=2, chi=3, keywords=("Shadowlands",)))
     put_in_play(game, personality("clean", force=2, chi=3, keywords=("Samurai",)))
-    return EngineSession.start(game.table, P1)
+    return EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_kengun_grounds_costs_two_honor_to_open():
@@ -238,7 +239,7 @@ def _ikarichi_game(*, wind: str | None = None):
     province = ProvinceZone(owner=P1)
     province.add(ikarichi)
     state.zones[ZoneKey(P1, ZoneRole.PROVINCE, 0)] = province
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)  # Action -> Battle
     end_phase(session)  # Battle -> Dynasty
     return session
@@ -325,7 +326,7 @@ def _tengoku_game():
     )
     put_in_play(game, personality("shugenja", force=1, chi=4, keywords=("Shugenja",)))
     attached(game, attachment("spell", printed_id="walk_with_tengoku"), "shugenja")
-    return EngineSession.start(game.table, P1)
+    return EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _fushicho_of(session):
@@ -382,7 +383,7 @@ def _traders_game(*, in_deck=2):
     game.table.decks[DeckKey(P1, Side.FATE)].cards = [
         register(game.table, fate_card(f"f{index}", P1)) for index in range(in_deck)
     ]
-    return EngineSession.start(game.table, P1)
+    return EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _hand_size(session):
@@ -424,7 +425,7 @@ def _band_game(*, mine=1, theirs=3):
         hand = game.table.zones[ZoneKey(seat, ZoneRole.HAND)]
         for index in range(count):
             hand.add(register(game.table, fate_card(f"{seat.name}-h{index}", seat)))
-    return EngineSession.start(game.table, P1)
+    return EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _hand(session, seat):
@@ -515,7 +516,7 @@ def _maya_game(*, courtier=True, filler=1):
     province = ProvinceZone(owner=P1)
     province.add(maya)
     state.zones[ZoneKey(P1, ZoneRole.PROVINCE, 0)] = province
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     end_phase(session)
     return session
@@ -599,7 +600,7 @@ def _hungry_moon_game() -> EngineSession:
     put_in_play(state, personality("kneeling", owner=P2))
     put_in_play(state, holding("market", owner=P2, counters={"wealth": 2}))
     put_in_play(state, holding("farm", owner=P2))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.game.table.cards_by_id["kneeling"].bow()
     return session
 
@@ -645,7 +646,7 @@ def _teru_game() -> EngineSession:
     put_in_play(state, personality("own", owner=P1))
     put_in_play(state, personality("theirs", owner=P2))
     put_in_play(state, personality("upright", owner=P2))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.game.table.cards_by_id["own"].dishonor()
     session.game.table.cards_by_id["theirs"].dishonor()
     return session
@@ -708,7 +709,7 @@ def _gihei_at_the_battle(*, gihei_assigned: bool) -> EngineSession:
     put_in_play(state, personality("gihei", printed_id="bayushi_gihei", force=3))
     put_in_play(state, personality("prober", printed_id=GIHEI_PROBE, force=3))
     put_in_play(state, personality("guard", owner=P2, force=1))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(P1, DeclareAttack())
     attackers = ("prober@0", "gihei@0") if gihei_assigned else ("prober@0",)
@@ -815,7 +816,7 @@ def _education_game(deck) -> EngineSession:
             )
         )
     state.decks[DeckKey(P1, Side.FATE)].cards = list(reversed(cards))
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _education_fate_deck(session: EngineSession) -> list[str]:
@@ -909,7 +910,7 @@ def test_bayushi_purimu_raises_no_yu_when_hired_killer_destroys_him_outside_batt
     )
     put_in_play(state, personality("witness"))
     killer = _hired_killer(state)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     honor = session.game.table.seats[PlayerId.P2].honor
 
     session.act(PlayerId.P1, PlayStrategy(killer.id))
@@ -1050,7 +1051,7 @@ def _with_regards_game(*, chi: int = 3, victim_cost: int = 5) -> EngineSession:
         gold_cost=0,
     )
     state.zones[ZoneKey(P1, ZoneRole.HAND)].add(register(state, regards))
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_with_regards_destroys_a_personality_under_the_targets_combined_chi():
@@ -1319,7 +1320,7 @@ def _sorrow_game():
         ),
         "host",
     )
-    return EngineSession.start(game.table, P1)
+    return EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _on_board(session):
@@ -1372,7 +1373,7 @@ def _grave_game(*, in_deck=True, in_discard=False):
         game.table.decks[DeckKey(P1, Side.DYNASTY)].cards = [event]
     if in_discard:
         game.table.zones[ZoneKey(P1, ZoneRole.DYNASTY_DISCARD)].add(event)
-    return EngineSession.start(game.table, P1)
+    return EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _grave_province(session, index):
@@ -1495,7 +1496,7 @@ def _kayo_game(*, force=4, enemy_chi=(3, 4)):
     put_in_play(game, personality("theirs", owner=P2, chi=3))
     for index, chi in enumerate(enemy_chi):
         put_in_play(game, personality(f"enemy{index}", owner=P2, chi=chi))
-    return EngineSession.start(game.table, P1)
+    return EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_kayo_no_oni_costs_four_honor_to_enter_play():
@@ -1611,7 +1612,7 @@ def _matters_of_succession_game(
         gold_cost=0,
     )
     state.zones[ZoneKey(P1, ZoneRole.HAND)].add(register(state, succession))
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _succession_deck(session: EngineSession) -> list[str]:

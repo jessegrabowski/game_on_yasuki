@@ -1,5 +1,6 @@
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.stats.card_values import effective_force
 from yasuki_core.engine.rules.abilities.costs import no_cost
@@ -72,7 +73,7 @@ def _flashy_in_hand(*copies: str) -> EngineSession:
                 ),
             )
         )
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _play(session: EngineSession, card_id: str) -> None:
@@ -149,7 +150,7 @@ def _doubt_game(deck: tuple[str, ...] = ("a", "b", "c", "d", "e")) -> EngineSess
     state.decks[DeckKey(P1, Side.FATE)].cards = [
         register(state, fate_card(card_id, P1)) for card_id in reversed(deck)
     ]
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _fate_deck(session: EngineSession) -> list[str]:

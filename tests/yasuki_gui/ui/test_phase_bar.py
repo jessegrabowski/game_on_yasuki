@@ -2,6 +2,7 @@ import tkinter as tk
 
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import TableState
 from yasuki_core.engine.rules.turn.structure import Phase
@@ -18,7 +19,9 @@ def root():
 
 
 def _view(phase: Phase):
-    session = EngineSession.start(TableState.empty_two_seat(), PlayerId.P1)
+    session = EngineSession.start(
+        TableState.empty_two_seat(), PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     session.game.phase = phase
     return session.project(PlayerId.P1)
 

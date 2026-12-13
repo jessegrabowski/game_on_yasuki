@@ -62,7 +62,7 @@ def test_the_ninja_who_returns_belongs_to_the_clan_his_controller_plays():
 
     kaxt = _returned(game)
     assert kaxt.clan == "Scorpion"
-    assert card_alignments(kaxt) == {ruleset.SCORPION}
+    assert card_alignments(game, kaxt) == {ruleset.SCORPION}
 
 
 def test_an_unaligned_controller_gets_the_ninja_as_printed():
@@ -70,7 +70,7 @@ def test_an_unaligned_controller_gets_the_ninja_as_printed():
 
     resolve_effects(game, [Destroy("kaxt", P1)])
 
-    assert card_alignments(_returned(game)) == set()
+    assert card_alignments(game, _returned(game)) == set()
 
 
 def test_kaxt_returns_when_his_personality_takes_him_down_with_him():

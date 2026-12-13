@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.board.queries import has_keyword
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility
@@ -29,7 +30,7 @@ def _temple_game() -> EngineSession:
     put_in_play(state, register(state, personality("shugenja", keywords=("Shugenja",))))
     put_in_play(state, register(state, personality("bushi", keywords=("Bushi",))))
     put_in_play(state, register(state, personality("theirs", owner=P2, keywords=("Monk",))))
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_temple_to_the_elements_targets_your_monks_and_shugenja_bowed_or_not():

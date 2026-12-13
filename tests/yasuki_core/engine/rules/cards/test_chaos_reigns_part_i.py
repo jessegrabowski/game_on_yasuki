@@ -2,6 +2,7 @@ from dataclasses import replace
 
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.vocabulary.locations import CardLocation
 from yasuki_core.engine.players import PlayerId, Rulebook
 from yasuki_core.engine.rules import legality, triggers
@@ -128,7 +129,7 @@ def _caravansary_game(*, wealth=0, discarder=P1, in_hand=1):
     for index in range(in_hand):
         _hand_a_fate_card(game.table, discarder, f"spare-fate-{index}")
     _register_probe()
-    return EngineSession.start(game.table, P1)
+    return EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _step_is_open(session) -> bool:
@@ -214,7 +215,7 @@ def test_a_dynasty_discard_offers_nothing():
         holding("caravansary", printed_id="caravansary", name="Caravansary", gold_production=2),
     )
     province_card(game, "spare-dynasty", seat=P1, name="Spare")
-    session = EngineSession.start(game.table, P1)
+    session = EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)  # Action -> Battle
     end_phase(session)  # Battle -> Dynasty, where a Province card may be discarded
 
@@ -266,7 +267,9 @@ def test_a_caravansary_already_at_three_is_not_offered():
 def _oaths_game(*, holds_favor: bool = True, yojimbo: bool = False) -> GameState:
     """A battle each side has a unit in, so the Rule of Presence is what lets P1 act at all, with
     an enemy Personality to send home."""
-    game = GameState.start(TableState.empty_two_seat(), PlayerId.P1, seed=0)
+    game = GameState.start(
+        TableState.empty_two_seat(), PlayerId.P1, seed=0, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     game.table.creatable_tokens[IMPERIAL_FAVOR_ID] = RulebookPrint(
         name="The Imperial Favor", side=Side.FATE, printed_id=IMPERIAL_FAVOR_ID
     )
@@ -464,7 +467,9 @@ def test_the_second_clause_is_not_offered_when_neither_half_can_be_paid():
 
 def _manjodh_game(*, has_wind: bool = False) -> GameState:
     """Manjodh in play, his controller holding no Favor, so he is the only way to pay one."""
-    game = GameState.start(TableState.empty_two_seat(), PlayerId.P1, seed=0)
+    game = GameState.start(
+        TableState.empty_two_seat(), PlayerId.P1, seed=0, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     put_in_play(game, personality("manjodh", printed_id="manjodh"))
     if has_wind:
         put_in_play(game, wind_card(PlayerId.P1))
@@ -530,7 +535,7 @@ def _fashions_on_doji(*, envoy_probe: str = POLITICAL_PROBE) -> EngineSession:
         attachment("kimono", printed_id="latest_fashions", keywords=(keywords.KIMONO,)),
         "doji",
     )
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_latest_fashions_gains_honor_after_a_political_action_from_its_wearer():
@@ -566,7 +571,7 @@ def test_latest_fashions_is_not_offered_after_a_plain_action():
 
 
 def test_a_personality_wearing_a_kimono_may_not_attach_another():
-    game = GameState.start(TableState.empty_two_seat(), P1)
+    game = GameState.start(TableState.empty_two_seat(), P1, ruleset=ruleset.SHATTERED_EMPIRE)
     doji = put_in_play(game, personality("doji"))
     bare = put_in_play(game, personality("bare"))
     attached(game, attachment("silk", keywords=(keywords.KIMONO,)), "doji")
@@ -599,7 +604,7 @@ def _bowed_estate_with_shrine(*, shrine_bowed: bool = False) -> EngineSession:
     )
     put_in_play(state, holding("shrine", printed_id="shrine_to_inari"))
     _hand_a_fate_card(state, P1, "spare")
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     # Bowed after the game opens, since opening straightens the active seat's board.
     session.game.table.cards_by_id["estate"].bow()
     if shrine_bowed:

@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility, Pass
@@ -42,7 +43,7 @@ def _garden_game(printed_id: str = "poorly_placed_garden") -> EngineSession:
     province = ProvinceZone(owner=P1)
     province.add(garden)
     state.zones[FIRST] = province
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)  # Action -> Battle
     end_phase(session)  # Battle -> Dynasty
     session.act(P1, ActivateAbility("garden", RECRUIT))
@@ -75,7 +76,7 @@ def test_poorly_placed_garden_bows_itself_for_two_honor():
             holding("garden", printed_id="poorly_placed_garden", owner=P1, gold_cost=5),
         ),
     )
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(P1, ActivateAbility("garden"))
 
@@ -92,7 +93,7 @@ def test_poorly_placed_garden_is_not_offered_on_another_players_turn():
             holding("garden", printed_id="poorly_placed_garden", owner=P1, gold_cost=5),
         ),
     )
-    session = EngineSession.start(state, PlayerId.P2)
+    session = EngineSession.start(state, PlayerId.P2, ruleset=ruleset.SHATTERED_EMPIRE)
     session.act(PlayerId.P2, Pass())
 
     assert session.game.round.priority is P1

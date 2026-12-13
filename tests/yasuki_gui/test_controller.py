@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.session import EngineSession
 from yasuki_core.engine.table import DeckKey, TableState, ZoneKey, ZoneRole
@@ -14,7 +15,9 @@ def _at(field, tag):
 
 def _in_rules_mode(field):
     """Put the field in rules mode, which is what gates the board menu."""
-    session = EngineSession.start(TableState.empty_two_seat(), PlayerId.P1)
+    session = EngineSession.start(
+        TableState.empty_two_seat(), PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     field.render_snapshot(session.project(PlayerId.P1).table, PlayerId.P1)
 
 

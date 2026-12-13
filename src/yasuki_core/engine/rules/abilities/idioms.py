@@ -52,7 +52,7 @@ from yasuki_core.engine.rules.vocabulary.game_events import (
     Destroying,
 )
 from yasuki_core.engine.rules.vocabulary.work import Provenance
-from yasuki_core.ruleset import RingEntry, ring_entry
+from yasuki_core.ruleset import RingEntry
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.counters import WEALTH
 from yasuki_core.game_pieces.text_split import strip_markup
@@ -228,8 +228,9 @@ def _resolve_trait_entry(
 def _offer_entry(ctx: TriggerContext) -> list[Effect]:
     """Ask the card's owner whether to put it into play from hand, as a Ring whose condition has
     just been fulfilled may enter (CR, Ring)."""
-    if ring_entry() is not RingEntry.IMMEDIATE:
-        raise NotImplementedError(f"{ring_entry().name} Ring entry is not implemented")
+    entry = ctx.game.ruleset.ring_entry
+    if entry is not RingEntry.IMMEDIATE:
+        raise NotImplementedError(f"{entry.name} Ring entry is not implemented")
     card = ctx.card
     if not may_join(ctx.game, card.owner, card):
         return []

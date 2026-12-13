@@ -2,7 +2,6 @@ from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass, replace
 from typing import NamedTuple
 
-from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules import triggers
 from yasuki_core.engine.rules.abilities.costs import can_pay, priced_cost
@@ -194,7 +193,7 @@ def card_interrupts_for(
 def _within_limit(game: GameState, seat: PlayerId, card: L5RCard, interrupt: Interrupt) -> bool:
     match interrupt.limit:
         case InterruptLimit.ONCE_PER_TURN:
-            once = ruleset.ACTIVE.abilities_once_per_turn
+            once = game.ruleset.abilities_once_per_turn
             return not (once and used_this_turn(game, card, INTERRUPT_TAG))
         case InterruptLimit.ONCE_PER_ACTION:
             return (_action_tag(card, interrupt), seat) not in game.interrupts_taken

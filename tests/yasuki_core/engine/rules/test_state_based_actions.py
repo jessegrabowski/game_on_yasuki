@@ -1,5 +1,6 @@
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT, RECRUIT_AND_PROCLAIM, is_recruit
 from yasuki_core.engine.players import PlayerId, Rulebook
 from yasuki_core.paths import DATABASE_DIR
@@ -440,7 +441,7 @@ def test_a_game_in_which_a_personality_dies_of_zero_chi_replays_to_the_same_stat
     province = ProvinceZone(owner=P1)
     province.add(register(table, doomed))
     table.zones[ZoneKey(P1, ZoneRole.PROVINCE, 0)] = province
-    session = EngineSession.start(table, P1, seed=4)
+    session = EngineSession.start(table, P1, seed=4, ruleset=ruleset.SHATTERED_EMPIRE)
 
     end_phase(session)  # Action -> Battle
     end_phase(session)  # Battle -> Dynasty, where a Recruit is on offer
@@ -470,7 +471,7 @@ def test_an_arriving_personality_dies_before_its_own_enter_play_trigger_runs(rea
         "state_based_actions_recruit_probe",
         lambda ctx: [AdjustCounter(ctx.card.id, counter_from_key("aura"), 4)],
     )
-    session = EngineSession.start(table, P1, seed=4)
+    session = EngineSession.start(table, P1, seed=4, ruleset=ruleset.SHATTERED_EMPIRE)
 
     end_phase(session)
     end_phase(session)
@@ -550,7 +551,7 @@ def test_proclaiming_a_personality_who_dies_on_arrival_still_gains_the_honor():
     province = ProvinceZone(owner=P1)
     province.add(register(table, doomed))
     table.zones[ZoneKey(P1, ZoneRole.PROVINCE, 0)] = province
-    session = EngineSession.start(table, P1, seed=4)
+    session = EngineSession.start(table, P1, seed=4, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     end_phase(session)
     before = session.game.table.seats[P1].honor

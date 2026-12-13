@@ -25,7 +25,12 @@ def _watching_game():
 
 def test_the_turn_start_sweep_raises_revealed_for_each_card_it_turns(reacting):
     seen = []
-    reacting(Revealed, "reveal_probe", lambda ctx: seen.append(ctx.event.card_id) or [])
+
+    def record_seen(ctx) -> list:
+        seen.append(ctx.event.card_id)
+        return []
+
+    reacting(Revealed, "reveal_probe", record_seen)
     game = _watching_game()
     province_card(game, "P1-a", seat=P1, face_up=False, index=0)
     province_card(game, "P1-b", seat=P1, face_up=False, index=1)
@@ -40,7 +45,12 @@ def test_a_card_already_face_up_is_not_revealed_again(reacting):
     # The event names the turn, not the state, so a card the sweep leaves alone raises nothing.
     # Otherwise every subscriber would fire again on each of the owner's turns.
     seen = []
-    reacting(Revealed, "reveal_probe", lambda ctx: seen.append(ctx.event.card_id) or [])
+
+    def record_seen(ctx) -> list:
+        seen.append(ctx.event.card_id)
+        return []
+
+    reacting(Revealed, "reveal_probe", record_seen)
     game = _watching_game()
     province_card(game, "P1-open", seat=P1, face_up=True, index=0)
 
@@ -54,7 +64,12 @@ def test_a_card_arriving_face_up_is_not_a_reveal(reacting):
     # turned into it. This is the distinction the event exists to draw, and the only thing keeping
     # a refill from looking identical to a reveal is that the refill never raises one.
     seen = []
-    reacting(Revealed, "reveal_probe", lambda ctx: seen.append(ctx.event.card_id) or [])
+
+    def record_seen(ctx) -> list:
+        seen.append(ctx.event.card_id)
+        return []
+
+    reacting(Revealed, "reveal_probe", record_seen)
     game = _watching_game()
     game.table.zones[PROVINCE] = ProvinceZone(owner=P1)
     arriving = L5RCard.of(
@@ -76,7 +91,12 @@ def test_a_card_arriving_face_up_is_not_a_reveal(reacting):
 
 def test_the_sweep_leaves_the_other_seat_alone(reacting):
     seen = []
-    reacting(Revealed, "reveal_probe", lambda ctx: seen.append(ctx.event.card_id) or [])
+
+    def record_seen(ctx) -> list:
+        seen.append(ctx.event.card_id)
+        return []
+
+    reacting(Revealed, "reveal_probe", record_seen)
     game = _watching_game()
     province_card(game, "P1-mine", seat=P1, face_up=False, index=0)
     province_card(game, "P2-theirs", seat=PlayerId.P2, face_up=False, index=0)
@@ -90,11 +110,21 @@ def test_every_reveal_resolves_before_the_turn_has_started(reacting):
     # A reaction to the reveal acts during the sweep, so it must not see a board where the turn is
     # already under way. The last card turned still precedes the turn starting.
     order = []
-    reacting(Revealed, "reveal_probe", lambda ctx: order.append("revealed") or [])
+
+    def record_the_reveal(ctx) -> list:
+        order.append("revealed")
+        return []
+
+    reacting(Revealed, "reveal_probe", record_the_reveal)
+
+    def record_the_turn_starting(ctx) -> list:
+        order.append("turn-started")
+        return []
+
     reacting(
         TurnBoundary,
         "reveal_probe",
-        lambda ctx: order.append("turn-started") or [],
+        record_the_turn_starting,
         boundary=Boundary.BEGINNING,
     )
     game = _watching_game()

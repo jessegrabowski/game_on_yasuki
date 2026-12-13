@@ -2,6 +2,7 @@ import json
 
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.debug import (
     ChooseDebugSeat,
     DebugCard,
@@ -53,7 +54,7 @@ def test_a_fate_debug_card_lands_in_the_hand_as_a_real_card():
 def test_a_dynasty_debug_card_asks_which_province_card_it_displaces():
     state = dealt_table()
     province_card(state, "old", seat=P1)
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.debug(DebugCard(P1, "dbg-1", A_PERSONALITY))
 
@@ -69,7 +70,7 @@ def test_a_dynasty_debug_card_asks_which_province_card_it_displaces():
 def test_placing_a_dynasty_debug_card_discards_what_was_there_and_lands_face_up():
     state = dealt_table()
     province_card(state, "old", seat=P1)
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.debug(DebugCard(P1, "dbg-1", A_PERSONALITY))
 
     session.submit(P1, DecisionResponse(("old",)))
@@ -85,7 +86,7 @@ def test_placing_a_dynasty_debug_card_discards_what_was_there_and_lands_face_up(
 
 
 def test_a_debug_personality_asks_which_player_gets_it():
-    session = EngineSession.start(dealt_table(), P1)
+    session = EngineSession.start(dealt_table(), P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.debug(DebugPersonality(P1, "dbg-1", A_PERSONALITY))
 
@@ -99,7 +100,7 @@ def test_a_debug_personality_asks_which_player_gets_it():
 
 
 def test_a_debug_personality_enters_play_under_the_chosen_player():
-    session = EngineSession.start(dealt_table(), P1)
+    session = EngineSession.start(dealt_table(), P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.debug(DebugPersonality(P1, "dbg-1", A_PERSONALITY))
 
     session.submit(P1, DecisionResponse(("P2",)))
@@ -118,7 +119,7 @@ def test_a_debug_personality_enters_play_under_the_chosen_player():
 
 
 def test_a_debug_personality_brings_the_templates_of_the_tokens_it_creates():
-    session = EngineSession.start(dealt_table(), P1)
+    session = EngineSession.start(dealt_table(), P1, ruleset=ruleset.SHATTERED_EMPIRE)
     oni = PersonalityPrint(name="Lesser Oni", printed_id="lesser_oni", side=Side.DYNASTY, force=2)
 
     session.debug(DebugPersonality(P1, "dbg-1", A_PERSONALITY, (("lesser_oni", oni),)))
@@ -130,7 +131,7 @@ def test_a_debug_personality_brings_the_templates_of_the_tokens_it_creates():
 
 
 def test_a_tape_taped_before_debug_cards_carried_token_templates_still_replays():
-    session = EngineSession.start(dealt_table(), P1)
+    session = EngineSession.start(dealt_table(), P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.debug(DebugCard(P1, "dbg-1", A_STRATEGY))
     taped = game_log_to_dict(session.log)
     for entry in taped["entries"]:
@@ -170,7 +171,7 @@ def test_a_dynasty_debug_card_refuses_a_seat_with_no_province_card():
 
 
 def test_a_refused_debug_step_leaves_the_tape_untouched():
-    session = EngineSession.start(dealt_table(), P1)
+    session = EngineSession.start(dealt_table(), P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.debug(DebugCard(P1, "dbg-1", A_STRATEGY))
 
     with pytest.raises(ValueError, match="already"):
@@ -181,7 +182,7 @@ def test_a_refused_debug_step_leaves_the_tape_untouched():
 
 
 def test_a_tape_with_an_unknown_debug_kind_is_refused():
-    session = EngineSession.start(dealt_table(), P1)
+    session = EngineSession.start(dealt_table(), P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.debug(DebugGold(P1, 100))
     taped = game_log_to_dict(session.log)
     taped["entries"][0]["step"]["kind"] = "token"
@@ -191,7 +192,7 @@ def test_a_tape_with_an_unknown_debug_kind_is_refused():
 
 
 def test_debug_steps_are_taped_replay_and_round_trip():
-    session = EngineSession.start(dealt_table(), P1)
+    session = EngineSession.start(dealt_table(), P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.debug(DebugGold(P1, 100))
     session.debug(DebugCard(P1, "dbg-1", A_STRATEGY))
@@ -204,7 +205,7 @@ def test_debug_steps_are_taped_replay_and_round_trip():
 
 def test_a_debug_ring_spawned_into_a_hand_that_fulfills_its_condition_is_offered_outside_any_action():
     # Ring of the Void watches for as many Fate cards in play as in hand: none and none here.
-    session = EngineSession.start(TableState.empty_two_seat(), P1)
+    session = EngineSession.start(TableState.empty_two_seat(), P1, ruleset=ruleset.SHATTERED_EMPIRE)
     void = RingPrint(name="Ring of the Void", side=Side.FATE, printed_id="ring_of_the_void")
 
     session.debug(DebugCard(P1, "void", void))

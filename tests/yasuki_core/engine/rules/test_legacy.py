@@ -126,14 +126,16 @@ def _table(*, provinces: int = 3, hand: int = 1, legacy_in: str | None = "deck")
 
 def _dynasty_session_from(state: TableState) -> EngineSession:
     """A session on a prepared table, parked in the Dynasty phase where Legacy is on offer."""
-    session = EngineSession.start(state, PlayerId.P1, seed=7)
+    session = EngineSession.start(state, PlayerId.P1, seed=7, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)  # Action -> Battle
     end_phase(session)  # Battle -> Dynasty
     return session
 
 
 def _dynasty_session(**kwargs) -> EngineSession:
-    session = EngineSession.start(_table(**kwargs), PlayerId.P1, seed=7)
+    session = EngineSession.start(
+        _table(**kwargs), PlayerId.P1, seed=7, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     end_phase(session)  # Action -> Battle
     end_phase(session)  # Battle -> Dynasty
     return session
@@ -141,9 +143,15 @@ def _dynasty_session(**kwargs) -> EngineSession:
 
 def test_legacy_candidates_finds_a_deck_or_face_down_province_card():
     # GameState.start does not reveal provinces, so the seeded face-down province card stays down.
-    game_deck = GameState.start(_table(legacy_in="deck"), PlayerId.P1)
-    game_prov = GameState.start(_table(legacy_in="province"), PlayerId.P1)
-    game_none = GameState.start(_table(legacy_in=None), PlayerId.P1)
+    game_deck = GameState.start(
+        _table(legacy_in="deck"), PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE
+    )
+    game_prov = GameState.start(
+        _table(legacy_in="province"), PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE
+    )
+    game_none = GameState.start(
+        _table(legacy_in=None), PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE
+    )
 
     assert [c.id for c in legality.legacy_candidates(game_deck, PlayerId.P1)] == ["P1-leg"]
     assert [c.id for c in legality.legacy_candidates(game_prov, PlayerId.P1)] == ["P1-leg"]
@@ -154,7 +162,7 @@ def test_legacy_does_not_search_a_face_up_province_card():
     state = _table(legacy_in=None)
     face_up_legacy = register(state, _legacy_holding(PlayerId.P1, "P1-shown"))  # face-up by default
     state.zones[ZoneKey(PlayerId.P1, ZoneRole.PROVINCE, 0)].cards = [face_up_legacy]
-    game = GameState.start(state, PlayerId.P1)
+    game = GameState.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert (
         legality.legacy_candidates(game, PlayerId.P1) == []
@@ -162,7 +170,7 @@ def test_legacy_does_not_search_a_face_up_province_card():
 
 
 def test_legacy_search_pool_is_the_whole_deck_plus_face_down_provinces():
-    game = GameState.start(_table(), PlayerId.P1)
+    game = GameState.start(_table(), PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     pool = legality.legacy_search_pool(game, PlayerId.P1)
     pool_ids = {card.id for card in pool}
 
@@ -205,7 +213,9 @@ def test_the_imperial_favor_is_not_a_legacy_banish_candidate():
 
 
 def test_legacy_is_not_offered_outside_the_dynasty_phase():
-    session = EngineSession.start(_table(), PlayerId.P1, seed=7)  # Action phase
+    session = EngineSession.start(
+        _table(), PlayerId.P1, seed=7, ruleset=ruleset.SHATTERED_EMPIRE
+    )  # Action phase
     assert _legacy(session.game) not in session.legal_actions(PlayerId.P1)
 
 
@@ -263,7 +273,9 @@ def test_legacy_finds_a_deck_card_and_places_it_face_up_over_a_province():
 def test_legacy_places_a_face_down_province_card_and_refills_its_old_province():
     # A face-down province Legacy card is only reachable off-turn (your own provinces are revealed),
     # so drive flow directly on an unrevealed GameState rather than through a session.
-    game = GameState.start(_table(legacy_in="province"), PlayerId.P1)
+    game = GameState.start(
+        _table(legacy_in="province"), PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     game.phase = Phase.DYNASTY
     proxies.spawn_rulebook_proxies(game)
     action_sequence.perform(game, _legacy(game))
@@ -376,7 +388,9 @@ def test_a_search_finds_a_card_granted_legacy_by_its_own_ability():
     state = _table(legacy_in=None)
     shrine = register(state, _shrine_of_courtesy(PlayerId.P2))
     state.decks[DeckKey(PlayerId.P2, Side.DYNASTY)].cards = [shrine]
-    game = GameState.start(state, PlayerId.P1)  # P1 first, so P2 has Courtesy
+    game = GameState.start(
+        state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE
+    )  # P1 first, so P2 has Courtesy
 
     assert [c.id for c in legality.legacy_candidates(game, PlayerId.P2)] == ["P2-courtesy"]
 
@@ -385,7 +399,9 @@ def test_a_conditional_grant_that_does_not_apply_leaves_the_card_unfindable():
     state = _table(legacy_in=None)
     shrine = register(state, _shrine_of_courtesy(PlayerId.P1))
     state.decks[DeckKey(PlayerId.P1, Side.DYNASTY)].cards = [shrine]
-    game = GameState.start(state, PlayerId.P1)  # P1 went first, so Courtesy grants nothing
+    game = GameState.start(
+        state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE
+    )  # P1 went first, so Courtesy grants nothing
 
     assert legality.legacy_candidates(game, PlayerId.P1) == []
 
@@ -476,10 +492,15 @@ def test_a_reaction_to_the_displaced_card_sees_the_province_it_left(reacting):
     Clan, take the Imperial Favor" should resolve while the Province is still the one Meiji left.
     """
     seen = []
+
+    def record_seen(ctx) -> list:
+        seen.append([card.id for card in _province(ctx.game.table, 1).cards])
+        return []
+
     reacting(
         CardDiscarded,
         "legacy_probe",
-        lambda ctx: seen.append([card.id for card in _province(ctx.game.table, 1).cards]) or [],
+        record_seen,
     )
     session = _dynasty_session(legacy_in="deck")
     put_in_play(session.game, holding("P1-eyes", owner=PlayerId.P1, printed_id="legacy_probe"))
@@ -500,18 +521,22 @@ def test_each_seat_is_dealt_its_own_legacy_proxy():
     assert [proxy.owner for proxy in proxies_dealt] == list(PlayerId)
 
 
-def test_an_arc_without_legacy_deals_no_legacy_proxy(monkeypatch):
+def test_an_arc_without_legacy_deals_no_legacy_proxy():
     # The Legacy keyword arrived with the Twenty Festivals CR, so the Clan Wars and Jade rulebooks
     # grant no Legacy ability.
-    monkeypatch.setattr(ruleset, "ACTIVE", ruleset.IMPERIAL)
-    session = _dynasty_session()
+    session = EngineSession.start(_table(), PlayerId.P1, ruleset=ruleset.IMPERIAL)
 
     assert rulebook_proxy(session.game, PlayerId.P1, LEGACY_PROXY_ID) is None
 
 
 def test_legacy_resolves_as_a_rulebook_ability(reacting):
     resolved = []
-    reacting(ActionResolved, "legacy_probe", lambda ctx: resolved.append(ctx.event) or [])
+
+    def record_resolved(ctx) -> list:
+        resolved.append(ctx.event)
+        return []
+
+    reacting(ActionResolved, "legacy_probe", record_resolved)
     session = _dynasty_session(legacy_in="deck")
     put_in_play(session.game, holding("P1-eyes", owner=PlayerId.P1, printed_id="legacy_probe"))
     session.act(PlayerId.P1, _legacy(session.game))

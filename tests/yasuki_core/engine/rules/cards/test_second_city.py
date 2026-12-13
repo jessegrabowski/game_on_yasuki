@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import TableState, DeckKey, ZoneKey, ZoneRole
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility
@@ -41,7 +42,7 @@ def _harsh_game(*, other_provinces=1, fate_cards=5) -> EngineSession:
         )
         for i in range(fate_cards)
     ]
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _hand(session) -> list[str]:
@@ -113,7 +114,7 @@ def _slanderer_game(*, retinue: tuple[str, ...] = ("Courtier",)) -> EngineSessio
     put_in_play(state, holding("slanderer", printed_id="slanderer"))
     put_in_play(state, personality("courtier", keywords=retinue))
     put_in_play(state, personality("enemy", owner=PlayerId.P2))
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_slanderer_is_offered_only_while_a_courtier_or_magistrate_is_controlled():

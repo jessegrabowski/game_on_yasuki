@@ -1,5 +1,6 @@
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.effects import AttachCard
 from yasuki_core.engine.rules.triggers import resolve_effects
@@ -46,7 +47,7 @@ def _enlistment_game() -> EngineSession:
         state.decks[DeckKey(seat, Side.FATE)].cards = [
             register(state, fate_card(f"{seat.name}-{index}", seat)) for index in range(6)
         ]
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _equip_the_follower(session: EngineSession) -> None:

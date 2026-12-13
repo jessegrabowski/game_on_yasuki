@@ -1,6 +1,7 @@
 import hashlib
 import json
 
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import ZoneKey, ZoneRole
 from yasuki_core.engine.replay.snapshot import InitialRecord, encode_initial
@@ -64,6 +65,7 @@ def test_replay_is_deterministic_across_runs_and_serialization():
     log = GameLog(
         initial=InitialRecord.from_state(dealt_table(fate_deck=5)),
         first_player=PlayerId.P1,
+        ruleset=ruleset.SHATTERED_EMPIRE,
         seed=42,
     )
     live = build_game(log)

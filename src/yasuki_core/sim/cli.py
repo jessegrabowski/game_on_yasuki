@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import psycopg
 
+from yasuki_core import ruleset
 from yasuki_core.bots.agents import Agent, PayingAgent
 from yasuki_core.bots.policies import POLICIES, make_policy
 from yasuki_core.sim.harness import run_games, sample_rows, write_rows
@@ -89,6 +90,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 agent,
                 games=args.games,
                 turn_limit=args.turns,
+                ruleset=ruleset.SHATTERED_EMPIRE,
                 seed=args.seed,
                 metrics=turn_start_metrics(args.seed),
                 end_of_turn=TURN_END_METRICS,

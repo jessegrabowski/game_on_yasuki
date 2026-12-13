@@ -1,4 +1,3 @@
-from yasuki_core import ruleset
 from yasuki_core.engine.rules.projection import GameView
 from yasuki_core.engine.rules.turn.structure import Phase
 from yasuki_core.engine.rules.vocabulary.segments import BattleSegment
@@ -24,7 +23,7 @@ BATTLE_SEGMENT_CHIPS: dict[BattleSegment, str] = {
 
 
 def turn_context(view: GameView) -> str:
-    """Whose turn it is and where in it the seat stands, in the live ruleset's own words.
+    """Whose turn it is and where in it the seat stands, in the words of the ruleset the game is played under.
 
     The most specific heading that applies: the segment of the battle being fought once one is
     under way, the segment of the Attack Phase once an attack has been declared, and the phase
@@ -36,6 +35,5 @@ def turn_context(view: GameView) -> str:
     if attack is None:
         return f"{whose} {PHASE_LABELS[view.phase]}"
     if attack.battle_segment is None or attack.current is None:
-        return f"{whose} {ruleset.ACTIVE.segment_name(attack.segment)}"
-    segment = ruleset.ACTIVE.battle_segment_name(attack.battle_segment)
-    return f"{whose} {segment} at Battlefield {attack.current + 1}"
+        return f"{whose} {attack.segment_name}"
+    return f"{whose} {attack.battle_segment_name} at Battlefield {attack.current + 1}"

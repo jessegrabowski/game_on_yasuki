@@ -1,5 +1,6 @@
 from dataclasses import replace
 
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility
@@ -37,7 +38,7 @@ def _dynasty_phase(production: int = 6) -> EngineSession:
     """A session parked in the Dynasty phase, where Legacy and recruits are both on offer."""
     table = dealt_table()
     put_in_play(table, holding("purse", owner=P1, gold_production=production))
-    session = EngineSession.start(table, P1, seed=1)
+    session = EngineSession.start(table, P1, seed=1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     end_phase(session)
     return session

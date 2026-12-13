@@ -38,6 +38,10 @@ from yasuki_core.game_pieces.text_split import Ability as TextBoxAbility, split_
 
 DEFAULT_SET_INFO_PATH = DATABASE_DIR / "set_info.yaml"
 
+# A registration naming no ruleset is judged against this one's printings. No game is in reach of
+# the audit, so it names the ruleset itself.
+UNSCOPED_READS_AS = ruleset.SHATTERED_EMPIRE
+
 
 def registered_card_ids() -> dict[str, frozenset[str]]:
     """
@@ -294,7 +298,7 @@ def short_ability_registrations(cards_dir: Path = DEFAULT_CARDS_PATH) -> list[st
     """
     printed = printed_ability_counts(cards_dir)
     problems = []
-    abilities = registry.ability_registrations()
+    abilities = registry.ability_registrations(ruleset_name=UNSCOPED_READS_AS.name)
     registering = set(abilities) | set(registry._INTERRUPTS)
     for card_id in sorted(registering):
         shows = printed.get(card_id, 0)
@@ -313,10 +317,10 @@ def printed_abilities(
     """Every card id with the ``(designators, keywords, modifiers)`` triples its printed abilities
     carry.
 
-    Read across every printing released no later than the active ruleset's arcs, since a keyword
-    one printing spells out another may draw as an icon, while a later arc's reprint may reword the
-    ability in a way the active ruleset never prints. A card printed only after those arcs is read
-    across all its printings. The triples are a set so a printing that repeats the wording adds
+    Read across every printing released no later than the arcs of ``UNSCOPED_READS_AS``, since a
+    keyword one printing spells out another may draw as an icon, while a later arc's reprint may
+    reword the ability in a way that ruleset never prints. A card printed only after those arcs is
+    read across all its printings. The triples are a set so a printing that repeats the wording adds
     nothing.
 
     Parameters
@@ -336,7 +340,7 @@ def printed_abilities(
     printings: dict[str, list[SetEntry]] = {}
     for entry in iter_set_entries(cards_dir):
         printings.setdefault(entry.card_id, []).append(entry)
-    era_end = _era_end(ruleset.ACTIVE.arcs, arc_of, released)
+    era_end = _era_end(UNSCOPED_READS_AS.arcs, arc_of, released)
     read = [entry for held in printings.values() for entry in _up_to_era(held, era_end, released)]
     printed: dict[str, set[tuple[frozenset[str], frozenset[str], frozenset[str]]]] = {}
     for entry in read:
@@ -377,7 +381,8 @@ def mislabeled_abilities(
     cards_dir : path, optional
         Directory of per-set YAML files. Default is the packaged ``sets`` directory.
     abilities : mapping of str to sequence of :class:`~yasuki_core.engine.rules.abilities.model.Ability`, optional
-        Card id to its registered abilities. Defaults to the ones in force under the active ruleset.
+        Card id to its registered abilities. Defaults to the ones in force under
+        ``UNSCOPED_READS_AS``.
 
     Returns
     -------
@@ -385,7 +390,7 @@ def mislabeled_abilities(
         Sorted problem descriptions, empty when every registration reads as its card prints.
     """
     if abilities is None:
-        abilities = registry.ability_registrations()
+        abilities = registry.ability_registrations(ruleset_name=UNSCOPED_READS_AS.name)
     printed = printed_abilities(cards_dir)
     problems = []
     for card_id in sorted(abilities):
@@ -420,13 +425,14 @@ _UNDATED = datetime.date(1, 1, 1)
 
 
 def _arcs_of(ruleset_name: str | None) -> tuple[str, ...]:
-    """The arcs the named ruleset governs, or the active ruleset's for a registration naming none.
-    Empty when no ruleset carries the name."""
-    name = ruleset.ACTIVE.name if ruleset_name is None else ruleset_name
-    for held in vars(ruleset).values():
-        if isinstance(held, ruleset.Ruleset) and held.name == name:
-            return held.arcs
-    return ()
+    """The arcs the named ruleset governs, or those of ``UNSCOPED_READS_AS`` for a registration
+    naming none. Empty when no ruleset carries the name."""
+    if ruleset_name is None:
+        return UNSCOPED_READS_AS.arcs
+    try:
+        return ruleset.named(ruleset_name).arcs
+    except KeyError:
+        return ()
 
 
 def _release_calendar(set_info_path: Path) -> tuple[dict[str, str], dict[str, datetime.date]]:

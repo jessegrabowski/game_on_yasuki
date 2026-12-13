@@ -28,8 +28,8 @@ from yasuki_core.game_pieces.prints import RingPrint
 from tests.yasuki_core.engine.builders import end_turn, fate_card, holding, put_in_play, register
 
 P1, P2 = PlayerId.P1, PlayerId.P2
-HONOR_VICTORY_AT = ruleset.ACTIVE.honor_victory_at
-DISHONOR_LOSS_AT = ruleset.ACTIVE.dishonor_loss_at
+HONOR_VICTORY_AT = ruleset.SHATTERED_EMPIRE.honor_victory_at
+DISHONOR_LOSS_AT = ruleset.SHATTERED_EMPIRE.dishonor_loss_at
 
 
 def _table() -> TableState:
@@ -43,7 +43,7 @@ def _table() -> TableState:
 
 
 def _game() -> EngineSession:
-    return EngineSession.start(_table(), P1)
+    return EngineSession.start(_table(), P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_starting_a_turn_on_the_threshold_wins_an_honor_victory():
@@ -173,7 +173,7 @@ def test_the_first_turn_of_the_game_can_be_won_on_honor():
     state = _table()
     state.seats[P1].honor = HONOR_VICTORY_AT
 
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert session.game.winner is P1
     assert session.game.turn == 1
@@ -184,7 +184,7 @@ def test_an_honor_victory_replays_to_the_same_ending():
     board on the way back. A check that fires off the turn boundary must fire during replay too."""
     state = _table()
     state.seats[P2].honor = HONOR_VICTORY_AT  # in the snapshot, so the tape carries it
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_turn(session)
 
     rebuilt = replay(session.log)

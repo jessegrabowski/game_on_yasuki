@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.abilities.registry import ability_for
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming, PlayStrategy
@@ -51,7 +52,7 @@ def test_the_target_keeps_one_chi_however_far_the_penalty_takes_him():
     state = TableState.empty_two_seat()
     put_in_play(state, personality("shiba", owner=OPPONENT, force=3, chi=2))
     _uncertainty(state)
-    session = EngineSession.start(state, PLAYER)
+    session = EngineSession.start(state, PLAYER, ruleset=ruleset.SHATTERED_EMPIRE)
 
     _play_at(session, "shiba")
 
@@ -66,7 +67,7 @@ def test_the_target_survives_the_chi_penalty():
     state = TableState.empty_two_seat()
     put_in_play(state, personality("shiba", owner=OPPONENT, force=3, chi=2))
     _uncertainty(state)
-    session = EngineSession.start(state, PLAYER)
+    session = EngineSession.start(state, PLAYER, ruleset=ruleset.SHATTERED_EMPIRE)
 
     _play_at(session, "shiba")
 
@@ -78,7 +79,7 @@ def test_it_reaches_the_players_own_personality_too():
     state = TableState.empty_two_seat()
     put_in_play(state, personality("own", owner=PLAYER, force=4, chi=4))
     _uncertainty(state)
-    session = EngineSession.start(state, PLAYER)
+    session = EngineSession.start(state, PLAYER, ruleset=ruleset.SHATTERED_EMPIRE)
 
     _play_at(session, "own")
 
@@ -90,7 +91,7 @@ def test_it_reaches_the_players_own_personality_too():
 def test_it_is_not_offered_with_no_personality_in_play():
     state = TableState.empty_two_seat()
     card = _uncertainty(state)
-    session = EngineSession.start(state, PLAYER)
+    session = EngineSession.start(state, PLAYER, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert PlayStrategy(card.id) not in session.legal_actions(PLAYER)
 
@@ -101,7 +102,7 @@ def test_it_is_offered_under_both_of_its_printed_designators():
     state = TableState.empty_two_seat()
     put_in_play(state, personality("shiba", owner=OPPONENT, force=3, chi=2))
     card = _uncertainty(state)
-    game = EngineSession.start(state, PLAYER).game
+    game = EngineSession.start(state, PLAYER, ruleset=ruleset.SHATTERED_EMPIRE).game
 
     uncertainty = ability_for(game, card)
     for designator in (ActionTiming.OPEN, ActionTiming.BATTLE):
@@ -116,7 +117,7 @@ def test_the_penalty_and_the_minimum_both_wear_off_when_the_turn_ends():
     state = TableState.empty_two_seat()
     put_in_play(state, personality("shiba", owner=OPPONENT, force=3, chi=2))
     _uncertainty(state)
-    session = EngineSession.start(state, PLAYER)
+    session = EngineSession.start(state, PLAYER, ruleset=ruleset.SHATTERED_EMPIRE)
     _play_at(session, "shiba")
 
     end_turn(session)

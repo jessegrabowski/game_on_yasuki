@@ -1,5 +1,6 @@
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.abilities.model import Ability, itself
 from yasuki_core.engine.rules.abilities.registry import register_ability
@@ -143,7 +144,7 @@ def _looking_session() -> EngineSession:
     state = TableState.empty_two_seat()
     put_in_play(state, holding("looker", printed_id="test_looker"))
     _stack_fate(state, "top", "second", "third")
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.act(P1, ActivateAbility("looker"))
     assert isinstance(session.game.pending, ChooseAbilityTarget)
     session.submit(P1, DecisionResponse(("looker",)))
@@ -192,7 +193,7 @@ def test_a_question_after_the_look_closes_still_cannot_be_backed_out_of():
     state = TableState.empty_two_seat()
     put_in_play(state, holding("asker", printed_id="test_look_asker"))
     _stack_fate(state, "top", "second", "third")
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.act(P1, ActivateAbility("asker"))
     session.submit(P1, DecisionResponse(("asker",)))
     session.submit(P1, DecisionResponse(()))
@@ -298,7 +299,7 @@ def test_a_look_left_open_when_its_action_ends_raises():
     state = TableState.empty_two_seat()
     put_in_play(state, holding("forgetful", printed_id="test_forgetful_looker"))
     _stack_fate(state, "top")
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.act(P1, ActivateAbility("forgetful"))
     session.submit(P1, DecisionResponse(("forgetful",)))
 

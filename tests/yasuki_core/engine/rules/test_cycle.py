@@ -57,9 +57,9 @@ def _table(*, provinces: int = 3, deck: int = 3, second_seat_provinces: int = 0)
     return state
 
 
-def _session(**kwargs) -> EngineSession:
+def _session(*, arc: ruleset.Ruleset = ruleset.SHATTERED_EMPIRE, **kwargs) -> EngineSession:
     """A session parked at the start of P1's first turn, in the Action phase where Cycle lives."""
-    return EngineSession.start(_table(**kwargs), P1, seed=7)
+    return EngineSession.start(_table(**kwargs), P1, seed=7, ruleset=arc)
 
 
 def _cycle(session: EngineSession, seat: PlayerId = P1) -> ActivateAbility:
@@ -191,7 +191,12 @@ def test_the_reveal_announces_each_card_it_turns(reacting):
     # performs is announced where it happens, so a card can react to the reveal itself. The
     # refilled card is the one turned here. The others were already face-up and stay silent.
     seen = []
-    reacting(Revealed, "cycle_probe", lambda ctx: seen.append(ctx.event.card_id) or [])
+
+    def record_seen(ctx) -> list:
+        seen.append(ctx.event.card_id)
+        return []
+
+    reacting(Revealed, "cycle_probe", record_seen)
     session = _session()
     put_in_play(session.game, holding("P1-eyes", owner=P1, printed_id="cycle_probe"))
     session.act(P1, _cycle(session))
@@ -234,16 +239,20 @@ def test_each_seat_is_dealt_its_own_cycle_proxy():
     assert [proxy.owner for proxy in proxies] == [P1, P2]
 
 
-def test_an_arc_without_cycle_deals_no_cycle_proxy(monkeypatch):
-    monkeypatch.setattr(ruleset, "ACTIVE", ruleset.IMPERIAL)
-    session = _session()
+def test_an_arc_without_cycle_deals_no_cycle_proxy():
+    session = _session(arc=ruleset.IMPERIAL)
 
     assert rulebook_proxy(session.game, P1, CYCLE_PROXY_ID) is None
 
 
 def test_cycle_resolves_as_a_rulebook_ability(reacting):
     resolved = []
-    reacting(ActionResolved, "cycle_probe", lambda ctx: resolved.append(ctx.event) or [])
+
+    def record_resolved(ctx) -> list:
+        resolved.append(ctx.event)
+        return []
+
+    reacting(ActionResolved, "cycle_probe", record_resolved)
     session = _session()
     put_in_play(session.game, holding("P1-eyes", owner=P1, printed_id="cycle_probe"))
     session.act(P1, _cycle(session))

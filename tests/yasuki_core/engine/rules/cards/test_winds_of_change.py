@@ -1,5 +1,6 @@
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.rulebook.favor_payment import (
     favor_cost_for_seat,
@@ -40,7 +41,9 @@ SOURCE = "rulebook"
 def _game(*, holds_favor: bool = True) -> GameState:
     """Commanding Favor in play, its controller holding the Imperial Favor unless a test says
     not."""
-    game = GameState.start(TableState.empty_two_seat(), P1, seed=0)
+    game = GameState.start(
+        TableState.empty_two_seat(), P1, seed=0, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     game.table.creatable_tokens[IMPERIAL_FAVOR_ID] = RulebookPrint(
         name="The Imperial Favor", side=Side.FATE, printed_id=IMPERIAL_FAVOR_ID
     )
@@ -115,7 +118,7 @@ def _event_in_province() -> EngineSession:
     state.decks[DeckKey(P1, Side.DYNASTY)].cards = [
         register(state, province_card(state, "next", seat=P1, index=1))
     ]
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)  # Action -> Battle
     end_phase(session)  # Battle -> Dynasty
     assert session.game.phase is Phase.DYNASTY
@@ -169,7 +172,7 @@ def _well_prepared_in_combat(*, terrain_owner: PlayerId | None) -> EngineSession
             ),
         )
     )
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(P1, DeclareAttack())
     session.submit(P1, DecisionResponse(("a@0",)))

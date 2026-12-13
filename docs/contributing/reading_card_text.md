@@ -13,10 +13,10 @@ There is no single L5R rulebook. The game ran across fourteen arcs, from Clan Wa
 one, and they disagree about real things: the pre-Gold rulebook granted four uses of the Imperial
 Favor, Gold Edition removed them all, and the current rulebook grants two.
 
-The card data spans all fourteen. The engine models one at a time, and which one is
+The card data spans all fourteen. A game is played under one, and which one is its
 {class}`~.Ruleset`, a frozen object of arc constants that is swapped wholesale rather than edited
-in place. `ACTIVE` names the arc in play. `SHATTERED_EMPIRE` is the current one, and `IMPERIAL` is
-written beside it for the pre-Gold rulebook.
+in place. A game is given its ruleset when it starts and keeps it. `SHATTERED_EMPIRE` is the
+current one, and `IMPERIAL` is written beside it for the pre-Gold rulebook.
 
 **So a card is read against the rules of the arc it is played in, not against the newest ones.** A
 card from Imperial Edition in 1995 and its reprint in the current arc can carry the same text and

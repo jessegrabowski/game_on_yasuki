@@ -3,6 +3,7 @@ from dataclasses import FrozenInstanceError, dataclass, replace
 
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.vocabulary.locations import CardLocation
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules import effects
@@ -191,10 +192,15 @@ def test_seppuku_rehonors_and_then_destroys(reacting):
     hero = put_in_play(game, personality("P1-p", printed_id="seppuku_probe"))
     hero.dishonor()
     seen: list[bool] = []
+
+    def record_seen(ctx) -> list:
+        seen.append(ctx.card in game.table.battlefield.cards)
+        return []
+
     reacting(
         Rehonored,
         "seppuku_probe",
-        lambda ctx: seen.append(ctx.card in game.table.battlefield.cards) or [],
+        record_seen,
     )
 
     resolve_effects(game, seppuku(hero.id, PlayerId.P1))
@@ -272,10 +278,18 @@ def test_a_card_can_react_to_a_dishonoring_and_a_rehonoring(reacting):
     game = two_seat_game()
     hero = put_in_play(game, personality("P1-p", printed_id="watcher"))
     seen: list[str] = []
-    reacting(
-        Dishonored, "watcher", lambda ctx: seen.append(f"dishonored by {ctx.event.cause}") or []
-    )
-    reacting(Rehonored, "watcher", lambda ctx: seen.append("rehonored") or [])
+
+    def record_the_dishonor(ctx) -> list:
+        seen.append(f"dishonored by {ctx.event.cause}")
+        return []
+
+    reacting(Dishonored, "watcher", record_the_dishonor)
+
+    def record_the_rehonor(ctx) -> list:
+        seen.append("rehonored")
+        return []
+
+    reacting(Rehonored, "watcher", record_the_rehonor)
 
     resolve_effects(game, [Dishonor(hero.id, PlayerId.P2), Rehonor(hero.id)])
 
@@ -660,7 +674,9 @@ def test_a_division_that_cannot_be_answered_is_refused_rather_than_asked(candida
 
 def test_taking_the_favor_gives_it_to_the_seat():
     """Twenty Festivals CR, The Imperial Favor: one player controls it at a time."""
-    game = GameState.start(TableState.empty_two_seat(), PlayerId.P1, seed=0)
+    game = GameState.start(
+        TableState.empty_two_seat(), PlayerId.P1, seed=0, ruleset=ruleset.SHATTERED_EMPIRE
+    )
 
     TakeFavor(PlayerId.P1).perform(game)
 
@@ -670,7 +686,9 @@ def test_taking_the_favor_gives_it_to_the_seat():
 def test_taking_the_favor_takes_it_from_whoever_held_it():
     """Changes of control are instantaneous, so the previous holder loses it in the same step
     rather than the two seats briefly both holding it."""
-    game = GameState.start(TableState.empty_two_seat(), PlayerId.P1, seed=0)
+    game = GameState.start(
+        TableState.empty_two_seat(), PlayerId.P1, seed=0, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     TakeFavor(PlayerId.P1).perform(game)
 
     TakeFavor(PlayerId.P2).perform(game)
@@ -680,7 +698,9 @@ def test_taking_the_favor_takes_it_from_whoever_held_it():
 
 def test_discarding_the_favor_leaves_it_held_by_nobody():
     """Discarding it returns it to uncontrolled rather than passing it to the other seat."""
-    game = GameState.start(TableState.empty_two_seat(), PlayerId.P1, seed=0)
+    game = GameState.start(
+        TableState.empty_two_seat(), PlayerId.P1, seed=0, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     TakeFavor(PlayerId.P1).perform(game)
 
     events = DiscardFavor(PlayerId.P1).perform(game)
@@ -691,7 +711,9 @@ def test_discarding_the_favor_leaves_it_held_by_nobody():
 
 def test_discarding_the_favor_does_not_touch_another_seats_hold():
     """Only the holder discards it, so a discard by anyone else leaves the holder alone."""
-    game = GameState.start(TableState.empty_two_seat(), PlayerId.P1, seed=0)
+    game = GameState.start(
+        TableState.empty_two_seat(), PlayerId.P1, seed=0, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     TakeFavor(PlayerId.P1).perform(game)
 
     DiscardFavor(PlayerId.P2).perform(game)
@@ -800,7 +822,12 @@ def test_a_discard_the_holder_chooses_asks_the_holder_to_pick_from_the_whole_han
 def test_the_chosen_cards_leave_the_hand_as_one_discard_from_hand(reacting):
     game = _p2_holding(3)
     discarded: list[CardDiscarded] = []
-    reacting(CardDiscarded, "discard_probe", lambda ctx: discarded.append(ctx.event) or [])
+
+    def record_discarded(ctx) -> list:
+        discarded.append(ctx.event)
+        return []
+
+    reacting(CardDiscarded, "discard_probe", record_discarded)
     put_in_play(game, holding("probe", printed_id="discard_probe"))
     resolve_effects(game, [DiscardFromHand(PlayerId.P2, 2, PlayerId.P1, PlayerId.P2)])
 

@@ -1,5 +1,6 @@
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.cards.a_line_in_the_sand import (
     THE_IVORY_COURTROOM_FAVOR,
     THE_IVORY_COURTROOM_RECRUIT,
@@ -110,7 +111,7 @@ def _sand_game(*, production=8, in_deck=("spare",)) -> EngineSession:
     state.zones[ZoneKey(P1, ZoneRole.HAND)].add(_weapon(state, "weapon"))
     for card_id in in_deck:
         state.decks[DeckKey(P1, Side.FATE)].cards.append(_weapon(state, card_id))
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_stockpiled_weapon_offers_equip_with_and_without_the_invest():
@@ -253,7 +254,7 @@ def _beiru_game(*, provinces=("keep",), discarded=("wall",)):
                 holding(card_id, printed_id=card_id, gold_cost=2, keywords=("Fortification",)),
             )
         )
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_beiru_walls_the_province_he_attaches_the_fortification_to():
@@ -298,7 +299,7 @@ def test_beiru_can_wall_an_empty_province():
     game_state = _beiru_game(provinces=()).game.table
     empty = ZoneKey(P1, ZoneRole.PROVINCE, 0)
     game_state.zones[empty] = ProvinceZone(owner=P1)
-    session = EngineSession.start(game_state, P1)
+    session = EngineSession.start(game_state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(P1, ActivateAbility("beiru"))
     session.submit(P1, DecisionResponse(("wall",)))
@@ -336,7 +337,7 @@ def _courtroom_in_province(*, dishonorable: tuple[str, ...] = ()) -> EngineSessi
         put_in_play(state, personality(card_id)).dishonor()
     put_in_play(state, personality("upright"))
     province_card(state, "courtroom", printed_id="the_ivory_courtroom", gold_cost=2)
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_the_courtroom_responds_to_its_own_recruit_by_taking_the_favor():
@@ -406,7 +407,7 @@ def test_the_courtroom_in_play_does_not_respond_to_another_cards_recruit():
     put_in_play(state, holding("mine", gold_production=4))
     put_in_play(state, holding("courtroom", printed_id="the_ivory_courtroom"))
     province_card(state, "farm", printed_id="rice_farm", gold_cost=2)
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     end_phase(session)
 
@@ -444,7 +445,7 @@ def test_a_plain_holding_is_not_recruited_in_the_action_phase():
     state = TableState.empty_two_seat()
     put_in_play(state, holding("mine", gold_production=4))
     province_card(state, "farm", printed_id="rice_farm", gold_cost=2)
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert ActivateAbility("farm", RECRUIT) not in session.legal_actions(P1)
 
@@ -477,7 +478,7 @@ def _beset_game(*, chi: int = 3, deck: tuple[str, ...] = ("top", "second", "thir
     state.decks[DeckKey(P1, Side.FATE)].cards = [
         register(state, fate_card(card_id, P1)) for card_id in reversed(deck)
     ]
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _fate_deck(session: EngineSession) -> list[str]:

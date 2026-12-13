@@ -50,6 +50,7 @@ from yasuki_core.engine.rules.vocabulary.work import Provenance
 from yasuki_core.engine.rules.projection import project
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.effects import (
+    Effect,
     DestroyProvince,
     Ask,
     AdjustCounter,
@@ -72,6 +73,7 @@ from yasuki_core.engine.rules.effects import (
     To,
 )
 from yasuki_core.engine.rules.triggers import (
+    TriggerContext,
     CHOICE_RESOLVERS,
     EffectsFrame,
     EventsFrame,
@@ -1389,7 +1391,12 @@ def test_a_card_reacts_to_its_own_destruction(reacting):
     game = two_seat_game()
     doomed = put_in_play(game, holding("P1-doomed", printed_id="departure_probe"))
     seen: list[str] = []
-    reacting(Destroyed, "departure_probe", lambda ctx: seen.append(ctx.event.card_id) or [])
+
+    def record_seen(ctx) -> list:
+        seen.append(ctx.event.card_id)
+        return []
+
+    reacting(Destroyed, "departure_probe", record_seen)
 
     resolve_effects(game, [Destroy(doomed.id, PlayerId.P1)])
 
@@ -1401,7 +1408,12 @@ def test_a_card_reacts_to_its_own_discard(reacting):
     game = two_seat_game()
     doomed = put_in_play(game, holding("P1-doomed", printed_id="departure_probe"))
     seen: list[str] = []
-    reacting(CardDiscarded, "departure_probe", lambda ctx: seen.append(ctx.event.card_id) or [])
+
+    def record_seen(ctx) -> list:
+        seen.append(ctx.event.card_id)
+        return []
+
+    reacting(CardDiscarded, "departure_probe", record_seen)
 
     resolve_effects(game, [Discard(doomed.id, PlayerId.P1)])
 
@@ -1416,7 +1428,12 @@ def test_a_departed_card_reacts_to_nothing_but_its_own_leaving(reacting):
     gone = put_in_play(game, holding("P1-gone", printed_id="departure_probe"))
     bystander = put_in_play(game, holding("P1-other", printed_id="plain_holding"))
     seen: list[str] = []
-    reacting(Destroyed, "departure_probe", lambda ctx: seen.append(ctx.event.card_id) or [])
+
+    def record_seen(ctx) -> list:
+        seen.append(ctx.event.card_id)
+        return []
+
+    reacting(Destroyed, "departure_probe", record_seen)
     resolve_effects(game, [Destroy(gone.id, PlayerId.P1)])
     seen.clear()
 
@@ -1432,7 +1449,12 @@ def test_a_card_killed_as_it_arrives_still_takes_no_enter_play_trigger(reacting)
     game = two_seat_game()
     doomed = put_in_play(game, holding("P1-doomed", printed_id="departure_probe"))
     seen: list[str] = []
-    reacting(EnteredPlay, "departure_probe", lambda ctx: seen.append(ctx.event.card_id) or [])
+
+    def record_seen(ctx) -> list:
+        seen.append(ctx.event.card_id)
+        return []
+
+    reacting(EnteredPlay, "departure_probe", record_seen)
     resolve_effects(game, [Destroy(doomed.id, PlayerId.P1)])
 
     fire(game, EnteredPlay(doomed.id))
@@ -1444,7 +1466,12 @@ def test_a_card_reacts_to_an_honor_gain(reacting):
     game = two_seat_game()
     put_in_play(game, holding("P1-watcher", printed_id="honor_probe"))
     seen: list[HonorChanged] = []
-    reacting(HonorChanged, "honor_probe", lambda ctx: seen.append(ctx.event) or [])
+
+    def record_seen(ctx) -> list:
+        seen.append(ctx.event)
+        return []
+
+    reacting(HonorChanged, "honor_probe", record_seen)
 
     resolve_effects(game, [GainHonor(PlayerId.P2, 3), GainHonor(PlayerId.P1, -1)])
 
@@ -1480,10 +1507,15 @@ def test_a_trigger_registered_for_the_hand_fires_for_a_card_in_hand(reacting):
     _held(game, "held")
     put_in_play(game, holding("played", printed_id="hand_probe"))
     seen: list[str] = []
+
+    def record_seen(ctx) -> list:
+        seen.append(ctx.card.id)
+        return []
+
     reacting(
         TurnBoundary,
         "hand_probe",
-        lambda ctx: seen.append(ctx.card.id) or [],
+        record_seen,
         where=(CardLocation.HAND,),
         boundary=Boundary.BEGINNING,
     )
@@ -1498,10 +1530,15 @@ def test_a_registration_for_both_zones_fires_in_each(reacting):
     _held(game, "held")
     put_in_play(game, holding("played", printed_id="hand_probe"))
     seen: list[str] = []
+
+    def record_seen(ctx) -> list:
+        seen.append(ctx.card.id)
+        return []
+
     reacting(
         TurnBoundary,
         "hand_probe",
-        lambda ctx: seen.append(ctx.card.id) or [],
+        record_seen,
         where=(CardLocation.BATTLEFIELD, CardLocation.HAND),
         boundary=Boundary.BEGINNING,
     )
@@ -1515,10 +1552,15 @@ def test_a_battlefield_registration_does_not_hear_from_hand(reacting):
     game = two_seat_game()
     _held(game, "held")
     seen: list[str] = []
+
+    def record_seen(ctx) -> list:
+        seen.append(ctx.card.id)
+        return []
+
     reacting(
         TurnBoundary,
         "hand_probe",
-        lambda ctx: seen.append(ctx.card.id) or [],
+        record_seen,
         boundary=Boundary.BEGINNING,
     )
 
@@ -1547,28 +1589,36 @@ def test_a_hand_triggers_question_reaches_only_the_cards_owner(reacting):
     assert project(game, PlayerId.P2).pending is None
 
 
-def test_a_trigger_registered_under_a_ruleset_fires_only_while_it_is_active(reacting, monkeypatch):
-    game = two_seat_game()
-    put_in_play(game, holding("played", printed_id="hand_probe"))
+def test_a_trigger_registered_under_a_ruleset_fires_only_in_a_game_under_it(reacting):
     seen: list[str] = []
+
+    def under_onyx(ctx: TriggerContext) -> list[Effect]:
+        seen.append("onyx")
+        return []
+
+    def under_shattered_empire(ctx: TriggerContext) -> list[Effect]:
+        seen.append("she")
+        return []
+
     reacting(
         TurnBoundary,
         "hand_probe",
-        lambda ctx: seen.append("onyx") or [],
+        under_onyx,
         ruleset=ruleset.ONYX.name,
         boundary=Boundary.BEGINNING,
     )
     reacting(
         TurnBoundary,
         "hand_probe",
-        lambda ctx: seen.append("she") or [],
+        under_shattered_empire,
         ruleset=ruleset.SHATTERED_EMPIRE.name,
         boundary=Boundary.BEGINNING,
     )
 
-    fire(game, TurnBoundary(PlayerId.P1, Boundary.BEGINNING))
-    monkeypatch.setattr(ruleset, "ACTIVE", ruleset.ONYX)
-    fire(game, TurnBoundary(PlayerId.P1, Boundary.BEGINNING))
+    for arc in (ruleset.SHATTERED_EMPIRE, ruleset.ONYX):
+        game = two_seat_game(arc=arc)
+        put_in_play(game, holding("played", printed_id="hand_probe"))
+        fire(game, TurnBoundary(PlayerId.P1, Boundary.BEGINNING))
 
     assert seen == ["she", "onyx"]
 
@@ -1637,13 +1687,17 @@ def test_a_watched_condition_is_answered_before_the_rest_of_the_text_that_fulfil
     # CR 20F, Timing: the watch answers the entry before the discard written after it.
     game, _ = _watcher_game(watching)
     in_play_when_answered: list[bool] = []
+
+    def record_in_play_when_answered(ctx) -> list:
+        in_play_when_answered.append(
+            any(held.id == "marker0" for held in ctx.game.table.battlefield.cards)
+        )
+        return []
+
     watching(
         "order_probe",
         lambda game, card: any(held.id == "marker0" for held in game.table.battlefield.cards),
-        lambda ctx: in_play_when_answered.append(
-            any(held.id == "marker0" for held in ctx.game.table.battlefield.cards)
-        )
-        or [],
+        record_in_play_when_answered,
     )
     game.table.zones[ZoneKey(PlayerId.P1, ZoneRole.HAND)].add(
         register(game.table, _fate("second", printed_id="order_probe"))
@@ -1666,16 +1720,26 @@ def test_a_watch_is_not_answered_once_its_card_has_left_where_it_watches(watchin
 
 def test_each_watch_on_a_card_is_remembered_apart(watching):
     told: list[str] = []
+
+    def record_the_first_told(ctx) -> list:
+        told.append(ctx.event.key)
+        return []
+
     watching(
         "twin_probe",
         lambda game, card: len(game.table.battlefield.cards) >= 1,
-        lambda ctx: told.append(ctx.event.key) or [],
+        record_the_first_told,
         key="one",
     )
+
+    def record_the_second_told(ctx) -> list:
+        told.append(ctx.event.key)
+        return []
+
     watching(
         "twin_probe",
         lambda game, card: len(game.table.battlefield.cards) >= 2,
-        lambda ctx: told.append(ctx.event.key) or [],
+        record_the_second_told,
         key="two",
     )
     game = two_seat_game()
@@ -1692,10 +1756,15 @@ def test_each_watch_on_a_card_is_remembered_apart(watching):
 
 def test_a_watch_can_look_from_play(watching):
     told: list[str] = []
+
+    def record_told(ctx) -> list:
+        told.append(ctx.card.id)
+        return []
+
     watching(
         "in_play_probe",
         lambda game, card: card.bowed,
-        lambda ctx: told.append(ctx.card.id) or [],
+        record_told,
         where=(CardLocation.BATTLEFIELD,),
     )
     game = two_seat_game()

@@ -2,6 +2,7 @@ import csv
 
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.rulebook.recruit import is_recruit
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.bots.agents import PayingAgent
@@ -142,6 +143,7 @@ def test_each_game_is_indexed_by_its_position_in_the_run():
         turn_limit=2,
         seed=100,
         metrics={"gold": potential_gold_production},
+        ruleset=ruleset.SHATTERED_EMPIRE,
     )
 
     assert [game.index for game in played] == [0, 1, 2]
@@ -153,8 +155,12 @@ def test_lengthening_a_run_leaves_its_earlier_games_untouched():
     rather than shifting them, so a longer run still contains the shorter one."""
     kwargs = dict(turn_limit=4, seed=77, metrics={"gold": potential_gold_production})
 
-    short = run_games(DECK, EconomicPolicy(), PayingAgent(), games=2, **kwargs)
-    long = run_games(DECK, EconomicPolicy(), PayingAgent(), games=5, **kwargs)
+    short = run_games(
+        DECK, EconomicPolicy(), PayingAgent(), games=2, **kwargs, ruleset=ruleset.SHATTERED_EMPIRE
+    )
+    long = run_games(
+        DECK, EconomicPolicy(), PayingAgent(), games=5, **kwargs, ruleset=ruleset.SHATTERED_EMPIRE
+    )
 
     assert [g.samples for g in long[:2]] == [g.samples for g in short]
 
@@ -163,8 +169,12 @@ def test_lengthening_a_run_leaves_its_earlier_games_untouched():
 def test_the_same_seed_range_replays_the_same_run():
     kwargs = dict(games=3, turn_limit=3, seed=5, metrics={"gold": potential_gold_production})
 
-    first = run_games(DECK, EconomicPolicy(), PayingAgent(), **kwargs)
-    second = run_games(DECK, EconomicPolicy(), PayingAgent(), **kwargs)
+    first = run_games(
+        DECK, EconomicPolicy(), PayingAgent(), **kwargs, ruleset=ruleset.SHATTERED_EMPIRE
+    )
+    second = run_games(
+        DECK, EconomicPolicy(), PayingAgent(), **kwargs, ruleset=ruleset.SHATTERED_EMPIRE
+    )
 
     assert [g.samples for g in first] == [g.samples for g in second]
 
@@ -175,8 +185,12 @@ def test_different_seeds_produce_different_games():
     the run measured one game N times."""
     kwargs = dict(games=4, turn_limit=4, metrics={"gold": potential_gold_production})
 
-    one = run_games(DECK, EconomicPolicy(), PayingAgent(), seed=1, **kwargs)
-    two = run_games(DECK, EconomicPolicy(), PayingAgent(), seed=500, **kwargs)
+    one = run_games(
+        DECK, EconomicPolicy(), PayingAgent(), seed=1, **kwargs, ruleset=ruleset.SHATTERED_EMPIRE
+    )
+    two = run_games(
+        DECK, EconomicPolicy(), PayingAgent(), seed=500, **kwargs, ruleset=ruleset.SHATTERED_EMPIRE
+    )
 
     assert [g.samples for g in one] != [g.samples for g in two]
 
@@ -192,6 +206,7 @@ def test_a_run_records_the_metrics_it_was_given():
         seed=9,
         end_of_turn={"cleared": provinces_cleared},
         actions={"bought": lambda action: is_recruit(action)},
+        ruleset=ruleset.SHATTERED_EMPIRE,
     )
 
     assert played
@@ -208,8 +223,12 @@ def test_a_recruiting_policy_clears_more_provinces_than_one_that_passes():
     """The end-to-end check that the harness measures something a deck-builder would act on."""
     kwargs = dict(games=3, turn_limit=6, seed=20, end_of_turn={"cleared": provinces_cleared})
 
-    passive = run_games(DECK, PassPolicy(), PayingAgent(), **kwargs)
-    active = run_games(DECK, EconomicPolicy(), PayingAgent(), **kwargs)
+    passive = run_games(
+        DECK, PassPolicy(), PayingAgent(), **kwargs, ruleset=ruleset.SHATTERED_EMPIRE
+    )
+    active = run_games(
+        DECK, EconomicPolicy(), PayingAgent(), **kwargs, ruleset=ruleset.SHATTERED_EMPIRE
+    )
 
     def total(played):
         return sum(s.values["cleared"] for g in played for s in g.samples)
@@ -230,6 +249,7 @@ def test_games_within_a_run_differ_from_each_other():
         turn_limit=5,
         seed=3,
         metrics={"gold": potential_gold_production},
+        ruleset=ruleset.SHATTERED_EMPIRE,
     )
 
     shapes = {

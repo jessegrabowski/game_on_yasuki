@@ -4,6 +4,7 @@ from pathlib import Path
 import psycopg
 from numpy.random import Generator
 
+from yasuki_core.ruleset import Ruleset
 from yasuki_core.database import get_creates_for_cards
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.game_pieces.factory import build_token_templates
@@ -48,6 +49,7 @@ class GameHost:
         human_deck: Path,
         opponent_deck: Path,
         *,
+        ruleset: Ruleset,
         rng: Generator | None = None,
         human_seat: PlayerId = PlayerId.P1,
     ) -> None:
@@ -59,6 +61,8 @@ class GameHost:
             The decklist dealt to the human.
         opponent_deck : pathlib.Path
             The decklist dealt to the AI opponent.
+        ruleset : :class:`~yasuki_core.ruleset.Ruleset`
+            The rules every game this host starts is played under.
         rng : numpy.random.Generator, optional
             Deals every game this host starts. Default None, which deals from system entropy,
             since a repeated opening is a defect.
@@ -66,6 +70,7 @@ class GameHost:
             The seat the human plays. Default P1.
         """
         self._decks = {"human": human_deck, "opponent": opponent_deck}
+        self._ruleset = ruleset
         self._rng = rng
         self.human_seat = human_seat
         self.runner = self._deal_or_fall_back()
@@ -125,5 +130,5 @@ class GameHost:
             return self._runner_for(*build_demo_state())
 
     def _runner_for(self, state: TableState, first_player: PlayerId) -> GameRunner:
-        session = EngineSession.start(state, first_player)
+        session = EngineSession.start(state, first_player, ruleset=self._ruleset)
         return GameRunner(session, self.human_seat, _opponent_controls())

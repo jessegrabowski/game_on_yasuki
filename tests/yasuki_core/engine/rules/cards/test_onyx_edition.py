@@ -1,3 +1,4 @@
+from functools import partial
 from dataclasses import replace
 
 import pytest
@@ -103,12 +104,12 @@ from yasuki_core.engine.table import DeckKey, TableState, ZoneKey, ZoneRole
 from yasuki_core.engine.zones import ProvinceZone
 from yasuki_core.game_pieces.constants import AttachmentType, Element, Side
 
+from tests.yasuki_core.engine import builders
 from tests.yasuki_core.engine.builders import (
     datasheet_favor_ability,
     attached,
     attachment,
     contentious_terrain,
-    combat_segment,
     flip_stronghold,
     dealt_table,
     end_phase,
@@ -124,7 +125,6 @@ from tests.yasuki_core.engine.builders import (
     stronghold,
     terrain_at,
     token_template,
-    two_seat_game,
 )
 from tests.yasuki_core.engine.rules.battle.test_resolution import _pass_out_the_segments
 from tests.yasuki_core.engine.rules.conftest import (
@@ -138,11 +138,10 @@ P1, P2 = PlayerId.P1, PlayerId.P2
 ANCIENT_CASTLE = "the_ancient_castle_of_the_lion"
 
 
-@pytest.fixture(autouse=True)
-def _onyx(monkeypatch):
-    # The Rings register their Onyx text under the Onyx ruleset, and nothing else here reads a
-    # rule the two rulesets differ on, so the whole module plays under it.
-    monkeypatch.setattr(ruleset, "ACTIVE", ruleset.ONYX)
+# The Rings register their Onyx text under the Onyx ruleset, and nothing else here reads a rule the
+# two rulesets differ on, so the whole module plays under it.
+combat_segment = partial(builders.combat_segment, arc=ruleset.ONYX)
+two_seat_game = partial(builders.two_seat_game, arc=ruleset.ONYX)
 
 
 # --- Fields of Slaughter ---
@@ -209,7 +208,7 @@ def test_fields_of_slaughter_enters_play_in_the_engage_segment():
     put_in_play(state, personality("a", owner=P1))
     put_in_play(state, personality("d", owner=P2))
     state.zones[ZoneKey(P1, ZoneRole.HAND)].add(register(state, _fields_of_slaughter()))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.ONYX)
     end_phase(session)
     session.act(P1, DeclareAttack())
     session.submit(P1, DecisionResponse(("a@0",)))
@@ -234,7 +233,7 @@ def _treasurers_outpost(*, p2_provinces: int) -> EngineSession:
     for index in range(p2_provinces):
         province_card(state, f"def-prov{index}", seat=P2, index=index)
     state.decks[DeckKey(P1, Side.FATE)].cards = [register(state, fate_card("drawn", P1))]
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.ONYX)
 
 
 def test_imperial_treasurers_outpost_draws_a_card_with_compassion():
@@ -278,7 +277,7 @@ def _hayako_game(*, gold_production=12):
     province = ProvinceZone(owner=P1)
     province.add(hayako)
     state.zones[ZoneKey(P1, ZoneRole.PROVINCE, 0)] = province
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.ONYX)
     end_phase(session)  # Action -> Battle
     end_phase(session)  # Battle -> Dynasty
     return session
@@ -394,7 +393,7 @@ def _spearmen_game(*, bearer_keywords=("Naga",)):
     if bearer_keywords is not None:
         put_in_play(state, personality("shahai", force=2, chi=2, keywords=bearer_keywords))
     _hand_the_spearmen(state, "spearmen")
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.ONYX)
 
 
 def _naga_follower(state):
@@ -468,7 +467,7 @@ def test_two_spearmen_discarded_together_are_each_offered_a_naga():
         put_in_play(state, personality(bearer, force=2, chi=2, keywords=("Naga",)))
     _hand_the_spearmen(state, "spearmen")
     _hand_the_spearmen(state, "spearmen2")
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.ONYX)
 
     _trim_the_spearmen(session, ("spearmen", "spearmen2"))
     assert isinstance(session.game.pending, ChooseNextTrigger)
@@ -541,7 +540,7 @@ def _gorou_game():
     )
     put_in_play(game, personality("bushi", force=3, chi=2, keywords=("Samurai",)))
     put_in_play(game, personality("courtier", force=1, chi=3, keywords=("Courtier",)))
-    return EngineSession.start(game.table, P1)
+    return EngineSession.start(game.table, P1, ruleset=ruleset.ONYX)
 
 
 def test_utaku_gorou_bows_to_mount_a_samurai():
@@ -598,7 +597,7 @@ def _aoi_after_a_lobby() -> EngineSession:
     state.seats[P1].honor = 10
     put_in_play(state, personality("aoi", printed_id="doji_aoi_soul_of_doji_chitose"))
     put_in_play(state, personality("courtier", personal_honor=2))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.ONYX)
     lobby = rulebook_proxy(session.game, P1, ONYX_LOBBY_PROXY_ID)
     session.act(P1, ActivateAbility(lobby.id, LOBBY))
     session.submit(P1, DecisionResponse(("courtier",)))
@@ -633,7 +632,7 @@ def test_doji_aoi_is_not_offered_after_an_action_that_is_not_political():
     put_in_play(state, personality("aoi", printed_id="doji_aoi_soul_of_doji_chitose"))
     put_in_play(state, personality("courtier"))
     put_in_play(state, holding("traders", printed_id="moto_traders"))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.ONYX)
 
     session.act(P1, ActivateAbility("traders"))
 
@@ -668,7 +667,7 @@ def _estate_holding_the_favor() -> EngineSession:
             ),
         )
     )
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.ONYX)
     TakeFavor(P1).perform(session.game)
     return session
 
@@ -891,7 +890,7 @@ def test_the_capital_back_takes_an_additional_action_on_its_own_personality_as_a
     game = two_seat_game()
     put_in_play(game, flip_stronghold(DARK_CAPITAL, card_id="capital", flipped=True))
     put_in_play(game, personality("raider", force=3))
-    session = EngineSession.start(game.table, P1)
+    session = EngineSession.start(game.table, P1, ruleset=ruleset.ONYX)
 
     session.act(P1, ActivateAbility("capital"))
     session.submit(P1, DecisionResponse(("raider",)))
@@ -906,7 +905,7 @@ def test_the_capital_front_offers_no_open():
     game = two_seat_game()
     put_in_play(game, flip_stronghold(DARK_CAPITAL, card_id="capital"))
     put_in_play(game, personality("raider", force=3))
-    session = EngineSession.start(game.table, P1)
+    session = EngineSession.start(game.table, P1, ruleset=ruleset.ONYX)
 
     assert ActivateAbility("capital") not in session.legal_actions(P1)
 
@@ -1043,7 +1042,7 @@ def _sacred_ground(
             )
         )
         state.decks[DeckKey(P2, Side.FATE)].cards = [register(state, fate_card("P2-fd", P2))]
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.ONYX)
     session.act(P1, ActivateAbility("ground"))
     if not opponent_kharmic:
         session.act(P2, Pass())  # the Open handed the window on; P2 declines it
@@ -1251,7 +1250,7 @@ def _ring_game(*in_play: L5RCard, held: tuple[L5RCard, ...] = ()) -> EngineSessi
         put_in_play(state, register(state, card))
     for card in held:
         state.zones[ZoneKey(card.owner, ZoneRole.HAND)].add(register(state, card))
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.ONYX)
 
 
 def _answer_until_settled(session: EngineSession, *answers: str) -> None:
@@ -1420,7 +1419,7 @@ def _battle(
         put_in_play(state, register(state, card))
     for card in held:
         state.zones[ZoneKey(card.owner, ZoneRole.HAND)].add(register(state, card))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.ONYX)
     end_phase(session)
     session.act(P1, DeclareAttack())
     session.submit(P1, DecisionResponse(("raider@0",)))
@@ -1576,7 +1575,7 @@ def _earth_battle(
     put_in_play(state, personality("raider", owner=attacker, force=raider_force))
     put_in_play(state, personality("guard", owner=defender, force=3))
     state.zones[ZoneKey(P1, ZoneRole.HAND)].add(register(state, _ring("earth", "ring_of_earth")))
-    session = EngineSession.start(state, attacker)
+    session = EngineSession.start(state, attacker, ruleset=ruleset.ONYX)
     end_phase(session)
     session.act(attacker, DeclareAttack())
     session.submit(attacker, DecisionResponse(("raider@0",) if assign_raider else ()))
@@ -1634,7 +1633,7 @@ def _water_combat(
     for seat, cards in held.items():
         for card in cards:
             state.zones[ZoneKey(seat, ZoneRole.HAND)].add(register(state, card))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.ONYX)
     end_phase(session)
     session.act(P1, DeclareAttack())
     session.submit(P1, DecisionResponse(("raider@0",)))
@@ -1852,7 +1851,7 @@ def _library_game(*, clan: str = ruleset.DRAGON, top_focus: int = 2) -> EngineSe
         register(state, fate_card("under", P1)),
         register(state, focus_card("top", P1, top_focus)),
     ]
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.ONYX)
 
 
 @pytest.mark.parametrize(("clan", "offered"), [(ruleset.DRAGON, True), (ruleset.CRANE, False)])
@@ -1860,7 +1859,7 @@ def test_togashis_library_may_only_be_recruited_by_a_dragon_clan_player(clan, of
     state = TableState.empty_two_seat()
     put_in_play(state, stronghold(P1, clan=clan, gold_production=5))
     province_card(state, "library", printed_id="togashis_library", gold_cost=2)
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.ONYX)
     end_phase(session)
     end_phase(session)
 
@@ -2062,7 +2061,7 @@ def test_hida_war_college_may_only_be_recruited_by_a_crab_clan_player(clan, offe
     state = TableState.empty_two_seat()
     put_in_play(state, stronghold(P1, clan=clan, gold_production=5))
     province_card(state, "college", printed_id="hida_war_college_experienced", gold_cost=2)
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.ONYX)
     end_phase(session)
     end_phase(session)
 
@@ -2328,7 +2327,7 @@ def test_the_indomitable_fortress_back_refills_face_up_after_the_first_fortifica
         province_card(state, wall, keywords=(keywords.FORTIFICATION,), gold_cost=2, index=index)
     refills = [register(state, holding(f"refill-{n}")) for n in range(2)]
     state.decks[DeckKey(P1, Side.DYNASTY)].cards = refills
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.ONYX)
     end_phase(session)
     end_phase(session)
 
@@ -2485,7 +2484,7 @@ def _tsushima_game(*, held: tuple[L5RCard, ...] = (), in_play: tuple[L5RCard, ..
     province = ProvinceZone(owner=P1)
     province.add(tsushima)
     state.zones[ZoneKey(P1, ZoneRole.PROVINCE, 0)] = province
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.ONYX)
     end_phase(session)  # Action -> Battle
     end_phase(session)  # Battle -> Dynasty
     session.act(P1, ActivateAbility("tsushima", RECRUIT))
@@ -2561,7 +2560,7 @@ def _rin_recruited(*deck: L5RCard) -> EngineSession:
     province = ProvinceZone(owner=P1)
     province.add(rin)
     state.zones[ZoneKey(P1, ZoneRole.PROVINCE, 0)] = province
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.ONYX)
     end_phase(session)
     end_phase(session)
     session.act(P1, ActivateAbility("rin", RECRUIT))
@@ -2897,5 +2896,5 @@ def test_shinobu_moves_both_honor_thresholds_while_in_play():
     game = two_seat_game()
     put_in_play(game, personality("shinobu", printed_id="daigotsu_shinobu"))
 
-    assert honor_victory_threshold(game) == ruleset.ACTIVE.honor_victory_at + 2
-    assert dishonor_threshold(game) == ruleset.ACTIVE.dishonor_loss_at - 2
+    assert honor_victory_threshold(game) == ruleset.ONYX.honor_victory_at + 2
+    assert dishonor_threshold(game) == ruleset.ONYX.dishonor_loss_at - 2

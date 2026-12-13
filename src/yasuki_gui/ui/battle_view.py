@@ -6,7 +6,6 @@ from typing import NamedTuple
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.vocabulary.modifiers import Stat
 from yasuki_core.engine.rules.projection import AttackView, BattlefieldView, UnitView
-from yasuki_core import ruleset
 from yasuki_core.engine.rules.battle.records import BattleOutcome
 from yasuki_core.engine.rules.vocabulary.segments import BattleSegment
 from yasuki_gui import theme
@@ -624,7 +623,7 @@ class BattleView(CardPanel):
         attack = self._attack
         if attack is None or attack.battle_segment is None:
             return
-        segments = ruleset.ACTIVE.battle_segments
+        segments = attack.battle_segments
         left, top, right, bottom = self._footer_band(span, height)
         cell = (right - left) / len(segments)
         for step, segment in enumerate(segments):
