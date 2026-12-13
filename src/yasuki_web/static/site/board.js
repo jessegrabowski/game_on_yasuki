@@ -2495,16 +2495,19 @@ export function initBoardInteractions(
 
 }
 
+// How long a stepped count waits after its last step or typed digit before sending, so a streak of
+// clicks, a scroll or a typed number is one change on the server and one line in the log.
+export const STEP_SETTLE_MS = 400;
+
 // Wire the local seat's honor as a stepper, bound once on the persistent `panel` container so it
 // survives the inner-DOM swap each SNAPSHOT does. Binding only the local panel is what keeps the
-// opponent's honor read-only. `send` receives a room-less client message.
+// opponent's honor read-only. Steps show at once and reach the server as one change when the streak
+// settles. `send` receives a room-less client message.
 export function initPanelHonor(panel, send) {
-  bindStepper(panel, '.panel-honor', (delta) => send(honorIntent(delta)));
+  const streaks = stepStreaks((_, change) => send(honorIntent(change)));
+  bindStepper(panel, '.panel-honor', (delta, honor) => streaks.step('honor', honor, delta));
 }
 
-// How long the viewer's Force counter waits after its last step or typed digit before sending, so a
-// streak of clicks, a scroll or a typed number is one change on the server and one line in the log.
-export const FORCE_COUNTER_SETTLE_MS = 400;
 // The most digits a typed Force count takes, which keeps it inside the server's integer bound.
 const FORCE_COUNTER_DIGITS = 4;
 
@@ -2516,7 +2519,9 @@ const FORCE_COUNTER_DIGITS = 4;
 export function initForceCounter(container, send) {
   const editable = '.force-counter-seat.is-editable';
   const halfOf = (seat) => [...container.children].find((half) => half.dataset.seat === seat);
-  const streaks = new Map();
+  const streaks = stepStreaks((seat, change) => send(stepForceCounterIntent(seat, change)), {
+    floor: 0,
+  });
   let typed = null;
   let hoveredSeat = null;
 
@@ -2526,11 +2531,6 @@ export function initForceCounter(container, send) {
     send(setForceCounterIntent(typed.seat, Number(typed.digits)));
     typed = null;
   };
-  const dropStreak = (seat) => {
-    clearTimeout(streaks.get(seat)?.timer);
-    streaks.delete(seat);
-  };
-
   container.addEventListener('pointerdown', (e) => e.stopPropagation());
   container.addEventListener('pointerover', (e) => {
     hoveredSeat = e.target?.closest?.(editable)?.dataset.seat ?? null;
@@ -2542,21 +2542,7 @@ export function initForceCounter(container, send) {
   bindStepper(container, editable, (delta, half) => {
     const seat = half.dataset.seat;
     if (typed?.seat === seat) commitTyped();
-    const shown = half.children[0];
-    let streak = streaks.get(seat);
-    if (!streak) {
-      const count = Number(shown.textContent);
-      streak = { from: count, to: count, timer: null };
-      streaks.set(seat, streak);
-    }
-    streak.to = Math.max(0, streak.to + delta);
-    shown.textContent = String(streak.to);
-    clearTimeout(streak.timer);
-    streak.timer = setTimeout(() => {
-      streaks.delete(seat);
-      const change = streak.to - streak.from;
-      if (change) send(stepForceCounterIntent(seat, change));
-    }, FORCE_COUNTER_SETTLE_MS);
+    streaks.step(seat, half.children[0], delta);
   });
 
   document.addEventListener('keydown', (e) => {
@@ -2568,13 +2554,42 @@ export function initForceCounter(container, send) {
     if (container.hidden || !half?.className.includes('is-editable')) return;
     e.preventDefault();
     if (typed && typed.seat !== hoveredSeat) commitTyped();
-    dropStreak(hoveredSeat);
+    streaks.drop(hoveredSeat);
     typed ??= { seat: hoveredSeat, digits: '', timer: null };
     if (typed.digits.length < FORCE_COUNTER_DIGITS) typed.digits += e.key;
     halfOf(typed.seat).children[0].textContent = String(Number(typed.digits));
     clearTimeout(typed.timer);
-    typed.timer = setTimeout(commitTyped, FORCE_COUNTER_SETTLE_MS);
+    typed.timer = setTimeout(commitTyped, STEP_SETTLE_MS);
   });
+}
+
+// Step streaks keyed by what they count. A step shows on its `shown` element at once, never below
+// `floor`, and `commit(key, change)` runs once that key's steps stop for STEP_SETTLE_MS, unless the
+// streak ends where it began.
+function stepStreaks(commit, { floor = -Infinity } = {}) {
+  const streaks = new Map();
+  return {
+    step(key, shown, delta) {
+      let streak = streaks.get(key);
+      if (!streak) {
+        const count = Number(shown.textContent);
+        streak = { from: count, to: count, timer: null };
+        streaks.set(key, streak);
+      }
+      streak.to = Math.max(floor, streak.to + delta);
+      shown.textContent = String(streak.to);
+      clearTimeout(streak.timer);
+      streak.timer = setTimeout(() => {
+        streaks.delete(key);
+        const change = streak.to - streak.from;
+        if (change) commit(key, change);
+      }, STEP_SETTLE_MS);
+    },
+    drop(key) {
+      clearTimeout(streaks.get(key)?.timer);
+      streaks.delete(key);
+    },
+  };
 }
 
 // A click or wheel-up steps the element matching `selector` up by one; a right-click, middle-click
