@@ -203,6 +203,7 @@ CREATE TABLE prints (
   is_unique            BOOLEAN NOT NULL DEFAULT FALSE,
   story                TEXT,
   notes                TEXT,
+  errata_text          TEXT,
 
   -- This printing's own rules wording, kept only when it differs from the card's canonical text
   -- (e.g. a reprint reworded the ability). NULL means "no printing-specific text"; readers fall

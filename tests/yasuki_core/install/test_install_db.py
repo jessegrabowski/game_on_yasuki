@@ -237,6 +237,7 @@ def test_each_printing_is_stored_as_its_own_entry_states_it(empty_database, monk
         "  is_unique: true\n"
         "  story: a story\n"
         "  notes: a note\n"
+        "  errata_text: a ruling\n"
         "  types: [Holding]\n"
         "  decks: [Dynasty]\n"
         "  clans: [Crab]\n"
@@ -259,7 +260,7 @@ def test_each_printing_is_stored_as_its_own_entry_states_it(empty_database, monk
     print_rows = _query(
         empty_database,
         "SELECT printing_id, title, entry_text, gold_cost, gold_production, is_unique, story, "
-        "notes, extra FROM prints ORDER BY gold_cost",
+        "notes, errata_text, extra FROM prints ORDER BY gold_cost",
     )
     assert print_rows == [
         (
@@ -271,9 +272,10 @@ def test_each_printing_is_stored_as_its_own_entry_states_it(empty_database, monk
             True,
             "a story",
             "a note",
+            "a ruling",
             {"gold_production_raw": "2*"},
         ),
-        ("emerald_edition", "Iron Mine", "new wording", 3, None, False, None, None, {}),
+        ("emerald_edition", "Iron Mine", "new wording", 3, None, False, None, None, None, {}),
     ]
     listed = """
         SELECT p.printing_id, array_agg({column}::text ORDER BY {column}::text)

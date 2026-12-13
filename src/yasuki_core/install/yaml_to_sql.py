@@ -195,6 +195,7 @@ class PrintRow(NamedTuple):
     is_unique: bool
     story: str | None
     notes: str | None
+    errata_text: str | None
     extra: Json
 
 
@@ -436,6 +437,7 @@ def _print_columns(entry: CardEntry, card_id: str, printing_id: str, set_name: s
         is_unique=bool(entry.get("is_unique")),
         story=entry.get("story"),
         notes=entry.get("notes"),
+        errata_text=entry.get("errata_text"),
         extra=Json(extra),
     )
 

@@ -239,6 +239,7 @@ def test_print_columns_carry_the_entrys_own_fields():
         "is_unique": True,
         "story": "a story",
         "notes": "a note",
+        "errata_text": "a ruling",
     }
 
     row = _print_columns(entry, "iron_mine", "some_set", "Some Set")
@@ -247,6 +248,7 @@ def test_print_columns_carry_the_entrys_own_fields():
     assert (row.gold_cost, row.gold_production, row.force) == (2, None, None)
     assert row.extra.obj == {"gold_production_raw": "2*"}
     assert (row.is_unique, row.story, row.notes) == (True, "a story", "a note")
+    assert row.errata_text == "a ruling"
 
 
 @pytest.mark.parametrize(

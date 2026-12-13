@@ -110,8 +110,8 @@ even after the card's current wording drops it. `text:` is unchanged by this. Le
 current wording. `print_text` is a pure additive override.
 
 Each `prints` row also carries what its own entry states: `title`, `entry_text` (the entry's
-`text:`, NULL when the entry has no such key), the nine stat columns, `is_unique`, `story` and
-`notes`. A stat with no integer value is NULL and kept under `<col>_raw` in
+`text:`, NULL when the entry has no such key), the nine stat columns, `is_unique`, `story`, `notes`
+and `errata_text`. A stat with no integer value is NULL and kept under `<col>_raw` in
 `prints.extra`, as on `cards`. The entry's `is_proxy` and `is_banned` stay on the `cards` row alone.
 The entry's `clans`, `types`, `decks` and `keywords` fill `print_clans`, `print_types`,
 `print_decks` and `print_keywords`, and its `legality` list fills `print_legalities`. These are
