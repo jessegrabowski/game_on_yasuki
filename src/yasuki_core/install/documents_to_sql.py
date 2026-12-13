@@ -86,7 +86,7 @@ def _read_document(path: Path) -> Document:
 
 def validate_documents(documents: list[Document], prints: set[tuple[str, str]]) -> None:
     """
-    Check that every document entry names a printing the set files hold.
+    Check that every document entry names a printing the set files hold, once per document.
 
     Parameters
     ----------
@@ -98,8 +98,17 @@ def validate_documents(documents: list[Document], prints: set[tuple[str, str]]) 
     Raises
     ------
     ValueError
-        If an entry names a card id no set file holds, or a printing its card does not have.
+        If an entry names a card id no set file holds, or a printing its card does not have, or if
+        one document names the same card twice.
     """
+    for document in documents:
+        amended = [entry.card_id for entry in document.entries]
+        repeated = {card_id for card_id in amended if amended.count(card_id) > 1}
+        if repeated:
+            raise ValueError(
+                f"document {document.document_id} names cards more than once: {sorted(repeated)}"
+            )
+
     card_ids = {card_id for card_id, _ in prints}
     named = {
         (entry.card_id, entry.printing_id) for document in documents for entry in document.entries

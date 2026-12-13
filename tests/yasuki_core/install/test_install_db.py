@@ -175,6 +175,10 @@ def test_installer_sources_cover_every_core_module_the_installer_imports():
     assert uncovered == []
 
 
+# The committed documents name committed cards, so an install of a test's own cards leaves them out.
+_NO_DOCUMENTS = ("--documents", "no_such_directory")
+
+
 def _query(dsn: str, sql: str):
     with psycopg.connect(dsn) as conn:
         return conn.execute(sql).fetchall()
@@ -216,19 +220,25 @@ def test_a_rebuild_that_fails_mid_load_leaves_the_previous_data(
     )
 
     with pytest.raises(psycopg.errors.InvalidTextRepresentation):
-        install_db.main(["--dsn", empty_database, "--force", "--cards", str(tmp_path)])
+        install_db.main(
+            ["--dsn", empty_database, "--force", "--cards", str(tmp_path), *_NO_DOCUMENTS]
+        )
 
     assert _query(empty_database, "SELECT count(*) FROM cards") == before
 
 
 @pytest.mark.db
-def test_a_document_file_becomes_a_documents_row(empty_database, monkeypatch, tmp_path):
+def test_a_document_file_amends_the_cards_it_names(empty_database, monkeypatch, tmp_path):
     monkeypatch.delenv("POSTGRES_RO_USER", raising=False)
     cards, documents = tmp_path / "sets", tmp_path / "documents"
     cards.mkdir()
     documents.mkdir()
     (cards / "imperial_edition.yaml").write_text(
-        "set: Imperial Edition\ncards:\n- title: Iron Mine\n  types: [Holding]\n"
+        "set: Imperial Edition\n"
+        "cards:\n"
+        "- title: Iron Mine\n"
+        "  text: old wording\n"
+        "  types: [Holding]\n"
     )
     (documents / "july_errata.yaml").write_text(
         "title: July Errata\n"
@@ -255,6 +265,11 @@ def test_a_document_file_becomes_a_documents_row(empty_database, monkeypatch, tm
             "https://example.com/july-errata",
         )
     ]
+    assert _query(
+        empty_database,
+        "SELECT revision_index, document_id, rules_text FROM card_revisions ORDER BY revision_index",
+    ) == [(0, None, "old wording"), (1, "july_errata", "new wording")]
+    assert _query(empty_database, "SELECT rules_text FROM cards") == [("new wording",)]
 
 
 @pytest.mark.db
@@ -320,7 +335,9 @@ def test_each_printing_is_stored_as_its_own_entry_states_it(empty_database, monk
         "  legality: [Imperial, Jade]\n"
     )
 
-    assert install_db.main(["--dsn", empty_database, "--cards", str(tmp_path)]) == 0
+    arguments = ["--dsn", empty_database, "--cards", str(tmp_path), *_NO_DOCUMENTS]
+
+    assert install_db.main(arguments) == 0
 
     print_rows = _query(
         empty_database,

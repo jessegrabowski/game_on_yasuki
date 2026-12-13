@@ -15,7 +15,8 @@ Image **bytes** are the one thing never committed. They live in the R2 bucket (d
 
 | What | Path | Tracked? | Role |
 |------|------|----------|------|
-| Card data (per set) | `src/yasuki_core/assets/database/sets/<slug>.yaml` | Yes (git) | Titles, text, stats, keywords, per-printing fields, **errata** |
+| Card data (per set) | `src/yasuki_core/assets/database/sets/<slug>.yaml` | Yes (git) | Titles, text, stats, keywords, per-printing fields |
+| Documents (per source) | `src/yasuki_core/assets/database/documents/<name>.yaml` | Yes (git) | **Errata**: one file per published source, one entry per card it changes |
 | Image manifests (per set) | `src/yasuki_core/assets/database/images/<slug>.yaml` | Yes (git) | Maps `(card_id, printing_id)` -> image files + sha256 |
 | Set metadata | `src/yasuki_core/assets/database/set_info.yaml` | Yes (git) | Set names, codes, release dates, arcs |
 | Schema | `src/yasuki_core/assets/database/schema.sql` | Yes (git) | The Postgres schema |
@@ -32,8 +33,8 @@ reference bytes by path + sha. The bytes are synced, not versioned.
 pixi run install-db --force     # drop + rebuild the card DB from the YAML
 ```
 
-`install-db` reads the set YAML (`yaml_to_sql`) and the image manifests (`images_to_sql`) into
-Postgres. Without `--force` it is do-nothing-on-conflict, so use `--force` to pick up edits. The
+`install-db` reads the set YAML (`yaml_to_sql`), the documents (`documents_to_sql`) and the image
+manifests (`images_to_sql`) into Postgres. Without `--force` it is do-nothing-on-conflict, so use `--force` to pick up edits. The
 accounts database is separate and untouched by this.
 
 A rebuild runs in one transaction, from the schema drop to the last row. A server reading the
@@ -121,22 +122,30 @@ disagree. No reader uses them yet: every read path still serves the `cards` row.
 ### Issue an Errata (a Revision)
 
 Errata are a **revision time-axis, orthogonal to printings**, so a card can have many printings
-*and* many errata independently. **Append**, never overwrite: keep the original `text:` and add an `errata:`
-list to the card's entry (put it on the printing the erratum applies to, and the loader collects errata
-across all of a card's entries, so file order doesn't matter):
+*and* many errata independently. **Append**, never overwrite: leave the card's `text:` in its set
+file untouched and record the erratum in a document file. A document is one published source, such
+as an errata sheet, and its file under `documents/` holds one entry per card the source changes. Add
+an entry to the source's file, or create the file if the source is new:
 
 ```yaml
-- title: What Have You Done!?
-  text: '<b>Open:</b> Dishonor a target Personality...'   # original — leave untouched
-  # ...printing fields...
-  errata:
-  - date: 2026-07-01                                       # required, must parse
-    source: Onyx Lives July 2026 Errata
-    source_url: https://sites.google.com/.../july-2026-errata   # optional; where it was announced
-    text: '<b>Open:</b> Dishonor a target Personality...'  # the new wording
-    art: what_have_you_done__errata_2026_07.jpg            # optional; the new render
-    # optional integer stat overrides, e.g.  force: 5
+title: Onyx Lives July 2026 Errata
+issuer: The Onyx Lives Project
+date: 2026-07-01                                      # required, must parse
+url: https://sites.google.com/.../july-2026-errata    # optional; where it was announced
+entries:
+- card: what_have_you_done                            # the card id
+  printing: chaos_reigns_part_iii                     # the printing the erratum amends
+  text: '<b>Open:</b> Dishonor a target Personality...'  # the new wording
+  art: what_have_you_done__errata_2026_07.jpg         # optional; the new render
+  # optional integer stat changes, e.g.
+  # stats:
+  #   force: 5
 ```
+
+The file's name without `.yaml` is the document's id. `printing` is a printing id of the card: the
+set's slug, suffixed `_2`, `_3` when the card has several printings in that set. That printing's
+text becomes revision 0, the wording the history view compares against, and its set directory holds
+the `art` file.
 
 On reload, the loader mirrors the **newest** revision's text (and any stat overrides) onto the `cards`
 row, so every read path and deck shows the current wording. It records the full ordered history in
@@ -144,8 +153,9 @@ row, so every read path and deck shows the current wording. It records the full 
 text with an **errata badge** and an expandable history. The errata render leads the art carousel with
 the pre-errata art one click away.
 
-A missing or unparseable `date` is a hard error (loud, not a silent null). This pass covers **text +
-art + stats**. Keyword/type/uniqueness errata are *not* yet modelled (they'd need the junction tables
+A missing or unparseable `date` is a hard error (loud, not a silent null), and so is an entry that
+names a card id or printing the set files lack, or a stat change that is not an integer stat. This
+pass covers **text + art + stats**. Keyword/type/uniqueness errata are *not* yet modelled (they'd need the junction tables
 extended).
 
 ### Add or Replace Card Art (Including Errata Renders)
@@ -154,7 +164,7 @@ An errata render is just a card image, so it lives in `sets/` and R2 like every 
 
 1. Produce an optimized progressive JPEG (quality ~95, native dimensions) at `sets/<slug>/<file>.jpg`
    using a ~10-line PIL script from whatever source you have (e.g. the errata announcement image).
-2. For an errata, name it to match the errata block's `art:` field (which becomes
+2. For an errata, name it to match the document entry's `art:` field (which becomes
    `card_revisions.image_path`, e.g. `sets/chaos_reigns_part_iii/what_have_you_done__errata_2026_07.jpg`).
 3. Push to R2 so it serves in production and survives a `sets/` wipe (below).
 
@@ -204,8 +214,8 @@ If manifest entries or local bytes go missing (a bad edit, an interrupted sync):
 `personal_honor`, `honor_requirement`, `province_strength`, `starting_honor`, `gold_production`),
 `legality`, `rarity`, `artist`, `designer`, `flavor_text`, `print_text`, `collector_number`,
 `publisher`, `publisher_url`. Optional identity: `id` (explicit card id), `subtitle` (this
-printing's subtitle), `is_back` (flip-card back face). Optional: `errata` (list),
-`errata_text` (a legacy free-text note, distinct from the structured `errata:` list).
+printing's subtitle), `is_back` (flip-card back face). Optional: `errata_text` (a legacy free-text
+note, distinct from the structured errata in `documents/`).
 
 ### `card_abilities` columns
 
@@ -218,6 +228,12 @@ text or the splitter and reload.
 
 ### `card_revisions` columns
 
-`card_id`, `revision_index` (0 = original, highest = current), `effective_date`, `source`,
-`source_url` (where the erratum was announced), `rules_text`, `stats` (JSONB stat overrides),
-`image_path` (null -> fall back to print art), `notes`. Sparse: only errata'd cards have rows.
+`card_id`, `revision_index` (0 = original, highest = current), `effective_date`, `document_id` (the
+`documents` row that issued the text, null for the original), `rules_text`, `stats` (JSONB stat
+overrides), `image_path` (null -> fall back to print art), `notes`. Sparse: only errata'd cards have
+rows.
+
+### `documents` columns
+
+`document_id` (the file's name without `.yaml`), `title`, `issuer`, `effective_date`, `url` (where
+the source was published).

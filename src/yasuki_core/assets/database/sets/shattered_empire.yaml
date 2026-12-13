@@ -6426,16 +6426,6 @@ cards:
   collector_number: '6'
   publisher: Onyx Lives
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
-  errata:
-  - date: 2026-07-01
-    source: Onyx Lives July 2026 Errata
-    source_url: https://sites.google.com/view/the-onyx-lives-project/home/july-2026-errata
-    text: After the player this Event's ability targeted loses Honor from the rulebook or your effects,
-      or after you gain Honor if the ability targeted no one, gain an equal number of <b>Influence</b>
-      tokens. At the start of your turn, if you have 50 or more <b>Influence</b> tokens, you win the game.
-      This Event will not be discarded from play, nor have its effects prevented.<br><b>Political Dynasty:</b>
-      You may target another player. Put this Event into play.
-    art: political_standoff__errata_2026_07.jpg
 - title: Poorly Placed Garden
   types:
   - Holding

@@ -81,7 +81,8 @@ printing.
 
 ## Errata are a time axis, not an edit
 
-An erratum appends a revision rather than rewriting the entry. `card_revisions` holds them in
+An erratum appends a revision rather than rewriting the entry. It is recorded in a document file
+under `assets/database/documents/`, one file per published source. `card_revisions` holds them in
 order, revision 0 being the original, and the current one is mirrored onto the `cards` row so an
 ordinary read needs no join. A card's text as originally printed and its text as played today are
 both available, and the engine reads the latter.

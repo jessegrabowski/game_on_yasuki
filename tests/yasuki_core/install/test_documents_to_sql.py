@@ -133,3 +133,20 @@ def test_validate_documents_refuses_an_unknown_card_id():
 def test_validate_documents_refuses_a_printing_the_card_does_not_have():
     with pytest.raises(ValueError, match="unknown printings.*jade_edition"):
         validate_documents([_document_naming("iron_mine", "jade_edition")], _PRINTS)
+
+
+def test_validate_documents_refuses_a_document_naming_one_card_twice():
+    once = _document_naming("iron_mine", "imperial_edition")
+    twice = once._replace(
+        entries=once.entries + _document_naming("iron_mine", "emerald_edition").entries
+    )
+
+    with pytest.raises(ValueError, match=r"sheet names cards more than once: \['iron_mine'\]"):
+        validate_documents([twice], _PRINTS)
+
+
+def test_validate_documents_accepts_two_documents_naming_the_same_card():
+    earlier = _document_naming("iron_mine", "imperial_edition")
+    later = earlier._replace(document_id="later_sheet")
+
+    validate_documents([earlier, later], _PRINTS)

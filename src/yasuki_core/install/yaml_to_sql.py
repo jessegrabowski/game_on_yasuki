@@ -1,7 +1,6 @@
 import datetime
 import logging
 import re
-import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, NamedTuple, NotRequired, Required, TypedDict
@@ -14,7 +13,8 @@ from yasuki_core.install.format_metadata import populate_format_metadata
 from yasuki_core import card_identity
 from yasuki_core.card_identity import card_slug
 from yasuki_core.install.card_index import LOCAL_SET_SUFFIX
-from yasuki_core.install.sets_to_sql import SetRow, coerce_date, read_sets, set_slug
+from yasuki_core.install.documents_to_sql import Document, validate_documents
+from yasuki_core.install.sets_to_sql import SetRow, coerce_date, set_slug
 from yasuki_core.game_pieces.text_split import ability_keywords, split_text_box
 from yasuki_core.yaml_io import read_yaml
 from yasuki_core.install.utils import normalize_name
@@ -86,31 +86,6 @@ _RULES_TEXT_COL = _CARD_COLUMN_NAMES.index("rules_text")
 _STAT_COL = {col: _CARD_COLUMN_NAMES.index(col) for col in STAT_FIELDS}
 
 
-class Erratum(TypedDict, total=False):
-    date: Required[str | datetime.date]
-    text: Required[str]
-    source: str
-    source_url: str
-    art: str
-    notes: str
-    gold_cost: int
-    focus: int
-    force: int
-    chi: int
-    honor_requirement: int
-    personal_honor: int
-    province_strength: int
-    starting_honor: int
-    gold_production: int
-
-
-class StagedErratum(Erratum):
-    """An erratum with the set and the text of the printing it was issued on."""
-
-    set_slug: str
-    home_text: str
-
-
 class CardEntry(TypedDict, total=False):
     """One entry of a set file's ``cards:`` list: a single printing of a card.
 
@@ -156,7 +131,6 @@ class CardEntry(TypedDict, total=False):
     legality: list[str]
     creates: list[str]
     grants: list[str]
-    errata: list[Erratum]
 
 
 class CardFile(TypedDict):
@@ -212,8 +186,7 @@ class RevisionRow(NamedTuple):
     card_id: str
     revision_index: int
     effective_date: datetime.date | None
-    source: str | None
-    source_url: str | None
+    document_id: str | None
     rules_text: str
     stats: Json
     image_path: str | None
@@ -233,81 +206,136 @@ class AbilityRow(NamedTuple):
 class CardRevision(NamedTuple):
     revision_index: int
     effective_date: datetime.date | None
-    source: str | None
-    source_url: str | None
+    document_id: str | None
     rules_text: str
     stats: dict[str, int]
     image_path: str | None
     notes: str | None
 
 
-def build_revisions(original_text: str, errata: list[StagedErratum]) -> list[CardRevision]:
-    """Build a card's ordered revision list from its original rules text and its errata entries.
+class Amendment(NamedTuple):
+    """One document entry, resolved against the printing it names.
 
-    Revision 0 is the original text. Errata follow sorted by effective date, so the last element is
-    the current version.
+    ``image_path`` is the entry's render under that printing's set, and ``home_text`` is that
+    printing's own text.
+    """
+
+    document_id: str
+    effective_date: datetime.date
+    rules_text: str
+    stats: dict[str, int]
+    image_path: str | None
+    notes: str | None
+    home_text: str
+
+
+def build_revisions(original_text: str, amendments: list[Amendment]) -> list[CardRevision]:
+    """Build a card's ordered revision list from its original rules text and its amendments.
+
+    Revision 0 is the original text. Amendments follow sorted by effective date, so the last element
+    is the current version.
 
     Parameters
     ----------
     original_text : str
-        The card's pre-errata rules text.
-    errata : list of StagedErratum
-        The errata entries collected for the card, in any order.
+        The card's rules text before any amendment.
+    amendments : list of Amendment
+        The amendments collected for the card, in any order.
 
     Returns
     -------
     revisions : list of CardRevision
         Revisions ordered oldest to newest, with the original at index 0.
+    """
+    original = CardRevision(
+        revision_index=0,
+        effective_date=None,
+        document_id=None,
+        rules_text=original_text,
+        stats={},
+        image_path=None,
+        notes=None,
+    )
+    ordered = sorted(amendments, key=lambda amendment: amendment.effective_date)
+    return [original] + [
+        CardRevision(
+            revision_index=index,
+            effective_date=amendment.effective_date,
+            document_id=amendment.document_id,
+            rules_text=amendment.rules_text,
+            stats=amendment.stats,
+            image_path=amendment.image_path,
+            notes=amendment.notes,
+        )
+        for index, amendment in enumerate(ordered, start=1)
+    ]
+
+
+def _revision_baseline(amendments: list[Amendment], fallback: str) -> str:
+    """The text for revision 0: the ``home_text`` of the oldest amendment, the text on the printing
+    that amendment names, so the compare diffs against the right prior wording even when that
+    printing is not the card's first-seen entry. Falls back to ``fallback`` when that printing
+    carries no text."""
+    oldest = min(amendments, key=lambda amendment: amendment.effective_date)
+    return oldest.home_text or fallback
+
+
+def _amendments(
+    documents: list[Document], homes: dict[tuple[str, str], tuple[str, str]]
+) -> dict[str, list[Amendment]]:
+    """Group every document entry by the card it amends.
+
+    Parameters
+    ----------
+    documents : list of Document
+        The documents, already checked by
+        :func:`~yasuki_core.install.documents_to_sql.validate_documents`.
+    homes : dict of (str, str) to (str, str)
+        The set slug and the text of every staged printing, keyed ``(card_id, printing_id)``.
+
+    Returns
+    -------
+    amendments : dict of str to list of Amendment
+        Each amended card's amendments, in document order.
 
     Raises
     ------
     ValueError
-        If an errata entry has a missing or unparseable ``date``. Unlike an original printing, an
-        erratum without a datable effective date is a data error, not a legitimate null.
+        If an entry changes something that is not a stat column, or gives a stat a value that is
+        not an integer.
     """
-    dated: list[tuple[datetime.date, StagedErratum]] = []
-    for entry in errata:
-        date = coerce_date(entry.get("date"))
-        if date is None:
-            raise ValueError(
-                f"Errata entry has a missing or unparseable date {entry.get('date')!r}: "
-                f"{entry['text'][:60]!r}"
+    amendments: dict[str, list[Amendment]] = {}
+    for document in documents:
+        for entry in document.entries:
+            bad_stats = {
+                stat: value
+                for stat, value in entry.stats.items()
+                # A YAML boolean is an int to isinstance.
+                if stat not in STAT_FIELDS or type(value) is not int
+            }
+            if bad_stats:
+                raise ValueError(
+                    f"document {document.document_id} gives {entry.card_id} stat changes that are "
+                    f"not integer stats: {bad_stats}"
+                )
+            slug, home_text = homes[entry.card_id, entry.printing_id]
+            amendments.setdefault(entry.card_id, []).append(
+                Amendment(
+                    document_id=document.document_id,
+                    effective_date=document.effective_date,
+                    rules_text=entry.rules_text,
+                    stats=entry.stats,
+                    image_path=f"sets/{slug}/{entry.art}" if entry.art else None,
+                    notes=entry.notes,
+                    home_text=home_text,
+                )
             )
-        dated.append((date, entry))
-    dated.sort(key=lambda pair: pair[0])
-
-    revisions = [CardRevision(0, None, None, None, original_text, {}, None, None)]
-    for index, (date, entry) in enumerate(dated, start=1):
-        stats = {col: value for col in STAT_FIELDS if isinstance(value := entry.get(col), int)}
-        art = entry.get("art")
-        image_path = f"sets/{entry['set_slug']}/{art}" if art else None
-        revisions.append(
-            CardRevision(
-                index,
-                date,
-                entry.get("source"),
-                entry.get("source_url"),
-                entry["text"],
-                stats,
-                image_path,
-                entry.get("notes"),
-            )
-        )
-    return revisions
-
-
-def _revision_baseline(errata: list[StagedErratum], fallback: str) -> str:
-    """The pre-errata text for revision 0: the ``home_text`` of the oldest erratum, the text on the
-    printing that erratum was issued for, so the compare diffs against the right prior wording even
-    when that printing is not the card's first-seen entry. Falls back to ``fallback`` when the
-    oldest erratum carries no home text."""
-    oldest = min(errata, key=lambda e: coerce_date(e.get("date")) or datetime.date.min)
-    return oldest.get("home_text") or fallback
+    return amendments
 
 
 def _apply_current_revision(row: list[Any], revisions: list[CardRevision]) -> None:
     """Mutate a cards row so its rules text and stats reflect the newest revision. Stat overrides
-    accumulate in date order, so a stat an earlier errata changed sticks until a later one changes
+    accumulate in date order, so a stat an earlier amendment changed sticks until a later one changes
     it again."""
     row[_RULES_TEXT_COL] = revisions[-1].rules_text
     for revision in revisions[1:]:
@@ -582,7 +610,7 @@ class StagedCards:
     set_count: int = 0
 
 
-def stage_cards(cards_dir: Path, sets: dict[str, SetRow]) -> StagedCards:
+def stage_cards(cards_dir: Path, sets: dict[str, SetRow], documents: list[Document]) -> StagedCards:
     """
     Build every card-table row from the per-set YAML files.
 
@@ -597,11 +625,20 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow]) -> StagedCards:
         Directory of per-set YAML files.
     sets : dict of str to ~yasuki_core.install.sets_to_sql.SetRow
         The sets from :func:`~yasuki_core.install.sets_to_sql.read_sets`, keyed by name.
+    documents : list of ~yasuki_core.install.documents_to_sql.Document
+        The documents from :func:`~yasuki_core.install.documents_to_sql.read_documents`. Their
+        entries become each amended card's revisions.
 
     Returns
     -------
     staged : StagedCards
         The rows, ready for :func:`write_cards`.
+
+    Raises
+    ------
+    ValueError
+        If a document entry names a card id or printing the set files lack, or changes something
+        that is not an integer stat.
     """
     yaml_files = sorted(cards_dir.glob("*.yaml"))
     if not yaml_files:
@@ -611,10 +648,7 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow]) -> StagedCards:
     cards = staged.cards
     card_names: dict[str, str] = {}
     back_ids: set[str] = set()
-    # Errata are collected across every entry of a card, keyed by card_id, so which per-set file a
-    # card's canonical row happens to come from (filename sort order) never decides which errata
-    # win.
-    errata_map: dict[str, list[StagedErratum]] = {}
+    homes: dict[tuple[str, str], tuple[str, str]] = {}
 
     # The Most-Recent-Printing standard (CR, Cardinal Rule 2): a card is what its newest printing
     # says, not whichever set file happens to sort first. Every printing is collected, and the card
@@ -643,11 +677,6 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow]) -> StagedCards:
                 staged.formats.add(fmt)
                 staged.legality_links.add((card_id, fmt))
 
-            for erratum in entry.get("errata", []):
-                errata_map.setdefault(card_id, []).append(
-                    {**erratum, "set_slug": slug, "home_text": entry.get("text", "") or ""}
-                )
-
             # `creates:` (spawns a real card) and `grants:` (applies a counter) are card-level
             # but unioned across printings so they load regardless of which printing carries
             # them.
@@ -658,6 +687,7 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow]) -> StagedCards:
             printings_seen[card_id] = n + 1
             printing_id = slug if n == 0 else f"{slug}_{n + 1}"
             staged.print_rows.append(_print_columns(entry, card_id, printing_id, set_name))
+            homes[card_id, printing_id] = (slug, entry.get("text") or "")
             staged.number_map[(card_id, printing_id)] = parse_collector_numbers(
                 entry.get("collector_number")
             )
@@ -680,32 +710,33 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow]) -> StagedCards:
     _validate_creates(cards, staged.creates_links)
     _validate_grants(cards, staged.grants_links)
 
+    validate_documents(documents, set(homes))
+
     # Set each card's standing rules text to its most-recent printing (MRP standard). This runs
-    # before errata folding so an erratum, being the newest revision, still wins over the
+    # before the documents fold so an amendment, being the newest revision, still wins over the
     # printing.
     for card_id, dated_entries in printings.items():
         dated_texts = [(date, text) for date, entry in dated_entries if (text := entry.get("text"))]
         if dated_texts:
             cards[card_id][_RULES_TEXT_COL] = most_recent_printing(dated_texts)
 
-    # Fold each errata'd card's newest revision onto its cards row so every existing read path
+    # Fold each amended card's newest revision onto its cards row so every existing read path
     # serves the current text/stats, and stage the full ordered history for card_revisions.
-    for card_id, entries in errata_map.items():
-        baseline = _revision_baseline(entries, cards[card_id][_RULES_TEXT_COL])
-        revisions = build_revisions(baseline, entries)
+    for card_id, amendments in _amendments(documents, homes).items():
+        baseline = _revision_baseline(amendments, cards[card_id][_RULES_TEXT_COL])
+        revisions = build_revisions(baseline, amendments)
         _apply_current_revision(cards[card_id], revisions)
         for rev in revisions:
             staged.revision_rows.append(
                 RevisionRow(
-                    card_id,
-                    rev.revision_index,
-                    rev.effective_date,
-                    rev.source,
-                    rev.source_url,
-                    rev.rules_text,
-                    Json(rev.stats),
-                    rev.image_path,
-                    rev.notes,
+                    card_id=card_id,
+                    revision_index=rev.revision_index,
+                    effective_date=rev.effective_date,
+                    document_id=rev.document_id,
+                    rules_text=rev.rules_text,
+                    stats=Json(rev.stats),
+                    image_path=rev.image_path,
+                    notes=rev.notes,
                 )
             )
 
@@ -819,8 +850,8 @@ def _insert_all(cur, staged: StagedCards) -> None:
     cur.executemany(
         """
         INSERT INTO card_revisions
-          (card_id, revision_index, effective_date, source, source_url, rules_text, stats, image_path, notes)
-        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+          (card_id, revision_index, effective_date, document_id, rules_text, stats, image_path, notes)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
         ON CONFLICT (card_id, revision_index) DO NOTHING
         """,
         staged.revision_rows,
@@ -908,10 +939,3 @@ def _insert_all(cur, staged: StagedCards) -> None:
     # Sets are already loaded, so each format's arc and chronological legal_from can be resolved
     # now.
     populate_format_metadata(cur)
-
-
-if __name__ == "__main__":
-    logging.basicConfig(level=logging.INFO)
-    staged = stage_cards(Path(sys.argv[1]), read_sets(Path(sys.argv[2])))
-    with psycopg.connect(sys.argv[3]) as conn, conn.cursor() as cur:
-        write_cards(staged, cur)

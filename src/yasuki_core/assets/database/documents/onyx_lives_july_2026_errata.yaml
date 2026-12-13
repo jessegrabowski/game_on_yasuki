@@ -1,0 +1,62 @@
+title: Onyx Lives July 2026 Errata
+issuer: The Onyx Lives Project
+date: 2026-07-01
+url: https://sites.google.com/view/the-onyx-lives-project/home/july-2026-errata
+entries:
+- card: fantastic_gardens_of_otosan_uchi
+  printing: chaos_reigns_part_iii
+  text: 'This Holding enters play for :g1: less if your Wind is The Kanpeki Dynasty.<br><b>Open:</b> If
+    it is your turn, give your target Personality +1C. If they are honorable, you may bow this Holding
+    to gain 1 Honor; otherwise, rehonor them.'
+  art: fantastic_gardens_of_otosan_uchi__errata_2026_07.jpg
+- card: what_have_you_done
+  printing: chaos_reigns_part_iii
+  text: <b>Open:</b> Dishonor a target Personality. Their controller loses 1 Honor.<br><b>Response:</b>
+    If the action was from or targeted its owner's dishonorable Personality at this battlefield, target
+    your unbowed Personality to bow that Personality and destroy one of their attachments.
+  art: what_have_you_done__errata_2026_07.jpg
+- card: dark_ring_of_air_experienced
+  printing: rise_of_otosan_uchi
+  text: You may not include Ring of Air in your deck. This Ring does not count towards an Enlightenment
+    Victory.<br><b>Open:</b> If each player controls three or more bowed Personalities, put this Ring
+    into play and lose 3 Honor.<br><b>Open, :bow::</b> If it is your turn, bow a target Personality. They
+    will not straighten until after their controllers' next Action Phase begins.
+  art: dark_ring_of_air_experienced__errata_2026_07.jpg
+- card: dark_ring_of_earth_experienced
+  printing: rise_of_otosan_uchi
+  text: You may not include Ring of Earth in your deck. This Ring does not count towards an Enlightenment
+    Victory.<br><b>Open:</b> If there are 6 or fewer total Provinces among all players, put this Ring
+    into play and lose 3 Honor.<br><b>Battle, :bow::</b> If you are the Defender and the current attacking
+    army has 9 or less total Chi, reduce the current Province's strength to 0 to move home all units in
+    that army, bowing them as they move.
+  art: dark_ring_of_earth_experienced__errata_2026_07.jpg
+- card: dark_ring_of_fire_experienced
+  printing: rise_of_otosan_uchi
+  text: You may not include Ring of Fire in your deck. This Ring does not count towards an Enlightenment
+    Victory.<br><b>Battle/Open:</b> If two or more Personalities have been destroyed this phase by their
+    controller's actions, put this Ring into play and lose 3 Honor.<br><b>Response, :bow::</b> If the
+    action bowed a Personality at a battlefield, destroy a target card without attachments in the Personality's
+    unit.
+  art: dark_ring_of_fire_experienced__errata_2026_07.jpg
+- card: dark_ring_of_water_experienced
+  printing: rise_of_otosan_uchi
+  text: You may not include Ring of Water in your deck. This Ring does not count towards an Enlightenment
+    Victory.<br><b>Dynasty:</b> If you won a battle this turn during which you resolved no printed actions
+    from your cards and the Province was destroyed, put this Ring into play and lose 3 Honor.<br><b>Battle/Open,
+    :bow::</b> Negate the effects of actions from Strategies taken between now and the end of the phase.
+  art: dark_ring_of_water_experienced__errata_2026_07.jpg
+- card: dark_ring_of_the_void_experienced
+  printing: rise_of_otosan_uchi
+  text: You may not include Ring of the Void in your deck. This Ring does not count towards an Enlightenment
+    Victory.<br><b>Open:</b> If this is the only card in your hand when announcing this action, put this
+    Ring into play and lose 3 Honor.<br><b>Open, :bow::</b> Banish two cards in your discard pile to make
+    a target player discard a card from their hand at random.
+  art: dark_ring_of_the_void_experienced__errata_2026_07.jpg
+- card: political_standoff
+  printing: shattered_empire
+  text: After the player this Event's ability targeted loses Honor from the rulebook or your effects,
+    or after you gain Honor if the ability targeted no one, gain an equal number of <b>Influence</b> tokens.
+    At the start of your turn, if you have 50 or more <b>Influence</b> tokens, you win the game. This
+    Event will not be discarded from play, nor have its effects prevented.<br><b>Political Dynasty:</b>
+    You may target another player. Put this Event into play.
+  art: political_standoff__errata_2026_07.jpg
