@@ -256,12 +256,12 @@ def test_each_printing_is_stored_as_its_own_entry_states_it(empty_database, monk
 
     assert install_db.main(["--dsn", empty_database, "--cards", str(tmp_path)]) == 0
 
-    printed = _query(
+    print_rows = _query(
         empty_database,
-        "SELECT printing_id, title, printed_text, gold_cost, gold_production, is_unique, story, "
+        "SELECT printing_id, title, entry_text, gold_cost, gold_production, is_unique, story, "
         "notes, extra FROM prints ORDER BY gold_cost",
     )
-    assert printed == [
+    assert print_rows == [
         (
             "imperial_edition",
             "Iron Mine",

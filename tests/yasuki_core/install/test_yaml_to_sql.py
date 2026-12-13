@@ -230,7 +230,7 @@ def test_print_columns_absent_print_text_is_null():
     assert row.rules_text is None
 
 
-def test_print_columns_carry_the_entrys_printed_fields():
+def test_print_columns_carry_the_entrys_own_fields():
     entry = {
         "title": "Iron Mine",
         "text": ":bow:: Produce 2 Gold.",
@@ -243,10 +243,21 @@ def test_print_columns_carry_the_entrys_printed_fields():
 
     row = _print_columns(entry, "iron_mine", "some_set", "Some Set")
 
-    assert (row.title, row.printed_text) == ("Iron Mine", ":bow:: Produce 2 Gold.")
+    assert (row.title, row.entry_text) == ("Iron Mine", ":bow:: Produce 2 Gold.")
     assert (row.gold_cost, row.gold_production, row.force) == (2, None, None)
     assert row.extra.obj == {"gold_production_raw": "2*"}
     assert (row.is_unique, row.story, row.notes) == (True, "a story", "a note")
+
+
+@pytest.mark.parametrize(
+    ("entry", "stored"),
+    [({"title": "Iron Mine"}, None), ({"title": "Iron Mine", "text": ""}, "")],
+    ids=["no text key", "empty text"],
+)
+def test_print_columns_tell_an_absent_text_from_an_empty_one(entry, stored):
+    row = _print_columns(entry, "iron_mine", "some_set", "Some Set")
+
+    assert row.entry_text == stored
 
 
 def _stage_two_printings(tmp_path, older: dict, newer: dict) -> StagedCards:
@@ -281,8 +292,8 @@ def test_stage_cards_keeps_each_printings_own_text_and_stats(tmp_path):
         newer={"title": "Iron Mine", "text": "new wording", "gold_cost": 3},
     )
 
-    printed = {row.printing_id: (row.printed_text, row.gold_cost) for row in staged.print_rows}
-    assert printed == {"old_set": ("old wording", 2), "new_set": ("new wording", 3)}
+    stored = {row.printing_id: (row.entry_text, row.gold_cost) for row in staged.print_rows}
+    assert stored == {"old_set": ("old wording", 2), "new_set": ("new wording", 3)}
     assert staged.cards["iron_mine"][_RULES_TEXT_COL] == "new wording"
 
 

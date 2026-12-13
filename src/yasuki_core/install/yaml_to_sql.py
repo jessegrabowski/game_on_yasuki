@@ -182,7 +182,7 @@ class PrintRow(NamedTuple):
     doublesided: bool
     legal_date: datetime.date | None
     title: str
-    printed_text: str
+    entry_text: str | None
     gold_cost: int | None
     focus: int | None
     force: int | None
@@ -431,7 +431,7 @@ def _print_columns(entry: CardEntry, card_id: str, printing_id: str, set_name: s
         doublesided=bool(entry.get("doublesided")),
         legal_date=coerce_date(entry.get("legal_date")),
         title=entry["title"],
-        printed_text=entry.get("text", "") or "",
+        entry_text=entry.get("text"),
         **stats,
         is_unique=bool(entry.get("is_unique")),
         story=entry.get("story"),

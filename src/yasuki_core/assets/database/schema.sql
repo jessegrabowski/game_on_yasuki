@@ -186,10 +186,11 @@ CREATE TABLE prints (
   flavor_text          TEXT,
 
   -- What this printing's own entry states, copied verbatim and never folded with another printing
-  -- or an erratum. A stat with no integer value ("+2", "*") is NULL here and kept under
-  -- "<col>_raw" in extra, as on cards.
+  -- or an erratum. entry_text is the entry's `text:`, NULL when the entry has no such key. A stat
+  -- with no integer value ("+2", "*") is NULL here and kept under "<col>_raw" in extra, as on
+  -- cards. The entry's is_proxy and is_banned stay on the cards row alone.
   title                TEXT NOT NULL,
-  printed_text         TEXT NOT NULL DEFAULT '',
+  entry_text           TEXT,
   gold_cost            INTEGER,
   focus                INTEGER,
   force                INTEGER,
