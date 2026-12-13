@@ -215,14 +215,6 @@ ONYX = Ruleset(
 # Shattered Empire rewrote registers its Onyx text under ``ONYX``'s name.
 SHATTERED_EMPIRE = replace(ONYX, name="shattered_empire", arcs=("Shattered Empire",))
 
-# The ruleset the engine plays under. Named once so no module decides for itself which arc is live.
-ACTIVE = SHATTERED_EMPIRE
-
-
-def ring_entry() -> RingEntry:
-    """How the active ruleset puts a "Play after X" Ring into play."""
-    return ACTIVE.ring_entry
-
 
 class Scoped(Protocol):
     """A registration that may name the one ruleset it is in force under."""
@@ -231,18 +223,17 @@ class Scoped(Protocol):
     def ruleset(self) -> str | None: ...
 
 
-def in_force(registered: Scoped, *, ruleset_name: str | None = None) -> bool:
+def in_force(registered: Scoped, *, ruleset_name: str) -> bool:
     """Whether ``registered`` is read under one ruleset: every arc reads one naming none.
 
     Parameters
     ----------
     registered : :class:`~yasuki_core.ruleset.Scoped`
         An ability, Interrupt or trigger registration carrying a ``ruleset`` name or None.
-    ruleset_name : str, optional
-        The name of the ruleset asked about. Default the active ruleset's.
+    ruleset_name : str
+        The name of the ruleset asked about.
     """
-    name = ACTIVE.name if ruleset_name is None else ruleset_name
-    return registered.ruleset is None or registered.ruleset == name
+    return registered.ruleset is None or registered.ruleset == ruleset_name
 
 
 # The pre-Gold rulebook, which granted four uses of the Favor rather than two and asked nothing
@@ -255,3 +246,17 @@ IMPERIAL = Ruleset(
     abilities_once_per_turn=False,
     rulebook_proxies=(PRE_GOLD_FAVOR_PROXY_ID, IMPERIAL_LOBBY_PROXY_ID),
 )
+
+
+def named(name: str) -> Ruleset:
+    """The ruleset called ``name``.
+
+    Raises
+    ------
+    KeyError
+        If no ruleset carries the name.
+    """
+    return _BY_NAME[name]
+
+
+_BY_NAME = {each.name: each for each in (ONYX, SHATTERED_EMPIRE, IMPERIAL)}

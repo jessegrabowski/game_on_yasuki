@@ -1,5 +1,6 @@
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId, Rulebook
 from yasuki_core.engine.table import DeckKey, Location, TableState, ZoneKey, ZoneRole
@@ -89,7 +90,7 @@ def _game():
     put_in_play(
         state, holding("farm", printed_id="plain_farm", keywords=("Farm",), gold_production=2)
     )  # no trigger of its own
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     live = session.game.table.cards_by_id
     return session, live["millet"], live["farm"]
 
@@ -185,7 +186,7 @@ def test_modifier_grant_fires_no_counter_trigger():
         ),
     )
     state.decks[DeckKey(P1, Side.FATE)].cards = [register(state, fate_card("fd", P1))]
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     hand = session.game.table.zones[ZoneKey(P1, ZoneRole.HAND)]
     before = len(hand.cards)
 
@@ -238,7 +239,7 @@ def _tarkasha_game(*, fallen=("dead_naga",), spare_follower=False):
                 ),
             )
         )
-    return EngineSession.start(game.table, P1)
+    return EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_tarkasha_reshuffles_a_fallen_naga_to_raise_a_new_one():
@@ -404,7 +405,7 @@ def _kaede_defending(*, marked: str | None = "raider") -> EngineSession:
     put_in_play(state, personality("raider", force=2))
     put_in_play(state, personality("scout", force=2))
     put_in_play(state, personality("kaede", owner=PlayerId.P2, printed_id="daidoji_kaede", force=3))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     if marked is not None:
         session.act(P1, Pass())
         session.act(PlayerId.P2, ActivateAbility("kaede", ability_key="opposition"))
@@ -425,7 +426,7 @@ def test_kaede_cannot_be_assigned_by_the_attacker():
     province_card(state, "def-prov0", seat=PlayerId.P2, index=0)
     put_in_play(state, personality("kaede", printed_id="daidoji_kaede"))
     put_in_play(state, personality("bushi"))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
 
     session.act(P1, DeclareAttack())
@@ -780,7 +781,7 @@ def _iori_game():
     province = ProvinceZone(owner=P1)
     province.add(iori)
     state.zones[ZoneKey(P1, ZoneRole.PROVINCE, 0)] = province
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     end_phase(session)
     return session
@@ -1059,7 +1060,7 @@ def test_the_head_of_my_enemy_banishes_a_dead_enemy_to_give_your_personality_a_t
     fallen = register(state, personality("fallen", owner=PlayerId.P2))
     state.zones[ZoneKey(PlayerId.P2, ZoneRole.DYNASTY_DISCARD)].add(fallen)
     _head_of_my_enemy(state)
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(P1, PlayStrategy("head", "banish"))
     session.submit(P1, DecisionResponse(("fallen",)))
@@ -1079,7 +1080,7 @@ def _head_of_my_enemy_engaged() -> EngineSession:
     put_in_play(state, personality("guard", owner=PlayerId.P2))
     put_in_play(state, personality("watch", owner=PlayerId.P2))
     _head_of_my_enemy(state)
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(P1, DeclareAttack())
     session.submit(P1, DecisionResponse(("raider@0",)))

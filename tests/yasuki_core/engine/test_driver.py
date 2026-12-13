@@ -2,6 +2,7 @@ from numpy.random import default_rng
 
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.rulebook.dynasty_discard import is_dynasty_discard
 from yasuki_core.engine.rules.rulebook.legacy import is_legacy
@@ -32,7 +33,9 @@ from tests.yasuki_core.engine.policies import Cheater, RecruitFirst
 
 
 def _session(seed: int = 1) -> EngineSession:
-    return EngineSession.start(dealt_table(), PlayerId.P1, seed=seed)
+    return EngineSession.start(
+        dealt_table(), PlayerId.P1, seed=seed, ruleset=ruleset.SHATTERED_EMPIRE
+    )
 
 
 def _passing(seats=PlayerId) -> dict[PlayerId, Controls]:
@@ -352,7 +355,7 @@ def test_a_round_that_never_closes_raises_instead_of_running_forever(monkeypatch
     state = dealt_table()
     for index in range(4):
         province_card(state, f"prov{index}", printed_id="plain_holding", index=index)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     controls = {seat: Controls(_AlwaysDiscards(), AutoAgent()) for seat in PlayerId}
 
     with pytest.raises(RuntimeError, match="ran past 2 actions"):

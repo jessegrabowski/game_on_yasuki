@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility
 from yasuki_core.engine.rules.units.membership import attachments_of
@@ -38,7 +39,7 @@ def _farm_game(*, stronghold_production: int = 5, clan: str | None = None):
 
 
 def test_colonial_farm_creates_an_ashigaru_on_the_chosen_personality():
-    session = EngineSession.start(_farm_game().table, P1)
+    session = EngineSession.start(_farm_game().table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(P1, ActivateAbility("farm"))
     pay(session, P1)  # bow the Stronghold for the three gold
@@ -53,7 +54,7 @@ def test_colonial_farm_creates_an_ashigaru_on_the_chosen_personality():
 
 
 def test_colonial_farm_charges_three_gold_before_it_creates_anything():
-    session = EngineSession.start(_farm_game().table, P1)
+    session = EngineSession.start(_farm_game().table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(P1, ActivateAbility("farm"))
 
@@ -67,7 +68,7 @@ def test_colonial_farm_charges_three_gold_before_it_creates_anything():
 def test_colonial_farm_leaves_the_change_from_its_payment_in_the_pool():
     """The Stronghold makes five for a cost of three: gold produced over a cost stays in the pool
     for the rest of the phase rather than evaporating."""
-    session = EngineSession.start(_farm_game().table, P1)
+    session = EngineSession.start(_farm_game().table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(P1, ActivateAbility("farm"))
     # Named rather than paid through the helper: the leftover is this producer's five less the
@@ -80,7 +81,9 @@ def test_colonial_farm_leaves_the_change_from_its_payment_in_the_pool():
 def test_colonial_farm_is_withheld_when_the_seat_cannot_raise_three_gold():
     """The farm has already bowed for its own gold and the Stronghold makes two, so nothing on the
     board reaches three."""
-    session = EngineSession.start(_farm_game(stronghold_production=2).table, P1)
+    session = EngineSession.start(
+        _farm_game(stronghold_production=2).table, P1, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     session.game.table.cards_by_id["farm"].bow()
 
     assert ActivateAbility("farm") not in session.legal_actions(P1)
@@ -89,7 +92,9 @@ def test_colonial_farm_is_withheld_when_the_seat_cannot_raise_three_gold():
 def test_a_bowed_farm_is_not_offered_even_when_the_pool_covers_the_cost():
     """Abilities on a bowed card cannot be used (CR, Using Abilities). A farm that bowed for its
     own gold has spent its turn, whatever the seat can still afford."""
-    session = EngineSession.start(_farm_game(stronghold_production=2).table, P1)
+    session = EngineSession.start(
+        _farm_game(stronghold_production=2).table, P1, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     session.game.table.cards_by_id["farm"].bow()
     session.game.add_gold(P1, 3)
 
@@ -109,7 +114,7 @@ def test_colonial_farm_charges_everyone_else_full_price():
 
 
 def test_colonial_farm_replays_to_the_same_board():
-    session = EngineSession.start(_farm_game().table, P1)
+    session = EngineSession.start(_farm_game().table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.act(P1, ActivateAbility("farm"))
     pay(session, P1)
     session.submit(P1, DecisionResponse(("hero",)))

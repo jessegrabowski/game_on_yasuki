@@ -1,7 +1,6 @@
 from collections.abc import Iterator
 from dataclasses import dataclass, replace
 
-from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.redaction import HiddenCard, ZoneView, redact, ViewSnapshot
 from yasuki_core.engine.rules.battle import resolution
@@ -118,9 +117,15 @@ class AttackView:
         The seat being attacked.
     segment : Segment
         Which segment of the Attack Phase is open.
+    segment_name : str
+        What the game's ruleset calls ``segment``.
     battle_segment : BattleSegment or None
         Which segment of the battle at ``current`` is open, or None when no battle is being fought.
         This occurs between battles and during a battle's resolution, which is not an Action Round.
+    battle_segment_name : str or None
+        What the game's ruleset calls ``battle_segment``, or None with it.
+    battle_segments : tuple of BattleSegment
+        The segments the game's ruleset walks in one battle, in order.
     current : int or None
         The battlefield a battle is being fought at, or None between battles.
     battlefields : tuple of BattlefieldView
@@ -130,7 +135,10 @@ class AttackView:
     attacker: PlayerId
     defender: PlayerId
     segment: Segment
+    segment_name: str
     battle_segment: BattleSegment | None
+    battle_segment_name: str | None
+    battle_segments: tuple[BattleSegment, ...]
     current: int | None
     battlefields: tuple[BattlefieldView, ...]
 
@@ -335,7 +343,7 @@ def _responding_to(game: GameState) -> str | None:
         return None
     attack = game.attack
     if attack is not None and attack.battle_segment is BattleSegment.RESOLUTION:
-        segment = ruleset.ACTIVE.battle_segment_name(BattleSegment.RESOLUTION)
+        segment = game.ruleset.battle_segment_name(BattleSegment.RESOLUTION)
         return f"the battle's {segment}"
     return game.action_taken
 
@@ -591,7 +599,14 @@ def _project_attack(game: GameState, table: ViewSnapshot) -> AttackView | None:
         attacker=attack.attacker,
         defender=attack.defender,
         segment=attack.segment,
+        segment_name=game.ruleset.segment_name(attack.segment),
         battle_segment=attack.battle_segment,
+        battle_segment_name=(
+            None
+            if attack.battle_segment is None
+            else game.ruleset.battle_segment_name(attack.battle_segment)
+        ),
+        battle_segments=game.ruleset.battle_segments,
         current=attack.current,
         battlefields=tuple(
             _project_battlefield(game, table, attack, index, info)

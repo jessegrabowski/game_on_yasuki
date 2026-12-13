@@ -328,7 +328,7 @@ def test_an_index_on_a_printed_ability_of_the_right_designator_passes():
 
 
 def test_a_ruleset_models_no_reprint_from_a_later_arc(tmp_path):
-    # Rice Farm has no printing in the active ruleset's arc, so the audit reads its newest
+    # Rice Farm has no printing in the audited ruleset's arc, so the audit reads its newest
     # printing up to that arc, never the later reprint. A card only the later arc prints still
     # reads its newest printing anywhere.
     sets = tmp_path / "sets"
@@ -343,7 +343,7 @@ def test_a_ruleset_models_no_reprint_from_a_later_arc(tmp_path):
         )
     arcs = [
         ("Old Arc", "Old Set", datetime.date(2010, 1, 1)),
-        (ruleset.ACTIVE.arcs[0], "Present Set", datetime.date(2025, 1, 1)),
+        (ruleset.SHATTERED_EMPIRE.arcs[0], "Present Set", datetime.date(2025, 1, 1)),
         ("Later Arc", "Later Set", datetime.date(2026, 1, 1)),
     ]
     set_info = tmp_path / "set_info.yaml"

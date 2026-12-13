@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import TableState, DeckKey, ZoneKey, ZoneRole, location_of
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility, DeclareAttack, Pass
@@ -40,7 +41,7 @@ def _otokoshi_game():
     put_in_play(state, holding("oto", printed_id="otokoshi_district", gold_production=2))
     put_in_play(state, holding("mkt", printed_id="market", keywords=("Market",), gold_production=1))
     state.decks[DeckKey(P1, Side.FATE)].cards = [register(state, fate_card("fd", P1))]
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_otokoshi_destroys_itself_to_draw_and_seed_a_market():
@@ -61,7 +62,7 @@ def test_otokoshi_destroys_itself_to_draw_and_seed_a_market():
 def test_otokoshi_is_not_activatable_without_a_market():
     state = TableState.empty_two_seat()
     put_in_play(state, holding("oto", printed_id="otokoshi_district", gold_production=2))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     assert ActivateAbility("oto") not in session.legal_actions(P1)
 
 
@@ -85,7 +86,7 @@ def _ichiba_game(fate_cards: int = 1, ports: int = 1) -> EngineSession:
     state.decks[DeckKey(P1, Side.FATE)].cards = [
         register(state, fate_card(f"fd{i}", P1)) for i in range(fate_cards)
     ]
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_ichiba_banishes_the_top_fate_card_then_boosts_a_target_port():
@@ -150,7 +151,7 @@ def _bunrakuken_battle(
         ),
         "guard",
     )
-    session = EngineSession.start(state, ATTACKER)
+    session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(ATTACKER, DeclareAttack())
     session.submit(ATTACKER, DecisionResponse(("bun@0",)))
@@ -246,7 +247,7 @@ def _mantis_kama_battle(
                 ),
                 "homebody",
             )
-    session = EngineSession.start(state, ATTACKER)
+    session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(ATTACKER, DeclareAttack())
     session.submit(ATTACKER, DecisionResponse(("wielder@0",)))
@@ -311,7 +312,7 @@ def test_mantis_kama_is_not_activatable_outside_battle():
     state = TableState.empty_two_seat()
     put_in_play(state, personality("wielder", owner=ATTACKER, force=3))
     attached(state, attachment("kama", owner=ATTACKER, printed_id="mantis_kama"), "wielder")
-    session = EngineSession.start(state, ATTACKER)
+    session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
     assert ActivateAbility("kama") not in session.legal_actions(ATTACKER)
 
 
@@ -335,7 +336,7 @@ def _stormfront_session(*, naval: bool = True, enemy_force: int = 0) -> EngineSe
     put_in_play(state, personality("sailor", force=3, keywords=kw))
     if enemy_force:
         put_in_play(state, personality("guard", owner=P2, force=enemy_force))
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _raid_with_the_stormfront(session: EngineSession, *, defenders: tuple[str, ...] = ()) -> None:

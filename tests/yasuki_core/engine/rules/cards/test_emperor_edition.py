@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.replay.game_log import replay
@@ -74,7 +75,7 @@ def _sanctioned_duel_game(*, chi: dict[PlayerId, int] | None = None) -> EngineSe
     for seat in PlayerId:
         card = register(state, focus_card(f"{seat.name}-fv", seat, 1))
         state.zones[ZoneKey(seat, ZoneRole.HAND)].add(card)
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _in_play(session: EngineSession) -> set[str]:
@@ -306,7 +307,7 @@ def _korimi_game(*, also_in_province: tuple[L5RCard, ...] = ()) -> EngineSession
         province = ProvinceZone(owner=P1)
         province.add(card)
         state.zones[ZoneKey(P1, ZoneRole.PROVINCE, index)] = province
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     end_phase(session)
     return session

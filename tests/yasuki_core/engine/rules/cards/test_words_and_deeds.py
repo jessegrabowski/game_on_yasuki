@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.effects import Bow
 from yasuki_core.engine.rules.triggers import resolve_action_effects
@@ -38,7 +39,7 @@ def _militia_game(*, gold_production: int = 5):
     put_in_play(game, stronghold(P1, gold_production=gold_production))
     put_in_play(game, holding("grounds", printed_id="militia_training_ground", name="the Grounds"))
     put_in_play(game, personality("hero", force=2, chi=3))
-    return EngineSession.start(game.table, P1)
+    return EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_the_grounds_ask_which_way_to_pay_when_both_are_open():
@@ -117,7 +118,7 @@ def _sacrifice_session(*, yojimbo_bowed: bool = False) -> EngineSession:
     if yojimbo_bowed:
         yojimbo.bow()
     _strategy(game.table, "sacrifice", "final_sacrifice", P1)
-    session = EngineSession.start(game.table, P2)
+    session = EngineSession.start(game.table, P2, ruleset=ruleset.SHATTERED_EMPIRE)
     session.act(P2, ActivateAbility("P2-src"))
     session.submit(P2, DecisionResponse(("courtier",)))
     return session

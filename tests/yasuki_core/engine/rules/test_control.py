@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.abilities.costs import bow_cost, declare_amount
@@ -230,7 +231,7 @@ def test_an_ability_on_a_controlled_card_asks_its_controller_for_targets():
     kaede = put_in_play(game, personality("kaede", owner=P2, printed_id="ninube_kaede", chi=4))
     ops.set_controller(game.table, kaede, P1)
     put_in_play(game, personality("theirs", owner=P2, chi=3, gold_cost=0))
-    session = EngineSession.start(game.table, P1)
+    session = EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(P1, ActivateAbility("kaede"))
 

@@ -1,5 +1,6 @@
 import json
 
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT, RECRUIT_WITH_INVEST
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import DeckKey, TableState, ZoneKey, ZoneRole
@@ -72,7 +73,7 @@ def _recruit_game(
     province = ProvinceZone(owner=PlayerId.P1)
     province.add(holding)
     state.zones[ZoneKey(PlayerId.P1, ZoneRole.PROVINCE, 0)] = province
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)  # Action -> Battle
     end_phase(session)  # Battle -> Dynasty
     return session
@@ -216,7 +217,7 @@ def test_training_court_seeds_a_sincerity_token_on_a_province_card():
     province_card(
         state, "target", printed_id="plain_sincerity", keywords=("Sincerity",), index=1, gold_cost=2
     )
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _to_dynasty(session)
 
     session.act(PlayerId.P1, ActivateAbility("tc", RECRUIT))
@@ -243,7 +244,7 @@ def test_training_court_seeds_nothing_without_a_token_less_sincerity_card():
         gold_cost=2,
         counters={"sincerity": 1},
     )
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _to_dynasty(session)
 
     session.act(PlayerId.P1, ActivateAbility("tc", RECRUIT))
@@ -263,7 +264,7 @@ def test_training_court_seed_offers_every_token_less_sincerity_card():
     province_card(
         state, "b", printed_id="plain_sincerity", keywords=("Sincerity",), index=2, gold_cost=2
     )
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _to_dynasty(session)
 
     session.act(PlayerId.P1, ActivateAbility("tc", RECRUIT))
@@ -282,7 +283,7 @@ def test_training_court_invest_lands_before_its_response_is_offered():
     province_card(
         state, "target", printed_id="plain_sincerity", keywords=("Sincerity",), index=1, gold_cost=2
     )
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _to_dynasty(session)
 
     session.act(PlayerId.P1, ActivateAbility("tc", RECRUIT_WITH_INVEST))
@@ -303,7 +304,7 @@ def test_training_court_seed_replays_and_round_trips():
     province_card(
         state, "target", printed_id="plain_sincerity", keywords=("Sincerity",), index=1, gold_cost=2
     )
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _to_dynasty(session)
     session.act(PlayerId.P1, ActivateAbility("tc", RECRUIT))
     pay(session, PlayerId.P1)
@@ -332,7 +333,7 @@ def test_shrine_of_sincerity_bows_to_seed_a_province_sincerity_card():
     province_card(
         state, "target", printed_id="plain_sincerity", keywords=("Sincerity",), index=0, gold_cost=2
     )
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _to_dynasty(session)  # Shrine's ability is a Dynasty action
 
     session.act(PlayerId.P1, ActivateAbility("shrine"))
@@ -368,7 +369,7 @@ def test_shrine_of_sincerity_raises_a_recruit_only_its_bonus_reaches():
         gold_cost=2,
         counters={"sincerity": 1},
     )
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _to_dynasty(session)
     session.game.table.cards_by_id["SH"].bow()  # the Shrine is left to pay alone
 
@@ -402,7 +403,7 @@ def test_shrine_is_not_activatable_without_a_token_less_sincerity_card():
         gold_cost=2,
         counters={"sincerity": 1},
     )
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _to_dynasty(session)
 
     assert ActivateAbility("shrine") not in session.legal_actions(PlayerId.P1)

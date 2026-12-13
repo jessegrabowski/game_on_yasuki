@@ -106,7 +106,7 @@ def _game(held: L5RCard, *in_play: L5RCard) -> EngineSession:
     for card in in_play:
         put_in_play(state, register(state, card))
     state.zones[ZoneKey(P1, ZoneRole.HAND)].add(register(state, held))
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _enter(session: EngineSession, card_id: str, key: str | None = None) -> None:
@@ -220,8 +220,8 @@ def test_a_ring_without_a_pitch_cannot_be_played_from_hand():
     )
 
 
-def _trait_probe_game():
-    game = two_seat_game()
+def _trait_probe_game(arc: ruleset.Ruleset = ruleset.SHATTERED_EMPIRE):
+    game = two_seat_game(arc=arc)
     held = L5RCard.of(
         FatePrint, id="held", name="Probe", printed_id="trait_entry_probe", side=Side.FATE, owner=P1
     )
@@ -260,9 +260,8 @@ def test_declining_a_trait_entry_leaves_the_card_in_hand_for_the_next_time():
     assert "held" in {card.id for card in game.table.battlefield.cards}
 
 
-def test_a_ruleset_reading_the_trait_as_an_action_is_refused(monkeypatch):
-    monkeypatch.setattr(ruleset, "ACTIVE", replace(ruleset.ACTIVE, ring_entry=RingEntry.AS_ACTION))
-    game = _trait_probe_game()
+def test_a_ruleset_reading_the_trait_as_an_action_is_refused():
+    game = _trait_probe_game(arc=replace(ruleset.SHATTERED_EMPIRE, ring_entry=RingEntry.AS_ACTION))
 
     with pytest.raises(NotImplementedError, match="AS_ACTION"):
         fire(game, FavorDiscarded(P1))

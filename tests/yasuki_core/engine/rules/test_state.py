@@ -1,5 +1,9 @@
 import pytest
 
+from dataclasses import replace
+from yasuki_core.engine.rules.state_based_actions import honor_victory_threshold
+from tests.yasuki_core.engine.builders import two_seat_game
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId, Rulebook
 from yasuki_core.engine.table import TableState
 from yasuki_core.engine.rules.duel.records import DuelRecord
@@ -12,7 +16,9 @@ from tests.yasuki_core.engine.builders import province_card
 
 
 def _game(seed: int = 0) -> GameState:
-    return GameState.start(TableState.empty_two_seat(), PlayerId.P1, seed=seed)
+    return GameState.start(
+        TableState.empty_two_seat(), PlayerId.P1, seed=seed, ruleset=ruleset.SHATTERED_EMPIRE
+    )
 
 
 def test_start_opens_first_players_action_phase_with_empty_pools():
@@ -142,7 +148,15 @@ def test_a_started_game_records_the_rules_each_seat_plays_under():
     state = TableState.empty_two_seat()
     province_card(state, "prov", seat=PlayerId.P1, index=0)
 
-    game = GameState.start(state, PlayerId.P1)
+    game = GameState.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert set(game.active_rules) == set(PlayerId)
     assert game.active_rules[PlayerId.P1] == rules_at_start(state, PlayerId.P1)
+
+
+def test_two_games_in_one_process_each_read_their_own_ruleset():
+    shipped = two_seat_game()
+    shorter = two_seat_game(arc=replace(ruleset.SHATTERED_EMPIRE, honor_victory_at=25))
+
+    assert honor_victory_threshold(shipped) == ruleset.SHATTERED_EMPIRE.honor_victory_at
+    assert honor_victory_threshold(shorter) == 25

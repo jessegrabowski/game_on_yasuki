@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.units.membership import attachments_of
 from yasuki_core.engine.rules.cards.code_of_bushido import MEDIUM_FOLLOWER
@@ -28,7 +29,7 @@ def _yojimbo_game():
     put_in_play(state, personality("lord", force=2, chi=3))
     put_in_play(state, personality("cousin", force=2, chi=3))
     _hand_an_attachment(state, attachment("ichiro", printed_id="ichiro_yojimbo", force=2))
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _hand_an_attachment(state, card):

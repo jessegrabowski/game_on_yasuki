@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.replay.game_log import replay
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility
@@ -39,7 +40,7 @@ def test_weigh_the_cost_adds_a_point_to_itself_and_to_the_card_you_pick():
     # of 3 plus 4 plus 2 once both points land.
     state = _duel_with_weigh_the_cost()
     with probe_ability(CHALLENGE_PROBE, CHALLENGE_ABILITY):
-        session = EngineSession.start(state, P1)
+        session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
         session.act(P1, ActivateAbility("challenger"))
         session.submit(P1, DecisionResponse(("rival",)))
         session.submit(P2, DecisionResponse((focus_token("P2-plain0"),)))
@@ -60,7 +61,7 @@ def test_weigh_the_cost_asks_nothing_when_it_is_the_only_card_you_focused():
     # pend with no answer that satisfies it. The card's own point still applies.
     state = _duel_with_weigh_the_cost(p1_spare=0)
     with probe_ability(CHALLENGE_PROBE, CHALLENGE_ABILITY):
-        session = EngineSession.start(state, P1)
+        session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
         session.act(P1, ActivateAbility("challenger"))
         session.submit(P1, DecisionResponse(("rival",)))
         session.submit(P2, DecisionResponse((focus_token("P2-plain0"),)))
@@ -74,7 +75,7 @@ def test_weigh_the_cost_cannot_add_its_point_to_the_opponents_focused_card():
     # "Of your focused cards": the other seat's focusing area is not a candidate.
     state = _duel_with_weigh_the_cost()
     with probe_ability(CHALLENGE_PROBE, CHALLENGE_ABILITY):
-        session = EngineSession.start(state, P1)
+        session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
         session.act(P1, ActivateAbility("challenger"))
         session.submit(P1, DecisionResponse(("rival",)))
         session.submit(P2, DecisionResponse((focus_token("P2-plain0"),)))
@@ -88,7 +89,7 @@ def test_weigh_the_cost_cannot_add_its_point_to_the_opponents_focused_card():
 def test_weigh_the_cost_replays_to_the_same_board():
     state = _duel_with_weigh_the_cost()
     with probe_ability(CHALLENGE_PROBE, CHALLENGE_ABILITY):
-        session = EngineSession.start(state, P1)
+        session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
         session.act(P1, ActivateAbility("challenger"))
         session.submit(P1, DecisionResponse(("rival",)))
         session.submit(P2, DecisionResponse((focus_token("P2-plain0"),)))

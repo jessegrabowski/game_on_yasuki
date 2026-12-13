@@ -2,6 +2,7 @@ from pathlib import Path
 
 from numpy.random import Generator
 
+from yasuki_core import ruleset
 from yasuki_gui.services.game_host import GameHost
 from yasuki_gui.services.presenter import Presenter
 from yasuki_gui.session import DEMO_DECK_PATH
@@ -34,7 +35,7 @@ def build_client(
         The client's controller, holding the host it plays and the window it draws on.
     """
     # The human always sits at P1; who takes the first turn is decided by Family Honor at deal.
-    host = GameHost(human_deck, opponent_deck, rng=rng)
+    host = GameHost(human_deck, opponent_deck, ruleset=ruleset.SHATTERED_EMPIRE, rng=rng)
     window = GameWindow(host.session.game.table, host.human_seat)
     presenter = Presenter(host, window)
     window.bind_to(presenter)

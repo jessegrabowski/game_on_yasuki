@@ -1,5 +1,6 @@
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT, RECRUIT_AND_PROCLAIM, is_recruit
 from yasuki_core.engine.players import PlayerId, Rulebook
 from yasuki_core.engine.rules.vocabulary.actions import PlayStrategy
@@ -101,7 +102,7 @@ def test_o_win_takes_jade_cards_for_one_gold_less(card_keywords, discounted):
     put_in_play(state, holding("mine", gold_production=3))
     blade = register(state, attachment("blade", gold_cost=3, keywords=card_keywords))
     state.zones[ZoneKey(P1, ZoneRole.HAND)].add(blade)
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert (Equip("blade", discount=1) in session.legal_actions(P1)) is discounted
 
@@ -258,7 +259,7 @@ def test_decree_of_the_hantei_answers_a_province_lost_in_battle_without_renaming
         ),
     ):
         put_in_play(state, card)
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.game.favor_holder = PlayerId.P2
     end_phase(session)  # Action -> Battle
     session.act(P1, DeclareAttack())
@@ -392,7 +393,7 @@ def test_an_amount_reaches_every_unit_costing_that_much_or_less():
     put_in_play(state, personality("cheap", owner=OPPONENT, gold_cost=1))
     put_in_play(state, personality("dear", owner=OPPONENT, gold_cost=4))
     card = _bad_death(state)
-    session = EngineSession.start(state, PLAYER)
+    session = EngineSession.start(state, PLAYER, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(PLAYER, PlayStrategy(card.id))
 
@@ -405,7 +406,7 @@ def test_the_target_stays_in_play_until_the_turn_ends():
     put_in_play(state, holding("mine", owner=PLAYER, gold_production=10))
     put_in_play(state, personality("target", owner=OPPONENT, gold_cost=2))
     card = _bad_death(state)
-    session = EngineSession.start(state, PLAYER)
+    session = EngineSession.start(state, PLAYER, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(PLAYER, PlayStrategy(card.id))
     _spend(session, 2)
@@ -423,7 +424,7 @@ def test_a_negation_of_strategies_leaves_the_target_in_play_past_the_turn():
     put_in_play(state, holding("mine", owner=PLAYER, gold_production=10))
     put_in_play(state, personality("target", owner=OPPONENT, gold_cost=2))
     card = _bad_death(state)
-    session = EngineSession.start(state, PLAYER)
+    session = EngineSession.start(state, PLAYER, ruleset=ruleset.SHATTERED_EMPIRE)
     session.game.ongoing.append(Negation("ring", END_OF_TURN, source_kind=ActionPrint))
 
     session.act(PLAYER, PlayStrategy(card.id))
@@ -439,7 +440,7 @@ def test_the_card_banishes_itself_rather_than_going_to_the_discard():
     put_in_play(state, holding("mine", owner=PLAYER, gold_production=10))
     put_in_play(state, personality("target", owner=OPPONENT, gold_cost=2))
     card = _bad_death(state)
-    session = EngineSession.start(state, PLAYER)
+    session = EngineSession.start(state, PLAYER, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(PLAYER, PlayStrategy(card.id))
     _spend(session, 2)
@@ -456,7 +457,7 @@ def test_an_amount_below_every_unit_reaches_no_target():
     put_in_play(state, holding("mine", owner=PLAYER, gold_production=10))
     put_in_play(state, personality("target", owner=OPPONENT, gold_cost=5))
     card = _bad_death(state)
-    session = EngineSession.start(state, PLAYER)
+    session = EngineSession.start(state, PLAYER, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(PLAYER, PlayStrategy(card.id))
     _spend(session, 3)
@@ -502,7 +503,7 @@ def _aitso_defending(*, probe: str = DESTROY_PROBE, target: str = "guard") -> En
     put_in_play(state, personality("raider", owner=P1, printed_id=probe, force=3))
     put_in_play(state, personality("guard", owner=PlayerId.P2, force=2))
     put_in_play(state, personality("aitso", owner=PlayerId.P2, printed_id=AITSO, force=2))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(P1, DeclareAttack())
     session.submit(P1, DecisionResponse(("raider@0",)))
@@ -634,7 +635,7 @@ def test_proclaiming_a_dishonored_aitso_for_three_rehonors_her_instead():
     province = ProvinceZone(owner=P1)
     province.add(register(table, aitso))
     table.zones[ZoneKey(P1, ZoneRole.PROVINCE, 0)] = province
-    session = EngineSession.start(table, P1, seed=4)
+    session = EngineSession.start(table, P1, seed=4, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     end_phase(session)
 
@@ -691,7 +692,7 @@ def test_togashi_noritada_gains_a_fire_token_for_each_sincerity_token_removed():
     province = ProvinceZone(owner=P1)
     province.add(noritada)
     state.zones[ZoneKey(P1, ZoneRole.PROVINCE, 0)] = province
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)  # Action -> Battle
     end_phase(session)  # Battle -> Dynasty
 
@@ -715,7 +716,7 @@ def test_togashi_noritada_ignores_another_cards_sincerity_tokens():
     province = ProvinceZone(owner=P1)
     province.add(shrine)
     state.zones[ZoneKey(P1, ZoneRole.PROVINCE, 0)] = province
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)  # Action -> Battle
     end_phase(session)  # Battle -> Dynasty
 
@@ -789,7 +790,7 @@ def _shrine_table(*, p1_provinces: int, p2_provinces: int) -> TableState:
 @pytest.mark.parametrize(("p2_provinces", "produced"), [(1, 3), (0, 2)])
 def test_shrine_of_compassion_has_1gp_more_with_compassion(p2_provinces, produced):
     state = _shrine_table(p1_provinces=0, p2_provinces=p2_provinces)
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     shrine = session.game.table.cards_by_id["shrine"]
     assert effective_gold_production(session.game, shrine) == produced
@@ -799,7 +800,7 @@ def test_shrine_of_compassion_gives_its_target_compassion_and_nothing_else():
     state = _shrine_table(p1_provinces=1, p2_provinces=1)
     put_in_play(state, holding("outpost", printed_id="imperial_treasurers_outpost"))
     state.decks[DeckKey(P1, Side.FATE)].cards = [register(state, fate_card("drawn", P1))]
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(P1, ActivateAbility("shrine"))
     session.submit(P1, DecisionResponse(("outpost",)))
@@ -834,7 +835,7 @@ def test_shrine_of_compassion_gives_compassion_while_the_action_resolves(reactin
         put_in_play(state, personality("hero"))
         put_in_play(state, holding("witness", printed_id="compassion_witness"))
         put_in_play(state, personality("courtier", owner=PlayerId.P2, printed_id=BOW_PROBE))
-        session = EngineSession.start(state, PlayerId.P2)
+        session = EngineSession.start(state, PlayerId.P2, ruleset=ruleset.SHATTERED_EMPIRE)
         session.act(PlayerId.P2, ActivateAbility("courtier"))
         session.submit(PlayerId.P2, DecisionResponse(("hero",)))
 
@@ -855,7 +856,7 @@ def test_shrine_of_compassions_interrupt_lapses_with_an_action_that_destroys_the
     with probe_ability(BOW_PROBE, destroy_ability):
         state = _shrine_table(p1_provinces=1, p2_provinces=1)
         put_in_play(state, personality("courtier", owner=PlayerId.P2, printed_id=BOW_PROBE))
-        session = EngineSession.start(state, PlayerId.P2)
+        session = EngineSession.start(state, PlayerId.P2, ruleset=ruleset.SHATTERED_EMPIRE)
         session.act(PlayerId.P2, ActivateAbility("courtier"))
         session.submit(PlayerId.P2, DecisionResponse(("shrine",)))
 
@@ -887,7 +888,7 @@ def test_shrine_of_compassions_interrupt_lasts_until_the_cards_the_action_brings
         put_in_play(state, personality("courtier", owner=PlayerId.P2, printed_id=BOW_PROBE))
         hand = state.zones[ZoneKey(PlayerId.P2, ZoneRole.HAND)]
         hand.add(register(state, fate_card("arrival", PlayerId.P2)))
-        session = EngineSession.start(state, PlayerId.P2)
+        session = EngineSession.start(state, PlayerId.P2, ruleset=ruleset.SHATTERED_EMPIRE)
         session.act(PlayerId.P2, ActivateAbility("courtier"))
         session.submit(PlayerId.P2, DecisionResponse(("courtier",)))
 
@@ -938,7 +939,7 @@ def test_yoritomo_robusuta_gives_another_players_personality_an_explosive_token_
     )
     put_in_play(state, personality("mine"))
     put_in_play(state, personality("theirs", owner=PlayerId.P2))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(P1, ActivateAbility("robusuta"))
     pay(session, P1)
@@ -1224,7 +1225,7 @@ def _ruby_game(*, mine=(3, 5), theirs=(2, 4)):
         for index, chi in enumerate(values):
             put_in_play(game, personality(f"{seat.name}-{index}", owner=seat, chi=chi))
     attached(game, attachment("ruby", printed_id=RUBY), f"P1-{len(mine) - 1}")
-    return EngineSession.start(game.table, P1)
+    return EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_the_ruby_costs_three_honor_to_enter_play():

@@ -45,22 +45,21 @@ LOBBY_PROXIES = {
 
 
 @pytest.fixture(params=[ruleset.SHATTERED_EMPIRE, ruleset.IMPERIAL], ids=lambda arc: arc.name)
-def arc(request, monkeypatch) -> ruleset.Ruleset:
+def arc(request) -> ruleset.Ruleset:
     """Run the test under each arc's Lobby: the Onyx proxy's Open one and the Imperial Limited
     one."""
-    monkeypatch.setattr(ruleset, "ACTIVE", request.param)
     return request.param
 
 
-@pytest.fixture
-def imperial(monkeypatch) -> None:
-    monkeypatch.setattr(ruleset, "ACTIVE", ruleset.IMPERIAL)
-
-
-def _game(*, p1_honor: int = 10, p2_honor: int = 5) -> GameState:
-    """A two-seat game on P1's turn, with P1 ahead on Family Honor unless a test says otherwise, and
-    each seat holding the active arc's Lobby proxy."""
-    game = GameState.start(TableState.empty_two_seat(), P1, seed=0)
+def _game(
+    *,
+    p1_honor: int = 10,
+    p2_honor: int = 5,
+    arc: ruleset.Ruleset = ruleset.SHATTERED_EMPIRE,
+) -> GameState:
+    """A two-seat game on P1's turn under ``arc``, with P1 ahead on Family Honor unless a test says
+    otherwise, and each seat holding the arc's Lobby proxy."""
+    game = GameState.start(TableState.empty_two_seat(), P1, seed=0, ruleset=arc)
     game.table.seats[P1].honor = p1_honor
     game.table.seats[P2].honor = p2_honor
     proxies.spawn_rulebook_proxies(game)
@@ -68,7 +67,7 @@ def _game(*, p1_honor: int = 10, p2_honor: int = 5) -> GameState:
 
 
 def _lobby(game: GameState, seat: PlayerId = P1) -> ActivateAbility:
-    proxy = rulebook_proxy(game, seat, LOBBY_PROXIES[ruleset.ACTIVE.name])
+    proxy = rulebook_proxy(game, seat, LOBBY_PROXIES[game.ruleset.name])
     return ActivateAbility(proxy.id, LOBBY)
 
 
@@ -82,7 +81,7 @@ def _lobby_with(game: GameState, card_id: str) -> None:
 
 
 def test_each_arc_deals_its_own_lobby_proxy(arc):
-    game = _game()
+    game = _game(arc=arc)
 
     dealt = {
         printed_id
@@ -97,10 +96,9 @@ def test_onyx_deals_the_open_lobby_proxy_it_passes_on_to_shattered_empire():
     assert ruleset.SHATTERED_EMPIRE.rulebook_proxies == ruleset.ONYX.rulebook_proxies
 
 
-@pytest.mark.parametrize("printed_id", [ONYX_LOBBY_PROXY_ID, IMPERIAL_LOBBY_PROXY_ID])
-def test_each_arcs_lobby_is_a_political_limited_rulebook_ability(printed_id):
+def test_each_arcs_lobby_is_a_political_limited_rulebook_ability(arc):
     # Onyx prints "Political Open: If it is your turn", which registers as Limited.
-    [ability] = ability_registrations()[printed_id]
+    [ability] = ability_registrations(ruleset_name=arc.name)[LOBBY_PROXIES[arc.name]]
 
     assert (ability.timings, ability.keywords) == (
         (ActionTiming.LIMITED,),
@@ -111,7 +109,7 @@ def test_each_arcs_lobby_is_a_political_limited_rulebook_ability(printed_id):
 
 def test_lobby_is_offered_once_however_many_personalities_could_pay_for_it(arc):
     # The ability is one action. Which Personality it bows is chosen as its cost is paid.
-    game = _game()
+    game = _game(arc=arc)
     put_in_play(game, personality("courtier", personal_honor=2))
     put_in_play(game, personality("champion", personal_honor=1))
 
@@ -121,7 +119,7 @@ def test_lobby_is_offered_once_however_many_personalities_could_pay_for_it(arc):
 def test_the_cost_offers_every_personality_that_could_pay(arc):
     # ShE datasheet: "your target unbowed Personality with 1 or more Personal Honor". The pre-Gold
     # rulebook's "over 0 Personal Honor" draws the same line.
-    game = _game()
+    game = _game(arc=arc)
     put_in_play(game, personality("courtier", personal_honor=2))
     put_in_play(game, personality("champion", personal_honor=1))
     put_in_play(game, personality("peasant", personal_honor=0))
@@ -152,17 +150,17 @@ def test_the_onyx_lobby_needs_strictly_higher_family_honor_than_every_rival(riva
 
 
 @pytest.mark.parametrize("rival_honor", [10, 11], ids=["tied", "ahead"])
-def test_the_imperial_lobby_is_offered_without_the_highest_family_honor(imperial, rival_honor):
+def test_the_imperial_lobby_is_offered_without_the_highest_family_honor(rival_honor):
     # The pre-Gold rulebook conditions the outcome on Family Honor, never the lobbying itself.
-    game = _game(p1_honor=10, p2_honor=rival_honor)
+    game = _game(arc=ruleset.IMPERIAL, p1_honor=10, p2_honor=rival_honor)
     put_in_play(game, personality("courtier", personal_honor=2))
 
     assert _lobbies(game) == [_lobby(game)]
 
 
 @pytest.mark.parametrize("rival_honor", [10, 11], ids=["tied", "ahead"])
-def test_an_imperial_lobby_without_the_highest_family_honor_leaves_the_favor(imperial, rival_honor):
-    game = _game(p1_honor=10, p2_honor=rival_honor)
+def test_an_imperial_lobby_without_the_highest_family_honor_leaves_the_favor(rival_honor):
+    game = _game(arc=ruleset.IMPERIAL, p1_honor=10, p2_honor=rival_honor)
     game.favor_holder = P2
     courtier = put_in_play(game, personality("courtier", personal_honor=2))
 
@@ -173,17 +171,17 @@ def test_an_imperial_lobby_without_the_highest_family_honor_leaves_the_favor(imp
     assert game.has_used(lobby_key(P1, game.turn))
 
 
-def test_the_imperial_lobby_is_not_offered_to_the_seat_holding_the_favor(imperial):
+def test_the_imperial_lobby_is_not_offered_to_the_seat_holding_the_favor():
     # Official L5R FAQ 3.10: a seat may lobby "if ... you don't already have the Favor".
-    game = _game()
+    game = _game(arc=ruleset.IMPERIAL)
     game.favor_holder = P1
     put_in_play(game, personality("courtier", personal_honor=2))
 
     assert _lobbies(game) == []
 
 
-def test_the_imperial_lobby_is_limited_to_the_seats_own_turn(imperial):
-    game = _game(p1_honor=5, p2_honor=10)
+def test_the_imperial_lobby_is_limited_to_the_seats_own_turn():
+    game = _game(arc=ruleset.IMPERIAL, p1_honor=5, p2_honor=10)
     put_in_play(game, personality("courtier", owner=P2, personal_honor=2))
     game.round = replace(game.round, priority=P2)
 
@@ -191,13 +189,13 @@ def test_the_imperial_lobby_is_limited_to_the_seats_own_turn(imperial):
 
 
 def test_lobby_is_not_offered_without_a_personality_to_bow(arc):
-    game = _game()
+    game = _game(arc=arc)
 
     assert _lobbies(game) == []
 
 
 def test_a_bowed_personality_cannot_pay_for_lobby(arc):
-    game = _game()
+    game = _game(arc=arc)
     bowed = put_in_play(game, personality("courtier", personal_honor=2))
     bowed.bow()
 
@@ -206,14 +204,14 @@ def test_a_bowed_personality_cannot_pay_for_lobby(arc):
 
 def test_a_personality_with_no_personal_honor_cannot_pay_for_lobby(arc):
     # Neither rulebook lets a Personality with 0 Personal Honor pay.
-    game = _game()
+    game = _game(arc=arc)
     put_in_play(game, personality("peasant", personal_honor=0))
 
     assert _lobbies(game) == []
 
 
 def test_answering_the_cost_bows_the_personality_and_takes_the_favor(arc):
-    game = _game()
+    game = _game(arc=arc)
     courtier = put_in_play(game, personality("courtier", personal_honor=2))
 
     _lobby_with(game, "courtier")
@@ -225,7 +223,7 @@ def test_answering_the_cost_bows_the_personality_and_takes_the_favor(arc):
 def test_taking_lobby_takes_the_favor_from_the_seat_that_held_it(arc):
     # Twenty Festivals CR: one player controls the Favor and changes of control are instantaneous,
     # so the rival loses it as this seat gains it.
-    game = _game()
+    game = _game(arc=arc)
     game.favor_holder = P2
     put_in_play(game, personality("courtier", personal_honor=2))
 
@@ -236,7 +234,7 @@ def test_taking_lobby_takes_the_favor_from_the_seat_that_held_it(arc):
 
 def test_the_lobby_is_political_while_it_resolves(arc):
     # Both rulebooks print Political on it, and a card reading "a Political action" sees it.
-    game = _game()
+    game = _game(arc=arc)
     put_in_play(game, personality("courtier", personal_honor=2))
 
     action_sequence.perform(game, _lobby(game))
@@ -245,7 +243,7 @@ def test_the_lobby_is_political_while_it_resolves(arc):
 
 
 def test_the_board_menu_offers_lobby_with_its_printed_wording():
-    session = EngineSession.start(TableState.empty_two_seat(), P1)
+    session = EngineSession.start(TableState.empty_two_seat(), P1, ruleset=ruleset.SHATTERED_EMPIRE)
     game = session.game
     game.table.seats[P1].honor = 10
     game.table.seats[P2].honor = 5
@@ -264,7 +262,7 @@ def test_taking_lobby_spends_its_once_per_turn_use(arc):
     # ShE datasheet: no player may take more than one Lobby action per turn, and the pre-Gold
     # rulebook lobbies "once per turn". Asserts the claim rather than that a second Lobby is
     # unavailable, because the resolved action closes the Action Round on its own.
-    game = _game()
+    game = _game(arc=arc)
     put_in_play(game, personality("courtier", personal_honor=2))
 
     _lobby_with(game, "courtier")
@@ -278,7 +276,7 @@ def test_cancelling_the_bow_leaves_lobby_unspent():
     state = TableState.empty_two_seat()
     state.seats[P1].honor = 10
     put_in_play(state, personality("courtier", personal_honor=2))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.act(P1, _lobby(session.game))
 
     session.cancel(P1)
@@ -292,7 +290,7 @@ def test_cancelling_the_bow_leaves_lobby_unspent():
 def test_a_spent_lobby_is_not_offered_again_until_the_next_turn(arc):
     # Any Lobby action spends the seat's one Lobby for the turn, whatever granted it. The key is
     # scoped to the turn, so it resets without clearing ``once_per``.
-    game = _game()
+    game = _game(arc=arc)
     put_in_play(game, personality("courtier", personal_honor=2))
     game.use_once(lobby_key(P1, game.turn))
     assert _lobbies(game) == []
@@ -347,7 +345,7 @@ def bar_on():
 
 def test_a_card_can_forbid_a_seat_to_lobby(arc, bar_on):
     bar_on(P1)
-    game = _game()
+    game = _game(arc=arc)
     put_in_play(game, personality("courtier", personal_honor=2))
     put_in_play(game, holding("edict", printed_id="test_lobby_bar"))
 
@@ -358,7 +356,7 @@ def test_a_bar_stops_only_the_seats_it_names(arc, bar_on):
     # One card stops its controller's rivals and another stops its controller, so the rule asks
     # the card about the seat.
     bar_on(P2)
-    game = _game()
+    game = _game(arc=arc)
     put_in_play(game, personality("courtier", personal_honor=2))
     put_in_play(game, holding("edict", printed_id="test_lobby_bar"))
 
@@ -435,7 +433,7 @@ def test_a_lobby_penalty_stops_when_the_card_granting_it_leaves_play():
 def test_a_personality_printed_may_not_lobby_is_not_a_candidate(arc):
     # Daytiba (Onyx): "Daytiba cannot Lobby." The bar is on him rather than on his controller, so
     # the action stays open to anyone else the seat could bow.
-    game = _game()
+    game = _game(arc=arc)
     put_in_play(game, personality("daytiba", printed_id="daytiba", personal_honor=2))
     put_in_play(game, personality("courtier", personal_honor=2))
 
@@ -444,7 +442,7 @@ def test_a_personality_printed_may_not_lobby_is_not_a_candidate(arc):
 
 
 def test_a_seat_whose_only_personality_may_not_lobby_is_not_offered_it(arc):
-    game = _game()
+    game = _game(arc=arc)
     put_in_play(game, personality("chen", printed_id="moto_chen", personal_honor=2))
 
     assert _lobbies(game) == []
@@ -452,7 +450,7 @@ def test_a_seat_whose_only_personality_may_not_lobby_is_not_offered_it(arc):
 
 def test_wasp_sensei_stops_its_own_controller_lobbying(arc):
     # Spirit Wars: "You may not Lobby."
-    game = _game()
+    game = _game(arc=arc)
     put_in_play(game, personality("courtier", personal_honor=2))
     put_in_play(game, sensei(printed_id="wasp_sensei"))
 
@@ -461,7 +459,7 @@ def test_wasp_sensei_stops_its_own_controller_lobbying(arc):
 
 def test_miya_shoin_leaves_his_own_controller_lobbying(arc):
     # Winds of Change: "Other players may not Lobby."
-    game = _game()
+    game = _game(arc=arc)
     put_in_play(game, personality("courtier", personal_honor=2))
     put_in_play(game, personality("shoin", printed_id="miya_shoin", personal_honor=2))
 
@@ -471,7 +469,7 @@ def test_miya_shoin_leaves_his_own_controller_lobbying(arc):
 def test_miya_shoin_stops_every_other_player(arc):
     # The rival qualifies outright (their turn, ahead on honor, a Personality to bow), so Shoin is
     # the only thing withholding it.
-    game = _game(p1_honor=0, p2_honor=10)
+    game = _game(arc=arc, p1_honor=0, p2_honor=10)
     game.active = P2
     game.round = replace(game.round, priority=P2)
     put_in_play(game, personality("rival", owner=P2, personal_honor=2))

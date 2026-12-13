@@ -1203,7 +1203,7 @@ def _the_ancient_castle_of_the_lion__back_stat_grant(
     attack = game.attack
     if stat is not Stat.FORCE or card.owner is not source.owner or attack is None:
         return ()
-    if attack.attacker is not source.owner or ruleset.LION not in card_alignments(card):
+    if attack.attacker is not source.owner or ruleset.LION not in card_alignments(game, card):
         return ()
     return (1 if location_of(game.table, card).battlefield is not None else 0,)
 
@@ -1783,7 +1783,7 @@ def _yamigatai_experienced_equip_discount(
     game: GameState, personality: L5RCard, card: L5RCard
 ) -> int:
     """ "Equips to a Crab Clan Personality for 1 less." """
-    return YAMIGATAI_EQUIP_DISCOUNT if ruleset.CRAB in card_alignments(personality) else 0
+    return YAMIGATAI_EQUIP_DISCOUNT if ruleset.CRAB in card_alignments(game, personality) else 0
 
 
 @on(ProvinceDestroying, "yamigatai_experienced")

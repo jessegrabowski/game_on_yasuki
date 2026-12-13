@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.vocabulary.actions import DeclareAttack, Pass, PlayStrategy
 from yasuki_core.engine.rules.vocabulary.decisions import DecisionResponse
@@ -46,7 +47,7 @@ def _incapacitated_battle(*, holder: PlayerId = ATTACKER) -> EngineSession:
             ),
         )
     )
-    session = EngineSession.start(state, ATTACKER)
+    session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(ATTACKER, DeclareAttack())
     session.submit(ATTACKER, DecisionResponse(("raider@0",)))

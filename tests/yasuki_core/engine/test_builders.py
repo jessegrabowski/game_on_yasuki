@@ -1,5 +1,6 @@
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility
@@ -23,7 +24,7 @@ def _recruit_pending(cost: int, production: int, seat: PlayerId = P1) -> EngineS
     cover it."""
     state = dealt_table()
     put_in_play(state, holding("mine", owner=seat, gold_production=production))
-    session = EngineSession.start(state, seat)
+    session = EngineSession.start(state, seat, ruleset=ruleset.SHATTERED_EMPIRE)
     province_card(session.game, "target", seat=seat, gold_cost=cost)
     end_phase(session)
     end_phase(session)

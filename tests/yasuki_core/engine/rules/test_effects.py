@@ -3,6 +3,7 @@ from dataclasses import FrozenInstanceError, dataclass, replace
 
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.vocabulary.locations import CardLocation
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules import effects
@@ -660,7 +661,9 @@ def test_a_division_that_cannot_be_answered_is_refused_rather_than_asked(candida
 
 def test_taking_the_favor_gives_it_to_the_seat():
     """Twenty Festivals CR, The Imperial Favor: one player controls it at a time."""
-    game = GameState.start(TableState.empty_two_seat(), PlayerId.P1, seed=0)
+    game = GameState.start(
+        TableState.empty_two_seat(), PlayerId.P1, seed=0, ruleset=ruleset.SHATTERED_EMPIRE
+    )
 
     TakeFavor(PlayerId.P1).perform(game)
 
@@ -670,7 +673,9 @@ def test_taking_the_favor_gives_it_to_the_seat():
 def test_taking_the_favor_takes_it_from_whoever_held_it():
     """Changes of control are instantaneous, so the previous holder loses it in the same step
     rather than the two seats briefly both holding it."""
-    game = GameState.start(TableState.empty_two_seat(), PlayerId.P1, seed=0)
+    game = GameState.start(
+        TableState.empty_two_seat(), PlayerId.P1, seed=0, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     TakeFavor(PlayerId.P1).perform(game)
 
     TakeFavor(PlayerId.P2).perform(game)
@@ -680,7 +685,9 @@ def test_taking_the_favor_takes_it_from_whoever_held_it():
 
 def test_discarding_the_favor_leaves_it_held_by_nobody():
     """Discarding it returns it to uncontrolled rather than passing it to the other seat."""
-    game = GameState.start(TableState.empty_two_seat(), PlayerId.P1, seed=0)
+    game = GameState.start(
+        TableState.empty_two_seat(), PlayerId.P1, seed=0, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     TakeFavor(PlayerId.P1).perform(game)
 
     events = DiscardFavor(PlayerId.P1).perform(game)
@@ -691,7 +698,9 @@ def test_discarding_the_favor_leaves_it_held_by_nobody():
 
 def test_discarding_the_favor_does_not_touch_another_seats_hold():
     """Only the holder discards it, so a discard by anyone else leaves the holder alone."""
-    game = GameState.start(TableState.empty_two_seat(), PlayerId.P1, seed=0)
+    game = GameState.start(
+        TableState.empty_two_seat(), PlayerId.P1, seed=0, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     TakeFavor(PlayerId.P1).perform(game)
 
     DiscardFavor(PlayerId.P2).perform(game)

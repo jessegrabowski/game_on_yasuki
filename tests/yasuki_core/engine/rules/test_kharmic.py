@@ -3,6 +3,7 @@ import json
 import pytest
 
 
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.abilities.registry import abilities_for
 from yasuki_core.engine.rules.effects import GrantNegation
@@ -86,7 +87,7 @@ def spend(session: EngineSession, seat: PlayerId, action: ActivateAbility) -> No
 
 
 def test_kharmic_is_an_ability_of_every_card_carrying_the_keyword():
-    game = EngineSession.start(_table(), P1).game
+    game = EngineSession.start(_table(), P1, ruleset=ruleset.SHATTERED_EMPIRE).game
 
     assert [a.key for a in abilities_for(game, game.table.cards_by_id["P1-k0"])] == [
         KHARMIC_DRAW,
@@ -96,7 +97,7 @@ def test_kharmic_is_an_ability_of_every_card_carrying_the_keyword():
 
 
 def test_both_kharmic_abilities_are_offered_in_the_action_phase():
-    session = EngineSession.start(_table(), P1)
+    session = EngineSession.start(_table(), P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     offered = session.legal_actions(P1)
 
@@ -106,7 +107,7 @@ def test_both_kharmic_abilities_are_offered_in_the_action_phase():
 
 def test_kharmic_is_not_offered_outside_the_action_phase():
     # Kharmic is Open, and only the Action Phase's round permits Open actions.
-    session = EngineSession.start(_table(), P1)
+    session = EngineSession.start(_table(), P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
 
     offered = session.legal_actions(P1)
@@ -117,7 +118,7 @@ def test_kharmic_is_not_offered_outside_the_action_phase():
 def test_kharmic_is_withheld_when_the_seat_cannot_reach_the_cost():
     # One Gold of production against a cost of two. Cycle is still offered because it is the first
     # turn and costs nothing, so the assertion names Kharmic rather than the whole list.
-    session = EngineSession.start(_table(production=1), P1)
+    session = EngineSession.start(_table(production=1), P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     offered = session.legal_actions(P1)
 
@@ -127,7 +128,7 @@ def test_kharmic_is_withheld_when_the_seat_cannot_reach_the_cost():
 def test_each_form_is_offered_only_where_its_card_sits():
     # The Fate form spends from the hand and the Dynasty form from a Province, so neither form
     # reaches the other's card.
-    session = EngineSession.start(_table(), P1)
+    session = EngineSession.start(_table(), P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     offered = session.legal_actions(P1)
 
@@ -136,7 +137,7 @@ def test_each_form_is_offered_only_where_its_card_sits():
 
 
 def test_a_kharmic_card_in_hand_is_activated_rather_than_played():
-    session = EngineSession.start(_table(), P1)
+    session = EngineSession.start(_table(), P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     offered = session.legal_actions(P1)
 
@@ -159,7 +160,7 @@ def test_a_face_down_province_card_cannot_be_spent():
         index=0,
         face_up=False,
     )
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.act(P1, Pass())
 
     offered = session.legal_actions(P2)
@@ -169,7 +170,7 @@ def test_a_face_down_province_card_cannot_be_spent():
 
 
 def test_the_fate_form_discards_the_card_and_draws_without_a_target_step():
-    session = EngineSession.start(_table(), P1)
+    session = EngineSession.start(_table(), P1, ruleset=ruleset.SHATTERED_EMPIRE)
     hand = session.game.table.zones[ZoneKey(P1, ZoneRole.HAND)]
     deck = session.game.table.decks[DeckKey(P1, Side.FATE)]
     before = len(deck.cards)
@@ -184,7 +185,7 @@ def test_the_fate_form_discards_the_card_and_draws_without_a_target_step():
 
 
 def test_a_plain_hand_card_has_no_kharmic_ability():
-    session = EngineSession.start(_table(), P1)
+    session = EngineSession.start(_table(), P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.game.table.zones[ZoneKey(P1, ZoneRole.HAND)].add(
         register(session.game.table, fate_card("plain", P1))
     )
@@ -193,7 +194,7 @@ def test_a_plain_hand_card_has_no_kharmic_ability():
 
 
 def test_the_dynasty_form_discards_from_a_province_and_refills_it_face_up():
-    session = EngineSession.start(_table(), P1)
+    session = EngineSession.start(_table(), P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     spend(session, P1, REFILL)
 
@@ -206,7 +207,9 @@ def test_the_dynasty_form_discards_from_a_province_and_refills_it_face_up():
 
 
 def test_the_fate_form_on_a_strategy_is_the_rulebooks_and_escapes_a_negation_of_strategies():
-    session = EngineSession.start(_table(hand_print=ActionPrint), P1)
+    session = EngineSession.start(
+        _table(hand_print=ActionPrint), P1, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     negation = Negation("ring", END_OF_TURN, source_kind=ActionPrint)
     resolve_effects(session.game, [GrantNegation(negation)])
     deck = session.game.table.decks[DeckKey(P1, Side.FATE)]
@@ -221,7 +224,9 @@ def test_the_fate_form_on_a_strategy_is_the_rulebooks_and_escapes_a_negation_of_
 
 def test_kharmic_is_repeatable_within_one_turn():
     # No once-per-turn key, so a seat that can still pay and still holds a card may take it again.
-    session = EngineSession.start(_table(hand_kharmic=2, production=4), P1)
+    session = EngineSession.start(
+        _table(hand_kharmic=2, production=4), P1, ruleset=ruleset.SHATTERED_EMPIRE
+    )
 
     spend(session, P1, DRAW)
     session.act(P2, Pass())  # the action handed the window on; P2 declines it
@@ -234,7 +239,7 @@ def test_the_inactive_seat_may_take_kharmic_in_the_opponents_action_phase():
     # theirs.
     state = _table(seat=P2)
     put_in_play(state, holding("P1-sh", printed_id="plain_stronghold", gold_production=2))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.act(P1, Pass())  # hand the Action-phase window to P2
 
     assert session.game.round.priority is P2
@@ -246,7 +251,7 @@ def test_paying_on_the_opponents_turn_leaves_the_producer_bowed_into_your_own():
     # when its owner's turn begins.
     state = _table(seat=P2)
     put_in_play(state, holding("P1-sh", printed_id="plain_stronghold", gold_production=2))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.act(P1, Pass())
     spend(session, P2, ActivateAbility("P2-k0", KHARMIC_DRAW))
 
@@ -261,7 +266,7 @@ def test_paying_on_the_opponents_turn_leaves_the_producer_bowed_into_your_own():
 
 def test_cancelling_the_cost_backs_the_ability_out():
     # Nothing is committed until the payment is answered, so the board must be exactly as it was.
-    session = EngineSession.start(_table(), P1)
+    session = EngineSession.start(_table(), P1, ruleset=ruleset.SHATTERED_EMPIRE)
     before = [card.id for card in session.game.table.zones[ZoneKey(P1, ZoneRole.HAND)].cards]
 
     session.act(P1, DRAW)
@@ -277,7 +282,7 @@ def test_cancelling_the_cost_backs_the_ability_out():
 
 def test_a_kharmic_use_replays_to_the_same_board_from_a_stored_tape():
     # The tape names the ability by key, so a replay from the stored form finds the same form.
-    session = EngineSession.start(_table(), P1)
+    session = EngineSession.start(_table(), P1, ruleset=ruleset.SHATTERED_EMPIRE)
     spend(session, P1, REFILL)
 
     stored = game_log_from_dict(json.loads(json.dumps(game_log_to_dict(session.log))))
@@ -300,6 +305,6 @@ def test_a_kharmic_spell_in_hand_offers_kharmic_with_no_caster_in_play():
             attachment("spell", attachment_type=AttachmentType.SPELL, keywords=KHARMIC, owner=P1),
         )
     )
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert ActivateAbility("spell", KHARMIC_DRAW) in session.legal_actions(P1)

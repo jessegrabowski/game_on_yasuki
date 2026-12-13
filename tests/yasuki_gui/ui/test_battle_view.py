@@ -90,12 +90,20 @@ def _battlefield(
     )
 
 
+RULES = ruleset.SHATTERED_EMPIRE
+
+
 def _attack(*battlefields, current=None, battle_segment=None):
     return AttackView(
         attacker=P1,
         defender=P2,
         segment=Segment.FIGHT,
+        segment_name=RULES.segment_name(Segment.FIGHT),
         battle_segment=battle_segment,
+        battle_segment_name=(
+            None if battle_segment is None else RULES.battle_segment_name(battle_segment)
+        ),
+        battle_segments=RULES.battle_segments,
         current=current,
         battlefields=battlefields,
     )
@@ -1039,7 +1047,7 @@ def _lit_sequence_chips(view) -> list[str]:
     """The lettering of every sequence cell drawn filled, one entry per cell across every lane."""
     return [
         BATTLE_SEGMENT_CHIPS[segment]
-        for segment in ruleset.ACTIVE.battle_segments
+        for segment in RULES.battle_segments
         for item in view.canvas.find_withtag(_sequence_tag(segment))
         if view.canvas.type(item) == "rectangle"
         and view.canvas.itemcget(item, "fill") == theme.GOLD

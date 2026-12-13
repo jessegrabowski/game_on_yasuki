@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.redaction import HiddenCard, redact
@@ -14,7 +15,9 @@ from tests.yasuki_core.engine.builders import fate_card, register
 
 def _game() -> GameState:
     """A game whose table carries the Favor proxy template, as a dealt one does."""
-    game = GameState.start(TableState.empty_two_seat(), PlayerId.P1, seed=0)
+    game = GameState.start(
+        TableState.empty_two_seat(), PlayerId.P1, seed=0, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     game.table.creatable_tokens[IMPERIAL_FAVOR_ID] = RulebookPrint(
         name="The Imperial Favor", side=Side.FATE, printed_id=IMPERIAL_FAVOR_ID
     )

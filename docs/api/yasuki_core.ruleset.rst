@@ -16,8 +16,8 @@ yasuki_core.ruleset
 .. autosummary::
 
     in_force
+    named
     normalize_clan
-    ring_entry
 
 .. automodule:: yasuki_core.ruleset
     :members:

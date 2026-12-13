@@ -1,5 +1,6 @@
 from contextlib import contextmanager
 
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.duel.focus_effects import FOCUS_EFFECTS, focus_effect
 from yasuki_core.engine.rules.vocabulary.segments import DuelStep
@@ -46,7 +47,7 @@ def _duel_game(*, held: tuple[L5RCard, ...]) -> EngineSession:
     put_in_play(state, personality("rival", owner=P2))
     for card in held:
         state.zones[ZoneKey(card.owner, ZoneRole.HAND)].add(register(state, card))
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _challenge(session: EngineSession) -> None:

@@ -2,6 +2,7 @@ from dataclasses import replace
 
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT, recruitable
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import (
@@ -124,7 +125,7 @@ def _rural_market_game(wealth=1):
     put_in_play(
         state, holding("bf", printed_id="plain_farm", keywords=("Farm",), gold_production=2)
     )
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.game.table.cards_by_id["bf"].bow()  # bow after the start-of-turn straighten
     return session
 
@@ -141,7 +142,7 @@ def _zaiberu_game(*others: L5RCard) -> EngineSession:
     )
     for card in others:
         put_in_play(state, register(state, card))
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_zaiberu_bows_two_personalities_under_his_total_force():
@@ -267,7 +268,7 @@ def _harvested_game(other_farms: int = 2) -> EngineSession:
         put_in_play(
             state, holding(f"f{i}", printed_id="plain_farm", keywords=("Farm",), gold_production=2)
         )
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_harvested_land_destroys_itself_to_boost_your_other_farms():
@@ -375,7 +376,7 @@ def _modest_farm_game(
     state.zones[ZoneKey(P1, ZoneRole.PROVINCE, 0)] = province
     for card in extra_in_play:
         put_in_play(state, card)
-    return EngineSession.start(state, P1)  # Action phase
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)  # Action phase
 
 
 def _drive_to_straighten_choice(session):
@@ -521,7 +522,7 @@ def test_recruiting_a_renew_keyword_card_refills_its_province_face_up():
     province = ProvinceZone(owner=P1)
     province.add(renewer)
     state.zones[ZoneKey(P1, ZoneRole.PROVINCE, 0)] = province
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)  # Action -> Battle
     end_phase(session)  # Battle -> Dynasty
 
@@ -664,7 +665,7 @@ def _mishime_game(*, chi=3, stronghold_production=6, in_hand=(), in_play=()):
         keywords=("Shadowlands", "Nonhuman", "Oni"),
         chi=2,
     )
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _summon_oni(session, *, destroy: bool):
@@ -891,7 +892,7 @@ def _kaede_game(
             is_unique=theirs_unique,
         ),
     )
-    return EngineSession.start(game.table, P1)
+    return EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _take(session: EngineSession) -> None:
@@ -1084,7 +1085,7 @@ def _fields_game():
     put_in_play(state, stronghold(P1, gold_production=4))
     put_in_play(state, holding("fields", printed_id="shinjo_fields", name="the Fields"))
     put_in_play(state, personality("rider", force=2, chi=2, keywords=("Samurai",)))
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _give_cavalry(session, *, destroy: bool):
@@ -1245,7 +1246,7 @@ def test_makeshift_fortifications_walls_the_province_it_was_recruited_from():
     province = ProvinceZone(owner=P1)
     province.add(wall)
     state.zones[first] = province
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     assert effective_province_strength(session.game, first) == 4
     end_phase(session)  # Action -> Battle
     end_phase(session)  # Battle -> Dynasty
@@ -1283,7 +1284,7 @@ def _blood_of_fu_leng_game(chi: int | None = 3, *, mishime: bool = False) -> Eng
         )
     )
     state.decks[DeckKey(P1, Side.FATE)].cards = [register(state, fate_card("P1-fd", P1))]
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_mishime_takes_nothing_off_the_kharmic_draw_on_a_maho_card():
@@ -1579,7 +1580,7 @@ def _oaths_attack(*, guard_force: int) -> EngineSession:
             ),
         )
     )
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(P1, DeclareAttack())
     session.submit(P1, DecisionResponse(("bushi@0", "kakita@0")))
@@ -1644,7 +1645,7 @@ def _forgotten_mine_table(*, receiver_printed_id: str | None = None) -> TableSta
 
 
 def test_forgotten_mine_transfers_your_attachment_to_your_other_personality():
-    session = EngineSession.start(_forgotten_mine_table(), P1)
+    session = EngineSession.start(_forgotten_mine_table(), P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(P1, ActivateAbility("mine", "transfer"))
     session.submit(P1, DecisionResponse(("ashigaru",)))
@@ -1657,7 +1658,7 @@ def test_forgotten_mine_transfers_your_attachment_to_your_other_personality():
 
 def test_forgotten_mine_does_not_transfer_to_a_personality_the_attachment_cannot_join():
     table = _forgotten_mine_table(receiver_printed_id="hida_zaiberu_experienced")
-    session = EngineSession.start(table, P1)
+    session = EngineSession.start(table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert ActivateAbility("mine", "transfer") not in session.legal_actions(P1)
 
@@ -1744,7 +1745,7 @@ def _i_do_not_forget_game(*, personal_honor: int) -> EngineSession:
     )
     put_in_play(state, personality("honorable", owner=PlayerId.P2, personal_honor=3))
     put_in_play(state, personality("disgraced", owner=PlayerId.P2, personal_honor=personal_honor))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.game.table.cards_by_id["disgraced"].dishonor()
     return session
 
@@ -1859,7 +1860,7 @@ def test_seven_heavens_strike_focus_effect_gives_your_winning_personality_force(
     ):
         state.zones[ZoneKey(card.owner, ZoneRole.HAND)].add(register(state, card))
     with probe_ability(CHALLENGE_PROBE, CHALLENGE_ABILITY):
-        session = EngineSession.start(state, P1)
+        session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
         session.act(P1, ActivateAbility("challenger"))
         session.submit(P1, DecisionResponse(("rival",)))
         session.submit(P2, DecisionResponse((focus_token("P2-plain"),)))
@@ -1903,7 +1904,7 @@ def _worn_jingasa():
 
 
 def test_a_personality_wearing_a_jingasa_may_not_attach_worn_jingasa():
-    game = GameState.start(TableState.empty_two_seat(), P1)
+    game = GameState.start(TableState.empty_two_seat(), P1, ruleset=ruleset.SHATTERED_EMPIRE)
     hatted = put_in_play(game, personality("hatted"))
     bare = put_in_play(game, personality("bare"))
     attached(game, attachment("straw", keywords=(keywords.JINGASA,)), "hatted")
@@ -1931,7 +1932,7 @@ def test_worn_jingasa_gives_its_wearer_1f_after_your_kiho_targets_them(
         put_in_play(state, personality("other"))
         put_in_play(state, personality("monk", owner=actor, printed_id=TARGETING_PROBE))
         attached(state, _worn_jingasa(), "wearer")
-        session = EngineSession.start(state, actor)
+        session = EngineSession.start(state, actor, ruleset=ruleset.SHATTERED_EMPIRE)
 
         session.act(actor, ActivateAbility("monk"))
         session.submit(actor, DecisionResponse((target,)))
@@ -1953,7 +1954,7 @@ def test_worn_jingasa_weakens_a_ranged_attack_on_its_wearer_enough_to_survive(
         put_in_play(state, personality("wearer", force=force, keywords=wearer_keywords))
         attached(state, _worn_jingasa(), "wearer")
         put_in_play(state, personality("archer", owner=P2, printed_id=RANGED_PROBE))
-        session = EngineSession.start(state, P2)
+        session = EngineSession.start(state, P2, ruleset=ruleset.SHATTERED_EMPIRE)
         session.act(P2, ActivateAbility("archer"))
         session.submit(P2, DecisionResponse(("wearer",)))
 
@@ -1971,7 +1972,7 @@ def test_worn_jingasa_is_not_offered_against_a_ranged_attack_on_another_personal
         put_in_play(state, personality("bystander"))
         attached(state, _worn_jingasa(), "wearer")
         put_in_play(state, personality("archer", owner=P2, printed_id=RANGED_PROBE))
-        session = EngineSession.start(state, P2)
+        session = EngineSession.start(state, P2, ruleset=ruleset.SHATTERED_EMPIRE)
         session.act(P2, ActivateAbility("archer"))
 
         session.submit(P2, DecisionResponse(("bystander",)))
@@ -1987,7 +1988,7 @@ def test_worn_jingasa_is_not_offered_once_the_action_targets_another_instead():
         attached(state, _worn_jingasa(), "wearer")
         _strategy(state, "sacrifice", "final_sacrifice", P1)
         put_in_play(state, personality("archer", owner=P2, printed_id=RANGED_PROBE))
-        session = EngineSession.start(state, P2)
+        session = EngineSession.start(state, P2, ruleset=ruleset.SHATTERED_EMPIRE)
         session.act(P2, ActivateAbility("archer"))
         session.submit(P2, DecisionResponse(("wearer",)))
         assert PlayInterrupt("jingasa") in session.legal_actions(P1)
@@ -2092,7 +2093,7 @@ def _kuri_game(*, chi: int = 3, penalty: int = 0, victims: int = 4):
     put_in_play(game, personality("curse"))
     for index in range(victims):
         put_in_play(game, personality(f"victim{index}", owner=P2))
-    session = EngineSession.start(game.table, P1)
+    session = EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     if penalty:
         resolve_effects(
             session.game,

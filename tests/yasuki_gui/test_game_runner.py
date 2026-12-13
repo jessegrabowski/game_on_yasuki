@@ -153,7 +153,9 @@ def _dealt_table(p1_hand: int) -> TableState:
 
 
 def _runner(p1_hand: int = 0) -> GameRunner:
-    session = EngineSession.start(_dealt_table(p1_hand), PlayerId.P1, seed=3)
+    session = EngineSession.start(
+        _dealt_table(p1_hand), PlayerId.P1, seed=3, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     return GameRunner(session, PlayerId.P1)
 
 
@@ -268,7 +270,9 @@ def test_opponents_overfull_turn_auto_discards_without_prompting():
                 ),
             )
         )
-    runner = GameRunner(EngineSession.start(state, PlayerId.P1), PlayerId.P1)
+    runner = GameRunner(
+        EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE), PlayerId.P1
+    )
 
     _to_dynasty(runner)
     runner.act(PASS)  # end P1's quiet turn
@@ -308,7 +312,10 @@ def test_province_menu_offers_recruit_with_cost_and_dynasty_discard():
         )
     )
     _face_up_holding_in_province(state, "P1-buy", gold_cost=5)
-    runner = GameRunner(EngineSession.start(state, PlayerId.P1, seed=3), PlayerId.P1)
+    runner = GameRunner(
+        EngineSession.start(state, PlayerId.P1, seed=3, ruleset=ruleset.SHATTERED_EMPIRE),
+        PlayerId.P1,
+    )
     _to_dynasty(runner)
 
     labels = [label for label, _ in runner.province_menu("P1-buy")]
@@ -351,7 +358,10 @@ def test_province_menu_offers_proclaim_for_an_own_clan_personality():
     province = ProvinceZone(owner=PlayerId.P1)
     province.add(person)
     state.zones[ZoneKey(PlayerId.P1, ZoneRole.PROVINCE, 0)] = province
-    runner = GameRunner(EngineSession.start(state, PlayerId.P1, seed=3), PlayerId.P1)
+    runner = GameRunner(
+        EngineSession.start(state, PlayerId.P1, seed=3, ruleset=ruleset.SHATTERED_EMPIRE),
+        PlayerId.P1,
+    )
     _to_dynasty(runner)
 
     labels = [label for label, _ in runner.province_menu("P1-person")]
@@ -399,7 +409,10 @@ def test_province_menu_names_no_amount_for_a_proclaim_the_seat_is_asked_about():
     province = ProvinceZone(owner=PlayerId.P1)
     province.add(aitso)
     state.zones[ZoneKey(PlayerId.P1, ZoneRole.PROVINCE, 0)] = province
-    runner = GameRunner(EngineSession.start(state, PlayerId.P1, seed=3), PlayerId.P1)
+    runner = GameRunner(
+        EngineSession.start(state, PlayerId.P1, seed=3, ruleset=ruleset.SHATTERED_EMPIRE),
+        PlayerId.P1,
+    )
     _to_dynasty(runner)
 
     labels = [label for label, _ in runner.province_menu("P1-aitso")]
@@ -409,7 +422,10 @@ def test_province_menu_names_no_amount_for_a_proclaim_the_seat_is_asked_about():
 def test_province_menu_drops_recruit_when_it_is_unaffordable():
     state = _dealt_table(0)
     _face_up_holding_in_province(state, "P1-buy", gold_cost=9)  # no producer to pay with
-    runner = GameRunner(EngineSession.start(state, PlayerId.P1, seed=3), PlayerId.P1)
+    runner = GameRunner(
+        EngineSession.start(state, PlayerId.P1, seed=3, ruleset=ruleset.SHATTERED_EMPIRE),
+        PlayerId.P1,
+    )
     _to_dynasty(runner)
 
     labels = [label for label, _ in runner.province_menu("P1-buy")]
@@ -432,7 +448,10 @@ def test_province_menu_is_empty_for_a_stronghold():
             ),
         )
     )
-    runner = GameRunner(EngineSession.start(state, PlayerId.P1, seed=3), PlayerId.P1)
+    runner = GameRunner(
+        EngineSession.start(state, PlayerId.P1, seed=3, ruleset=ruleset.SHATTERED_EMPIRE),
+        PlayerId.P1,
+    )
     assert runner.province_menu("P1-SH") == []
 
 
@@ -453,7 +472,10 @@ def _dynasty_runner_with_producer(card_id, printed_id, gold_cost):
         )
     )
     _face_up_holding_in_province(state, card_id, gold_cost=gold_cost, printed_id=printed_id)
-    runner = GameRunner(EngineSession.start(state, PlayerId.P1, seed=3), PlayerId.P1)
+    runner = GameRunner(
+        EngineSession.start(state, PlayerId.P1, seed=3, ruleset=ruleset.SHATTERED_EMPIRE),
+        PlayerId.P1,
+    )
     _to_dynasty(runner)
     return runner
 
@@ -478,7 +500,10 @@ def _runner_with_a_province(p1_hand: int = 0) -> GameRunner:
     """A runner whose seat holds one face-up Province card, so Cycle has something to offer."""
     state = _dealt_table(p1_hand)
     _face_up_holding_in_province(state, "P1-pv", gold_cost=1)
-    return GameRunner(EngineSession.start(state, PlayerId.P1, seed=3), PlayerId.P1)
+    return GameRunner(
+        EngineSession.start(state, PlayerId.P1, seed=3, ruleset=ruleset.SHATTERED_EMPIRE),
+        PlayerId.P1,
+    )
 
 
 def test_board_menu_offers_legacy_in_the_dynasty_phase():
@@ -546,7 +571,10 @@ def test_interrupt_menu_is_empty_when_no_interrupt_step_is_open():
 def _runner_with_in_play(card) -> GameRunner:
     state = _dealt_table(0)
     state.battlefield.add(_register(state, card))
-    return GameRunner(EngineSession.start(state, PlayerId.P1, seed=3), PlayerId.P1)
+    return GameRunner(
+        EngineSession.start(state, PlayerId.P1, seed=3, ruleset=ruleset.SHATTERED_EMPIRE),
+        PlayerId.P1,
+    )
 
 
 def test_ability_menu_offers_millet_farm_activation_in_play():
@@ -582,7 +610,10 @@ def test_board_menu_lists_proxy_abilities_and_no_card_in_play():
     state = _dealt_table(0)
     _face_up_holding_in_province(state, "P1-pv", gold_cost=1)
     state.battlefield.add(_register(state, millet))
-    runner = GameRunner(EngineSession.start(state, PlayerId.P1, seed=3), PlayerId.P1)
+    runner = GameRunner(
+        EngineSession.start(state, PlayerId.P1, seed=3, ruleset=ruleset.SHATTERED_EMPIRE),
+        PlayerId.P1,
+    )
 
     assert runner.ability_menu("millet")
     assert [is_cycle(action) for _, action in runner.board_menu()] == [True]
@@ -603,7 +634,10 @@ def test_ability_menu_is_empty_for_a_card_with_no_ability():
 
 
 def test_a_kharmic_card_offers_its_kharmic_ability_on_its_own_menu():
-    game_runner = GameRunner(EngineSession.start(_kharmic_table(), PlayerId.P1), PlayerId.P1)
+    game_runner = GameRunner(
+        EngineSession.start(_kharmic_table(), PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE),
+        PlayerId.P1,
+    )
 
     assert [action for _, action in game_runner.ability_menu("P1-k0")] == [
         ActivateAbility("P1-k0", KHARMIC_DRAW)
@@ -662,7 +696,10 @@ def _equip_runner(*, printed_id: str | None = None) -> GameRunner:
             ),
         )
     )
-    return GameRunner(EngineSession.start(state, PlayerId.P1, seed=3), PlayerId.P1)
+    return GameRunner(
+        EngineSession.start(state, PlayerId.P1, seed=3, ruleset=ruleset.SHATTERED_EMPIRE),
+        PlayerId.P1,
+    )
 
 
 def test_a_hand_attachment_offers_equip_priced_at_its_gold_cost():
@@ -722,7 +759,9 @@ def test_an_equip_is_priced_at_what_the_seats_discount_leaves():
     put_in_play(state, personality("shugenja", keywords=("Shugenja",)))
     spell = register(state, attachment("spell", attachment_type=AttachmentType.SPELL, gold_cost=3))
     state.zones[ZoneKey(PlayerId.P1, ZoneRole.HAND)].add(spell)
-    runner = GameRunner(EngineSession.start(state, PlayerId.P1), PlayerId.P1)
+    runner = GameRunner(
+        EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE), PlayerId.P1
+    )
 
     assert runner.hand_menu("spell") == [("Equip: Pay 1 gold", Equip("spell"))]
 
@@ -733,7 +772,9 @@ def test_a_discounted_equip_is_labelled_apart_from_the_full_price_one():
     put_in_play(state, personality("o-win", printed_id="hida_o_win_experienced"))
     blade = register(state, attachment("blade", gold_cost=3, keywords=("Jade",)))
     state.zones[ZoneKey(PlayerId.P1, ZoneRole.HAND)].add(blade)
-    runner = GameRunner(EngineSession.start(state, PlayerId.P1), PlayerId.P1)
+    runner = GameRunner(
+        EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE), PlayerId.P1
+    )
 
     assert runner.hand_menu("blade") == [
         ("Equip: Pay 3 gold", Equip("blade")),
@@ -769,7 +810,10 @@ def _ruins_runner() -> GameRunner:
     discard = state.zones[ZoneKey(PlayerId.P1, ZoneRole.DYNASTY_DISCARD)]
     discard.add(holding("kobune"))
     discard.add(holding("unique-discard", unique=True))
-    return GameRunner(EngineSession.start(state, PlayerId.P1, seed=3), PlayerId.P1)
+    return GameRunner(
+        EngineSession.start(state, PlayerId.P1, seed=3, ruleset=ruleset.SHATTERED_EMPIRE),
+        PlayerId.P1,
+    )
 
 
 def test_a_search_through_hidden_piles_is_presented_as_a_dialog_not_a_board_selection():
@@ -804,7 +848,9 @@ def _trigger_order_runner(candidates: tuple[str, ...]) -> GameRunner:
     discard = state.zones[ZoneKey(PlayerId.P2, ZoneRole.DYNASTY_DISCARD)]
     discard.add(register(state, personality("fallen", owner=PlayerId.P2)))
     discard.add(register(state, personality("earlier", owner=PlayerId.P2)))
-    runner_ = GameRunner(EngineSession.start(state, PlayerId.P1), PlayerId.P1)
+    runner_ = GameRunner(
+        EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE), PlayerId.P1
+    )
     runner_.session.game.pending = ChooseNextTrigger(
         seat=PlayerId.P1, candidates=candidates, cards=candidates, labels=candidates
     )
@@ -882,7 +928,10 @@ def test_a_legacy_search_keeps_its_wider_pool_of_everything_it_looked_through():
     )
     state.zones[ZoneKey(PlayerId.P1, ZoneRole.PROVINCE, 0)] = province
 
-    runner_ = GameRunner(EngineSession.start(state, PlayerId.P1, seed=3), PlayerId.P1)
+    runner_ = GameRunner(
+        EngineSession.start(state, PlayerId.P1, seed=3, ruleset=ruleset.SHATTERED_EMPIRE),
+        PlayerId.P1,
+    )
     runner_.session.game.table.cards_by_id["pv"].turn_face_down()
     _to_dynasty(runner_)
     [(_, legacy)] = runner_.board_menu()
@@ -950,7 +999,10 @@ def test_an_ability_targeting_a_province_card_stays_a_board_selection():
     province_card(
         state, "target", printed_id="plain_sincerity", keywords=("Sincerity",), index=0, gold_cost=2
     )
-    runner_ = GameRunner(EngineSession.start(state, PlayerId.P1, seed=3), PlayerId.P1)
+    runner_ = GameRunner(
+        EngineSession.start(state, PlayerId.P1, seed=3, ruleset=ruleset.SHATTERED_EMPIRE),
+        PlayerId.P1,
+    )
     _to_dynasty(runner_)  # the Shrine's ability is a Dynasty action
     runner_.act(ActivateAbility("shrine"))
 
@@ -974,7 +1026,10 @@ def test_a_yes_no_question_never_becomes_a_search_dialog():
         ),
     )
     state.decks[DeckKey(PlayerId.P1, Side.DYNASTY)].cards = [buried]
-    runner_ = GameRunner(EngineSession.start(state, PlayerId.P1, seed=3), PlayerId.P1)
+    runner_ = GameRunner(
+        EngineSession.start(state, PlayerId.P1, seed=3, ruleset=ruleset.SHATTERED_EMPIRE),
+        PlayerId.P1,
+    )
     runner_.session.game.pending = Confirm(
         seat=PlayerId.P1,
         candidates=("buried",),
@@ -1017,7 +1072,10 @@ def _wisdom_runner() -> GameRunner:
             ),
         )
     ]
-    return GameRunner(EngineSession.start(state, PlayerId.P1, seed=3), PlayerId.P1)
+    return GameRunner(
+        EngineSession.start(state, PlayerId.P1, seed=3, ruleset=ruleset.SHATTERED_EMPIRE),
+        PlayerId.P1,
+    )
 
 
 def test_the_opponent_is_run_for_a_decision_it_owes_inside_the_humans_turn():
@@ -1103,7 +1161,9 @@ class _NeverPasses:
 def test_the_opponent_takes_the_actions_its_policy_chooses():
     """Its Controls supply both halves. Without a policy the opponent passed every window and never
     built a board, so nothing it was offered ever reached the table."""
-    session = EngineSession.start(_dealt_table(0), PlayerId.P1, seed=3)
+    session = EngineSession.start(
+        _dealt_table(0), PlayerId.P1, seed=3, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     province_card(session.game, "farm", seat=PlayerId.P2, gold_cost=0, gold_production=2)
     runner = GameRunner(session, PlayerId.P1, Controls(_AlwaysRecruits(), AutoAgent()))
 
@@ -1132,7 +1192,7 @@ def test_a_policy_that_never_passes_is_stopped_rather_than_spinning(monkeypatch)
     monkeypatch.setattr(game_runner_module, "MAX_ACTIONS_PER_ROUND", 0)
     state = _kharmic_table(seat=PlayerId.P2)  # Kharmic is Repeatable Open, so P2 can act here
     runner = GameRunner(
-        EngineSession.start(state, PlayerId.P1, seed=3),
+        EngineSession.start(state, PlayerId.P1, seed=3, ruleset=ruleset.SHATTERED_EMPIRE),
         PlayerId.P1,
         Controls(_NeverPasses(), AutoAgent()),
     )
@@ -1149,7 +1209,7 @@ def test_a_pass_counts_toward_the_round_ceiling(monkeypatch):
     monkeypatch.setattr(game_runner_module, "MAX_ACTIONS_PER_ROUND", 0)
     state = _kharmic_table(seat=PlayerId.P2)
     runner = GameRunner(
-        EngineSession.start(state, PlayerId.P1, seed=3),
+        EngineSession.start(state, PlayerId.P1, seed=3, ruleset=ruleset.SHATTERED_EMPIRE),
         PlayerId.P1,
         Controls(PassPolicy(), AutoAgent()),
     )
@@ -1207,13 +1267,18 @@ def test_ability_menu_offers_one_entry_per_ability_the_card_prints():
         _ABILITIES.pop("test_menu_pair", None)
 
 
-def _favor_runner(p1_hand: int = 0) -> GameRunner:
+def _favor_runner(
+    p1_hand: int = 0, *, arc: ruleset.Ruleset = ruleset.SHATTERED_EMPIRE
+) -> GameRunner:
     """A runner whose seat holds the Imperial Favor, so its proxy is in hand to be clicked."""
     state = _dealt_table(p1_hand)
     state.creatable_tokens[IMPERIAL_FAVOR_ID] = RulebookPrint(
         name="The Imperial Favor", side=Side.FATE, printed_id=IMPERIAL_FAVOR_ID
     )
-    game_runner = GameRunner(EngineSession.start(state, PlayerId.P1, seed=3), PlayerId.P1)
+    game_runner = GameRunner(
+        EngineSession.start(state, PlayerId.P1, seed=3, ruleset=arc),
+        PlayerId.P1,
+    )
     TakeFavor(PlayerId.P1).perform(game_runner.session.game)
     return game_runner
 
@@ -1237,11 +1302,10 @@ DATASHEET_DRAW = (
     ],
     ids=["onyx", "shattered_empire", "imperial"],
 )
-def test_the_favor_card_offers_the_arcs_favor_abilities(monkeypatch, arc, label, key):
+def test_the_favor_card_offers_the_arcs_favor_abilities(arc, label, key):
     # Label and action together: the Favor card carries every arc's abilities through one menu, so
     # a mismatched pairing would have the player read one ability and take another.
-    monkeypatch.setattr(ruleset, "ACTIVE", arc)
-    game_runner = _favor_runner(p1_hand=1)  # a Fate card to discard for the ShE ability
+    game_runner = _favor_runner(p1_hand=1, arc=arc)  # a Fate card to discard for the ShE ability
 
     [(offered_label, action)] = game_runner.favor_menu(_favor_proxy_id(game_runner))
     assert offered_label == label
@@ -1314,7 +1378,10 @@ def test_a_rivals_favor_proxy_offers_the_human_nothing():
             printed_id="test_favor_payer",
         )
         state.battlefield.add(_register(state, payer))
-        game_runner = GameRunner(EngineSession.start(state, PlayerId.P1, seed=3), PlayerId.P1)
+        game_runner = GameRunner(
+            EngineSession.start(state, PlayerId.P1, seed=3, ruleset=ruleset.SHATTERED_EMPIRE),
+            PlayerId.P1,
+        )
         TakeFavor(PlayerId.P2).perform(game_runner.session.game)
         rivals_proxy = next(
             card.id

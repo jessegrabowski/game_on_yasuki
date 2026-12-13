@@ -1,6 +1,7 @@
 from collections.abc import Callable
 from dataclasses import dataclass, replace
 
+from yasuki_core.ruleset import Ruleset
 from yasuki_core.engine.debug import DebugStep
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import TableState
@@ -119,7 +120,9 @@ class EngineSession:
     log: GameLog
 
     @classmethod
-    def start(cls, table: TableState, first_player: PlayerId, *, seed: int = 0) -> "EngineSession":
+    def start(
+        cls, table: TableState, first_player: PlayerId, *, ruleset: Ruleset, seed: int = 0
+    ) -> "EngineSession":
         """Open a session on a dealt ``table``. Snapshot the table into a fresh log, then build the
         live game from that snapshot so the log replays to it exactly.
 
@@ -129,10 +132,17 @@ class EngineSession:
             The dealt board to play on.
         first_player : PlayerId
             The seat taking the first turn.
+        ruleset : :class:`~yasuki_core.ruleset.Ruleset`
+            The rules the game is played under.
         seed : int, optional
             The master RNG seed for deterministic replay. Default 0.
         """
-        log = GameLog(initial=InitialRecord.from_state(table), first_player=first_player, seed=seed)
+        log = GameLog(
+            initial=InitialRecord.from_state(table),
+            first_player=first_player,
+            ruleset=ruleset,
+            seed=seed,
+        )
         return cls(game=build_game(log), log=log)
 
     def project(self, seat: PlayerId) -> GameView:

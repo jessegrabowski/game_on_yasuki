@@ -44,7 +44,11 @@ def _stronghold(seat: PlayerId, *, two_faced: bool = True) -> L5RCard:
 
 
 def _second_players_turn(
-    *, phase: Phase = Phase.DYNASTY, two_faced: bool = True, p2_holding: bool = True
+    *,
+    phase: Phase = Phase.DYNASTY,
+    two_faced: bool = True,
+    p2_holding: bool = True,
+    arc: ruleset.Ruleset = ruleset.SHATTERED_EMPIRE,
 ) -> EngineSession:
     """A session parked in ``phase`` of the second player's turn, Dynasty by default, which is where
     Inheritance is on offer.
@@ -58,7 +62,7 @@ def _second_players_turn(
         if seat is P1 or p2_holding:
             put_in_play(table, holding(f"{seat.name}-farm", owner=seat, gold_production=1))
     table.cards_by_id["P2-SH"].flip_face()  # the second player is dealt onto its Moon side
-    session = EngineSession.start(table, P1, seed=1)
+    session = EngineSession.start(table, P1, seed=1, ruleset=arc)
     while not (session.game.active is P2 and session.game.phase is phase):
         end_phase(session)
     return session
@@ -81,7 +85,7 @@ def test_the_first_player_is_never_offered_inheritance():
     for seat in (P1, P2):
         put_in_play(table, _stronghold(seat))
         put_in_play(table, holding(f"{seat.name}-farm", owner=seat, gold_production=1))
-    session = EngineSession.start(table, P1, seed=1)
+    session = EngineSession.start(table, P1, seed=1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     end_phase(session)  # P1's own Dynasty phase
 
@@ -94,7 +98,7 @@ def test_a_flipped_stronghold_does_not_grant_inheritance_to_the_first_player():
     for seat in (P1, P2):
         put_in_play(table, _stronghold(seat))
         put_in_play(table, holding(f"{seat.name}-farm", owner=seat, gold_production=1))
-    session = EngineSession.start(table, P1, seed=1)
+    session = EngineSession.start(table, P1, seed=1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.game.table.cards_by_id["P1-SH"].flip_face()  # first player, showing its back
     end_phase(session)
     end_phase(session)
@@ -255,9 +259,8 @@ def test_a_stronghold_a_card_already_turned_to_its_front_turns_back():
     assert live["P2-SH"].active_face.name == "Moon"
 
 
-def test_an_arc_without_the_inheritance_rule_deals_no_proxy(monkeypatch):
-    monkeypatch.setattr(ruleset, "ACTIVE", ruleset.IMPERIAL)
-    session = _second_players_turn()
+def test_an_arc_without_the_inheritance_rule_deals_no_proxy():
+    session = _second_players_turn(arc=ruleset.IMPERIAL)
 
     assert rulebook_proxy(session.game, P2, INHERITANCE_PROXY_ID) is None
     assert not _offered(session, P2)

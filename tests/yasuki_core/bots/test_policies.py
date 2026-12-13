@@ -3,6 +3,7 @@ from numpy.random import default_rng
 
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.rulebook.dynasty_discard import DYNASTY_DISCARD
 from yasuki_core.engine.rules.rulebook.legacy import LEGACY
@@ -25,7 +26,9 @@ def _draws(policy, view, count):
 
 
 def _view():
-    session = EngineSession.start(dealt_table(), PlayerId.P1, seed=1)
+    session = EngineSession.start(
+        dealt_table(), PlayerId.P1, seed=1, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     return session.project(PlayerId.P1)
 
 

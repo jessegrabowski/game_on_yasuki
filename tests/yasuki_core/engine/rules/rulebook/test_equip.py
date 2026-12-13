@@ -1,5 +1,6 @@
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.stats.keyword_grants import keyword_grant, KEYWORD_GRANTS
 from yasuki_core.engine.rules.stats.card_values import effective_weapon_limit
@@ -431,7 +432,7 @@ def _follower_in_the_discard_pile(printed_id: str) -> EngineSession:
         "monks", printed_id=printed_id, attachment_type=AttachmentType.FOLLOWER, gold_cost=2
     )
     state.zones[ZoneKey(P1, ZoneRole.FATE_DISCARD)].add(register(state, follower))
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 @pytest.mark.usefixtures("discard_permissions")
@@ -473,7 +474,7 @@ def test_a_discounted_equip_charges_less_and_may_join_only_the_personality_grant
         return 1
 
     try:
-        session = EngineSession.start(state, P1)
+        session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
         legal = session.legal_actions(P1)
         assert Equip("sword") in legal and Equip("sword", discount=1) in legal
 
@@ -503,7 +504,9 @@ def test_only_the_discounted_equip_is_offered_when_the_full_price_is_out_of_reac
     try:
         equips = [
             action
-            for action in EngineSession.start(state, P1).legal_actions(P1)
+            for action in EngineSession.start(
+                state, P1, ruleset=ruleset.SHATTERED_EMPIRE
+            ).legal_actions(P1)
             if isinstance(action, Equip)
         ]
         assert equips == [Equip("sword", discount=1)]

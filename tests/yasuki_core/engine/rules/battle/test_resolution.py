@@ -1,5 +1,6 @@
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId, Rulebook
 from yasuki_core.engine.rules.battle import resolution
@@ -95,7 +96,7 @@ def _session(*, defender_provinces: int = 3, units: int = 0) -> EngineSession:
     for seat in PlayerId:
         for i in range(units):
             put_in_play(state, personality(f"{seat.name}-hero{i}", owner=seat))
-    return EngineSession.start(state, PlayerId.P1)
+    return EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _to_battle(session: EngineSession) -> EngineSession:
@@ -174,7 +175,7 @@ def _one_battlefield(
     for card_id, force in {**attackers, **defenders}.items():
         owner = PlayerId.P1 if card_id in attackers else PlayerId.P2
         put_in_play(state, personality(card_id, owner=owner, force=force))
-    session = _to_battle(EngineSession.start(state, PlayerId.P1))
+    session = _to_battle(EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE))
 
     session.act(PlayerId.P1, DeclareAttack())
     session.submit(PlayerId.P1, DecisionResponse(tuple(assignment_token(c, 0) for c in attackers)))
@@ -217,7 +218,7 @@ def _attacker_with_keywords(
     put_in_play(
         state, personality("hero", owner=PlayerId.P1, force=3, keywords=personality_keywords)
     )
-    session = _to_battle(EngineSession.start(state, PlayerId.P1))
+    session = _to_battle(EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE))
     attached(
         session.game,
         attachment(
@@ -871,7 +872,7 @@ def test_the_defender_holds_its_battlefield_until_the_last_battle():
     for idx in range(2):
         province_card(state, f"def-prov{idx}", seat=PlayerId.P2, index=idx)
     put_in_play(state, personality("holder", owner=PlayerId.P2, force=1))
-    session = _to_battle(EngineSession.start(state, PlayerId.P1))
+    session = _to_battle(EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE))
     session.act(PlayerId.P1, DeclareAttack())
     session.submit(PlayerId.P1, DecisionResponse())
     session.submit(PlayerId.P2, DecisionResponse((assignment_token("holder", 0),)))
@@ -1177,7 +1178,7 @@ def test_each_battlefield_records_only_its_own_casualties():
     for index in range(2):
         put_in_play(state, personality(f"atk{index}", owner=PlayerId.P1, force=4))
         put_in_play(state, personality(f"def{index}", owner=PlayerId.P2, force=2))
-    session = _to_battle(EngineSession.start(state, PlayerId.P1))
+    session = _to_battle(EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE))
     session.act(PlayerId.P1, DeclareAttack())
     session.submit(
         PlayerId.P1, DecisionResponse(tuple(assignment_token(f"atk{i}", i) for i in range(2)))
@@ -1473,7 +1474,7 @@ def test_a_question_asked_during_resolution_is_answered_before_the_battle_announ
     province_card(state, "atk-prov0", seat=PlayerId.P1, index=0)
     put_in_play(state, personality("ashura", owner=PlayerId.P1, printed_id="ashura", force=1))
     put_in_play(state, personality("guard", owner=PlayerId.P2, force=5))
-    session = _to_battle(EngineSession.start(state, PlayerId.P1))
+    session = _to_battle(EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE))
     session.act(PlayerId.P1, DeclareAttack())
     session.submit(PlayerId.P1, DecisionResponse((assignment_token("ashura", 0),)))
     session.submit(PlayerId.P2, DecisionResponse((assignment_token("guard", 0),)))
@@ -1562,7 +1563,7 @@ def test_a_named_card_that_left_the_table_is_not_assigned_and_the_battle_still_o
     province_card(state, "def-prov0", seat=PlayerId.P2, index=0)
     province_card(state, "atk-prov0", seat=PlayerId.P1, index=0)
     put_in_play(state, personality("d", owner=PlayerId.P2, force=1))
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assigned = resolution.create_battle(session.game, PlayerId.P1, ("ghost",), ("d",))
 
@@ -1602,7 +1603,7 @@ def test_a_created_battle_suspends_the_action_phase_round_and_hands_it_back():
         located_at=(CardLocation.HAND,),
     )
     with probe_ability("probe_created_battle", ability):
-        session = EngineSession.start(state, PlayerId.P1)
+        session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
         phase_round = session.game.round
 
         session.act(PlayerId.P1, PlayStrategy("probe"))
@@ -1658,7 +1659,7 @@ def test_the_response_step_to_the_creating_action_opens_before_the_battle():
         located_at=(CardLocation.HAND,),
     )
     with probe_ability("probe_created_battle", ability):
-        session = EngineSession.start(state, PlayerId.P1)
+        session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
         session.act(PlayerId.P1, PlayStrategy("probe"))
 
@@ -1743,7 +1744,7 @@ def test_a_raid_attack_runs_maneuvers_then_its_battle_then_ceases_to_exist():
         located_at=(CardLocation.HAND,),
     )
     with probe_ability("probe_raid", ability):
-        session = EngineSession.start(state, PlayerId.P1)
+        session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
         session.act(PlayerId.P1, PlayStrategy("probe"))
 
@@ -1796,7 +1797,7 @@ def test_the_resolution_bow_exemption_can_be_scoped_to_a_keyword():
     put_in_play(state, personality("sailor", force=5, keywords=(keywords.NAVAL,)))
     put_in_play(state, personality("soldier", force=5))
     put_in_play(state, personality("d", owner=PlayerId.P2, force=1))
-    session = _to_battle(EngineSession.start(state, PlayerId.P1))
+    session = _to_battle(EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE))
     session.act(PlayerId.P1, DeclareAttack())
     session.submit(
         PlayerId.P1,
@@ -1822,7 +1823,7 @@ def test_the_resolution_bow_exemption_spares_a_personality_its_seat_controls():
     borrowed = put_in_play(state, personality("borrowed", owner=PlayerId.P2, force=5))
     ops.set_controller(state, borrowed, PlayerId.P1)
     put_in_play(state, personality("d", owner=PlayerId.P2, force=1))
-    session = _to_battle(EngineSession.start(state, PlayerId.P1))
+    session = _to_battle(EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE))
     session.act(PlayerId.P1, DeclareAttack())
     session.submit(PlayerId.P1, DecisionResponse((assignment_token("borrowed", 0),)))
     session.submit(PlayerId.P2, DecisionResponse((assignment_token("d", 0),)))
@@ -1844,7 +1845,7 @@ def _engage_with_raider(*, raid: bool) -> EngineSession:
     province_card(state, "atk-prov0", seat=PlayerId.P1, index=0)
     put_in_play(state, personality("raider", printed_id="probe_raid_ability", force=3))
     put_in_play(state, personality("d", owner=PlayerId.P2, force=1))
-    session = _to_battle(EngineSession.start(state, PlayerId.P1))
+    session = _to_battle(EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE))
     session.act(PlayerId.P1, DeclareAttack())
     session.submit(PlayerId.P1, DecisionResponse((assignment_token("raider", 0),)))
     session.submit(PlayerId.P2, DecisionResponse((assignment_token("d", 0),)))

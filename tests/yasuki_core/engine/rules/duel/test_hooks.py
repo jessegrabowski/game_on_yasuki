@@ -1,5 +1,6 @@
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId, Rulebook
 from yasuki_core.engine.rules.abilities.costs import no_cost
@@ -87,7 +88,7 @@ def _duel_game(
         for index in range(2):
             card = register(state, focus_card(f"{seat.name}-fv{index}", seat, 1))
             state.zones[ZoneKey(seat, ZoneRole.HAND)].add(card)
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _challenge(session: EngineSession) -> None:

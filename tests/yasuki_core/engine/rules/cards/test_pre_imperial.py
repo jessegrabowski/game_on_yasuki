@@ -2,6 +2,7 @@ from collections.abc import Callable
 
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import TableState, DeckKey, ZoneKey, ZoneRole
@@ -73,7 +74,7 @@ def _in_combat(*terrains: L5RCard) -> EngineSession:
     put_in_play(state, personality("home", owner=P1, force=3))
     for terrain in terrains:
         _in_hand(state, terrain)
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(P1, DeclareAttack())
     session.submit(P1, DecisionResponse((assignment_token("a", 0),)))
@@ -227,7 +228,7 @@ def test_a_producers_yield_at_resolution_still_depends_on_what_it_pays_for():
     province.add(target)
     state.zones[ZoneKey(P1, ZoneRole.PROVINCE, 0)] = province
 
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     end_phase(session)
     session.act(P1, ActivateAbility("jade", RECRUIT))
@@ -263,7 +264,7 @@ def _battle_resolved_holding_the_cry(*, held_by: PlayerId) -> EngineSession:
     put_in_play(state, personality("a", owner=P1, force=4))
     put_in_play(state, personality("d", owner=P2, force=2))
     _in_hand(state, _rallying_cry(held_by))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(P1, DeclareAttack())
     session.submit(P1, DecisionResponse((assignment_token("a", 0),)))

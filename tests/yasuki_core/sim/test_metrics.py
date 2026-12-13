@@ -1,6 +1,7 @@
 import numpy as np
 from numpy.random import default_rng
 
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT
 from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId
@@ -35,7 +36,7 @@ def _game(*producers: int) -> EngineSession:
     table = dealt_table()
     for index, production in enumerate(producers):
         put_in_play(table, holding(f"p{index}", owner=P1, gold_production=production))
-    return EngineSession.start(table, P1, seed=1)
+    return EngineSession.start(table, P1, seed=1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_potential_production_sums_the_seats_producers():
@@ -291,7 +292,7 @@ def test_it_prices_what_the_seat_would_pay_rather_than_the_printed_cost():
         table,
         stronghold(owner=P1, clan="crab"),
     )
-    session = EngineSession.start(table, P1, seed=1)
+    session = EngineSession.start(table, P1, seed=1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.game.table.decks[DeckKey(P1, Side.DYNASTY)].cards = [
         register(session.game.table, holding(f"d{index}", owner=P1, gold_cost=2, clan="crane"))
         for index in range(4)

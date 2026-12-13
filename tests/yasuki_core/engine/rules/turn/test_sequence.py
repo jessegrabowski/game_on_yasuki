@@ -3,6 +3,7 @@ import re
 
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.vocabulary.locations import CardLocation
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT
 from yasuki_core.engine import ops
@@ -138,7 +139,7 @@ def _game(hand: int = 0, fate_deck: int = 1) -> GameState:
                 ),
             )
         )
-    return GameState.start(state, PlayerId.P1)
+    return GameState.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _advance_to_end_of_turn(game: GameState) -> None:
@@ -367,7 +368,7 @@ def test_a_pregame_permanent_hears_no_entry_as_the_game_begins(reacting):
         return []
 
     reacting(EnteredPlay, "entry_probe", record_entry)
-    game = GameState.start(state, PlayerId.P1)
+    game = GameState.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     sequence.begin_game(game)
 
@@ -384,7 +385,7 @@ def test_two_cards_that_pause_on_straightening_are_answered_before_any_reveal(re
         card.bow()
     facedown = _facedown_in_province(state, PlayerId.P1, "P1-pv")
     reacting(Straightened, "pause_probe", _pause_on_own_event)
-    game = GameState.start(state, PlayerId.P1)
+    game = GameState.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     sequence.begin_game(game)
     assert isinstance(game.pending, ChooseNextTrigger) and facedown.face_up is False
@@ -415,7 +416,7 @@ def test_a_reveal_that_pauses_is_answered_before_the_turn_starts(reacting):
         lambda ctx: started.append(ctx.event.seat) or [],
         boundary=Boundary.BEGINNING,
     )
-    game = GameState.start(state, PlayerId.P1)
+    game = GameState.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     sequence.begin_game(game)
     assert game.pending is not None and started == []
@@ -429,7 +430,7 @@ def test_a_pause_on_the_next_seats_straighten_holds_the_turn_boundary(reacting):
     state = dealt_table(hand=0)
     put_in_play(state, holding("P2-a", owner=PlayerId.P2, printed_id="pause_probe")).bow()
     reacting(Straightened, "pause_probe", _pause_on_own_event)
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     end_turn(session)
 
@@ -450,7 +451,7 @@ def test_a_pause_on_the_turn_starting_leaves_a_clean_record_for_the_first_action
         lambda ctx: [Choose(ctx.card.owner, (), 0, 0, "pause_probe", ctx.card.id)],
         boundary=Boundary.BEGINNING,
     )
-    game = GameState.start(state, PlayerId.P1)
+    game = GameState.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     game.action_taken = "the Recruit of something"
 
     sequence.begin_game(game)
@@ -473,7 +474,7 @@ def test_a_pause_as_a_phase_starts_is_answered_before_its_round_opens(reacting):
             else []
         ),
     )
-    session = EngineSession.start(state, PlayerId.P1)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
 
     assert session.game.phase is Phase.BATTLE and session.game.pending is not None
@@ -500,7 +501,7 @@ def test_a_new_game_refills_a_short_province_before_the_first_action():
             ),
         )
     ]
-    game = GameState.start(state, PlayerId.P1)
+    game = GameState.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     sequence.begin_game(game)
 
@@ -514,7 +515,7 @@ def test_begin_game_straightens_and_reveals_only_the_active_board():
     foe_bowed = _bowed_on_battlefield(state, PlayerId.P2, "P2-bf")
     foe_facedown = _facedown_in_province(state, PlayerId.P2, "P2-pv")
 
-    game = GameState.start(state, PlayerId.P1)
+    game = GameState.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     sequence.begin_game(game)
 
     assert mine_bowed.bowed is False and mine_facedown.face_up is True
@@ -532,7 +533,7 @@ def test_the_turn_start_straighten_announces_each_card_it_stands_up(reacting):
     seen: list[str] = []
     reacting(Straightened, "straighten_probe", lambda ctx: seen.append(ctx.event.card_id) or [])
 
-    game = GameState.start(state, PlayerId.P1)
+    game = GameState.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     sequence.begin_game(game)
 
     # One probe hears every Straightened raised, whichever card it names, so a card announced
@@ -560,7 +561,7 @@ def _responder_game(*holders: PlayerId) -> GameState:
                 gold_production=2,
             ),
         )
-    game = GameState.start(state, PlayerId.P1)
+    game = GameState.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     game.action_events[:] = [
         CardDiscarded(f"some-fate-{seat.name}", Side.FATE, seat, CardLocation.HAND)
         for seat in holders
@@ -793,7 +794,7 @@ def test_answering_the_turn_start_question_keeps_your_own_first_opportunity():
     holding a card that may remain bowed forfeits the opening action of each of its own turns."""
     state = TableState.empty_two_seat()
     put_in_play(state, holding("grounds", printed_id="culling_grounds", owner=PlayerId.P1))
-    game = GameState.start(state, PlayerId.P1)
+    game = GameState.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     game.table.cards_by_id["grounds"].bow()
     sequence._begin_turn(game)
     assert isinstance(game.pending, LeaveBowed)
@@ -832,7 +833,9 @@ def test_a_straighten_delay_lifts_after_its_own_controller_s_action_phase():
     playing. Lifting it on the wrong seat's phase would stand the card up a turn early.
     """
     # P2 goes first, so the next straighten to run is P1's rather than the delayed card's owner's.
-    session = EngineSession.start(dealt_table(hand=0), PlayerId.P2)
+    session = EngineSession.start(
+        dealt_table(hand=0), PlayerId.P2, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     mine = put_in_play(session.game, holding("mine", owner=PlayerId.P2))
     mine.bow()
     triggers.resolve_effects(session.game, [DelayStraighten("mine")])
@@ -857,7 +860,9 @@ def test_a_straighten_delay_follows_control_rather_than_ownership():
     """A delay lifts in its controller's turn (CR, Card control), so a card handed over waits for
     the new controller's Action Phase and not its owner's."""
     # P2 owns the card and goes first; P1 controls it, so P1's phase is the one that lifts it.
-    session = EngineSession.start(dealt_table(hand=0), PlayerId.P2)
+    session = EngineSession.start(
+        dealt_table(hand=0), PlayerId.P2, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     mine = put_in_play(session.game, holding("mine", owner=PlayerId.P2))
     mine.bow()
     session.game.table.controllers["mine"] = PlayerId.P1
@@ -872,7 +877,9 @@ def test_a_straighten_delay_follows_control_rather_than_ownership():
 
 
 def test_a_delay_until_the_action_phase_begins_outlives_the_straighten_and_lifts_at_the_phase():
-    session = EngineSession.start(dealt_table(hand=0), PlayerId.P2)
+    session = EngineSession.start(
+        dealt_table(hand=0), PlayerId.P2, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     mine = put_in_play(session.game, holding("mine", owner=PlayerId.P2))
     mine.bow()
     delay = DelayStraighten("mine", until=BEGINNING_OF_ACTION_PHASE)
@@ -888,7 +895,9 @@ def test_a_delay_until_the_action_phase_begins_outlives_the_straighten_and_lifts
 
 
 def test_a_delay_into_the_second_turn_holds_through_the_first_and_lifts_as_the_second_begins():
-    session = EngineSession.start(dealt_table(hand=0), PlayerId.P2)
+    session = EngineSession.start(
+        dealt_table(hand=0), PlayerId.P2, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     mine = put_in_play(session.game, holding("mine", owner=PlayerId.P2))
     mine.bow()
     delay = DelayStraighten("mine", until=BEGINNING_OF_TURN, turns=2)
@@ -903,7 +912,9 @@ def test_a_delay_into_the_second_turn_holds_through_the_first_and_lifts_as_the_s
 
 
 def test_a_straighten_delay_lifts_only_at_the_moments_a_turn_lifts_delays_at():
-    session = EngineSession.start(dealt_table(hand=0), PlayerId.P1)
+    session = EngineSession.start(
+        dealt_table(hand=0), PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     put_in_play(session.game, holding("mine", owner=PlayerId.P1))
 
     with pytest.raises(ValueError, match="cannot lift"):
@@ -913,7 +924,9 @@ def test_a_straighten_delay_lifts_only_at_the_moments_a_turn_lifts_delays_at():
 def test_a_card_forbidden_to_straighten_is_not_straightened_by_an_effect():
     """ "Will not straighten" is a prohibition, not a skipped step: an ability that straightens a
     target card finds this one immovable, and does not spend the prohibition by trying."""
-    session = EngineSession.start(dealt_table(hand=0), PlayerId.P1)
+    session = EngineSession.start(
+        dealt_table(hand=0), PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     mine = put_in_play(session.game, holding("mine", owner=PlayerId.P1))
     mine.bow()
     triggers.resolve_effects(session.game, [DelayStraighten("mine")])
@@ -927,7 +940,9 @@ def test_a_card_forbidden_to_straighten_is_not_straightened_by_an_effect():
 def test_a_straighten_delay_leaves_with_the_card_it_forbids():
     """A token can be banished off the table while a delay is on it. Reading the delay back through
     a card registry that no longer holds it takes the game down on the next phase change."""
-    session = EngineSession.start(dealt_table(hand=0), PlayerId.P1)
+    session = EngineSession.start(
+        dealt_table(hand=0), PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     mine = put_in_play(session.game, holding("mine", owner=PlayerId.P1))
     mine.bow()
     triggers.resolve_effects(session.game, [DelayStraighten("mine")])
@@ -951,7 +966,9 @@ def _advance_turns(session, count: int) -> None:
 def test_resolving_one_moment_drops_it_and_leaves_the_others_waiting():
     """The drop is what makes the walk re-entrant and what bounds ``game.delayed``: an effect that
     stayed on the list would resolve again at every later turn's end."""
-    game = GameState.start(TableState.empty_two_seat(), PlayerId.P1)
+    game = GameState.start(
+        TableState.empty_two_seat(), PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     later = Moment(Phase.ACTION, Boundary.BEGINNING)
     game.delayed = [(END_OF_TURN, Banish("gone")), (later, Banish("staying"))]
 
@@ -961,7 +978,9 @@ def test_resolving_one_moment_drops_it_and_leaves_the_others_waiting():
 
 
 def test_discarding_a_moment_forgets_its_effects_without_resolving_them():
-    game = GameState.start(TableState.empty_two_seat(), PlayerId.P1)
+    game = GameState.start(
+        TableState.empty_two_seat(), PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     later = Moment(Phase.ACTION, Boundary.BEGINNING)
     card = register(game.table, fate_card("gone", PlayerId.P1))
     game.table.zones[ZoneKey(PlayerId.P1, ZoneRole.HAND)].add(card)
@@ -976,7 +995,9 @@ def test_discarding_a_moment_forgets_its_effects_without_resolving_them():
 def test_an_effect_delayed_while_the_moment_resolves_waits_for_the_next_one():
     """The list is rebuilt before the held effects run, so a delay one of them schedules survives to
     its own moment instead of being swept up by the walk that created it."""
-    game = GameState.start(TableState.empty_two_seat(), PlayerId.P1)
+    game = GameState.start(
+        TableState.empty_two_seat(), PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     game.delayed = [(END_OF_TURN, DelayedEffect(Banish("later"), END_OF_TURN))]
 
     triggers.resolve_delayed(game, END_OF_TURN)
@@ -1019,7 +1040,9 @@ def test_every_fired_moment_has_a_resolve_call_behind_it():
     ],
 )
 def test_a_delayed_effect_refuses_a_moment_nothing_resolves(moment, worded):
-    game = GameState.start(TableState.empty_two_seat(), PlayerId.P1)
+    game = GameState.start(
+        TableState.empty_two_seat(), PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE
+    )
 
     with pytest.raises(ValueError, match=f"nothing resolves {worded}"):
         DelayedEffect(Banish("card"), moment).perform(game)
@@ -1063,7 +1086,7 @@ def _resolutions(game: GameState) -> list[ActionResolved]:
 def _probe_session() -> EngineSession:
     state = TableState.empty_two_seat()
     put_in_play(state, holding("probe", printed_id="resolution_probe"))
-    return EngineSession.start(state, PlayerId.P1)
+    return EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_an_action_announces_its_resolution_once():
@@ -1085,7 +1108,9 @@ def test_a_pass_announces_no_resolution():
 
 
 def test_a_favor_action_that_paused_for_a_choice_is_announced_once_as_a_favor_action():
-    game = GameState.start(TableState.empty_two_seat(), PlayerId.P1, seed=0)
+    game = GameState.start(
+        TableState.empty_two_seat(), PlayerId.P1, seed=0, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     game.table.creatable_tokens[IMPERIAL_FAVOR_ID] = RulebookPrint(
         name="The Imperial Favor", side=Side.FATE, printed_id=IMPERIAL_FAVOR_ID
     )
@@ -1108,7 +1133,9 @@ def test_a_favor_action_that_paused_for_a_choice_is_announced_once_as_a_favor_ac
 
 
 def test_each_phase_announces_its_start_and_the_action_phase_follows_the_turn():
-    session = EngineSession.start(dealt_table(hand=0), PlayerId.P1)
+    session = EngineSession.start(
+        dealt_table(hand=0), PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     end_phase(session)
     end_phase(session)
 

@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.setup import (
     BAMBOO_HARVESTERS_ID,
     setup_seat,
@@ -191,7 +192,7 @@ def _granted(game: GameState, card, stat: Stat) -> int:
 def _begun(state) -> GameState:
     """The game the rules layer sees, with the game-start pass run and which is where a sensei's
     characteristics are granted to the stronghold."""
-    game = GameState.start(state, PlayerId.P1)
+    game = GameState.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     begin_game(game)
     return game
 
@@ -406,7 +407,9 @@ def test_a_sensei_is_not_a_second_gold_producer():
     )
     state = _setup_with_pregame(stronghold, sensei)
 
-    assert gold_producers(GameState.start(state, PlayerId.P1), PlayerId.P1) == [stronghold]
+    assert gold_producers(
+        GameState.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE), PlayerId.P1
+    ) == [stronghold]
 
 
 def test_a_sensei_with_no_stronghold_contributes_nothing():
@@ -693,7 +696,7 @@ def test_a_sensei_modifies_only_its_own_seats_stronghold():
         resolved = _resolved(seat)
         resolved.pre_game.extend(pre_game)
         setup_seat(state, seat, resolved, rng=default_rng(1))
-    game = GameState.start(state, PlayerId.P1)
+    game = GameState.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     begin_game(game)
 
     assert effective_gold_production(game, theirs) == 5

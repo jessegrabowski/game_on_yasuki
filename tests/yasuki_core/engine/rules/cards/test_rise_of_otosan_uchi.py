@@ -145,7 +145,7 @@ def _panda_game(fate_cards: int = 2, *, dynasty: tuple[str, ...] = ()) -> Engine
             )
             for i in range(fate_cards)
         ]
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _hand(session, seat) -> list[str]:
@@ -293,7 +293,7 @@ def _against_the_darkness_duel(*, challenger_chi: int):
     ):
         state.zones[ZoneKey(card.owner, ZoneRole.HAND)].add(register(state, card))
     with probe_ability(CHALLENGE_PROBE, CHALLENGE_ABILITY):
-        session = EngineSession.start(state, P1)
+        session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
         session.act(P1, ActivateAbility("challenger"))
         session.submit(P1, DecisionResponse(("rival",)))
         session.submit(P2, DecisionResponse((focus_token("P2-plain"),)))
@@ -338,7 +338,7 @@ def test_a_duel_ended_early_leaves_nothing_held_for_its_end():
     ):
         state.zones[ZoneKey(card.owner, ZoneRole.HAND)].add(register(state, card))
     with probe_ability(CHALLENGE_PROBE, CHALLENGE_ABILITY):
-        session = EngineSession.start(state, P1)
+        session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
         session.act(P1, ActivateAbility("challenger"))
         session.submit(P1, DecisionResponse(("rival",)))
         session.submit(P2, DecisionResponse((focus_token("P2-a"),)))
@@ -463,7 +463,7 @@ def _blood_game(*, bodies=(("acolyte", 3, 2), ("novice", 2, 1)), gold_production
     attached(game, spell, "shugenja")
     if mishime:
         put_in_play(game, sensei(P1, printed_id="mishime_sensei", keywords=("Maho", "Shadowlands")))
-    return EngineSession.start(game.table, P1)
+    return EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _horror_of(session):
@@ -652,7 +652,7 @@ def _courts_game(*, clan: str | None = "Lion", envoy: bool = False, envoy_bowed:
     state.zones[ZoneKey(P1, ZoneRole.PROVINCE, 0)] = province
     if envoy:
         put_in_play(state, personality("envoy", force=0, chi=2, keywords=("Courtier",)))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)  # Action -> Battle
     end_phase(session)  # Battle -> Dynasty
     if envoy_bowed:
@@ -836,7 +836,7 @@ def test_the_courtier_joins_the_clan_his_patron_plays():
     courtier = _courtier_of(session)
     assert courtier.clan == "Lion"
     assert seat_alignments(session.game, P1) == {ruleset.LION}
-    assert card_alignments(courtier) == {ruleset.LION}
+    assert card_alignments(session.game, courtier) == {ruleset.LION}
 
 
 def test_an_unaligned_patron_has_no_alignment_to_give():
@@ -849,7 +849,7 @@ def test_an_unaligned_patron_has_no_alignment_to_give():
 
     courtier = _courtier_of(session)
     assert courtier.clan is None
-    assert card_alignments(courtier) == set()
+    assert card_alignments(session.game, courtier) == set()
 
 
 def test_the_courts_invest_replays_to_the_same_board():
@@ -898,7 +898,7 @@ def _culling_game():
         force=0,
         chi=2,
     )
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _servant_of(session):
@@ -1123,7 +1123,7 @@ def test_discarding_a_courage_card_from_hand_gives_a_target_card_minus_2f(courag
     put_in_play(state, personality("foe", owner=P2, force=4))
     discarded = attachment("brave", attachment_type=AttachmentType.FOLLOWER, keywords=courage)
     state.zones[ZoneKey(P1, ZoneRole.HAND)].add(register(state, discarded))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     resolve_effects(session.game, [Discard("brave", cause)])
 
@@ -1203,7 +1203,7 @@ def _no_dachi_engaged(*, guard_keywords: tuple[str, ...]) -> EngineSession:
     put_in_play(state, personality("guard", owner=P2, keywords=guard_keywords))
     attached(state, attachment("no-dachi", printed_id="jade_no_dachi"), "hero")
     state.decks[DeckKey(P1, Side.FATE)].cards = [register(state, fate_card("top", P1))]
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(P1, DeclareAttack())
     session.submit(P1, DecisionResponse(("hero@0",)))
@@ -1250,7 +1250,7 @@ def _watanabe_game():
     put_in_play(game, holding("shrine", gold_production=2))
     put_in_play(game, holding("dojo", gold_production=1))
     put_in_play(game, holding("theirs", owner=P2, gold_production=2))
-    return EngineSession.start(game.table, P1)
+    return EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _ancestor_of(session):
@@ -1286,7 +1286,7 @@ def test_kitsu_watanabe_is_withheld_with_no_holding_to_spend():
     put_in_play(
         game, personality("watanabe", printed_id="kitsu_watanabe_experienced", force=3, chi=3)
     )
-    session = EngineSession.start(game.table, P1)
+    session = EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert ActivateAbility("watanabe") not in session.legal_actions(P1)
 
@@ -1342,7 +1342,7 @@ def test_shidare_no_oni_creates_an_oni_with_its_battle_ability(mishime, honor):
     put_in_play(game, holding("gold", gold_production=4))
     if mishime:
         put_in_play(game, sensei(P1, printed_id="mishime_sensei"))
-    session = EngineSession.start(game.table, P1)
+    session = EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(P1, ActivateAbility("shidare", "open"))
     pay(session, P1)
@@ -1359,7 +1359,7 @@ def test_shidare_no_oni_grants_nothing_when_its_creation_is_negated():
     put_in_play(game, holding("shidare", printed_id="shidare_no_oni"))
     put_in_play(game, holding("gold", gold_production=4))
     negation = Negation("gold", END_OF_TURN, effect_kind=CreateToken)
-    session = EngineSession.start(game.table, P1)
+    session = EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     resolve_effects(session.game, [GrantNegation(negation)])
 
     session.act(P1, ActivateAbility("shidare", "open"))
@@ -1455,7 +1455,7 @@ def _man_the_walls_battle() -> EngineSession:
             ),
         )
     )
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(P1, DeclareAttack())
     session.submit(P1, DecisionResponse(("front@0",)))
@@ -1566,7 +1566,9 @@ def test_the_bonus_does_not_follow_the_targets_force_afterwards():
 
 def _miaka_game() -> GameState:
     """Iweko Miaka in play, her controller holding no Favor, so she is the only way to pay one."""
-    game = GameState.start(TableState.empty_two_seat(), P1, seed=0)
+    game = GameState.start(
+        TableState.empty_two_seat(), P1, seed=0, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     put_in_play(
         game, personality("miaka", printed_id="iweko_miaka_princess_of_rokugan_experienced")
     )
@@ -1655,7 +1657,7 @@ def _yuten_defending(*, probe: str = BOW_PROBE, yuten_defends: bool = True) -> E
     put_in_play(state, personality("raider", owner=P1, printed_id=probe, force=3))
     put_in_play(state, personality("guard", owner=P2, force=2))
     put_in_play(state, personality("yuten", owner=P2, printed_id="doji_yuten", force=4))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(P1, DeclareAttack())
     session.submit(P1, DecisionResponse(("raider@0",)))
@@ -1787,7 +1789,7 @@ def test_gakuya_enters_play_dishonorable_without_being_dishonored(reacting):
     province = ProvinceZone(owner=P1)
     province.add(gakuya)
     state.zones[ZoneKey(P1, ZoneRole.PROVINCE, 0)] = province
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     end_phase(session)
 
@@ -1843,7 +1845,7 @@ def _thoughts_game(*, rings: int = 0, deck=("a", "b", "c", "d")) -> EngineSessio
     state.decks[DeckKey(P1, Side.FATE)].cards = [
         register(state, fate_card(card_id, P1)) for card_id in reversed(deck)
     ]
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _thoughts_on(session: EngineSession, target: str) -> None:
@@ -1925,7 +1927,7 @@ def _void_game(*, in_play: bool, held: tuple[L5RCard, ...] = (), discards: int =
     pile = state.zones[ZoneKey(P1, ZoneRole.FATE_DISCARD)]
     for index in range(discards):
         pile.add(register(state, fate_card(f"gone{index}", P1)))
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_the_dark_void_enters_as_the_only_card_in_hand_and_costs_three_honor():
@@ -1985,7 +1987,7 @@ def _fudo_game(*, in_play: bool, mine: int = 0, theirs: int = 0, deck: int = 2):
         state.decks[DeckKey(seat, Side.FATE)].cards = [
             register(state, fate_card(f"{seat.name}-d{index}", seat)) for index in range(deck)
         ]
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_fudo_enters_while_the_opponent_holds_nothing_and_costs_one_honor():
@@ -2060,7 +2062,7 @@ def _ring_session_with_four_elements() -> EngineSession:
     put_in_play(state, register(state, stronghold(P1)))
     for element in (Element.AIR, Element.EARTH, Element.FIRE, Element.WATER):
         put_in_play(state, register(state, _ring_card(element.name, "generic_ring", element)))
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 @pytest.mark.parametrize(
@@ -2103,7 +2105,7 @@ def _dark_earth_battle(*, attacker_chi: int = 3, ring_owner: PlayerId = P2) -> E
             _ring_card("earth", "dark_ring_of_earth_experienced", Element.EARTH, owner=ring_owner),
         ),
     )
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(P1, DeclareAttack())
     session.submit(P1, DecisionResponse(("front@0",)))
@@ -2160,7 +2162,7 @@ def _dark_earth_in_hand(provinces: int) -> EngineSession:
     state.zones[ZoneKey(P1, ZoneRole.HAND)].add(
         register(state, _ring_card("earth", "dark_ring_of_earth_experienced", Element.EARTH))
     )
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_the_dark_earth_enters_among_six_provinces_and_costs_three_honor():
@@ -2191,7 +2193,7 @@ def test_only_a_counting_earth_ring_completes_an_enlightenment(printed_id, wins)
             register(state, _ring_card(element.name, "generic", element)),
         )
     put_in_play(state, register(state, _ring_card("earth", printed_id, Element.EARTH)))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     enforce_state_based_actions(session.game)
 
@@ -2217,7 +2219,7 @@ def _air_game(*, in_play: bool, bowed_each: int = 3, first: PlayerId = P1) -> En
         for index in range(bowed_each)
     ]
     put_in_play(state, personality("target", owner=P2))
-    session = EngineSession.start(state, first)
+    session = EngineSession.start(state, first, ruleset=ruleset.SHATTERED_EMPIRE)
     for card in bowed:  # after the start, which straightens the active seat's board
         session.game.table.cards_by_id[card.id].bow()
     return session
@@ -2283,7 +2285,7 @@ def _fire_in_hand(*, sacrificed_by: PlayerId) -> EngineSession:
     state.zones[ZoneKey(P1, ZoneRole.HAND)].add(
         register(state, _ring_card("fire", "dark_ring_of_fire_experienced", Element.FIRE))
     )
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     resolve_effects(
         session.game,
         [Destroy("first", sacrificed_by), Destroy("second", sacrificed_by)],
@@ -2323,7 +2325,7 @@ def _fire_defending() -> EngineSession:
             state, _ring_card("fire", "dark_ring_of_fire_experienced", Element.FIRE, owner=P2)
         ),
     )
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(P1, DeclareAttack())
     session.submit(P1, DecisionResponse(("raider@0",)))
@@ -2380,7 +2382,7 @@ def _water_after_a_battle(*, act_in: BattleSegment | None = None) -> EngineSessi
     state.zones[ZoneKey(P1, ZoneRole.HAND)].add(
         register(state, _ring_card("water", "dark_ring_of_water_experienced", Element.WATER))
     )
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(P1, DeclareAttack())
     session.submit(P1, DecisionResponse(("raider@0",)))
@@ -2436,7 +2438,7 @@ def test_the_dark_water_starts_negating_strategies_for_the_current_phase():
         state,
         register(state, _ring_card("water", "dark_ring_of_water_experienced", Element.WATER)),
     )
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(P1, ActivateAbility("water", "water"))
 
@@ -2450,7 +2452,10 @@ def test_the_dark_water_starts_negating_strategies_for_the_current_phase():
 
 
 def _heart_game(
-    *elements: Element, heart_in_play: bool = True, held: tuple[L5RCard, ...] = ()
+    *elements: Element,
+    heart_in_play: bool = True,
+    held: tuple[L5RCard, ...] = (),
+    arc: ruleset.Ruleset = ruleset.SHATTERED_EMPIRE,
 ) -> EngineSession:
     state = TableState.empty_two_seat()
     put_in_play(state, register(state, stronghold(P1)))
@@ -2462,7 +2467,7 @@ def _heart_game(
         put_in_play(state, register(state, _ring_card(element.name, "generic_ring", element)))
     for card in held:
         state.zones[ZoneKey(P1, ZoneRole.HAND)].add(register(state, card))
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=arc)
 
 
 def test_shinseis_heart_gives_itself_the_named_element_until_the_end_of_the_turn():
@@ -2488,10 +2493,9 @@ def test_shinseis_heart_counts_as_a_ring_for_actions_only_while_in_play(heart_in
     assert counts_as(session.game, heart, RingPrint, Asking.action(heart)) is heart_in_play
 
 
-def test_onyx_ring_of_the_void_counts_shinseis_heart_among_your_rings(monkeypatch):
-    monkeypatch.setattr(ruleset, "ACTIVE", ruleset.ONYX)
+def test_onyx_ring_of_the_void_counts_shinseis_heart_among_your_rings():
     void = _ring_card("void", "ring_of_the_void", Element.VOID)
-    session = _heart_game(Element.AIR, Element.EARTH, held=(void,))
+    session = _heart_game(Element.AIR, Element.EARTH, held=(void,), arc=ruleset.ONYX)
 
     assert PlayStrategy("void", "enter") not in session.legal_actions(P1)
 
@@ -2525,7 +2529,7 @@ def _higaru_game(*, rings: tuple[Element, ...] = (), ally_bowed: bool = False) -
     state.decks[DeckKey(P1, Side.FATE)].cards = [
         register(state, fate_card(card_id, P1)) for card_id in reversed(("a", "b", "c", "d"))
     ]
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _fate_deck_top_first(session: EngineSession) -> list[str]:
@@ -2648,7 +2652,7 @@ def _sato_game(*, discarded: tuple[L5RCard, ...] = (), in_play: tuple[L5RCard, .
     pile = state.zones[ZoneKey(P1, ZoneRole.FATE_DISCARD)]
     for card in discarded:
         pile.add(register(state, card))
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _sato_dynasty_phase(session) -> None:

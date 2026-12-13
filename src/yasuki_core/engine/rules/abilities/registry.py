@@ -173,13 +173,13 @@ GRANTED_INTERRUPTS: HandlerRegistry[InterruptFactory] = HandlerRegistry(
 granted_interrupt = GRANTED_INTERRUPTS.make_decorator()
 
 
-def ability_registrations(*, ruleset_name: str | None = None) -> dict[str, tuple[Ability, ...]]:
+def ability_registrations(*, ruleset_name: str) -> dict[str, tuple[Ability, ...]]:
     """Every printed id with the registered abilities in force for it under one ruleset.
 
     Parameters
     ----------
-    ruleset_name : str, optional
-        The name of the ruleset asked about. Default the active ruleset's.
+    ruleset_name : str
+        The name of the ruleset asked about.
     """
     in_force_by_id = {
         printed_id: tuple(held for held in registered if in_force(held, ruleset_name=ruleset_name))
@@ -338,9 +338,9 @@ def register_keyword_interrupt(value: Interrupt) -> None:
 
 
 def interrupts_for(game: GameState, card: L5RCard) -> tuple[Interrupt, ...]:
-    """Every Interrupt ``card`` offers right now: the one it prints, in force under the active
+    """Every Interrupt ``card`` offers right now: the one it prints, in force under the game's
     ruleset, then those a grant gives it, then those every keyword it carries confers."""
-    printed = printed_interrupt(card)
+    printed = printed_interrupt(game, card)
     granted = _granted(game, card, GRANTED_INTERRUPTS)
     conferred = _by_keyword(game, card, KEYWORD_INTERRUPTS)
     return (*(() if printed is None else (printed,)), *granted, *conferred)
@@ -353,7 +353,7 @@ def interrupt_for(game: GameState, card: L5RCard, key: str | None = None) -> Int
     gives it. Any other key is looked up among the keyword Interrupts whether or not the card still
     carries the keyword.
     """
-    printed = printed_interrupt(card)
+    printed = printed_interrupt(game, card)
     if printed is not None and printed.key == key:
         return printed
     granted = next(
@@ -368,16 +368,23 @@ def interrupt_for(game: GameState, card: L5RCard, key: str | None = None) -> Int
             held
             for registered in KEYWORD_INTERRUPTS.values()
             for held in registered
-            if held.key == key and in_force(held)
+            if held.key == key and in_force(held, ruleset_name=game.ruleset.name)
         ),
         None,
     )
 
 
-def printed_interrupt(card: L5RCard) -> Interrupt | None:
-    """The Interrupt registered for ``card``'s printed id and in force under the active ruleset,
+def printed_interrupt(game: GameState, card: L5RCard) -> Interrupt | None:
+    """The Interrupt registered for ``card``'s printed id and in force under the game's ruleset,
     without what grants or keywords add: what a grant copying a card's own Interrupt reads."""
-    return next((held for held in _INTERRUPTS.get(card.printed_id, ()) if in_force(held)), None)
+    return next(
+        (
+            held
+            for held in _INTERRUPTS.get(card.printed_id, ())
+            if in_force(held, ruleset_name=game.ruleset.name)
+        ),
+        None,
+    )
 
 
 def invest_amounts(game: GameState, card: L5RCard) -> tuple[int, ...] | None:
@@ -412,12 +419,12 @@ def fixed_invest_amount(game: GameState, card: L5RCard) -> int | None:
 
 def abilities_for(game: GameState, card: L5RCard) -> tuple[Ability, ...]:
     """Every activated ability ``card`` has right now: the ones registered for its printed id and
-    in force under the active ruleset, in registration order, then the ones recorded grants give
+    in force under the game's ruleset, in registration order, then the ones recorded grants give
     it or every card of its owner's, in the order they were granted, then the ones its keywords
     confer, then the ones the rulebook confers on every card where it sits. A conferred ability
     yields to a granted one under the same key, which is how a card changes a rulebook ability for
     a while."""
-    printed = printed_abilities(card)
+    printed = printed_abilities(game, card)
     granted = _granted(game, card, GRANTED_ABILITIES)
     shadowed = {held.key for held in granted}
     conferred = tuple(held for held in _conferred(game, card) if held.key not in shadowed)
@@ -484,11 +491,15 @@ def _only(challenged: str) -> Callable[[GameState, L5RCard], list[str]]:
     return targets
 
 
-def printed_abilities(card: L5RCard) -> tuple[Ability, ...]:
-    """The abilities registered for ``card``'s printed id and in force under the active ruleset,
+def printed_abilities(game: GameState, card: L5RCard) -> tuple[Ability, ...]:
+    """The abilities registered for ``card``'s printed id and in force under the game's ruleset,
     without what grants, keywords or the rulebook add: what a grant copying a card's own ability
     reads, since reading every ability from inside a grant would read the grant again."""
-    return tuple(held for held in _ABILITIES.get(card.printed_id, ()) if in_force(held))
+    return tuple(
+        held
+        for held in _ABILITIES.get(card.printed_id, ())
+        if in_force(held, ruleset_name=game.ruleset.name)
+    )
 
 
 def _granted[T](
@@ -535,7 +546,7 @@ def _by_keyword[T: Ability | Interrupt](
         for keyword, conferred in registry.items()
         if keyword in carried
         for held in conferred
-        if in_force(held)
+        if in_force(held, ruleset_name=game.ruleset.name)
     )
 
 
@@ -543,7 +554,11 @@ def _by_location(game: GameState, card: L5RCard) -> tuple[Ability, ...]:
     location = location_holding(game.table, card)
     if location is None:
         return ()
-    return tuple(held for held in LOCATION_ABILITIES.get(location, ()) if in_force(held))
+    return tuple(
+        held
+        for held in LOCATION_ABILITIES.get(location, ())
+        if in_force(held, ruleset_name=game.ruleset.name)
+    )
 
 
 def use_tags(game: GameState, card: L5RCard, ability: Ability) -> tuple[str, ...]:

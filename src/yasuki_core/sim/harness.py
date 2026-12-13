@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import numpy as np
 
+from yasuki_core.ruleset import Ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.bots.agents import Agent
 from yasuki_core.bots.policies import Policy
@@ -39,6 +40,7 @@ def run_games(
     *,
     games: int,
     turn_limit: int,
+    ruleset: Ruleset,
     seed: int = 0,
     metrics: dict[str, Metric] | None = None,
     end_of_turn: dict[str, Metric] | None = None,
@@ -69,6 +71,8 @@ def run_games(
         How many games to play.
     turn_limit : int
         The last turn of each game.
+    ruleset : :class:`~yasuki_core.ruleset.Ruleset`
+        The rules every game is played under.
     seed : int, optional
         The run's root seed, from which every stream is spawned. Default 0.
     metrics : dict mapping str to callable, optional
@@ -90,7 +94,9 @@ def run_games(
         table, first_player = build_state_from_deck(
             deck_path, rng=np.random.default_rng(streams["deal"])
         )
-        session = EngineSession.start(table, first_player, seed=_engine_seed(streams["engine"]))
+        session = EngineSession.start(
+            table, first_player, ruleset=ruleset, seed=_engine_seed(streams["engine"])
+        )
         recorder = TurnRecorder(
             metrics or {},
             end_of_turn=end_of_turn or {},

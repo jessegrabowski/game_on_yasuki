@@ -28,7 +28,7 @@ from yasuki_core.game_pieces.prints import RulebookPrint
 LOBBY = "lobby"
 
 # The prints each seat's Lobby proxy presents, one per arc family, since the arcs word the ability
-# differently. ``rulebook/proxies.py`` deals whichever the active ruleset names.
+# differently. ``rulebook/proxies.py`` deals whichever the game's ruleset names.
 ONYX_LOBBY_PROXY = RulebookPrint(
     name="Lobby", side=Side.FATE, printed_id=ONYX_LOBBY_PROXY_ID, card_type="Other"
 )

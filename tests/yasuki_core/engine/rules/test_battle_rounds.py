@@ -2,6 +2,7 @@ from dataclasses import replace
 
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.vocabulary.actions import (
@@ -62,7 +63,7 @@ def _at_the_battlefield_choice(*, provinces: int = 1) -> EngineSession:
         province_card(state, f"def-prov{index}", seat=DEFENDER, index=index)
     put_in_play(state, personality("hero", owner=ATTACKER, force=3))
     put_in_play(state, personality("guard", owner=DEFENDER, force=1))
-    session = EngineSession.start(state, ATTACKER)
+    session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(ATTACKER, DeclareAttack())
     session.submit(ATTACKER, DecisionResponse(("hero@0",)))
@@ -215,7 +216,7 @@ def _in_a_battle_one_side(*, present: PlayerId) -> EngineSession:
     province_card(state, "def-prov0", seat=DEFENDER, index=0)
     put_in_play(state, personality("hero", owner=ATTACKER, force=3))
     put_in_play(state, personality("guard", owner=DEFENDER, force=1))
-    session = EngineSession.start(state, ATTACKER)
+    session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(ATTACKER, DeclareAttack())
     session.submit(ATTACKER, DecisionResponse(("hero@0",)))
@@ -299,7 +300,7 @@ def _probe_in_a_battle(printed_id: str, *, at_home: bool) -> EngineSession:
     put_in_play(state, personality("probe", owner=ATTACKER, printed_id=printed_id, force=1))
     put_in_play(state, personality("mark-front", owner=DEFENDER, force=1))
     put_in_play(state, personality("mark-home", owner=DEFENDER, force=1))
-    session = EngineSession.start(state, ATTACKER)
+    session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(ATTACKER, DeclareAttack())
     attacking = ("hero@0",) if at_home else ("hero@0", "probe@0")
@@ -466,7 +467,7 @@ def _probe_at_another_battlefield(printed_id: str) -> EngineSession:
     put_in_play(state, personality("hero", owner=ATTACKER, force=3))
     put_in_play(state, personality("probe", owner=ATTACKER, printed_id=printed_id, force=1))
     put_in_play(state, personality("mark-front", owner=DEFENDER, force=1))
-    session = EngineSession.start(state, ATTACKER)
+    session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(ATTACKER, DeclareAttack())
     session.submit(ATTACKER, DecisionResponse(("hero@0", "probe@1")))
@@ -596,7 +597,7 @@ def test_a_trigger_that_pauses_on_assignment_is_answered_before_the_defender_ass
         province_card(state, "def-prov0", seat=DEFENDER, index=0)
         put_in_play(state, personality("hero", owner=ATTACKER, printed_id="assignment_probe"))
         put_in_play(state, personality("guard", owner=DEFENDER))
-        session = EngineSession.start(state, ATTACKER)
+        session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
         end_phase(session)
         session.act(ATTACKER, DeclareAttack())
 

@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.abilities.costs import bow_cost
 from yasuki_core.engine.rules.effects import Bow
@@ -90,7 +91,7 @@ def _gorou_game(*, ambassador=True):
             ),
             "gorou",
         )
-    return EngineSession.start(game.table, P1)
+    return EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_paying_a_bow_cost_offers_the_waiver_first():
@@ -192,7 +193,7 @@ def _rout_battle() -> EngineSession:
             ),
         )
     )
-    session = EngineSession.start(state, ATTACKER)
+    session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(ATTACKER, DeclareAttack())
     session.submit(ATTACKER, DecisionResponse(("raider@0",)))

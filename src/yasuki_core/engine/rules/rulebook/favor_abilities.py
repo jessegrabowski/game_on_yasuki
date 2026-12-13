@@ -65,7 +65,7 @@ _SEND_HOME_BOWED_RESOLVER = "favor_send_home_bowed"
 _RESTORE_HONOR_RESOLVER = "favor_restore_honor"
 
 # The print each seat's Favor ability proxy presents, one per arc family. ``rulebook/proxies.py``
-# deals whichever the active ruleset names.
+# deals whichever the game's ruleset names.
 ONYX_FAVOR_PROXY = RulebookPrint(
     name="Imperial Favor", side=Side.FATE, printed_id=ONYX_FAVOR_PROXY_ID, card_type="Other"
 )

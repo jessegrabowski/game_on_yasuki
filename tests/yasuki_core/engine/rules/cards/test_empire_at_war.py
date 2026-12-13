@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility
 from yasuki_core.engine.session import EngineSession
@@ -27,7 +28,7 @@ def _tome_game(*, production: int = 3, fate_deck: int = 1) -> EngineSession:
     state.decks[DeckKey(P1, Side.FATE)].cards = [
         register(state, fate_card(f"P1-fd{index}", P1)) for index in range(fate_deck)
     ]
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _hand(session: EngineSession) -> list[str]:

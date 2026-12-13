@@ -33,7 +33,7 @@ def _dynasty_phase(clan: str) -> EngineSession:
     state = TableState.empty_two_seat()
     put_in_play(state, stronghold(P1, clan=clan, gold_production=5))
     province_card(state, "school", printed_id=RESTRICTED, gold_cost=2)
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)  # Action -> Battle
     end_phase(session)  # Battle -> Dynasty
     return session

@@ -695,7 +695,7 @@ def _doji_yasuko_soul_of_doji_takeji_recruit_discount(
 ) -> int:
     """Enters play for 2 less while the seat controls a Crane Clan Duelist or Courtier."""
     for personality in owned_personalities(game, seat):
-        if ruleset.CRANE not in card_alignments(personality):
+        if ruleset.CRANE not in card_alignments(game, personality):
             continue
         if any(word in effective_keywords(game, personality) for word in YASUKO_COMPANIONS):
             return YASUKO_DISCOUNT
@@ -1498,14 +1498,14 @@ def _the_enlightened_path_of_the_dragon_rings(game: GameState, source: L5RCard) 
 
 
 def _the_enlightened_path_of_the_dragon_printed(
-    ring: L5RCard, taken_as: ActionTiming
+    game: GameState, ring: L5RCard, taken_as: ActionTiming
 ) -> Ability | None:
     """The ability ``ring`` prints in play under ``taken_as``, leaving out its cast from hand. None
     for the Interrupt, which no Ring's ability is taken as."""
     return next(
         (
             ability
-            for ability in printed_abilities(ring)
+            for ability in printed_abilities(game, ring)
             if CardLocation.BATTLEFIELD in ability.located_at and taken_as in ability.timings
         ),
         None,
@@ -1548,7 +1548,7 @@ def _the_enlightened_path_of_the_dragon_targets(game: GameState, source: L5RCard
     return [
         ring.id
         for ring in _the_enlightened_path_of_the_dragon_rings(game, source)
-        if _the_enlightened_path_of_the_dragon_printed(ring, taken_as) is not None
+        if _the_enlightened_path_of_the_dragon_printed(game, ring, taken_as) is not None
     ]
 
 
@@ -1578,7 +1578,7 @@ def _the_enlightened_path_of_the_dragon_granted_ability(
     ring_id, taken_as = context
     if card.id != ring_id:
         return None
-    printed = _the_enlightened_path_of_the_dragon_printed(card, ActionTiming[taken_as])
+    printed = _the_enlightened_path_of_the_dragon_printed(game, card, ActionTiming[taken_as])
     if printed is None:
         return None
     copied = _the_enlightened_path_of_the_dragon_copied(printed)
@@ -1604,7 +1604,7 @@ def _the_enlightened_path_of_the_dragon_granted_interrupt(
     ring_id, taken_as = context
     if card.id != ring_id or taken_as != ActionTiming.INTERRUPT.name:
         return None
-    printed = printed_interrupt(card)
+    printed = printed_interrupt(game, card)
     return None if printed is None else _the_enlightened_path_of_the_dragon_copied(printed)
 
 
@@ -1622,7 +1622,7 @@ def _the_enlightened_path_of_the_dragon_interrupt_targets(
     return tuple(
         ring.id
         for ring in _the_enlightened_path_of_the_dragon_rings(game, source)
-        if (printed := printed_interrupt(ring)) is not None
+        if (printed := printed_interrupt(game, ring)) is not None
         and answered_by(game, ring, _the_enlightened_path_of_the_dragon_copied(printed), (effect,))
     )
 

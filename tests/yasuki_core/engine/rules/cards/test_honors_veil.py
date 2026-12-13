@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility
@@ -58,7 +59,7 @@ def _recruit_the_bazaar(*, printed_keywords: tuple[str, ...]) -> EngineSession:
     province = ProvinceZone(owner=P1)
     province.add(bazaar)
     state.zones[ZoneKey(P1, ZoneRole.PROVINCE, 0)] = province
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)  # Action -> Battle
     end_phase(session)  # Battle -> Dynasty
     session.act(P1, ActivateAbility("bazaar", RECRUIT))

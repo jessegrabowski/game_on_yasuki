@@ -1,7 +1,7 @@
 import pytest
 
 from yasuki_core.engine.rules.vocabulary.segments import BattleSegment, Segment
-from yasuki_core import DATABASE_DIR
+from yasuki_core import DATABASE_DIR, ruleset
 from yasuki_core.engine.rules.duel.focusing import TWENTY_FESTIVALS_FOCUSING
 from yasuki_core.ruleset import IMPERIAL, ONYX, Ruleset, SHATTERED_EMPIRE, normalize_clan
 from yasuki_core.yaml_io import read_yaml
@@ -23,21 +23,20 @@ def test_alignment_is_none_for_a_non_alignment_clan():
     assert SHATTERED_EMPIRE.alignment("Unaligned") is None
 
 
-def test_the_live_ruleset_names_every_segment_it_walks():
-    """The sequence and the names are separate fields on one arc, so they can disagree. An arc that
-    walks a segment it cannot name reaches the prompt box and raises there instead."""
-    live = SHATTERED_EMPIRE
+def test_shattered_empire_names_every_segment_it_walks():
+    # The sequence and the names are separate fields on one arc, so they can disagree. An arc that
+    # walks a segment it cannot name reaches the prompt box and raises there instead.
+    arc = SHATTERED_EMPIRE
 
-    assert set(live.attack_segments) == set(live.segment_names)
-    assert all(live.segment_name(segment) for segment in live.attack_segments)
-    assert set(live.battle_segments) == set(live.battle_segment_names)
-    assert all(live.battle_segment_name(segment) for segment in live.battle_segments)
+    assert set(arc.attack_segments) == set(arc.segment_names)
+    assert all(arc.segment_name(segment) for segment in arc.attack_segments)
+    assert set(arc.battle_segments) == set(arc.battle_segment_names)
+    assert all(arc.battle_segment_name(segment) for segment in arc.battle_segments)
 
 
-def test_the_live_ruleset_walks_the_crs_whole_battle_sequence():
-    """The CR's Battle Sequence has four entries and only the first two are Action Rounds, so the
-    sequence cannot be read off what opens a round. A player shown the battle's shape has to be
-    shown the two it passes through without being asked anything."""
+def test_shattered_empire_walks_the_crs_whole_battle_sequence():
+    # The CR's Battle Sequence has four entries and only the first two are Action Rounds, so the
+    # sequence cannot be read off what opens a round.
     assert SHATTERED_EMPIRE.battle_segments == (
         BattleSegment.ENGAGE,
         BattleSegment.COMBAT,
@@ -46,7 +45,7 @@ def test_the_live_ruleset_walks_the_crs_whole_battle_sequence():
     )
 
 
-def test_the_live_ruleset_focuses_by_the_crs_own_procedure():
+def test_shattered_empire_focuses_by_the_crs_own_procedure():
     assert SHATTERED_EMPIRE.focus_procedure is TWENTY_FESTIVALS_FOCUSING
     assert ONYX.focus_procedure is TWENTY_FESTIVALS_FOCUSING
     assert SHATTERED_EMPIRE.focus_procedure.focus_limit == 4
@@ -89,3 +88,9 @@ def test_every_ruleset_governs_arcs_the_set_info_names():
     named = {arc["name"] for arc in read_yaml(DATABASE_DIR / "set_info.yaml")["arcs"]}
 
     assert {*SHATTERED_EMPIRE.arcs, *IMPERIAL.arcs} <= named
+
+
+def test_every_ruleset_is_found_by_its_name():
+    defined = [held for held in vars(ruleset).values() if isinstance(held, Ruleset)]
+
+    assert [ruleset.named(arc.name) for arc in defined] == defined

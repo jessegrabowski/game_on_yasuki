@@ -1,6 +1,5 @@
 from collections.abc import Iterator
 
-from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.abilities.costs import gold_charged, payable
 from yasuki_core.engine.rules.abilities.model import Ability, CardLocation, TargetGroup
@@ -75,9 +74,6 @@ from yasuki_core.game_pieces.prints import (
     PersonalityPrint,
     WindPrint,
 )
-
-
-# The active ruleset: legal Clan Alignments and the off-clan surcharge.
 
 
 def timings_of(game: GameState, action: Action) -> frozenset[ActionTiming]:
@@ -363,9 +359,9 @@ def recruit_cost(game: GameState, card: L5RCard, *, raised_by: int = 0, lowered_
     """
     cost = effective_gold_cost(game, card) + raised_by - lowered_by
     seat_aligns = seat_alignments(game, card.owner)
-    card_aligns = card_alignments(card)
+    card_aligns = card_alignments(game, card)
     if seat_aligns and card_aligns and seat_aligns.isdisjoint(card_aligns):
-        cost += ruleset.ACTIVE.off_clan_surcharge
+        cost += game.ruleset.off_clan_surcharge
     cost -= effective_recruit_discount(game, card)
     return max(0, cost)
 
@@ -538,7 +534,7 @@ def _usable(
             # Abilities 0.3), where the arc says so. A card played from hand is spent, so nothing
             # rations it.
             if (
-                ruleset.ACTIVE.abilities_once_per_turn
+                game.ruleset.abilities_once_per_turn
                 and reached is Reach.ACTIVATED
                 and not ability.repeatable
                 and all(used_this_turn(game, card, tag) for tag in use_tags(game, card, ability))

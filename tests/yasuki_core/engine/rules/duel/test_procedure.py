@@ -58,6 +58,7 @@ def _duel_game(
     hand: dict[PlayerId, int] | None = None,
     deck: dict[PlayerId, int] | None = None,
     probe: str = DUEL_PROBE,
+    arc: ruleset.Ruleset = ruleset.SHATTERED_EMPIRE,
 ):
     """P1's challenger and P2's rival in play, each seat holding ``hand`` Fate cards and with
     ``deck`` in its Fate deck. Both default to one each, so either source is available."""
@@ -74,7 +75,7 @@ def _duel_game(
         state.decks[DeckKey(seat, Side.FATE)].cards = [
             register(state, fate_card(f"{seat.name}-d{i}", seat)) for i in range(deck.get(seat, 0))
         ]
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=arc)
 
 
 def _challenge(session: EngineSession) -> None:
@@ -190,7 +191,7 @@ def test_a_seat_may_focus_four_times_and_then_only_strike():
         session = _duel_game(hand={}, deck={P1: 6, P2: 6})
         _challenge(session)
 
-        for _ in range(ruleset.ACTIVE.focus_procedure.focus_limit):
+        for _ in range(ruleset.SHATTERED_EMPIRE.focus_procedure.focus_limit):
             for seat in (P2, P1):
                 assert session.game.pending.seat is seat
                 session.submit(seat, DecisionResponse((DECK_TOP,)))
@@ -206,7 +207,7 @@ def test_the_focus_limit_is_counted_per_seat():
     # The alternating loop can only drive both seats to the cap together, so what the cap is counted
     # against is read off the sources each seat is offered at the same moment.
     with probe_ability(DUEL_PROBE, DUEL_ABILITY):
-        limit = ruleset.ACTIVE.focus_procedure.focus_limit
+        limit = ruleset.SHATTERED_EMPIRE.focus_procedure.focus_limit
         session = _duel_game(hand={}, deck={P1: 6, P2: 6})
         _challenge(session)
 
@@ -217,22 +218,16 @@ def test_the_focus_limit_is_counted_per_seat():
         duel = session.game.duel
 
         assert (duel.focuses(P2), duel.focuses(P1)) == (limit, limit - 1)
-        sources = ruleset.ACTIVE.focus_procedure.sources
+        sources = ruleset.SHATTERED_EMPIRE.focus_procedure.sources
         assert sources(session.game, duel, P2) == ()
         assert DECK_TOP in sources(session.game, duel, P1)
 
 
-def test_the_focus_limit_comes_from_the_focus_procedure(monkeypatch):
-    monkeypatch.setattr(
-        ruleset,
-        "ACTIVE",
-        replace(
-            ruleset.ACTIVE,
-            focus_procedure=replace(ruleset.ACTIVE.focus_procedure, focus_limit=1),
-        ),
-    )
+def test_the_focus_limit_comes_from_the_focus_procedure():
+    shipped = ruleset.SHATTERED_EMPIRE
+    arc = replace(shipped, focus_procedure=replace(shipped.focus_procedure, focus_limit=1))
     with probe_ability(DUEL_PROBE, DUEL_ABILITY):
-        session = _duel_game(hand={}, deck={P1: 6, P2: 6})
+        session = _duel_game(hand={}, deck={P1: 6, P2: 6}, arc=arc)
         _challenge(session)
 
         session.submit(P2, DecisionResponse((DECK_TOP,)))
@@ -244,17 +239,11 @@ def test_the_focus_limit_comes_from_the_focus_procedure(monkeypatch):
         assert session.game.duel.step is DuelStep.ENDED
 
 
-def test_an_arc_with_no_focus_limit_is_capped_only_by_what_a_seat_holds(monkeypatch):
-    monkeypatch.setattr(
-        ruleset,
-        "ACTIVE",
-        replace(
-            ruleset.ACTIVE,
-            focus_procedure=replace(ruleset.ACTIVE.focus_procedure, focus_limit=None),
-        ),
-    )
+def test_an_arc_with_no_focus_limit_is_capped_only_by_what_a_seat_holds():
+    shipped = ruleset.SHATTERED_EMPIRE
+    arc = replace(shipped, focus_procedure=replace(shipped.focus_procedure, focus_limit=None))
     with probe_ability(DUEL_PROBE, DUEL_ABILITY):
-        session = _duel_game(hand={}, deck={P1: 6, P2: 6})
+        session = _duel_game(hand={}, deck={P1: 6, P2: 6}, arc=arc)
         _challenge(session)
 
         for _ in range(5):

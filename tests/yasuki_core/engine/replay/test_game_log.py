@@ -3,6 +3,7 @@ import typing
 
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.rulebook.recruit import (
     RECRUIT,
     RECRUIT_AND_PROCLAIM,
@@ -60,7 +61,11 @@ def _played_game_and_log() -> tuple:
 
     Four passes rather than three: the Action phase gives P2 an Open window it has to decline.
     """
-    log = GameLog(initial=InitialRecord.from_state(dealt_table()), first_player=PlayerId.P1)
+    log = GameLog(
+        initial=InitialRecord.from_state(dealt_table()),
+        first_player=PlayerId.P1,
+        ruleset=ruleset.SHATTERED_EMPIRE,
+    )
     game = build_game(log)
     act_and_log(game, log, Pass())  # P1 declines the Action phase
     act_and_log(game, log, Pass())  # P2 declines its Open window: Action -> Battle
@@ -128,7 +133,11 @@ def test_recruit_action_and_its_payment_replay_and_round_trip():
         ),
     )
 
-    log = GameLog(initial=InitialRecord.from_state(state), first_player=PlayerId.P1)
+    log = GameLog(
+        initial=InitialRecord.from_state(state),
+        first_player=PlayerId.P1,
+        ruleset=ruleset.SHATTERED_EMPIRE,
+    )
     game = build_game(log)
     act_and_log(game, log, Pass())  # P1 declines the Action phase
     act_and_log(game, log, Pass())  # P2 declines its Open window: Action -> Battle
@@ -183,7 +192,11 @@ def test_proclaimed_recruit_replays_and_round_trips():
         ),
     )
 
-    log = GameLog(initial=InitialRecord.from_state(state), first_player=PlayerId.P1)
+    log = GameLog(
+        initial=InitialRecord.from_state(state),
+        first_player=PlayerId.P1,
+        ruleset=ruleset.SHATTERED_EMPIRE,
+    )
     game = build_game(log)
     act_and_log(game, log, Pass())  # P1 declines the Action phase
     act_and_log(game, log, Pass())  # P2 declines its Open window: Action -> Battle
@@ -240,7 +253,11 @@ def test_a_grant_taken_in_a_production_window_round_trips_through_the_codec():
         ),
     )
 
-    log = GameLog(initial=InitialRecord.from_state(state), first_player=PlayerId.P1)
+    log = GameLog(
+        initial=InitialRecord.from_state(state),
+        first_player=PlayerId.P1,
+        ruleset=ruleset.SHATTERED_EMPIRE,
+    )
     game = build_game(log)
     act_and_log(game, log, Pass())  # P1 declines the Action phase
     act_and_log(game, log, Pass())  # P2 declines its Open window: Action -> Battle
@@ -315,7 +332,11 @@ def test_triggered_choice_replays_and_round_trips():
         ),
     )
 
-    log = GameLog(initial=InitialRecord.from_state(state), first_player=PlayerId.P1)
+    log = GameLog(
+        initial=InitialRecord.from_state(state),
+        first_player=PlayerId.P1,
+        ruleset=ruleset.SHATTERED_EMPIRE,
+    )
     game = build_game(log)
     act_and_log(game, log, Pass())  # P1 declines the Action phase
     act_and_log(game, log, Pass())  # P2 declines its Open window: Action -> Battle
@@ -357,7 +378,11 @@ def test_cancelled_recruit_payment_replays_and_round_trips():
         ),
     )
 
-    log = GameLog(initial=InitialRecord.from_state(state), first_player=PlayerId.P1)
+    log = GameLog(
+        initial=InitialRecord.from_state(state),
+        first_player=PlayerId.P1,
+        ruleset=ruleset.SHATTERED_EMPIRE,
+    )
     game = build_game(log)
     act_and_log(game, log, Pass())  # P1 declines the Action phase
     act_and_log(game, log, Pass())  # P2 declines its Open window: Action -> Battle
@@ -380,7 +405,11 @@ def test_serialization_round_trips_then_replays():
 
 
 def test_submit_and_log_does_not_record_a_rejected_answer():
-    log = GameLog(initial=InitialRecord.from_state(dealt_table()), first_player=PlayerId.P1)
+    log = GameLog(
+        initial=InitialRecord.from_state(dealt_table()),
+        first_player=PlayerId.P1,
+        ruleset=ruleset.SHATTERED_EMPIRE,
+    )
     game = build_game(log)
     while not game.awaiting_decision:  # pass out the turn, into the end-of-turn discard
         act_and_log(game, log, Pass())
@@ -397,6 +426,7 @@ def test_replay_rejects_a_desynced_tape():
     log = GameLog(
         initial=InitialRecord.from_state(dealt_table()),
         first_player=PlayerId.P1,
+        ruleset=ruleset.SHATTERED_EMPIRE,
         entries=[Act(PlayerId.P2, Pass())],  # P1 starts, so an opening P2 act is impossible
     )
     with pytest.raises(ValueError, match="out of step"):
@@ -436,9 +466,26 @@ def test_every_action_kind_is_round_tripped():
 def test_every_action_survives_a_json_round_trip(action):
     # The log is the save format and the replay tape, so an action the codec cannot carry is an
     # action that cannot be saved or replayed.
-    log = GameLog(initial=InitialRecord.from_state(dealt_table()), first_player=PlayerId.P1)
+    log = GameLog(
+        initial=InitialRecord.from_state(dealt_table()),
+        first_player=PlayerId.P1,
+        ruleset=ruleset.SHATTERED_EMPIRE,
+    )
     log.entries.append(Act(PlayerId.P1, action))
 
     restored = game_log_from_dict(json.loads(json.dumps(game_log_to_dict(log))))
 
     assert restored.entries[0].action == action
+
+
+def test_a_log_round_trips_the_ruleset_its_game_is_played_under():
+    log = GameLog(
+        initial=InitialRecord.from_state(dealt_table()),
+        first_player=PlayerId.P1,
+        ruleset=ruleset.IMPERIAL,
+    )
+
+    restored = game_log_from_dict(json.loads(json.dumps(game_log_to_dict(log))))
+
+    assert restored.ruleset is ruleset.IMPERIAL
+    assert build_game(restored).ruleset is ruleset.IMPERIAL

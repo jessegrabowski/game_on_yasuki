@@ -170,7 +170,7 @@ def _hida_o_win_experienced_effects(
     """ "Melee 3, with +1 strength if the target is a non-Spider Clan Shadowlands card", read off
     the target as the ability resolves."""
     tainted = has_keyword(game, target, keywords.SHADOWLANDS)
-    strength = O_WIN_MELEE + int(tainted and ruleset.SPIDER not in card_alignments(target))
+    strength = O_WIN_MELEE + int(tainted and ruleset.SPIDER not in card_alignments(game, target))
     return [MeleeAttack(strength, target.id, source.owner)]
 
 

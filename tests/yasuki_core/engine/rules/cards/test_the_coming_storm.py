@@ -90,7 +90,7 @@ def _memorial_game() -> EngineSession:
     province = ProvinceZone(owner=P1)
     province.add(memorial)
     state.zones[FIRST] = province
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)  # Action -> Battle
     end_phase(session)  # Battle -> Dynasty
     return session
@@ -129,7 +129,7 @@ def _natsuyo_game(*, holds_favor: bool = True) -> GameState:
     put_in_play(
         state, register(state, personality("natsuyo", printed_id="doji_natsuyo", gold_cost=5))
     )
-    game = GameState.start(state, P1, seed=0)
+    game = GameState.start(state, P1, seed=0, ruleset=ruleset.SHATTERED_EMPIRE)
     if holds_favor:
         TakeFavor(P1).perform(game)
     return game
@@ -227,7 +227,7 @@ def _relentless_duel(*, in_battle: bool):
                 put_in_play(state, card)
             for card in held:
                 state.zones[ZoneKey(card.owner, ZoneRole.HAND)].add(register(state, card))
-            session = EngineSession.start(state, P1)
+            session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
         session.act(P1, ActivateAbility("challenger"))
         session.submit(P1, DecisionResponse(("rival",)))
         session.submit(P2, DecisionResponse((focus_token("P2-a"),)))
@@ -314,6 +314,6 @@ def test_relentless_is_not_offered_outside_a_battle():
     put_in_play(state, personality("mine", owner=P1))
     card = focus_card("relentless_card", P1, 2, printed_id="relentless")
     state.zones[ZoneKey(P1, ZoneRole.HAND)].add(register(state, card))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert PlayStrategy("relentless_card") not in session.legal_actions(P1)

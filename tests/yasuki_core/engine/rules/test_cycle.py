@@ -57,9 +57,9 @@ def _table(*, provinces: int = 3, deck: int = 3, second_seat_provinces: int = 0)
     return state
 
 
-def _session(**kwargs) -> EngineSession:
+def _session(*, arc: ruleset.Ruleset = ruleset.SHATTERED_EMPIRE, **kwargs) -> EngineSession:
     """A session parked at the start of P1's first turn, in the Action phase where Cycle lives."""
-    return EngineSession.start(_table(**kwargs), P1, seed=7)
+    return EngineSession.start(_table(**kwargs), P1, seed=7, ruleset=arc)
 
 
 def _cycle(session: EngineSession, seat: PlayerId = P1) -> ActivateAbility:
@@ -234,9 +234,8 @@ def test_each_seat_is_dealt_its_own_cycle_proxy():
     assert [proxy.owner for proxy in proxies] == [P1, P2]
 
 
-def test_an_arc_without_cycle_deals_no_cycle_proxy(monkeypatch):
-    monkeypatch.setattr(ruleset, "ACTIVE", ruleset.IMPERIAL)
-    session = _session()
+def test_an_arc_without_cycle_deals_no_cycle_proxy():
+    session = _session(arc=ruleset.IMPERIAL)
 
     assert rulebook_proxy(session.game, P1, CYCLE_PROXY_ID) is None
 

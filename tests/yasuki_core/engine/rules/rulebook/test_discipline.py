@@ -1,5 +1,6 @@
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.abilities.costs import no_cost
 from yasuki_core.engine.rules.abilities.model import Ability, CardLocation
@@ -105,7 +106,7 @@ def _pile_game(printed_id: str = PRINTED, *, beside: tuple[str, ...] = ()) -> En
         ActionPrint, id="strategy", name="strategy", printed_id=printed_id, side=Side.FATE, owner=P1
     )
     state.zones[ZoneKey(P1, ZoneRole.FATE_DISCARD)].add(register(state, strategy))
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _fate_pile(session: EngineSession, role: ZoneRole) -> list[str]:

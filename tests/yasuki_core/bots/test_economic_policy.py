@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT, RECRUIT_WITH_INVEST, is_recruit
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility, Action, Pass
@@ -30,7 +31,7 @@ def _dynasty_phase(production: int = 6) -> EngineSession:
     """A session parked in the Dynasty phase, where recruits are on offer."""
     table = dealt_table()
     put_in_play(table, holding("purse", owner=P1, gold_production=production))
-    session = EngineSession.start(table, P1, seed=1)
+    session = EngineSession.start(table, P1, seed=1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     end_phase(session)
     return session
@@ -104,7 +105,7 @@ def test_the_id_breaks_a_tie_rather_than_zone_order():
 def _buyable_game() -> EngineSession:
     table = dealt_table()
     put_in_play(table, holding("purse", owner=P1, gold_production=4))
-    session = EngineSession.start(table, P1, seed=1)
+    session = EngineSession.start(table, P1, seed=1, ruleset=ruleset.SHATTERED_EMPIRE)
     # Stocked so a bought province refills face-down. Left empty, it reads as an exhausted deck
     # instead and provinces_cleared counts nothing.
     session.game.table.decks[DeckKey(P1, Side.DYNASTY)].cards = [

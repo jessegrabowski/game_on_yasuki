@@ -1,6 +1,5 @@
 from dataclasses import dataclass
 
-from yasuki_core import ruleset
 from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId, Rulebook
 from yasuki_core.engine.rules import triggers
@@ -169,7 +168,7 @@ def duel_total(game: GameState, duel: DuelRecord, seat: PlayerId) -> int:
     Duel). How much they add belongs to the focus procedure, since an arc may have applied each
     Focus Value as its card was focused."""
     duelist = game.table.cards_by_id[duel.duelist_of(seat)]
-    return duel_stat(game, duelist) + ruleset.ACTIVE.focus_procedure.focus_total(game, duel, seat)
+    return duel_stat(game, duelist) + game.ruleset.focus_procedure.focus_total(game, duel, seat)
 
 
 def duel_cleanup(game: GameState) -> list[Effect]:
@@ -191,7 +190,7 @@ def duel_cleanup(game: GameState) -> list[Effect]:
         for seat in (duel.challenger, duel.challenged)
         for card in focused_cards(game, seat)
     ]
-    return [*ruleset.ACTIVE.focus_procedure.cleanup(game, duel), Simultaneously(tuple(discards))]
+    return [*game.ruleset.focus_procedure.cleanup(game, duel), Simultaneously(tuple(discards))]
 
 
 def end_without_resolution(game: GameState) -> list[GameEvent]:

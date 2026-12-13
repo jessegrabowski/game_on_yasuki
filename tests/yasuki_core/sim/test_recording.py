@@ -1,5 +1,6 @@
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT, is_recruit
 from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId
@@ -49,7 +50,7 @@ def _session(p1_production: int = 0, p2_production: int = 0) -> EngineSession:
         put_in_play(table, holding("mine", owner=P1, gold_production=p1_production))
     if p2_production:
         put_in_play(table, holding("theirs", owner=P2, gold_production=p2_production))
-    return EngineSession.start(table, P1, seed=1)
+    return EngineSession.start(table, P1, seed=1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _passing() -> dict[PlayerId, Controls]:

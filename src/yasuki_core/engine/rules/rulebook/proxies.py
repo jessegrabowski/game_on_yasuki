@@ -1,4 +1,3 @@
-from yasuki_core import ruleset
 from yasuki_core.engine import ops
 from yasuki_core.engine.rules.board.queries import rulebook_proxy, rulebook_proxy_id
 from yasuki_core.engine.rules.rulebook import cycle, favor_abilities, inheritance, legacy, lobby
@@ -31,9 +30,9 @@ RULEBOOK_PROXY_PRINTS: dict[str, CardPrint] = {
 
 
 def spawn_rulebook_proxies(game: GameState) -> None:
-    """Deal every seat the proxies the active ruleset names, into its rulebook zone, skipping any
+    """Deal every seat the proxies the game's ruleset names, into its rulebook zone, skipping any
     it already holds. Each proxy's id is fixed by seat and print, so no token count moves."""
-    for printed_id in ruleset.ACTIVE.rulebook_proxies:
+    for printed_id in game.ruleset.rulebook_proxies:
         printed = RULEBOOK_PROXY_PRINTS[printed_id]
         for seat in game.table.seats:
             if rulebook_proxy(game, seat, printed_id) is None:

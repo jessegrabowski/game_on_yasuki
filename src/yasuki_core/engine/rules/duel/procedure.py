@@ -2,7 +2,6 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from yasuki_core.engine.table import controller_of
-from yasuki_core import ruleset
 from yasuki_core.engine import ops
 from yasuki_core.engine.registrar import HandlerRegistry
 from yasuki_core.engine.players import PlayerId
@@ -249,7 +248,7 @@ class OfferFocusOrStrike(DuelWork):
 def duel_stat(game: GameState, card: L5RCard) -> int:
     """The stat this duel compares for ``card``: the ruleset's ``duel_stat_default`` unless a card
     has named another for this Personality (CR, Duel Stat)."""
-    stat = named_duel_stat(game, card.id) or ruleset.ACTIVE.duel_stat_default
+    stat = named_duel_stat(game, card.id) or game.ruleset.duel_stat_default
     return effective_stat(game, card, stat)
 
 
@@ -258,7 +257,7 @@ def offer_focus_or_strike(game: GameState, seat: PlayerId) -> None:
     with. A seat that cannot focus is not asked: the CR gives it no other option, and a question
     with one answer is not a decision."""
     duel = duel_in_progress(game)
-    sources = ruleset.ACTIVE.focus_procedure.sources(game, duel, seat)
+    sources = game.ruleset.focus_procedure.sources(game, duel, seat)
     if not sources:
         strike(game, seat)
         return
@@ -289,7 +288,7 @@ def focus(game: GameState, seat: PlayerId, token: str) -> None:
     with.
     """
     duel = duel_in_progress(game)
-    effects = ruleset.ACTIVE.focus_procedure.focus(game, duel, seat, token)
+    effects = game.ruleset.focus_procedure.focus(game, duel, seat, token)
     duel.focused[seat] = duel.focuses(seat) + 1
     if effects:
         triggers.resolve_effects(game, effects)

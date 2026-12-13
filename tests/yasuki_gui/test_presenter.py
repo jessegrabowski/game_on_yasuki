@@ -1,5 +1,6 @@
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT
 from yasuki_core.engine.debug import ChooseDebugSeat, PlaceDebugCard, TokenTemplates
 from yasuki_core.engine.players import PlayerId
@@ -153,7 +154,7 @@ def _grant_board() -> EngineSession:
     province = ProvinceZone(owner=P1)
     province.add(target)
     state.zones[ZoneKey(P1, ZoneRole.PROVINCE, 0)] = province
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)  # Action -> Battle
     end_phase(session)  # Battle -> Dynasty
     return session
@@ -402,7 +403,7 @@ def test_spending_answers_with_the_amount_the_spinner_shows():
         ),
     )
     state.zones[ZoneKey(P1, ZoneRole.HAND)].add(killer)
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     runner = GameRunner(session, P1)
     window = GameWindow(session.game.table, P1)
     presenter = Presenter(FakeHost(runner), window)
@@ -481,7 +482,7 @@ def two_producers():
     state = dealt_table()
     put_in_play(state, holding("a", owner=P1, gold_production=2))
     put_in_play(state, holding("b", owner=P1, gold_production=3))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     province_card(session.game, "tgt", seat=P1, gold_cost=5)
     end_phase(session)
     end_phase(session)
@@ -603,7 +604,7 @@ def farm_and_a_helper():
     state = dealt_table()
     put_in_play(state, holding("of", owner=P1, printed_id="outlying_farms", gold_production=2))
     put_in_play(state, holding("small", owner=P1, gold_production=1))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     province_card(session.game, "tgt", seat=P1, gold_cost=5)
     end_phase(session)
     end_phase(session)
@@ -664,7 +665,7 @@ def test_a_producer_queued_behind_a_grant_that_covered_the_cost_never_bows():
     state = dealt_table()
     put_in_play(state, holding("of", owner=P1, printed_id="outlying_farms", gold_production=2))
     put_in_play(state, holding("spare", owner=P1, gold_production=3))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     province_card(session.game, "tgt", seat=P1, gold_cost=4)
     end_phase(session)
     end_phase(session)
@@ -696,7 +697,7 @@ def gold_already_in_the_pool():
     producers at all."""
     state = dealt_table()
     put_in_play(state, holding("big", owner=P1, gold_production=8))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     province_card(session.game, "first", seat=P1, gold_cost=3, index=0)
     province_card(session.game, "second", seat=P1, gold_cost=4, index=1)
     end_phase(session)
@@ -763,7 +764,7 @@ def a_battle():
         province_card(state, f"p2-prov{index}", seat=PlayerId.P2, index=index)
     province_card(state, "p1-prov0", seat=P1, index=0)
     put_in_play(state, personality("hero", owner=P1, force=5))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
 
     runner = GameRunner(session, P1)
@@ -1146,7 +1147,7 @@ def test_a_left_click_on_a_lane_unit_outside_a_selection_opens_its_menu():
     province_card(state, "p2-prov0", seat=PlayerId.P2, index=0)
     province_card(state, "p1-prov0", seat=P1, index=0)
     put_in_play(state, personality("hero", owner=P1, force=5, printed_id="presenter_lane_fighter"))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     window = GameWindow(session.game.table, P1)
     presenter = Presenter(FakeHost(GameRunner(session, P1)), window)
@@ -1511,7 +1512,7 @@ def holding_the_favor():
         name="The Imperial Favor", side=Side.FATE, printed_id=IMPERIAL_FAVOR_ID
     )
     state.zones[ZoneKey(P1, ZoneRole.HAND)].add(register(state, fate_card("spare", P1)))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     TakeFavor(P1).perform(session.game)
 
     runner = GameRunner(session, P1)
@@ -1686,7 +1687,7 @@ def looking():
         register(state, fate_card(card_id, P1))
         for card_id in reversed(("top", "second", "third", "fourth"))
     ]
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     runner = GameRunner(session, P1)
     window = GameWindow(session.game.table, P1)
     presenter = Presenter(FakeHost(runner), window)
@@ -2268,7 +2269,7 @@ def test_a_lane_click_on_a_follower_picks_him_when_offered_and_his_personality_o
     state = TableState.empty_two_seat()
     put_in_play(state, personality("bearer", owner=P1))
     attached(state, attachment("inkyo", attachment_type=AttachmentType.FOLLOWER), "bearer")
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     window = GameWindow(session.game.table, P1)
     presenter = Presenter(FakeHost(GameRunner(session, P1)), window)
     try:

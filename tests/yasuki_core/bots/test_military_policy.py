@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.cards.emperor_edition import (
     SANCTIONED_DUEL_ACCEPT,
     SANCTIONED_DUEL_REFUSE,
@@ -69,7 +70,9 @@ def _ready_to_equip(*hand, at_home: int = 5, province_strength: int = 7):
     put_in_play(state, personality("host", owner=ATTACKER, force=at_home))
     for card in hand:
         _in_hand(state, card)
-    return project(EngineSession.start(state, ATTACKER).game, ATTACKER)
+    return project(
+        EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE).game, ATTACKER
+    )
 
 
 def _follower(card_id: str, force: int, gold_cost: int = 2):
@@ -98,7 +101,7 @@ def _attacked(*, defenders: dict[str, int], attackers: dict[str, int], provinces
     for card_id, force in attackers.items():
         put_in_play(state, personality(card_id, owner=ATTACKER, force=force))
 
-    session = EngineSession.start(state, ATTACKER)
+    session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     return session
 
@@ -224,7 +227,7 @@ class TestDefending:
         province_card(state, "prov0", seat=DEFENDER, index=0)
         put_in_play(state, personality("guard", owner=DEFENDER, force=4))
         put_in_play(state, personality("raider", owner=ATTACKER, force=3))
-        session = EngineSession.start(state, ATTACKER)
+        session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
         end_phase(session)
 
         assert _defend(session, {"raider": 0}) == ()
@@ -305,7 +308,7 @@ class TestDeclaring:
         province_card(state, "atk-prov0", seat=ATTACKER, index=0)
         province_card(state, "prov0", seat=DEFENDER, index=0)
         put_in_play(state, personality("host", owner=ATTACKER, force=7))
-        session = EngineSession.start(state, ATTACKER)
+        session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
         end_phase(session)
         view = project(session.game, ATTACKER)
 
@@ -320,7 +323,7 @@ class TestDeclaring:
         province_card(state, "prov0", seat=DEFENDER, index=0)
         for name in ("host-a", "host-b"):
             put_in_play(state, personality(name, owner=ATTACKER, force=5))
-        session = EngineSession.start(state, ATTACKER)
+        session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
         end_phase(session)
         view = project(session.game, ATTACKER)
 
@@ -362,7 +365,7 @@ class TestAttacking:
         province_card(state, "prov0", seat=DEFENDER, index=0)
         put_in_play(state, personality("guard", owner=DEFENDER, force=1))
         put_in_play(state, personality("host", owner=ATTACKER, force=5))
-        session = EngineSession.start(state, ATTACKER)
+        session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
         end_phase(session)
 
         assert _attack_answer(session) == ()
@@ -478,7 +481,7 @@ def test_a_military_policy_wins_by_destroying_every_province():
         province_card(state, f"prov{index}", seat=DEFENDER, index=index)
     for name in ("host-a", "host-b"):
         put_in_play(state, personality(name, owner=ATTACKER, force=6))
-    session = EngineSession.start(state, ATTACKER)
+    session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
 
     military = MilitaryPolicy()
     passive = PassPolicy()
@@ -577,7 +580,7 @@ class TestEquipping:
         province_card(state, "prov0", seat=DEFENDER, index=0)
         put_in_play(state, personality("host", owner=ATTACKER, force=9))
         _in_hand(state, _follower("banner", force=3))
-        session = EngineSession.start(state, ATTACKER)
+        session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
         end_phase(session)
         actions = session.legal_actions(ATTACKER)
 
@@ -594,7 +597,9 @@ class TestEquipping:
         put_in_play(state, personality("small", owner=ATTACKER, force=2))
         put_in_play(state, personality("large", owner=ATTACKER, force=6))
         _in_hand(state, _follower("banner", force=3))
-        view = project(EngineSession.start(state, ATTACKER).game, ATTACKER)
+        view = project(
+            EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE).game, ATTACKER
+        )
         request = ChooseEquipTarget(
             seat=ATTACKER, candidates=("small", "large"), source_card_id="banner"
         )
@@ -617,7 +622,7 @@ class TestEquipping:
         put_in_play(state, personality("ready", owner=ATTACKER, force=5))
         put_in_play(state, personality("bowed", owner=ATTACKER, force=2))
         _in_hand(state, _follower("banner", force=3))
-        session = EngineSession.start(state, ATTACKER)
+        session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
         attached(
             session.game,
             attachment("carried", attachment_type=AttachmentType.FOLLOWER, force=9, owner=ATTACKER),
@@ -653,7 +658,7 @@ class TestEquipping:
         put_in_play(state, personality("large", owner=ATTACKER, force=4))
         put_in_play(state, personality("guard", owner=DEFENDER, force=6))
         _in_hand(state, _follower("banner", force=3, gold_cost=0))
-        session = EngineSession.start(state, ATTACKER)
+        session = EngineSession.start(state, ATTACKER, ruleset=ruleset.SHATTERED_EMPIRE)
         policy = MilitaryPolicy()
 
         equip = policy.choose(project(session.game, ATTACKER), session.legal_actions(ATTACKER))

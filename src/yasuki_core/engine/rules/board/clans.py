@@ -1,4 +1,3 @@
-from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.board.seats import cards_in_play, seat_stronghold
 from yasuki_core.engine.rules.state import GameState
@@ -14,22 +13,22 @@ def seat_alignments(game: GameState, seat: PlayerId | None) -> set[str]:
     and a Stronghold is a card.
     """
     stronghold = seat_stronghold(game, seat)
-    return card_alignments(stronghold) if stronghold is not None else set()
+    return card_alignments(game, stronghold) if stronghold is not None else set()
 
 
 def controlled_alignments(game: GameState, seat: PlayerId) -> set[str]:
     """Every Clan Alignment slug ``seat`` controls. To control a Clan Alignment is to control a
     card with that Clan Alignment (CR, Control), so this reads every card the seat has in play, its
     Stronghold among them."""
-    return set().union(*(card_alignments(card) for card in cards_in_play(game, seat)))
+    return set().union(*(card_alignments(game, card) for card in cards_in_play(game, seat)))
 
 
-def card_alignments(card: L5RCard) -> set[str]:
+def card_alignments(game: GameState, card: L5RCard) -> set[str]:
     """The canonical Clan Alignment slugs ``card`` carries, dropping clan names that are not
-    alignments in the active ruleset (minor clans, Shadowlands, "Unaligned", ...). Empty for an
+    alignments in the game's ruleset (minor clans, Shadowlands, "Unaligned", ...). Empty for an
     unaligned card."""
     return {
-        slug for name in _clan_names(card) if (slug := ruleset.ACTIVE.alignment(name)) is not None
+        slug for name in _clan_names(card) if (slug := game.ruleset.alignment(name)) is not None
     }
 
 
@@ -44,7 +43,7 @@ def seat_alignment_name(game: GameState, seat: PlayerId | None) -> str | None:
     if stronghold is None:
         return None
     for name in _clan_names(stronghold):
-        if ruleset.ACTIVE.alignment(name) is not None:
+        if game.ruleset.alignment(name) is not None:
             return name
     return None
 
@@ -62,10 +61,10 @@ def shares_seat_alignment(game: GameState, card: L5RCard) -> bool:
     Personality "with his or her Clan Alignment". False for an unaligned card and for a seat with
     no alignment of its own, neither of which shares one with anybody."""
     seat = controller_of(game.table, card)
-    return not seat_alignments(game, seat).isdisjoint(card_alignments(card))
+    return not seat_alignments(game, seat).isdisjoint(card_alignments(game, card))
 
 
 def is_clan(game: GameState, seat: PlayerId | None, clan: str) -> bool:
     """Whether ``seat`` plays ``clan``, read from its Stronghold's Clan Alignment."""
-    alignment = ruleset.ACTIVE.alignment(clan)
+    alignment = game.ruleset.alignment(clan)
     return alignment is not None and alignment in seat_alignments(game, seat)

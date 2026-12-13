@@ -91,6 +91,7 @@ def _duel_game(
     held: tuple[L5RCard, ...] = (),
     deck: tuple[L5RCard, ...] = (),
     probe: str = DUEL_PROBE,
+    arc: ruleset.Ruleset = ruleset.SHATTERED_EMPIRE,
 ) -> EngineSession:
     """P1's challenger and P2's rival in play, with ``chi`` and ``force`` each, the seats in
     ``duelist`` carrying the keyword, and ``held`` and ``deck`` filed by each card's owner."""
@@ -122,7 +123,7 @@ def _duel_game(
         state.zones[ZoneKey(card.owner, ZoneRole.HAND)].add(register(state, card))
     for card in deck:
         state.decks[DeckKey(card.owner, Side.FATE)].cards.append(register(state, card))
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=arc)
 
 
 def _challenge(session: EngineSession) -> None:
@@ -306,12 +307,12 @@ def test_the_duel_stat_is_chi_as_it_stands_rather_than_as_printed():
         assert session.game.duel.outcome.winners == (P2,)
 
 
-def test_the_duel_stat_comes_from_the_ruleset(monkeypatch):
+def test_the_duel_stat_comes_from_the_ruleset():
     # A duel of Force is the CR's own example of a duel comparing another stat, and the arc's default
     # is where the engine reads it from.
-    monkeypatch.setattr(ruleset, "ACTIVE", replace(ruleset.ACTIVE, duel_stat_default=Stat.FORCE))
+    arc = replace(ruleset.SHATTERED_EMPIRE, duel_stat_default=Stat.FORCE)
     with probe_ability(DUEL_PROBE, DUEL_ABILITY):
-        session = _duel_game(chi={P1: 9, P2: 1}, force={P1: 1, P2: 4})
+        session = _duel_game(chi={P1: 9, P2: 1}, force={P1: 1, P2: 4}, arc=arc)
         _challenge(session)
         _strike_out(session)
 

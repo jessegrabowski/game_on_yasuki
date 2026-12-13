@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility, Pass
@@ -38,7 +39,9 @@ def _pits_game(*, target_cost=3, went_second=True):
     state = dealt_table(fate_deck=8, hand=0)
     put_in_play(state, holding("sp", owner=P1, printed_id="slave_pits", gold_production=2))
     province_card(state, "target", seat=P1, gold_cost=target_cost)
-    session = EngineSession.start(state, P2 if went_second else P1)
+    session = EngineSession.start(
+        state, P2 if went_second else P1, ruleset=ruleset.SHATTERED_EMPIRE
+    )
     for _ in range(6):
         if session.game.active is P1 and session.game.phase is Phase.DYNASTY:
             break
@@ -53,7 +56,7 @@ def _mine_game(*, target_cost=3):
     state = dealt_table(fate_deck=8, hand=0)
     put_in_play(state, holding("jm", owner=P1, printed_id="jade_mine", gold_production=2))
     province_card(state, "target", seat=P1, gold_cost=target_cost)
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     end_phase(session)
     return session
@@ -216,7 +219,7 @@ def _bowl_game(deck=("a", "b", "c", "d")) -> EngineSession:
     state.decks[DeckKey(P1, Side.FATE)].cards = [
         register(state, fate_card(card_id, P1)) for card_id in reversed(deck)
     ]
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def _fate_deck(session: EngineSession) -> list[str]:

@@ -2,6 +2,7 @@ from typing import NamedTuple
 
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import Location, TableState, DeckKey, ZoneKey, ZoneRole, location_of
@@ -118,7 +119,7 @@ def _ruins_game(*, in_deck=("mine",), in_discard=(), in_play=(), unique=()):
         discard.add(register(state, a_holding(card_id)))
     for card_id in in_play:
         put_in_play(state, a_holding(card_id))
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_repairing_the_ruins_is_offered_from_its_province():
@@ -270,7 +271,7 @@ def _outlying_game(*, target_cost=2, with_producer=True):
     province = ProvinceZone(owner=P1)
     province.add(target)
     state.zones[ZoneKey(P1, ZoneRole.PROVINCE, 0)] = province
-    session = EngineSession.start(state, P1)  # Action phase
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)  # Action phase
     end_phase(session)  # Action -> Battle
     end_phase(session)  # Battle -> Dynasty
     return session
@@ -416,7 +417,7 @@ def _tanto_game(*, target_owner=P1):
     put_in_play(game, personality("bearer", force=3, chi=3))
     put_in_play(game, personality("victim", force=4, chi=3, owner=target_owner))
     attached(game, attachment("tanto", printed_id="dull_tanto", keywords=("Weapon",)), "bearer")
-    return EngineSession.start(game.table, P1)
+    return EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_dull_tanto_gives_the_target_two_minus_one_force_tokens():
@@ -536,7 +537,7 @@ def _wilds_game():
     aim at."""
     game = two_seat_game()
     put_in_play(game, holding("wilds", owner=P1, printed_id="verdant_wilds", gold_production=5))
-    session = EngineSession.start(game.table, P1)
+    session = EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     # Bowed after the turn opens: its straighten step would stand them back up.
     put_in_play(session.game, holding("mine", owner=P1)).bow()
     put_in_play(session.game, holding("theirs", owner=PlayerId.P2)).bow()
@@ -824,7 +825,7 @@ def _harudei_in_battle(*, guard_chi: int = 2, compassion: bool = False) -> Engin
     put_in_play(state, personality("harudei", printed_id="kakita_harudei_drunkard", chi=3))
     put_in_play(state, personality("guard", owner=PlayerId.P2, chi=guard_chi))
     put_in_play(state, personality("sage", owner=PlayerId.P2, chi=4))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(P1, DeclareAttack())
     session.submit(P1, DecisionResponse(("harudei@0",)))
@@ -1004,7 +1005,7 @@ def _unity_battle(*, yojimbo: bool = True, courtier: bool = True) -> EngineSessi
             ),
         )
     )
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
     session.act(P1, DeclareAttack())
     session.submit(P1, DecisionResponse(("raider@0",)))
@@ -1106,7 +1107,7 @@ def _rumiko_session(*, beiko: bool = False, compassion: bool = False) -> EngineS
         put_in_play(state, sensei(P1, printed_id="beiko_sensei"))
     if compassion:
         province_card(state, "def-prov0", seat=PlayerId.P2, index=0)
-    return EngineSession.start(state, P1)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_rumiko_bows_to_gain_an_honor_on_her_controllers_turn():
@@ -1192,7 +1193,7 @@ def test_tao_defenders_return_a_non_shadowlands_ring_to_hand_and_are_destroyed()
             ),
         )
     )
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(P1, ActivateAbility("defenders"))
     assert session.game.pending.candidates == ("ring_of_water", "way")
@@ -1214,7 +1215,7 @@ def test_tao_defenders_may_be_equipped_from_the_discard_pile_with_compassion(p1_
         for index in range(count):
             state.zones[ZoneKey(seat, ZoneRole.PROVINCE, index)] = ProvinceZone(owner=seat)
     state.zones[ZoneKey(P1, ZoneRole.FATE_DISCARD)].add(register(state, _tao_defenders()))
-    session = EngineSession.start(state, P1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert (Equip("defenders") in session.legal_actions(P1)) is offered
 
@@ -1554,7 +1555,7 @@ def _houhou_game(
                 ),
                 f"enemy{index}",
             )
-    session = EngineSession.start(game.table, P1)
+    session = EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
     session.game.table.seats[P1].honor = honor
     if dishonored:
         resolve_effects(session.game, [Dishonor("houhou", P1)])
@@ -1582,7 +1583,7 @@ def test_houhou_is_not_offered_while_she_is_still_in_play():
     game = two_seat_game()
     put_in_play(game, stronghold(P1, gold_production=12))
     put_in_play(game, personality("houhou", printed_id="houhou_experienced", gold_cost=8))
-    session = EngineSession.start(game.table, P1)
+    session = EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert ActivateAbility("houhou") not in session.legal_actions(P1)
 

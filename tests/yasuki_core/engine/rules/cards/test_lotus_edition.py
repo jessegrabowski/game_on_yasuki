@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.vocabulary.actions import PlayStrategy
 from yasuki_core.engine.rules.vocabulary.decisions import (
@@ -94,7 +95,7 @@ def test_it_destroys_the_personality_the_amount_reaches():
     put_in_play(state, personality("cheap", owner=OPPONENT, gold_cost=1))
     put_in_play(state, personality("dear", owner=OPPONENT, gold_cost=6))
     card = _hired_killer(state)
-    session = EngineSession.start(state, PLAYER)
+    session = EngineSession.start(state, PLAYER, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(PLAYER, PlayStrategy(card.id))
     _answer_everything(session, amount=8)  # his unit costs 6
@@ -109,7 +110,7 @@ def test_the_price_counts_the_whole_unit_not_just_the_personality():
     state = _table()
     put_in_play(state, personality("guarded", owner=OPPONENT, gold_cost=2))
     card = _hired_killer(state)
-    session = EngineSession.start(state, PLAYER)
+    session = EngineSession.start(state, PLAYER, ruleset=ruleset.SHATTERED_EMPIRE)
     attached(
         session.game,
         attachment("banner", attachment_type=AttachmentType.FOLLOWER, gold_cost=3, owner=OPPONENT),
@@ -126,7 +127,7 @@ def test_the_player_loses_three_honor():
     state = _table()
     put_in_play(state, personality("mark", owner=OPPONENT, gold_cost=1))
     card = _hired_killer(state)
-    session = EngineSession.start(state, PLAYER)
+    session = EngineSession.start(state, PLAYER, ruleset=ruleset.SHATTERED_EMPIRE)
     before = session.game.table.seats[PLAYER].honor
 
     session.act(PLAYER, PlayStrategy(card.id))
@@ -142,7 +143,7 @@ def test_the_amounts_offered_run_up_to_what_the_seat_can_raise():
     put_in_play(state, personality("cheap", owner=OPPONENT, gold_cost=0))
     put_in_play(state, personality("dear", owner=OPPONENT, gold_cost=9))
     card = _hired_killer(state)
-    session = EngineSession.start(state, PLAYER)
+    session = EngineSession.start(state, PLAYER, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(PLAYER, PlayStrategy(card.id))
 
@@ -156,7 +157,7 @@ def test_an_amount_that_reaches_no_target_spends_the_gold_and_stops():
     state = _table()
     put_in_play(state, personality("mark", owner=OPPONENT, gold_cost=1))
     card = _hired_killer(state)
-    session = EngineSession.start(state, PLAYER)
+    session = EngineSession.start(state, PLAYER, ruleset=ruleset.SHATTERED_EMPIRE)
     before = session.game.table.seats[PLAYER].honor
 
     session.act(PLAYER, PlayStrategy(card.id))
@@ -172,7 +173,7 @@ def test_it_is_not_offered_when_there_is_nobody_to_kill():
     is not payable, so the card is never offered."""
     state = _table()
     card = _hired_killer(state)
-    session = EngineSession.start(state, PLAYER)
+    session = EngineSession.start(state, PLAYER, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert PlayStrategy(card.id) not in session.legal_actions(PLAYER)
 
@@ -181,7 +182,7 @@ def test_it_goes_to_the_discard_once_it_has_resolved():
     state = _table()
     put_in_play(state, personality("mark", owner=OPPONENT, gold_cost=1))
     card = _hired_killer(state)
-    session = EngineSession.start(state, PLAYER)
+    session = EngineSession.start(state, PLAYER, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(PLAYER, PlayStrategy(card.id))
     _answer_everything(session, amount=3)  # his unit costs 1
@@ -196,7 +197,7 @@ def test_the_player_may_pay_to_destroy_his_own_personality():
     state = _table()
     put_in_play(state, personality("own", owner=PLAYER, gold_cost=1))
     card = _hired_killer(state)
-    session = EngineSession.start(state, PLAYER)
+    session = EngineSession.start(state, PLAYER, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(PLAYER, PlayStrategy(card.id))
     _answer_everything(session, amount=3)  # his unit costs 1
@@ -210,7 +211,7 @@ def test_a_negation_of_strategies_stops_the_killing_and_the_honor_loss():
     state = _table()
     put_in_play(state, personality("dear", owner=OPPONENT, gold_cost=6))
     card = _hired_killer(state)
-    session = EngineSession.start(state, PLAYER)
+    session = EngineSession.start(state, PLAYER, ruleset=ruleset.SHATTERED_EMPIRE)
     session.game.ongoing.append(Negation("ring", END_OF_TURN, source_kind=ActionPrint))
     before = session.game.table.seats[PLAYER].honor
 
@@ -225,7 +226,7 @@ def test_the_personality_chosen_is_the_actions_target():
     state = _table()
     put_in_play(state, personality("dear", owner=OPPONENT, gold_cost=6))
     card = _hired_killer(state)
-    session = EngineSession.start(state, PLAYER)
+    session = EngineSession.start(state, PLAYER, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(PLAYER, PlayStrategy(card.id))
     _answer_everything(session, amount=8)

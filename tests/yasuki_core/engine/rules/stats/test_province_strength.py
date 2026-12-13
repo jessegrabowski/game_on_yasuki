@@ -1,5 +1,6 @@
 import json
 
+from yasuki_core import ruleset
 from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.effects import GrantProvinceStrength
@@ -119,7 +120,7 @@ def test_a_provinces_counters_survive_the_log_and_the_view():
     snapshot nor the redacted view carried anything keyed on a zone before."""
     game = _walled_game(printed_strength=3)
     ops.adjust_province_counter(game.table, FIRST, "wall", 2)
-    session = EngineSession.start(game.table, P1)
+    session = EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     assert session.game.table.province_counters == {FIRST: {"wall": 2}}
     assert session.log.replay().table.province_counters == {FIRST: {"wall": 2}}

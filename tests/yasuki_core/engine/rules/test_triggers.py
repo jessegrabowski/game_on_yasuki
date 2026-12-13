@@ -50,6 +50,7 @@ from yasuki_core.engine.rules.vocabulary.work import Provenance
 from yasuki_core.engine.rules.projection import project
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.effects import (
+    Effect,
     DestroyProvince,
     Ask,
     AdjustCounter,
@@ -72,6 +73,7 @@ from yasuki_core.engine.rules.effects import (
     To,
 )
 from yasuki_core.engine.rules.triggers import (
+    TriggerContext,
     CHOICE_RESOLVERS,
     EffectsFrame,
     EventsFrame,
@@ -1547,28 +1549,36 @@ def test_a_hand_triggers_question_reaches_only_the_cards_owner(reacting):
     assert project(game, PlayerId.P2).pending is None
 
 
-def test_a_trigger_registered_under_a_ruleset_fires_only_while_it_is_active(reacting, monkeypatch):
-    game = two_seat_game()
-    put_in_play(game, holding("played", printed_id="hand_probe"))
+def test_a_trigger_registered_under_a_ruleset_fires_only_in_a_game_under_it(reacting):
     seen: list[str] = []
+
+    def under_onyx(ctx: TriggerContext) -> list[Effect]:
+        seen.append("onyx")
+        return []
+
+    def under_shattered_empire(ctx: TriggerContext) -> list[Effect]:
+        seen.append("she")
+        return []
+
     reacting(
         TurnBoundary,
         "hand_probe",
-        lambda ctx: seen.append("onyx") or [],
+        under_onyx,
         ruleset=ruleset.ONYX.name,
         boundary=Boundary.BEGINNING,
     )
     reacting(
         TurnBoundary,
         "hand_probe",
-        lambda ctx: seen.append("she") or [],
+        under_shattered_empire,
         ruleset=ruleset.SHATTERED_EMPIRE.name,
         boundary=Boundary.BEGINNING,
     )
 
-    fire(game, TurnBoundary(PlayerId.P1, Boundary.BEGINNING))
-    monkeypatch.setattr(ruleset, "ACTIVE", ruleset.ONYX)
-    fire(game, TurnBoundary(PlayerId.P1, Boundary.BEGINNING))
+    for arc in (ruleset.SHATTERED_EMPIRE, ruleset.ONYX):
+        game = two_seat_game(arc=arc)
+        put_in_play(game, holding("played", printed_id="hand_probe"))
+        fire(game, TurnBoundary(PlayerId.P1, Boundary.BEGINNING))
 
     assert seen == ["she", "onyx"]
 

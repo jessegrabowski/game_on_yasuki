@@ -63,10 +63,9 @@ def test_lobby_is_political():
 
 @pytest.mark.parametrize("arc", [ruleset.ONYX, ruleset.SHATTERED_EMPIRE])
 @pytest.mark.parametrize("key", ["discard_to_draw", "send_attacker_home"])
-def test_the_datasheet_favor_abilities_are_political(monkeypatch, arc, key):
+def test_the_datasheet_favor_abilities_are_political(arc, key):
     # ShE datasheet: "Political Open, (Favor): ..." and "Political Battle, (Favor): ...".
-    monkeypatch.setattr(ruleset, "ACTIVE", arc)
-    game = two_seat_game()
+    game = two_seat_game(arc=arc)
     proxies.spawn_rulebook_proxies(game)
     game.action = datasheet_favor_ability(key)
 

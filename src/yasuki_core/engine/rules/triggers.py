@@ -522,13 +522,14 @@ def _granted_triggers(game: GameState, event: GameEvent) -> list[tuple[L5RCard, 
         (subject, granted.trigger)
         for source in game.table.battlefield.cards
         for granted in by_source.get(source.printed_id, ())
-        if in_force(granted) and granted.reaches(game, source, subject)
+        if in_force(granted, ruleset_name=game.ruleset.name)
+        and granted.reaches(game, source, subject)
     ]
     return granted_here + [
         (subject, granted.trigger)
         for source in _departed_grantors(game, subject)
         for granted in by_source.get(source.printed_id, ())
-        if in_force(granted) and granted.reaches is given_by_effect
+        if in_force(granted, ruleset_name=game.ruleset.name) and granted.reaches is given_by_effect
     ]
 
 
@@ -555,31 +556,33 @@ def _card_triggers(game: GameState, event: GameEvent) -> list[tuple[L5RCard, Tri
     firing = [
         (card, trigger)
         for card in game.table.battlefield.cards
-        for trigger in _read_triggers(in_play, card, event)
+        for trigger in _read_triggers(game, in_play, card, event)
     ]
     # A departed card answers only for its own leaving, and for nothing that happens after.
     departed = _departed_subject(game, event)
     if departed is not None:
-        firing.extend((departed, trigger) for trigger in _read_triggers(in_play, departed, event))
+        firing.extend(
+            (departed, trigger) for trigger in _read_triggers(game, in_play, departed, event)
+        )
     in_hand = by_zone.get(CardLocation.HAND)
     if in_hand:
         firing.extend(
             (card, trigger)
             for seat in game.table.seats
             for card in game.table.zones[ZoneKey(seat, ZoneRole.HAND)].cards
-            for trigger in _read_triggers(in_hand, card, event)
+            for trigger in _read_triggers(game, in_hand, card, event)
         )
     return firing
 
 
 def _read_triggers(
-    by_card: dict[str, list[Registration]], card: L5RCard, event: GameEvent
+    game: GameState, by_card: dict[str, list[Registration]], card: L5RCard, event: GameEvent
 ) -> list[Trigger]:
-    """``card``'s registered triggers that the active ruleset reads and that answer this firing."""
+    """``card``'s registered triggers that the game's ruleset reads and that answer this firing."""
     return [
         held.trigger
         for held in by_card.get(card.printed_id, ())
-        if in_force(held) and _answers_this_edge(held, event)
+        if in_force(held, ruleset_name=game.ruleset.name) and _answers_this_edge(held, event)
     ]
 
 
@@ -1194,8 +1197,12 @@ def _watched_cards(game: GameState) -> Iterator[tuple[CardLocation, L5RCard]]:
                 yield CardLocation.PROVINCE, card
 
 
-def _reading(watches: Sequence[Watch], location: CardLocation) -> Iterator[Watch]:
-    return (each for each in watches if location in each.where and in_force(each))
+def _reading(game: GameState, watches: Sequence[Watch], location: CardLocation) -> Iterator[Watch]:
+    return (
+        each
+        for each in watches
+        if location in each.where and in_force(each, ruleset_name=game.ruleset.name)
+    )
 
 
 def _newly_fulfilled(game: GameState) -> list[ConditionFulfilled]:
@@ -1215,7 +1222,7 @@ def _newly_fulfilled(game: GameState) -> list[ConditionFulfilled]:
         (card.id, each.key)
         for location, card in _watched_cards(game)
         if card.printed_id in _WATCHES
-        for each in _reading(_WATCHES[card.printed_id], location)
+        for each in _reading(game, _WATCHES[card.printed_id], location)
         if each.condition(game, card)
     ]
     fulfilled = [
@@ -1235,7 +1242,7 @@ def _watch_reactions(game: GameState, event: ConditionFulfilled) -> list[tuple[L
         return []
     return [
         (card, each.reaction)
-        for each in _reading(_WATCHES.get(card.printed_id, ()), location)
+        for each in _reading(game, _WATCHES.get(card.printed_id, ()), location)
         if each.key == event.key
     ]
 

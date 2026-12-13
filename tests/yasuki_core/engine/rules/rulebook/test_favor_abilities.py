@@ -73,9 +73,8 @@ def arc() -> ruleset.Ruleset:
 
 
 @pytest.fixture
-def game(arc, monkeypatch) -> GameState:
-    monkeypatch.setattr(ruleset, "ACTIVE", arc)
-    game = GameState.start(TableState.empty_two_seat(), P1, seed=0)
+def game(arc) -> GameState:
+    game = GameState.start(TableState.empty_two_seat(), P1, seed=0, ruleset=arc)
     game.table.creatable_tokens[IMPERIAL_FAVOR_ID] = RulebookPrint(
         name="The Imperial Favor", side=Side.FATE, printed_id=IMPERIAL_FAVOR_ID
     )
@@ -180,7 +179,7 @@ def test_every_favor_ability_is_political(game):
     ids=["onyx", "imperial"],
 )
 def test_swapping_the_arc_swaps_which_abilities_are_offered(game, key):
-    # Changing the active ruleset is the whole switch: no engine code names an arc.
+    # The game's ruleset is the whole switch: no engine code names an arc.
     TakeFavor(P1).perform(game)
     _add_to_hand(game, "spare")
 
@@ -426,10 +425,11 @@ def test_the_pre_gold_arc_lets_a_favor_ability_repeat(game):
     assert "draw" in _offered(game)
 
 
-def test_the_imperial_battle_ability_is_offered_to_a_seat_with_no_units_there(monkeypatch):
+def test_the_imperial_battle_ability_is_offered_to_a_seat_with_no_units_there():
     # Pre-Gold: "You can do this in a battle in which you have no units."
-    monkeypatch.setattr(ruleset, "ACTIVE", ruleset.IMPERIAL)
-    session = combat_segment([personality("raider")], attackers={"raider": 0}, defenders={})
+    session = combat_segment(
+        [personality("raider")], attackers={"raider": 0}, defenders={}, arc=ruleset.IMPERIAL
+    )
     game = session.game
     TakeFavor(P2).perform(game)
     game.round = replace(game.round, priority=P2)

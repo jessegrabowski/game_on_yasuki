@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT
 from yasuki_core.engine.rules.abilities.registry import ability_for
 from typing import get_args
@@ -60,7 +61,7 @@ def _phases_fixture():
         state, holding("farm", printed_id="plain_farm", keywords=("Farm",), gold_production=2)
     )
     province_card(state, "sincere", printed_id="plain_sincerity", keywords=("Sincerity",))
-    return EngineSession.start(state, PlayerId.P1)
+    return EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
 
 def test_each_rulebook_action_reports_the_designator_the_cr_prints():
