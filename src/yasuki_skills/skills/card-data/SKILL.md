@@ -19,13 +19,15 @@ description: >
 
 - `src/yasuki_core/assets/database/sets/`: one YAML file per set, the source of truth
 - `src/yasuki_core/assets/database/set_info.yaml`, `counters.yaml`: set metadata
+- `src/yasuki_core/assets/database/documents/`: one YAML file per published errata source
 - `src/yasuki_core/assets/database/images/`: one image manifest per printing
 - `src/yasuki_core/assets/database/card_ids.txt`: the generated index of every card id
 - `src/yasuki_core/assets/database/retired_ids.yaml`: every id that stopped deriving, with its
   successor
 - `src/yasuki_core/assets/database/schema.sql`: the PostgreSQL schema
 - `src/yasuki_core/install/`: the load pipeline: `install_db.py`, `yaml_to_sql.py`,
-  `sets_to_sql.py`, `images_to_sql.py`, `card_index.py`, `registration_audit.py`
+  `sets_to_sql.py`, `documents_to_sql.py`, `images_to_sql.py`, `card_index.py`,
+  `registration_audit.py`
 - `src/yasuki_core/database.py`: the read path everything else goes through
 
 ## What it does
@@ -42,9 +44,10 @@ regenerate it with `pixi run card-index` after changing set YAML and commit the 
 stops deriving goes in `retired_ids.yaml` with the id that replaces it, so saved decks and old
 decklists keep finding the card.
 
-An erratum appends to the card's revision history and mirrors the newest text onto the card itself,
-so the old text stays readable rather than being overwritten. Errata art is an ordinary card image:
-a file in the set's image directory and an entry in that printing's manifest.
+An erratum is an entry in a document file, never an edit to the card's set entry. It appends to the
+card's revision history and mirrors the newest text onto the card itself, so the old text stays
+readable rather than being overwritten. Errata art is an ordinary card image: a file in the set's
+image directory and an entry in that printing's manifest.
 
 ## What checks it
 
