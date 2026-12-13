@@ -198,6 +198,15 @@ class PrintRow(NamedTuple):
     extra: Json
 
 
+# The prints insert takes a PrintRow as is, so its column list follows the tuple's field order.
+# The row names its set, which the insert resolves to the set's id.
+_PRINT_COLUMNS = ", ".join("set_id" if field == "set_name" else field for field in PrintRow._fields)
+_PRINT_VALUES = ", ".join(
+    "(SELECT set_id FROM l5r_sets WHERE set_name = %s)" if field == "set_name" else "%s"
+    for field in PrintRow._fields
+)
+
+
 class RevisionRow(NamedTuple):
     card_id: str
     revision_index: int
@@ -850,18 +859,8 @@ def _insert_all(cur, staged: StagedCards) -> None:
     )
 
     cur.executemany(
-        """
-        INSERT INTO prints (
-          card_id, printing_id, set_id, subtitle, rarity, flavor_text, rules_text, back_title,
-          back_flavor, artist, designer, collector_number_raw, publisher, publisher_url, doublesided,
-          legal_date, title, printed_text, gold_cost, focus, force, chi, honor_requirement,
-          personal_honor, province_strength, starting_honor, gold_production, is_unique, story,
-          notes, extra
-        ) VALUES (
-          %s, %s, (SELECT set_id FROM l5r_sets WHERE set_name = %s),
-          %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s,
-          %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s
-        )
+        f"""
+        INSERT INTO prints ({_PRINT_COLUMNS}) VALUES ({_PRINT_VALUES})
         ON CONFLICT (card_id, printing_id) DO NOTHING
         """,
         staged.print_rows,
