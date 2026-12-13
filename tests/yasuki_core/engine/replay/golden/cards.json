@@ -29,6 +29,9 @@
         "token_a"
       ]
     },
+    "grants": {
+      "__tuple__": []
+    },
     "text": "Open: bow.",
     "is_unique": true,
     "image_front": {
@@ -100,6 +103,9 @@
     "creates": {
       "__tuple__": []
     },
+    "grants": {
+      "__tuple__": []
+    },
     "text": "",
     "is_unique": false,
     "image_front": {
@@ -152,6 +158,9 @@
         },
         "card_type": null,
         "creates": {
+          "__tuple__": []
+        },
+        "grants": {
           "__tuple__": []
         },
         "text": "",

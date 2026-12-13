@@ -808,6 +808,28 @@
   border-radius: 0 0 6px 6px;
 }
 
+/* A card's Wealth tokens, as the numbered Gold coins its text prints, in its bottom-right corner above
+   any note. The selector outranks `.board-card img`, which would stretch each coin over the card. */
+.wealth-coins {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  display: flex;
+  gap: 1px;
+  pointer-events: none;
+}
+.board-card .wealth-coin,
+.zone-card .wealth-coin {
+  width: calc(var(--card-w) * 0.36);
+  height: auto;
+  border-radius: 50%;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+}
+/* Each coin turns back against its bowed card, so its numeral stays upright. */
+.board-card.bowed .wealth-coin {
+  transform: rotate(-90deg);
+}
+
 /* Disclosure cues, shared by battlefield and zone cards. A shown card — one whose private state you've
    deliberately revealed to the opponent — wears a thick blue border, drawn inside its footprint so it
    never bleeds over neighboring cards, and distinct from the cyan selection ring. A peeked card is one

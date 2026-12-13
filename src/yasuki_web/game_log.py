@@ -223,6 +223,11 @@ def describe_intent(state: TableState, actor: str, intent: Intent, event: Event)
                 return [lead, {"text": f"set their honor to {intent.value}"}]
             verb = "gained" if intent.delta > 0 else "lost"
             return [lead, {"text": f"{verb} {abs(intent.delta)} honor"}]
+        case IntentOp.ADJUST_COUNTER:
+            token = f"{intent.counter.name} token"
+            if intent.delta > 0:
+                return [lead, {"text": f"put a {token} on "}, _card_segment(state, intent.card_id)]
+            return [lead, {"text": f"took a {token} off "}, _card_segment(state, intent.card_id)]
         case IntentOp.GIVE_CONTROL:
             return [lead, {"text": "gave control of "}, _card_segment(state, intent.card_id)]
         case IntentOp.SPAWN_CARD:

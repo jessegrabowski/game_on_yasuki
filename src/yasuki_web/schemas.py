@@ -17,6 +17,10 @@ MAX_TARGET_SOURCES = 32
 # The most cards one count may cover, well above both armies at a battle.
 MAX_COUNTED_CARDS = 200
 
+# A client adds or removes one counter per message. Every client draws the tally token by token, so
+# an unbounded step from one seat could make the board unrenderable for the whole room.
+COUNTER_STEPS = (-1, 1)
+
 
 class JoinRequest(BaseModel):
     name: str = Field(min_length=1, max_length=50)
@@ -103,6 +107,8 @@ class IntentEnvelope(BaseModel):
     value: int | None = None
     # A card's free-text note (SET_NOTE); bounded so a note stays a short label, not a payload.
     text: str | None = Field(None, max_length=200)
+    # ADJUST_COUNTER: the counter's key in the catalogue, as the intent log names it.
+    name: str | None = Field(None, max_length=64)
     # SPAWN_CARD names one source to copy onto the battlefield (the server mints the card_id, so the
     # client leaves it unset). token_id: a per-card "Create" spawn of a pre-loaded creatable token.
     # source_card_id: an in-play card to duplicate. print_card_id: a database card the search dialog
@@ -133,6 +139,8 @@ def intent_from_envelope(envelope: IntentEnvelope, rng: Generator) -> Intent:
             return roll_dice(rng) if envelope.value is None else roll_dice(rng, envelope.value)
         case IntentOp.SHUFFLE:
             seed = int(rng.integers(SEED_SPACE))
+        case IntentOp.ADJUST_COUNTER if envelope.delta not in COUNTER_STEPS:
+            raise ValueError("a counter moves one token at a time")
         case _:
             seed = None
     return decode_intent(
@@ -153,6 +161,7 @@ def intent_from_envelope(envelope: IntentEnvelope, rng: Generator) -> Intent:
             "delta": envelope.delta,
             "value": envelope.value,
             "text": envelope.text,
+            "name": envelope.name,
             "token_id": envelope.token_id,
             "source_card_id": envelope.source_card_id,
         }

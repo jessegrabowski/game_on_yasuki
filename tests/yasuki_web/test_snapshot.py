@@ -465,6 +465,31 @@ def test_card_serializes_creates_for_the_menu():
     assert "creates" not in _serialized(table, P1)["battlefield"][0]
 
 
+def test_card_serializes_its_counters_and_the_counters_it_grants():
+    table = TableState.empty_two_seat()
+    card = L5RCard.of(
+        CardPrint,
+        id="c1",
+        printed_id="c1",
+        name="Rural Market",
+        side=Side.DYNASTY,
+        owner=P1,
+        face_up=True,
+        grants=("wealth",),
+        counters={"wealth": 3},
+    )
+    table.battlefield.cards.append(card)
+    table.positions["c1"] = BoardPos(0.0, 0.0)
+    table.cards_by_id["c1"] = card
+
+    serialized = _serialized(table, P2)["battlefield"][0]
+    assert serialized["counters"] == {"wealth": 3}
+    assert serialized["grants"] == ["wealth"]
+
+    card.adjust_counter("wealth", -3)
+    assert "counters" not in _serialized(table, P2)["battlefield"][0]
+
+
 def test_realms_merge_in_province_serializes_creates_but_concealed_face_down():
     # The Realms Merge is an Event that resolves from a province, creating a Zombie or an Oni
     # Hatchling: a creator that never reaches the battlefield, so its Create menu lives in the
@@ -529,6 +554,8 @@ def test_card_fields_covers_every_serialized_key():
         back_printed=back,
         showing_back=False,
         creates=("tok1",),
+        grants=("wealth",),
+        counters={"wealth": 2},
     )
     table.battlefield.cards.append(card)
     table.positions["c1"] = BoardPos(1.0, 2.0)
@@ -536,7 +563,17 @@ def test_card_fields_covers_every_serialized_key():
 
     serialized = set(_serialized(table, P1, {"tok1": "Token One"})["battlefield"][0].keys())
     # Self-check: the fixture must exercise every conditional key, or the guard below is hollow.
-    assert {"back_card_id", "showing_back", "art", "note", "creates", "x", "y"} <= serialized
+    assert {
+        "back_card_id",
+        "showing_back",
+        "art",
+        "note",
+        "creates",
+        "counters",
+        "grants",
+        "x",
+        "y",
+    } <= serialized
 
     board_js = Path(__file__).resolve().parents[2] / "src/yasuki_web/static/site/board.js"
     match = re.search(r"CARD_FIELDS = \[(.*?)\]", board_js.read_text(), re.DOTALL)

@@ -42,6 +42,8 @@ import {
   setBackArt,
   backArtBySide,
   artSpec,
+  coinValues,
+  adjustCounterIntent,
 } from '../../../src/yasuki_web/static/site/board.js';
 
 beforeEach(() => {
@@ -76,6 +78,10 @@ function fakeCard(
     name = '',
     pregame = false,
     creates = '',
+    grants = '',
+    wealth = 0,
+    printedId = '',
+    cardType = '',
     x = null,
     y = null,
   } = {},
@@ -103,6 +109,10 @@ function fakeCard(
     img: img ?? '',
     pregame: pregame ? '1' : '',
     creates,
+    grants,
+    wealth: String(wealth),
+    printedId,
+    cardType,
   };
   if (doubleFaced) dataset.doubleFaced = '1';
   const style = {};
@@ -3625,5 +3635,182 @@ describe('initBoardInteractions — target', () => {
       root._emit('pointerup', onZone({ zone: 'battlefield' }));
     }
     assert.deepEqual(sent, [], 'the click after each cancel targets nothing');
+  });
+});
+
+describe('wealth coins', () => {
+  const coinSources = (el) =>
+    el.children.find((c) => c.className === 'wealth-coins')?.children.map((c) => c.src) ?? [];
+
+  it('splits a tally into Gold coins of at most 10', () => {
+    assert.deepEqual(coinValues(3), [3]);
+    assert.deepEqual(coinValues(10), [10]);
+    assert.deepEqual(coinValues(23), [10, 10, 3]);
+  });
+
+  it('draws the numbered Gold coin for a card holding Wealth, and none once it is spent', () => {
+    const board = document.getElementById('battlefield');
+    renderBoard(board, [card({ counters: { wealth: 3 } })], '/cdn');
+    // The coins are bundled rulebook icons, served same-origin whatever the card-art base.
+    assert.deepEqual(coinSources(board.children[0]), ['/images/rulebook_icons/g3.webp']);
+    renderBoard(board, [card()], '/cdn');
+    assert.deepEqual(coinSources(board.children[0]), []);
+  });
+
+  it('swaps only the coins when the tally changes, keeping the card face', () => {
+    const board = document.getElementById('battlefield');
+    renderBoard(board, [card({ counters: { wealth: 2 } })], '/images');
+    const face = board.children[0].children[0];
+    renderBoard(board, [card({ counters: { wealth: 3 } })], '/images');
+    assert.equal(board.children[0].children[0], face);
+    assert.deepEqual(coinSources(board.children[0]), ['/images/rulebook_icons/g3.webp']);
+  });
+
+  it('draws the coins again when a face-down card turns face up', () => {
+    const board = document.getElementById('battlefield');
+    renderBoard(board, [card({ face_up: false, counters: { wealth: 1 } })], '/images');
+    renderBoard(board, [card({ counters: { wealth: 1 } })], '/images');
+    assert.deepEqual(coinSources(board.children[0]), ['/images/rulebook_icons/g1.webp']);
+  });
+
+  it('draws no coins on a face-down card', () => {
+    const board = document.getElementById('battlefield');
+    renderBoard(board, [card({ face_up: false, counters: { wealth: 2 } })], '/images');
+    assert.deepEqual(coinSources(board.children[0]), []);
+  });
+});
+
+describe('initBoardInteractions -- wealth tokens', () => {
+  let root;
+  let sent;
+  let aims;
+
+  beforeEach(() => {
+    root = document.getElementById('boardStage');
+    root.dataset.viewerSeat = 'P1';
+    sent = [];
+    aims = [];
+    const arrows = { aim: (sourceIds) => aims.push(sourceIds), stopAiming: () => aims.push(null) };
+    initBoardInteractions(root, document.getElementById('battlefield'), (message) => sent.push(message), {
+      arrows,
+    });
+  });
+
+  const market = (overrides = {}) => fakeCard('market', { owner: 'P1', grants: 'wealth', ...overrides });
+
+  it('gives a Wealth token to the face-up card clicked after Add Wealth token', () => {
+    root._emit('contextmenu', rightClick({ card: market() }));
+    clickMenuItem(root, 'Add Wealth token');
+    assert.ok(root.classList.contains('targeting'));
+    root._emit('pointerdown', onCard(fakeCard('kisada', { owner: 'P2' })));
+    assert.deepEqual(sent, [adjustCounterIntent('kisada', 'wealth', 1)]);
+    assert.equal(root.classList.contains('targeting'), false);
+  });
+
+  it('offers Add Wealth token only on a face-up card the viewer controls that grants Wealth', () => {
+    for (const el of [
+      market({ owner: 'P2' }),
+      market({ faceUp: false }),
+      market({ onBattlefield: false, inHand: true }),
+      fakeCard('plain', { owner: 'P1' }),
+    ]) {
+      root._emit('contextmenu', rightClick({ card: el }));
+      assert.ok(!menuLabels(root).includes('Add Wealth token'));
+    }
+  });
+
+  it('gives nothing when the next click lands on a face-down card or misses', () => {
+    for (const miss of [onCard(fakeCard('hidden', { owner: 'P2', faceUp: false })), offCard()]) {
+      root._emit('contextmenu', rightClick({ card: market() }));
+      clickMenuItem(root, 'Add Wealth token');
+      root._emit('pointerdown', miss);
+    }
+    assert.deepEqual(sent, []);
+  });
+
+  it('aims from the granting card and cancels on Escape or a right-click', () => {
+    const kisada = fakeCard('kisada', { owner: 'P2' });
+    const cancels = [
+      () => document._emit('keydown', { key: 'Escape', preventDefault() {} }),
+      () => root._emit('pointerdown', onCard(kisada, { button: 2 })),
+    ];
+    for (const cancel of cancels) {
+      root._emit('contextmenu', rightClick({ card: market() }));
+      clickMenuItem(root, 'Add Wealth token');
+      root._emit('pointermove', { clientX: 60, clientY: 70, target: { closest: () => null } });
+      cancel();
+      assert.equal(root.classList.contains('targeting'), false);
+      root._emit('pointerdown', onCard(kisada));
+      root._emit('pointerup', onZone({ zone: 'battlefield' }));
+    }
+    assert.deepEqual(aims.filter(Boolean), [['market'], ['market']]);
+    assert.deepEqual(sent, []);
+  });
+
+  it('follows control: the controller offers Add Wealth token, the owner who gave it away does not', () => {
+    root._emit('contextmenu', rightClick({ card: market({ owner: 'P2', controller: 'P1' }) }));
+    assert.ok(menuLabels(root).includes('Add Wealth token'));
+    root._emit('contextmenu', rightClick({ card: market({ controller: 'P2' }) }));
+    assert.ok(!menuLabels(root).includes('Add Wealth token'));
+  });
+
+  it('takes a Wealth token off a card that kept its tokens into a discard pile', () => {
+    const discarded = fakeCard('c1', { owner: 'P1', onBattlefield: false, inDiscard: true, wealth: 1 });
+    root._emit('contextmenu', rightClick({ zone: { zone: 'discard', owner: 'P1' }, card: discarded }));
+    clickMenuItem(root, 'Remove Wealth token');
+    assert.deepEqual(sent, [adjustCounterIntent('c1', 'wealth', -1)]);
+  });
+
+  it("takes a Wealth token off any card holding one, the opponent's included", () => {
+    root._emit('contextmenu', rightClick({ card: fakeCard('kisada', { owner: 'P2', wealth: 2 }) }));
+    clickMenuItem(root, 'Remove Wealth token');
+    assert.deepEqual(sent, [adjustCounterIntent('kisada', 'wealth', -1)]);
+    root._emit('contextmenu', rightClick({ card: fakeCard('bare', { owner: 'P1' }) }));
+    assert.ok(!menuLabels(root).includes('Remove Wealth token'));
+  });
+
+  describe('Hototogitsu', () => {
+    const ALL_HOLDINGS = 'Add a Wealth token to all Holdings you control';
+    const province = { dataset: { zone: 'province', owner: 'P1', idx: '0' } };
+    const hototogitsu = (overrides = {}) =>
+      fakeCard('hoto', {
+        owner: 'P1',
+        printedId: 'hototogitsu_experienced',
+        grants: 'wealth',
+        onBattlefield: false,
+        province,
+        ...overrides,
+      });
+
+    it('gives one Wealth token to each face-up Holding the viewer controls', () => {
+      const board = document.getElementById('battlefield');
+      const cards = [
+        fakeCard('farm', { owner: 'P1', cardType: 'Holding' }),
+        fakeCard('taken', { owner: 'P2', controller: 'P1', cardType: 'Holding' }),
+        fakeCard('theirs', { owner: 'P2', cardType: 'Holding' }),
+        fakeCard('down', { owner: 'P1', cardType: 'Holding', faceUp: false }),
+        fakeCard('kisada', { owner: 'P1', cardType: 'Personality' }),
+      ];
+      board.querySelectorAll = (sel) => (sel === '.board-card' ? cards : []);
+      root._emit('contextmenu', rightClick({ zone: province.dataset, card: hototogitsu() }));
+      clickMenuItem(root, ALL_HOLDINGS);
+      assert.deepEqual(sent, [
+        adjustCounterIntent('farm', 'wealth', 1),
+        adjustCounterIntent('taken', 'wealth', 1),
+      ]);
+    });
+
+    it("is offered only on the viewer's own face-up Hototogitsu", () => {
+      for (const el of [
+        hototogitsu({ owner: 'P2' }),
+        hototogitsu({ faceUp: false }),
+        market({ onBattlefield: false, province }),
+      ]) {
+        root._emit('contextmenu', rightClick({ zone: province.dataset, card: el }));
+        assert.ok(!menuLabels(root).includes(ALL_HOLDINGS));
+      }
+      root._emit('contextmenu', rightClick({ zone: province.dataset, card: hototogitsu() }));
+      assert.ok(menuLabels(root).includes('Add Wealth token'), 'the single-card pick stays alongside');
+    });
   });
 });

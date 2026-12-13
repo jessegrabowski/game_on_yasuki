@@ -467,6 +467,8 @@ cards:
   publisher: Onyx Lives
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
 - title: Fortune's Folly
+  grants:
+  - wealth
   types:
   - Holding
   decks:
@@ -721,6 +723,8 @@ cards:
   publisher: Onyx Lives
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
 - title: Otokoshi District
+  grants:
+  - wealth
   types:
   - Holding
   decks:
@@ -842,6 +846,8 @@ cards:
   publisher: Onyx Lives
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
 - title: Rice Farm
+  grants:
+  - wealth
   types:
   - Holding
   decks:
@@ -1244,6 +1250,8 @@ cards:
   publisher: Onyx Lives
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
 - title: Wheat Farm
+  grants:
+  - wealth
   types:
   - Holding
   decks:
@@ -4551,6 +4559,8 @@ cards:
   publisher: Onyx Lives
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
 - title: Yoritomo Murai
+  grants:
+  - wealth
   types:
   - Personality
   decks:
