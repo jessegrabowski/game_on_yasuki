@@ -184,6 +184,25 @@ CREATE TABLE prints (
   subtitle             TEXT,
   rarity               TEXT,
   flavor_text          TEXT,
+
+  -- What this printing's own entry states, copied verbatim and never folded with another printing
+  -- or an erratum. A stat with no integer value ("+2", "*") is NULL here and kept under
+  -- "<col>_raw" in extra, as on cards.
+  title                TEXT NOT NULL,
+  printed_text         TEXT NOT NULL DEFAULT '',
+  gold_cost            INTEGER,
+  focus                INTEGER,
+  force                INTEGER,
+  chi                  INTEGER,
+  honor_requirement    INTEGER,
+  personal_honor       INTEGER,
+  province_strength    INTEGER,
+  starting_honor       INTEGER,
+  gold_production      INTEGER,
+  is_unique            BOOLEAN NOT NULL DEFAULT FALSE,
+  story                TEXT,
+  notes                TEXT,
+
   -- This printing's own rules wording, kept only when it differs from the card's canonical text
   -- (e.g. a reprint reworded the ability). NULL means "no printing-specific text"; readers fall
   -- back to cards.rules_text, which follows the most-recent-printing + errata standard.

@@ -181,6 +181,21 @@ class PrintRow(NamedTuple):
     publisher_url: str | None
     doublesided: bool
     legal_date: datetime.date | None
+    title: str
+    printed_text: str
+    gold_cost: int | None
+    focus: int | None
+    force: int | None
+    chi: int | None
+    honor_requirement: int | None
+    personal_honor: int | None
+    province_strength: int | None
+    starting_honor: int | None
+    gold_production: int | None
+    is_unique: bool
+    story: str | None
+    notes: str | None
+    extra: Json
 
 
 class RevisionRow(NamedTuple):
@@ -308,16 +323,7 @@ def _card_columns(
 ) -> tuple[list[Any], dict[str, str]]:
     """Build the cards-table row for an entry, plus the `extra` payload for non-integer stats."""
     title = entry["title"]
-    extra: dict[str, str] = {}
-    stats: dict[str, int | None] = {}
-    for col in STAT_FIELDS:
-        value = entry.get(col)
-        if isinstance(value, int):
-            stats[col] = value
-        else:
-            stats[col] = None
-            if value is not None:
-                extra[f"{col}_raw"] = str(value)
+    stats, extra = _split_stats(entry)
     row = [
         card_id,
         card_slug(extended_title),
@@ -348,12 +354,38 @@ def _card_columns(
     return row, extra
 
 
+def _split_stats(entry: CardEntry) -> tuple[dict[str, int | None], dict[str, str]]:
+    """Split an entry's stats into integer column values and the ``extra`` payload.
+
+    Returns
+    -------
+    stats : dict of str to int or None
+        Every name in ``STAT_FIELDS``, None where the entry has no integer value for it.
+    extra : dict of str to str
+        ``<col>_raw`` for each stat the entry gives a non-integer value.
+    """
+    stats: dict[str, int | None] = {}
+    extra: dict[str, str] = {}
+    for col in STAT_FIELDS:
+        value = entry.get(col)
+        if isinstance(value, int):
+            stats[col] = value
+        else:
+            stats[col] = None
+            if value is not None:
+                extra[f"{col}_raw"] = str(value)
+    return stats, extra
+
+
 def _print_columns(entry: CardEntry, card_id: str, printing_id: str, set_name: str) -> PrintRow:
     """Build the prints-table row for one YAML entry (one printing of a card).
 
     ``print_text`` is this printing's own rules wording, authored only where it differs from the
     card's canonical text. When absent the column is None and readers fall back to
     ``cards.rules_text`` (the most-recent-printing + errata standard).
+
+    The title, printed text, stats, uniqueness, story and notes are the entry's own, read from no
+    other printing of the card.
 
     Parameters
     ----------
@@ -371,23 +403,31 @@ def _print_columns(entry: CardEntry, card_id: str, printing_id: str, set_name: s
     row : PrintRow
         The values for the ``prints`` insert.
     """
+    stats, extra = _split_stats(entry)
     return PrintRow(
-        card_id,
-        printing_id,
-        set_name,
-        entry.get("subtitle"),
-        entry.get("rarity"),
-        entry.get("flavor_text"),
-        entry.get("print_text"),
-        entry.get("back_title"),
-        entry.get("back_flavor"),
-        entry.get("artist"),
-        entry.get("designer"),
-        entry.get("collector_number"),
-        entry.get("publisher"),
-        entry.get("publisher_url"),
-        bool(entry.get("doublesided")),
-        coerce_date(entry.get("legal_date")),
+        card_id=card_id,
+        printing_id=printing_id,
+        set_name=set_name,
+        subtitle=entry.get("subtitle"),
+        rarity=entry.get("rarity"),
+        flavor_text=entry.get("flavor_text"),
+        rules_text=entry.get("print_text"),
+        back_title=entry.get("back_title"),
+        back_flavor=entry.get("back_flavor"),
+        artist=entry.get("artist"),
+        designer=entry.get("designer"),
+        collector_number_raw=entry.get("collector_number"),
+        publisher=entry.get("publisher"),
+        publisher_url=entry.get("publisher_url"),
+        doublesided=bool(entry.get("doublesided")),
+        legal_date=coerce_date(entry.get("legal_date")),
+        title=entry["title"],
+        printed_text=entry.get("text", "") or "",
+        **stats,
+        is_unique=bool(entry.get("is_unique")),
+        story=entry.get("story"),
+        notes=entry.get("notes"),
+        extra=Json(extra),
     )
 
 
@@ -793,10 +833,13 @@ def _insert_all(cur, staged: StagedCards) -> None:
         INSERT INTO prints (
           card_id, printing_id, set_id, subtitle, rarity, flavor_text, rules_text, back_title,
           back_flavor, artist, designer, collector_number_raw, publisher, publisher_url, doublesided,
-          legal_date
+          legal_date, title, printed_text, gold_cost, focus, force, chi, honor_requirement,
+          personal_honor, province_strength, starting_honor, gold_production, is_unique, story,
+          notes, extra
         ) VALUES (
           %s, %s, (SELECT set_id FROM l5r_sets WHERE set_name = %s),
-          %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s
+          %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s,
+          %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s
         )
         ON CONFLICT (card_id, printing_id) DO NOTHING
         """,
