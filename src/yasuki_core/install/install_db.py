@@ -12,7 +12,7 @@ from psycopg import sql as pgsql
 
 from yasuki_core.paths import DATABASE_DIR, PACKAGE_DIR
 from yasuki_core.database import get_connection_string, mask_dsn
-from yasuki_core.install import images_to_sql, sets_to_sql, yaml_to_sql
+from yasuki_core.install import documents_to_sql, images_to_sql, sets_to_sql, yaml_to_sql
 from yasuki_core.install.format_metadata import populate_format_metadata
 import logging
 
@@ -23,6 +23,7 @@ logger = logging.getLogger(__name__)
 
 DEFAULT_CARDS_PATH = DATABASE_DIR / "sets"
 DEFAULT_SETS_PATH = DATABASE_DIR / "set_info.yaml"
+DEFAULT_DOCUMENTS_PATH = DATABASE_DIR / "documents"
 DEFAULT_IMAGES_PATH = DATABASE_DIR / "images"
 DEFAULT_SCHEMA_PATH = DATABASE_DIR / "schema.sql"
 DEFAULT_DSN = get_connection_string()
@@ -47,6 +48,7 @@ class InstallerConfig:
     dsn: str
     cards_path: Path
     sets_path: Path
+    documents_path: Path
     images_path: Path
     schema_path: Path
     force: bool
@@ -113,13 +115,14 @@ class Installer:
             staged = (
                 None if self.cfg.skip_cards else yaml_to_sql.stage_cards(self.cfg.cards_path, sets)
             )
+            documents = self._read_documents(staged)
 
             logger.info("Connecting to database")
             # One transaction from the schema drop to the last row: a server reading the database
             # meanwhile waits on the drop's locks and then sees the new data, never an empty
             # schema, and a failed load rolls back to the old data.
             with psycopg.connect(self.cfg.dsn, autocommit=False) as conn, conn.cursor() as cur:
-                self._load(cur, digest, sets, staged)
+                self._load(cur, digest, sets, staged, documents)
 
         self._provision_readonly_role()
 
@@ -129,12 +132,25 @@ class Installer:
         logger.info("Reading set metadata")
         return sets_to_sql.read_sets(self.cfg.sets_path)
 
+    def _read_documents(
+        self, staged: yaml_to_sql.StagedCards | None
+    ) -> list[documents_to_sql.Document]:
+        if staged is None:
+            return []
+        logger.info("Reading documents")
+        documents = documents_to_sql.read_documents(self.cfg.documents_path)
+        documents_to_sql.validate_documents(
+            documents, {(row.card_id, row.printing_id) for row in staged.print_rows}
+        )
+        return documents
+
     def _load(
         self,
         cur,
         digest: str,
         sets: dict[str, sets_to_sql.SetRow],
         staged: yaml_to_sql.StagedCards | None,
+        documents: list[documents_to_sql.Document],
     ) -> None:
         schema_exists = self._schema_exists(cur)
         rebuild = not schema_exists or self.cfg.force or self.cfg.if_changed
@@ -154,6 +170,7 @@ class Installer:
         if staged is not None:
             logger.info("Loading cards")
             yaml_to_sql.write_cards(staged, cur)
+            documents_to_sql.load_documents(documents, cur)
             logger.info("Loading print images")
             images_to_sql.load_print_images(self.cfg.images_path, cur)
             images_to_sql.apply_errata_art(cur)
@@ -325,6 +342,12 @@ def parse_args(argv: list[str]) -> InstallerConfig:
         help="Path to set info YAML (default: %(default)s)",
     )
     parser.add_argument(
+        "--documents",
+        type=Path,
+        default=DEFAULT_DOCUMENTS_PATH,
+        help="Path to the directory of document YAML files (default: %(default)s)",
+    )
+    parser.add_argument(
         "--images",
         type=Path,
         default=DEFAULT_IMAGES_PATH,
@@ -365,6 +388,7 @@ def parse_args(argv: list[str]) -> InstallerConfig:
         dsn=args.dsn,
         cards_path=args.cards,
         sets_path=args.sets,
+        documents_path=args.documents,
         images_path=args.images,
         schema_path=args.schema,
         force=args.force,

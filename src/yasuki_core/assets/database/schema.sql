@@ -293,6 +293,17 @@ CREATE TABLE card_backs (
 );
 
 
+-- A published source that changes cards without printing them: an errata sheet, a rulebook's errata
+-- list. One row per file under documents/, keyed by the file's stem.
+CREATE TABLE documents (
+  document_id    TEXT PRIMARY KEY,
+  title          TEXT NOT NULL,
+  issuer         TEXT NOT NULL,
+  effective_date DATE NOT NULL,
+  url            TEXT
+);
+
+
 -- Ordered rules-text/art history for cards that have been errata'd. Sparse: only errata'd cards have
 -- rows. revision_index 0 is the original printing text; higher indices are successive errata, newest
 -- last (the highest index is the current version). The current text and stats are also mirrored onto
