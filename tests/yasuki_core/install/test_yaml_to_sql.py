@@ -1,8 +1,9 @@
 import datetime
 
 import pytest
+import yaml
 
-from yasuki_core.install.sets_to_sql import coerce_date
+from yasuki_core.install.sets_to_sql import SetRow, coerce_date
 from yasuki_core.install.yaml_to_sql import (
     ability_rows,
     build_revisions,
@@ -20,6 +21,7 @@ from yasuki_core.install.yaml_to_sql import (
     _STAT_COL,
     _validate_creates,
     StagedCards,
+    stage_cards,
     write_cards,
 )
 
@@ -208,6 +210,7 @@ def test_most_recent_printing_refuses_a_card_with_no_printings():
 
 def test_print_columns_maps_print_text_to_rules_text_slot():
     entry = {
+        "title": "Card",
         "print_text": "reworded on this printing",
         "flavor_text": "flavor",
         "rarity": "Uncommon",
@@ -225,6 +228,113 @@ def test_print_columns_absent_print_text_is_null():
     # card's own `text` field must not leak onto the printing.
     row = _print_columns({"title": "Card", "text": "card canonical"}, "cid", "some_set", "Some Set")
     assert row.rules_text is None
+
+
+def test_print_columns_carry_the_entrys_own_fields():
+    entry = {
+        "title": "Iron Mine",
+        "text": ":bow:: Produce 2 Gold.",
+        "gold_cost": 2,
+        "gold_production": "2*",
+        "is_unique": True,
+        "story": "a story",
+        "notes": "a note",
+        "errata_text": "a ruling",
+    }
+
+    row = _print_columns(entry, "iron_mine", "some_set", "Some Set")
+
+    assert (row.title, row.entry_text) == ("Iron Mine", ":bow:: Produce 2 Gold.")
+    assert (row.gold_cost, row.gold_production, row.force) == (2, None, None)
+    assert row.extra.obj == {"gold_production_raw": "2*"}
+    assert (row.is_unique, row.story, row.notes) == (True, "a story", "a note")
+    assert row.errata_text == "a ruling"
+
+
+@pytest.mark.parametrize(
+    ("entry", "stored"),
+    [({"title": "Iron Mine"}, None), ({"title": "Iron Mine", "text": ""}, "")],
+    ids=["no text key", "empty text"],
+)
+def test_print_columns_tell_an_absent_text_from_an_empty_one(entry, stored):
+    row = _print_columns(entry, "iron_mine", "some_set", "Some Set")
+
+    assert row.entry_text == stored
+
+
+def _stage_two_printings(tmp_path, older: dict, newer: dict) -> StagedCards:
+    for slug, name, entry in (("old_set", "Old Set", older), ("new_set", "New Set", newer)):
+        (tmp_path / f"{slug}.yaml").write_text(yaml.safe_dump({"set": name, "cards": [entry]}))
+    sets = {
+        "Old Set": _set_row("Old Set", "old_set", datetime.date(2000, 1, 1)),
+        "New Set": _set_row("New Set", "new_set", datetime.date(2020, 1, 1)),
+    }
+    return stage_cards(tmp_path, sets)
+
+
+def _set_row(name: str, slug: str, released: datetime.date) -> SetRow:
+    return SetRow(
+        set_name=name,
+        set_slug=slug,
+        code=None,
+        arc="Arc",
+        release_date=released,
+        digital=False,
+        featured_factions=None,
+        size_raw=None,
+        border=None,
+        notes=None,
+    )
+
+
+def test_stage_cards_keeps_each_printings_own_text_and_stats(tmp_path):
+    staged = _stage_two_printings(
+        tmp_path,
+        older={"title": "Iron Mine", "text": "old wording", "gold_cost": 2},
+        newer={"title": "Iron Mine", "text": "new wording", "gold_cost": 3},
+    )
+
+    stored = {row.printing_id: (row.entry_text, row.gold_cost) for row in staged.print_rows}
+    assert stored == {"old_set": ("old wording", 2), "new_set": ("new wording", 3)}
+    assert staged.cards["iron_mine"][_RULES_TEXT_COL] == "new wording"
+
+
+def test_stage_cards_links_keywords_clans_types_and_decks_to_each_print(tmp_path):
+    staged = _stage_two_printings(
+        tmp_path,
+        older={
+            "title": "Iron Mine",
+            "keywords": ["Mine", "Iron"],
+            "clans": ["Crab"],
+            "types": ["Holding"],
+        },
+        newer={"title": "Iron Mine", "keywords": ["Mine"], "decks": ["Dynasty"]},
+    )
+
+    assert staged.print_keyword_links == {
+        ("iron_mine", "old_set", "Mine"),
+        ("iron_mine", "old_set", "Iron"),
+        ("iron_mine", "new_set", "Mine"),
+    }
+    assert staged.keywords == {"Mine", "Iron"}
+    assert staged.print_clan_links == {("iron_mine", "old_set", "Crab")}
+    assert staged.print_type_links == {("iron_mine", "old_set", "Holding")}
+    assert staged.print_deck_links == {("iron_mine", "new_set", "Dynasty")}
+    assert staged.keyword_links == {("iron_mine", "Mine")}
+
+
+def test_stage_cards_stages_print_legalities(tmp_path):
+    staged = _stage_two_printings(
+        tmp_path,
+        older={"title": "Iron Mine", "legality": ["Legacy"]},
+        newer={"title": "Iron Mine", "legality": ["Legacy", "Shattered Empire"]},
+    )
+
+    assert staged.print_legality_links == {
+        ("iron_mine", "old_set", "Legacy"),
+        ("iron_mine", "new_set", "Legacy"),
+        ("iron_mine", "new_set", "Shattered Empire"),
+    }
 
 
 def test_creates_edges_with_known_endpoints_pass():
@@ -295,7 +405,9 @@ class _SetsOnlyCursor:
 
 
 def test_write_cards_refuses_printings_in_a_set_the_database_lacks():
-    staged = StagedCards(print_rows=[_print_columns({}, "cid", "gone_set", "Gone Set")])
+    staged = StagedCards(
+        print_rows=[_print_columns({"title": "Card"}, "cid", "gone_set", "Gone Set")]
+    )
     cur = _SetsOnlyCursor(["Imperial Edition"])
 
     with pytest.raises(ValueError, match="Gone Set"):

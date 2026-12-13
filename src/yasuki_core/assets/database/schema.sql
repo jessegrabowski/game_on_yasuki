@@ -172,7 +172,7 @@ CREATE TABLE card_legalities (
 
 
 -- `printing_id` is a within-card key derived from the set slug, suffixed when a card has several
--- printings in one set. Per-printing field overrides and unmapped source fields live in `extra`.
+-- printings in one set. `extra` holds the stat strings that have no integer value.
 CREATE TABLE prints (
   print_id             SERIAL PRIMARY KEY,
   card_id              TEXT NOT NULL REFERENCES cards(card_id) ON DELETE CASCADE,
@@ -184,6 +184,27 @@ CREATE TABLE prints (
   subtitle             TEXT,
   rarity               TEXT,
   flavor_text          TEXT,
+
+  -- What this printing's own entry states, copied verbatim and never folded with another printing
+  -- or an erratum. entry_text is the entry's `text:`, NULL when the entry has no such key. A stat
+  -- with no integer value ("+2", "*") is NULL here and kept under "<col>_raw" in extra, as on
+  -- cards. The entry's is_proxy and is_banned stay on the cards row alone.
+  title                TEXT NOT NULL,
+  entry_text           TEXT,
+  gold_cost            INTEGER,
+  focus                INTEGER,
+  force                INTEGER,
+  chi                  INTEGER,
+  honor_requirement    INTEGER,
+  personal_honor       INTEGER,
+  province_strength    INTEGER,
+  starting_honor       INTEGER,
+  gold_production      INTEGER,
+  is_unique            BOOLEAN NOT NULL DEFAULT FALSE,
+  story                TEXT,
+  notes                TEXT,
+  errata_text          TEXT,
+
   -- This printing's own rules wording, kept only when it differs from the card's canonical text
   -- (e.g. a reprint reworded the ability). NULL means "no printing-specific text"; readers fall
   -- back to cards.rules_text, which follows the most-recent-printing + errata standard.
@@ -221,6 +242,32 @@ CREATE TABLE print_legalities (
   print_id    INTEGER NOT NULL REFERENCES prints(print_id) ON DELETE CASCADE,
   format_name TEXT NOT NULL REFERENCES formats(name) ON DELETE CASCADE,
   PRIMARY KEY (print_id, format_name)
+);
+
+-- What each printing's own entry lists, parallel to the card-keyed tables above. print_keywords
+-- holds the keywords the entry lists and none inherited from an ability.
+CREATE TABLE print_clans (
+  print_id INTEGER NOT NULL REFERENCES prints(print_id) ON DELETE CASCADE,
+  clan     TEXT NOT NULL,
+  PRIMARY KEY (print_id, clan)
+);
+
+CREATE TABLE print_types (
+  print_id INTEGER NOT NULL REFERENCES prints(print_id) ON DELETE CASCADE,
+  type     card_type NOT NULL,
+  PRIMARY KEY (print_id, type)
+);
+
+CREATE TABLE print_decks (
+  print_id INTEGER NOT NULL REFERENCES prints(print_id) ON DELETE CASCADE,
+  deck     deck_type NOT NULL,
+  PRIMARY KEY (print_id, deck)
+);
+
+CREATE TABLE print_keywords (
+  print_id INTEGER NOT NULL REFERENCES prints(print_id) ON DELETE CASCADE,
+  keyword  TEXT NOT NULL REFERENCES keywords(keyword) ON DELETE CASCADE,
+  PRIMARY KEY (print_id, keyword)
 );
 
 -- Every image a printing carries, in source order. `role` is front / back / alt; `sha256` is the

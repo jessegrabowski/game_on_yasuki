@@ -222,3 +222,82 @@ def test_a_rebuild_that_fails_mid_load_leaves_the_previous_data(
 def test_if_changed_refuses_to_skip_part_of_the_rebuild(skip):
     with pytest.raises(SystemExit):
         install_db.parse_args(["--if-changed", skip])
+
+
+@pytest.mark.db
+def test_each_printing_is_stored_as_its_own_entry_states_it(empty_database, monkeypatch, tmp_path):
+    monkeypatch.delenv("POSTGRES_RO_USER", raising=False)
+    (tmp_path / "imperial_edition.yaml").write_text(
+        "set: Imperial Edition\n"
+        "cards:\n"
+        "- title: Iron Mine\n"
+        "  text: old wording\n"
+        "  gold_cost: 2\n"
+        "  gold_production: '2*'\n"
+        "  is_unique: true\n"
+        "  story: a story\n"
+        "  notes: a note\n"
+        "  errata_text: a ruling\n"
+        "  types: [Holding]\n"
+        "  decks: [Dynasty]\n"
+        "  clans: [Crab]\n"
+        "  keywords: [Mine, Iron]\n"
+        "  legality: [Imperial]\n"
+    )
+    (tmp_path / "emerald_edition.yaml").write_text(
+        "set: Emerald Edition\n"
+        "cards:\n"
+        "- title: Iron Mine\n"
+        "  text: new wording\n"
+        "  gold_cost: 3\n"
+        "  types: [Holding]\n"
+        "  keywords: [Mine]\n"
+        "  legality: [Imperial, Jade]\n"
+    )
+
+    assert install_db.main(["--dsn", empty_database, "--cards", str(tmp_path)]) == 0
+
+    print_rows = _query(
+        empty_database,
+        "SELECT printing_id, title, entry_text, gold_cost, gold_production, is_unique, story, "
+        "notes, errata_text, extra FROM prints ORDER BY gold_cost",
+    )
+    assert print_rows == [
+        (
+            "imperial_edition",
+            "Iron Mine",
+            "old wording",
+            2,
+            None,
+            True,
+            "a story",
+            "a note",
+            "a ruling",
+            {"gold_production_raw": "2*"},
+        ),
+        ("emerald_edition", "Iron Mine", "new wording", 3, None, False, None, None, None, {}),
+    ]
+    listed = """
+        SELECT p.printing_id, array_agg({column}::text ORDER BY {column}::text)
+        FROM prints p JOIN {table} USING (print_id) GROUP BY p.printing_id ORDER BY p.printing_id
+    """
+    assert _query(empty_database, listed.format(table="print_keywords", column="keyword")) == [
+        ("emerald_edition", ["Mine"]),
+        ("imperial_edition", ["Iron", "Mine"]),
+    ]
+    assert _query(
+        empty_database, listed.format(table="print_legalities", column="format_name")
+    ) == [
+        ("emerald_edition", ["Imperial", "Jade"]),
+        ("imperial_edition", ["Imperial"]),
+    ]
+    assert _query(empty_database, listed.format(table="print_types", column="type")) == [
+        ("emerald_edition", ["Holding"]),
+        ("imperial_edition", ["Holding"]),
+    ]
+    assert _query(empty_database, listed.format(table="print_clans", column="clan")) == [
+        ("imperial_edition", ["Crab"])
+    ]
+    assert _query(empty_database, listed.format(table="print_decks", column="deck")) == [
+        ("imperial_edition", ["Dynasty"])
+    ]

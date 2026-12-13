@@ -181,6 +181,31 @@ class PrintRow(NamedTuple):
     publisher_url: str | None
     doublesided: bool
     legal_date: datetime.date | None
+    title: str
+    entry_text: str | None
+    gold_cost: int | None
+    focus: int | None
+    force: int | None
+    chi: int | None
+    honor_requirement: int | None
+    personal_honor: int | None
+    province_strength: int | None
+    starting_honor: int | None
+    gold_production: int | None
+    is_unique: bool
+    story: str | None
+    notes: str | None
+    errata_text: str | None
+    extra: Json
+
+
+# The prints insert takes a PrintRow as is, so its column list follows the tuple's field order.
+# The row names its set, which the insert resolves to the set's id.
+_PRINT_COLUMNS = ", ".join("set_id" if field == "set_name" else field for field in PrintRow._fields)
+_PRINT_VALUES = ", ".join(
+    "(SELECT set_id FROM l5r_sets WHERE set_name = %s)" if field == "set_name" else "%s"
+    for field in PrintRow._fields
+)
 
 
 class RevisionRow(NamedTuple):
@@ -308,16 +333,7 @@ def _card_columns(
 ) -> tuple[list[Any], dict[str, str]]:
     """Build the cards-table row for an entry, plus the `extra` payload for non-integer stats."""
     title = entry["title"]
-    extra: dict[str, str] = {}
-    stats: dict[str, int | None] = {}
-    for col in STAT_FIELDS:
-        value = entry.get(col)
-        if isinstance(value, int):
-            stats[col] = value
-        else:
-            stats[col] = None
-            if value is not None:
-                extra[f"{col}_raw"] = str(value)
+    stats, extra = _split_stats(entry)
     row = [
         card_id,
         card_slug(extended_title),
@@ -348,12 +364,38 @@ def _card_columns(
     return row, extra
 
 
+def _split_stats(entry: CardEntry) -> tuple[dict[str, int | None], dict[str, str]]:
+    """Split an entry's stats into integer column values and the ``extra`` payload.
+
+    Returns
+    -------
+    stats : dict of str to int or None
+        Every name in ``STAT_FIELDS``, None where the entry has no integer value for it.
+    extra : dict of str to str
+        ``<col>_raw`` for each stat the entry gives a non-integer value.
+    """
+    stats: dict[str, int | None] = {}
+    extra: dict[str, str] = {}
+    for col in STAT_FIELDS:
+        value = entry.get(col)
+        if isinstance(value, int):
+            stats[col] = value
+        else:
+            stats[col] = None
+            if value is not None:
+                extra[f"{col}_raw"] = str(value)
+    return stats, extra
+
+
 def _print_columns(entry: CardEntry, card_id: str, printing_id: str, set_name: str) -> PrintRow:
     """Build the prints-table row for one YAML entry (one printing of a card).
 
     ``print_text`` is this printing's own rules wording, authored only where it differs from the
     card's canonical text. When absent the column is None and readers fall back to
     ``cards.rules_text`` (the most-recent-printing + errata standard).
+
+    The title, printed text, stats, uniqueness, story and notes are the entry's own, read from no
+    other printing of the card.
 
     Parameters
     ----------
@@ -371,23 +413,32 @@ def _print_columns(entry: CardEntry, card_id: str, printing_id: str, set_name: s
     row : PrintRow
         The values for the ``prints`` insert.
     """
+    stats, extra = _split_stats(entry)
     return PrintRow(
-        card_id,
-        printing_id,
-        set_name,
-        entry.get("subtitle"),
-        entry.get("rarity"),
-        entry.get("flavor_text"),
-        entry.get("print_text"),
-        entry.get("back_title"),
-        entry.get("back_flavor"),
-        entry.get("artist"),
-        entry.get("designer"),
-        entry.get("collector_number"),
-        entry.get("publisher"),
-        entry.get("publisher_url"),
-        bool(entry.get("doublesided")),
-        coerce_date(entry.get("legal_date")),
+        card_id=card_id,
+        printing_id=printing_id,
+        set_name=set_name,
+        subtitle=entry.get("subtitle"),
+        rarity=entry.get("rarity"),
+        flavor_text=entry.get("flavor_text"),
+        rules_text=entry.get("print_text"),
+        back_title=entry.get("back_title"),
+        back_flavor=entry.get("back_flavor"),
+        artist=entry.get("artist"),
+        designer=entry.get("designer"),
+        collector_number_raw=entry.get("collector_number"),
+        publisher=entry.get("publisher"),
+        publisher_url=entry.get("publisher_url"),
+        doublesided=bool(entry.get("doublesided")),
+        legal_date=coerce_date(entry.get("legal_date")),
+        title=entry["title"],
+        entry_text=entry.get("text"),
+        **stats,
+        is_unique=bool(entry.get("is_unique")),
+        story=entry.get("story"),
+        notes=entry.get("notes"),
+        errata_text=entry.get("errata_text"),
+        extra=Json(extra),
     )
 
 
@@ -520,6 +571,11 @@ class StagedCards:
     formats: set[str] = field(default_factory=set)
     legality_links: set[tuple[str, str]] = field(default_factory=set)
     print_rows: list[PrintRow] = field(default_factory=list)
+    print_clan_links: set[tuple[str, str, str]] = field(default_factory=set)
+    print_type_links: set[tuple[str, str, str]] = field(default_factory=set)
+    print_deck_links: set[tuple[str, str, str]] = field(default_factory=set)
+    print_keyword_links: set[tuple[str, str, str]] = field(default_factory=set)
+    print_legality_links: set[tuple[str, str, str]] = field(default_factory=set)
     number_map: dict[tuple[str, str], list[tuple[str | None, int]]] = field(default_factory=dict)
     revision_rows: list[RevisionRow] = field(default_factory=list)
     ability_table: list[AbilityRow] = field(default_factory=list)
@@ -605,6 +661,7 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow]) -> StagedCards:
             staged.number_map[(card_id, printing_id)] = parse_collector_numbers(
                 entry.get("collector_number")
             )
+            _stage_print_links(staged, entry, card_id, printing_id)
 
     for card_id, dated_entries in printings.items():
         entry = most_recent_printing(dated_entries)
@@ -667,6 +724,25 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow]) -> StagedCards:
             staged.inherited_links.add((card_id, kw))
 
     return staged
+
+
+def _stage_print_links(
+    staged: StagedCards, entry: CardEntry, card_id: str, printing_id: str
+) -> None:
+    """Stage what one entry lists for its own printing, keyed ``(card_id, printing_id, value)``.
+
+    Every keyword the entry lists also joins ``staged.keywords``, which ``print_keywords``
+    references.
+    """
+    staged.print_clan_links.update((card_id, printing_id, c) for c in entry.get("clans", []))
+    staged.print_type_links.update((card_id, printing_id, t) for t in entry.get("types", []))
+    staged.print_deck_links.update((card_id, printing_id, d) for d in entry.get("decks", []))
+    staged.print_legality_links.update(
+        (card_id, printing_id, fmt) for fmt in entry.get("legality", [])
+    )
+    for kw in entry.get("keywords", []):
+        staged.keywords.add(kw)
+        staged.print_keyword_links.add((card_id, printing_id, kw))
 
 
 def write_cards(staged: StagedCards, cur: psycopg.Cursor) -> None:
@@ -789,15 +865,8 @@ def _insert_all(cur, staged: StagedCards) -> None:
     )
 
     cur.executemany(
-        """
-        INSERT INTO prints (
-          card_id, printing_id, set_id, subtitle, rarity, flavor_text, rules_text, back_title,
-          back_flavor, artist, designer, collector_number_raw, publisher, publisher_url, doublesided,
-          legal_date
-        ) VALUES (
-          %s, %s, (SELECT set_id FROM l5r_sets WHERE set_name = %s),
-          %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s
-        )
+        f"""
+        INSERT INTO prints ({_PRINT_COLUMNS}) VALUES ({_PRINT_VALUES})
         ON CONFLICT (card_id, printing_id) DO NOTHING
         """,
         staged.print_rows,
@@ -822,6 +891,18 @@ def _insert_all(cur, staged: StagedCards) -> None:
             "INSERT INTO print_numbers (print_id, subset, number_int, position) "
             "VALUES (%s, %s, %s, %s)",
             number_rows,
+        )
+
+    for table, column, links in (
+        ("print_clans", "clan", staged.print_clan_links),
+        ("print_types", "type", staged.print_type_links),
+        ("print_decks", "deck", staged.print_deck_links),
+        ("print_keywords", "keyword", staged.print_keyword_links),
+        ("print_legalities", "format_name", staged.print_legality_links),
+    ):
+        cur.executemany(
+            f"INSERT INTO {table} (print_id, {column}) VALUES (%s, %s) ON CONFLICT DO NOTHING",
+            [(print_ids[card_id, printing_id], value) for card_id, printing_id, value in links],
         )
 
     # Sets are already loaded, so each format's arc and chronological legal_from can be resolved
