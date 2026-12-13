@@ -8,14 +8,13 @@ yasuki_core.install.yaml_to_sql
 .. autosummary::
 
     AbilityRow
+    Amendment
     CardEntry
     CardFile
     CardRevision
-    Erratum
     PrintRow
     RevisionRow
     StagedCards
-    StagedErratum
 
 .. rubric:: Functions
 

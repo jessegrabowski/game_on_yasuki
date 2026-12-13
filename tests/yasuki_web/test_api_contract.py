@@ -339,6 +339,23 @@ def test_card_detail_shape(client):
         assert print_["back_era"] in ("old", "new")  # which generic card back to flip to
 
 
+def test_card_detail_lists_an_errata_d_cards_revisions_with_their_source(client):
+    revisions = client.get("/api/cards/political_standoff").json()["revisions"]
+
+    assert [revision["revision_index"] for revision in revisions] == [0, 1]
+    original, current = revisions
+    assert (original["source"], original["source_url"], original["effective_date"]) == (
+        None,
+        None,
+        None,
+    )
+    assert current["source"] == "Onyx Lives July 2026 Errata"
+    assert current["source_url"].endswith("/july-2026-errata")
+    assert current["effective_date"] == "2026-07-01"
+    assert current["image_path"] == "sets/shattered_empire/political_standoff__errata_2026_07.jpg"
+    assert "diff" in original
+
+
 def test_card_page_renders_og_tags(client):
     # The shareable /card page server-renders OpenGraph tags so links unfurl in chat. The
     # set_slug in the path pins which printing's art the tags point at; an unknown card is a 404.

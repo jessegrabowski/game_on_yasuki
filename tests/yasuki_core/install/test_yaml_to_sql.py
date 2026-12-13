@@ -3,9 +3,11 @@ import datetime
 import pytest
 import yaml
 
+from yasuki_core.install.documents_to_sql import Document, DocumentEntry
 from yasuki_core.install.sets_to_sql import SetRow, coerce_date
 from yasuki_core.install.yaml_to_sql import (
     ability_rows,
+    Amendment,
     build_revisions,
     most_recent_printing,
     parse_collector_numbers,
@@ -107,86 +109,80 @@ def test_back_face_without_matching_front_raises():
         _link_and_validate_back_faces(cards, {"orphan__back": "Orphan"}, {"orphan__back"})
 
 
+def _amendment(**overrides) -> Amendment:
+    fields = {
+        "document_id": "july_errata",
+        "effective_date": datetime.date(2026, 7, 1),
+        "rules_text": "new text",
+        "stats": {},
+        "image_path": None,
+        "notes": None,
+        "home_text": "",
+    }
+    return Amendment(**{**fields, **overrides})
+
+
 def test_build_revisions_puts_original_first_and_current_last():
-    errata = [
-        {
-            "date": "2026-07-01",
-            "source": "July 2026",
-            "source_url": "https://example.test/errata",
-            "text": "new text",
-            "art": "ring__errata.jpg",
-            "set_slug": "rise_of_otosan_uchi",
-        },
-    ]
-    revisions = build_revisions("old text", errata)
+    amendment = _amendment(image_path="sets/rise_of_otosan_uchi/ring__errata.jpg")
+
+    revisions = build_revisions("old text", [amendment])
+
     assert [r.revision_index for r in revisions] == [0, 1]
     original, current = revisions
     assert original.rules_text == "old text"
-    assert (
-        original.source is None and original.effective_date is None and original.image_path is None
+    assert (original.document_id, original.effective_date, original.image_path) == (
+        None,
+        None,
+        None,
     )
-    assert original.source_url is None
     assert current.rules_text == "new text"
-    assert current.source == "July 2026"
-    assert current.source_url == "https://example.test/errata"
+    assert current.document_id == "july_errata"
     assert current.effective_date == datetime.date(2026, 7, 1)
     assert current.image_path == "sets/rise_of_otosan_uchi/ring__errata.jpg"
     assert current.stats == {}
 
 
-def test_build_revisions_sorts_errata_by_effective_date():
-    errata = [
-        {"date": "2026-07-01", "text": "second"},
-        {"date": "2024-01-01", "text": "first"},
+def test_build_revisions_sorts_amendments_by_effective_date():
+    amendments = [
+        _amendment(effective_date=datetime.date(2026, 7, 1), rules_text="second"),
+        _amendment(effective_date=datetime.date(2024, 1, 1), rules_text="first"),
     ]
-    revisions = build_revisions("orig", errata)
+
+    revisions = build_revisions("orig", amendments)
+
     assert [r.rules_text for r in revisions] == ["orig", "first", "second"]
     assert [r.revision_index for r in revisions] == [0, 1, 2]
 
 
-def test_build_revisions_rejects_unparseable_date():
-    with pytest.raises(ValueError, match="unparseable date"):
-        build_revisions("orig", [{"date": "2026-13-05", "text": "bad month"}])
-
-
-def test_build_revisions_rejects_missing_date():
-    with pytest.raises(ValueError, match="unparseable date"):
-        build_revisions("orig", [{"text": "no date at all"}])
-
-
-def test_build_revisions_captures_only_integer_stat_overrides():
-    errata = [{"date": "2026-07-01", "text": "t", "force": 5, "chi": 3, "gold_cost": "+2"}]
-    revision = build_revisions("orig", errata)[-1]
-    assert revision.stats == {"force": 5, "chi": 3}  # the non-integer "+2" is not a stat override
-    assert revision.image_path is None  # no art on this erratum
-
-
-def test_revision_baseline_uses_oldest_erratum_home_text():
-    # The oldest erratum's home printing supplies rev 0, even when a later erratum came from
-    # elsewhere.
-    errata = [
-        {"date": "2026-07-01", "home_text": "shattered empire text"},
-        {"date": "2024-01-01", "home_text": "pre-errata printed text"},
+def test_revision_baseline_uses_oldest_amendments_home_text():
+    amendments = [
+        _amendment(effective_date=datetime.date(2026, 7, 1), home_text="shattered empire text"),
+        _amendment(effective_date=datetime.date(2024, 1, 1), home_text="pre-errata printed text"),
     ]
-    assert _revision_baseline(errata, "first-seen fallback") == "pre-errata printed text"
+
+    assert _revision_baseline(amendments, "first-seen fallback") == "pre-errata printed text"
 
 
 def test_revision_baseline_falls_back_when_home_text_absent():
-    assert (
-        _revision_baseline([{"date": "2026-07-01"}], "first-seen fallback") == "first-seen fallback"
+    assert _revision_baseline([_amendment(home_text="")], "first-seen fallback") == (
+        "first-seen fallback"
     )
 
 
 def test_apply_current_revision_overrides_text_and_accumulates_stats():
     row, _ = _card_columns("x", "X", {"title": "X", "force": 2, "chi": 2})
-    errata = [
-        {"date": "2024-01-01", "text": "mid", "force": 4},
-        {"date": "2026-07-01", "text": "current", "chi": 5},
+    amendments = [
+        _amendment(effective_date=datetime.date(2024, 1, 1), rules_text="mid", stats={"force": 4}),
+        _amendment(
+            effective_date=datetime.date(2026, 7, 1), rules_text="current", stats={"chi": 5}
+        ),
     ]
-    _apply_current_revision(row, build_revisions("orig", errata))
+
+    _apply_current_revision(row, build_revisions("orig", amendments))
+
     assert row[_RULES_TEXT_COL] == "current"
-    assert row[_STAT_COL["force"]] == 4  # set by the earlier erratum, unchanged by the later one
-    assert row[_STAT_COL["chi"]] == 5  # overridden by the later erratum
+    assert row[_STAT_COL["force"]] == 4  # set by the earlier amendment, unchanged by the later one
+    assert row[_STAT_COL["chi"]] == 5  # overridden by the later amendment
 
 
 def test_most_recent_printing_picks_the_newest_printing():
@@ -262,14 +258,16 @@ def test_print_columns_tell_an_absent_text_from_an_empty_one(entry, stored):
     assert row.entry_text == stored
 
 
-def _stage_two_printings(tmp_path, older: dict, newer: dict) -> StagedCards:
+def _stage_two_printings(
+    tmp_path, older: dict, newer: dict, documents: tuple[Document, ...] = ()
+) -> StagedCards:
     for slug, name, entry in (("old_set", "Old Set", older), ("new_set", "New Set", newer)):
         (tmp_path / f"{slug}.yaml").write_text(yaml.safe_dump({"set": name, "cards": [entry]}))
     sets = {
         "Old Set": _set_row("Old Set", "old_set", datetime.date(2000, 1, 1)),
         "New Set": _set_row("New Set", "new_set", datetime.date(2020, 1, 1)),
     }
-    return stage_cards(tmp_path, sets)
+    return stage_cards(tmp_path, sets, list(documents))
 
 
 def _set_row(name: str, slug: str, released: datetime.date) -> SetRow:
@@ -321,6 +319,76 @@ def test_stage_cards_links_keywords_clans_types_and_decks_to_each_print(tmp_path
     assert staged.print_type_links == {("iron_mine", "old_set", "Holding")}
     assert staged.print_deck_links == {("iron_mine", "new_set", "Dynasty")}
     assert staged.keyword_links == {("iron_mine", "Mine")}
+
+
+def _document_amending(printing_id: str, **entry_overrides) -> Document:
+    entry = {
+        "card_id": "iron_mine",
+        "printing_id": printing_id,
+        "rules_text": "amended wording",
+        "stats": {},
+        "art": None,
+        "notes": None,
+    }
+    return Document(
+        document_id="july_errata",
+        title="July Errata",
+        issuer="The Rules Team",
+        effective_date=datetime.date(2026, 7, 1),
+        url=None,
+        entries=(DocumentEntry(**{**entry, **entry_overrides}),),
+    )
+
+
+def test_stage_cards_builds_a_cards_revisions_from_a_document_entry(tmp_path):
+    document = _document_amending(
+        "old_set", stats={"gold_cost": 4}, art="iron_mine__errata.jpg", notes="a note"
+    )
+
+    staged = _stage_two_printings(
+        tmp_path,
+        older={"title": "Iron Mine", "text": "old wording", "gold_cost": 2},
+        newer={"title": "Iron Mine", "text": "new wording", "gold_cost": 3},
+        documents=(document,),
+    )
+
+    revisions = [
+        (row.revision_index, row.effective_date, row.document_id, row.rules_text, row.stats.obj)
+        for row in staged.revision_rows
+    ]
+    assert revisions == [
+        (0, None, None, "old wording", {}),
+        (1, datetime.date(2026, 7, 1), "july_errata", "amended wording", {"gold_cost": 4}),
+    ]
+    amended = staged.revision_rows[1]
+    assert (amended.image_path, amended.notes) == ("sets/old_set/iron_mine__errata.jpg", "a note")
+    card = staged.cards["iron_mine"]
+    assert (card[_RULES_TEXT_COL], card[_STAT_COL["gold_cost"]]) == ("amended wording", 4)
+
+
+def test_stage_cards_refuses_a_document_naming_a_printing_the_card_lacks(tmp_path):
+    with pytest.raises(ValueError, match="unknown printings"):
+        _stage_two_printings(
+            tmp_path,
+            older={"title": "Iron Mine"},
+            newer={"title": "Iron Mine"},
+            documents=(_document_amending("jade_edition"),),
+        )
+
+
+@pytest.mark.parametrize(
+    "stats",
+    [{"gold": 4}, {"gold_cost": "+2"}, {"gold_cost": True}],
+    ids=["not a stat column", "not an integer", "a boolean"],
+)
+def test_stage_cards_refuses_a_stat_change_that_is_not_an_integer_stat(tmp_path, stats):
+    with pytest.raises(ValueError, match="july_errata gives iron_mine"):
+        _stage_two_printings(
+            tmp_path,
+            older={"title": "Iron Mine"},
+            newer={"title": "Iron Mine"},
+            documents=(_document_amending("old_set", stats=stats),),
+        )
 
 
 def test_stage_cards_stages_print_legalities(tmp_path):

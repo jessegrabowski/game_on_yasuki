@@ -112,10 +112,12 @@ class Installer:
             # Every row is built before the transaction opens, so the locks the schema drop takes
             # cover only the inserts.
             sets = {} if self.cfg.skip_sets and self.cfg.skip_cards else self._read_sets()
+            documents = [] if self.cfg.skip_cards else self._read_documents()
             staged = (
-                None if self.cfg.skip_cards else yaml_to_sql.stage_cards(self.cfg.cards_path, sets)
+                None
+                if self.cfg.skip_cards
+                else yaml_to_sql.stage_cards(self.cfg.cards_path, sets, documents)
             )
-            documents = self._read_documents(staged)
 
             logger.info("Connecting to database")
             # One transaction from the schema drop to the last row: a server reading the database
@@ -132,17 +134,9 @@ class Installer:
         logger.info("Reading set metadata")
         return sets_to_sql.read_sets(self.cfg.sets_path)
 
-    def _read_documents(
-        self, staged: yaml_to_sql.StagedCards | None
-    ) -> list[documents_to_sql.Document]:
-        if staged is None:
-            return []
+    def _read_documents(self) -> list[documents_to_sql.Document]:
         logger.info("Reading documents")
-        documents = documents_to_sql.read_documents(self.cfg.documents_path)
-        documents_to_sql.validate_documents(
-            documents, {(row.card_id, row.printing_id) for row in staged.print_rows}
-        )
-        return documents
+        return documents_to_sql.read_documents(self.cfg.documents_path)
 
     def _load(
         self,
@@ -168,9 +162,10 @@ class Installer:
             logger.info("Skipping set metadata import")
 
         if staged is not None:
+            logger.info("Loading documents")
+            documents_to_sql.load_documents(documents, cur)
             logger.info("Loading cards")
             yaml_to_sql.write_cards(staged, cur)
-            documents_to_sql.load_documents(documents, cur)
             logger.info("Loading print images")
             images_to_sql.load_print_images(self.cfg.images_path, cur)
             images_to_sql.apply_errata_art(cur)

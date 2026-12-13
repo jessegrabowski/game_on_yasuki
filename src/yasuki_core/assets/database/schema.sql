@@ -315,8 +315,8 @@ CREATE TABLE card_revisions (
   card_id        TEXT NOT NULL REFERENCES cards(card_id) ON DELETE CASCADE,
   revision_index INTEGER NOT NULL,   -- 0 = original; ascending by effective date; highest = current
   effective_date DATE,               -- when this text took effect; null for the original
-  source         TEXT,               -- e.g. 'Onyx Lives July 2026 Errata'; null for the original
-  source_url     TEXT,               -- where the erratum was announced; null for the original
+  -- The document that issued this text; null for the original.
+  document_id    TEXT REFERENCES documents(document_id),
   rules_text     TEXT NOT NULL,
   -- Stat changes this revision introduced (gold_cost, focus, ...); empty when the errata was text
   -- only. Cumulative current values live on the cards row.

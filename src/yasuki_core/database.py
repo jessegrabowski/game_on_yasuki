@@ -447,11 +447,12 @@ def get_card_revisions(card_id: str) -> list[dict]:
         with conn.cursor() as cur:
             cur.execute(
                 """
-                SELECT revision_index, effective_date, source, source_url, rules_text, stats,
-                       image_path, notes
-                FROM card_revisions
-                WHERE card_id = %s
-                ORDER BY revision_index
+                SELECT r.revision_index, r.effective_date, d.title AS source, d.url AS source_url,
+                       r.rules_text, r.stats, r.image_path, r.notes
+                FROM card_revisions r
+                LEFT JOIN documents d USING (document_id)
+                WHERE r.card_id = %s
+                ORDER BY r.revision_index
                 """,
                 (card_id,),
             )
