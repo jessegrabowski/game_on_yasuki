@@ -1,3 +1,4 @@
+import datetime
 import subprocess
 import sys
 from pathlib import Path
@@ -67,6 +68,7 @@ def test_schema_exists_without_force_skips_schema_creation(monkeypatch):
         dsn="fake",
         cards_path=Path("sets"),
         sets_path=Path("set_info.yaml"),
+        documents_path=Path("documents"),
         images_path=Path("images"),
         schema_path=Path("schema.sql"),
         force=False,
@@ -112,6 +114,7 @@ def test_force_drop_calls_reset(monkeypatch):
         dsn="fake",
         cards_path=Path("sets"),
         sets_path=Path("set_info.yaml"),
+        documents_path=Path("documents"),
         images_path=Path("images"),
         schema_path=Path("schema.sql"),
         force=True,
@@ -216,6 +219,68 @@ def test_a_rebuild_that_fails_mid_load_leaves_the_previous_data(
         install_db.main(["--dsn", empty_database, "--force", "--cards", str(tmp_path)])
 
     assert _query(empty_database, "SELECT count(*) FROM cards") == before
+
+
+@pytest.mark.db
+def test_a_document_file_becomes_a_documents_row(empty_database, monkeypatch, tmp_path):
+    monkeypatch.delenv("POSTGRES_RO_USER", raising=False)
+    cards, documents = tmp_path / "sets", tmp_path / "documents"
+    cards.mkdir()
+    documents.mkdir()
+    (cards / "imperial_edition.yaml").write_text(
+        "set: Imperial Edition\ncards:\n- title: Iron Mine\n  types: [Holding]\n"
+    )
+    (documents / "july_errata.yaml").write_text(
+        "title: July Errata\n"
+        "issuer: The Rules Team\n"
+        "date: 2026-07-01\n"
+        "url: https://example.com/july-errata\n"
+        "entries:\n"
+        "- card: iron_mine\n"
+        "  printing: imperial_edition\n"
+        "  text: new wording\n"
+    )
+    arguments = ["--dsn", empty_database, "--cards", str(cards), "--documents", str(documents)]
+
+    assert install_db.main(arguments) == 0
+
+    assert _query(
+        empty_database, "SELECT document_id, title, issuer, effective_date, url FROM documents"
+    ) == [
+        (
+            "july_errata",
+            "July Errata",
+            "The Rules Team",
+            datetime.date(2026, 7, 1),
+            "https://example.com/july-errata",
+        )
+    ]
+
+
+@pytest.mark.db
+def test_a_document_naming_an_unknown_card_stops_the_install(empty_database, monkeypatch, tmp_path):
+    monkeypatch.delenv("POSTGRES_RO_USER", raising=False)
+    cards, documents = tmp_path / "sets", tmp_path / "documents"
+    cards.mkdir()
+    documents.mkdir()
+    (cards / "imperial_edition.yaml").write_text(
+        "set: Imperial Edition\ncards:\n- title: Iron Mine\n  types: [Holding]\n"
+    )
+    (documents / "july_errata.yaml").write_text(
+        "title: July Errata\n"
+        "issuer: The Rules Team\n"
+        "date: 2026-07-01\n"
+        "entries:\n"
+        "- card: iron_mien\n"
+        "  printing: imperial_edition\n"
+        "  text: new wording\n"
+    )
+    arguments = ["--dsn", empty_database, "--cards", str(cards), "--documents", str(documents)]
+
+    with pytest.raises(ValueError, match="unknown card ids"):
+        install_db.main(arguments)
+
+    assert _query(empty_database, "SELECT to_regclass('cards') IS NULL") == [(True,)]
 
 
 @pytest.mark.parametrize("skip", ["--skip-sets", "--skip-cards"])

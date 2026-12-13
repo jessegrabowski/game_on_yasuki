@@ -1,9 +1,14 @@
 import datetime
+import logging
 from pathlib import Path
 from typing import NamedTuple
 
+import psycopg
+
 from yasuki_core.install.sets_to_sql import coerce_date
 from yasuki_core.yaml_io import read_yaml
+
+logger = logging.getLogger(__name__)
 
 
 class DocumentEntry(NamedTuple):
@@ -105,3 +110,36 @@ def validate_documents(documents: list[Document], prints: set[tuple[str, str]]) 
     unknown_prints = named.difference(prints)
     if unknown_prints:
         raise ValueError(f"documents name unknown printings: {sorted(unknown_prints)}")
+
+
+def load_documents(documents: list[Document], cur: psycopg.Cursor) -> None:
+    """
+    Upsert one ``documents`` row per document.
+
+    Parameters
+    ----------
+    documents : list of Document
+        The documents from :func:`read_documents`.
+    cur : psycopg.Cursor
+        Cursor inside the installer's transaction, which commits.
+    """
+    cur.executemany(
+        """
+        INSERT INTO documents (document_id, title, issuer, effective_date, url)
+        VALUES (%s, %s, %s, %s, %s)
+        ON CONFLICT (document_id) DO UPDATE SET
+          title = EXCLUDED.title, issuer = EXCLUDED.issuer,
+          effective_date = EXCLUDED.effective_date, url = EXCLUDED.url
+        """,
+        [
+            (
+                document.document_id,
+                document.title,
+                document.issuer,
+                document.effective_date,
+                document.url,
+            )
+            for document in documents
+        ],
+    )
+    logger.info("Loaded %d documents", len(documents))

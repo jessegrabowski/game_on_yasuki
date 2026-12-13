@@ -14,6 +14,7 @@ yasuki_core.install.documents_to_sql
 
 .. autosummary::
 
+    load_documents
     read_documents
     validate_documents
 
