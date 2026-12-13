@@ -1034,10 +1034,15 @@ def _gonshiro_in_a_province() -> EngineSession:
 def test_gonshiro_is_dishonored_before_he_enters_play(reacting):
     # A card reacting to his entry sees him already dishonorable (CR, Timing: "before").
     seen: list[bool] = []
+
+    def record_seen(ctx) -> list:
+        seen.append(ctx.game.table.cards_by_id[ctx.event.card_id].dishonorable)
+        return []
+
     reacting(
         EnteredPlay,
         "entry_probe",
-        lambda ctx: seen.append(ctx.game.table.cards_by_id[ctx.event.card_id].dishonorable) or [],
+        record_seen,
     )
     session = _gonshiro_in_a_province()
     put_in_play(session.game, personality("probe", printed_id="entry_probe"))

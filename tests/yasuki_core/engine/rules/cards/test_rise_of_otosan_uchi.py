@@ -1779,7 +1779,12 @@ GAKUYA = "matsu_gakuya_experienced"
 def test_gakuya_enters_play_dishonorable_without_being_dishonored(reacting):
     # Arriving in a state is not a change of state, so nothing is announced for a card to react to.
     seen: list[str] = []
-    reacting(Dishonored, "dishonor_probe", lambda ctx: seen.append(ctx.event.card_id) or [])
+
+    def record_seen(ctx) -> list:
+        seen.append(ctx.event.card_id)
+        return []
+
+    reacting(Dishonored, "dishonor_probe", record_seen)
     state = TableState.empty_two_seat()
     put_in_play(state, stronghold(P1, gold_production=8))
     put_in_play(state, personality("probe", printed_id="dishonor_probe"))

@@ -492,10 +492,15 @@ def test_a_reaction_to_the_displaced_card_sees_the_province_it_left(reacting):
     Clan, take the Imperial Favor" should resolve while the Province is still the one Meiji left.
     """
     seen = []
+
+    def record_seen(ctx) -> list:
+        seen.append([card.id for card in _province(ctx.game.table, 1).cards])
+        return []
+
     reacting(
         CardDiscarded,
         "legacy_probe",
-        lambda ctx: seen.append([card.id for card in _province(ctx.game.table, 1).cards]) or [],
+        record_seen,
     )
     session = _dynasty_session(legacy_in="deck")
     put_in_play(session.game, holding("P1-eyes", owner=PlayerId.P1, printed_id="legacy_probe"))
@@ -526,7 +531,12 @@ def test_an_arc_without_legacy_deals_no_legacy_proxy():
 
 def test_legacy_resolves_as_a_rulebook_ability(reacting):
     resolved = []
-    reacting(ActionResolved, "legacy_probe", lambda ctx: resolved.append(ctx.event) or [])
+
+    def record_resolved(ctx) -> list:
+        resolved.append(ctx.event)
+        return []
+
+    reacting(ActionResolved, "legacy_probe", record_resolved)
     session = _dynasty_session(legacy_in="deck")
     put_in_play(session.game, holding("P1-eyes", owner=PlayerId.P1, printed_id="legacy_probe"))
     session.act(PlayerId.P1, _legacy(session.game))

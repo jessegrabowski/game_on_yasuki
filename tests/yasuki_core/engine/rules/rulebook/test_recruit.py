@@ -134,7 +134,12 @@ def test_a_proclaimed_recruit_announces_its_honor_gain(reacting):
     put_in_play(game.table, holding("P1-watcher", printed_id="honor_probe"))
     samurai = put_in_play(game.table, personality("P1-samurai", personal_honor=3))
     seen: list[HonorChanged] = []
-    reacting(HonorChanged, "honor_probe", lambda ctx: seen.append(ctx.event) or [])
+
+    def record_seen(ctx) -> list:
+        seen.append(ctx.event)
+        return []
+
+    reacting(HonorChanged, "honor_probe", record_seen)
 
     resolve_action_effects(game, recruit.proclaim_gain_effects(game, samurai))
 

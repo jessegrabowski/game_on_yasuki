@@ -191,7 +191,12 @@ def test_the_reveal_announces_each_card_it_turns(reacting):
     # performs is announced where it happens, so a card can react to the reveal itself. The
     # refilled card is the one turned here. The others were already face-up and stay silent.
     seen = []
-    reacting(Revealed, "cycle_probe", lambda ctx: seen.append(ctx.event.card_id) or [])
+
+    def record_seen(ctx) -> list:
+        seen.append(ctx.event.card_id)
+        return []
+
+    reacting(Revealed, "cycle_probe", record_seen)
     session = _session()
     put_in_play(session.game, holding("P1-eyes", owner=P1, printed_id="cycle_probe"))
     session.act(P1, _cycle(session))
@@ -242,7 +247,12 @@ def test_an_arc_without_cycle_deals_no_cycle_proxy():
 
 def test_cycle_resolves_as_a_rulebook_ability(reacting):
     resolved = []
-    reacting(ActionResolved, "cycle_probe", lambda ctx: resolved.append(ctx.event) or [])
+
+    def record_resolved(ctx) -> list:
+        resolved.append(ctx.event)
+        return []
+
+    reacting(ActionResolved, "cycle_probe", record_resolved)
     session = _session()
     put_in_play(session.game, holding("P1-eyes", owner=P1, printed_id="cycle_probe"))
     session.act(P1, _cycle(session))

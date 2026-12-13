@@ -562,7 +562,12 @@ def test_the_honor_interrupt_is_once_per_action_for_a_seat():
 def test_the_interrupting_discard_is_announced_to_the_board(reacting):
     session = _proclaim_session({P2: 1}, watcher="discard_probe")
     seen: list[str] = []
-    reacting(CardDiscarded, "discard_probe", lambda ctx: seen.append(ctx.event.card_id) or [])
+
+    def record_seen(ctx) -> list:
+        seen.append(ctx.event.card_id)
+        return []
+
+    reacting(CardDiscarded, "discard_probe", record_seen)
 
     _discard_to_interrupt(session, P2, "P2-honor0", HONOR_DOWN)
 
@@ -883,9 +888,12 @@ def test_a_played_interrupt_rejoins_the_cascade_where_the_fear_stood(reacting):
         {}, strategies=(OKURA,), probe="fear_then_honor_probe", watcher="destroyed_probe"
     )
     honor_seen: list[int] = []
-    reacting(
-        Destroyed, "destroyed_probe", lambda ctx: honor_seen.append(_honor(session, ATTACKER)) or []
-    )
+
+    def record_honor_seen(ctx) -> list:
+        honor_seen.append(_honor(session, ATTACKER))
+        return []
+
+    reacting(Destroyed, "destroyed_probe", record_honor_seen)
 
     session.act(DEFENDER, PlayInterrupt("okura"))
 

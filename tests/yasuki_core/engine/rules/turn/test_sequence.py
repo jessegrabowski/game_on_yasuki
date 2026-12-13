@@ -410,10 +410,15 @@ def test_a_reveal_that_pauses_is_answered_before_the_turn_starts(reacting):
         "pause_probe",
         lambda ctx: [Choose(ctx.card.owner, (), 0, 0, "pause_probe", ctx.card.id)],
     )
+
+    def record_started(ctx) -> list:
+        started.append(ctx.event.seat)
+        return []
+
     reacting(
         TurnBoundary,
         "pause_probe",
-        lambda ctx: started.append(ctx.event.seat) or [],
+        record_started,
         boundary=Boundary.BEGINNING,
     )
     game = GameState.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
@@ -531,7 +536,12 @@ def test_the_turn_start_straighten_announces_each_card_it_stands_up(reacting):
     bowed.bow()
     already_up = put_in_play(state, holding("P1-up", printed_id="plain_farm"))
     seen: list[str] = []
-    reacting(Straightened, "straighten_probe", lambda ctx: seen.append(ctx.event.card_id) or [])
+
+    def record_seen(ctx) -> list:
+        seen.append(ctx.event.card_id)
+        return []
+
+    reacting(Straightened, "straighten_probe", record_seen)
 
     game = GameState.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     sequence.begin_game(game)
