@@ -7,6 +7,7 @@ from yasuki_core.engine.rules.units.composition import (
 )
 from yasuki_core.engine.table import TableState, recorded_controller, unit_members
 from yasuki_core.game_pieces.cards import L5RCard
+from yasuki_core.game_pieces.counters import counter_from_key
 from yasuki_core.game_pieces.prints import (
     HoldingPrint,
     PersonalityPrint,
@@ -54,8 +55,8 @@ def count_printed(state: TableState, stat: CountedStat, card_ids: list[str]) -> 
 
     Force counts each unit a selected card belongs to once, led by its Personality, as its army
     would contribute it at battle resolution: a bowed card drops out unless Elite. Gold counts the
-    selected Holdings and Strongholds, a Stronghold with its seat's Sensei, and a bowed one drops
-    out. A card that drops out keeps its row, marked as not counting. Any other selected card, and
+    selected Holdings and Strongholds, a Stronghold with its seat's Sensei, each with the Gold its
+    counters add, and a bowed one drops out. A card that drops out keeps its row, marked as not counting. Any other selected card, and
     any id not on the battlefield, adds nothing. Face-down cards are left out, whether selected or
     met in a counted unit, since the count is shown to both seats.
     """
@@ -119,7 +120,7 @@ def _gold_rows(state: TableState, cards: list[L5RCard]) -> list[CountRow]:
     rows = []
     for card in cards:
         if isinstance(card.printed, HoldingPrint):
-            rows.append(CountRow(card, card.gold_production, not card.bowed))
+            rows.append(CountRow(card, _gold_production(card), not card.bowed))
         elif isinstance(card.printed, StrongholdPrint):
             rows.append(_stronghold_row(state, card))
     return rows
@@ -128,12 +129,21 @@ def _gold_rows(state: TableState, cards: list[L5RCard]) -> list[CountRow]:
 def _stronghold_row(state: TableState, stronghold: L5RCard) -> CountRow:
     counts = not stronghold.bowed
     senseis = [
-        CountRow(sensei, sensei.gold_production, counts)
+        CountRow(sensei, _gold_production(sensei), counts)
         for sensei in state.battlefield.cards
         if isinstance(sensei.printed, SenseiPrint) and sensei.owner is stronghold.owner
     ]
-    value = stronghold.gold_production + sum(sensei.value for sensei in senseis)
+    own_gold = _gold_production(stronghold)
+    value = own_gold + sum(sensei.value for sensei in senseis)
     if not senseis:
         return CountRow(stronghold, value, counts)
-    own = CountRow(stronghold, stronghold.gold_production, counts)
+    own = CountRow(stronghold, own_gold, counts)
     return CountRow(stronghold, value, counts, (own, *senseis))
+
+
+def _gold_production(card: L5RCard) -> int:
+    """Printed Gold Production plus every counter's per-count Gold delta, floored at zero."""
+    counter_gold = sum(
+        counter_from_key(key).gold_production * count for key, count in card.counters.items()
+    )
+    return max(0, card.gold_production + counter_gold)

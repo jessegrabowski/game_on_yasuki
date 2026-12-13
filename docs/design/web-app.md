@@ -160,8 +160,8 @@ broadcasts the gesture and logs it.
 server ignores any id not on the battlefield, totals the printed stat per controlling seat and logs
 the result.
 Force counts each unit a selected card belongs to once, as it would contribute at battle resolution.
-Gold counts the selected Holdings and Strongholds, a Stronghold with its seat's Sensei, and a bowed
-one adds nothing.
+Gold counts the selected Holdings and Strongholds, a Stronghold with its seat's Sensei, each with
+the Gold its counters add, such as a Wealth token's +1, and a bowed one adds nothing.
 Face-down cards, whether selected or met in a counted unit, are left out and reported only as a
 number.
 
