@@ -33,7 +33,7 @@ import {
   initPanelHonor,
   initForceCounter,
   renderForceCounter,
-  FORCE_COUNTER_SETTLE_MS,
+  STEP_SETTLE_MS,
   highlightCard,
   placeUnplacedCards,
   layoutAttachments,
@@ -3055,7 +3055,8 @@ describe('initPanelHonor', () => {
     };
   };
 
-  beforeEach(() => {
+  beforeEach((t) => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
     panel = document.getElementById('selfPanel');
     renderPanel(panel, { name: 'Ada', honor: 10 }, { editable: true });
     honorEl = panel.children[1].children[1];
@@ -3063,30 +3064,52 @@ describe('initPanelHonor', () => {
     initPanelHonor(panel, (message) => sent.push(message));
   });
 
-  it('adds honor on a left click', () => {
+  it('adds honor on a left click', (t) => {
     const event = onHonor();
     panel._emit('click', event);
     assert.equal(event.defaultPrevented, true);
+    t.mock.timers.tick(STEP_SETTLE_MS);
     assert.deepEqual(sent, [{ type: 'INTENT', intent: { op: 'SET_HONOR', delta: 1 } }]);
   });
 
-  it('removes honor on a right click', () => {
+  it('removes honor on a right click and a middle click', (t) => {
     panel._emit('contextmenu', onHonor());
-    assert.deepEqual(sent, [{ type: 'INTENT', intent: { op: 'SET_HONOR', delta: -1 } }]);
-  });
-
-  it('removes honor on a middle click', () => {
     panel._emit('auxclick', onHonor({ button: 1 }));
-    assert.equal(sent.at(-1).intent.delta, -1);
+    t.mock.timers.tick(STEP_SETTLE_MS);
+    assert.deepEqual(sent, [{ type: 'INTENT', intent: { op: 'SET_HONOR', delta: -2 } }]);
   });
 
   it('adds honor scrolling up, removes it scrolling down', () => {
     panel._emit('wheel', onHonor({ deltaY: -3 }));
+    assert.equal(honorEl.textContent, '11');
     panel._emit('wheel', onHonor({ deltaY: 3 }));
-    assert.deepEqual(
-      sent.map((m) => m.intent.delta),
-      [1, -1],
-    );
+    panel._emit('wheel', onHonor({ deltaY: 3 }));
+    assert.equal(honorEl.textContent, '9');
+  });
+
+  it('shows each step at once and sends the streak as one change once it settles', (t) => {
+    for (let i = 0; i < 12; i += 1) panel._emit('contextmenu', onHonor());
+    assert.equal(honorEl.textContent, '-2');
+    assert.deepEqual(sent, []);
+
+    t.mock.timers.tick(STEP_SETTLE_MS);
+    assert.deepEqual(sent.map((m) => m.intent), [{ op: 'SET_HONOR', delta: -12 }]);
+
+    panel._emit('click', onHonor());
+    panel._emit('contextmenu', onHonor());
+    t.mock.timers.tick(STEP_SETTLE_MS);
+    assert.equal(sent.length, 1);
+  });
+
+  it('carries a streak across a snapshot that redraws the panel', (t) => {
+    panel._emit('click', onHonor());
+    renderPanel(panel, { name: 'Ada', honor: 10 }, { editable: true });
+    honorEl = panel.children[1].children[1];
+    panel._emit('click', onHonor());
+    assert.equal(honorEl.textContent, '12');
+
+    t.mock.timers.tick(STEP_SETTLE_MS);
+    assert.deepEqual(sent.map((m) => m.intent), [{ op: 'SET_HONOR', delta: 2 }]);
   });
 
   it('ignores clicks away from the honor span', () => {
@@ -3183,19 +3206,19 @@ describe('initForceCounter', () => {
     assert.equal(mine.textContent, '4');
     assert.deepEqual(sent, []);
 
-    t.mock.timers.tick(FORCE_COUNTER_SETTLE_MS);
+    t.mock.timers.tick(STEP_SETTLE_MS);
     assert.deepEqual(sent.map((m) => m.intent), [{ op: 'SET_FORCE_COUNTER', seat: 'P1', delta: 2 }]);
   });
 
   it('stops at zero and sends nothing for a streak that ends where it began', (t) => {
     for (let i = 0; i < 5; i += 1) counter._emit('wheel', on(mine, { deltaY: 3 }));
     assert.equal(mine.textContent, '0');
-    t.mock.timers.tick(FORCE_COUNTER_SETTLE_MS);
+    t.mock.timers.tick(STEP_SETTLE_MS);
     assert.deepEqual(sent.map((m) => m.intent), [{ op: 'SET_FORCE_COUNTER', seat: 'P1', delta: -2 }]);
 
     counter._emit('click', on(mine));
     counter._emit('contextmenu', on(mine));
-    t.mock.timers.tick(FORCE_COUNTER_SETTLE_MS);
+    t.mock.timers.tick(STEP_SETTLE_MS);
     assert.equal(sent.length, 1);
   });
 
@@ -3203,7 +3226,7 @@ describe('initForceCounter', () => {
     counter._emit('click', on(mine));
     counter._emit('click', on(theirs));
     counter._emit('click', on(theirs));
-    t.mock.timers.tick(FORCE_COUNTER_SETTLE_MS);
+    t.mock.timers.tick(STEP_SETTLE_MS);
 
     assert.deepEqual(
       sent.map((m) => m.intent),
@@ -3224,7 +3247,7 @@ describe('initForceCounter', () => {
     assert.equal(theirs.textContent, '12');
     assert.deepEqual(sent, []);
 
-    t.mock.timers.tick(FORCE_COUNTER_SETTLE_MS);
+    t.mock.timers.tick(STEP_SETTLE_MS);
     assert.deepEqual(sent.map((m) => m.intent), [{ op: 'SET_FORCE_COUNTER', seat: 'P2', value: 12 }]);
   });
 
@@ -3235,7 +3258,7 @@ describe('initForceCounter', () => {
     counter._emit('pointerover', on(mine));
     counter.hidden = true;
     type('3');
-    t.mock.timers.tick(FORCE_COUNTER_SETTLE_MS);
+    t.mock.timers.tick(STEP_SETTLE_MS);
 
     assert.deepEqual(sent, []);
     assert.deepEqual([theirs.textContent, mine.textContent], ['4', '2']);
@@ -3245,7 +3268,7 @@ describe('initForceCounter', () => {
     counter._emit('click', on(mine));
     counter._emit('pointerover', on(mine));
     type('5');
-    t.mock.timers.tick(FORCE_COUNTER_SETTLE_MS);
+    t.mock.timers.tick(STEP_SETTLE_MS);
     assert.deepEqual(sent.map((m) => m.intent), [{ op: 'SET_FORCE_COUNTER', seat: 'P1', value: 5 }]);
   });
 
@@ -3255,7 +3278,7 @@ describe('initForceCounter', () => {
     type('3', { tagName: 'INPUT' });
     counter._emit('pointerleave', {});
     type('3');
-    t.mock.timers.tick(FORCE_COUNTER_SETTLE_MS);
+    t.mock.timers.tick(STEP_SETTLE_MS);
     assert.deepEqual(sent, []);
     assert.equal(mine.textContent, '2');
   });
