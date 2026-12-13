@@ -172,7 +172,7 @@ CREATE TABLE card_legalities (
 
 
 -- `printing_id` is a within-card key derived from the set slug, suffixed when a card has several
--- printings in one set. Per-printing field overrides and unmapped source fields live in `extra`.
+-- printings in one set. `extra` holds the stat strings that have no integer value.
 CREATE TABLE prints (
   print_id             SERIAL PRIMARY KEY,
   card_id              TEXT NOT NULL REFERENCES cards(card_id) ON DELETE CASCADE,

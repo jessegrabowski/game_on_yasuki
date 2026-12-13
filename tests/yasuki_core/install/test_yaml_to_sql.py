@@ -299,22 +299,28 @@ def test_stage_cards_keeps_each_printings_own_text_and_stats(tmp_path):
     assert staged.cards["iron_mine"][_RULES_TEXT_COL] == "new wording"
 
 
-def test_stage_cards_links_keywords_to_each_print(tmp_path):
+def test_stage_cards_links_keywords_clans_types_and_decks_to_each_print(tmp_path):
     staged = _stage_two_printings(
         tmp_path,
-        older={"title": "Iron Mine", "keywords": ["Mine"], "clans": ["Crab"], "types": ["Holding"]},
-        newer={"title": "Iron Mine", "keywords": ["Mine", "Iron"], "decks": ["Dynasty"]},
+        older={
+            "title": "Iron Mine",
+            "keywords": ["Mine", "Iron"],
+            "clans": ["Crab"],
+            "types": ["Holding"],
+        },
+        newer={"title": "Iron Mine", "keywords": ["Mine"], "decks": ["Dynasty"]},
     )
 
     assert staged.print_keyword_links == {
         ("iron_mine", "old_set", "Mine"),
+        ("iron_mine", "old_set", "Iron"),
         ("iron_mine", "new_set", "Mine"),
-        ("iron_mine", "new_set", "Iron"),
     }
+    assert staged.keywords == {"Mine", "Iron"}
     assert staged.print_clan_links == {("iron_mine", "old_set", "Crab")}
     assert staged.print_type_links == {("iron_mine", "old_set", "Holding")}
     assert staged.print_deck_links == {("iron_mine", "new_set", "Dynasty")}
-    assert staged.keyword_links == {("iron_mine", "Mine"), ("iron_mine", "Iron")}
+    assert staged.keyword_links == {("iron_mine", "Mine")}
 
 
 def test_stage_cards_stages_print_legalities(tmp_path):

@@ -729,7 +729,11 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow]) -> StagedCards:
 def _stage_print_links(
     staged: StagedCards, entry: CardEntry, card_id: str, printing_id: str
 ) -> None:
-    """Stage what one entry lists for its own printing, keyed ``(card_id, printing_id, value)``."""
+    """Stage what one entry lists for its own printing, keyed ``(card_id, printing_id, value)``.
+
+    Every keyword the entry lists also joins ``staged.keywords``, which ``print_keywords``
+    references.
+    """
     staged.print_clan_links.update((card_id, printing_id, c) for c in entry.get("clans", []))
     staged.print_type_links.update((card_id, printing_id, t) for t in entry.get("types", []))
     staged.print_deck_links.update((card_id, printing_id, d) for d in entry.get("decks", []))

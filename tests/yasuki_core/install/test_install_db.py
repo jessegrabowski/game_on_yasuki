@@ -241,7 +241,7 @@ def test_each_printing_is_stored_as_its_own_entry_states_it(empty_database, monk
         "  types: [Holding]\n"
         "  decks: [Dynasty]\n"
         "  clans: [Crab]\n"
-        "  keywords: [Mine]\n"
+        "  keywords: [Mine, Iron]\n"
         "  legality: [Imperial]\n"
     )
     (tmp_path / "emerald_edition.yaml").write_text(
@@ -251,7 +251,7 @@ def test_each_printing_is_stored_as_its_own_entry_states_it(empty_database, monk
         "  text: new wording\n"
         "  gold_cost: 3\n"
         "  types: [Holding]\n"
-        "  keywords: [Mine, Iron]\n"
+        "  keywords: [Mine]\n"
         "  legality: [Imperial, Jade]\n"
     )
 
@@ -282,8 +282,8 @@ def test_each_printing_is_stored_as_its_own_entry_states_it(empty_database, monk
         FROM prints p JOIN {table} USING (print_id) GROUP BY p.printing_id ORDER BY p.printing_id
     """
     assert _query(empty_database, listed.format(table="print_keywords", column="keyword")) == [
-        ("emerald_edition", ["Iron", "Mine"]),
-        ("imperial_edition", ["Mine"]),
+        ("emerald_edition", ["Mine"]),
+        ("imperial_edition", ["Iron", "Mine"]),
     ]
     assert _query(
         empty_database, listed.format(table="print_legalities", column="format_name")
