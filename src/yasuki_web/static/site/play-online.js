@@ -766,6 +766,14 @@ export function init() {
     });
   }
 
+  // Card anchors are measured against the battlefield at render time, so a size change (the rail
+  // folding or resizing, the window resizing) re-renders before paint instead of on the next snapshot.
+  if (battlefield) {
+    new ResizeObserver(() => {
+      if (lastSnapshot) renderSnapshot(lastSnapshot);
+    }).observe(battlefield);
+  }
+
   const railUnread = document.getElementById('railUnread');
   const chatToasts = document.getElementById('chatToasts');
   let unreadChats = 0;
