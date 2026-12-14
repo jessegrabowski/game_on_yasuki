@@ -87,9 +87,9 @@ printing keeps its own subtitle in `prints.subtitle`.
 ### How a Card's Canonical Text Is Chosen, and Per-Printing Wording
 
 A card's `cards` row follows the **most-recent-printing (MRP) standard** (CR, Cardinal Rule 2):
-its stats, keywords, clans, types, decks and extended title come from its newest-released printing,
-and its `rules_text` from the newest printing that carries any text. An erratum, being newer still,
-then overrides the text and stats. Printings in sets with the same release date are ordered by set
+its text, stats, keywords, clans, types, decks and extended title come from its newest-released
+printing, so a card whose newest printing has an empty text box reads blank. An erratum, being newer
+still, then overrides the text and stats. Printings in sets with the same release date are ordered by set
 file name, and a set with no release date counts as oldest. Legality is the exception: a card is
 legal in every format any of its printings lists. Every read path and the primary search use these
 values.

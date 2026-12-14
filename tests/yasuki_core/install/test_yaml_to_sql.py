@@ -9,9 +9,7 @@ from yasuki_core.install.yaml_to_sql import (
     ability_rows,
     Amendment,
     build_revisions,
-    most_recent_printing,
     parse_collector_numbers,
-    _apply_current_revision,
     _BACK_CARD_ID_COL,
     _card_columns,
     _experience_level,
@@ -169,41 +167,6 @@ def test_revision_baseline_falls_back_when_home_text_absent():
     )
 
 
-def test_apply_current_revision_overrides_text_and_accumulates_stats():
-    row, _ = _card_columns("x", "X", {"title": "X", "force": 2, "chi": 2})
-    amendments = [
-        _amendment(effective_date=datetime.date(2024, 1, 1), rules_text="mid", stats={"force": 4}),
-        _amendment(
-            effective_date=datetime.date(2026, 7, 1), rules_text="current", stats={"chi": 5}
-        ),
-    ]
-
-    _apply_current_revision(row, build_revisions("orig", amendments))
-
-    assert row[_RULES_TEXT_COL] == "current"
-    assert row[_STAT_COL["force"]] == 4  # set by the earlier amendment, unchanged by the later one
-    assert row[_STAT_COL["chi"]] == 5  # overridden by the later amendment
-
-
-def test_most_recent_printing_picks_the_newest_printing():
-    dated = [
-        (datetime.date(1998, 1, 1), "samurai edition text"),
-        (datetime.date(2025, 2, 1), "shattered empire text"),
-        (datetime.date(2023, 1, 1), "onyx edition text"),
-    ]
-    assert most_recent_printing(dated) == "shattered empire text"
-
-
-def test_most_recent_printing_treats_null_date_as_oldest():
-    dated = [(None, "undated printing"), (datetime.date(2014, 6, 9), "dated printing")]
-    assert most_recent_printing(dated) == "dated printing"
-
-
-def test_most_recent_printing_refuses_a_card_with_no_printings():
-    with pytest.raises(ValueError):
-        most_recent_printing([])
-
-
 def test_print_columns_maps_print_text_to_rules_text_slot():
     entry = {
         "title": "Card",
@@ -295,6 +258,29 @@ def test_stage_cards_keeps_each_printings_own_text_and_stats(tmp_path):
     stored = {row.printing_id: (row.entry_text, row.gold_cost) for row in staged.print_rows}
     assert stored == {"old_set": ("old wording", 2), "new_set": ("new wording", 3)}
     assert staged.cards["iron_mine"][_RULES_TEXT_COL] == "new wording"
+
+
+def test_stage_cards_builds_the_cards_row_from_the_newest_printing(tmp_path):
+    staged = _stage_two_printings(
+        tmp_path,
+        older={"title": "Iron Mine", "gold_cost": 2, "keywords": ["Water"], "clans": ["Crab"]},
+        newer={"title": "Iron Mine", "gold_cost": 3, "keywords": ["Earth"], "clans": ["Crane"]},
+    )
+
+    assert staged.cards["iron_mine"][_STAT_COL["gold_cost"]] == 3
+    assert staged.keyword_links == {("iron_mine", "Earth")}
+    assert staged.clan_links == {("iron_mine", "Crane")}
+
+
+def test_stage_cards_reads_a_card_whose_newest_printing_has_no_text_as_blank(tmp_path):
+    staged = _stage_two_printings(
+        tmp_path,
+        older={"title": "Iron Mine", "text": "<b>:bow::</b> Produce 2 Gold."},
+        newer={"title": "Iron Mine"},
+    )
+
+    assert staged.cards["iron_mine"][_RULES_TEXT_COL] == ""
+    assert staged.ability_table == []
 
 
 def test_stage_cards_links_keywords_clans_types_and_decks_to_each_print(tmp_path):
