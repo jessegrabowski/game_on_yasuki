@@ -34,6 +34,8 @@ from yasuki_core.install.card_index import (
     iter_set_entries,
     read_index,
 )
+from yasuki_core.install.card_state import NEWEST_PRINTING, Printing, PrintingRule, select_printing
+from yasuki_core.install.format_metadata import FORMAT_METADATA, arc_closes
 from yasuki_core.game_pieces.text_split import Ability as TextBoxAbility, split_text_box
 
 DEFAULT_SET_INFO_PATH = DATABASE_DIR / "set_info.yaml"
@@ -317,10 +319,10 @@ def printed_abilities(
     """Every card id with the ``(designators, keywords, modifiers)`` triples its printed abilities
     carry.
 
-    Read across every printing released no later than the arcs of ``UNSCOPED_READS_AS``, since a
+    Read across every printing released before the arc of ``UNSCOPED_READS_AS`` closed, since a
     keyword one printing spells out another may draw as an icon, while a later arc's reprint may
-    reword the ability in a way that ruleset never prints. A card printed only after those arcs is
-    read across all its printings. The triples are a set so a printing that repeats the wording adds
+    reword the ability in a way that ruleset never prints. A card first printed after that is read
+    across all its printings. The triples are a set so a printing that repeats the wording adds
     nothing.
 
     Parameters
@@ -336,12 +338,14 @@ def printed_abilities(
     dict mapping str to set of tuple
         Card id to its ``(designators, keywords, modifiers)`` triples, each a frozenset of str.
     """
-    arc_of, released = _release_calendar(set_info_path)
+    released, opened = _release_calendar(set_info_path)
+    _, closed = _cardinal_rule_2(UNSCOPED_READS_AS.arcs, arc_closes(opened))
     printings: dict[str, list[SetEntry]] = {}
     for entry in iter_set_entries(cards_dir):
         printings.setdefault(entry.card_id, []).append(entry)
-    era_end = _era_end(UNSCOPED_READS_AS.arcs, arc_of, released)
-    read = [entry for held in printings.values() for entry in _up_to_era(held, era_end, released)]
+    read = [
+        entry for held in printings.values() for entry in _released_before(held, closed, released)
+    ]
     printed: dict[str, set[tuple[frozenset[str], frozenset[str], frozenset[str]]]] = {}
     for entry in read:
         for ability in split_text_box(entry.text).abilities:
@@ -420,10 +424,6 @@ def mislabeled_abilities(
     return problems
 
 
-# Sorts before every real release date, so a set with no recorded date never counts as newest.
-_UNDATED = datetime.date(1, 1, 1)
-
-
 def _arcs_of(ruleset_name: str | None) -> tuple[str, ...]:
     """The arcs the named ruleset governs, or those of ``UNSCOPED_READS_AS`` for a registration
     naming none. Empty when no ruleset carries the name."""
@@ -435,46 +435,57 @@ def _arcs_of(ruleset_name: str | None) -> tuple[str, ...]:
         return ()
 
 
-def _release_calendar(set_info_path: Path) -> tuple[dict[str, str], dict[str, datetime.date]]:
-    """Each set name mapped to its arc, and to its release date or ``_UNDATED``."""
-    arc_of, released = {}, {}
+def _release_calendar(
+    set_info_path: Path,
+) -> tuple[dict[str, datetime.date | None], dict[str, datetime.date]]:
+    """Each set name mapped to its release date, and each arc to its earliest set release."""
+    released: dict[str, datetime.date | None] = {}
+    opened: dict[str, datetime.date] = {}
     for arc in read_yaml(set_info_path)["arcs"]:
         for entry in arc.get("sets", ()):
-            arc_of[entry["set_name"]] = arc["name"]
-            released[entry["set_name"]] = entry.get("release_date") or _UNDATED
-    return arc_of, released
+            release_date = entry.get("release_date")
+            released[entry["set_name"]] = release_date
+            if release_date is not None:
+                opened[arc["name"]] = min(release_date, opened.get(arc["name"], release_date))
+    return released, opened
 
 
-def _era_end(
-    arcs: tuple[str, ...], arc_of: Mapping[str, str], released: Mapping[str, datetime.date]
-) -> datetime.date | None:
-    """The release date of the newest set in ``arcs``, or None when no set belongs to them."""
-    return max((released[name] for name, arc in arc_of.items() if arc in arcs), default=None)
+def _cardinal_rule_2(
+    arcs: tuple[str, ...], closes: Mapping[str, datetime.date | None]
+) -> tuple[PrintingRule, datetime.date | None]:
+    """The printing rule and closing day of the newest of ``arcs``, given ``closes`` in the order
+    the arcs opened. With no arc a format names, the newest printing prevails and nothing has
+    closed."""
+    governed = [arc for arc in closes if arc in arcs]
+    if not governed:
+        return NEWEST_PRINTING, None
+    newest = governed[-1]
+    [rule] = {meta.printing_rule for meta in FORMAT_METADATA.values() if meta.arc == newest}
+    return rule, closes[newest]
 
 
-def _up_to_era(
+def _released_before(
     entries: Sequence[SetEntry],
-    era_end: datetime.date | None,
-    released: Mapping[str, datetime.date],
+    closed: datetime.date | None,
+    released: Mapping[str, datetime.date | None],
 ) -> list[SetEntry]:
-    """The printings among ``entries`` released no later than ``era_end``, or all of them when
-    none is."""
-    in_era = [
+    """The printings among ``entries`` released before ``closed``, or all of them when none was.
+    An undated printing counts as released before any day."""
+    earlier = [
         entry
         for entry in entries
-        if era_end is not None and released.get(entry.set_name, _UNDATED) <= era_end
+        if closed is None or (released.get(entry.set_name) or datetime.date.min) < closed
     ]
-    return in_era or list(entries)
+    return earlier or list(entries)
 
 
 def modeled_printings(
     cards_dir: Path = DEFAULT_CARDS_PATH, set_info_path: Path = DEFAULT_SET_INFO_PATH
 ) -> Callable[[str, str | None], SetEntry | None]:
     """A lookup from a card id and a ruleset name to the printing a registration under that
-    ruleset models: the card's newest printing among the ruleset's arcs, or, when it has none
-    there, its newest printing released no later than the ruleset's arcs, since a ruleset cannot
-    model a reprint from a later arc. A card printed only after the ruleset's arcs falls back to
-    its newest printing anywhere, which is the text the database gives the card.
+    ruleset models: the one Cardinal Rule 2 selects for the newest arc the ruleset governs, among
+    the card's printings with text. A card first printed after that arc closed falls back to its
+    newest printing anywhere, which is the text the database gives the card.
 
     Parameters
     ----------
@@ -490,20 +501,29 @@ def modeled_printings(
         Maps ``(card_id, ruleset_name)`` to the modeled :class:`~.SetEntry`, or None for an id no
         set prints with text.
     """
-    arc_of, released = _release_calendar(set_info_path)
-    printings: dict[str, list[SetEntry]] = {}
+    released, opened = _release_calendar(set_info_path)
+    closes = arc_closes(opened)
+    printings: dict[str, list[Printing[SetEntry]]] = {}
     for entry in iter_set_entries(cards_dir):
         if entry.text.strip():
-            printings.setdefault(entry.card_id, []).append(entry)
+            printings.setdefault(entry.card_id, []).append(
+                Printing(
+                    released=released.get(entry.set_name),
+                    publisher=entry.publisher,
+                    legal_in=frozenset(entry.legality),
+                    text=entry.text,
+                    stats={},
+                    source=entry,
+                )
+            )
 
     def lookup(card_id: str, ruleset_name: str | None) -> SetEntry | None:
-        held = printings.get(card_id, [])
-        arcs = _arcs_of(ruleset_name)
-        in_arcs = [entry for entry in held if arc_of.get(entry.set_name) in arcs]
-        candidates = in_arcs or _up_to_era(held, _era_end(arcs, arc_of, released), released)
-        if not candidates:
-            return None
-        return max(candidates, key=lambda entry: released.get(entry.set_name, _UNDATED))
+        held = printings.get(card_id, ())
+        rule, closed = _cardinal_rule_2(_arcs_of(ruleset_name), closes)
+        selected = select_printing(printings=held, rule=rule, closes=closed) or select_printing(
+            printings=held, rule=NEWEST_PRINTING, closes=None
+        )
+        return selected and selected.source
 
     return lookup
 
