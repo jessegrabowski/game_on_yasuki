@@ -13,6 +13,12 @@ from yasuki_core.install.format_metadata import populate_format_metadata
 from yasuki_core import card_identity
 from yasuki_core.card_identity import card_slug
 from yasuki_core.install.card_index import LOCAL_SET_SUFFIX
+from yasuki_core.install.card_state import (
+    NEWEST_PRINTING,
+    Erratum,
+    Printing,
+    resolve_card_state,
+)
 from yasuki_core.install.documents_to_sql import Document, validate_documents
 from yasuki_core.install.sets_to_sql import SetRow, coerce_date, set_slug
 from yasuki_core.game_pieces.text_split import ability_keywords, split_text_box
@@ -333,14 +339,20 @@ def _amendments(
     return amendments
 
 
-def _apply_current_revision(row: list[Any], revisions: list[CardRevision]) -> None:
-    """Mutate a cards row so its rules text and stats reflect the newest revision. Stat overrides
-    accumulate in date order, so a stat an earlier amendment changed sticks until a later one changes
-    it again."""
-    row[_RULES_TEXT_COL] = revisions[-1].rules_text
-    for revision in revisions[1:]:
-        for col, value in revision.stats.items():
-            row[_STAT_COL[col]] = value
+def _revision_rows(card_id: str, revisions: list[CardRevision]) -> list[RevisionRow]:
+    return [
+        RevisionRow(
+            card_id=card_id,
+            revision_index=revision.revision_index,
+            effective_date=revision.effective_date,
+            document_id=revision.document_id,
+            rules_text=revision.rules_text,
+            stats=Json(revision.stats),
+            image_path=revision.image_path,
+            notes=revision.notes,
+        )
+        for revision in revisions
+    ]
 
 
 def _experience_level(extended_title: str) -> int:
@@ -515,28 +527,6 @@ def _link_and_validate_back_faces(
         cards[front_id][_BACK_CARD_ID_COL] = back_id
 
 
-def most_recent_printing[T](dated: list[tuple[datetime.date | None, T]]) -> T:
-    """The value from the most-recently-released printing (the MRP standard). A null date sorts
-    oldest so a dated printing always wins over an undated one.
-
-    Parameters
-    ----------
-    dated : list of tuple of (date or None, object)
-        One ``(release_date, value)`` pair per printing of the card.
-
-    Returns
-    -------
-    object
-        The value on the newest printing.
-
-    Raises
-    ------
-    ValueError
-        If ``dated`` is empty.
-    """
-    return max(dated, key=lambda pair: pair[0] or datetime.date.min)[1]
-
-
 def ability_rows(card_id: str, text: str) -> list[AbilityRow]:
     """The ``card_abilities`` rows for one card's rules text, one per printed ability.
 
@@ -650,11 +640,7 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow], documents: list[Docume
     back_ids: set[str] = set()
     homes: dict[tuple[str, str], tuple[str, str]] = {}
 
-    # The Most-Recent-Printing standard (CR, Cardinal Rule 2): a card is what its newest printing
-    # says, not whichever set file happens to sort first. Every printing is collected, and the card
-    # row is built from the newest once every file is read. Rules text folds separately, from the
-    # newest printing that carries any.
-    printings: dict[str, list[tuple[datetime.date | None, CardEntry]]] = {}
+    printings: dict[str, list[Printing[CardEntry]]] = {}
 
     for yaml_file in yaml_files:
         data: CardFile = read_yaml(yaml_file)
@@ -671,7 +657,16 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow], documents: list[Docume
         printings_seen: dict[str, int] = {}
         for entry in data.get("cards", []):
             card_id = card_identity.card_id(entry)
-            printings.setdefault(card_id, []).append((set_date, entry))
+            printings.setdefault(card_id, []).append(
+                Printing(
+                    released=set_date,
+                    publisher=entry.get("publisher"),
+                    legal_in=frozenset(entry.get("legality", [])),
+                    text=entry.get("text") or "",
+                    stats=_split_stats(entry)[0],
+                    source=entry,
+                )
+            )
 
             for fmt in entry.get("legality", []):
                 staged.formats.add(fmt)
@@ -693,9 +688,42 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow], documents: list[Docume
             )
             _stage_print_links(staged, entry, card_id, printing_id)
 
-    for card_id, dated_entries in printings.items():
-        entry = most_recent_printing(dated_entries)
-        cards[card_id], _ = _card_columns(card_id, card_identity.extended_title(entry), entry)
+    validate_documents(documents, set(homes))
+    amendments = _amendments(documents, homes)
+
+    # The cards row is the card under no format: its newest printing, amended by every document. A
+    # card whose newest printing is blank takes its wording from the newest printing that has any.
+    for card_id, card_printings in printings.items():
+        card_amendments = amendments.get(card_id, [])
+        errata = [
+            Erratum(
+                effective_date=amendment.effective_date,
+                rules_text=amendment.rules_text,
+                stats=amendment.stats,
+            )
+            for amendment in card_amendments
+        ]
+        state = resolve_card_state(
+            printings=card_printings, errata=errata, rule=NEWEST_PRINTING, closes=None
+        )
+        assert state is not None
+        wording = state
+        if not state.printing.text:
+            worded = [printing for printing in card_printings if printing.text]
+            wording = (
+                resolve_card_state(
+                    printings=worded, errata=errata, rule=NEWEST_PRINTING, closes=None
+                )
+                or state
+            )
+
+        entry = state.printing.source
+        row, _ = _card_columns(card_id, card_identity.extended_title(entry), entry)
+        row[_RULES_TEXT_COL] = wording.text
+        for col, value in state.stats.items():
+            row[_STAT_COL[col]] = value
+        cards[card_id] = row
+
         card_names[card_id] = entry["title"]
         if entry.get("is_back"):
             back_ids.add(card_id)
@@ -706,48 +734,24 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow], documents: list[Docume
             staged.keywords.add(kw)
             staged.keyword_links.add((card_id, kw))
 
+        if card_amendments:
+            baseline = _revision_baseline(card_amendments, wording.printing.text)
+            staged.revision_rows.extend(
+                _revision_rows(card_id, build_revisions(baseline, card_amendments))
+            )
+
     _link_and_validate_back_faces(cards, card_names, back_ids)
     _validate_creates(cards, staged.creates_links)
     _validate_grants(cards, staged.grants_links)
 
-    validate_documents(documents, set(homes))
-
-    # Set each card's standing rules text to its most-recent printing (MRP standard). This runs
-    # before the documents fold so an amendment, being the newest revision, still wins over the
-    # printing.
-    for card_id, dated_entries in printings.items():
-        dated_texts = [(date, text) for date, entry in dated_entries if (text := entry.get("text"))]
-        if dated_texts:
-            cards[card_id][_RULES_TEXT_COL] = most_recent_printing(dated_texts)
-
-    # Fold each amended card's newest revision onto its cards row so every existing read path
-    # serves the current text/stats, and stage the full ordered history for card_revisions.
-    for card_id, amendments in _amendments(documents, homes).items():
-        baseline = _revision_baseline(amendments, cards[card_id][_RULES_TEXT_COL])
-        revisions = build_revisions(baseline, amendments)
-        _apply_current_revision(cards[card_id], revisions)
-        for rev in revisions:
-            staged.revision_rows.append(
-                RevisionRow(
-                    card_id=card_id,
-                    revision_index=rev.revision_index,
-                    effective_date=rev.effective_date,
-                    document_id=rev.document_id,
-                    rules_text=rev.rules_text,
-                    stats=Json(rev.stats),
-                    image_path=rev.image_path,
-                    notes=rev.notes,
-                )
-            )
-
-    # Split after both folds so the table describes the text the cards row now carries.
+    # Split from the amended text, so the table describes the text the cards row carries.
     staged.ability_table = [
         row
         for card_id, columns in cards.items()
         for row in ability_rows(card_id, columns[_RULES_TEXT_COL] or "")
     ]
     # The CR reads a Strategy with a Political ability as a Political Strategy, so an ability's
-    # keyword classifies its card. Read from the same folded text, and kept apart from the
+    # keyword classifies its card. Read from the same amended text, and kept apart from the
     # printed keywords.
     for card_id, columns in cards.items():
         for kw in ability_keywords(columns[_RULES_TEXT_COL] or ""):

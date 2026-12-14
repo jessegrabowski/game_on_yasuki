@@ -22,7 +22,6 @@ yasuki_core.install.yaml_to_sql
 
     ability_rows
     build_revisions
-    most_recent_printing
     parse_collector_numbers
     stage_cards
     write_cards
