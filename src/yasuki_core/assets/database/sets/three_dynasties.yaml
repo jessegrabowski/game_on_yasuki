@@ -2667,8 +2667,8 @@ cards:
   clans:
   - Dragon
   keywords:
-  - Void
-  - Tengoku
+  - Air
+  - Water
   - Courtier
   - Shugenja
   text: '<b>Reaction:</b> Before you gain Honor for Proclaiming Eihime: Instead, search your Fate deck
@@ -2695,8 +2695,6 @@ cards:
   clans:
   - Dragon
   keywords:
-  - Air
-  - Water
   - Magistrate
   - Samurai
   text: <b>Battle:</b> Move home a target Human Personality with the lowest Personal Honor at this battlefield
@@ -2878,6 +2876,7 @@ cards:
   clans:
   - Dragon
   keywords:
+  - Earth
   - Paragon
   - Samurai
   - Kensai
@@ -2905,6 +2904,7 @@ cards:
   - Dragon
   keywords:
   - Earth
+  - Tengoku
   - Nonhuman
   - Shugenja
   - Spirit
@@ -2932,7 +2932,6 @@ cards:
   - Dragon
   keywords:
   - Earth
-  - Tengoku
   - Shugenja
   text: <b>Battle, :bow::</b> Move home a target Personality whose Force plus Chi is lower than this Province's
     strength.
@@ -3041,6 +3040,7 @@ cards:
   - Dragon
   keywords:
   - Earth
+  - Fire
   - Monk
   - Shugenja
   text: <b>Moon Open:</b> Target another player's Personality. The next time <i>(this turn)</i> they attack,
@@ -3068,8 +3068,7 @@ cards:
   clans:
   - Dragon
   keywords:
-  - Earth
-  - Fire
+  - Void
   - Monk
   - Tattooed
   text: 'After you discard a card from your hand for an action''s cost or effects: Give Basuke a +1F/+1C
@@ -3095,7 +3094,7 @@ cards:
   clans:
   - Dragon
   keywords:
-  - Void
+  - Fire
   - Monk
   - Tattooed
   text: '<b>Battle:</b> :melee: 2. If this destroyed any cards, you may take an additional action to use
@@ -4260,6 +4259,7 @@ cards:
   clans:
   - Minor Clan Alliance
   keywords:
+  - Earth
   - Monk
   - Kensai
   text: <b>Battle/Open:</b> Straighten a target Personality with a Weapon.
@@ -4284,6 +4284,7 @@ cards:
   clans:
   - Minor Clan Alliance
   keywords:
+  - Earth
   - Monk
   - Kensai
   text: <b>Battle:</b> Move home a target enemy Personality with lower Force or no Weapons. Bow them if
@@ -7871,7 +7872,6 @@ cards:
   decks:
   - Fate
   keywords:
-  - Shadowlands
   - One-Handed
   - Shamesword
   - Sword
@@ -8656,6 +8656,7 @@ cards:
   - Fate
   keywords:
   - Air
+  - Tengoku
   - Kami
   text: <b>Battle, :bow::</b> Name an element keyword. Straighten all cards in this army with that keyword.
     Give all Personalities in this army with that keyword +1F.
@@ -8833,6 +8834,7 @@ cards:
   keywords:
   - Fire
   - Jade
+  - Tengoku
   - Unique
   text: '<b>Battle, :bow::</b> :ranged: 4.<br><b>Open, :bow::</b> Destroy this Spell: Destroy a target
     :shadowlands: card. Gain 2 Honor.'
@@ -8854,6 +8856,7 @@ cards:
   - Fate
   keywords:
   - Void
+  - Tengoku
   - Unique
   - Kami
   text: This Shugenja has +1F for each different element keyword among cards you control, and +1F if they
@@ -8876,6 +8879,7 @@ cards:
   - Fate
   keywords:
   - Void
+  - Tengoku
   - Unique
   text: '<b>Moon Open, :bow::</b> Bow this Shugenja, and destroy this Spell unless the target is yours:
     Look at a number of cards from the top of a target deck equal to this Shugenja''s Chi. Choose one
@@ -9032,6 +9036,7 @@ cards:
   - Fate
   keywords:
   - Air
+  - Tengoku
   - Kami
   text: '<b>Political Sun Open:</b> Bow this Shugenja and target a Personality, who must have Chi equal
     to or lower than your Shugenja''s Chi unless your Shugenja is :air:: Dishonor the target.'
@@ -9368,6 +9373,7 @@ cards:
   - Fate
   keywords:
   - Water
+  - Tengoku
   - Kami
   - Kiho
   text: '<b>Absent Battle:</b> If any enemy units are at the current battlefield: Move your target unbowed
@@ -10554,6 +10560,7 @@ cards:
   decks:
   - Fate
   keywords:
+  - Tengoku
   - Bushido Virtue
   text: '<b>Battle:</b> Give your target unbowed Paragon +2F or +2PH; :melee: equal to your target''s
     Force or Personal Honor.'
