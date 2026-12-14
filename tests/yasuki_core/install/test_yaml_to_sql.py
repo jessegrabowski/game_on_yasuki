@@ -1,10 +1,17 @@
 import datetime
+import hashlib
 
 import pytest
 import yaml
+from psycopg.types.json import Json
 
-from yasuki_core.install.documents_to_sql import Document, DocumentEntry
-from yasuki_core.install.sets_to_sql import SetRow, coerce_date
+from yasuki_core.install.documents_to_sql import Document, DocumentEntry, read_documents
+from yasuki_core.install.install_db import (
+    DEFAULT_CARDS_PATH,
+    DEFAULT_DOCUMENTS_PATH,
+    DEFAULT_SETS_PATH,
+)
+from yasuki_core.install.sets_to_sql import SetRow, coerce_date, read_sets
 from yasuki_core.install.yaml_to_sql import (
     ability_rows,
     Amendment,
@@ -482,3 +489,34 @@ def test_write_cards_refuses_printings_in_a_set_the_database_lacks():
         write_cards(staged, cur)
 
     assert cur.statements == ["SELECT set_name FROM l5r_sets"]
+
+
+def _staged_card_digest(staged: StagedCards) -> str:
+    rows = sorted(
+        [value.obj if isinstance(value, Json) else value for value in row]
+        for row in staged.cards.values()
+    )
+    links = [
+        sorted(links)
+        for links in (
+            staged.clan_links,
+            staged.type_links,
+            staged.deck_links,
+            staged.keyword_links,
+            staged.inherited_links,
+        )
+    ]
+    revisions = sorted(row._replace(stats=row.stats.obj) for row in staged.revision_rows)
+    return hashlib.sha256(
+        repr((rows, links, sorted(staged.ability_table), revisions)).encode()
+    ).hexdigest()
+
+
+def test_the_committed_card_rows_match_their_pinned_digest():
+    staged = stage_cards(
+        DEFAULT_CARDS_PATH, read_sets(DEFAULT_SETS_PATH), read_documents(DEFAULT_DOCUMENTS_PATH)
+    )
+
+    assert _staged_card_digest(staged) == (
+        "d9c7fa1d7a475d61a169158528ed20c4d6366c8ccc7a072d3220da965cf2a4c9"
+    )
