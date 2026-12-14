@@ -272,6 +272,17 @@ def test_stage_cards_builds_the_cards_row_from_the_newest_printing(tmp_path):
     assert staged.clan_links == {("iron_mine", "Crane")}
 
 
+def test_stage_cards_reads_a_card_whose_newest_printing_has_no_text_as_blank(tmp_path):
+    staged = _stage_two_printings(
+        tmp_path,
+        older={"title": "Iron Mine", "text": "<b>:bow::</b> Produce 2 Gold."},
+        newer={"title": "Iron Mine"},
+    )
+
+    assert staged.cards["iron_mine"][_RULES_TEXT_COL] == ""
+    assert staged.ability_table == []
+
+
 def test_stage_cards_links_keywords_clans_types_and_decks_to_each_print(tmp_path):
     staged = _stage_two_printings(
         tmp_path,

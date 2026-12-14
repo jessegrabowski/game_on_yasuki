@@ -691,8 +691,7 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow], documents: list[Docume
     validate_documents(documents, set(homes))
     amendments = _amendments(documents, homes)
 
-    # The cards row is the card under no format: its newest printing, amended by every document. A
-    # card whose newest printing is blank takes its wording from the newest printing that has any.
+    # The cards row is the card under no format: its newest printing, amended by every document.
     for card_id, card_printings in printings.items():
         card_amendments = amendments.get(card_id, [])
         errata = [
@@ -707,19 +706,10 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow], documents: list[Docume
             printings=card_printings, errata=errata, rule=NEWEST_PRINTING, closes=None
         )
         assert state is not None
-        wording = state
-        if not state.printing.text:
-            worded = [printing for printing in card_printings if printing.text]
-            wording = (
-                resolve_card_state(
-                    printings=worded, errata=errata, rule=NEWEST_PRINTING, closes=None
-                )
-                or state
-            )
 
         entry = state.printing.source
         row, _ = _card_columns(card_id, card_identity.extended_title(entry), entry)
-        row[_RULES_TEXT_COL] = wording.text
+        row[_RULES_TEXT_COL] = state.text
         for col, value in state.stats.items():
             row[_STAT_COL[col]] = value
         cards[card_id] = row
@@ -735,7 +725,7 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow], documents: list[Docume
             staged.keyword_links.add((card_id, kw))
 
         if card_amendments:
-            baseline = _revision_baseline(card_amendments, wording.printing.text)
+            baseline = _revision_baseline(card_amendments, state.printing.text)
             staged.revision_rows.extend(
                 _revision_rows(card_id, build_revisions(baseline, card_amendments))
             )
