@@ -342,9 +342,9 @@ def test_a_ruleset_models_no_reprint_from_a_later_arc(tmp_path):
             yaml.safe_dump({"set": set_name, "cards": entries})
         )
     arcs = [
-        ("Old Arc", "Old Set", datetime.date(2010, 1, 1)),
+        (ruleset.ONYX.arcs[0], "Old Set", datetime.date(2010, 1, 1)),
         (ruleset.SHATTERED_EMPIRE.arcs[0], "Present Set", datetime.date(2025, 1, 1)),
-        ("Later Arc", "Later Set", datetime.date(2026, 1, 1)),
+        ("Three Dynasties", "Later Set", datetime.date(2026, 1, 1)),
     ]
     set_info = tmp_path / "set_info.yaml"
     set_info.write_text(
@@ -362,6 +362,42 @@ def test_a_ruleset_models_no_reprint_from_a_later_arc(tmp_path):
 
     assert printing_of("rice_farm", None).set_name == "Old Set"
     assert printing_of("wheat_farm", None).set_name == "Later Set"
+
+
+def test_a_ruleset_models_the_printing_its_cardinal_rule_2_selects(tmp_path):
+    shattered_empire = ruleset.SHATTERED_EMPIRE.arcs[0]
+    printings = [
+        ("Legal Set", {"legality": ["Shattered Empire"], "publisher": "Onyx Lives"}),
+        ("Promo Set", {}),
+    ]
+    sets = tmp_path / "sets"
+    sets.mkdir()
+    for set_name, printed in printings:
+        entry = {"title": "Rice Farm", "text": f"{set_name} wording.", **printed}
+        (sets / f"{set_name.lower().replace(' ', '_')}.yaml").write_text(
+            yaml.safe_dump({"set": set_name, "cards": [entry]})
+        )
+    set_info = tmp_path / "set_info.yaml"
+    set_info.write_text(
+        yaml.safe_dump(
+            {
+                "arcs": [
+                    {
+                        "name": shattered_empire,
+                        "sets": [
+                            {"set_name": "Legal Set", "release_date": datetime.date(2024, 1, 1)},
+                            {"set_name": "Promo Set", "release_date": datetime.date(2025, 1, 1)},
+                        ],
+                    }
+                ]
+            }
+        )
+    )
+
+    printing_of = modeled_printings(sets, set_info)
+
+    assert printing_of("rice_farm", None).set_name == "Legal Set"
+    assert printing_of("rice_farm", "no_such_ruleset").set_name == "Promo Set"
 
 
 def test_an_index_past_what_the_card_prints_is_reported():

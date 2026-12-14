@@ -13,6 +13,7 @@ yasuki_core.install.format_metadata
 
 .. autosummary::
 
+    arc_closes
     populate_format_metadata
     search_names
 

@@ -141,6 +141,7 @@ yasuki_core
     yasuki_core.game_pieces.text_split <yasuki_core.game_pieces.text_split>
     yasuki_core.game_setup <yasuki_core.game_setup>
     yasuki_core.install.card_index <yasuki_core.install.card_index>
+    yasuki_core.install.card_state <yasuki_core.install.card_state>
     yasuki_core.install.coverage_report <yasuki_core.install.coverage_report>
     yasuki_core.install.documents_to_sql <yasuki_core.install.documents_to_sql>
     yasuki_core.install.format_metadata <yasuki_core.install.format_metadata>
