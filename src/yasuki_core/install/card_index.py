@@ -27,6 +27,8 @@ class SetEntry(NamedTuple):
     text: str
     extended_title: str
     pinned: bool
+    publisher: str | None
+    legality: tuple[str, ...]
 
 
 def iter_set_entries(cards_dir: Path) -> Iterator[SetEntry]:
@@ -77,6 +79,8 @@ def iter_set_entries(cards_dir: Path) -> Iterator[SetEntry]:
                 text,
                 extended_title,
                 pinned,
+                publisher=entry.get("publisher"),
+                legality=tuple(entry.get("legality") or ()),
             )
 
 
