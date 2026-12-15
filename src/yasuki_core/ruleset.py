@@ -48,6 +48,9 @@ class Ruleset:
     ----------
     name : str
         The name an ability carries in its ``ruleset`` field to be read under this ruleset alone.
+    card_format : str
+        The legality format whose state of each card a game under this ruleset plays, as
+        ``FORMAT_METADATA`` names it. The format's arc is one of ``arcs``.
     arcs : tuple of str
         The arcs this ruleset governs, as ``set_info.yaml`` names them. An ability registered under
         this ruleset alone is implemented in the card's first printing among these arcs' sets.
@@ -95,6 +98,7 @@ class Ruleset:
     """
 
     name: str
+    card_format: str
     clan_alignments: frozenset[str]
     arcs: tuple[str, ...] = ()
     clan_aliases: dict[str, str] = field(default_factory=dict)
@@ -183,6 +187,7 @@ _ONYX_BATTLE_SEGMENTS = (
 # clans, Ninja, Shadowlands, Toturi's Army, "Unaligned", "Imperial" -- is not an alignment here.
 ONYX = Ruleset(
     name="onyx",
+    card_format="War of the Seals (Onyx Edition)",
     arcs=("Onyx Edition",),
     clan_alignments=frozenset(
         {AKASHA, CRAB, CRANE, DRAGON, LION, MANTIS, PHOENIX, SCORPION, SPIDER, UNICORN}
@@ -213,7 +218,9 @@ ONYX = Ruleset(
 # Shattered Empire follows Onyx Edition. The engine models none of the rules differences between
 # them yet, so it starts as a copy of Onyx. The two differ only in printings: a card whose text
 # Shattered Empire rewrote registers its Onyx text under ``ONYX``'s name.
-SHATTERED_EMPIRE = replace(ONYX, name="shattered_empire", arcs=("Shattered Empire",))
+SHATTERED_EMPIRE = replace(
+    ONYX, name="shattered_empire", card_format="Shattered Empire", arcs=("Shattered Empire",)
+)
 
 
 class Scoped(Protocol):
@@ -241,6 +248,7 @@ def in_force(registered: Scoped, *, ruleset_name: str) -> bool:
 # card. The Onyx/ShE datasheet grants two again. Each arc's Favor proxy carries its abilities.
 IMPERIAL = Ruleset(
     name="imperial",
+    card_format="Hidden Emperor (Jade)",
     arcs=("Clan Wars", 'Hidden Emperor - "Jade"'),
     clan_alignments=SHATTERED_EMPIRE.clan_alignments,
     abilities_once_per_turn=False,

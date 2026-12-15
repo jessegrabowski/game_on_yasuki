@@ -92,7 +92,7 @@ def run_games(
     for index, game_streams in enumerate(np.random.SeedSequence(seed).spawn(games)):
         streams = dict(zip(STREAMS, game_streams.spawn(len(STREAMS)), strict=True))
         table, first_player = build_state_from_deck(
-            deck_path, rng=np.random.default_rng(streams["deal"])
+            deck_path, ruleset=ruleset, rng=np.random.default_rng(streams["deal"])
         )
         session = EngineSession.start(
             table, first_player, ruleset=ruleset, seed=_engine_seed(streams["engine"])

@@ -459,7 +459,7 @@ def get_card_revisions(card_id: str) -> list[dict]:
             return cur.fetchall()
 
 
-def get_cards_by_names(names: list[str]) -> list[dict]:
+def get_cards_by_names(names: list[str], *, card_format: str | None = None) -> list[dict]:
     """
     Fetch the cards a list of decklist names could resolve to, including their prints.
 
@@ -470,6 +470,11 @@ def get_cards_by_names(names: list[str]) -> list[dict]:
     ----------
     names : list of str
         Card names to look up
+    card_format : str, optional
+        The legality format to read each card as. A card with a state in that format carries the
+        state's ``text`` and stats, and the ``keywords``, ``clans``, ``is_unique`` and ``extra`` of
+        the printing the state selects. A card with no state in the format, and every card when
+        omitted, carries its ``cards`` row.
 
     Returns
     -------
@@ -492,6 +497,7 @@ def get_cards_by_names(names: list[str]) -> list[dict]:
                 (slugs, slugs),
             )
             cards = cur.fetchall()
+            _read_as_format(cur, cards, card_format)
             _attach_prints(cur, cards)
             return cards
 
@@ -531,6 +537,35 @@ def get_back_faces(card_ids: list[str]) -> list[dict]:
             cards = cur.fetchall()
             _attach_prints(cur, cards)
             return cards
+
+
+def _read_as_format(cur, cards: list[dict], card_format: str | None) -> None:
+    """Give each of ``cards`` that has a state in ``card_format`` that state's text and stats, and
+    the keywords, clans, uniqueness and ``extra`` of the printing the state selects."""
+    if not cards or card_format is None:
+        return
+    cur.execute(
+        """
+        SELECT cs.card_id, cs.rules_text AS text,
+            cs.gold_cost, cs.focus, cs.force, cs.chi,
+            cs.honor_requirement, cs.personal_honor, cs.gold_production,
+            cs.province_strength, cs.starting_honor,
+            (SELECT array_agg(keyword ORDER BY keyword) FROM print_keywords k
+                WHERE k.print_id = p.print_id)
+                AS keywords,
+            (SELECT array_agg(clan ORDER BY clan) FROM print_clans cl
+                WHERE cl.print_id = p.print_id)
+                AS clans,
+            p.is_unique, p.extra
+        FROM card_states cs
+        JOIN prints p ON p.card_id = cs.card_id AND p.printing_id = cs.printing_id
+        WHERE cs.format_name = %s AND cs.card_id = ANY(%s)
+        """,
+        (card_format, [card["card_id"] for card in cards]),
+    )
+    states = {row.pop("card_id"): row for row in cur.fetchall()}
+    for card in cards:
+        card.update(states.get(card["card_id"], {}))
 
 
 def _attach_prints(cur, cards: list[dict]) -> None:
