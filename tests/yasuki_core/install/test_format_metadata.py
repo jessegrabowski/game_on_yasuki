@@ -1,6 +1,7 @@
 import datetime
 from collections import Counter
 
+from yasuki_core.formats import Format
 from yasuki_core.install.card_index import DEFAULT_CARDS_PATH, iter_set_entries
 from yasuki_core.install.card_state import NEWEST_PRINTING
 from yasuki_core.install.format_metadata import (
@@ -34,10 +35,8 @@ def test_a_full_name_or_block_names_exactly_one_format():
     assert aliases.isdisjoint(own_names)
 
 
-def test_a_rule_counts_only_printings_legal_in_formats_that_exist():
-    named = {fmt for meta in FORMAT_METADATA.values() for fmt in meta.printing_rule.legal_in}
-
-    assert named <= FORMAT_METADATA.keys()
+def test_every_format_is_described():
+    assert FORMAT_METADATA.keys() == set(Format)
 
 
 def test_a_rule_counts_only_a_publisher_some_printing_names():
