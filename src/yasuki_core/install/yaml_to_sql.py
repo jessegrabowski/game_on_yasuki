@@ -9,14 +9,20 @@ import psycopg
 from psycopg.types.json import Json
 
 from yasuki_core.game_pieces.counters import ALL_COUNTERS
-from yasuki_core.install.format_metadata import populate_format_metadata
+from yasuki_core.install.format_metadata import (
+    FORMAT_METADATA,
+    arc_closes,
+    populate_format_metadata,
+)
 from yasuki_core import card_identity
 from yasuki_core.card_identity import card_slug
 from yasuki_core.install.card_index import LOCAL_SET_SUFFIX
 from yasuki_core.install.card_state import (
     NEWEST_PRINTING,
+    CardState,
     Erratum,
     Printing,
+    PrintingRule,
     resolve_card_state,
 )
 from yasuki_core.install.documents_to_sql import Document, validate_documents
@@ -199,8 +205,30 @@ class RevisionRow(NamedTuple):
     notes: str | None
 
 
+class StagedPrinting(NamedTuple):
+    printing_id: str
+    entry: CardEntry
+
+
+class CardStateRow(NamedTuple):
+    card_id: str
+    format_name: str
+    printing_id: str
+    rules_text: str
+    gold_cost: int | None
+    focus: int | None
+    force: int | None
+    chi: int | None
+    honor_requirement: int | None
+    personal_honor: int | None
+    province_strength: int | None
+    starting_honor: int | None
+    gold_production: int | None
+
+
 class AbilityRow(NamedTuple):
     card_id: str
+    format_name: str
     position: int
     designators: list[str]
     keywords: list[str]
@@ -337,6 +365,20 @@ def _amendments(
                 )
             )
     return amendments
+
+
+def _format_rules(sets: dict[str, SetRow]) -> dict[str, tuple[PrintingRule, datetime.date | None]]:
+    """Each format's Cardinal Rule 2 and the day its arc closes, None for a format with no arc and
+    for the newest arc."""
+    opened: dict[str, datetime.date] = {}
+    for row in sets.values():
+        if row.arc and row.release_date:
+            opened[row.arc] = min(row.release_date, opened.get(row.arc, row.release_date))
+    closes = arc_closes(opened)
+    return {
+        name: (meta.printing_rule, closes.get(meta.arc) if meta.arc else None)
+        for name, meta in FORMAT_METADATA.items()
+    }
 
 
 def _revision_rows(card_id: str, revisions: list[CardRevision]) -> list[RevisionRow]:
@@ -527,15 +569,17 @@ def _link_and_validate_back_faces(
         cards[front_id][_BACK_CARD_ID_COL] = back_id
 
 
-def ability_rows(card_id: str, text: str) -> list[AbilityRow]:
-    """The ``card_abilities`` rows for one card's rules text, one per printed ability.
+def ability_rows(card_id: str, format_name: str, text: str) -> list[AbilityRow]:
+    """The ``card_abilities`` rows for a card's rules text in one format, one per printed ability.
 
     Parameters
     ----------
     card_id : str
         The card the abilities belong to.
+    format_name : str
+        The format whose state of the card carries ``text``.
     text : str
-        The card's current rules text.
+        The card's rules text in that format.
 
     Returns
     -------
@@ -544,13 +588,14 @@ def ability_rows(card_id: str, text: str) -> list[AbilityRow]:
     """
     return [
         AbilityRow(
-            card_id,
-            position,
-            list(ability.designators),
-            list(ability.keywords),
-            list(ability.modifiers),
-            ability.cost,
-            ability.text,
+            card_id=card_id,
+            format_name=format_name,
+            position=position,
+            designators=list(ability.designators),
+            keywords=list(ability.keywords),
+            modifiers=list(ability.modifiers),
+            cost=ability.cost,
+            rules_text=ability.text,
         )
         for position, ability in enumerate(split_text_box(text).abilities)
     ]
@@ -595,6 +640,8 @@ class StagedCards:
     print_keyword_links: set[tuple[str, str, str]] = field(default_factory=set)
     print_legality_links: set[tuple[str, str, str]] = field(default_factory=set)
     number_map: dict[tuple[str, str], list[tuple[str | None, int]]] = field(default_factory=dict)
+    state_rows: list[CardStateRow] = field(default_factory=list)
+    state_inherited_links: set[tuple[str, str, str]] = field(default_factory=set)
     revision_rows: list[RevisionRow] = field(default_factory=list)
     ability_table: list[AbilityRow] = field(default_factory=list)
     set_count: int = 0
@@ -608,6 +655,10 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow], documents: list[Docume
     deduplicated across the sets they appear in. Each YAML entry contributes one printing. A card
     with several printings in one set gets suffixed printing ids. A file whose set is not in
     ``sets`` is skipped, unless it is a local set, which :func:`write_cards` registers.
+
+    A card also gets one state for each format any of its printings is legal in: the printing that
+    format's Cardinal Rule 2 selects, amended by the documents dated before the format's arc
+    closed. A card with no printing released before that day takes its cards row as its state.
 
     Parameters
     ----------
@@ -628,7 +679,8 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow], documents: list[Docume
     ------
     ValueError
         If a document entry names a card id or printing the set files lack, or changes something
-        that is not an integer stat.
+        that is not an integer stat. Also if a printing is legal in a format FORMAT_METADATA does
+        not describe.
     """
     yaml_files = sorted(cards_dir.glob("*.yaml"))
     if not yaml_files:
@@ -640,7 +692,7 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow], documents: list[Docume
     back_ids: set[str] = set()
     homes: dict[tuple[str, str], tuple[str, str]] = {}
 
-    printings: dict[str, list[Printing[CardEntry]]] = {}
+    printings: dict[str, list[Printing[StagedPrinting]]] = {}
 
     for yaml_file in yaml_files:
         data: CardFile = read_yaml(yaml_file)
@@ -657,6 +709,9 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow], documents: list[Docume
         printings_seen: dict[str, int] = {}
         for entry in data.get("cards", []):
             card_id = card_identity.card_id(entry)
+            n = printings_seen.get(card_id, 0)
+            printings_seen[card_id] = n + 1
+            printing_id = slug if n == 0 else f"{slug}_{n + 1}"
             printings.setdefault(card_id, []).append(
                 Printing(
                     released=set_date,
@@ -664,7 +719,7 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow], documents: list[Docume
                     legal_in=frozenset(entry.get("legality", [])),
                     text=entry.get("text") or "",
                     stats=_split_stats(entry)[0],
-                    source=entry,
+                    source=StagedPrinting(printing_id=printing_id, entry=entry),
                 )
             )
 
@@ -678,9 +733,6 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow], documents: list[Docume
             staged.creates_links.update((card_id, tok) for tok in entry.get("creates", []))
             staged.grants_links.update((card_id, key) for key in entry.get("grants", []))
 
-            n = printings_seen.get(card_id, 0)
-            printings_seen[card_id] = n + 1
-            printing_id = slug if n == 0 else f"{slug}_{n + 1}"
             staged.print_rows.append(_print_columns(entry, card_id, printing_id, set_name))
             homes[card_id, printing_id] = (slug, entry.get("text") or "")
             staged.number_map[(card_id, printing_id)] = parse_collector_numbers(
@@ -690,6 +742,7 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow], documents: list[Docume
 
     validate_documents(documents, set(homes))
     amendments = _amendments(documents, homes)
+    format_rules = _format_rules(sets)
 
     # The cards row is the card under no format: its newest printing, amended by every document.
     for card_id, card_printings in printings.items():
@@ -707,7 +760,7 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow], documents: list[Docume
         )
         assert state is not None
 
-        entry = state.printing.source
+        entry = state.printing.source.entry
         row, _ = _card_columns(card_id, card_identity.extended_title(entry), entry)
         row[_RULES_TEXT_COL] = state.text
         for col, value in state.stats.items():
@@ -730,16 +783,19 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow], documents: list[Docume
                 _revision_rows(card_id, build_revisions(baseline, card_amendments))
             )
 
+        _stage_card_states(
+            staged,
+            card_id=card_id,
+            printings=card_printings,
+            errata=errata,
+            format_rules=format_rules,
+            unformatted=state,
+        )
+
     _link_and_validate_back_faces(cards, card_names, back_ids)
     _validate_creates(cards, staged.creates_links)
     _validate_grants(cards, staged.grants_links)
 
-    # Split from the amended text, so the table describes the text the cards row carries.
-    staged.ability_table = [
-        row
-        for card_id, columns in cards.items()
-        for row in ability_rows(card_id, columns[_RULES_TEXT_COL] or "")
-    ]
     # The CR reads a Strategy with a Political ability as a Political Strategy, so an ability's
     # keyword classifies its card. Read from the same amended text, and kept apart from the
     # printed keywords.
@@ -749,6 +805,50 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow], documents: list[Docume
             staged.inherited_links.add((card_id, kw))
 
     return staged
+
+
+def _stage_card_states(
+    staged: StagedCards,
+    *,
+    card_id: str,
+    printings: list[Printing[StagedPrinting]],
+    errata: list[Erratum],
+    format_rules: dict[str, tuple[PrintingRule, datetime.date | None]],
+    unformatted: CardState[StagedPrinting],
+) -> None:
+    """Stage one card's state in each format a printing of it is legal in, with the abilities and
+    inherited keywords of each state.
+
+    ``unformatted`` is the card under no format, which stands in where the card has no printing
+    released before a format's arc closed.
+    """
+    for format_name in sorted(frozenset().union(*(printing.legal_in for printing in printings))):
+        if format_name not in format_rules:
+            raise ValueError(
+                f"{card_id} is legal in {format_name!r}, which FORMAT_METADATA does not describe"
+            )
+        rule, closes = format_rules[format_name]
+        state = (
+            resolve_card_state(printings=printings, errata=errata, rule=rule, closes=closes)
+            or unformatted
+        )
+        selected = state.printing.source
+
+        staged.state_rows.append(
+            CardStateRow(
+                card_id=card_id,
+                format_name=format_name,
+                printing_id=selected.printing_id,
+                rules_text=state.text,
+                **state.stats,
+            )
+        )
+        staged.ability_table.extend(ability_rows(card_id, format_name, state.text))
+        printed = selected.entry.get("keywords", [])
+        for kw in ability_keywords(state.text):
+            if kw not in printed:
+                staged.keywords.add(kw)
+                staged.state_inherited_links.add((card_id, format_name, kw))
 
 
 def _stage_print_links(
@@ -794,9 +894,10 @@ def write_cards(staged: StagedCards, cur: psycopg.Cursor) -> None:
         raise ValueError(f"Cards print in sets l5r_sets does not have: {', '.join(missing)}")
     _insert_all(cur, staged)
     logger.info(
-        "Loaded %d cards, %d printings, %d revisions, %d abilities from %d sets",
+        "Loaded %d cards, %d printings, %d format states, %d revisions, %d abilities from %d sets",
         len(staged.cards),
         len(staged.print_rows),
+        len(staged.state_rows),
         len(staged.revision_rows),
         len(staged.ability_table),
         staged.set_count,
@@ -869,12 +970,6 @@ def _insert_all(cur, staged: StagedCards) -> None:
         + [(card_id, kw, False) for card_id, kw in staged.inherited_links - staged.keyword_links],
     )
     cur.executemany(
-        "INSERT INTO card_abilities "
-        "(card_id, position, designators, keywords, modifiers, cost, rules_text) "
-        "VALUES (%s, %s, %s, %s, %s, %s, %s) ON CONFLICT DO NOTHING",
-        staged.ability_table,
-    )
-    cur.executemany(
         "INSERT INTO card_legalities (card_id, format_name) VALUES (%s, %s) ON CONFLICT DO NOTHING",
         list(staged.legality_links),
     )
@@ -895,6 +990,23 @@ def _insert_all(cur, staged: StagedCards) -> None:
         ON CONFLICT (card_id, printing_id) DO NOTHING
         """,
         staged.print_rows,
+    )
+    state_columns = ", ".join(CardStateRow._fields)
+    state_values = ", ".join(["%s"] * len(CardStateRow._fields))
+    cur.executemany(
+        f"INSERT INTO card_states ({state_columns}) VALUES ({state_values}) ON CONFLICT DO NOTHING",
+        staged.state_rows,
+    )
+    cur.executemany(
+        "INSERT INTO card_state_inherited_keywords (card_id, format_name, keyword) "
+        "VALUES (%s, %s, %s) ON CONFLICT DO NOTHING",
+        list(staged.state_inherited_links),
+    )
+    cur.executemany(
+        "INSERT INTO card_abilities "
+        "(card_id, format_name, position, designators, keywords, modifiers, cost, rules_text) "
+        "VALUES (%s, %s, %s, %s, %s, %s, %s, %s) ON CONFLICT DO NOTHING",
+        staged.ability_table,
     )
     cur.execute("SELECT print_id, card_id, printing_id FROM prints")
     print_ids = {

@@ -217,14 +217,25 @@ If manifest entries or local bytes go missing (a bad edit, an interrupted sync):
 printing's subtitle), `is_back` (flip-card back face). Optional: `errata_text` (a legacy free-text
 note, distinct from the structured errata in `documents/`).
 
+### `card_states` columns
+
+One row per card and format the card is legal in. `card_id`, `format_name`, `printing_id` (the
+printing that format's Cardinal Rule 2 selects, declared per format in
+`install/format_metadata.py`), `rules_text` and the nine stat columns of the `cards` row. The text
+and stats are that printing's own after the documents dated before the format's arc closed, and an
+arc closes the day the next one opens. A card with no printing released before that day takes its
+`cards` row. Derived at install and never edited directly. `card_state_inherited_keywords` lists,
+per state, the keywords the card inherits from its abilities and its selected printing does not
+print.
+
 ### `card_abilities` columns
 
-`card_id`, `position` (0 = first printed), `designators` (`Open`, `Battle`, ... as a text array,
-empty for a cost-only production ability), `keywords` (the classifiers that rise to the card, such
-as `Political`), `modifiers` (`Repeatable`, `Tireless`, `Absent`, ...), `cost` (the icon cost as
-printed, null when free), `rules_text`. Derived from the card's current text by
-`game_pieces/text_split.py` after the MRP and errata folds, so it is never edited directly: fix the
-text or the splitter and reload.
+`card_id`, `format_name`, `position` (0 = first printed), `designators` (`Open`, `Battle`, ... as a
+text array, empty for a cost-only production ability), `keywords` (the classifiers that rise to the
+card, such as `Political`), `modifiers` (`Repeatable`, `Tireless`, `Absent`, ...), `cost` (the icon
+cost as printed, null when free), `rules_text`. Derived from the text of the card's state in that
+format by `game_pieces/text_split.py`, so it is never edited directly: fix the text or the splitter
+and reload. A card legal in no format has no rows.
 
 ### `card_revisions` columns
 

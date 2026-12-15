@@ -87,23 +87,6 @@ CREATE TABLE card_keywords (
   PRIMARY KEY (card_id, keyword)
 );
 
--- One row per ability the card's current rules text prints, in printed order, split by
--- install/text_split.py from the same text the cards row carries after the MRP and errata folds.
--- A derived view of that text, never authored: an ability is fixed by editing the card's text or
--- the splitter, and this table follows on the next reload. `designators` is empty for the
--- cost-only production template (":bow:: Produce 2 Gold"), which the CR still counts as an
--- ability. `cost` is the icon cost as printed, null when the ability is free.
-CREATE TABLE card_abilities (
-  card_id     TEXT NOT NULL REFERENCES cards(card_id) ON DELETE CASCADE,
-  position    INTEGER NOT NULL,
-  designators TEXT[] NOT NULL,
-  keywords    TEXT[] NOT NULL,
-  modifiers   TEXT[] NOT NULL,
-  cost        TEXT,
-  rules_text  TEXT NOT NULL,
-  PRIMARY KEY (card_id, position)
-);
-
 -- Real cards a card creates in play: `created_card_id` is a spawnable card proxy (a made
 -- Personality, an Ashigaru, …). Counter/marker "tokens" are NOT here — they are scalar host state,
 -- catalogued in `counters` and linked to their creators via `card_grants_counter`.
@@ -225,6 +208,57 @@ CREATE TABLE prints (
   extra                JSONB NOT NULL DEFAULT '{}'::jsonb,
 
   UNIQUE (card_id, printing_id)
+);
+
+-- A card as each format it is legal in reads it. Derived at install, never authored: `printing_id`
+-- is the printing that format's Cardinal Rule 2 selects (install/format_metadata.py), and the text
+-- and stats are that printing's after the documents dated before the format's arc closed. A card
+-- with no printing released before that day takes its cards row here.
+CREATE TABLE card_states (
+  card_id           TEXT NOT NULL REFERENCES cards(card_id) ON DELETE CASCADE,
+  format_name       TEXT NOT NULL REFERENCES formats(name) ON DELETE CASCADE,
+  printing_id       TEXT NOT NULL,
+  rules_text        TEXT NOT NULL,
+
+  gold_cost         INTEGER,
+  focus             INTEGER,
+  force             INTEGER,
+  chi               INTEGER,
+  honor_requirement INTEGER,
+  personal_honor    INTEGER,
+  province_strength INTEGER,
+  starting_honor    INTEGER,
+  gold_production   INTEGER,
+
+  PRIMARY KEY (card_id, format_name),
+  FOREIGN KEY (card_id, printing_id) REFERENCES prints(card_id, printing_id) ON DELETE CASCADE
+);
+
+-- Keywords a card state inherits from its abilities and its selected printing does not print.
+CREATE TABLE card_state_inherited_keywords (
+  card_id     TEXT NOT NULL,
+  format_name TEXT NOT NULL,
+  keyword     TEXT NOT NULL REFERENCES keywords(keyword) ON DELETE CASCADE,
+  PRIMARY KEY (card_id, format_name, keyword),
+  FOREIGN KEY (card_id, format_name) REFERENCES card_states(card_id, format_name) ON DELETE CASCADE
+);
+
+-- One row per ability a card state's rules text prints, in printed order, split by
+-- game_pieces/text_split.py. A derived view of that text, never authored: an ability is fixed by
+-- editing the card's text or the splitter, and this table follows on the next reload.
+-- `designators` is empty for the cost-only production template (":bow:: Produce 2 Gold"), which the
+-- CR still counts as an ability. `cost` is the icon cost as printed, null when the ability is free.
+CREATE TABLE card_abilities (
+  card_id     TEXT NOT NULL,
+  format_name TEXT NOT NULL,
+  position    INTEGER NOT NULL,
+  designators TEXT[] NOT NULL,
+  keywords    TEXT[] NOT NULL,
+  modifiers   TEXT[] NOT NULL,
+  cost        TEXT,
+  rules_text  TEXT NOT NULL,
+  PRIMARY KEY (card_id, format_name, position),
+  FOREIGN KEY (card_id, format_name) REFERENCES card_states(card_id, format_name) ON DELETE CASCADE
 );
 
 -- Collector numbers normalized for sorting; position 0 is the primary. The raw string lives on
