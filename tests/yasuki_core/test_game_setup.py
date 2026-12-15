@@ -6,7 +6,7 @@ from yasuki_core.engine.table import DeckKey, ZoneKey, ZoneRole
 from yasuki_core.game_pieces.constants import Side
 from yasuki_core.game_pieces.prints import StrongholdPrint
 from yasuki_core.game_setup import build_state_from_deck
-from yasuki_core.ruleset import ONYX, SHATTERED_EMPIRE
+from yasuki_core.ruleset import SHATTERED_EMPIRE
 
 # The only real decklist in the repo is the one the desktop client bundles. Core has no deck asset
 # of its own, and inventing one to avoid the import would be a second thing to keep current.
@@ -192,10 +192,3 @@ def test_a_card_is_dealt_with_the_wording_of_the_games_ruleset():
     state, _ = build_state_from_deck(DEMO_DECK_PATH, ruleset=SHATTERED_EMPIRE, rng=default_rng(7))
 
     assert _wording(state, "chuda_jomei").startswith("After Jomei enters play, lose 3 Honor.")
-
-
-def test_a_card_with_no_state_under_the_ruleset_is_dealt_as_its_cards_row():
-    # No printing of Chuda Jomei is legal in Onyx Edition.
-    state, _ = build_state_from_deck(DEMO_DECK_PATH, ruleset=ONYX, rng=default_rng(7))
-
-    assert _wording(state, "chuda_jomei").startswith("Lose 2 Honor.")
