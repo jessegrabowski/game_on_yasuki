@@ -26,6 +26,7 @@ from yasuki_core.database import (
     get_rulebook_proxies,
     RULEBOOK_PROXY_IDS,
 )
+from yasuki_core.formats import Format
 from yasuki_core.game_pieces.constants import Side
 from yasuki_core.game_pieces.factory import build_print
 from yasuki_core.game_pieces.prints import RulebookPrint
@@ -622,7 +623,7 @@ def test_get_back_faces_returns_the_backs_the_fronts_link_with_their_prints():
 def test_a_card_read_as_a_format_carries_that_formats_state():
     # Ronin Blade costs 2 Gold in its Shattered Empire printing and 3 in its Three Dynasties one.
     [newest] = get_cards_by_names(["Ronin Blade"])
-    [shattered_empire] = get_cards_by_names(["Ronin Blade"], card_format="Shattered Empire")
+    [shattered_empire] = get_cards_by_names(["Ronin Blade"], card_format=Format.SHATTERED_EMPIRE)
 
     assert (newest["gold_cost"], shattered_empire["gold_cost"]) == (3, 2)
     assert shattered_empire["prints"] == newest["prints"]
@@ -634,7 +635,8 @@ def test_a_card_read_as_a_format_carries_what_the_selected_printing_lists():
     names = ["Heart of Honor", "Hired Killer"]
     newest = {card["card_id"]: card for card in get_cards_by_names(names)}
     shattered_empire = {
-        card["card_id"]: card for card in get_cards_by_names(names, card_format="Shattered Empire")
+        card["card_id"]: card
+        for card in get_cards_by_names(names, card_format=Format.SHATTERED_EMPIRE)
     }
 
     assert newest["heart_of_honor"]["keywords"] == ["Bushido Virtue"]
@@ -646,9 +648,7 @@ def test_a_card_read_as_a_format_carries_what_the_selected_printing_lists():
 def test_a_card_with_no_state_in_a_format_carries_its_cards_row():
     names = ["Ronin Blade"]
 
-    assert get_cards_by_names(names, card_format="Hidden Emperor (Jade)") == get_cards_by_names(
-        names
-    )
+    assert get_cards_by_names(names, card_format=Format.JADE) == get_cards_by_names(names)
 
 
 def test_get_back_faces_refuses_a_front_and_answers_nothing_for_no_ids():

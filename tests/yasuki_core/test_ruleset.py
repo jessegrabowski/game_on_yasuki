@@ -3,6 +3,7 @@ import pytest
 from yasuki_core.engine.rules.vocabulary.segments import BattleSegment, Segment
 from yasuki_core import DATABASE_DIR, ruleset
 from yasuki_core.engine.rules.duel.focusing import TWENTY_FESTIVALS_FOCUSING
+from yasuki_core.formats import Format
 from yasuki_core.install.format_metadata import FORMAT_METADATA
 from yasuki_core.ruleset import IMPERIAL, ONYX, Ruleset, SHATTERED_EMPIRE, normalize_clan
 from yasuki_core.yaml_io import read_yaml
@@ -55,7 +56,7 @@ def test_shattered_empire_focuses_by_the_crs_own_procedure():
 def test_an_arc_names_its_own_battle_segments():
     arc = Ruleset(
         name="probe",
-        card_format="Legacy",
+        card_format=Format.LEGACY,
         clan_alignments=frozenset(),
         battle_segments=(BattleSegment.COMBAT,),
         battle_segment_names={BattleSegment.COMBAT: "Melee"},
@@ -69,7 +70,7 @@ def test_an_arc_names_its_own_battle_segments():
 def test_an_arc_walks_its_own_sequence_rather_than_the_enums_order():
     arc = Ruleset(
         name="probe",
-        card_format="Legacy",
+        card_format=Format.LEGACY,
         clan_alignments=frozenset(),
         attack_segments=(Segment.DECLARATION, Segment.FIGHT),
         segment_names={Segment.DECLARATION: "Declaration", Segment.FIGHT: "Battles"},

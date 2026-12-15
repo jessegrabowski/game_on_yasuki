@@ -5,6 +5,7 @@ from typing import Protocol
 from yasuki_core.engine.rules.duel.focusing import TWENTY_FESTIVALS_FOCUSING, FocusProcedure
 from yasuki_core.engine.rules.vocabulary.modifiers import Stat
 from yasuki_core.engine.rules.vocabulary.segments import BattleSegment, Segment
+from yasuki_core.formats import Format
 from yasuki_core.game_pieces.constants import (
     CYCLE_PROXY_ID,
     IMPERIAL_LOBBY_PROXY_ID,
@@ -48,9 +49,9 @@ class Ruleset:
     ----------
     name : str
         The name an ability carries in its ``ruleset`` field to be read under this ruleset alone.
-    card_format : str
-        The legality format whose state of each card a game under this ruleset plays, as
-        ``FORMAT_METADATA`` names it. The format's arc is one of ``arcs``.
+    card_format : :class:`~yasuki_core.formats.Format`
+        The legality format whose state of each card a game under this ruleset plays. The format's
+        arc is one of ``arcs``.
     arcs : tuple of str
         The arcs this ruleset governs, as ``set_info.yaml`` names them. An ability registered under
         this ruleset alone is implemented in the card's first printing among these arcs' sets.
@@ -98,7 +99,7 @@ class Ruleset:
     """
 
     name: str
-    card_format: str
+    card_format: Format
     clan_alignments: frozenset[str]
     arcs: tuple[str, ...] = ()
     clan_aliases: dict[str, str] = field(default_factory=dict)
@@ -187,7 +188,7 @@ _ONYX_BATTLE_SEGMENTS = (
 # clans, Ninja, Shadowlands, Toturi's Army, "Unaligned", "Imperial" -- is not an alignment here.
 ONYX = Ruleset(
     name="onyx",
-    card_format="War of the Seals (Onyx Edition)",
+    card_format=Format.ONYX,
     arcs=("Onyx Edition",),
     clan_alignments=frozenset(
         {AKASHA, CRAB, CRANE, DRAGON, LION, MANTIS, PHOENIX, SCORPION, SPIDER, UNICORN}
@@ -219,7 +220,7 @@ ONYX = Ruleset(
 # them yet, so it starts as a copy of Onyx. The two differ only in printings: a card whose text
 # Shattered Empire rewrote registers its Onyx text under ``ONYX``'s name.
 SHATTERED_EMPIRE = replace(
-    ONYX, name="shattered_empire", card_format="Shattered Empire", arcs=("Shattered Empire",)
+    ONYX, name="shattered_empire", card_format=Format.SHATTERED_EMPIRE, arcs=("Shattered Empire",)
 )
 
 
@@ -248,7 +249,7 @@ def in_force(registered: Scoped, *, ruleset_name: str) -> bool:
 # card. The Onyx/ShE datasheet grants two again. Each arc's Favor proxy carries its abilities.
 IMPERIAL = Ruleset(
     name="imperial",
-    card_format="Hidden Emperor (Jade)",
+    card_format=Format.JADE,
     arcs=("Clan Wars", 'Hidden Emperor - "Jade"'),
     clan_alignments=SHATTERED_EMPIRE.clan_alignments,
     abilities_once_per_turn=False,
