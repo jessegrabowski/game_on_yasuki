@@ -12,6 +12,7 @@ from psycopg_pool import ConnectionPool
 import logging
 
 from yasuki_core.card_identity import card_slug, current_id
+from yasuki_core.formats import Format
 from yasuki_core.game_pieces.constants import RULEBOOK_PROXY_IDS
 from yasuki_core.search.compile_sql import build_card_filter, escape_like
 from yasuki_core.search.query import SearchQuery, Stat
@@ -459,7 +460,7 @@ def get_card_revisions(card_id: str) -> list[dict]:
             return cur.fetchall()
 
 
-def get_cards_by_names(names: list[str], *, card_format: str | None = None) -> list[dict]:
+def get_cards_by_names(names: list[str], *, card_format: Format | None = None) -> list[dict]:
     """
     Fetch the cards a list of decklist names could resolve to, including their prints.
 
@@ -470,7 +471,7 @@ def get_cards_by_names(names: list[str], *, card_format: str | None = None) -> l
     ----------
     names : list of str
         Card names to look up
-    card_format : str, optional
+    card_format : :class:`~yasuki_core.formats.Format`, optional
         The legality format to read each card as. A card with a state in that format carries the
         state's ``text`` and stats, and the ``keywords``, ``clans``, ``is_unique`` and ``extra`` of
         the printing the state selects. A card with no state in the format, and every card when
@@ -539,7 +540,7 @@ def get_back_faces(card_ids: list[str]) -> list[dict]:
             return cards
 
 
-def _read_as_format(cur, cards: list[dict], card_format: str | None) -> None:
+def _read_as_format(cur, cards: list[dict], card_format: Format | None) -> None:
     """Give each of ``cards`` that has a state in ``card_format`` that state's text and stats, and
     the keywords, clans, uniqueness and ``extra`` of the printing the state selects."""
     if not cards or card_format is None:

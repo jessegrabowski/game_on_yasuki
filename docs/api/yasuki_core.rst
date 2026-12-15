@@ -131,6 +131,7 @@ yasuki_core
     yasuki_core.engine.setup <yasuki_core.engine.setup>
     yasuki_core.engine.table <yasuki_core.engine.table>
     yasuki_core.engine.zones <yasuki_core.engine.zones>
+    yasuki_core.formats <yasuki_core.formats>
     yasuki_core.game_pieces.cards <yasuki_core.game_pieces.cards>
     yasuki_core.game_pieces.constants <yasuki_core.game_pieces.constants>
     yasuki_core.game_pieces.counters <yasuki_core.game_pieces.counters>

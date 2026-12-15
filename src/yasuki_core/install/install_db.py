@@ -35,6 +35,7 @@ INSTALLER_SOURCES = (
     "assets/database",
     "card_identity.py",
     "database.py",
+    "formats.py",
     "game_pieces",
     "install",
     "paths.py",

@@ -3,6 +3,7 @@ from collections.abc import Mapping
 from itertools import zip_longest
 from typing import NamedTuple
 
+from yasuki_core.formats import Format
 from yasuki_core.install.card_state import NEWEST_PRINTING, PrintingRule
 
 
@@ -16,7 +17,7 @@ class FormatMetadata(NamedTuple):
 ONYX_LIVES = "Onyx Lives"
 
 
-def _newest_legal_in(*formats: str, publisher: str | None = None) -> PrintingRule:
+def _newest_legal_in(*formats: Format, publisher: str | None = None) -> PrintingRule:
     return PrintingRule(legal_in=frozenset(formats), publisher=publisher)
 
 
@@ -27,91 +28,87 @@ def _newest_legal_in(*formats: str, publisher: str | None = None) -> PrintingRul
 # which printing of a card prevails. `block` is the single-word alias (`format:diamond`), and
 # `aliases` are the other names players use: the arc's story name and its edition name. An alias may
 # name more than one format, and a search for it matches all of them.
-FORMAT_METADATA: dict[str, FormatMetadata] = {
-    "Clan Wars (Imperial)": FormatMetadata(
+FORMAT_METADATA: dict[Format, FormatMetadata] = {
+    Format.IMPERIAL: FormatMetadata(
         arc="Clan Wars",
         block="imperial",
         printing_rule=NEWEST_PRINTING,
         aliases=("Clan Wars", "Imperial Edition"),
     ),
-    "Hidden Emperor (Jade)": FormatMetadata(
+    Format.JADE: FormatMetadata(
         arc='Hidden Emperor - "Jade"',
         block="jade",
         printing_rule=NEWEST_PRINTING,
         aliases=("Hidden Emperor", "Jade Edition"),
     ),
-    "Four Winds (Gold)": FormatMetadata(
+    Format.GOLD: FormatMetadata(
         arc='Four Winds - "Gold"',
         block="gold",
         printing_rule=NEWEST_PRINTING,
         aliases=("Four Winds", "Gold Edition"),
     ),
-    "Rain of Blood (Diamond)": FormatMetadata(
+    Format.DIAMOND: FormatMetadata(
         arc='Rain of Blood - "Diamond"',
         block="diamond",
         printing_rule=NEWEST_PRINTING,
         aliases=("Rain of Blood", "Diamond Edition"),
     ),
-    "Age of Enlightenment (Lotus)": FormatMetadata(
+    Format.LOTUS: FormatMetadata(
         arc='Age of Enlightenment - "Lotus"',
         block="lotus",
         printing_rule=NEWEST_PRINTING,
         aliases=("Age of Enlightenment", "Lotus Edition"),
     ),
-    "Race for the Throne (Samurai)": FormatMetadata(
+    Format.SAMURAI: FormatMetadata(
         arc='Race for the Throne - "Samurai"',
         block="samurai",
         printing_rule=NEWEST_PRINTING,
         aliases=("Race for the Throne", "Samurai Edition"),
     ),
-    "Destroyer War (Celestial)": FormatMetadata(
+    Format.CELESTIAL: FormatMetadata(
         arc='Destroyer War - "Celestial"',
         block="celestial",
         printing_rule=NEWEST_PRINTING,
         aliases=("Destroyer War", "Celestial Edition"),
     ),
-    "Age of Conquest (Emperor)": FormatMetadata(
+    Format.EMPEROR: FormatMetadata(
         arc='Age of Conquest - "Emperor"',
         block="emperor",
-        printing_rule=_newest_legal_in("Age of Conquest (Emperor)"),
+        printing_rule=_newest_legal_in(Format.EMPEROR),
         aliases=("Age of Conquest", "Emperor Edition"),
     ),
-    "A Brother's Destiny (Ivory Edition)": FormatMetadata(
+    Format.IVORY: FormatMetadata(
         arc='A Brother\'s Destiny - "Ivory"',
         block="ivory",
-        printing_rule=_newest_legal_in("A Brother's Destiny (Ivory Edition)"),
+        printing_rule=_newest_legal_in(Format.IVORY),
         aliases=("A Brother's Destiny", "Ivory Edition"),
     ),
-    "A Brother's Destiny (Twenty Festivals)": FormatMetadata(
+    Format.TWENTY_FESTIVALS: FormatMetadata(
         arc='A Brother\'s Destiny - "Ivory"',
         block="20f",
-        printing_rule=_newest_legal_in("A Brother's Destiny (Ivory Edition)"),
+        printing_rule=_newest_legal_in(Format.IVORY),
         aliases=("A Brother's Destiny", "Twenty Festivals"),
     ),
-    "War of the Seals (Onyx Edition)": FormatMetadata(
+    Format.ONYX: FormatMetadata(
         arc="Onyx Edition",
         block="onyx",
-        printing_rule=_newest_legal_in(
-            "War of the Seals (Onyx Edition)", "Shattered Empire", publisher=ONYX_LIVES
-        ),
+        printing_rule=_newest_legal_in(Format.ONYX, Format.SHATTERED_EMPIRE, publisher=ONYX_LIVES),
         aliases=("War of the Seals", "Onyx Edition"),
     ),
-    "Shattered Empire": FormatMetadata(
+    Format.SHATTERED_EMPIRE: FormatMetadata(
         arc="Shattered Empire",
         block="shattered",
-        printing_rule=_newest_legal_in(
-            "War of the Seals (Onyx Edition)", "Shattered Empire", publisher=ONYX_LIVES
-        ),
+        printing_rule=_newest_legal_in(Format.ONYX, Format.SHATTERED_EMPIRE, publisher=ONYX_LIVES),
     ),
-    "Three Dynasties": FormatMetadata(
+    Format.THREE_DYNASTIES: FormatMetadata(
         arc="Three Dynasties",
         block="3d",
-        printing_rule=_newest_legal_in("Three Dynasties", publisher=ONYX_LIVES),
+        printing_rule=_newest_legal_in(Format.THREE_DYNASTIES, publisher=ONYX_LIVES),
     ),
-    "Modern": FormatMetadata(arc=None, block="modern", printing_rule=NEWEST_PRINTING),
-    "Legacy": FormatMetadata(arc=None, block="legacy", printing_rule=NEWEST_PRINTING),
-    "Not Legal (Proxy)": FormatMetadata(arc=None, block="proxy", printing_rule=NEWEST_PRINTING),
-    "Unreleased": FormatMetadata(arc=None, block="unreleased", printing_rule=NEWEST_PRINTING),
+    Format.MODERN: FormatMetadata(arc=None, block="modern", printing_rule=NEWEST_PRINTING),
+    Format.LEGACY: FormatMetadata(arc=None, block="legacy", printing_rule=NEWEST_PRINTING),
+    Format.NOT_LEGAL: FormatMetadata(arc=None, block="proxy", printing_rule=NEWEST_PRINTING),
+    Format.UNRELEASED: FormatMetadata(arc=None, block="unreleased", printing_rule=NEWEST_PRINTING),
 }
 
 
