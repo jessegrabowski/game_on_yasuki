@@ -619,6 +619,38 @@ def test_get_back_faces_returns_the_backs_the_fronts_link_with_their_prints():
     assert backs[0]["prints"] and all(p["image_path"] for p in backs[0]["prints"])
 
 
+def test_a_card_read_as_a_format_carries_that_formats_state():
+    # Ronin Blade costs 2 Gold in its Shattered Empire printing and 3 in its Three Dynasties one.
+    [newest] = get_cards_by_names(["Ronin Blade"])
+    [shattered_empire] = get_cards_by_names(["Ronin Blade"], card_format="Shattered Empire")
+
+    assert (newest["gold_cost"], shattered_empire["gold_cost"]) == (3, 2)
+    assert shattered_empire["prints"] == newest["prints"]
+
+
+def test_a_card_read_as_a_format_carries_what_the_selected_printing_lists():
+    # Heart of Honor's keyword and Hired Killer's printed "*" cost differ between their Shattered
+    # Empire and Three Dynasties printings.
+    names = ["Heart of Honor", "Hired Killer"]
+    newest = {card["card_id"]: card for card in get_cards_by_names(names)}
+    shattered_empire = {
+        card["card_id"]: card for card in get_cards_by_names(names, card_format="Shattered Empire")
+    }
+
+    assert newest["heart_of_honor"]["keywords"] == ["Bushido Virtue"]
+    assert shattered_empire["heart_of_honor"]["keywords"] == ["Courage"]
+    assert newest["hired_killer"]["extra"] == {}
+    assert shattered_empire["hired_killer"]["extra"] == {"gold_cost_raw": "*"}
+
+
+def test_a_card_with_no_state_in_a_format_carries_its_cards_row():
+    names = ["Ronin Blade"]
+
+    assert get_cards_by_names(names, card_format="Hidden Emperor (Jade)") == get_cards_by_names(
+        names
+    )
+
+
 def test_get_back_faces_refuses_a_front_and_answers_nothing_for_no_ids():
     assert get_back_faces(["the_dark_capital_of_the_spider", "millet_farm"]) == []
     assert get_back_faces([]) == []
