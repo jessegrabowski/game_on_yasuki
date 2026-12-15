@@ -15,6 +15,7 @@ from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.setup import flip_second_player_stronghold, setup_seat
 from yasuki_core.engine.table import TableState
 from yasuki_core.game_pieces.factory import build_token_templates, resolve_decklist
+from yasuki_core.ruleset import Ruleset
 
 # A parsed decklist: section names to their entries.
 Decklist = dict[str, Any]
@@ -26,6 +27,7 @@ def build_state_from_deck(
     p1_name: str = "P1",
     p2_name: str = "P2",
     *,
+    ruleset: Ruleset,
     rng: Generator | None = None,
 ) -> tuple[TableState, PlayerId]:
     """
@@ -42,6 +44,9 @@ def build_state_from_deck(
         P1's display name. Default 'P1'.
     p2_name : str, optional
         P2's display name. Default 'P2'.
+    ruleset : :class:`~yasuki_core.ruleset.Ruleset`
+        The ruleset the game is played under. Each card is read as its state in the ruleset's
+        ``card_format``, or as its ``cards`` row when it has no state there.
     rng : numpy.random.Generator, optional
         Split into one stream per seat, so a caller holding a seeded generator lays out the same
         board. Default None, which deals from system entropy: what a game wants, since a repeated
@@ -68,7 +73,7 @@ def build_state_from_deck(
         key = str(path)
         if key not in resolved_by_path:
             parsed = parse_deck_yaml(Path(path).read_text())
-            records = get_cards_by_names(_deck_card_names(parsed))
+            records = get_cards_by_names(_deck_card_names(parsed), card_format=ruleset.card_format)
             backs = get_back_faces(back_face_ids(records))
             # One relational pull of every token the deck can create, so a card that creates one
             # mid-game needs no live database call. The templates sit on the table for the rest of

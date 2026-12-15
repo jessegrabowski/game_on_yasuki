@@ -228,6 +228,12 @@ arc closes the day the next one opens. A card with no printing released before t
 per state, the keywords the card inherits from its abilities and its selected printing does not
 print.
 
+A game reads these rows through its ruleset. {func}`~yasuki_core.game_setup.build_state_from_deck`
+passes the ruleset's `card_format` to {func}`~yasuki_core.database.get_cards_by_names`, which gives
+each card its state's text and stats and the keywords, clans, uniqueness and raw stats of the
+printing the state selects. A card with no state in that format is read as its `cards` row. The
+printing a decklist entry names chooses art only.
+
 ### `card_abilities` columns
 
 `card_id`, `format_name`, `position` (0 = first printed), `designators` (`Open`, `Battle`, ... as a

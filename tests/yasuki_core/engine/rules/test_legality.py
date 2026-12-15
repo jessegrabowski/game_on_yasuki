@@ -182,7 +182,9 @@ def test_is_legal_rejects_every_action_while_a_decision_is_pending():
 def test_is_legal_and_the_enumeration_agree_across_a_driven_game():
     # The fixtures above are hand-built and shallow. This walks real boards (refills, bowed
     # producers, spent gold, a used Legacy) and checks the two never diverge on any of them.
-    table, first = build_state_from_deck(DECK, rng=np.random.default_rng(11))
+    table, first = build_state_from_deck(
+        DECK, ruleset=ruleset.SHATTERED_EMPIRE, rng=np.random.default_rng(11)
+    )
     session = EngineSession.start(table, first, seed=11, ruleset=ruleset.SHATTERED_EMPIRE)
     controls = {seat: Controls(make_policy("economic"), make_agent("paying")) for seat in PlayerId}
 

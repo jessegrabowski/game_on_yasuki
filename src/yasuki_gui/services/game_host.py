@@ -112,6 +112,7 @@ class GameHost:
             opponent_deck_path=decks["opponent"],
             p1_name="You",
             p2_name="Opponent",
+            ruleset=self._ruleset,
             rng=self._rng,
         )
         return self._runner_for(state, first_player)
