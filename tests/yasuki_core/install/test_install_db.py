@@ -322,7 +322,7 @@ def test_each_printing_is_stored_as_its_own_entry_states_it(empty_database, monk
         "  decks: [Dynasty]\n"
         "  clans: [Crab]\n"
         "  keywords: [Mine, Iron]\n"
-        "  legality: [Imperial]\n"
+        "  legality: [Clan Wars (Imperial)]\n"
     )
     (tmp_path / "emerald_edition.yaml").write_text(
         "set: Emerald Edition\n"
@@ -332,7 +332,7 @@ def test_each_printing_is_stored_as_its_own_entry_states_it(empty_database, monk
         "  gold_cost: 3\n"
         "  types: [Holding]\n"
         "  keywords: [Mine]\n"
-        "  legality: [Imperial, Jade]\n"
+        "  legality: [Clan Wars (Imperial), Hidden Emperor (Jade)]\n"
     )
 
     arguments = ["--dsn", empty_database, "--cards", str(tmp_path), *_NO_DOCUMENTS]
@@ -370,8 +370,8 @@ def test_each_printing_is_stored_as_its_own_entry_states_it(empty_database, monk
     assert _query(
         empty_database, listed.format(table="print_legalities", column="format_name")
     ) == [
-        ("emerald_edition", ["Imperial", "Jade"]),
-        ("imperial_edition", ["Imperial"]),
+        ("emerald_edition", ["Clan Wars (Imperial)", "Hidden Emperor (Jade)"]),
+        ("imperial_edition", ["Clan Wars (Imperial)"]),
     ]
     assert _query(empty_database, listed.format(table="print_types", column="type")) == [
         ("emerald_edition", ["Holding"]),
@@ -383,3 +383,43 @@ def test_each_printing_is_stored_as_its_own_entry_states_it(empty_database, monk
     assert _query(empty_database, listed.format(table="print_decks", column="deck")) == [
         ("imperial_edition", ["Dynasty"])
     ]
+
+
+@pytest.mark.db
+def test_each_format_a_card_is_legal_in_gets_its_own_state(empty_database, monkeypatch, tmp_path):
+    monkeypatch.delenv("POSTGRES_RO_USER", raising=False)
+    legality = "  legality: [Clan Wars (Imperial), Hidden Emperor (Jade)]\n"
+    (tmp_path / "imperial_edition.yaml").write_text(
+        "set: Imperial Edition\n"
+        "cards:\n"
+        "- title: Iron Mine\n"
+        "  text: '<b>Political Open:</b> Bow a card.'\n"
+        "  gold_cost: 2\n"
+        "  types: [Holding]\n" + legality
+    )
+    (tmp_path / "jade_edition.yaml").write_text(
+        "set: Jade Edition\n"
+        "cards:\n"
+        "- title: Iron Mine\n"
+        "  text: '<b>Open:</b> Bow a card.'\n"
+        "  gold_cost: 3\n"
+        "  types: [Holding]\n" + legality
+    )
+
+    assert install_db.main(["--dsn", empty_database, "--cards", str(tmp_path), *_NO_DOCUMENTS]) == 0
+
+    assert _query(
+        empty_database,
+        "SELECT format_name, printing_id, rules_text, gold_cost FROM card_states "
+        "ORDER BY format_name",
+    ) == [
+        ("Clan Wars (Imperial)", "imperial_edition", "<b>Political Open:</b> Bow a card.", 2),
+        ("Hidden Emperor (Jade)", "jade_edition", "<b>Open:</b> Bow a card.", 3),
+    ]
+    assert _query(
+        empty_database,
+        "SELECT format_name, position, keywords FROM card_abilities ORDER BY format_name",
+    ) == [("Clan Wars (Imperial)", 0, ["Political"]), ("Hidden Emperor (Jade)", 0, [])]
+    assert _query(
+        empty_database, "SELECT format_name, keyword FROM card_state_inherited_keywords"
+    ) == [("Clan Wars (Imperial)", "Political")]

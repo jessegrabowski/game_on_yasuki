@@ -12,9 +12,11 @@ yasuki_core.install.yaml_to_sql
     CardEntry
     CardFile
     CardRevision
+    CardStateRow
     PrintRow
     RevisionRow
     StagedCards
+    StagedPrinting
 
 .. rubric:: Functions
 

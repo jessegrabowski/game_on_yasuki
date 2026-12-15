@@ -1,4 +1,5 @@
 import re
+from functools import cache
 from difflib import SequenceMatcher
 
 # Reminder text restates a rulebook keyword the card does not own, printed because a player cannot
@@ -190,6 +191,7 @@ def is_reminder(body: str) -> bool:
     return bool(sentences) and all(_matches_a_reminder(s) for s in sentences)
 
 
+@cache
 def _matches_a_reminder(sentence: str) -> bool:
     key = _reminder_key(sentence)
     if key in _REMINDERS:

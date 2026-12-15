@@ -283,6 +283,117 @@ def test_stage_cards_reads_a_card_whose_newest_printing_has_no_text_as_blank(tmp
     assert staged.ability_table == []
 
 
+def test_stage_cards_gives_each_format_the_printing_its_cardinal_rule_2_selects(tmp_path):
+    staged = _stage_two_printings(
+        tmp_path,
+        older={
+            "title": "Iron Mine",
+            "text": "<b>Political Open:</b> Bow a card.",
+            "gold_cost": 2,
+            "publisher": "Onyx Lives",
+            "legality": ["Shattered Empire"],
+        },
+        newer={"title": "Iron Mine", "text": "new wording", "gold_cost": 3, "legality": ["Legacy"]},
+    )
+
+    states = {
+        row.format_name: (row.printing_id, row.rules_text, row.gold_cost)
+        for row in staged.state_rows
+    }
+    assert states == {
+        "Legacy": ("new_set", "new wording", 3),
+        "Shattered Empire": ("old_set", "<b>Political Open:</b> Bow a card.", 2),
+    }
+    assert [(row.format_name, row.keywords) for row in staged.ability_table] == [
+        ("Shattered Empire", ["Political"])
+    ]
+    assert staged.state_inherited_links == {("iron_mine", "Shattered Empire", "Political")}
+
+
+def test_stage_cards_gives_a_format_no_printing_released_once_its_arc_closed(tmp_path):
+    for slug, name in (("old_set", "Old Set"), ("new_set", "New Set")):
+        entry = {
+            "title": "Iron Mine",
+            "text": f"{slug} wording",
+            "legality": ["Clan Wars (Imperial)"],
+        }
+        (tmp_path / f"{slug}.yaml").write_text(yaml.safe_dump({"set": name, "cards": [entry]}))
+    sets = {
+        "Old Set": _set_row("Old Set", "old_set", datetime.date(1995, 1, 1))._replace(
+            arc="Clan Wars"
+        ),
+        "New Set": _set_row("New Set", "new_set", datetime.date(1998, 1, 1))._replace(
+            arc='Hidden Emperor - "Jade"'
+        ),
+    }
+
+    staged = stage_cards(tmp_path, sets, [])
+
+    assert [(row.format_name, row.printing_id) for row in staged.state_rows] == [
+        ("Clan Wars (Imperial)", "old_set")
+    ]
+    assert staged.cards["iron_mine"][_RULES_TEXT_COL] == "new_set wording"
+
+
+def test_stage_cards_gives_a_card_first_printed_after_the_arc_closed_its_cards_row(tmp_path):
+    entry = {"title": "Iron Mine", "text": "new wording", "legality": ["Clan Wars (Imperial)"]}
+    (tmp_path / "old_set.yaml").write_text(
+        yaml.safe_dump({"set": "Old Set", "cards": [{"title": "Jade Mine"}]})
+    )
+    (tmp_path / "new_set.yaml").write_text(yaml.safe_dump({"set": "New Set", "cards": [entry]}))
+    sets = {
+        "Old Set": _set_row("Old Set", "old_set", datetime.date(1995, 1, 1))._replace(
+            arc="Clan Wars"
+        ),
+        "New Set": _set_row("New Set", "new_set", datetime.date(1998, 1, 1))._replace(
+            arc='Hidden Emperor - "Jade"'
+        ),
+    }
+
+    staged = stage_cards(tmp_path, sets, [])
+
+    assert [(row.format_name, row.printing_id, row.rules_text) for row in staged.state_rows] == [
+        ("Clan Wars (Imperial)", "new_set", "new wording")
+    ]
+
+
+def test_stage_cards_amends_a_format_state_with_the_documents_in_force(tmp_path):
+    staged = _stage_two_printings(
+        tmp_path,
+        older={"title": "Iron Mine", "text": "old wording", "gold_cost": 2},
+        newer={"title": "Iron Mine", "text": "new wording", "gold_cost": 3, "legality": ["Legacy"]},
+        documents=(_document_amending("old_set", stats={"gold_cost": 4}),),
+    )
+
+    assert [(row.format_name, row.rules_text, row.gold_cost) for row in staged.state_rows] == [
+        ("Legacy", "amended wording", 4)
+    ]
+
+
+def test_stage_cards_inherits_no_keyword_the_selected_printing_prints(tmp_path):
+    staged = _stage_two_printings(
+        tmp_path,
+        older={"title": "Iron Mine"},
+        newer={
+            "title": "Iron Mine",
+            "text": "<b>Political Open:</b> Bow a card.",
+            "keywords": ["Political"],
+            "legality": ["Legacy"],
+        },
+    )
+
+    assert staged.state_inherited_links == set()
+
+
+def test_stage_cards_refuses_a_printing_legal_in_a_format_it_cannot_describe(tmp_path):
+    with pytest.raises(ValueError, match="iron_mine is legal in 'Jade'"):
+        _stage_two_printings(
+            tmp_path,
+            older={"title": "Iron Mine"},
+            newer={"title": "Iron Mine", "legality": ["Jade"]},
+        )
+
+
 def test_stage_cards_links_keywords_clans_types_and_decks_to_each_print(tmp_path):
     staged = _stage_two_printings(
         tmp_path,
@@ -426,12 +537,13 @@ def test_ability_rows_keep_printed_order_and_classifiers():
         "Target another player's Follower."
     )
 
-    rows = ability_rows("yasuki_umi_ushi", text)
+    rows = ability_rows("yasuki_umi_ushi", "Legacy", text)
 
     assert rows == [
-        ("yasuki_umi_ushi", 0, [], [], [], ":bow:", "Produce 2 Gold."),
+        ("yasuki_umi_ushi", "Legacy", 0, [], [], [], ":bow:", "Produce 2 Gold."),
         (
             "yasuki_umi_ushi",
+            "Legacy",
             1,
             ["Battle", "Open"],
             ["Economic"],
@@ -443,7 +555,9 @@ def test_ability_rows_keep_printed_order_and_classifiers():
 
 
 def test_ability_rows_are_empty_for_a_card_with_only_traits():
-    assert ability_rows("hida_izo", "Sincerity: Give Izo a +1F token for each token removed.") == []
+    text = "Sincerity: Give Izo a +1F token for each token removed."
+
+    assert ability_rows("hida_izo", "Legacy", text) == []
 
 
 class _SetsOnlyCursor:
