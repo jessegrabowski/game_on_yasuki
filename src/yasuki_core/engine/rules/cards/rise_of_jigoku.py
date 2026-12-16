@@ -1,3 +1,9 @@
+from yasuki_core.engine.rules.abilities.model import itself
+from yasuki_core.engine.rules.board.queries import top_of_deck
+from yasuki_core.engine.rules.effects import EndLook, LookAtTop, MoveToHand, Show
+from yasuki_core.engine.table import DeckKey
+from yasuki_core.game_pieces.constants import Side
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.board.seats import cards_in_play, cards_named
 from yasuki_core.engine.rules.abilities.costs import bow_cost, declare_amount, no_cost
@@ -172,6 +178,7 @@ register_ability(
         targeting_message="your opposed Samurai",
         effects=_a_terrible_glory_effects,
         located_at=(CardLocation.HAND,),
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -182,7 +189,7 @@ register_ability(
 BLOOD_OF_FU_LENG_PENALTY = -1
 
 
-@on(CardDiscarded, "blood_of_fu_leng")
+@on(CardDiscarded, "blood_of_fu_leng", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))
 def _blood_of_fu_leng_card_discarded(ctx: TriggerContext) -> list[Effect]:
     """Put the Chi penalty to a target Personality once a Kharmic action has discarded the card.
 
@@ -306,6 +313,7 @@ register_ability(
         targeting_message="your unbowed Monk or Shugenja",
         effects=_blood_of_fu_leng_effects,
         located_at=(CardLocation.HAND,),
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -409,6 +417,7 @@ register_ability(
         effects=_chuda_kuri_response_effects,
         hits_every_target=True,
         located_at=(CardLocation.DISCARD,),
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -422,13 +431,9 @@ register_ability(
         targets=_chuda_kuri_battle_targets,
         targeting_message="a Personality",
         effects=_chuda_kuri_battle_effects,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
-
-
-# --- Confront Your Truth ---
-
-register_event_entry("confront_your_truth")
 
 
 # --- Draw Strength from Your Oaths ---
@@ -477,6 +482,7 @@ register_ability(
         targeting_message="your unbowed Personality",
         effects=_draw_strength_from_your_oaths_effects,
         located_at=(CardLocation.HAND,),
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -543,6 +549,7 @@ register_ability(
         ),
         effects_for_groups=_forgotten_mine_transfer_effects,
         key="transfer",
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -621,6 +628,7 @@ register_ability(
         tireless=True,
         key="equip",
         printed_index=1,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -644,6 +652,7 @@ register_ability(
         targets=_harvested_land_targets,
         effects=plus_one_gp_this_turn,
         hits_every_target=True,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -694,6 +703,7 @@ register_ability(
         targeting_message="your Personality",
         effects=_heart_of_honor_effects,
         located_at=(CardLocation.HAND,),
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -703,7 +713,9 @@ register_ability(
 ZAIBERU_EXPERIENCED_MOST_BOWED = 2
 
 
-@attach_restriction("hida_zaiberu_experienced")
+@attach_restriction(
+    "hida_zaiberu_experienced", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name)
+)
 def _hida_zaiberu_experienced_attach_restriction(
     game: GameState, personality: L5RCard, card: L5RCard
 ) -> bool:
@@ -764,6 +776,7 @@ register_ability(
             ),
         ),
         effects_for_groups=_hida_zaiberu_experienced_effects,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -792,13 +805,18 @@ register_ability(
         targeting_message="a dishonorable Personality",
         effects=_i_do_not_forget_effects,
         located_at=(CardLocation.HAND,),
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
 
 # --- Impressment ---
 
-register_event_entry("impressment", timing=ActionTiming.DYNASTY)
+register_event_entry(
+    "impressment",
+    timing=ActionTiming.DYNASTY,
+    ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
+)
 
 
 # --- Jade Legion ---
@@ -812,7 +830,7 @@ def _jade_legion_effects(game: GameState, source: L5RCard, target: L5RCard) -> l
     return [MeleeAttack(JADE_LEGION_MELEE, target.id, source.owner)]
 
 
-@on(Destroyed, "jade_legion")
+@on(Destroyed, "jade_legion", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))
 def _jade_legion_destroyed(ctx: TriggerContext) -> list[Effect]:
     """Straighten the Legion when its own attack destroys a Shadowlands card.
 
@@ -836,6 +854,7 @@ register_ability(
         targets=attack_targeting(MeleeAttack),
         targeting_message=ATTACK_TARGET,
         effects=_jade_legion_effects,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -843,7 +862,9 @@ register_ability(
 # --- Makeshift Fortifications ---
 
 
-@province_strength_grant("makeshift_fortifications")
+@province_strength_grant(
+    "makeshift_fortifications", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name)
+)
 def _makeshift_fortifications_province_strength(
     game: GameState, card: L5RCard, province: ZoneKey
 ) -> int:
@@ -863,11 +884,15 @@ MISHIME_SENSEI_DISCOUNT = 2
 # "You do not lose Honor from your cards' effects and may ignore Honor Requirements." Both halves
 # are read off the board: a Sensei starts the game in play and never enters it, so there is no
 # arrival to react to.
-register_honor_loss_reduction("mishime_sensei", no_honor_lost)
-register_honor_requirement_waiver("mishime_sensei")
+register_honor_loss_reduction(
+    "mishime_sensei", no_honor_lost, ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name)
+)
+register_honor_requirement_waiver(
+    "mishime_sensei", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name)
+)
 
 
-@action_discount("mishime_sensei")
+@action_discount("mishime_sensei", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))
 def _mishime_sensei_action_discount(game: GameState, sensei: L5RCard, purchase: Purchase) -> int:
     """2 Gold off a Maho action or a Spell for each player who controls a Shadowlands card.
 
@@ -947,6 +972,7 @@ register_ability(
         targets=_mishime_sensei_targets,
         targeting_message="your unbowed Personality",
         effects=_mishime_sensei_effects,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -1006,6 +1032,7 @@ register_ability(
         targets=_modest_farm_targets,
         targeting_message="a Holding in your Province",
         effects=_modest_farm_effects,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -1013,7 +1040,7 @@ register_ability(
 # --- Ninube Kaede ---
 
 
-@attach_restriction("ninube_kaede")
+@attach_restriction("ninube_kaede", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))
 def _ninube_kaede_attach_restriction(game: GameState, personality: L5RCard, card: L5RCard) -> bool:
     """ "Will not attach Items." """
     return card.attachment_type is not AttachmentType.ITEM
@@ -1059,6 +1086,7 @@ register_ability(
             "another player's Personality with lower Chi whose unit costs no more than Kaede's"
         ),
         effects=_ninube_kaede_effects,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -1066,7 +1094,7 @@ register_ability(
 # --- Rural Market ---
 
 
-@on(EnteredPlay, "rural_market")
+@on(EnteredPlay, "rural_market", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))
 def _rural_market_entered_play(ctx: TriggerContext) -> list[Effect]:
     """After this Holding enters play, give it a +1GP Wealth token."""
     if ctx.event.card_id != ctx.card.id:
@@ -1074,7 +1102,7 @@ def _rural_market_entered_play(ctx: TriggerContext) -> list[Effect]:
     return [AdjustCounter(ctx.card.id, WEALTH, 1)]
 
 
-@on(Destroyed, "rural_market")
+@on(Destroyed, "rural_market", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))
 def _rural_market_destroyed(ctx: TriggerContext) -> list[Effect]:
     """After your Farm is destroyed, give this Holding a +1GP Wealth token."""
     if ctx.event.card_id == ctx.card.id:
@@ -1112,6 +1140,7 @@ register_ability(
         targeting_message="your Farm",
         effects=_rural_market_effects,
         tireless=True,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -1122,7 +1151,7 @@ register_ability(
 EXPENSIVE_ITEM = 6
 
 
-@gold_handler("sapphire_mine")
+@gold_handler("sapphire_mine", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))
 def _sapphire_mine_gold(
     card: L5RCard, game: GameState, seat: PlayerId, targets: tuple[L5RCard, ...]
 ) -> int:
@@ -1142,7 +1171,7 @@ def _sapphire_mine_gold(
     return card.gold_production + 1 + (1 if item.gold_cost >= EXPENSIVE_ITEM else 0)
 
 
-@keyword_grant("sapphire_mine")
+@keyword_grant("sapphire_mine", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))
 def _sapphire_mine_keywords(game: GameState, mine: L5RCard, card: L5RCard) -> tuple[str, ...]:
     """Renew while it holds any Sincerity token.
 
@@ -1154,7 +1183,7 @@ def _sapphire_mine_keywords(game: GameState, mine: L5RCard, card: L5RCard) -> tu
     return (keywords.RENEW,) if mine.counters.get(SINCERITY.key, 0) else ()
 
 
-@on(EnteredPlay, "sapphire_mine")
+@on(EnteredPlay, "sapphire_mine", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))
 def _sapphire_mine_entered_play(ctx: TriggerContext) -> list[Effect]:
     """Sincerity: after this Holding enters play, if it accrued two or more Sincerity tokens, give
     it a +1GP Wealth token."""
@@ -1171,7 +1200,7 @@ SEVEN_HEAVENS_FOCUS_BONUS = 1
 SEVEN_HEAVENS_RANGED_PER_RING = 2
 
 
-@focus_effect("seven_heavens_strike")
+@focus_effect("seven_heavens_strike", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))
 def _seven_heavens_strike_focus_effect(game: GameState, card: L5RCard) -> list[Effect]:
     """ "If your Personality wins this duel": read once the duel is decided, as it ends."""
     evaluation = Evaluate("seven_heavens_strike_won", card.id, card.owner)
@@ -1261,6 +1290,7 @@ register_ability(
         targeting_message="your unbowed Fire Personality or Fire Ring",
         effects=_seven_heavens_strike_effects,
         located_at=(CardLocation.HAND,),
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -1313,6 +1343,96 @@ register_ability(
         targets=_shinjo_fields_targets,
         targeting_message="your Personality",
         effects=_shinjo_fields_effects,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
+    ),
+)
+
+
+# --- Temples of Gisei Toshi ---
+
+TEMPLES_LOOK = 4
+# In the order the card names them.
+TEMPLES_TYPES = (
+    AttachmentType.FOLLOWER.value,
+    AttachmentType.ITEM.value,
+    AttachmentType.SPELL.value,
+)
+
+
+def _temples_of_gisei_toshi_effects(
+    game: GameState, source: L5RCard, target: L5RCard
+) -> list[Effect]:
+    """Name the type first, so the look that follows knows which cards it offers."""
+    return [
+        AskOption(
+            source.owner,
+            TEMPLES_TYPES,
+            'Name "Follower", "Item", or "Spell".',
+            "temples_of_gisei_toshi_name",
+            source.id,
+        )
+    ]
+
+
+def _temples_of_gisei_toshi_of_type(
+    game: GameState, card_ids: tuple[str, ...], named: str
+) -> tuple[str, ...]:
+    of_type = []
+    for card_id in card_ids:
+        printed = game.table.cards_by_id[card_id].printed
+        if isinstance(printed, AttachmentPrint) and printed.attachment_type.value == named:
+            of_type.append(card_id)
+    return tuple(of_type)
+
+
+@choice_resolver("temples_of_gisei_toshi_name")
+def _resolve_temples_of_gisei_toshi_name(
+    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+) -> list[Effect]:
+    """Look at the top four and offer the ones of the named type. When none is, the look is still
+    shown, with nothing to pick and only the way out, because the seat has read the cards."""
+    fate = DeckKey(seat, Side.FATE)
+    seen = top_of_deck(game, fate, TEMPLES_LOOK)
+    if not seen:
+        return []
+    offered = _temples_of_gisei_toshi_of_type(game, seen, chosen[0])
+    key = "temples_of_gisei_toshi_take" if offered else "temples_of_gisei_toshi_none"
+    return [LookAtTop(seat, fate, len(seen)), Choose(seat, offered, 0, 1, key, source_id)]
+
+
+@choice_resolver(
+    "temples_of_gisei_toshi_take",
+    prompt="You may show one of those cards that is of the type you named, then put it in your hand",
+    pick="Show it and put it in your hand",
+)
+def _resolve_temples_of_gisei_toshi_take(
+    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+) -> list[Effect]:
+    """The rest stay where they are."""
+    if not chosen:
+        return [EndLook()]
+    return [Show(chosen[0]), MoveToHand(chosen[0], seat), EndLook()]
+
+
+@choice_resolver(
+    "temples_of_gisei_toshi_none", prompt="None of those cards is of the type you named"
+)
+def _resolve_temples_of_gisei_toshi_none(
+    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+) -> list[Effect]:
+    return [EndLook()]
+
+
+register_ability(
+    "temples_of_gisei_toshi",
+    Ability(
+        printed_index=1,
+        timings=(ActionTiming.LIMITED,),
+        cost=bow_cost,
+        targets=itself,
+        hits_every_target=True,
+        effects=_temples_of_gisei_toshi_effects,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -1324,7 +1444,7 @@ JINGASA_RANGED_PENALTY = 1
 JINGASA_RANGED_PENALTY_FOR_MONKS_AND_SHUGENJA = 2
 
 
-@attach_restriction("worn_jingasa")
+@attach_restriction("worn_jingasa", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))
 def _worn_jingasa_attach_restriction(game: GameState, personality: L5RCard, card: L5RCard) -> bool:
     """A Personality may only attach one Jingasa."""
     return not any(
@@ -1333,7 +1453,7 @@ def _worn_jingasa_attach_restriction(game: GameState, personality: L5RCard, card
     )
 
 
-@on(ActionResolved, "worn_jingasa")
+@on(ActionResolved, "worn_jingasa", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))
 def _worn_jingasa_action_resolved(ctx: TriggerContext) -> list[Effect]:
     """After your Kiho resolves that targeted this Personality, give them +1F."""
     wearer = attached_to(ctx.game, ctx.card)
@@ -1375,5 +1495,6 @@ register_interrupt(
         applies=_worn_jingasa_applies,
         located_at=(CardLocation.BATTLEFIELD,),
         cost=bow_cost,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )

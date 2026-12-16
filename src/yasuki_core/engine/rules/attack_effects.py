@@ -37,7 +37,7 @@ def effective_strength(game: GameState, attack: AttackEffect) -> int:
     if target is None:
         return total
     for holder in game.table.battlefield.cards:
-        handler = ATTACK_STRENGTH_AGAINST.get(holder.printed_id)
+        handler = ATTACK_STRENGTH_AGAINST.get(holder.printed_id, ruleset_name=game.ruleset.name)
         if handler is not None:
             total += handler(game, holder, target, attack)
     return total

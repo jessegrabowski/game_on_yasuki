@@ -431,10 +431,10 @@ def test_a_lobby_penalty_stops_when_the_card_granting_it_leaves_play():
 
 
 def test_a_personality_printed_may_not_lobby_is_not_a_candidate(arc):
-    # Daytiba (Onyx): "Daytiba cannot Lobby." The bar is on him rather than on his controller, so
-    # the action stays open to anyone else the seat could bow.
+    # The bar is on him rather than on his controller, so the action stays open to anyone else the
+    # seat could bow.
     game = _game(arc=arc)
-    put_in_play(game, personality("daytiba", printed_id="daytiba", personal_honor=2))
+    put_in_play(game, personality("chen", printed_id="moto_chen", personal_honor=2))
     put_in_play(game, personality("courtier", personal_honor=2))
 
     assert [card.id for card in lobby_candidates(game, P1)] == ["courtier"]
@@ -448,9 +448,9 @@ def test_a_seat_whose_only_personality_may_not_lobby_is_not_offered_it(arc):
     assert _lobbies(game) == []
 
 
-def test_wasp_sensei_stops_its_own_controller_lobbying(arc):
+def test_wasp_sensei_stops_its_own_controller_lobbying():
     # Spirit Wars: "You may not Lobby."
-    game = _game(arc=arc)
+    game = _game(arc=ruleset.IMPERIAL)
     put_in_play(game, personality("courtier", personal_honor=2))
     put_in_play(game, sensei(printed_id="wasp_sensei"))
 

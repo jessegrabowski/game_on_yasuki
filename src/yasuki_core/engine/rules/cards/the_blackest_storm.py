@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.abilities.idioms import register_event_entry
 from yasuki_core.engine.rules.effects import AdjustCounter, Effect, GainGold
 from yasuki_core.engine.rules.vocabulary.game_events import EnteredPlay
@@ -8,13 +9,17 @@ from yasuki_core.game_pieces.counters import SINCERITY, WEALTH
 
 # --- Cessation of Hostilities ---
 
-register_event_entry("cessation_of_hostilities", ability_keywords=frozenset({keywords.POLITICAL}))
+register_event_entry(
+    "cessation_of_hostilities",
+    ability_keywords=frozenset({keywords.POLITICAL}),
+    ruleset=ruleset.ONYX.name,
+)
 
 
 # --- Pawnbroker ---
 
 
-@on(EnteredPlay, "pawnbroker")
+@on(EnteredPlay, "pawnbroker", ruleset=ruleset.ONYX.name)
 def _pawnbroker_entered_play(ctx: TriggerContext) -> list[Effect]:
     """After this Holding enters play, turn each Sincerity token it accrued into a +1GP Wealth
     token."""
@@ -29,7 +34,7 @@ def _pawnbroker_entered_play(ctx: TriggerContext) -> list[Effect]:
 # --- The Kurai District Court ---
 
 
-@on(EnteredPlay, "the_kurai_district_court")
+@on(EnteredPlay, "the_kurai_district_court", ruleset=ruleset.ONYX.name)
 def _the_kurai_district_court_entered_play(ctx: TriggerContext) -> list[Effect]:
     """After this Holding enters play, produce one Gold for each Sincerity token it accrued."""
     if ctx.event.card_id != ctx.card.id:
@@ -42,4 +47,8 @@ def _the_kurai_district_court_entered_play(ctx: TriggerContext) -> list[Effect]:
 
 # --- Unmitigated Disaster ---
 
-register_event_entry("unmitigated_disaster", ability_keywords=frozenset({keywords.IAIJUTSU}))
+register_event_entry(
+    "unmitigated_disaster",
+    ability_keywords=frozenset({keywords.IAIJUTSU}),
+    ruleset=ruleset.ONYX.name,
+)

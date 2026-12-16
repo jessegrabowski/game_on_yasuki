@@ -1,8 +1,9 @@
+import ast
 import pathlib
 
 import pytest
 
-from hooks.card_layout import main, scoped_registrations
+from hooks.card_layout import _CALLS, _DECORATORS, main, scoped_registrations
 
 FARM = """# --- Modest Farm ---
 
@@ -165,8 +166,46 @@ def test_a_registration_names_the_ruleset_it_is_made_under(tmp_path):
     module.write_text(SCOPED, encoding="utf-8")
 
     assert scoped_registrations(module) == (
-        ("ring_of_air", "SHATTERED_EMPIRE"),
-        ("ring_of_air", "SHATTERED_EMPIRE"),
+        ("ring_of_air", ("SHATTERED_EMPIRE",)),
+        ("ring_of_air", ("SHATTERED_EMPIRE",)),
         ("ring_of_air", None),
         ("ring_of_air", None),
     )
+
+
+def test_a_registration_naming_several_rulesets_names_each_in_order(tmp_path):
+    module = tmp_path / "onyx_edition.py"
+    module.write_text(
+        "# --- Ring of Air ---\n\n"
+        'register_entry("ring_of_air", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))\n',
+        encoding="utf-8",
+    )
+
+    assert scoped_registrations(module) == (("ring_of_air", ("ONYX", "SHATTERED_EMPIRE")),)
+
+
+# Functions that take a printed id and register nothing: a label helper inside the idioms, and the
+# lookup of a rulebook proxy's id.
+NOT_A_REGISTRATION = {"_granted_yu_label", "rulebook_proxy_id"}
+
+
+def _engine_registration_forms() -> set[str]:
+    """Every name under the engine that registers by printed id: a name bound to what a registry's
+    ``make_decorator`` or ``make_register`` returns, or a function whose first or second parameter
+    is ``printed_id``."""
+    engine = pathlib.Path(__file__).parents[2] / "src" / "yasuki_core" / "engine"
+    forms = set()
+    for path in engine.rglob("*.py"):
+        for node in ast.parse(path.read_text(encoding="utf-8")).body:
+            if isinstance(node, ast.Assign) and isinstance(node.value, ast.Call):
+                if getattr(node.value.func, "attr", "") in ("make_decorator", "make_register"):
+                    forms.update(target.id for target in node.targets)
+            elif isinstance(node, ast.FunctionDef):
+                if "printed_id" in [parameter.arg for parameter in node.args.args[:2]]:
+                    forms.add(node.name)
+    return forms
+
+
+def test_the_hook_knows_every_form_the_engine_registers_a_card_by():
+    # A form the hook does not know is one whose registrations it never places or orders.
+    assert _engine_registration_forms() - NOT_A_REGISTRATION == _DECORATORS | _CALLS

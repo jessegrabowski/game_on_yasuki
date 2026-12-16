@@ -22,10 +22,10 @@ GOLD_HANDLERS: HandlerRegistry[GoldHandler] = HandlerRegistry(
 gold_handler = GOLD_HANDLERS.make_decorator()
 
 
-def reads_its_targets(card: L5RCard) -> bool:
+def reads_its_targets(game: GameState, card: L5RCard) -> bool:
     """Whether ``card``'s yield can depend on what it is paying for, which only a registered handler
     is given the chance to read."""
-    return card.printed_id in GOLD_HANDLERS
+    return GOLD_HANDLERS.holds(card.printed_id, ruleset_name=game.ruleset.name)
 
 
 def effective_gold_production(
@@ -51,7 +51,7 @@ def effective_gold_production(
     produced : int
         The gold the card yields now.
     """
-    handler = GOLD_HANDLERS.get(card.printed_id)
+    handler = GOLD_HANDLERS.get(card.printed_id, ruleset_name=game.ruleset.name)
     if handler is None:
         if not hasattr(card, "gold_production"):
             return 0  # an absent stat cannot receive modifiers (CR, Absent Stats)

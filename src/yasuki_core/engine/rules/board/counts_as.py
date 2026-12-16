@@ -102,7 +102,7 @@ def counts_as(game: GameState, card: L5RCard, kind: type[CardPrint], asking: Ask
     as one for ``asking`` and meeting its condition."""
     if isinstance(card.printed, kind):
         return True
-    grant = COUNTS_AS.get(card.printed_id)
+    grant = COUNTS_AS.get(card.printed_id, ruleset_name=game.ruleset.name)
     return (
         grant is not None
         and grant.kind is kind

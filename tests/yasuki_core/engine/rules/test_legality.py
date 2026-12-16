@@ -835,7 +835,9 @@ def test_can_proclaim_rejects_off_clan_and_unaligned_personalities():
     assert not legality.can_proclaim(game, _personality(()))  # unaligned (no clan)
 
 
-def _discount_game(*, clan=None, first_player=PlayerId.P1, in_play=()):
+def _discount_game(
+    *, clan=None, first_player=PlayerId.P1, in_play=(), arc=ruleset.SHATTERED_EMPIRE
+):
     state = TableState.empty_two_seat()
     put_in_play(
         state,
@@ -851,7 +853,7 @@ def _discount_game(*, clan=None, first_player=PlayerId.P1, in_play=()):
     )
     for card in in_play:
         put_in_play(state, card)
-    return GameState.start(state, first_player, ruleset=ruleset.SHATTERED_EMPIRE)
+    return GameState.start(state, first_player, ruleset=arc)
 
 
 def _holding(printed_id: str, gold_cost: int, clan: str | None = None) -> L5RCard:
@@ -875,8 +877,9 @@ def test_colonial_farm_discounts_one_for_a_lion_player():
 
 def test_fantastic_gardens_discounts_two_for_a_crane_player():
     gardens = _holding("fantastic_gardens", gold_cost=7)
-    assert legality.recruit_cost(_discount_game(clan="Crane"), gardens) == 5
-    assert legality.recruit_cost(_discount_game(clan="Lion"), gardens) == 7
+    imperial = ruleset.IMPERIAL
+    assert legality.recruit_cost(_discount_game(clan="Crane", arc=imperial), gardens) == 5
+    assert legality.recruit_cost(_discount_game(clan="Lion", arc=imperial), gardens) == 7
 
 
 def test_moto_traders_discounts_with_another_merchant_caravan_in_play():

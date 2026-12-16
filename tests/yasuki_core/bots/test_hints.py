@@ -15,7 +15,7 @@ def test_every_resolver_a_hint_answers_is_one_a_card_registers():
     silently stops answering the cost: the same silent death registration_audit guards printed
     ids against."""
     claimed = {
-        resolver for hint in ABILITY_HINTS.values() for resolver in hint.optional_cost_answers
+        resolver for hint in ABILITY_HINTS.handlers() for resolver in hint.optional_cost_answers
     }
 
     assert claimed  # a subset check against an empty set passes whatever is wrong

@@ -8,7 +8,7 @@ therefore produces a card that registers happily and never fires.
 `engine/registrar.py` builds them, and a registry knows how to complain about itself:
 
 ```python
-class HandlerRegistry[T](Mapping[str, T]):
+class HandlerRegistry[T]:
     """The per-card handlers a rule consults, keyed by printed id.
 
     Parameters
@@ -24,8 +24,14 @@ class HandlerRegistry[T](Mapping[str, T]):
 `label` and `complaint` exist for the author reading pre-commit output, which is the only place
 either one appears. A new registry passes both and needs nothing else.
 
-Registering the same id twice raises. That is deliberate, since two handlers for one card is
-always a mistake and the second would otherwise replace the first in import order.
+Every registration takes a `ruleset` keyword naming the rulesets it is in force under: one name, a
+tuple of names, or none for every ruleset. Every read passes the game's `ruleset_name` and sees only
+the registrations in force under it.
+
+Registering the same id twice raises when some ruleset would read both. That is deliberate, since
+two handlers for one card under one ruleset is always a mistake and the second would otherwise
+replace the first in import order. Two registrations whose rulesets never overlap are how a card
+printed with two wordings is modeled.
 
 ## The audit
 
@@ -37,7 +43,6 @@ derived = {registry.label: frozenset(registry) for registry in CARD_REGISTRIES}
 return {
     **derived,
     "abilities": frozenset(registry._ABILITIES),
-    "invest abilities": frozenset(registry._INVEST),
     "triggers": frozenset(
         card_id for by_card in triggers._TRIGGERS.values() for card_id in by_card
     ),
@@ -54,6 +59,20 @@ One registry is left out on purpose:
 on a card — ``modest_farm_straighten`` and ``sincerity_seed`` name steps in a sequence, not
 cards — so validating it against the card index would report failures that are not defects.
 ```
+
+The audit also checks the rulesets each registration names against the card data.
+{class}`~yasuki_core.install.registration_audit.CardPrintings` loads the set files once, and its
+`read_under` gives the printing each ruleset reads a card from, which is the one Cardinal Rule 2
+selects for the ruleset's format.
+{func}`~yasuki_core.install.registration_audit.misscoped_registrations` refuses three things:
+
+- a registration naming no ruleset while a defined ruleset reads the card
+- a registration naming a ruleset no printing of the card is legal under
+- a registration naming several rulesets that read different printings
+
+{func}`~yasuki_core.install.registration_audit.unprinted_registrations` judges each registration's
+`printed_index` against the printing its ruleset reads, so a handler written against one wording is
+never compared with another.
 
 ## Where it runs
 

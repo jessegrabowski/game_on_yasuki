@@ -4,7 +4,7 @@ from typing import TypeGuard
 
 from yasuki_core.engine.table import controller_of
 from yasuki_core.ruleset import in_force
-from yasuki_core.engine.registrar import FlagRegistry, HandlerRegistry
+from yasuki_core.engine.registrar import read_together, FlagRegistry, HandlerRegistry
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.abilities.model import (
     Ability,
@@ -52,7 +52,7 @@ def may_stay_bowed(game: GameState, seat: PlayerId) -> tuple[str, ...]:
         for card in game.table.battlefield.cards
         if controller_of(game.table, card) is seat
         and card.bowed
-        and card.printed_id in MAY_REMAIN_BOWED
+        and MAY_REMAIN_BOWED.holds(card.printed_id, ruleset_name=game.ruleset.name)
     )
 
 
@@ -61,7 +61,10 @@ _ABILITIES: dict[str, tuple[Ability, ...]] = {}
 KEYWORD_ABILITIES: dict[str, tuple[Ability, ...]] = {}
 # The abilities the rulebook confers on every card sitting at a location, by the location.
 LOCATION_ABILITIES: dict[CardLocation, tuple[Ability, ...]] = {}
-_INVEST: dict[str, InvestAbility] = {}
+_INVEST: HandlerRegistry[InvestAbility] = HandlerRegistry(
+    "invest abilities", "already has an invest ability"
+)
+register_invest = _INVEST.make_register()
 _INTERRUPTS: dict[str, tuple[Interrupt, ...]] = {}
 # The Interrupts a keyword confers on every card carrying it, by the keyword's lowercase form.
 KEYWORD_INTERRUPTS: dict[str, tuple[Interrupt, ...]] = {}
@@ -108,7 +111,7 @@ def entry_state_of(game: GameState, card: L5RCard) -> EntryState:
     """The state ``card`` enters play in: the rulebook's default, a Holding bowed and anything else
     unbowed with its status unchanged, under whatever the card's own text says."""
     default = EntryState(bowed=isinstance(card.printed, HoldingPrint))
-    handler = ENTRY_STATES.get(card.printed_id)
+    handler = ENTRY_STATES.get(card.printed_id, ruleset_name=game.ruleset.name)
     return default if handler is None else handler(game, card).over(default)
 
 
@@ -131,7 +134,7 @@ before_entering_play = BEFORE_ENTERING_PLAY.make_decorator()
 
 def effects_before_entering_play(game: GameState, card: L5RCard) -> list[Effect]:
     """The effects ``card``'s own text resolves before it enters play, or none."""
-    handler = BEFORE_ENTERING_PLAY.get(card.printed_id)
+    handler = BEFORE_ENTERING_PLAY.get(card.printed_id, ruleset_name=game.ruleset.name)
     return [] if handler is None else handler(game, card)
 
 
@@ -150,7 +153,8 @@ def granted_tireless(game: GameState, card: L5RCard, ability: Ability | Interrup
     return any(
         grant(game, granting, card, ability)
         for granting in game.table.battlefield.cards
-        if (grant := TIRELESS_GRANTS.get(granting.printed_id)) is not None
+        if (grant := TIRELESS_GRANTS.get(granting.printed_id, ruleset_name=game.ruleset.name))
+        is not None
     )
 
 
@@ -188,11 +192,6 @@ def ability_registrations(*, ruleset_name: str) -> dict[str, tuple[Ability, ...]
     return {printed_id: held for printed_id, held in in_force_by_id.items() if held}
 
 
-def _read_together(one: Ability | Interrupt, other: Ability | Interrupt) -> bool:
-    """Whether some ruleset reads both abilities, which is when their keys have to differ."""
-    return None in (one.ruleset, other.ruleset) or one.ruleset == other.ruleset
-
-
 def register_ability(printed_id: str, value: Ability) -> None:
     """Register ``value`` as one of ``printed_id``'s activated abilities.
 
@@ -208,7 +207,7 @@ def register_ability(printed_id: str, value: Ability) -> None:
     elif value.key in _RULEBOOK_KEYS:
         raise ValueError(f"{printed_id} keys an ability {value.key!r}, which the rulebook reserves")
     registered = _ABILITIES.get(printed_id, ())
-    beside = [held for held in registered if _read_together(held, value)]
+    beside = [held for held in registered if read_together(held.ruleset, value.ruleset)]
     if beside:
         if any(held.key is None for held in (*beside, value)):
             raise ValueError(f"{printed_id} prints several abilities, so each one needs a key")
@@ -271,7 +270,9 @@ def register_keyword_ability(value: Ability) -> None:
     _refuse_printed_key(value.key)
     keyword = value.from_keyword.lower()
     registered = KEYWORD_ABILITIES.get(keyword, ())
-    if any(held.key == value.key and _read_together(held, value) for held in registered):
+    if any(
+        held.key == value.key and read_together(held.ruleset, value.ruleset) for held in registered
+    ):
         raise ValueError(f"{value.from_keyword} already confers an ability keyed {value.key!r}")
     KEYWORD_ABILITIES[keyword] = (*registered, value)
     _RULEBOOK_KEYS.add(value.key)
@@ -291,30 +292,26 @@ def register_location_ability(value: Ability) -> None:
     _refuse_printed_key(value.key)
     for location in value.located_at:
         registered = LOCATION_ABILITIES.get(location, ())
-        if any(held.key == value.key and _read_together(held, value) for held in registered):
+        if any(
+            held.key == value.key and read_together(held.ruleset, value.ruleset)
+            for held in registered
+        ):
             raise ValueError(f"{location.value} already confers an ability keyed {value.key!r}")
         LOCATION_ABILITIES[location] = (*registered, value)
     _RULEBOOK_KEYS.add(value.key)
 
 
-def may_attack(card: L5RCard) -> bool:
+def may_attack(game: GameState, card: L5RCard) -> bool:
     """Whether ``card``'s text leaves it able to attack, which is what lets the Attacker assign
     it."""
-    return card.printed_id not in _CANNOT_ATTACK
-
-
-def register_invest(printed_id: str, value: InvestAbility) -> None:
-    """Register ``value`` as ``printed_id``'s Invest ability."""
-    if printed_id in _INVEST:
-        raise ValueError(f"{printed_id} already has an invest ability")
-    _INVEST[printed_id] = value
+    return not _CANNOT_ATTACK.holds(card.printed_id, ruleset_name=game.ruleset.name)
 
 
 def register_interrupt(printed_id: str, value: Interrupt) -> None:
     """Register ``value`` as ``printed_id``'s Interrupt. Raise ValueError if the card already has
     one read under the same ruleset."""
     registered = _INTERRUPTS.get(printed_id, ())
-    if any(_read_together(held, value) for held in registered):
+    if any(read_together(held.ruleset, value.ruleset) for held in registered):
         raise ValueError(f"{printed_id} already has an interrupt")
     _INTERRUPTS[printed_id] = (*registered, value)
 
@@ -332,7 +329,9 @@ def register_keyword_interrupt(value: Interrupt) -> None:
         raise ValueError(f"the {value.from_keyword} Interrupt needs a key")
     keyword = value.from_keyword.lower()
     registered = KEYWORD_INTERRUPTS.get(keyword, ())
-    if any(held.key == value.key and _read_together(held, value) for held in registered):
+    if any(
+        held.key == value.key and read_together(held.ruleset, value.ruleset) for held in registered
+    ):
         raise ValueError(f"{value.from_keyword} already confers an Interrupt keyed {value.key!r}")
     KEYWORD_INTERRUPTS[keyword] = (*registered, value)
 
@@ -399,7 +398,7 @@ def invest_amounts(game: GameState, card: L5RCard) -> tuple[int, ...] | None:
     tuple of int or None
         The payable sums, least first, or None when the card prints no Invest.
     """
-    ability = _INVEST.get(card.printed_id)
+    ability = _INVEST.get(card.printed_id, ruleset_name=game.ruleset.name)
     if ability is None:
         return None
     discount = effective_invest_discount(game, card)
@@ -513,7 +512,9 @@ def _granted[T](
     for grant in game.ongoing:
         if not _grants_to(grant, card, game) or not grant_applies(game, grant):
             continue
-        factory = factories.get(game.table.cards_by_id[grant.source_id].printed_id)
+        factory = factories.get(
+            game.table.cards_by_id[grant.source_id].printed_id, ruleset_name=game.ruleset.name
+        )
         built = None if factory is None else factory(game, card, grant.context)
         if built is not None:
             given.append(built)
@@ -617,9 +618,10 @@ def ability_for(game: GameState, card: L5RCard, key: str | None = None) -> Abili
     return next(iter(registered), None)
 
 
-def invest_for(card: L5RCard) -> InvestAbility | None:
-    """The Invest ability registered for ``card``'s printed id, or None."""
-    return _INVEST.get(card.printed_id)
+def invest_for(game: GameState, card: L5RCard) -> InvestAbility | None:
+    """The Invest ability registered for ``card``'s printed id and in force under the game's
+    ruleset, or None."""
+    return _INVEST.get(card.printed_id, ruleset_name=game.ruleset.name)
 
 
 def printed_ability_line(card: L5RCard, index: int) -> str:

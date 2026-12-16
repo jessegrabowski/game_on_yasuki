@@ -3,21 +3,23 @@ yasuki_core.install.registration_audit
 
 .. currentmodule:: yasuki_core.install.registration_audit
 
+.. rubric:: Classes
+
+.. autosummary::
+
+    CardPrintings
+
 .. rubric:: Functions
 
 .. autosummary::
 
     card_keyed_data
+    card_registrations
     duplicate_registrations
     main
-    mislabeled_abilities
-    modeled_printings
+    misscoped_registrations
     module_level_collections
-    printed_abilities
-    printed_ability_count
-    printed_ability_counts
     registered_card_ids
-    short_ability_registrations
     unprinted_registrations
     unregistered_back_faces
     unregistered_card_ids

@@ -244,7 +244,7 @@ def assignable_units(game: GameState, seat: PlayerId) -> list[L5RCard]:
         and isinstance(card.printed, PersonalityPrint)
         and not card.bowed
         and location_of(game.table, card).is_home
-        and (not attacking or may_attack(card))
+        and (not attacking or may_attack(game, card))
     ]
 
 

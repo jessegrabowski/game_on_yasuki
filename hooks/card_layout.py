@@ -30,6 +30,9 @@ def header_id(title: str) -> str:
 # the name of a step in a sequence rather than on a card, so they carry no id to place or order.
 _DECORATORS = {
     "on",
+    "granted_trigger",
+    "action_discount",
+    "self_grant",
     "focus_effect",
     "gold_handler",
     "recruit_discount",
@@ -69,13 +72,28 @@ _CALLS = {
     "register_invest",
     "register_may_not_lobby",
     "register_no_enlightenment",
-    "register_recruit_timing",
     "register_may_remain_bowed",
     "register_bow_waiver",
     "register_cannot_attack",
     "register_yu",
     "register_granted_yu",
+    "register_yu_widening",
+    "register_terrain",
+    "register_condition_entry",
+    "register_self_grant",
+    "register_attacks_past_followers",
+    "register_counts_as",
+    "register_discipline",
+    "register_honor_loss_reduction",
+    "register_honor_requirement_waiver",
+    "register_join_restriction",
+    "register_recruit_restriction",
+    "register_threshold_shift",
+    "watch",
 }
+
+# The forms that take the event first and the card id second.
+_ID_SECOND = {"on", "granted_trigger"}
 
 
 class CardFunction(typing.NamedTuple):
@@ -104,10 +122,10 @@ def registered_ids(module: pathlib.Path) -> tuple[str, ...]:
     return tuple(card_id for card_id, _ in scoped_registrations(module))
 
 
-def scoped_registrations(module: pathlib.Path) -> tuple[tuple[str, str | None], ...]:
+def scoped_registrations(module: pathlib.Path) -> tuple[tuple[str, tuple[str, ...] | None], ...]:
     """Each card id ``module`` registers a handler for, in source order and with repeats, paired
-    with the ``ruleset`` constant the registration names as ``ruleset=ruleset.X.name``, or None
-    when it names none.
+    with the ``ruleset`` constants the registration names, as ``ruleset=ruleset.X.name`` or a tuple
+    of them, or None when it names none.
 
     Sorted by position rather than taken in walk order: ``ast.walk`` is breadth-first, so a bare
     ``register_ability(...)`` statement is reached before a decorator further up the file, and the
@@ -117,25 +135,25 @@ def scoped_registrations(module: pathlib.Path) -> tuple[tuple[str, str | None], 
     for node in ast.walk(ast.parse(module.read_text(encoding="utf-8"))):
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
             if node.func.id in _DECORATORS or node.func.id in _CALLS:
-                # @on(Event, "id") puts the id last; every other form puts it first.
-                argument = node.args[-1] if node.func.id == "on" else node.args[0]
+                argument = node.args[1] if node.func.id in _ID_SECOND else node.args[0]
                 if isinstance(argument, ast.Constant) and isinstance(argument.value, str):
                     position = (argument.lineno, argument.col_offset)
-                    found.append((position, argument.value, _ruleset_named(node)))
+                    found.append((position, argument.value, _rulesets_named(node)))
     return tuple((card_id, scope) for _, card_id, scope in sorted(found))
 
 
 RULESET_NAME = re.compile(r"ruleset\.(\w+)\.name")
+RULESET_NAMES = re.compile(rf"\(?{RULESET_NAME.pattern}(, {RULESET_NAME.pattern})*,?\)?")
 
 
-def _ruleset_named(registration: ast.Call) -> str | None:
-    """The ``X`` in a ``ruleset=ruleset.X.name`` keyword anywhere in the registration, including on
-    an ``Ability(...)`` built inside it, or None."""
+def _rulesets_named(registration: ast.Call) -> tuple[str, ...] | None:
+    """Each ``X`` in a ``ruleset=ruleset.X.name`` keyword, or a tuple of them, anywhere in the
+    registration, including on an ``Ability(...)`` built inside it, or None."""
     for node in ast.walk(registration):
         if isinstance(node, ast.keyword) and node.arg == "ruleset":
-            spelled = RULESET_NAME.fullmatch(ast.unparse(node.value))
-            if spelled is not None:
-                return spelled.group(1)
+            spelled = ast.unparse(node.value)
+            if RULESET_NAMES.fullmatch(spelled) is not None:
+                return tuple(RULESET_NAME.findall(spelled))
     return None
 
 
@@ -156,19 +174,7 @@ def _owning_card(sections: list[tuple[int, str]], line: int) -> str | None:
 
 # The calls that put a function to work as a card's handler. A name reaching one of these is
 # registered; a name that never does is a helper the card's own handlers call.
-_REGISTRARS = {
-    "on",
-    "focus_effect",
-    "register_ability",
-    "register_interrupt",
-    "register_invest",
-    "register_recruit_timing",
-    "register_self_grant",
-    "Ability",
-    "Interrupt",
-    "InvestAbility",
-    "RecruitTiming",
-}
+_REGISTRARS = _DECORATORS | _CALLS | {"Ability", "Interrupt", "InvestAbility"}
 
 
 def card_functions(module: pathlib.Path) -> tuple[CardFunction, ...]:
@@ -289,6 +295,10 @@ ROLES = frozenset(
         "gold",
         "recruit_discount",
         "invest_discount",
+        "action_discount",
+        "join_restriction",
+        "yu",
+        "reaches",
         "keywords",
         "keyword_loss",
         "stat_grant",

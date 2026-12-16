@@ -238,6 +238,8 @@ class GameView:
     ----------
     viewer : PlayerId
         The seat this view is built for.
+    ruleset_name : str
+        The name of the ruleset the game is played under.
     table : ViewSnapshot
         The viewer's redacted view of the board.
     turn : int
@@ -292,6 +294,7 @@ class GameView:
     """
 
     viewer: PlayerId
+    ruleset_name: str
     table: ViewSnapshot
     turn: int
     active: PlayerId
@@ -376,6 +379,7 @@ def project(game: GameState, viewer: PlayerId) -> GameView:
     attack = _project_attack(game, table)
     return GameView(
         viewer=viewer,
+        ruleset_name=game.ruleset.name,
         table=table,
         turn=game.turn,
         active=game.active,

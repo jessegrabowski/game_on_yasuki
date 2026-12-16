@@ -1,4 +1,4 @@
-from yasuki_core.engine.registrar import HandlerRegistry
+from yasuki_core.engine.registrar import HandlerRegistry, RulesetNames
 from collections.abc import Callable, Iterable
 
 from yasuki_core.engine.players import PlayerId
@@ -27,7 +27,7 @@ self_grant = GOLD_SELF_GRANT.make_decorator()
 SELF_GRANT = "gold_self_grant"
 
 
-def register_self_grant(printed_id: str, amount: int) -> None:
+def register_self_grant(printed_id: str, amount: int, *, ruleset: RulesetNames = None) -> None:
     """Declare that ``printed_id`` may raise its own Gold Production by ``amount`` as it bows.
 
     What the card's window trigger grants, told to affordability separately so a purchase only the
@@ -35,7 +35,7 @@ def register_self_grant(printed_id: str, amount: int) -> None:
     declaration is what makes it countable before anyone is asked. Use ``self_grant`` for a
     card that offers its grant only under a condition.
     """
-    self_grant(printed_id)(lambda card, game_, seat: amount)
+    self_grant(printed_id, ruleset=ruleset)(lambda card, game_, seat: amount)
 
 
 def maximum_gold_production(
@@ -75,13 +75,15 @@ def maximum_gold_production(
 def untaken_self_grant(game: GameState, card: L5RCard) -> int:
     """What ``card`` can still grant itself this turn, or nothing once it has or its card declines
     to offer under current conditions."""
-    handler = GOLD_SELF_GRANT.get(card.printed_id)
+    handler = GOLD_SELF_GRANT.get(card.printed_id, ruleset_name=game.ruleset.name)
     if handler is None or used_this_turn(game, card, SELF_GRANT):
         return 0
     return handler(card, game, card.owner)
 
 
-def is_production_window(request: Confirm, battlefield: Iterable[BattlefieldCardView]) -> bool:
+def is_production_window(
+    request: Confirm, battlefield: Iterable[BattlefieldCardView], *, ruleset_name: str
+) -> bool:
     """Whether a yes/no question is a producer's bow-time window rather than some other card's.
 
     Recognized by the card asking, not by the resolver: every card that can raise its own Gold
@@ -94,12 +96,14 @@ def is_production_window(request: Confirm, battlefield: Iterable[BattlefieldCard
         The pending yes/no question.
     battlefield : iterable of BattlefieldCardView
         The battlefield as the asked seat sees it, which is where the asking card must be.
+    ruleset_name : str
+        The name of the ruleset the game is played under.
     """
     if request.source_id is None:
         return False
     return any(
         not isinstance(entry.card, HiddenCard)
         and entry.card.id == request.source_id
-        and entry.card.printed_id in GOLD_SELF_GRANT
+        and GOLD_SELF_GRANT.holds(entry.card.printed_id, ruleset_name=ruleset_name)
         for entry in battlefield
     )

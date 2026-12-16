@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId, Trait
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords, keyword_grant
 from yasuki_core.card_identity import card_slug
@@ -136,7 +137,11 @@ def _akodo_iori_invest(game: GameState, source: L5RCard, amount: int) -> list[Ef
     return [Choose(source.owner, pool, 1, 1, "akodo_iori_invest", source.id)] if pool else []
 
 
-register_invest("akodo_iori", InvestAbility((IORI_INVEST,), _akodo_iori_invest))
+register_invest(
+    "akodo_iori",
+    InvestAbility((IORI_INVEST,), _akodo_iori_invest),
+    ruleset=ruleset.SHATTERED_EMPIRE.name,
+)
 
 
 @choice_resolver(
@@ -159,7 +164,7 @@ def _akodo_iori_yu(ctx: TriggerContext) -> list[Effect]:
     return [Choose(ctx.card.owner, targets, 1, 1, "akodo_iori_yu", ctx.card.id)] if targets else []
 
 
-register_yu("akodo_iori", _akodo_iori_yu)
+register_yu("akodo_iori", _akodo_iori_yu, ruleset=ruleset.SHATTERED_EMPIRE.name)
 
 
 @choice_resolver(
@@ -247,6 +252,7 @@ register_ability(
         targeting_message="your unbowed Monk",
         effects=_burnt_offering_effects,
         located_at=(CardLocation.HAND,),
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -256,10 +262,10 @@ register_ability(
 KAEDE_ASSIGNED_FORCE = 1
 KAEDE_RANGED = 3
 
-register_cannot_attack("daidoji_kaede")
+register_cannot_attack("daidoji_kaede", ruleset=ruleset.SHATTERED_EMPIRE.name)
 
 
-@on(Assigned, "daidoji_kaede")
+@on(Assigned, "daidoji_kaede", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _daidoji_kaede_assigned(ctx: TriggerContext) -> list[Effect]:
     """After Kaede assigns to a battlefield, give her +1F. Only ever as a defender, since she cannot
     attack."""
@@ -292,11 +298,12 @@ register_ability(
         targets=_daidoji_kaede_opposition_targets,
         targeting_message="a Personality",
         effects=_daidoji_kaede_opposition_effects,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
 
-@granted_ability("daidoji_kaede")
+@granted_ability("daidoji_kaede", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _daidoji_kaede_granted_ability(
     game: GameState, kaede: L5RCard, context: tuple[str, ...]
 ) -> Ability:
@@ -351,7 +358,12 @@ def _desperate_ground_yu(ctx: TriggerContext) -> list[Effect]:
     return [Choose(owner, targets, 1, 1, "desperate_ground", ctx.card.id)] if targets else []
 
 
-register_granted_yu("desperate_ground", _desperate_ground_reaches, _desperate_ground_yu)
+register_granted_yu(
+    "desperate_ground",
+    _desperate_ground_reaches,
+    _desperate_ground_yu,
+    ruleset=ruleset.SHATTERED_EMPIRE.name,
+)
 
 
 @choice_resolver(
@@ -363,13 +375,17 @@ def _resolve_desperate_ground(
     return [Destroy(chosen[0], Trait(source_id))]
 
 
-register_terrain("desperate_ground", ability_keywords=frozenset({keywords.TERRAIN}))
+register_terrain(
+    "desperate_ground",
+    ability_keywords=frozenset({keywords.TERRAIN}),
+    ruleset=ruleset.SHATTERED_EMPIRE.name,
+)
 
 
 # --- Fortified Farmlands ---
 
 
-@keyword_grant("fortified_farmlands")
+@keyword_grant("fortified_farmlands", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _fortified_farmlands_keywords(
     game: GameState, farmlands: L5RCard, card: L5RCard
 ) -> tuple[str, ...]:
@@ -392,7 +408,7 @@ SOUCHOU_FOLLOWER_FORCE = 1
 KANOS_ALLIANCE = card_slug("Kano's Alliance")
 
 
-@recruit_discount("hida_souchou")
+@recruit_discount("hida_souchou", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _hida_souchou_recruit_discount(card: L5RCard, game: GameState, seat: PlayerId) -> int:
     """ "Shouchou enters play for :g1: less if your Wind is Kano's Alliance." Either printing of
     the Wind answers to the title."""
@@ -400,7 +416,7 @@ def _hida_souchou_recruit_discount(card: L5RCard, game: GameState, seat: PlayerI
     return SOUCHOU_DISCOUNT if wind is not None and KANOS_ALLIANCE in titles(wind) else 0
 
 
-@challenge_restriction("hida_souchou")
+@challenge_restriction("hida_souchou", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _hida_souchou_challenge_restriction(
     game: GameState, souchou: L5RCard, challenger: L5RCard, challenged: L5RCard
 ) -> bool:
@@ -411,13 +427,13 @@ def _hida_souchou_challenge_restriction(
     return not (in_army and followers_of(game, souchou))
 
 
-@attach_restriction("hida_souchou")
+@attach_restriction("hida_souchou", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _hida_souchou_attach_restriction(game: GameState, personality: L5RCard, card: L5RCard) -> bool:
     """ "Souchou will not attach Followers with 0 Gold Cost." """
     return not (is_follower(card) and effective_gold_cost(game, card) == 0)
 
 
-@stat_grant("hida_souchou")
+@stat_grant("hida_souchou", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _hida_souchou_stat_grant(
     game: GameState, souchou: L5RCard, card: L5RCard, stat: Stat
 ) -> tuple[int, ...]:
@@ -466,11 +482,15 @@ def _isawa_eijiri_warmonger_yu(ctx: TriggerContext) -> list[Effect]:
 
 
 register_granted_yu(
-    "isawa_eijiri_warmonger", _isawa_eijiri_warmonger_reaches, _isawa_eijiri_warmonger_yu
+    "isawa_eijiri_warmonger",
+    _isawa_eijiri_warmonger_reaches,
+    _isawa_eijiri_warmonger_yu,
+    ruleset=ruleset.SHATTERED_EMPIRE.name,
 )
 register_yu_widening(
     "isawa_eijiri_warmonger",
     YuWidening(covers=_isawa_eijiri_warmonger_spell, chosen=True),
+    ruleset=ruleset.SHATTERED_EMPIRE.name,
 )
 
 
@@ -496,7 +516,7 @@ def _matsu_kurutta_yu(ctx: TriggerContext) -> list[Effect]:
     return [Choose(ctx.card.owner, targets, 1, 1, "matsu_kurutta", ctx.card.id)] if targets else []
 
 
-register_yu("matsu_kurutta", _matsu_kurutta_yu)
+register_yu("matsu_kurutta", _matsu_kurutta_yu, ruleset=ruleset.SHATTERED_EMPIRE.name)
 
 
 @choice_resolver(
@@ -529,6 +549,7 @@ register_ability(
         targets=_millet_farm_targets,
         targeting_message="your Farm",
         effects=_millet_farm_effects,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -536,7 +557,7 @@ register_ability(
 # --- Rice Farm ---
 
 
-@on(TurnBoundary, "rice_farm", boundary=Boundary.BEGINNING)
+@on(TurnBoundary, "rice_farm", boundary=Boundary.BEGINNING, ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _rice_farm_turn_boundary(ctx: TriggerContext) -> list[Effect]:
     """After your turn begins, give this Holding a +1GP Wealth token (max four)."""
     if ctx.card.owner is not ctx.event.seat or at_cap(ctx.card, WEALTH, 4):
@@ -550,7 +571,11 @@ def _rice_farm_turn_boundary(ctx: TriggerContext) -> list[Effect]:
 AOKI_DRAW = "aoki_draw"
 
 
-@on(CounterChanged, "shosuro_aoki_yoritomo_kayoko_experienced")
+@on(
+    CounterChanged,
+    "shosuro_aoki_yoritomo_kayoko_experienced",
+    ruleset=ruleset.SHATTERED_EMPIRE.name,
+)
 def _shosuro_aoki_yoritomo_kayoko_experienced_counter_changed(ctx: TriggerContext) -> list[Effect]:
     """After your Holding gains any Wealth tokens, once per turn, draw a card."""
     if ctx.event.counter is not WEALTH or ctx.event.amount <= 0:
@@ -616,6 +641,7 @@ register_ability(
         targets=_tarkasha_targets,
         targeting_message="your Commander",
         effects=_tarkasha_effects,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -623,7 +649,7 @@ register_ability(
 # --- Tetsubo of Seven Battles ---
 
 
-@on(BattleResolved, "tetsubo_of_seven_battles")
+@on(BattleResolved, "tetsubo_of_seven_battles", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _tetsubo_of_seven_battles_battle_resolved(ctx: TriggerContext) -> list[Effect]:
     """ "After a battle resolution during which this Item was in the attacking army, give it a +1F
     token if it gained no tokens during that battle." """
@@ -667,6 +693,7 @@ register_ability(
         targets=_tetsubo_of_seven_battles_targets,
         targeting_message="an enemy attachment",
         effects=_tetsubo_of_seven_battles_effects,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -678,7 +705,7 @@ HIYAMAKOS_CLAW = "hiyamakos_claw"
 CLAW_COUNT = 2
 
 
-@on(EnteredPlay, "tetsuo_hiyamako_experienced")
+@on(EnteredPlay, "tetsuo_hiyamako_experienced", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _tetsuo_hiyamako_experienced_entered_play(ctx: TriggerContext) -> list[Effect]:
     """After Hiyamako enters play, create two +1F Claws and attach them to her.
 
@@ -726,7 +753,12 @@ def _the_first_kengun_yu(ctx: TriggerContext) -> list[Effect]:
     )
 
 
-register_granted_yu("the_first_kengun", _the_first_kengun_reaches, _the_first_kengun_yu)
+register_granted_yu(
+    "the_first_kengun",
+    _the_first_kengun_reaches,
+    _the_first_kengun_yu,
+    ruleset=ruleset.SHATTERED_EMPIRE.name,
+)
 
 
 @choice_resolver(
@@ -772,6 +804,7 @@ register_ability(
         targets=_the_first_kengun_targets,
         targeting_message=f"{ATTACK_TARGET}, or an enemy Spell or Item",
         effects=_the_first_kengun_effects,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -826,6 +859,7 @@ register_ability(
         effects_for_groups=_the_head_of_my_enemy_experienced_banish_effects,
         located_at=(CardLocation.HAND,),
         key="banish",
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -852,6 +886,7 @@ register_ability(
         located_at=(CardLocation.HAND,),
         key="yu",
         printed_index=1,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -867,7 +902,10 @@ def _the_head_of_my_enemy_experienced_yu(ctx: TriggerContext) -> list[Effect]:
 
 
 register_granted_yu(
-    "the_head_of_my_enemy_experienced", given_by_effect, _the_head_of_my_enemy_experienced_yu
+    "the_head_of_my_enemy_experienced",
+    given_by_effect,
+    _the_head_of_my_enemy_experienced_yu,
+    ruleset=ruleset.SHATTERED_EMPIRE.name,
 )
 
 
@@ -909,6 +947,7 @@ register_ability(
         targeting_message="your Monk",
         effects=_togashi_bairei_effects,
         tireless=True,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -969,6 +1008,7 @@ register_ability(
         targets=attack_targeting(MeleeAttack),
         targeting_message=ATTACK_TARGET,
         effects=_togashi_chiyo_effects,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -976,7 +1016,7 @@ register_ability(
 # --- Wheat Farm ---
 
 
-@on(EnteredPlay, "wheat_farm")
+@on(EnteredPlay, "wheat_farm", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _wheat_farm_entered_play(ctx: TriggerContext) -> list[Effect]:
     """After this Holding enters play, let its controller give zero to two other Farms they
     control a +1GP Wealth token."""
@@ -1093,6 +1133,7 @@ register_ability(
         targeting_message="your Monk",
         effects=_wrath_of_the_shattered_star_effects,
         located_at=(CardLocation.HAND,),
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -1104,7 +1145,11 @@ YABE_HONOR_LOSS = 6
 YABE_YU_ONI_COUNT = 2
 
 
-@on(EnteredPlay, "yabe_no_oni_blessed_abomination_experienced")
+@on(
+    EnteredPlay,
+    "yabe_no_oni_blessed_abomination_experienced",
+    ruleset=ruleset.SHATTERED_EMPIRE.name,
+)
 def _yabe_no_oni_blessed_abomination_experienced_entered_play(ctx: TriggerContext) -> list[Effect]:
     """After Yabe no Oni enters play, lose 6 Honor."""
     if ctx.event.card_id != ctx.card.id:
@@ -1112,7 +1157,7 @@ def _yabe_no_oni_blessed_abomination_experienced_entered_play(ctx: TriggerContex
     return [GainHonor(ctx.card.owner, -YABE_HONOR_LOSS, source_id=ctx.card.id)]
 
 
-@on(Destroyed, "yabe_no_oni_blessed_abomination_experienced")
+@on(Destroyed, "yabe_no_oni_blessed_abomination_experienced", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _yabe_no_oni_blessed_abomination_experienced_destroyed(ctx: TriggerContext) -> list[Effect]:
     """After a non-Oni Personality is destroyed, create a 2F/1C Nonhuman Oni Shadowlands
     Personality in your home. A created Personality leaves the table as it is destroyed, so its
@@ -1132,5 +1177,7 @@ def _yabe_no_oni_blessed_abomination_experienced_yu(ctx: TriggerContext) -> list
 
 
 register_yu(
-    "yabe_no_oni_blessed_abomination_experienced", _yabe_no_oni_blessed_abomination_experienced_yu
+    "yabe_no_oni_blessed_abomination_experienced",
+    _yabe_no_oni_blessed_abomination_experienced_yu,
+    ruleset=ruleset.SHATTERED_EMPIRE.name,
 )

@@ -169,7 +169,7 @@ def enlightenment(game: GameState) -> list[Effect]:
 def counts_towards_enlightenment(game: GameState, card: L5RCard) -> bool:
     """Whether ``card`` counts towards an Enlightenment Victory: neither its own text, through
     ``register_no_enlightenment``, nor an :class:`~.EnlightenmentExclusion` on it says otherwise."""
-    if card.printed_id in NO_ENLIGHTENMENT:
+    if NO_ENLIGHTENMENT.holds(card.printed_id, ruleset_name=game.ruleset.name):
         return False
     return not any(
         isinstance(record, EnlightenmentExclusion) and record.target_id == card.id
@@ -231,9 +231,10 @@ def dishonor_threshold(game: GameState) -> int:
 
 def _threshold_shifts(game: GameState) -> list[ThresholdShift]:
     return [
-        THRESHOLD_SHIFTS[card.printed_id]
+        shift
         for card in game.table.battlefield.cards
-        if card.printed_id in THRESHOLD_SHIFTS
+        if (shift := THRESHOLD_SHIFTS.get(card.printed_id, ruleset_name=game.ruleset.name))
+        is not None
     ]
 
 

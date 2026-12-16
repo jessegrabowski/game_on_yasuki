@@ -26,7 +26,7 @@ covers editing a set file.
 single Jade card."* The amount depends on the purchase, so the handler is handed the cards being
 paid for:
 
-```{literalinclude} ../../src/yasuki_core/engine/rules/cards/pre_imperial.py
+```{literalinclude} ../../src/yasuki_core/engine/rules/cards/shattered_empire.py
 :pyobject: _jade_works_gold
 :language: python
 ```
@@ -39,7 +39,7 @@ it, which keeps a Wealth token on the card counting.
 {card}`Teardrop Island` produces on a clan condition, and {card}`Colonial Farm` shows the same
 shape on the cost side rather than the production side:
 
-```{literalinclude} ../../src/yasuki_core/engine/rules/cards/promotional_emperor.py
+```{literalinclude} ../../src/yasuki_core/engine/rules/cards/shattered_empire.py
 :pyobject: _colonial_farm_recruit_discount
 :language: python
 ```

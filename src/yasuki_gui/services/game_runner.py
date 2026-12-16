@@ -133,7 +133,7 @@ class GameRunner:
         """The Proclaim entry names the Honor it gains, unless the card offers an alternative
         the seat is asked about after entry, when the amount is not yet decided."""
         label = f"Recruit & Proclaim: {pay}"
-        if card.printed_id in PROCLAIM_GAINS:
+        if PROCLAIM_GAINS.holds(card.printed_id, ruleset_name=game.ruleset.name):
             return label
         return f"{label}, gain {effective_personal_honor(game, card)} honor"
 

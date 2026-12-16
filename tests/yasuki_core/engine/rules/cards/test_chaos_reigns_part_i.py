@@ -1,33 +1,21 @@
+import pytest
 from dataclasses import replace
 
-import pytest
-
 from yasuki_core import ruleset
-from yasuki_core.engine.rules.vocabulary.locations import CardLocation
+from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId, Rulebook
 from yasuki_core.engine.rules import legality, triggers
-from yasuki_core.engine import ops
-from yasuki_core.engine.rules.rulebook.favor_payment import DISCARD_THE_FAVOR, favor_payment_options
-from yasuki_core.engine.rules.rulebook.favor_payment import is_favor_action
 from yasuki_core.engine.rules.abilities.costs import bow_cost, no_cost
 from yasuki_core.engine.rules.abilities.model import Ability, itself
-from yasuki_core.engine.rules.rulebook.equip import may_attach
 from yasuki_core.engine.rules.abilities.registry import (
     _ABILITIES,
     ability_for,
     granted_tireless,
     register_ability,
 )
+from yasuki_core.engine.rules.battle.records import AttackPhase, BattlefieldInfo
 from yasuki_core.engine.rules.board.queries import owned_personalities
-from yasuki_core.engine.rules.rulebook.dynasty_discard import DYNASTY_DISCARD
-from yasuki_core.engine.rules.vocabulary.actions import (
-    ActionTiming,
-    ActivateAbility,
-    Pass,
-    PlayInterrupt,
-    PlayStrategy,
-)
-from yasuki_core.engine.rules.vocabulary.decisions import DecisionResponse
+from yasuki_core.engine.rules.duel.procedure import challenge_costs
 from yasuki_core.engine.rules.effects import (
     Bow,
     Discard,
@@ -36,30 +24,42 @@ from yasuki_core.engine.rules.effects import (
     Straighten,
     TakeFavor,
 )
-from yasuki_core.engine.rules.vocabulary.game_events import CardDiscarded
-from yasuki_core.engine.rules.turn.action_sequence import submit
+from yasuki_core.engine.rules.rulebook.dynasty_discard import DYNASTY_DISCARD
+from yasuki_core.engine.rules.rulebook.equip import may_attach
+from yasuki_core.engine.rules.rulebook.favor_payment import (
+    DISCARD_THE_FAVOR,
+    favor_payment_options,
+    is_favor_action,
+)
 from yasuki_core.engine.rules.state import GameState
-from yasuki_core.engine.rules.battle.records import AttackPhase, BattlefieldInfo
-from yasuki_core.engine.rules.turn.structure import BATTLE_SEGMENT_TIMINGS, ActionRound, RoundKind
-from yasuki_core.engine.rules.vocabulary.segments import BattleSegment
-from yasuki_core.engine.rules.vocabulary.modifiers import AdditionalUse, Duration
-from yasuki_core.engine.rules.duel.procedure import challenge_costs
 from yasuki_core.engine.rules.stats.card_values import effective_force
 from yasuki_core.engine.rules.triggers import resolve_effects
+from yasuki_core.engine.rules.turn.action_sequence import submit
+from yasuki_core.engine.rules.turn.structure import ActionRound, BATTLE_SEGMENT_TIMINGS, RoundKind
+from yasuki_core.engine.rules.vocabulary import keywords
+from yasuki_core.engine.rules.vocabulary.actions import (
+    ActionTiming,
+    ActivateAbility,
+    Pass,
+    PlayInterrupt,
+    PlayStrategy,
+)
+from yasuki_core.engine.rules.vocabulary.decisions import DecisionResponse
+from yasuki_core.engine.rules.vocabulary.game_events import CardDiscarded
+from yasuki_core.engine.rules.vocabulary.locations import CardLocation
+from yasuki_core.engine.rules.vocabulary.modifiers import AdditionalUse, Duration
+from yasuki_core.engine.rules.vocabulary.segments import BattleSegment
 from yasuki_core.engine.session import EngineSession
 from yasuki_core.engine.table import Location, TableState, ZoneKey, ZoneRole, location_of
-from yasuki_core.engine.rules.vocabulary import keywords
-from yasuki_core.game_pieces.constants import IMPERIAL_FAVOR_ID, Side
 from yasuki_core.game_pieces.cards import L5RCard
+from yasuki_core.game_pieces.constants import IMPERIAL_FAVOR_ID, Side
 from yasuki_core.game_pieces.prints import ActionPrint, RulebookPrint, StrongholdPrint
 
-from tests.yasuki_core.engine.rules.conftest import probe_ability
-from tests.yasuki_core.engine.rules.test_interrupts import DEFENDER, _fear_announced
 from tests.yasuki_core.engine.builders import (
-    datasheet_favor_ability,
     attached,
     attachment,
     combat_segment,
+    datasheet_favor_ability,
     end_phase,
     fate_card,
     holding,
@@ -67,11 +67,16 @@ from tests.yasuki_core.engine.builders import (
     province_card,
     put_in_play,
     register,
-    wind as wind_card,
     two_seat_game,
+    wind as wind_card,
 )
+from tests.yasuki_core.engine.rules.conftest import probe_ability
+from tests.yasuki_core.engine.rules.test_interrupts import DEFENDER, _fear_announced
+
 
 P1, P2 = PlayerId.P1, PlayerId.P2
+
+
 PROBE = "fate_discard_probe"
 
 
@@ -328,34 +333,6 @@ def test_honor_your_oaths_is_not_offered_without_the_favor():
     assert ability.targets(game, source) == []
 
 
-def test_discarding_the_favor_for_the_second_clause_is_not_a_favor_cost():
-    """The Favor icon is a cost only in the cost block (ShE datasheet, The Favor Icon). Here it is
-    in the effect text, so a card watching for a Favor action sees none."""
-    game = _oaths_game(yojimbo=True)
-    source, ability = _oaths(game)
-    game.action = ActivateAbility(source.id)
-    game.action_seat = PlayerId.P1
-    estate = put_in_play(
-        game,
-        L5RCard.of(
-            StrongholdPrint,
-            id="estate",
-            name="The Palatial Estate of the Crane",
-            printed_id="the_palatial_estate_of_the_crane",
-            side=Side.DYNASTY,
-            owner=PlayerId.P1,
-        ),
-    )
-
-    resolve_effects(game, ability.effects(game, source, game.table.cards_by_id["guard"]))
-    submit(game, DecisionResponse(choices=(DISCARD_THE_FAVOR,)))
-
-    assert game.table.seats[PlayerId.P1].honor == 1
-    assert game.favor_holder is None
-    assert not is_favor_action(game)
-    assert ability_for(game, estate, None).targets(game, estate) == []
-
-
 def test_nothing_may_discard_the_favor_in_the_seats_place():
     """ "Discarding the Favor can happen only if you control it" (CR, Imperial Favor). Manjodh pays
     Favor costs, and this is not one, so without the Favor only the Yojimbo is offered."""
@@ -510,6 +487,8 @@ def test_manjodh_will_not_pay_for_a_player_with_a_wind():
 # --- Latest Fashions ---
 
 POLITICAL_PROBE = "probe_political_open_bow_a_personality"
+
+
 PLAIN_PROBE = "probe_open_bow_a_personality"
 
 

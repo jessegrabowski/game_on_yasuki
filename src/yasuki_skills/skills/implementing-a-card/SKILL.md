@@ -7,7 +7,7 @@ description: >
   my handler never fire", "which hook does this wording want", "where does this card go", "as a
   Focus Effect", "the winner of the duel", and on any request naming a card title and asking for
   behavior. Read it before you write the handler: the card id is derived rather than written down,
-  the module a card belongs in is decided by its first printing, and a handler keyed on a typo
+  the module a card belongs in is decided by the printing its ruleset reads, and a handler keyed on a typo
   registers happily and never fires. This skill covers writing the handler. The effects, triggers,
   costs and stat vocabulary a handler may return are the card-vocabulary skill, the machinery that
   calls it is turns-and-actions, and the card's text, stats and printings are card-data.
@@ -18,8 +18,12 @@ description: >
 ## Where it lives
 
 `src/yasuki_core/engine/rules/cards/<set>.py`, one module per set, mirroring
-`src/yasuki_core/assets/database/sets/<set>.yaml`. A card is implemented once, in the set that
-printed it first, and `tests/yasuki_core/engine/rules/test_card_placement.py` enforces that. A new
+`src/yasuki_core/assets/database/sets/<set>.yaml`. Every registration names the rulesets that read
+the printing it models (`ruleset=ruleset.SHATTERED_EMPIRE.name`, or a tuple when several read the
+same printing) and lives in that printing's set module.
+`tests/yasuki_core/engine/rules/test_card_placement.py` and the registration audit enforce that.
+A card two rulesets read from different printings is registered once per printing.
+`docs/contributing/adding_a_card.md` has the procedure for adding an older ruleset to a card. A new
 set module needs a line in `src/yasuki_core/engine/rules/cards/__init__.py`, or none of its cards
 register at all.
 

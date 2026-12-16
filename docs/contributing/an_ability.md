@@ -106,7 +106,7 @@ one Recruited after the card was played. That is `GrantConditionalModifier`, whi
 {class}`~yasuki_core.engine.rules.vocabulary.modifiers.Condition` where `GrantModifier` carries a
 target id:
 
-```{literalinclude} ../../src/yasuki_core/engine/rules/cards/the_harbinger.py
+```{literalinclude} ../../src/yasuki_core/engine/rules/cards/shattered_empire.py
 :pyobject: _flashy_technique_effects
 :language: python
 ```

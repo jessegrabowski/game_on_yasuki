@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.rulebook.favor_payment import favor_payer
 from yasuki_core.engine.rules.abilities.costs import bow_cost, no_cost
@@ -39,8 +40,6 @@ from yasuki_core.engine.rules.board.queries import (
     ATTACK_TARGET,
     army_at,
     attack_targeting,
-    attack_targets,
-    different_elements,
     followers_in_play,
     phase_history,
     has_keyword,
@@ -48,7 +47,6 @@ from yasuki_core.engine.rules.board.queries import (
     owned_personalities,
     personalities_in_play,
     province_zones,
-    ring_elements,
     rings_in_play,
     top_of_deck,
     units_at,
@@ -78,7 +76,6 @@ from yasuki_core.engine.rules.effects import (
     DrawCard,
     Evaluate,
     Effect,
-    EndLook,
     Fear,
     BothLoseTheDuel,
     DelayedEffect,
@@ -88,7 +85,6 @@ from yasuki_core.engine.rules.effects import (
     GrantKeyword,
     GrantModifier,
     GrantNegation,
-    GrantStatChangeNegation,
     GrantProvinceStrength,
     LookAtTop,
     MeleeAttack,
@@ -100,7 +96,6 @@ from yasuki_core.engine.rules.effects import (
     ShuffleDeck,
     Simultaneously,
     SpendOncePerTurn,
-    Straighten,
     To,
     Unpayable,
 )
@@ -108,9 +103,8 @@ from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords, ke
 from yasuki_core.engine.rules.stats.stat_grants import stat_grant
 from yasuki_core.engine.rules.stats.card_values import effective_chi, effective_force
 from yasuki_core.engine.rules.gold.cost import effective_gold_cost
-from yasuki_core.engine.rules.rulebook.equip import creation_targets
 from yasuki_core.engine.rules.board.clans import seat_alignment_name
-from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Negation, Stat, StatChanges
+from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Negation, Stat
 from yasuki_core.engine.rules.turn.structure import (
     BEGINNING_OF_ACTION_PHASE,
     DUEL_CONSEQUENCES,
@@ -125,16 +119,14 @@ from yasuki_core.engine.rules.units.membership import attached_to, attachments_o
 from yasuki_core.engine.rules.state import GameState, used_this_turn
 from yasuki_core.engine.rules.state_based_actions import register_no_enlightenment
 from yasuki_core.engine.rules.stats.province_strength import effective_province_strength
-from yasuki_core.engine.rules.units.composition import followers_of, is_follower
+from yasuki_core.engine.rules.units.composition import followers_of
 from yasuki_core.engine.rules.vocabulary.game_events import (
     BattleEnded,
-    BattleSegmentStarted,
     Bowed,
     CardDiscarded,
     Destroyed,
     EnteredPlay,
     Straightened,
-    TurnBoundary,
 )
 from yasuki_core.engine.rules.triggers import (
     TriggerContext,
@@ -143,7 +135,6 @@ from yasuki_core.engine.rules.triggers import (
     choice_resolver,
     on,
 )
-from yasuki_core.engine.rules.vocabulary.segments import BattleSegment
 from yasuki_core.engine.table import (
     DeckKey,
     Location,
@@ -165,7 +156,7 @@ from yasuki_core.game_pieces.counters import WEALTH
 AGAINST_THE_DARKNESS_HONOR = 2
 
 
-@focus_effect("against_the_darkness")
+@focus_effect("against_the_darkness", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))
 def _against_the_darkness_focus_effect(game: GameState, card: L5RCard) -> list[Effect]:
     """ "As a Focus Effect, when this duel resolves, both Personalities lose the duel, and you gain
     2 Honor."
@@ -233,6 +224,7 @@ register_ability(
         hits_every_target=True,
         effects=_against_the_darkness_effects,
         located_at=(CardLocation.HAND,),
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -244,7 +236,9 @@ ASETHS_LEGION_MELEE = 2
 ASETHS_LEGION_FEAR_PENALTY = -2
 
 
-@attack_strength_against("aseths_legion")
+@attack_strength_against(
+    "aseths_legion", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name)
+)
 def _aseths_legion_attack_strength(
     game: GameState, card: L5RCard, target: L5RCard, attack: AttackEffect
 ) -> int:
@@ -267,6 +261,7 @@ register_ability(
         targets=attack_targeting(MeleeAttack),
         targeting_message=ATTACK_TARGET,
         effects=_aseths_legion_effects,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -325,6 +320,7 @@ register_ability(
         effects=_blessings_of_the_red_panda_spirit_effects,
         hits_every_target=True,
         located_at=(CardLocation.PROVINCE,),
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -415,6 +411,7 @@ register_ability(
         ),
         targets_after_cost=True,
         effects_for_groups=_bound_in_blood_effects,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -476,6 +473,7 @@ register_ability(
         targeting_message="your Courtier",
         effects=_courts_of_otosan_uchi_effects,
         tireless=True,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -483,6 +481,7 @@ register_ability(
 register_invest(
     "courts_of_otosan_uchi",
     InvestAbility(amounts=(2,), effect=_courts_of_otosan_uchi_invest),
+    ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
 )
 
 
@@ -492,10 +491,12 @@ register_invest(
 EXPENDABLE_SERVANT = "sacrifice"
 
 
-register_may_remain_bowed("culling_grounds")
+register_may_remain_bowed(
+    "culling_grounds", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name)
+)
 
 
-@on(Straightened, "culling_grounds")
+@on(Straightened, "culling_grounds", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))
 def _culling_grounds_straightened(ctx: TriggerContext) -> list[Effect]:
     """Until the game ends, if this Holding is ever unbowed, banish the Personality.
 
@@ -523,6 +524,7 @@ register_ability(
         targets=itself,
         effects=_culling_grounds_effects,
         hits_every_target=True,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -555,8 +557,11 @@ register_entry(
     condition=_dark_ring_of_air_experienced_condition,
     extra_effects=_dark_ring_of_air_experienced_entry_effects,
     key="enter",
+    ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
 )
-register_no_enlightenment("dark_ring_of_air_experienced")
+register_no_enlightenment(
+    "dark_ring_of_air_experienced", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name)
+)
 
 
 def _dark_ring_of_air_experienced_targets(game: GameState, source: L5RCard) -> list[str]:
@@ -584,6 +589,7 @@ register_ring(
         keywords=frozenset({keywords.AIR}),
     ),
     pitch=None,
+    ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
 )
 
 
@@ -609,8 +615,11 @@ register_entry(
     condition=_dark_ring_of_earth_experienced_condition,
     extra_effects=_dark_ring_of_earth_experienced_entry_effects,
     key="enter",
+    ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
 )
-register_no_enlightenment("dark_ring_of_earth_experienced")
+register_no_enlightenment(
+    "dark_ring_of_earth_experienced", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name)
+)
 
 
 def _dark_ring_of_earth_experienced_army(game: GameState, source: L5RCard) -> list[L5RCard]:
@@ -676,6 +685,7 @@ register_ring(
         keywords=frozenset({keywords.EARTH}),
     ),
     pitch=None,
+    ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
 )
 
 
@@ -711,8 +721,11 @@ register_entry(
     condition=_dark_ring_of_fire_experienced_condition,
     extra_effects=_dark_ring_of_fire_experienced_entry_effects,
     key="enter",
+    ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
 )
-register_no_enlightenment("dark_ring_of_fire_experienced")
+register_no_enlightenment(
+    "dark_ring_of_fire_experienced", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name)
+)
 
 
 def _dark_ring_of_fire_experienced_targets(game: GameState, source: L5RCard) -> list[str]:
@@ -750,6 +763,7 @@ register_ring(
         keywords=frozenset({keywords.FIRE}),
     ),
     pitch=None,
+    ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
 )
 
 
@@ -776,8 +790,11 @@ register_entry(
     condition=_dark_ring_of_the_void_experienced_condition,
     extra_effects=_dark_ring_of_the_void_experienced_entry_effects,
     key="enter",
+    ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
 )
-register_no_enlightenment("dark_ring_of_the_void_experienced")
+register_no_enlightenment(
+    "dark_ring_of_the_void_experienced", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name)
+)
 
 
 def _dark_ring_of_the_void_experienced_cost(game: GameState, source: L5RCard) -> list[Effect]:
@@ -844,6 +861,7 @@ register_ring(
         keywords=frozenset({keywords.VOID}),
     ),
     pitch=None,
+    ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
 )
 
 
@@ -874,8 +892,11 @@ register_entry(
     condition=_dark_ring_of_water_experienced_condition,
     extra_effects=_dark_ring_of_water_experienced_entry_effects,
     key="enter",
+    ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
 )
-register_no_enlightenment("dark_ring_of_water_experienced")
+register_no_enlightenment(
+    "dark_ring_of_water_experienced", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name)
+)
 
 
 def _dark_ring_of_water_experienced_effects(
@@ -900,6 +921,7 @@ register_ring(
         keywords=frozenset({keywords.WATER}),
     ),
     pitch=None,
+    ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
 )
 
 
@@ -937,126 +959,7 @@ register_interrupt(
         interrupt=_doji_yuten_interrupt,
         applies=_doji_yuten_applies,
         located_at=(CardLocation.BATTLEFIELD,),
-    ),
-)
-
-
-# --- Hida Toranosuke, Clan Champion (Experienced 3) ---
-
-TORANOSUKE_PENALTY = -2
-TORANOSUKE_MELEE = 4
-
-
-@on(BattleSegmentStarted, "hida_toranosuke_clan_champion_experienced_3")
-def _hida_toranosuke_clan_champion_experienced_3_battle_segment_started(
-    ctx: TriggerContext,
-) -> list[Effect]:
-    """Before battle resolution, if Toranosuke is in your current army, negate all Force penalties
-    on your cards in it. Battle resolution is the Resolution Segment, and only the penalties
-    standing as it begins are negated (CR, Prevention)."""
-    toranosuke = ctx.card
-    event = ctx.event
-    if event.segment is not BattleSegment.RESOLUTION:
-        return []
-    if location_of(ctx.game.table, toranosuke).battlefield != event.battlefield:
-        return []
-    yours = controller_of(ctx.game.table, toranosuke)
-    army = frozenset(card.id for card in army_at(ctx.game, event.battlefield, yours))
-    return [
-        GrantStatChangeNegation(
-            toranosuke.id, army, Stat.FORCE, StatChanges.PENALTIES, Duration.UNTIL_END_OF_TURN
-        )
-    ]
-
-
-@on(CardDiscarded, "hida_toranosuke_clan_champion_experienced_3")
-def _hida_toranosuke_clan_champion_experienced_3_card_discarded(
-    ctx: TriggerContext,
-) -> list[Effect]:
-    """After you discard a Courage card from your hand, give a target card -2F. The discard is
-    yours when you caused it, as the event's cause says."""
-    event = ctx.event
-    you = controller_of(ctx.game.table, ctx.card)
-    if event.cause is not you or event.from_location is not CardLocation.HAND:
-        return []
-    discarded = ctx.game.table.cards_by_id.get(event.card_id)
-    if discarded is None or discarded.owner is not you:
-        return []
-    if not has_keyword(ctx.game, discarded, keywords.COURAGE):
-        return []
-    targets = tuple(card.id for card in ctx.game.table.battlefield.cards)
-    return [
-        Choose(
-            ctx.card.owner,
-            targets,
-            1,
-            1,
-            "hida_toranosuke_clan_champion_experienced_3_penalty",
-            ctx.card.id,
-        )
-    ]
-
-
-@choice_resolver(
-    "hida_toranosuke_clan_champion_experienced_3_penalty", prompt="Give a target card -2F"
-)
-def _resolve_hida_toranosuke_clan_champion_experienced_3_penalty(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
-) -> list[Effect]:
-    return [
-        GrantModifier(
-            source_id, chosen[0], Stat.FORCE, TORANOSUKE_PENALTY, Duration.UNTIL_END_OF_TURN
-        )
-    ]
-
-
-def _hida_toranosuke_clan_champion_experienced_3_courage(
-    game: GameState, source: L5RCard, picked: PickedTargets
-) -> list[str]:
-    """ "A Courage card in your discard pile". It is chosen as the action is announced, since what
-    the Melee may target depends on it (CR, Targeting Paradoxes)."""
-    seat = controller_of(game.table, source)
-    return [
-        card.id
-        for role in (ZoneRole.FATE_DISCARD, ZoneRole.DYNASTY_DISCARD)
-        for card in game.table.zones[ZoneKey(seat, role)].cards
-        if has_keyword(game, card, keywords.COURAGE)
-    ]
-
-
-def _hida_toranosuke_clan_champion_experienced_3_melee_targets(
-    game: GameState, source: L5RCard, picked: PickedTargets
-) -> list[str]:
-    """The Melee's targets, which take a Personality with Followers if the banished card was a
-    Follower."""
-    courage = game.table.cards_by_id[picked[0][0]]
-    return attack_targets(game, source, MeleeAttack, past_followers=is_follower(courage))
-
-
-def _hida_toranosuke_clan_champion_experienced_3_effects(
-    game: GameState, source: L5RCard, groups: tuple[tuple[L5RCard, ...], ...]
-) -> list[Effect]:
-    (courage,), (target,) = groups
-    seat = controller_of(game.table, source)
-    return [To(Banish(courage.id), (MeleeAttack(TORANOSUKE_MELEE, target.id, seat),))]
-
-
-register_ability(
-    "hida_toranosuke_clan_champion_experienced_3",
-    Ability(
-        timings=(ActionTiming.BATTLE,),
-        cost=no_cost,
-        target_groups=(
-            TargetGroup(
-                candidates=_hida_toranosuke_clan_champion_experienced_3_courage,
-                targeting_message="a Courage card in your discard pile",
-            ),
-            TargetGroup(
-                candidates=_hida_toranosuke_clan_champion_experienced_3_melee_targets,
-                targeting_message=ATTACK_TARGET,
-            ),
-        ),
-        effects_for_groups=_hida_toranosuke_clan_champion_experienced_3_effects,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -1066,7 +969,10 @@ register_ability(
 MIAKA_PAYMENT = "iweko_miaka_favor_payment"
 
 
-@favor_payer("iweko_miaka_princess_of_rokugan_experienced")
+@favor_payer(
+    "iweko_miaka_princess_of_rokugan_experienced",
+    ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
+)
 def _iweko_miaka_princess_of_rokugan_experienced_favor_payer(
     game: GameState, card: L5RCard
 ) -> list[Effect] | None:
@@ -1084,7 +990,7 @@ def _iweko_miaka_princess_of_rokugan_experienced_favor_payer(
 # --- Jade No-Dachi ---
 
 
-@keyword_loss("jade_no_dachi")
+@keyword_loss("jade_no_dachi", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))
 def _jade_no_dachi_keyword_loss(
     game: GameState, no_dachi: L5RCard, card: L5RCard
 ) -> tuple[str, ...]:
@@ -1134,13 +1040,18 @@ register_ability(
         targets=itself,
         effects=_jade_no_dachi_effects,
         hits_every_target=True,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
 
 # --- Kisada's Funeral (Experienced) ---
 
-register_event_entry("kisadas_funeral_experienced", timing=ActionTiming.DYNASTY)
+register_event_entry(
+    "kisadas_funeral_experienced",
+    timing=ActionTiming.DYNASTY,
+    ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
+)
 
 
 # --- Kitsu Watanabe (Experienced) ---
@@ -1172,6 +1083,7 @@ register_ability(
         targets=_kitsu_watanabe_experienced_targets,
         targeting_message="your Holding",
         effects=_kitsu_watanabe_experienced_effects,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -1185,7 +1097,11 @@ SATO_RESHUFFLE = "Reshuffle it into your deck"
 SATO_TAKE = f"Take it into your hand for {SATO_CHI_PRICE} Chi"
 
 
-@on(EnteredPlay, "kokujin_sato_experienced")
+@on(
+    EnteredPlay,
+    "kokujin_sato_experienced",
+    ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
+)
 def _kokujin_sato_experienced_entered_play(ctx: TriggerContext) -> list[Effect]:
     """After Sato enters play, lose 2 Honor."""
     if ctx.event.card_id != ctx.card.id:
@@ -1193,7 +1109,7 @@ def _kokujin_sato_experienced_entered_play(ctx: TriggerContext) -> list[Effect]:
     return [GainHonor(ctx.card.owner, -SATO_HONOR_LOSS, source_id=ctx.card.id)]
 
 
-@stat_grant("kokujin_sato_experienced")
+@stat_grant("kokujin_sato_experienced", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))
 def _kokujin_sato_experienced_stat_grant(
     game: GameState, source: L5RCard, card: L5RCard, stat: Stat
 ) -> tuple[int, ...]:
@@ -1271,6 +1187,7 @@ register_ability(
         targets=_kokujin_sato_experienced_targets,
         targeting_message="a Fate card in your discard pile",
         effects=_kokujin_sato_experienced_effects,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -1301,11 +1218,14 @@ register_entry(
     condition=_legacy_of_fudo_condition,
     extra_effects=_legacy_of_fudo_entry_effects,
     key="enter",
+    ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
 )
-register_no_enlightenment("legacy_of_fudo")
+register_no_enlightenment(
+    "legacy_of_fudo", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name)
+)
 
 
-@on(CardDiscarded, "legacy_of_fudo")
+@on(CardDiscarded, "legacy_of_fudo", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))
 def _legacy_of_fudo_card_discarded(ctx: TriggerContext) -> list[Effect]:
     """After an action discards this Ring, lose 1 Honor. A discard the rulebook or a trait causes is
     no action's."""
@@ -1357,6 +1277,7 @@ register_ring(
         key="fudo",
     ),
     pitch=FUDO_PITCH,
+    ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
 )
 
 
@@ -1405,6 +1326,7 @@ register_ability(
         located_at=(CardLocation.HAND,),
         battle_designators=frozenset({BattleDesignator.ABSENT}),
         targets_any_location=True,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -1451,6 +1373,7 @@ register_ability(
         targeting_message="your Monk or Shugenja Personality",
         effects=_master_your_thoughts_effects,
         located_at=(CardLocation.HAND,),
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -1458,7 +1381,7 @@ register_ability(
 # --- Matsu Gakuya (Experienced) ---
 
 
-@entry_state("matsu_gakuya_experienced")
+@entry_state("matsu_gakuya_experienced", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))
 def _matsu_gakuya_experienced_entry_state(game: GameState, card: L5RCard) -> EntryState:
     """Gakuya enters play dishonorable. His Response, which reads what the action destroyed or put
     into play, is not modeled."""
@@ -1473,7 +1396,11 @@ def _rebuilt_harbor_invest(game: GameState, source: L5RCard, amount: int) -> lis
     return [AdjustCounter(source.id, WEALTH, amount)]
 
 
-register_invest("rebuilt_harbor", InvestAbility(amounts=(1, 2, 3), effect=_rebuilt_harbor_invest))
+register_invest(
+    "rebuilt_harbor",
+    InvestAbility(amounts=(1, 2, 3), effect=_rebuilt_harbor_invest),
+    ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
+)
 
 
 # --- Shidare no Oni ---
@@ -1519,6 +1446,7 @@ SHIDARE_NO_ONI_BATTLE = Ability(
     targeting_message="a Follower or Personality",
     effects=_shidare_no_oni_effects,
     key="battle",
+    ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
 )
 
 
@@ -1558,7 +1486,7 @@ def _resolve_shidare_no_oni_created(
     return [GrantAbility(source_id, oni, (), Duration.PERMANENT)]
 
 
-@granted_ability("shidare_no_oni")
+@granted_ability("shidare_no_oni", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))
 def _shidare_no_oni_granted_ability(
     game: GameState, card: L5RCard, context: tuple[str, ...]
 ) -> Ability:
@@ -1576,36 +1504,18 @@ register_ability(
         hits_every_target=True,
         key="open",
         printed_index=1,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
-
-
-# --- Shinjo Saeki, Clan Champion (Experienced 2) ---
-
-
-CAVALRY_FOLLOWER = "cavalry"
-
-
-@on(EnteredPlay, "shinjo_saeki_clan_champion_experienced_2")
-def _shinjo_saeki_clan_champion_experienced_2_entered_play(ctx: TriggerContext) -> list[Effect]:
-    """After Saeki enters play, create and Equip a 1F Cavalry Follower to each of your Cavalry
-    Personalities, himself included, since he carries the keyword."""
-    if ctx.event.card_id != ctx.card.id:
-        return []
-    cavalry = ctx.game.table.creatable_tokens[CAVALRY_FOLLOWER]
-    riders = creation_targets(ctx.game, ctx.card.owner, cavalry, keyword=keywords.CAVALRY)
-    followers = (
-        CreateToken(CAVALRY_FOLLOWER, ctx.card.owner, ctx.card.id, attach_to=rider.id)
-        for rider in riders
-    )
-    return [Simultaneously(tuple(followers))]
 
 
 # --- Shinsei's Heart ---
 
 # "This Holding counts as a Ring for actions while in play."
 register_counts_as(
-    "shinseis_heart", CountsAs(RingPrint, frozenset({AskedBy.ACTION}), while_in_play)
+    "shinseis_heart",
+    CountsAs(RingPrint, frozenset({AskedBy.ACTION}), while_in_play),
+    ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
 )
 
 # In the order the card names them.
@@ -1645,131 +1555,6 @@ register_ability(
         targets=itself,
         hits_every_target=True,
         effects=_shinseis_heart_effects,
-    ),
-)
-
-
-# --- Togashi Higaru, Clan Champion (Experienced 3) ---
-
-HIGARU_STRAIGHTEN = "Straighten it"
-
-
-def _togashi_higaru_clan_champion_experienced_3_look_size(game: GameState, higaru: L5RCard) -> int:
-    """Your Rings plus 1, as his trait counts them."""
-    return len(rings_in_play(game, higaru.owner, Asking.trait(higaru))) + 1
-
-
-@on(TurnBoundary, "togashi_higaru_clan_champion_experienced_3", boundary=Boundary.END)
-def _togashi_higaru_clan_champion_experienced_3_turn_boundary(
-    ctx: TriggerContext,
-) -> list[Effect]:
-    """Before you draw a card at the end of your turn, you may look at a number of cards on the
-    top of your Fate deck equal to your Rings plus 1. The turn's end is announced before its draw
-    (CR, Drawing and Discarding Fate Cards)."""
-    event = ctx.event
-    seat = ctx.card.owner
-    if not isinstance(event, TurnBoundary) or event.seat is not seat:
-        return []
-    count = _togashi_higaru_clan_champion_experienced_3_look_size(ctx.game, ctx.card)
-    if not top_of_deck(ctx.game, DeckKey(seat, Side.FATE), count):
-        return []
-    question = f"Look at the top {count} cards of your Fate deck?"
-    return [
-        Ask(seat, question, "togashi_higaru_look", subjects=(ctx.card.id,), source_id=ctx.card.id)
-    ]
-
-
-@choice_resolver("togashi_higaru_look")
-def _resolve_togashi_higaru_look(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
-) -> list[Effect]:
-    if not chosen:
-        return []
-    higaru = game.table.cards_by_id[source_id]
-    fate = DeckKey(seat, Side.FATE)
-    count = _togashi_higaru_clan_champion_experienced_3_look_size(game, higaru)
-    seen = top_of_deck(game, fate, count)
-    return [
-        LookAtTop(seat, fate, len(seen)),
-        Choose(seat, seen, 0, len(seen), "togashi_higaru_bottom", source_id),
-    ]
-
-
-@choice_resolver(
-    "togashi_higaru_bottom",
-    prompt="Put any of them on the bottom of your deck",
-    pick="Put on the bottom of your deck",
-)
-def _resolve_togashi_higaru_bottom(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
-) -> list[Effect]:
-    """Then put any of them at the bottom of the deck in any order: the order they were picked in,
-    the last one picked at the very bottom. The rest stay on top as they were."""
-    fate = DeckKey(seat, Side.FATE)
-    return [*(MoveToDeck(card_id, fate, from_bottom=0) for card_id in chosen), EndLook()]
-
-
-def _togashi_higaru_clan_champion_experienced_3_bonus(game: GameState, higaru: L5RCard) -> int:
-    """+1F/+1C for each of your Rings with different element keywords."""
-    rings = rings_in_play(game, higaru.owner, Asking.action(higaru))
-    return different_elements([ring_elements(game, ring) for ring in rings])
-
-
-def _togashi_higaru_clan_champion_experienced_3_targets(
-    game: GameState, source: L5RCard
-) -> list[str]:
-    return [card.id for card in game.table.battlefield.cards]
-
-
-def _togashi_higaru_clan_champion_experienced_3_effects(
-    game: GameState, source: L5RCard, target: L5RCard
-) -> list[Effect]:
-    """Straighten a target card, or give it +1F/+1C for each of your Rings with different element
-    keywords. With no such Ring the bonus is nothing, and a card with no Force or Chi of its own,
-    a Ring or a Holding, has nothing to give it to, so the straightening is all there is."""
-    bonus = _togashi_higaru_clan_champion_experienced_3_bonus(game, source)
-    has_force_and_chi = target in personalities_in_play(game) or target in followers_in_play(game)
-    if bonus == 0 or not has_force_and_chi:
-        return [Straighten(target.id)]
-    return [
-        AskOption(
-            source.owner,
-            (HIGARU_STRAIGHTEN, f"Give it +{bonus}F/+{bonus}C"),
-            f"Straighten {target.name}, or give it +{bonus}F/+{bonus}C?",
-            "togashi_higaru_open",
-            source.id,
-            resolver_context=(target.id,),
-        )
-    ]
-
-
-@choice_resolver("togashi_higaru_open")
-def _resolve_togashi_higaru_open(
-    game: GameState,
-    source_id: str,
-    chosen: tuple[str, ...],
-    seat: PlayerId,
-    resolver_context: tuple[str, ...],
-) -> list[Effect]:
-    (target_id,) = resolver_context
-    if chosen[0] == HIGARU_STRAIGHTEN:
-        return [Straighten(target_id)]
-    higaru = game.table.cards_by_id[source_id]
-    bonus = _togashi_higaru_clan_champion_experienced_3_bonus(game, higaru)
-    bonuses = (
-        GrantModifier(source_id, target_id, stat, bonus, Duration.UNTIL_END_OF_TURN)
-        for stat in (Stat.FORCE, Stat.CHI)
-    )
-    return [Simultaneously(tuple(bonuses))]
-
-
-register_ability(
-    "togashi_higaru_clan_champion_experienced_3",
-    Ability(
-        timings=(ActionTiming.OPEN,),
-        cost=no_cost,
-        targets=_togashi_higaru_clan_champion_experienced_3_targets,
-        targeting_message="a card",
-        effects=_togashi_higaru_clan_champion_experienced_3_effects,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )

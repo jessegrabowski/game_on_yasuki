@@ -15,7 +15,7 @@ totals the Personality's Force.
 
 The +1PH is written in the text, so it is a grant:
 
-```{literalinclude} ../../src/yasuki_core/engine/rules/cards/ivory_edition.py
+```{literalinclude} ../../src/yasuki_core/engine/rules/cards/shattered_empire.py
 :pyobject: _haramaki_do_stat_grant
 :language: python
 ```

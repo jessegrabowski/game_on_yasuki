@@ -1,106 +1,87 @@
+import pytest
 from contextlib import contextmanager
 
-import pytest
-
-from yasuki_core.engine.rules.rulebook.recruit import RECRUIT, RECRUIT_WITH_INVEST
+from yasuki_core import ruleset
+from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId, Rulebook
+from yasuki_core.engine.replay.game_log import replay
 from yasuki_core.engine.rules import legality
+from yasuki_core.engine.rules.abilities.costs import no_cost
+from yasuki_core.engine.rules.abilities.idioms import PITCH
+from yasuki_core.engine.rules.abilities.model import Ability, itself
 from yasuki_core.engine.rules.abilities.registry import ability_for
-from yasuki_core.engine.rules.vocabulary.actions import ActionTiming
-from yasuki_core.engine.rules.vocabulary.actions import (
-    ActivateAbility,
-    Pass,
-    PlayInterrupt,
-)
+from yasuki_core.engine.rules.board.clans import card_alignments, seat_alignments
+from yasuki_core.engine.rules.board.counts_as import Asking, counts_as
+from yasuki_core.engine.rules.board.queries import has_keyword, personalities_in_play
 from yasuki_core.engine.rules.cards.rise_of_otosan_uchi import (
-    CAVALRY_FOLLOWER,
-    HORROR,
     COURTIER,
     EXPENDABLE_SERVANT,
+    HORROR,
     LION_ANCESTOR,
     SATO_RESHUFFLE,
     SATO_TAKE,
 )
+from yasuki_core.engine.rules.effects import (
+    Bow,
+    CreateToken,
+    Destroy,
+    DiscardFromHand,
+    DrawCard,
+    Fear,
+    GainHonor,
+    GrantNegation,
+    Move,
+    Simultaneously,
+    Straighten,
+    TakeFavor,
+)
+from yasuki_core.engine.rules.gold.cost import effective_gold_cost
+from yasuki_core.engine.rules.projection import project
+from yasuki_core.engine.rules.rulebook.favor_payment import favor_payment_options
+from yasuki_core.engine.rules.rulebook.recruit import RECRUIT, RECRUIT_WITH_INVEST
+from yasuki_core.engine.rules.state import GameState
+from yasuki_core.engine.rules.stats.card_values import effective_chi, effective_force
+from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
+from yasuki_core.engine.rules.stats.province_strength import effective_province_strength
+from yasuki_core.engine.rules.triggers import enforce_state_based_actions, fire, resolve_effects
+from yasuki_core.engine.rules.turn.structure import Boundary, END_OF_TURN, Moment, Phase, RoundKind
+from yasuki_core.engine.rules.units.composition import followers_of
+from yasuki_core.engine.rules.vocabulary import keywords
+from yasuki_core.engine.rules.vocabulary.actions import (
+    ActionTiming,
+    ActivateAbility,
+    DeclareAttack,
+    Pass,
+    PlayInterrupt,
+    PlayStrategy,
+)
 from yasuki_core.engine.rules.vocabulary.decisions import (
     ChooseAmount,
-    ChooseCards,
     ChooseNextTrigger,
     ChooseOption,
     Confirm,
     DecisionResponse,
     focus_token,
 )
-from yasuki_core.engine.rules.units.membership import attachments_of
-from yasuki_core.engine.rules.stats.card_values import effective_chi, effective_force
-from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
-from yasuki_core.engine.rules.gold.cost import effective_gold_cost
-from yasuki_core.engine.rules.vocabulary.game_events import BattleResolved, Dishonored, EnteredPlay
-from yasuki_core.engine.rules.rulebook.favor_payment import favor_payment_options
-from yasuki_core.engine.rules.abilities.idioms import PITCH
-from yasuki_core.engine.rules.effects import (
-    Bow,
-    CreateToken,
-    GrantNegation,
-    Destroy,
-    DiscardFromHand,
-    Fear,
-    Move,
-    Straighten,
-    TakeFavor,
-    Discard,
-    DrawCard,
-    GainHonor,
-    GrantModifier,
-    Simultaneously,
-)
-from yasuki_core.engine.rules.state import GameState
-from yasuki_core.engine.rules.triggers import enforce_state_based_actions, fire, resolve_effects
-from yasuki_core.engine.rules.board.clans import card_alignments, seat_alignments
-from yasuki_core.engine.replay.game_log import replay
-from yasuki_core.engine.rules.projection import project
-from yasuki_core import ruleset
+from yasuki_core.engine.rules.vocabulary.game_events import Dishonored, EnteredPlay
+from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Modifier, Negation, Stat
+from yasuki_core.engine.rules.vocabulary.segments import BattleSegment
 from yasuki_core.engine.session import EngineSession
 from yasuki_core.engine.table import DeckKey, Location, TableState, ZoneKey, ZoneRole, location_of
 from yasuki_core.engine.zones import ProvinceZone
 from yasuki_core.game_pieces.cards import L5RCard
-from yasuki_core.game_pieces.constants import Element, Side
-from yasuki_core.game_pieces.prints import AttachmentPrint, FatePrint, RingPrint
+from yasuki_core.game_pieces.constants import AttachmentType, Element, Side
+from yasuki_core.game_pieces.prints import ActionPrint, AttachmentPrint, FatePrint, RingPrint
 
-from yasuki_core.engine import ops
-from yasuki_core.engine.rules.stats.province_strength import effective_province_strength
-from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Modifier, Negation, Stat
-from yasuki_core.engine.rules.vocabulary.actions import DeclareAttack, PlayStrategy
-from yasuki_core.game_pieces.constants import AttachmentType
-from yasuki_core.game_pieces.prints import ActionPrint
-
-from yasuki_core.engine.rules.abilities.costs import no_cost
-from yasuki_core.engine.rules.abilities.model import Ability, itself
-from yasuki_core.engine.rules.board.counts_as import Asking, counts_as
-from yasuki_core.engine.rules.board.queries import has_keyword, personalities_in_play
-from yasuki_core.engine.rules.vocabulary import keywords
-from yasuki_core.engine.rules.turn.structure import END_OF_TURN, Boundary, Moment, Phase, RoundKind
-from yasuki_core.engine.rules.vocabulary.segments import BattleSegment
-from tests.yasuki_core.engine.rules.conftest import probe_ability
-from tests.yasuki_core.engine.rules.test_interrupts import (
-    COURAGE_DOWN,
-    DEFENDER,
-    _discard_to_interrupt,
-    _fear_announced,
-)
-from tests.yasuki_core.engine.rules.duel.conftest import (
-    CHALLENGE_ABILITY,
-    CHALLENGE_PROBE,
-)
-from yasuki_core.engine.rules.units.composition import followers_of
 from tests.yasuki_core.engine.builders import (
     attached,
     attachment,
     combat_segment,
     end_phase,
     end_turn,
+    fate_card,
     focus_card,
     holding,
-    fate_card,
     pay,
     personality,
     province_card,
@@ -111,6 +92,9 @@ from tests.yasuki_core.engine.builders import (
     token_template,
     two_seat_game,
 )
+from tests.yasuki_core.engine.rules.conftest import probe_ability
+from tests.yasuki_core.engine.rules.duel.conftest import CHALLENGE_ABILITY, CHALLENGE_PROBE
+
 
 P1, P2 = PlayerId.P1, PlayerId.P2
 
@@ -1056,124 +1040,6 @@ def test_culling_grounds_replays_to_the_same_board():
     assert replay(session.log).table == session.game.table
 
 
-# --- Hida Toranosuke, Clan Champion (Experienced 3) ---
-
-TORANOSUKE = "hida_toranosuke_clan_champion_experienced_3"
-
-
-def _courage_card(card_id: str, *, follower: bool = True) -> L5RCard:
-    kind = AttachmentType.FOLLOWER if follower else AttachmentType.ITEM
-    return attachment(card_id, attachment_type=kind, force=1, keywords=("Courage",))
-
-
-def _toranosuke_in_combat(*, printed_id: str = TORANOSUKE, attacking: bool = True) -> EngineSession:
-    """Toranosuke (7F) and an ally (3F) attacking an 8F guard who carries a 1F Follower. Toranosuke
-    stays home unless ``attacking``."""
-    attackers = {"tora": 0, "ally": 0} if attacking else {"ally": 0}
-    return combat_segment(
-        [
-            personality("tora", printed_id=printed_id, force=7),
-            personality("ally", force=3),
-            personality("guard", owner=P2, force=8),
-        ],
-        attackers,
-        {"guard": 0},
-        attachments=(
-            (
-                attachment("spear", owner=P2, attachment_type=AttachmentType.FOLLOWER, force=1),
-                "guard",
-            ),
-        ),
-    )
-
-
-@pytest.mark.parametrize(
-    ("printed_id", "attacking", "winner"),
-    [(TORANOSUKE, True, P1), ("plain", True, P2), (TORANOSUKE, False, P2)],
-    ids=["toranosuke", "no_toranosuke", "toranosuke_at_home"],
-)
-def test_toranosuke_negates_the_penalties_his_army_carries_into_resolution(
-    printed_id, attacking, winner
-):
-    session = _toranosuke_in_combat(printed_id=printed_id, attacking=attacking)
-    resolve_effects(
-        session.game, [GrantModifier("hex", "ally", Stat.FORCE, -3, Duration.UNTIL_END_OF_TURN)]
-    )
-
-    while session.game.attack.battle_segment is BattleSegment.COMBAT:
-        session.act(session.game.round.priority, Pass())
-
-    [resolved] = [event for event in session.game.turn_events if isinstance(event, BattleResolved)]
-    assert resolved.winner is winner
-
-
-@pytest.mark.parametrize(
-    ("courage", "cause", "asked"),
-    [
-        (("Courage",), P1, True),
-        ((), P1, False),
-        (("Courage",), P2, False),
-        (("Courage",), Rulebook.MAXIMUM_HAND_SIZE, False),
-    ],
-    ids=["courage", "no_courage", "opponent_caused", "hand_size"],
-)
-def test_discarding_a_courage_card_from_hand_gives_a_target_card_minus_2f(courage, cause, asked):
-    state = TableState.empty_two_seat()
-    put_in_play(state, personality("tora", printed_id=TORANOSUKE, force=7))
-    put_in_play(state, personality("foe", owner=P2, force=4))
-    discarded = attachment("brave", attachment_type=AttachmentType.FOLLOWER, keywords=courage)
-    state.zones[ZoneKey(P1, ZoneRole.HAND)].add(register(state, discarded))
-    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
-
-    resolve_effects(session.game, [Discard("brave", cause)])
-
-    assert isinstance(session.game.pending, ChooseCards) is asked
-    if asked:
-        session.submit(P1, DecisionResponse(("foe",)))
-        assert effective_force(session.game, session.game.table.cards_by_id["foe"]) == 2
-
-
-def test_a_courage_interrupt_discard_gives_a_target_card_minus_2f():
-    session = _fear_announced({DEFENDER: 1})
-    put_in_play(session.game.table, personality("tora", owner=DEFENDER, printed_id=TORANOSUKE))
-
-    _discard_to_interrupt(session, DEFENDER, "P2-courage0", COURAGE_DOWN)
-
-    pending = session.game.pending
-    assert isinstance(pending, ChooseCards) and pending.seat is DEFENDER
-
-
-@pytest.mark.parametrize(("follower", "aimable"), [(True, {"spear", "guard"}), (False, {"spear"})])
-def test_banishing_a_follower_lets_the_melee_reach_a_personality_with_followers(follower, aimable):
-    session = _toranosuke_in_combat()
-    table = session.game.table
-    table.zones[ZoneKey(P1, ZoneRole.FATE_DISCARD)].add(
-        register(table, _courage_card("brave", follower=follower))
-    )
-    session.act(P1, ActivateAbility("tora"))
-    session.submit(P1, DecisionResponse(("brave",)))
-
-    assert set(session.game.pending.candidates) == aimable
-
-
-def test_toranosukes_melee_4_banishes_the_courage_card_and_destroys_its_target():
-    session = _toranosuke_in_combat()
-    table = session.game.table
-    table.zones[ZoneKey(P1, ZoneRole.FATE_DISCARD)].add(register(table, _courage_card("brave")))
-    session.act(P1, ActivateAbility("tora"))
-    session.submit(P1, DecisionResponse(("brave",)))
-    session.submit(P1, DecisionResponse(("spear",)))
-
-    assert [card.id for card in table.zones[ZoneKey(P1, ZoneRole.FATE_BANISH)].cards] == ["brave"]
-    assert "spear" not in {card.id for card in table.battlefield.cards}
-
-
-def test_toranosuke_with_no_courage_card_to_banish_cannot_announce_his_melee():
-    session = _toranosuke_in_combat()
-
-    assert ActivateAbility("tora") not in session.legal_actions(P1)
-
-
 # --- Jade No-Dachi ---
 
 
@@ -1368,61 +1234,6 @@ def test_shidare_no_oni_grants_nothing_when_its_creation_is_negated():
     game = session.game
     assert not any(card.is_token for card in game.table.battlefield.cards)
     assert "shidare" not in {card.id for card in game.table.battlefield.cards}
-
-
-# --- Shinjo Saeki, Clan Champion ---
-
-
-def _saeki_game():
-    """Saeki about to arrive among one mounted Personality and one on foot."""
-    game = two_seat_game()
-    token_template(
-        game, CAVALRY_FOLLOWER, name="Cavalry", card_type="Follower", keywords=("Cavalry",), force=1
-    )
-    put_in_play(
-        game,
-        personality(
-            "saeki",
-            printed_id="shinjo_saeki_clan_champion_experienced_2",
-            force=5,
-            chi=4,
-            keywords=("Cavalry", "Samurai"),
-        ),
-    )
-    put_in_play(game, personality("rider", force=2, chi=2, keywords=("Cavalry",)))
-    put_in_play(game, personality("footman", force=2, chi=2, keywords=("Infantry",)))
-    put_in_play(game, personality("theirs", owner=P2, force=2, chi=2, keywords=("Cavalry",)))
-    return game
-
-
-def test_shinjo_saeki_mounts_every_cavalry_personality_he_finds():
-    game = _saeki_game()
-
-    fire(game, EnteredPlay("saeki"))
-
-    mounted = {
-        card_id: [
-            follower.name for follower in attachments_of(game, game.table.cards_by_id[card_id])
-        ]
-        for card_id in ("saeki", "rider", "footman", "theirs")
-    }
-
-    # Saeki carries Cavalry himself, so he is among "each of your Cavalry Personalities"; the
-    # Infantry Personality and the opponent's rider are not.
-    assert mounted == {
-        "saeki": ["Cavalry"],
-        "rider": ["Cavalry"],
-        "footman": [],
-        "theirs": [],
-    }
-
-
-def test_another_arrival_does_not_mount_the_clan():
-    game = _saeki_game()
-
-    fire(game, EnteredPlay("rider"))
-
-    assert attachments_of(game, game.table.cards_by_id["rider"]) == ()
 
 
 # The Province the battle is fought at, stated rather than read back off the attack.
@@ -1626,6 +1437,8 @@ def test_kitsu_watanabe_is_offered_under_both_of_his_designators():
 # --- Doji Yuten ---
 
 BOW_PROBE = "probe_battle_bow_an_enemy"
+
+
 FEAR_PROBE = "probe_battle_fear_an_enemy"
 
 
@@ -1641,6 +1454,8 @@ BOW_ABILITY = Ability(
     effects=lambda game, source, target: [Bow(target.id)],
     repeatable=True,
 )
+
+
 FEAR_ABILITY = Ability(
     timings=(ActionTiming.BATTLE,),
     label="Battle: Fear 9",
@@ -1703,6 +1518,8 @@ def test_doji_yuten_answers_the_bow_a_fear_would_make():
 
 
 MOVE_PROBE = "probe_battle_move_an_enemy_follower_home"
+
+
 MOVE_ABILITY = Ability(
     timings=(ActionTiming.BATTLE,),
     label="Battle: move a target enemy Follower's unit home",
@@ -2363,6 +2180,8 @@ def test_the_dark_fire_answers_a_bow_at_the_battlefield_by_destroying_a_bare_car
 
 
 RAIDER_PROBE = "probe_battle_or_response_action"
+
+
 RAIDER_ABILITY = Ability(
     timings=(ActionTiming.BATTLE, ActionTiming.RESPONSE),
     label="Repeatable Battle or Response: do nothing",
@@ -2514,115 +2333,6 @@ def test_shinseis_heart_given_void_does_not_complete_an_enlightenment():
 
     assert has_keyword(session.game, session.game.table.cards_by_id["heart"], "Void")
     assert session.game.game_over is False
-
-
-# --- Togashi Higaru, Clan Champion (Experienced 3) ---
-
-HIGARU = "togashi_higaru_clan_champion_experienced_3"
-
-
-def _higaru_game(*, rings: tuple[Element, ...] = (), ally_bowed: bool = False) -> EngineSession:
-    """P1 has Higaru, an ally of 2F/2C, a Ring of each of ``rings``, and a Fate deck reading a, b,
-    c, d from the top."""
-    state = TableState.empty_two_seat()
-    put_in_play(state, personality("higaru", printed_id=HIGARU))
-    ally = put_in_play(state, personality("ally", force=2, chi=2))
-    if ally_bowed:
-        ally.bow()
-    for index, element in enumerate(rings):
-        put_in_play(state, register(state, _ring_card(f"ring{index}", f"ring{index}", element)))
-    state.decks[DeckKey(P1, Side.FATE)].cards = [
-        register(state, fate_card(card_id, P1)) for card_id in reversed(("a", "b", "c", "d"))
-    ]
-    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
-
-
-def _fate_deck_top_first(session: EngineSession) -> list[str]:
-    return [card.id for card in reversed(session.game.table.decks[DeckKey(P1, Side.FATE)].cards)]
-
-
-@pytest.mark.parametrize(
-    ("rings", "seen"),
-    [((), ("a",)), ((Element.AIR,), ("a", "b")), ((Element.AIR, Element.AIR), ("a", "b", "c"))],
-    ids=["no_rings", "one_ring", "two_rings"],
-)
-def test_higaru_looks_at_one_more_card_than_rings_before_the_end_of_turn_draw(rings, seen):
-    session = _higaru_game(rings=rings)
-    end_turn(session)
-    assert isinstance(session.game.pending, Confirm)
-    assert session.game.table.zones[ZoneKey(P1, ZoneRole.HAND)].cards == []
-
-    session.submit(P1, DecisionResponse(("higaru",)))
-
-    assert session.game.pending.candidates == seen
-    assert session.game.pending.pick_label == "Put on the bottom of your deck"
-
-
-def test_higaru_puts_the_chosen_on_the_bottom_in_one_pick_before_the_card_is_drawn():
-    session = _higaru_game(rings=(Element.AIR, Element.FIRE))
-    end_turn(session)
-    session.submit(P1, DecisionResponse(("higaru",)))
-
-    session.submit(P1, DecisionResponse(("b", "a")))
-
-    hand = session.game.table.zones[ZoneKey(P1, ZoneRole.HAND)].cards
-    assert [card.id for card in hand] == ["c"]
-    assert _fate_deck_top_first(session) == ["d", "b", "a"]
-    assert session.game.look is None
-    assert session.log.replay() == session.game
-
-
-def test_declining_higarus_look_draws_the_top_card():
-    session = _higaru_game()
-    end_turn(session)
-
-    session.submit(P1, DecisionResponse(()))
-
-    hand = session.game.table.zones[ZoneKey(P1, ZoneRole.HAND)].cards
-    assert [card.id for card in hand] == ["a"]
-
-
-def test_higaru_gives_1f_1c_for_each_ring_with_a_different_element():
-    session = _higaru_game(rings=(Element.AIR, Element.AIR, Element.FIRE))
-    session.act(P1, ActivateAbility("higaru"))
-    session.submit(P1, DecisionResponse(("ally",)))
-
-    session.submit(P1, DecisionResponse(("Give it +2F/+2C",)))
-
-    ally = session.game.table.cards_by_id["ally"]
-    assert (effective_force(session.game, ally), effective_chi(session.game, ally)) == (4, 4)
-
-
-def test_higaru_straightens_his_target_when_that_is_chosen():
-    session = _higaru_game(rings=(Element.AIR,), ally_bowed=True)
-    session.act(P1, ActivateAbility("higaru"))
-    session.submit(P1, DecisionResponse(("ally",)))
-
-    session.submit(P1, DecisionResponse(("Straighten it",)))
-
-    assert not session.game.table.cards_by_id["ally"].bowed
-
-
-def test_higaru_straightens_a_ring_without_offering_it_a_bonus():
-    session = _higaru_game(rings=(Element.AIR,))
-    ring = session.game.table.cards_by_id["ring0"]
-    ring.bow()
-    session.act(P1, ActivateAbility("higaru"))
-
-    session.submit(P1, DecisionResponse(("ring0",)))
-
-    assert session.game.pending is None
-    assert not ring.bowed
-
-
-def test_higaru_with_no_ring_straightens_his_target_without_asking():
-    session = _higaru_game(ally_bowed=True)
-    session.act(P1, ActivateAbility("higaru"))
-
-    session.submit(P1, DecisionResponse(("ally",)))
-
-    assert session.game.pending is None
-    assert not session.game.table.cards_by_id["ally"].bowed
 
 
 # --- Kokujin Sato (Experienced) ---

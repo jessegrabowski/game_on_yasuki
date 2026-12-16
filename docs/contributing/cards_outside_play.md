@@ -147,7 +147,7 @@ the hand and the battlefield. The Interrupt step pays the card's Gold Cost from 
 has none of, and the Interrupt's own `cost` from play, so one registration is both casts.
 
 A Ring's text was rewritten between arcs under one id, so every registration names its ruleset and
-the card sits in the first printing among that ruleset's arcs: the Onyx Edition text in
+the card sits in the module of the printing that ruleset reads: the Onyx Edition text in
 `onyx_edition.py` under `ruleset.ONYX.name`, and the Shattered Empire text in
 `shattered_empire.py` under `ruleset.SHATTERED_EMPIRE.name`. How a Ring enters play is the
 card's own clause. The Onyx {card}`Ring of the Void` prints an action, which is `register_entry`
@@ -220,7 +220,7 @@ gives its player's Personalities at its battlefield +1F through a stat grant.
 {card}`Beset from All Sides` is played from hand and looks at cards that stay in the deck. The
 handler opens the look and asks the first question about it in one list:
 
-```{literalinclude} ../../src/yasuki_core/engine/rules/cards/a_line_in_the_sand.py
+```{literalinclude} ../../src/yasuki_core/engine/rules/cards/shattered_empire.py
 :pyobject: _beset_from_all_sides_effects
 :language: python
 ```
@@ -228,7 +228,7 @@ handler opens the look and asks the first question about it in one list:
 The resolver reads what is still in view and asks the next question, naming the rulebook's ending
 so the card writes no resolver for it:
 
-```{literalinclude} ../../src/yasuki_core/engine/rules/cards/a_line_in_the_sand.py
+```{literalinclude} ../../src/yasuki_core/engine/rules/cards/shattered_empire.py
 :pyobject: _resolve_beset_from_all_sides
 :language: python
 ```

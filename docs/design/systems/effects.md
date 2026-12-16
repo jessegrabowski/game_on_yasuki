@@ -93,7 +93,7 @@ Beiru` recruits a Fortification out of the discard pile and then walls the Provi
 The recruit asks where the Fortification goes, and its entry resolves, before the counter is
 placed:
 
-```{literalinclude} ../../../src/yasuki_core/engine/rules/cards/a_line_in_the_sand.py
+```{literalinclude} ../../../src/yasuki_core/engine/rules/cards/shattered_empire.py
 :pyobject: _agasha_beiru_effects
 :language: python
 ```

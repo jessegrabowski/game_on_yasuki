@@ -1,10 +1,54 @@
-from collections.abc import Callable, Iterator, Mapping
-from typing import Any, overload
+from collections.abc import Callable, Iterator
+from typing import Any, NamedTuple, Protocol, overload
 
 # Every per-card registry built here, in creation order. What validation reads instead of a
 # hand-kept list: a registry that exists is a registry that is checked, so a new one cannot escape
 # by nobody remembering to add it.
 CARD_REGISTRIES: list["FlagRegistry | HandlerRegistry[Any]"] = []
+
+# What a registration says of the rulesets it is read under: one name, several, or None for every
+# ruleset.
+type RulesetNames = str | tuple[str, ...] | None
+
+
+def reads(named: RulesetNames, *, ruleset_name: str) -> bool:
+    """Whether a ruleset reads a registration naming ``named``.
+
+    Parameters
+    ----------
+    named : str, tuple of str, or None
+        The ruleset names a registration carries. None is read under every ruleset.
+    ruleset_name : str
+        The name of the ruleset asked about.
+    """
+    return (
+        named is None or named == ruleset_name or (type(named) is tuple and ruleset_name in named)
+    )
+
+
+def named_rulesets(named: str | tuple[str, ...]) -> tuple[str, ...]:
+    """The ruleset names a registration carries, as a tuple however it spelled them."""
+    return (named,) if isinstance(named, str) else named
+
+
+def read_together(one: RulesetNames, other: RulesetNames) -> bool:
+    """Whether some ruleset reads both a registration naming ``one`` and a registration naming
+    ``other``."""
+    if one is None or other is None:
+        return True
+    return not set(named_rulesets(one)).isdisjoint(named_rulesets(other))
+
+
+class RegisterFlag(Protocol):
+    def __call__(self, printed_id: str, *, ruleset: RulesetNames = None) -> None: ...
+
+
+class RegisterHandler[T](Protocol):
+    def __call__(self, printed_id: str, handler: T, *, ruleset: RulesetNames = None) -> None: ...
+
+
+class DecorateHandler[T](Protocol):
+    def __call__(self, printed_id: str, *, ruleset: RulesetNames = None) -> Callable[[T], T]: ...
 
 
 class FlagRegistry:
@@ -22,30 +66,43 @@ class FlagRegistry:
     def __init__(self, label: str, complaint: str) -> None:
         self.label = label
         self.complaint = complaint
-        self._ids: set[str] = set()
+        self._ids: dict[str, tuple[RulesetNames, ...]] = {}
         CARD_REGISTRIES.append(self)
 
-    def make_register(self) -> Callable[[str], None]:
+    def make_register(self) -> RegisterFlag:
         """The function that records a card in this registry, to bind to a ``register_`` name.
 
         ``register_may_not_lobby("moto_chen")`` and ``favor_payer("moto_chen")`` are the same
         expression to the eye, but the second needs a function under it and does nothing without
         one. The prefix is what tells a reader which is which.
+
+        The function takes the printed id and a keyword ``ruleset``, the names of the rulesets the
+        card is recorded under, None for every ruleset. Raise ValueError on a second registration
+        some ruleset would read alongside the first.
         """
 
-        def register(printed_id: str) -> None:
-            if printed_id in self._ids:
+        def register(printed_id: str, *, ruleset: RulesetNames = None) -> None:
+            held = self._ids.get(printed_id, ())
+            if any(read_together(ruleset, each) for each in held):
                 raise ValueError(f"{printed_id} {self.complaint}")
-            self._ids.add(printed_id)
+            self._ids[printed_id] = (*held, ruleset)
 
         return register
 
-    def discard(self, printed_id: str) -> None:
-        """Forget ``printed_id``, or do nothing when it was never recorded."""
-        self._ids.discard(printed_id)
+    def holds(self, printed_id: str, *, ruleset_name: str) -> bool:
+        """Whether ``printed_id`` is recorded under the ruleset called ``ruleset_name``."""
+        held = self._ids.get(printed_id)
+        return held is not None and any(reads(each, ruleset_name=ruleset_name) for each in held)
 
-    def __contains__(self, printed_id: object) -> bool:
-        return printed_id in self._ids
+    def registrations(self) -> Iterator[tuple[str, RulesetNames]]:
+        """Each printed id with the ruleset names one of its registrations carries."""
+        for printed_id, held in self._ids.items():
+            for each in held:
+                yield printed_id, each
+
+    def discard(self, printed_id: str) -> None:
+        """Forget ``printed_id`` under every ruleset, or do nothing when it was never recorded."""
+        self._ids.pop(printed_id, None)
 
     def __iter__(self) -> Iterator[str]:
         return iter(self._ids)
@@ -54,8 +111,13 @@ class FlagRegistry:
         return len(self._ids)
 
 
-class HandlerRegistry[T](Mapping[str, T]):
-    """The per-card handlers a rule consults, keyed by printed id.
+class _Held[T](NamedTuple):
+    handler: T
+    ruleset: RulesetNames
+
+
+class HandlerRegistry[T]:
+    """The per-card handlers a rule consults, keyed by printed id and read under one ruleset.
 
     Parameters
     ----------
@@ -69,62 +131,94 @@ class HandlerRegistry[T](Mapping[str, T]):
     def __init__(self, label: str, complaint: str) -> None:
         self.label = label
         self.complaint = complaint
-        self._handlers: dict[str, T] = {}
+        self._handlers: dict[str, tuple[_Held[T], ...]] = {}
         CARD_REGISTRIES.append(self)
 
-    def make_decorator(self) -> Callable[[str], Callable[[T], T]]:
+    def _record(self, printed_id: str, handler: T, ruleset: RulesetNames) -> None:
+        held = self._handlers.get(printed_id, ())
+        if any(read_together(ruleset, each.ruleset) for each in held):
+            raise ValueError(f"{printed_id} {self.complaint}")
+        self._handlers[printed_id] = (*held, _Held(handler, ruleset))
+
+    def make_decorator(self) -> DecorateHandler[T]:
         """The decorator that records a card's handler here, to bind to a bare-noun name.
 
-        A card module then reads ``@gold_handler("jade_works")``. Raise ValueError on a second
-        handler for one id: assignment would let it shadow the first with no trace, and by the time
-        anything reads the registry only the survivor is there.
+        A card module then reads ``@gold_handler("jade_works")``, with a keyword ``ruleset`` naming
+        the rulesets the handler is read under, None for every ruleset. Raise ValueError on a second
+        handler some ruleset would read alongside the first: assignment would let it shadow the
+        first with no trace, and by the time anything reads the registry only the survivor is there.
         """
 
-        def decorate(printed_id: str) -> Callable[[T], T]:
+        def decorate(printed_id: str, *, ruleset: RulesetNames = None) -> Callable[[T], T]:
             def register(handler: T) -> T:
-                if printed_id in self._handlers:
-                    raise ValueError(f"{printed_id} {self.complaint}")
-                self._handlers[printed_id] = handler
+                self._record(printed_id, handler, ruleset)
                 return handler
 
             return register
 
         return decorate
 
-    def make_register(self) -> Callable[[str, T], None]:
+    def make_register(self) -> RegisterHandler[T]:
         """The function that records a card's handler here, to bind to a ``register_`` name.
 
-        Use this where the handler is a value, not a function to decorate. Raises ValueError on
-        a second handler for one id, same as :meth:`make_decorator`.
+        Use this where the handler is a value, not a function to decorate. Takes the same keyword
+        ``ruleset`` and raises ValueError on the same collision as :meth:`make_decorator`.
         """
 
-        def register(printed_id: str, handler: T) -> None:
-            if printed_id in self._handlers:
-                raise ValueError(f"{printed_id} {self.complaint}")
-            self._handlers[printed_id] = handler
+        def register(printed_id: str, handler: T, *, ruleset: RulesetNames = None) -> None:
+            self._record(printed_id, handler, ruleset)
 
         return register
 
     def pop(self, printed_id: str, default: T | None = None) -> T | None:
-        """Forget ``printed_id`` and return its handler, or ``default`` when it has none."""
-        return self._handlers.pop(printed_id, default)
+        """Forget ``printed_id`` under every ruleset and return the handler it registered first, or
+        ``default`` when it has none."""
+        held = self._handlers.pop(printed_id, None)
+        return default if held is None else held[0].handler
 
-    def __getitem__(self, printed_id: str) -> T:
-        return self._handlers[printed_id]
-
-    # Delegated rather than inherited from Mapping, whose versions answer a miss by raising and
-    # catching KeyError. Most lookups miss, since few cards register in any one registry, and the
-    # engine makes them on every stat read.
+    # Most lookups miss, since few cards register in any one registry, and the engine makes them
+    # on every stat read. A miss costs one dict lookup.
     @overload
-    def get(self, printed_id: str, /) -> T | None: ...
+    def get(self, printed_id: str, /, *, ruleset_name: str) -> T | None: ...
     @overload
-    def get[D](self, printed_id: str, default: T | D, /) -> T | D: ...
-    def get(self, printed_id: str, default: object = None, /) -> object:
-        """``printed_id``'s handler, or ``default`` when it has none."""
-        return self._handlers.get(printed_id, default)
+    def get[D](self, printed_id: str, default: T | D, /, *, ruleset_name: str) -> T | D: ...
+    def get(self, printed_id: str, default: object = None, /, *, ruleset_name: str) -> object:
+        """``printed_id``'s handler under the ruleset called ``ruleset_name``, or ``default`` when
+        it has none there."""
+        held = self._handlers.get(printed_id)
+        if held is None:
+            return default
+        for each in held:
+            if reads(each.ruleset, ruleset_name=ruleset_name):
+                return each.handler
+        return default
 
-    def __contains__(self, printed_id: object) -> bool:
-        return printed_id in self._handlers
+    def read(self, printed_id: str, *, ruleset_name: str) -> T:
+        """``printed_id``'s handler under the ruleset called ``ruleset_name``, for a caller that
+        already knows it has one there. Raise KeyError when it has none."""
+        for each in self._handlers[printed_id]:
+            if reads(each.ruleset, ruleset_name=ruleset_name):
+                return each.handler
+        raise KeyError(printed_id)
+
+    def holds(self, printed_id: str, *, ruleset_name: str) -> bool:
+        """Whether ``printed_id`` has a handler under the ruleset called ``ruleset_name``."""
+        held = self._handlers.get(printed_id)
+        return held is not None and any(
+            reads(each.ruleset, ruleset_name=ruleset_name) for each in held
+        )
+
+    def registrations(self) -> Iterator[tuple[str, RulesetNames]]:
+        """Each printed id with the ruleset names one of its registrations carries."""
+        for printed_id, held in self._handlers.items():
+            for each in held:
+                yield printed_id, each.ruleset
+
+    def handlers(self) -> Iterator[T]:
+        """Every handler recorded, whatever ruleset reads it."""
+        for held in self._handlers.values():
+            for each in held:
+                yield each.handler
 
     def __iter__(self) -> Iterator[str]:
         return iter(self._handlers)

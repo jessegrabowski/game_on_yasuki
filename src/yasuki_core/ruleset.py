@@ -2,6 +2,7 @@ from dataclasses import dataclass, field, replace
 from enum import Enum
 from typing import Protocol
 
+from yasuki_core.engine.registrar import RulesetNames, reads
 from yasuki_core.engine.rules.duel.focusing import TWENTY_FESTIVALS_FOCUSING, FocusProcedure
 from yasuki_core.engine.rules.vocabulary.modifiers import Stat
 from yasuki_core.engine.rules.vocabulary.segments import BattleSegment, Segment
@@ -223,25 +224,34 @@ SHATTERED_EMPIRE = replace(
     ONYX, name="shattered_empire", card_format=Format.SHATTERED_EMPIRE, arcs=("Shattered Empire",)
 )
 
+# Three Dynasties follows Shattered Empire. Nothing here models a rule the two differ on yet, so it
+# starts as a copy that reads its own printings.
+THREE_DYNASTIES = replace(
+    SHATTERED_EMPIRE,
+    name="three_dynasties",
+    card_format=Format.THREE_DYNASTIES,
+    arcs=("Three Dynasties",),
+)
+
 
 class Scoped(Protocol):
-    """A registration that may name the one ruleset it is in force under."""
+    """A registration that may name the rulesets it is in force under."""
 
     @property
-    def ruleset(self) -> str | None: ...
+    def ruleset(self) -> RulesetNames: ...
 
 
 def in_force(registered: Scoped, *, ruleset_name: str) -> bool:
-    """Whether ``registered`` is read under one ruleset: every arc reads one naming none.
+    """Whether ``registered`` is read under one ruleset.
 
     Parameters
     ----------
     registered : :class:`~yasuki_core.ruleset.Scoped`
-        An ability, Interrupt or trigger registration carrying a ``ruleset`` name or None.
+        An ability, Interrupt or trigger registration carrying its ``ruleset`` names or None.
     ruleset_name : str
         The name of the ruleset asked about.
     """
-    return registered.ruleset is None or registered.ruleset == ruleset_name
+    return reads(registered.ruleset, ruleset_name=ruleset_name)
 
 
 # The pre-Gold rulebook, which granted four uses of the Favor rather than two and asked nothing
@@ -268,4 +278,6 @@ def named(name: str) -> Ruleset:
     return _BY_NAME[name]
 
 
-_BY_NAME = {each.name: each for each in (ONYX, SHATTERED_EMPIRE, IMPERIAL)}
+RULESETS = (ONYX, SHATTERED_EMPIRE, THREE_DYNASTIES, IMPERIAL)
+
+_BY_NAME = {each.name: each for each in RULESETS}

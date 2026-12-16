@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.rulebook.favor_payment import DISCARD_THE_FAVOR, favor_payer
 from yasuki_core.engine.rules.abilities.costs import no_cost
@@ -47,13 +48,13 @@ from yasuki_core.game_pieces.counters import WEALTH
 # --- Act With Authority ---
 
 # "Open: Put this Edict into play." Its granted Favor ability has no handler yet.
-register_entry("act_with_authority", clears=keywords.EDICT)
+register_entry("act_with_authority", clears=keywords.EDICT, ruleset=ruleset.SHATTERED_EMPIRE.name)
 
 
 # --- Asceticism ---
 
 # "Open: Put this Edict into play." Its Equip surcharge has no handler yet.
-register_entry("asceticism", clears=keywords.EDICT)
+register_entry("asceticism", clears=keywords.EDICT, ruleset=ruleset.SHATTERED_EMPIRE.name)
 
 
 # --- Caravansary ---
@@ -88,6 +89,7 @@ register_ability(
         targets=_caravansary_targets,
         effects=_caravansary_effects,
         hits_every_target=True,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -101,7 +103,7 @@ def _hida_gojiro_tetsubo_master_experienced_has_a_tetsubo(game: GameState, gojir
     return any(has_keyword(game, card, keywords.TETSUBO) for card in attachments_of(game, gojiro))
 
 
-@stat_grant("hida_gojiro_tetsubo_master_experienced")
+@stat_grant("hida_gojiro_tetsubo_master_experienced", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _hida_gojiro_tetsubo_master_experienced_stat_grant(
     game: GameState, gojiro: L5RCard, card: L5RCard, stat: Stat
 ) -> tuple[int, ...]:
@@ -112,7 +114,7 @@ def _hida_gojiro_tetsubo_master_experienced_stat_grant(
     return (GOJIRO_TETSUBO_FORCE if has_one else 0,)
 
 
-@challenge_cost("hida_gojiro_tetsubo_master_experienced")
+@challenge_cost("hida_gojiro_tetsubo_master_experienced", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _hida_gojiro_tetsubo_master_experienced_challenge_cost(
     game: GameState, gojiro: L5RCard, challenger: L5RCard, challenged: L5RCard
 ) -> list[Effect]:
@@ -154,6 +156,7 @@ register_ability(
         targets=_hida_gojiro_tetsubo_master_experienced_targets,
         targeting_message="one of Gojiro's Heavy Weapons",
         effects=_hida_gojiro_tetsubo_master_experienced_effects,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -244,6 +247,7 @@ register_ability(
         targeting_message="an enemy Personality",
         effects=_honor_your_oaths_effects,
         located_at=(CardLocation.HAND,),
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -253,7 +257,7 @@ register_ability(
 FASHIONS_HONOR = 1
 
 
-@attach_restriction("latest_fashions")
+@attach_restriction("latest_fashions", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _latest_fashions_attach_restriction(
     game: GameState, personality: L5RCard, card: L5RCard
 ) -> bool:
@@ -288,6 +292,7 @@ register_ability(
         targets=_latest_fashions_targets,
         effects=_latest_fashions_effects,
         hits_every_target=True,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -295,7 +300,7 @@ register_ability(
 # --- Manjodh ---
 
 
-@favor_payer("manjodh")
+@favor_payer("manjodh", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _manjodh_favor_payer(game: GameState, card: L5RCard) -> list[Effect] | None:
     """ "Political Interrupt, :bow:: If you have no Wind, pay the action's :favor: cost."
 
@@ -313,14 +318,17 @@ def _manjodh_favor_payer(game: GameState, card: L5RCard) -> list[Effect] | None:
 
 # "Political Open: Put this Edict into play." Its Favor-discard reaction has no handler yet.
 register_entry(
-    "rumormongering", clears=keywords.EDICT, ability_keywords=frozenset({keywords.POLITICAL})
+    "rumormongering",
+    clears=keywords.EDICT,
+    ability_keywords=frozenset({keywords.POLITICAL}),
+    ruleset=ruleset.SHATTERED_EMPIRE.name,
 )
 
 
 # --- Shrine to Inari ---
 
 
-@tireless_grant("shrine_to_inari")
+@tireless_grant("shrine_to_inari", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _shrine_to_inari_tireless_grant(
     game: GameState, source: L5RCard, card: L5RCard, ability: Ability | Interrupt
 ) -> bool:

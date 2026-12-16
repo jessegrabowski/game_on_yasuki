@@ -1,8 +1,9 @@
 import ast
 import datetime
+from dataclasses import dataclass
 import difflib
 from collections import Counter
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Iterator, Mapping, Sequence
 import re
 import sys
 from pathlib import Path
@@ -16,7 +17,7 @@ from yasuki_core.engine.rules import (
     state_based_actions,
     triggers,
 )
-from yasuki_core.engine.registrar import CARD_REGISTRIES
+from yasuki_core.engine.registrar import CARD_REGISTRIES, RulesetNames, named_rulesets
 
 # The ability hints are keyed by printed id like every other per-card registry, so they are
 # validated here even though a policy is not a rule. Imported for the registration it performs
@@ -34,15 +35,14 @@ from yasuki_core.install.card_index import (
     iter_set_entries,
     read_index,
 )
-from yasuki_core.install.card_state import NEWEST_PRINTING, Printing, PrintingRule, select_printing
+from yasuki_core.install.card_state import (
+    Printing,
+    select_printing,
+)
 from yasuki_core.install.format_metadata import FORMAT_METADATA, arc_closes
 from yasuki_core.game_pieces.text_split import Ability as TextBoxAbility, split_text_box
 
 DEFAULT_SET_INFO_PATH = DATABASE_DIR / "set_info.yaml"
-
-# A registration naming no ruleset is judged against this one's printings. No game is in reach of
-# the audit, so it names the ruleset itself.
-UNSCOPED_READS_AS = ruleset.SHATTERED_EMPIRE
 
 
 def registered_card_ids() -> dict[str, frozenset[str]]:
@@ -61,7 +61,6 @@ def registered_card_ids() -> dict[str, frozenset[str]]:
     return {
         **derived,
         "abilities": frozenset(registry._ABILITIES),
-        "invest abilities": frozenset(registry._INVEST),
         "interrupts": frozenset(registry._INTERRUPTS),
         "condition watches": frozenset(triggers._WATCHES),
         "triggers": frozenset(
@@ -124,13 +123,15 @@ def duplicate_registrations(
 def _read_together_counts(hooks: Sequence[triggers.Registration]) -> dict[str, int]:
     """Each trigger name some ruleset would read more than once, with how many times: the same
     function registered twice under one ruleset, or once for every arc and again under one."""
-    by_name: dict[str, list[str | None]] = {}
+    by_name: dict[str, list[RulesetNames]] = {}
     for held in hooks:
         by_name.setdefault(held.trigger.__qualname__, []).append(held.ruleset)
     counts = {}
     for name, rulesets in sorted(by_name.items()):
         unscoped = rulesets.count(None)
-        per_ruleset = Counter(each for each in rulesets if each is not None)
+        per_ruleset = Counter(
+            name for each in rulesets if each is not None for name in named_rulesets(each)
+        )
         widest = unscoped + max(per_ruleset.values(), default=0)
         if widest > 1:
             counts[name] = widest
@@ -205,18 +206,6 @@ def unregistered_card_ids(registries: dict[str, frozenset[str]] | None = None) -
     return problems
 
 
-# The designator vocabulary the arc prints, as it reads on a card. Invest is deliberately absent: it
-# is a recruit-time purchase registered in its own registry, not an activated ability.
-_DESIGNATORS = (
-    "Open",
-    "Battle",
-    "Dynasty",
-    "Limited",
-    "Reaction",
-    "Interrupt",
-    "Response",
-    "Engage",
-)
 # A printed designator whose registration goes by another name: the older arcs print Reaction for
 # the action the ShE datasheet calls a Response, and the engine registers both as RESPONSE.
 _AS_REGISTERED = {"Reaction": "Response"}
@@ -229,210 +218,6 @@ def _registered_designators(ability: TextBoxAbility) -> frozenset[str]:
     if "Open" in words and _ON_YOUR_TURN.match(ability.text):
         return (words - {"Open"}) | {"Limited"}
     return words
-
-
-_QUALIFIERS = (
-    r"(?:Absent|Kiho|Maho|Iaijutsu|Ninja|Economic|Repeatable|Tireless|Political"
-    r"|Air|Earth|Fire|Water|Void)"
-)
-# An ability heads a segment: the start of the text, the far side of a line break, or the sentence
-# after the previous ability, and its designator phrase runs to the first colon.
-_ABILITY_HEAD = re.compile(
-    rf"(?:^|>|(?<=\.)\s|(?<=\.))\s*(?:{_QUALIFIERS}\s+)*"
-    rf"(?:{'|'.join(_DESIGNATORS)})\b[^.:<]{{0,20}}:"
-)
-_MARKUP = re.compile(r"<[^>]+>")
-REPEATABLE = "Repeatable"
-
-
-def printed_ability_count(text: str) -> int:
-    """How many activated abilities ``text`` spells out.
-
-    Counts the designator phrases that head a segment, so "Battle: ... . Reaction: ..." is two and a
-    colon inside an ability's own prose is none. A designator printed as an icon rather than spelled
-    out is not counted, so the result is a floor.
-    """
-    return len(_ABILITY_HEAD.findall(_MARKUP.sub("", text)))
-
-
-def printed_ability_counts(cards_dir: Path = DEFAULT_CARDS_PATH) -> dict[str, int]:
-    """Every card id with the number of activated abilities its printed text spells out.
-
-    A card printed in several sets is counted at its most explicit printing, since a designator
-    spelled out on one printing and drawn as an icon on another is the same ability either way.
-
-    Parameters
-    ----------
-    cards_dir : path, optional
-        Directory of per-set YAML files. Default is the packaged ``sets`` directory.
-
-    Returns
-    -------
-    dict mapping str to int
-        Card id to the number of abilities its text spells out.
-    """
-    counts: dict[str, int] = {}
-    for entry in iter_set_entries(cards_dir):
-        count = printed_ability_count(entry.text)
-        if count > counts.get(entry.card_id, 0):
-            counts[entry.card_id] = count
-    return counts
-
-
-def short_ability_registrations(cards_dir: Path = DEFAULT_CARDS_PATH) -> list[str]:
-    """
-    One human-readable line per card registering fewer activated abilities than its text prints.
-
-    A card implemented in half behaves correctly in the half it has, so nothing else reports it.
-    Shortfalls only: :func:`~.printed_ability_count` reads a floor, so a card registering more
-    than it appears to print is not reported as a defect. A Recruit timing counts as one ability,
-    since it implements a printed "Political Open: Recruit it" of its own.
-
-    Parameters
-    ----------
-    cards_dir : path, optional
-        Directory of per-set YAML files. Default is the packaged ``sets`` directory.
-
-    Returns
-    -------
-    list of str
-        Sorted problem descriptions, empty when every card registers what it prints.
-    """
-    printed = printed_ability_counts(cards_dir)
-    problems = []
-    abilities = registry.ability_registrations(ruleset_name=UNSCOPED_READS_AS.name)
-    registering = set(abilities) | set(registry._INTERRUPTS)
-    for card_id in sorted(registering):
-        shows = printed.get(card_id, 0)
-        registered = len(abilities.get(card_id, ())) + (card_id in registry._INTERRUPTS)
-        if shows > registered:
-            problems.append(
-                f"abilities: {card_id} registers {registered} of the {shows} "
-                f"activated abilities its text prints"
-            )
-    return problems
-
-
-def printed_abilities(
-    cards_dir: Path = DEFAULT_CARDS_PATH, set_info_path: Path = DEFAULT_SET_INFO_PATH
-) -> dict[str, set[tuple[frozenset[str], frozenset[str], frozenset[str]]]]:
-    """Every card id with the ``(designators, keywords, modifiers)`` triples its printed abilities
-    carry.
-
-    Read across every printing released before the arc of ``UNSCOPED_READS_AS`` closed, since a
-    keyword one printing spells out another may draw as an icon, while a later arc's reprint may
-    reword the ability in a way that ruleset never prints. A card first printed after that is read
-    across all its printings. The triples are a set so a printing that repeats the wording adds
-    nothing.
-
-    Parameters
-    ----------
-    cards_dir : path, optional
-        Directory of per-set YAML files. Default is the packaged ``sets`` directory.
-    set_info_path : path, optional
-        The arc-grouped set metadata carrying each set's release date. Default is the packaged
-        ``set_info.yaml``.
-
-    Returns
-    -------
-    dict mapping str to set of tuple
-        Card id to its ``(designators, keywords, modifiers)`` triples, each a frozenset of str.
-    """
-    released, opened = _release_calendar(set_info_path)
-    _, closed = _cardinal_rule_2(UNSCOPED_READS_AS.arcs, arc_closes(opened))
-    printings: dict[str, list[SetEntry]] = {}
-    for entry in iter_set_entries(cards_dir):
-        printings.setdefault(entry.card_id, []).append(entry)
-    read = [
-        entry for held in printings.values() for entry in _released_before(held, closed, released)
-    ]
-    printed: dict[str, set[tuple[frozenset[str], frozenset[str], frozenset[str]]]] = {}
-    for entry in read:
-        for ability in split_text_box(entry.text).abilities:
-            printed.setdefault(entry.card_id, set()).add(
-                (
-                    _registered_designators(ability),
-                    frozenset(ability.keywords),
-                    frozenset(ability.modifiers),
-                )
-            )
-    return printed
-
-
-def _printed_designators(ability: Ability) -> frozenset[str]:
-    return frozenset(timing.name.capitalize() for timing in ability.timings)
-
-
-def _spelled(keywords: frozenset[str]) -> str:
-    return " ".join(sorted(keywords)) or "none"
-
-
-def mislabeled_abilities(
-    cards_dir: Path = DEFAULT_CARDS_PATH,
-    abilities: Mapping[str, Sequence[Ability]] | None = None,
-) -> list[str]:
-    """
-    One human-readable line per registered ability whose ``keywords`` or ``repeatable`` disagree
-    with the card's text.
-
-    A registration is matched to the printed abilities whose designators cover its timings, so one
-    registering the Open half of a printed Battle/Open is still judged, and its keywords must equal
-    one of theirs. An ability the text does not print under those designators, such as a granted or
-    rulebook one, is left alone: only what is printed can contradict a registration.
-
-    Parameters
-    ----------
-    cards_dir : path, optional
-        Directory of per-set YAML files. Default is the packaged ``sets`` directory.
-    abilities : mapping of str to sequence of :class:`~yasuki_core.engine.rules.abilities.model.Ability`, optional
-        Card id to its registered abilities. Defaults to the ones in force under
-        ``UNSCOPED_READS_AS``.
-
-    Returns
-    -------
-    list of str
-        Sorted problem descriptions, empty when every registration reads as its card prints.
-    """
-    if abilities is None:
-        abilities = registry.ability_registrations(ruleset_name=UNSCOPED_READS_AS.name)
-    printed = printed_abilities(cards_dir)
-    problems = []
-    for card_id in sorted(abilities):
-        for ability in abilities[card_id]:
-            designators = _printed_designators(ability)
-            matching = {
-                (kws, mods) for desig, kws, mods in printed.get(card_id, ()) if designators <= desig
-            }
-            if not matching:
-                continue
-            under = "/".join(sorted(designators))
-            if ability.keywords not in {kws for kws, _ in matching}:
-                authored = _spelled(ability.keywords)
-                printed_words = " or ".join(sorted({_spelled(kws) for kws, _ in matching}))
-                problems.append(
-                    f"abilities: {card_id} registers keywords {authored} on its {under} ability, "
-                    f"whose text prints {printed_words}"
-                )
-            in_play = CardLocation.HAND not in ability.located_at
-            prints_repeatable = any(REPEATABLE in mods for _, mods in matching)
-            if in_play and ability.repeatable != prints_repeatable:
-                verb = "registers" if ability.repeatable else "does not register"
-                problems.append(
-                    f"abilities: {card_id} {verb} its {under} ability as Repeatable, "
-                    f"and its text {'prints' if prints_repeatable else 'does not print'} it"
-                )
-    return problems
-
-
-def _arcs_of(ruleset_name: str | None) -> tuple[str, ...]:
-    """The arcs the named ruleset governs, or those of ``UNSCOPED_READS_AS`` for a registration
-    naming none. Empty when no ruleset carries the name."""
-    if ruleset_name is None:
-        return UNSCOPED_READS_AS.arcs
-    try:
-        return ruleset.named(ruleset_name).arcs
-    except KeyError:
-        return ()
 
 
 def _release_calendar(
@@ -450,86 +235,98 @@ def _release_calendar(
     return released, opened
 
 
-def _cardinal_rule_2(
-    arcs: tuple[str, ...], closes: Mapping[str, datetime.date | None]
-) -> tuple[PrintingRule, datetime.date | None]:
-    """The printing rule and closing day of the newest of ``arcs``, given ``closes`` in the order
-    the arcs opened. With no arc a format names, the newest printing prevails and nothing has
-    closed."""
-    governed = [arc for arc in closes if arc in arcs]
-    if not governed:
-        return NEWEST_PRINTING, None
-    newest = governed[-1]
-    [rule] = {meta.printing_rule for meta in FORMAT_METADATA.values() if meta.arc == newest}
-    return rule, closes[newest]
-
-
-def _released_before(
-    entries: Sequence[SetEntry],
-    closed: datetime.date | None,
-    released: Mapping[str, datetime.date | None],
-) -> list[SetEntry]:
-    """The printings among ``entries`` released before ``closed``, or all of them when none was.
-    An undated printing counts as released before any day."""
-    earlier = [
-        entry
-        for entry in entries
-        if closed is None or (released.get(entry.set_name) or datetime.date.min) < closed
-    ]
-    return earlier or list(entries)
-
-
-def modeled_printings(
-    cards_dir: Path = DEFAULT_CARDS_PATH, set_info_path: Path = DEFAULT_SET_INFO_PATH
-) -> Callable[[str, str | None], SetEntry | None]:
-    """A lookup from a card id and a ruleset name to the printing a registration under that
-    ruleset models: the one Cardinal Rule 2 selects for the newest arc the ruleset governs, among
-    the card's printings with text. A card first printed after that arc closed falls back to its
-    newest printing anywhere, which is the text the database gives the card.
+@dataclass(frozen=True)
+class CardPrintings:
+    """Every printing of every card, with the release calendar that orders them.
 
     Parameters
     ----------
-    cards_dir : path, optional
-        Directory of per-set YAML files. Default is the packaged ``sets`` directory.
-    set_info_path : path, optional
-        The arc-grouped set metadata carrying each set's release date. Default is the packaged
-        ``set_info.yaml``.
-
-    Returns
-    -------
-    callable
-        Maps ``(card_id, ruleset_name)`` to the modeled :class:`~.SetEntry`, or None for an id no
-        set prints with text.
+    entries : mapping of str to tuple of :class:`~yasuki_core.install.card_index.SetEntry`
+        Card id to its printings, in the order the set files list them.
+    released : mapping of str to date or None
+        Set name to its release date, None for a set with no date.
+    closes : mapping of str to date or None
+        Arc name to the day it closed, None for one still open.
     """
-    released, opened = _release_calendar(set_info_path)
-    closes = arc_closes(opened)
-    printings: dict[str, list[Printing[SetEntry]]] = {}
-    for entry in iter_set_entries(cards_dir):
-        if entry.text.strip():
-            printings.setdefault(entry.card_id, []).append(
-                Printing(
-                    released=released.get(entry.set_name),
-                    publisher=entry.publisher,
-                    legal_in=frozenset(entry.legality),
-                    text=entry.text,
-                    stats={},
-                    source=entry,
-                )
-            )
 
-    def lookup(card_id: str, ruleset_name: str | None) -> SetEntry | None:
-        held = printings.get(card_id, ())
-        rule, closed = _cardinal_rule_2(_arcs_of(ruleset_name), closes)
-        selected = select_printing(printings=held, rule=rule, closes=closed) or select_printing(
-            printings=held, rule=NEWEST_PRINTING, closes=None
+    entries: Mapping[str, tuple[SetEntry, ...]]
+    released: Mapping[str, datetime.date | None]
+    closes: Mapping[str, datetime.date | None]
+
+    @classmethod
+    def load(cls, cards_dir: Path, set_info_path: Path) -> "CardPrintings":
+        """Read the printings from disk.
+
+        Parameters
+        ----------
+        cards_dir : path
+            Directory of per-set YAML files.
+        set_info_path : path
+            The arc-grouped set metadata carrying each set's release date.
+        """
+        released, opened = _release_calendar(set_info_path)
+        entries: dict[str, list[SetEntry]] = {}
+        for entry in iter_set_entries(cards_dir):
+            entries.setdefault(entry.card_id, []).append(entry)
+        return cls(
+            entries={card_id: tuple(held) for card_id, held in entries.items()},
+            released=released,
+            closes=arc_closes(opened),
         )
-        return selected and selected.source
 
-    return lookup
+    def read_under(self, card_id: str, ruleset_name: str) -> SetEntry | None:
+        """The printing a ruleset reads ``card_id`` from: the one Cardinal Rule 2 selects for the
+        ruleset's ``card_format``, or None when no printing of the card is legal in that format.
+
+        A back face prints no legality of its own, so it is read from the set its front face is.
+        """
+        held = _first_per_set(self.entries.get(card_id, ()))
+        if not held:
+            return None
+        fronts = _first_per_set(self.entries.get(card_id.removesuffix("__back"), ())) or held
+        card_format = ruleset.named(ruleset_name).card_format
+        meta = FORMAT_METADATA[card_format]
+        printings = [
+            Printing(
+                released=self.released.get(front.set_name),
+                publisher=front.publisher,
+                legal_in=frozenset(front.legality),
+                text=front.text,
+                stats={},
+                source=held[source],
+            )
+            for source, front in fronts.items()
+            if source in held and card_format in front.legality
+        ]
+        selected = select_printing(
+            printings=printings,
+            rule=meta.printing_rule,
+            closes=self.closes.get(meta.arc) if meta.arc else None,
+        )
+        return None if selected is None else selected.source
+
+    def modeled_by(self, card_id: str, names: RulesetNames) -> SetEntry | None:
+        """The printing a registration of ``card_id`` naming ``names`` models: the one its first
+        ruleset reads, or the card's newest printing for a registration naming none. None for an id
+        no set prints."""
+        read = None if names is None else self.read_under(card_id, named_rulesets(names)[0])
+        if read is not None:
+            return read
+        return max(reversed(self.entries.get(card_id, ())), key=self._undated_last, default=None)
+
+    def _undated_last(self, entry: SetEntry) -> tuple[datetime.date, str]:
+        return self.released.get(entry.set_name) or datetime.date.max, entry.source.stem
+
+
+def _first_per_set(entries: Sequence[SetEntry]) -> dict[Path, SetEntry]:
+    held: dict[Path, SetEntry] = {}
+    for entry in entries:
+        held.setdefault(entry.source, entry)
+    return held
 
 
 def unprinted_registrations(
-    cards_dir: Path = DEFAULT_CARDS_PATH,
+    printings: CardPrintings,
     abilities: Mapping[str, Sequence[Ability]] | None = None,
     interrupts: Mapping[str, Sequence[Interrupt[Effect]]] | None = None,
 ) -> list[str]:
@@ -544,8 +341,8 @@ def unprinted_registrations(
 
     Parameters
     ----------
-    cards_dir : path, optional
-        Directory of per-set YAML files. Default is the packaged ``sets`` directory.
+    printings : :class:`~.CardPrintings`
+        The printings the registrations are judged against.
     abilities : mapping of str to sequence of :class:`~yasuki_core.engine.rules.abilities.model.Ability`, optional
         Card id to its registered abilities. Defaults to every registration, whatever its ruleset,
         since each is judged against the printing its own ruleset models.
@@ -561,10 +358,9 @@ def unprinted_registrations(
         abilities = registry._ABILITIES
     if interrupts is None:
         interrupts = registry._INTERRUPTS
-    printing_of = modeled_printings(cards_dir)
     problems: list[str] = []
     for card_id in sorted(set(abilities) | set(interrupts)):
-        held: list[tuple[str, int, str | None, frozenset[str]]] = [
+        held: list[tuple[str, int, RulesetNames, frozenset[str]]] = [
             (
                 f"{card_id}[{a.key}]" if a.key else card_id,
                 a.printed_index,
@@ -579,8 +375,8 @@ def unprinted_registrations(
             for i in interrupts.get(card_id, ())
             if not isinstance(i.label, str)
         ]
-        for name, index, ruleset_name, timings in held:
-            printing = printing_of(card_id, ruleset_name)
+        for name, index, names, timings in held:
+            printing = printings.modeled_by(card_id, names)
             if printing is None:
                 # An id no set prints is the unregistered-id check's to report, not a wrong index.
                 continue
@@ -602,11 +398,84 @@ def unprinted_registrations(
     return sorted(problems)
 
 
+def card_registrations() -> Iterator[tuple[str, str, RulesetNames]]:
+    """Every registration a card module makes, as its registry's label, its card id and the ruleset
+    names it carries. The ability hints are left out: a hint is a policy for a bot, read whatever
+    the ruleset."""
+    for built in CARD_REGISTRIES:
+        if built is not hints.ABILITY_HINTS:
+            for card_id, names in built.registrations():
+                yield built.label, card_id, names
+    for card_id, abilities in registry._ABILITIES.items():
+        yield from (("abilities", card_id, held.ruleset) for held in abilities)
+    for card_id, interrupts in registry._INTERRUPTS.items():
+        yield from (("interrupts", card_id, held.ruleset) for held in interrupts)
+    for card_id, watches in triggers._WATCHES.items():
+        yield from (("condition watches", card_id, held.ruleset) for held in watches)
+    for by_zone in triggers._TRIGGERS.values():
+        for by_card in by_zone.values():
+            for card_id, hooks in by_card.items():
+                yield from (("triggers", card_id, held.ruleset) for held in hooks)
+    for by_card in triggers._GRANTED_TRIGGERS.values():
+        for card_id, granted in by_card.items():
+            yield from (("granted triggers", card_id, held.ruleset) for held in granted)
+
+
+def misscoped_registrations(
+    printings: CardPrintings,
+    registrations: Sequence[tuple[str, str, RulesetNames]] | None = None,
+) -> list[str]:
+    """
+    One human-readable line per registry and card whose registration names the wrong rulesets.
+
+    A registration is written against one printing of its card, so it names the rulesets that read
+    that printing. It may not name none while a defined ruleset reads the card, name a ruleset no
+    printing of the card is legal under, or name several that read different printings.
+
+    Parameters
+    ----------
+    printings : :class:`~.CardPrintings`
+        The printings each ruleset reads from.
+    registrations : sequence of (str, str, str or tuple of str or None), optional
+        Each registration as its registry's label, its card id and the ruleset names it carries.
+        Defaults to :func:`card_registrations`.
+
+    Returns
+    -------
+    list of str
+        Sorted problem descriptions, empty when every registration names what reads it.
+    """
+    if registrations is None:
+        registrations = list(card_registrations())
+    problems: set[str] = set()
+    for label, card_id, names in registrations:
+        if names is None:
+            reading = [
+                each.name for each in ruleset.RULESETS if printings.read_under(card_id, each.name)
+            ]
+            if reading:
+                problems.add(
+                    f"{label}: {card_id} names no ruleset, and {'/'.join(reading)} reads it"
+                )
+            continue
+        named = named_rulesets(names)
+        read = {name: printings.read_under(card_id, name) for name in named}
+        for name, printing in read.items():
+            if printing is None:
+                problems.add(f"{label}: {card_id} names {name}, which reads no printing of it")
+        sets = {printing.set_name for printing in read.values() if printing is not None}
+        if len(sets) > 1:
+            problems.add(
+                f"{label}: {card_id} names {'/'.join(named)}, which read different printings "
+                f"({', '.join(sorted(sets))})"
+            )
+    return sorted(problems)
+
+
 # The per-card registries registration_audit validates by name. Everything built through the
 # registrar is absent on purpose -- those report themselves, which is the point of it.
 VALIDATED_REGISTRIES = {
     "_ABILITIES",
-    "_INVEST",
     "_INTERRUPTS",
     "CHI_DEATH_EXEMPT",
     "_TRIGGERS",
@@ -736,13 +605,14 @@ def main(
     trigger_registry: dict[type, dict[CardLocation, dict[str, list[triggers.Registration]]]]
     | None = None,
 ) -> int:
+    printings = CardPrintings.load(DEFAULT_CARDS_PATH, DEFAULT_SET_INFO_PATH)
     problems = (
         unregistered_card_ids(registries)
         + unregistered_back_faces(registries)
         + duplicate_registrations(trigger_registry)
         + unvalidated_registries()
-        + mislabeled_abilities()
-        + unprinted_registrations()
+        + unprinted_registrations(printings)
+        + misscoped_registrations(printings)
     )
     for problem in problems:
         print(problem, file=sys.stderr)

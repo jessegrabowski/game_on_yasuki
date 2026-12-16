@@ -2892,7 +2892,7 @@ class GainHonor(Effect):
             return amount
         loss = -amount
         for card in game.table.battlefield.cards:
-            reduce = HONOR_LOSS_REDUCTIONS.get(card.printed_id)
+            reduce = HONOR_LOSS_REDUCTIONS.get(card.printed_id, ruleset_name=game.ruleset.name)
             if reduce is not None and card.owner is self.seat:
                 loss = reduce(loss)
         return -max(0, loss)

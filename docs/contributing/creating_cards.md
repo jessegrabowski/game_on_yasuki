@@ -53,8 +53,8 @@ The other half of that bargain is one line, because the card grants a permission
 about when taking it is worth it:
 
 ```{literalinclude} ../../src/yasuki_core/engine/rules/cards/rise_of_otosan_uchi.py
-:start-at: register_may_remain_bowed("culling_grounds")
-:end-at: register_may_remain_bowed("culling_grounds")
+:start-at: register_may_remain_bowed(
+:end-before: "@on(Straightened"
 :language: python
 ```
 

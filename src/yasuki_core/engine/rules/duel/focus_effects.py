@@ -30,7 +30,7 @@ def cards_with_focus_effects(game: GameState, duel: DuelRecord) -> tuple[str, ..
         card.id
         for seat in (duel.challenger, duel.challenged)
         for card in focused_cards(game, seat)
-        if card.printed_id in FOCUS_EFFECTS
+        if FOCUS_EFFECTS.holds(card.printed_id, ruleset_name=game.ruleset.name)
     )
 
 
@@ -84,7 +84,7 @@ def resolve_focus_effect(game: GameState, card_id: str, remaining: tuple[str, ..
     card = game.table.cards_by_id.get(card_id)
     if card is None:
         return
-    handler = FOCUS_EFFECTS.get(card.printed_id)
+    handler = FOCUS_EFFECTS.get(card.printed_id, ruleset_name=game.ruleset.name)
     if handler is None:
         return
     effects = handler(game, card)

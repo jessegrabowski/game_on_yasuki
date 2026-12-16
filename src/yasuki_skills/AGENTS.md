@@ -104,8 +104,8 @@ reach user data.
 
 Start at `docs/contributing/adding_a_card.md`, which maps printed wording to the hook that models it.
 Three things there are easy to get wrong. A card's id is derived from its printed title, so a handler
-keyed on a typo registers happily and never fires. A card is implemented once, in the module for the
-set that printed it first. And a handler returns effects instead of mutating the board.
+keyed on a typo registers happily and never fires. A registration names the rulesets that read
+the printing it models, and it lives in the module for the set of that printing. And a handler returns effects instead of mutating the board.
 
 The `registration-audit`, `card-layout` and `card-index` pre-commit hooks check all of this. Run
 `pre-commit run --all` before you decide you are finished.

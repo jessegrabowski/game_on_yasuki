@@ -1,5 +1,5 @@
 from yasuki_core import ruleset
-from yasuki_core.engine.rules.cards.emperor_edition import (
+from yasuki_core.engine.rules.cards.shattered_empire import (
     SANCTIONED_DUEL_ACCEPT,
     SANCTIONED_DUEL_REFUSE,
     SANCTIONED_DUEL_RESOLVER,

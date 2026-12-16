@@ -39,7 +39,7 @@ def _shadows_game(deck: tuple[str, ...] = ("a", "b", "c", "d", "e")) -> EngineSe
     state.decks[FATE].cards = [
         register(state, fate_card(card_id, P1)) for card_id in reversed(deck)
     ]
-    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
+    return EngineSession.start(state, P1, ruleset=ruleset.IMPERIAL)
 
 
 def _fate_deck(session: EngineSession) -> list[str]:

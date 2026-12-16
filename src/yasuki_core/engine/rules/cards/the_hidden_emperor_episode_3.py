@@ -1,3 +1,4 @@
+from yasuki_core import ruleset
 from yasuki_core.engine.rules.abilities.costs import no_cost
 from yasuki_core.engine.rules.abilities.model import Ability, CardLocation
 from yasuki_core.engine.rules.abilities.registry import register_ability
@@ -50,5 +51,6 @@ register_ability(
         targeting_message="your unbowed Monk or Shugenja",
         effects=_banish_all_shadows_effects,
         located_at=(CardLocation.HAND,),
+        ruleset=ruleset.IMPERIAL.name,
     ),
 )

@@ -41,7 +41,9 @@ def effective_province_strength(game: GameState, province: ZoneKey) -> int:
         if holds != province:
             continue
         fortification = game.table.cards_by_id[card_id]
-        grant = PROVINCE_STRENGTH_GRANTS.get(fortification.printed_id)
+        grant = PROVINCE_STRENGTH_GRANTS.get(
+            fortification.printed_id, ruleset_name=game.ruleset.name
+        )
         if grant is not None:
             total += grant(game, fortification, province)
     total += sum(

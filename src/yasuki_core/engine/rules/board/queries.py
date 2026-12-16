@@ -145,7 +145,8 @@ def attack_targets(
         return []
     seat = controller_of(game.table, source)
     past_followers = past_followers or any(
-        kind in ATTACKS_PAST_FOLLOWERS.get(card.printed_id, frozenset())
+        kind
+        in ATTACKS_PAST_FOLLOWERS.get(card.printed_id, frozenset(), ruleset_name=game.ruleset.name)
         and controller_of(game.table, card) is seat
         for card in game.table.battlefield.cards
     )

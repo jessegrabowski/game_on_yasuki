@@ -444,7 +444,7 @@ def seat_cards(game: GameState, seat: PlayerId) -> Iterator[tuple[CardLocation, 
                 and (
                     granted
                     or acts_from_discard(card)
-                    or may_have_discipline(card, granted=disciplined)
+                    or may_have_discipline(game, card, granted=disciplined)
                 )
             )
 

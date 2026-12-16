@@ -63,7 +63,7 @@ def gold_reach(game: GameState, seat: PlayerId) -> GoldReach:
     fixed = game.gold[seat]
     variable: list[L5RCard] = []
     for producer in gold_producers(game, seat):
-        if reads_its_targets(producer):
+        if reads_its_targets(game, producer):
             variable.append(producer)
         else:
             fixed += maximum_gold_production(game, producer)

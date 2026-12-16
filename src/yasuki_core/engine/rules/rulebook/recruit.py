@@ -145,9 +145,10 @@ refill_face_up = REFILLS_FACE_UP.make_decorator()
 def _refilled_face_up(game: GameState, recruited: L5RCard) -> bool:
     """Whether the text of a card in play refills ``recruited``'s Province face-up."""
     return any(
-        REFILLS_FACE_UP[holder.printed_id](game, holder, recruited)
+        refills(game, holder, recruited)
         for holder in game.table.battlefield.cards
-        if holder.printed_id in REFILLS_FACE_UP
+        if (refills := REFILLS_FACE_UP.get(holder.printed_id, ruleset_name=game.ruleset.name))
+        is not None
     )
 
 
@@ -197,7 +198,7 @@ def proclaim_gain_effects(game: GameState, card: L5RCard) -> list[Effect]:
     its Personal Honor, or a yes/no question when the card offers a different amount instead,
     since "may gain N instead" is the seat's call. No keeps the Personal Honor."""
     printed = effective_personal_honor(game, card)
-    handler = PROCLAIM_GAINS.get(card.printed_id)
+    handler = PROCLAIM_GAINS.get(card.printed_id, ruleset_name=game.ruleset.name)
     if handler is None or handler(game, card) == printed:
         # The Recruit action targets the card, so a gain from Proclaiming a dishonorable Personality
         # rehonors him instead (CR, Rehonoring 0.1). His capped Personal Honor is 0, which is not a
@@ -222,7 +223,7 @@ def _resolve_proclaim_gain(
     """Yes takes the alternative, no the Personal Honor. Both are read now, in play."""
     card = game.table.cards_by_id[source_id]
     amount = (
-        PROCLAIM_GAINS[card.printed_id](game, card)
+        PROCLAIM_GAINS.read(card.printed_id, ruleset_name=game.ruleset.name)(game, card)
         if chosen
         else effective_personal_honor(game, card)
     )
@@ -297,7 +298,10 @@ def _waives_honor_requirement(game: GameState, personality: L5RCard) -> bool:
         game, personality
     ):
         return True
-    return any(card.printed_id in HONOR_REQUIREMENT_WAIVERS for card in cards_in_play(game, seat))
+    return any(
+        HONOR_REQUIREMENT_WAIVERS.holds(card.printed_id, ruleset_name=game.ruleset.name)
+        for card in cards_in_play(game, seat)
+    )
 
 
 def recruit_gold(

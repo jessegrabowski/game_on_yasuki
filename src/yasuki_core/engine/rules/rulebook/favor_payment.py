@@ -42,7 +42,7 @@ def favor_payment_options(game: GameState, seat: PlayerId) -> dict[str, list[Eff
     if game.favor_holder is seat:
         payers[DISCARD_THE_FAVOR] = [DiscardFavor(seat)]
     for card in game.table.battlefield.cards:
-        payer = FAVOR_PAYERS.get(card.printed_id)
+        payer = FAVOR_PAYERS.get(card.printed_id, ruleset_name=game.ruleset.name)
         if card.owner is not seat or payer is None:
             continue
         price = payer(game, card)
