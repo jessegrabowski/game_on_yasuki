@@ -30,6 +30,9 @@ def header_id(title: str) -> str:
 # the name of a step in a sequence rather than on a card, so they carry no id to place or order.
 _DECORATORS = {
     "on",
+    "granted_trigger",
+    "action_discount",
+    "self_grant",
     "focus_effect",
     "gold_handler",
     "recruit_discount",
@@ -69,13 +72,28 @@ _CALLS = {
     "register_invest",
     "register_may_not_lobby",
     "register_no_enlightenment",
-    "register_recruit_timing",
     "register_may_remain_bowed",
     "register_bow_waiver",
     "register_cannot_attack",
     "register_yu",
     "register_granted_yu",
+    "register_yu_widening",
+    "register_terrain",
+    "register_condition_entry",
+    "register_self_grant",
+    "register_attacks_past_followers",
+    "register_counts_as",
+    "register_discipline",
+    "register_honor_loss_reduction",
+    "register_honor_requirement_waiver",
+    "register_join_restriction",
+    "register_recruit_restriction",
+    "register_threshold_shift",
+    "watch",
 }
+
+# The forms that take the event first and the card id second.
+_ID_SECOND = {"on", "granted_trigger"}
 
 
 class CardFunction(typing.NamedTuple):
@@ -117,8 +135,7 @@ def scoped_registrations(module: pathlib.Path) -> tuple[tuple[str, tuple[str, ..
     for node in ast.walk(ast.parse(module.read_text(encoding="utf-8"))):
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
             if node.func.id in _DECORATORS or node.func.id in _CALLS:
-                # @on(Event, "id") puts the id last; every other form puts it first.
-                argument = node.args[-1] if node.func.id == "on" else node.args[0]
+                argument = node.args[1] if node.func.id in _ID_SECOND else node.args[0]
                 if isinstance(argument, ast.Constant) and isinstance(argument.value, str):
                     position = (argument.lineno, argument.col_offset)
                     found.append((position, argument.value, _rulesets_named(node)))
@@ -157,19 +174,7 @@ def _owning_card(sections: list[tuple[int, str]], line: int) -> str | None:
 
 # The calls that put a function to work as a card's handler. A name reaching one of these is
 # registered; a name that never does is a helper the card's own handlers call.
-_REGISTRARS = {
-    "on",
-    "focus_effect",
-    "register_ability",
-    "register_interrupt",
-    "register_invest",
-    "register_recruit_timing",
-    "register_self_grant",
-    "Ability",
-    "Interrupt",
-    "InvestAbility",
-    "RecruitTiming",
-}
+_REGISTRARS = _DECORATORS | _CALLS | {"Ability", "Interrupt", "InvestAbility"}
 
 
 def card_functions(module: pathlib.Path) -> tuple[CardFunction, ...]:
@@ -290,6 +295,10 @@ ROLES = frozenset(
         "gold",
         "recruit_discount",
         "invest_discount",
+        "action_discount",
+        "join_restriction",
+        "yu",
+        "reaches",
         "keywords",
         "keyword_loss",
         "stat_grant",

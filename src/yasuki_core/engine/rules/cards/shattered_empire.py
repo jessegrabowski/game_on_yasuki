@@ -4811,11 +4811,6 @@ register_honor_loss_reduction(
     honor_loss_reduced_by(1),
     ruleset=ruleset.SHATTERED_EMPIRE.name,
 )
-register_honor_loss_reduction(
-    "the_dark_capital_of_the_spider__back",
-    honor_loss_reduced_by(2),
-    ruleset=ruleset.SHATTERED_EMPIRE.name,
-)
 
 
 def _the_dark_capital_of_the_spider_targets(
@@ -4876,6 +4871,12 @@ register_ability(
 
 
 # --- The Dark Capital of the Spider (back) ---
+
+register_honor_loss_reduction(
+    "the_dark_capital_of_the_spider__back",
+    honor_loss_reduced_by(2),
+    ruleset=ruleset.SHATTERED_EMPIRE.name,
+)
 
 
 def _the_dark_capital_of_the_spider__back_in_battle(game: GameState, source: L5RCard) -> bool:
