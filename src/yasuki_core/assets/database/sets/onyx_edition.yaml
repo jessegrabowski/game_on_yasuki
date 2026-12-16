@@ -1283,9 +1283,8 @@ cards:
   keywords:
   - Kiho
   - Thunder
-  text: <b>Kiho Thunder Battle:</b> Bow your target performing Monk or Shugenja at any location to give
-    a target Personality a Force bonus equal to the Force of the performer plus the Personality's own
-    Personal Honor <i>(until the turn ends)</i>.
+  text: <b>Kiho Battle:</b> Bow your target unbowed Monk or Shugenja at any location. Give a target
+    Personality a Force bonus equal to their Personal Honor plus the Force of the first target.
   gold_cost: 0
   focus: 3
   legality:
@@ -9233,7 +9232,7 @@ cards:
   - Shadowlands
   - Siege
   - Undead
-  text: After this Follower enters play, lose 3 Honor.<br><b>Repeatable Battle, :bow::</b> Ranged 4 Attack.
+  text: 'After this Follower enters play, lose 3 Honor.<br><b>Battle, :bow::</b> :ranged: 4.'
   gold_cost: 4
   focus: 2
   force: 2
