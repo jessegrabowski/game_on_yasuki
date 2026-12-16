@@ -181,6 +181,6 @@ an effect has to stop and ask a player a question, see
 
 ## Where it goes
 
-In the module for the set that first printed the card, under a header naming the card, with every
+In the module for the set whose printing the registration models, under a header naming the card, with every
 function for that card in that one block. A pre-commit hook checks the layout on the modules your
 commit touches. The full rules are in [Adding a Card](adding_a_card.md).

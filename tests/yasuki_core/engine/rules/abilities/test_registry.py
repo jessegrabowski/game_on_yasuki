@@ -524,11 +524,16 @@ def test_a_keyword_may_not_confer_two_abilities_under_one_key():
 
 
 def test_a_second_invest_for_one_card_is_refused():
-    register_invest("guard_probe", _INVEST["training_court"])
+    register_invest(
+        "guard_probe", _INVEST.read("training_court", ruleset_name=ruleset.SHATTERED_EMPIRE.name)
+    )
 
     try:
         with pytest.raises(ValueError, match="guard_probe already has an invest ability"):
-            register_invest("guard_probe", _INVEST["training_court"])
+            register_invest(
+                "guard_probe",
+                _INVEST.read("training_court", ruleset_name=ruleset.SHATTERED_EMPIRE.name),
+            )
     finally:
         _INVEST.pop("guard_probe", None)
 
@@ -592,7 +597,7 @@ def test_an_ability_naming_a_ruleset_is_read_only_in_a_game_under_it():
 
 
 def test_an_ability_naming_no_ruleset_is_read_under_every_one():
-    plain = _ABILITIES["millet_farm"][0]
+    plain = replace(_ABILITIES["millet_farm"][0], ruleset=None)
     register_ability("scope_probe", plain)
 
     try:

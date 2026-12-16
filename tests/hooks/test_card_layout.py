@@ -165,8 +165,19 @@ def test_a_registration_names_the_ruleset_it_is_made_under(tmp_path):
     module.write_text(SCOPED, encoding="utf-8")
 
     assert scoped_registrations(module) == (
-        ("ring_of_air", "SHATTERED_EMPIRE"),
-        ("ring_of_air", "SHATTERED_EMPIRE"),
+        ("ring_of_air", ("SHATTERED_EMPIRE",)),
+        ("ring_of_air", ("SHATTERED_EMPIRE",)),
         ("ring_of_air", None),
         ("ring_of_air", None),
     )
+
+
+def test_a_registration_naming_several_rulesets_names_each_in_order(tmp_path):
+    module = tmp_path / "onyx_edition.py"
+    module.write_text(
+        "# --- Ring of Air ---\n\n"
+        'register_entry("ring_of_air", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))\n',
+        encoding="utf-8",
+    )
+
+    assert scoped_registrations(module) == (("ring_of_air", ("ONYX", "SHATTERED_EMPIRE")),)

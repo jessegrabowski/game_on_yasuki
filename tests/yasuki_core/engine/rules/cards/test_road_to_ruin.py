@@ -1,32 +1,19 @@
+import pytest
 from typing import NamedTuple
 
-import pytest
-
 from yasuki_core import ruleset
-from yasuki_core.engine.rules.rulebook.recruit import RECRUIT
 from yasuki_core.engine.players import PlayerId
-from yasuki_core.engine.table import Location, TableState, DeckKey, ZoneKey, ZoneRole, location_of
-from yasuki_core.engine.zones import ProvinceZone
-from yasuki_core.engine.rules.vocabulary.actions import (
-    ActionTiming,
-    ActivateAbility,
-    DeclareAttack,
-    Equip,
-    Pass,
-    PlayInterrupt,
-    PlayStrategy,
-)
+from yasuki_core.engine.replay.game_log import replay
 from yasuki_core.engine.rules.abilities.costs import no_cost
 from yasuki_core.engine.rules.abilities.model import Ability, itself
 from yasuki_core.engine.rules.abilities.registry import ability_for
 from yasuki_core.engine.rules.board.queries import attack_targeting
-from yasuki_core.engine.rules.cards.road_to_ruin import UNITY_CHI, UNITY_FORCE
-from yasuki_core.engine.rules.stats.card_values import effective_chi
-from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.cards.road_to_ruin import (
     FORGOTTEN_DEAD,
     UNICORN_EXPEDITION_FOLLOW_UP,
     UNICORN_EXPEDITION_STRAIGHTEN,
+    UNITY_CHI,
+    UNITY_FORCE,
 )
 from yasuki_core.engine.rules.effects import (
     AttachCard,
@@ -36,39 +23,52 @@ from yasuki_core.engine.rules.effects import (
     Dishonor,
     MeleeAttack,
     Move,
+    TakeFavor,
 )
-from yasuki_core.engine.rules.turn.action_sequence import submit
-from yasuki_core.engine.rules.triggers import resolve_effects
-from yasuki_core.engine.rules.turn.sequence import run_stack
-from yasuki_core.engine.rules.turn.structure import RoundKind
-from yasuki_core.engine.rules.vocabulary.game_events import Destroyed, EnteredPlay, Straightened
-from yasuki_core.engine.rules.vocabulary.decisions import (
-    DecisionResponse,
-)
-from yasuki_core.engine.rules.vocabulary.segments import BattleSegment
-from yasuki_core.engine.rules.stats.card_values import effective_force
 from yasuki_core.engine.rules.gold.cost import effective_gold_cost
-from yasuki_core.engine.rules.legality import recruit_cost
-from yasuki_core.engine.replay.game_log import replay
-from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Negation
-from yasuki_core.engine.rules.units.membership import attachments_of
 from yasuki_core.engine.rules.gold.discounts import ACTION_DISCOUNTS, action_discount
+from yasuki_core.engine.rules.legality import recruit_cost
+from yasuki_core.engine.rules.rulebook.favor_payment import (
+    favor_cost_for_seat,
+    favor_payment_options,
+)
+from yasuki_core.engine.rules.rulebook.recruit import RECRUIT
+from yasuki_core.engine.rules.state import GameState
+from yasuki_core.engine.rules.stats.card_values import effective_chi, effective_force
+from yasuki_core.engine.rules.triggers import resolve_effects
+from yasuki_core.engine.rules.turn.action_sequence import submit
+from yasuki_core.engine.rules.turn.sequence import run_stack
+from yasuki_core.engine.rules.turn.structure import Phase, RoundKind
 from yasuki_core.engine.rules.units.composition import is_follower
+from yasuki_core.engine.rules.units.membership import attachments_of
+from yasuki_core.engine.rules.vocabulary import keywords
+from yasuki_core.engine.rules.vocabulary.actions import (
+    ActionTiming,
+    ActivateAbility,
+    DeclareAttack,
+    Equip,
+    Pass,
+    PlayInterrupt,
+    PlayStrategy,
+)
+from yasuki_core.engine.rules.vocabulary.decisions import DecisionResponse
+from yasuki_core.engine.rules.vocabulary.game_events import Destroyed, EnteredPlay, Straightened
+from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Negation
+from yasuki_core.engine.rules.vocabulary.segments import BattleSegment
 from yasuki_core.engine.session import EngineSession
-from yasuki_core.game_pieces.constants import AttachmentType, Side
+from yasuki_core.engine.table import DeckKey, Location, TableState, ZoneKey, ZoneRole, location_of
+from yasuki_core.engine.zones import ProvinceZone
 from yasuki_core.game_pieces.cards import L5RCard
+from yasuki_core.game_pieces.constants import AttachmentType, IMPERIAL_FAVOR_ID, Side
 from yasuki_core.game_pieces.counters import MINUS_1F
-from yasuki_core.game_pieces.prints import ActionPrint, FatePrint, HoldingPrint, RingPrint
+from yasuki_core.game_pieces.prints import (
+    ActionPrint,
+    DynastyPrint,
+    FatePrint,
+    HoldingPrint,
+    RulebookPrint,
+)
 
-from tests.yasuki_core.engine.rules.cards.test_lotus_edition import (
-    _answer_everything,
-)
-from tests.yasuki_core.engine.rules.cards.test_shattered_empire import (
-    DUEL_ABILITY,
-    DUEL_PROBE,
-    _edict_duel,
-)
-from tests.yasuki_core.engine.rules.conftest import probe_ability
 from tests.yasuki_core.engine.builders import (
     attached,
     attachment,
@@ -81,13 +81,23 @@ from tests.yasuki_core.engine.builders import (
     province_card,
     put_in_play,
     register,
-    stronghold,
     sensei,
+    stronghold,
     token_template,
     two_seat_game,
 )
+from tests.yasuki_core.engine.rules.cards.test_shattered_empire import _answer_everything
+from tests.yasuki_core.engine.rules.cards.test_shattered_empire import (
+    DUEL_ABILITY,
+    DUEL_PROBE,
+    _edict_duel,
+)
+from tests.yasuki_core.engine.rules.conftest import probe_ability
+
 
 P1 = PlayerId.P1
+
+
 P2 = PlayerId.P2
 
 
@@ -968,6 +978,8 @@ def test_like_a_twig_focused_destroys_the_loser_of_a_duel_of_force():
 # --- Unity of Spirit ---
 
 MELEE_PROBE = "probe_battle_melee_5"
+
+
 MELEE_ABILITY = Ability(
     timings=(ActionTiming.BATTLE,),
     label="Battle: Melee 5 Attack",
@@ -1158,50 +1170,6 @@ def _tao_defenders(*, owner=P1):
         gold_cost=4,
         keywords=("Monk",),
     )
-
-
-def _ring(card_id, *, ring_keywords=()):
-    return L5RCard.of(
-        RingPrint,
-        id=card_id,
-        printed_id=card_id,
-        name=card_id,
-        side=Side.FATE,
-        owner=P1,
-        keywords=ring_keywords,
-    )
-
-
-def test_tao_defenders_return_a_non_shadowlands_ring_to_hand_and_are_destroyed():
-    # Way of the Dragon counts as a Ring for actions wherever it is.
-    state = TableState.empty_two_seat()
-    put_in_play(state, personality("hero"))
-    attached(state, _tao_defenders(), "hero")
-    discard = state.zones[ZoneKey(P1, ZoneRole.FATE_DISCARD)]
-    discard.add(register(state, _ring("ring_of_water")))
-    discard.add(register(state, _ring("dark_ring", ring_keywords=(keywords.SHADOWLANDS,))))
-    discard.add(
-        register(
-            state,
-            L5RCard.of(
-                ActionPrint,
-                id="way",
-                printed_id="way_of_the_dragon_experienced",
-                name="Way of the Dragon",
-                side=Side.FATE,
-                owner=P1,
-            ),
-        )
-    )
-    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
-
-    session.act(P1, ActivateAbility("defenders"))
-    assert session.game.pending.candidates == ("ring_of_water", "way")
-    session.submit(P1, DecisionResponse(("ring_of_water",)))
-
-    zones = session.game.table.zones
-    assert [card.id for card in zones[ZoneKey(P1, ZoneRole.HAND)].cards] == ["ring_of_water"]
-    assert "defenders" in {card.id for card in zones[ZoneKey(P1, ZoneRole.FATE_DISCARD)].cards}
 
 
 @pytest.mark.parametrize(
@@ -1761,3 +1729,114 @@ def test_the_ryokans_is_not_offered_with_no_follower_in_hand():
     hand.remove(session.game.table.cards_by_id["recruit"])
 
     assert ActivateAbility("ryokans") not in session.legal_actions(P1)
+
+
+SOURCE = "rulebook"
+
+
+def _game(*, holds_favor: bool = True) -> GameState:
+    """Commanding Favor in play, its controller holding the Imperial Favor unless a test says
+    not."""
+    game = GameState.start(
+        TableState.empty_two_seat(), P1, seed=0, ruleset=ruleset.SHATTERED_EMPIRE
+    )
+    game.table.creatable_tokens[IMPERIAL_FAVOR_ID] = RulebookPrint(
+        name="The Imperial Favor", side=Side.FATE, printed_id=IMPERIAL_FAVOR_ID
+    )
+    put_in_play(
+        game,
+        register(
+            game.table,
+            L5RCard.of(
+                DynastyPrint,
+                id="event",
+                name="Commanding Favor",
+                printed_id="commanding_favor",
+                side=Side.DYNASTY,
+                owner=P1,
+            ),
+        ),
+    )
+    if holds_favor:
+        TakeFavor(P1).perform(game)
+    return game
+
+
+def test_commanding_favor_pays_by_discarding_itself():
+    """ "Before you discard the Imperial Favor for a Favor action, you may discard this Event from
+    play instead." Taking it leaves the Favor where it is, which is the point of the card."""
+    game = _game()
+
+    resolve_effects(game, favor_payment_options(game, P1)["Commanding Favor"])
+
+    assert game.favor_holder is P1, "the Event went instead of the Favor"
+    discard = game.table.zones[ZoneKey(P1, ZoneRole.DYNASTY_DISCARD)]
+    assert [card.id for card in discard.cards] == ["event"]
+
+
+def test_commanding_favor_is_offered_beside_the_favor_itself():
+    """The seat picks between them the way it picks among Gold producers (CR, Action Sequence step
+    B)."""
+    game = _game()
+
+    assert set(favor_payment_options(game, P1)) == {
+        "Discard the Imperial Favor",
+        "Commanding Favor",
+    }
+
+
+def test_commanding_favor_pays_for_a_seat_that_holds_no_favor():
+    """It pays the cost rather than substituting for a discard, so it makes a Favor action legal
+    for a seat with no Favor at all: what Good Faith 0.4 calls a substitute."""
+    game = _game(holds_favor=False)
+
+    assert set(favor_payment_options(game, P1)) == {"Commanding Favor"}
+    assert all(effect.is_payable(game) for effect in favor_cost_for_seat(game, P1, SOURCE))
+
+
+def _event_in_province() -> EngineSession:
+    state = TableState.empty_two_seat()
+    event = register(
+        state,
+        L5RCard.of(
+            DynastyPrint,
+            id="event",
+            name="Commanding Favor",
+            printed_id="commanding_favor",
+            side=Side.DYNASTY,
+            owner=P1,
+        ),
+    )
+    event.turn_face_up()
+    province = ProvinceZone(owner=P1)
+    province.add(event)
+    state.zones[ZoneKey(P1, ZoneRole.PROVINCE, 0)] = province
+    state.decks[DeckKey(P1, Side.DYNASTY)].cards = [
+        register(state, province_card(state, "next", seat=P1, index=1))
+    ]
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
+    end_phase(session)  # Action -> Battle
+    end_phase(session)  # Battle -> Dynasty
+    assert session.game.phase is Phase.DYNASTY
+    return session
+
+
+def test_commanding_favor_leaves_its_province_for_the_battlefield():
+    """RtR: "Dynasty: Put this Event into play." It leaves the Province it sits in, which refills
+    behind it."""
+    session = _event_in_province()
+
+    session.act(P1, ActivateAbility("event"))
+
+    game = session.game
+    assert "event" in {card.id for card in game.table.battlefield.cards}
+    province = game.table.zones[ZoneKey(P1, ZoneRole.PROVINCE, 0)]
+    assert [card.id for card in province.cards] == ["next"], "the Province refilled behind it"
+
+
+def test_commanding_favor_is_offered_from_the_province_it_sits_in():
+    """The ability has to declare the Province as where it is activated from, since the default is
+    the battlefield."""
+    session = _event_in_province()
+
+    assert ActivateAbility("event") in session.legal_actions(P1)

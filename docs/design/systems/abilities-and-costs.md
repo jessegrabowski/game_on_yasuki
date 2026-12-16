@@ -6,9 +6,9 @@ rule the others follow.
 Every other hook is a decorator on a function. This one is a plain call, and its second argument is
 a dataclass carrying five callables. {card}`Poorly Placed Garden` is the plainest complete one:
 
-```{literalinclude} ../../../src/yasuki_core/engine/rules/cards/spirit_wars.py
-:start-at: register_ability(
-:end-before: "# --- Wasp Sensei ---"
+```{literalinclude} ../../../src/yasuki_core/engine/rules/cards/shattered_empire.py
+:start-at: "# --- Poorly Placed Garden ---"
+:end-before: "# --- Purity"
 :language: python
 ```
 

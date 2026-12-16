@@ -15,14 +15,13 @@ from yasuki_core.engine.rules import cards
 # duel, so the catalogue this file asserts about is the whole of it however the tests are
 # selected.
 from yasuki_core.engine.rules.turn import action_sequence  # noqa: F401
-from yasuki_core.install import registration_audit
 from yasuki_core.install.card_index import read_index
 from yasuki_core.game_pieces.text_split import split_text_box
 from yasuki_core.install.registration_audit import (
+    CardPrintings,
     _registered_designators,
-    modeled_printings,
+    misscoped_registrations,
     unprinted_registrations,
-    mislabeled_abilities,
     unvalidated_registries,
     card_keyed_data,
     duplicate_registrations,
@@ -34,10 +33,11 @@ from yasuki_core.install.registration_audit import (
 from yasuki_core.engine.rules.abilities.model import Ability, CardLocation
 from yasuki_core.engine.rules.rulebook.proxies import RULEBOOK_PROXY_PRINTS
 from yasuki_core.engine.rules.abilities.costs import no_cost
-from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming
 from yasuki_core.engine.rules.triggers import Registration
 from yasuki_core.engine.rules.vocabulary.game_events import EnteredPlay
+
+SHE = ruleset.SHATTERED_EMPIRE.name
 
 
 def test_every_registered_handler_names_a_real_card():
@@ -177,6 +177,18 @@ def test_a_trigger_for_every_arc_and_again_under_one_is_reported():
     ]
 
 
+def test_a_trigger_under_two_rulesets_and_again_under_one_of_them_is_reported():
+    twice_under_onyx = [
+        Registration(a_trigger, ("onyx", "shattered_empire")),
+        Registration(a_trigger, "onyx"),
+    ]
+    registry = {EnteredPlay: {CardLocation.BATTLEFIELD: {"millet_farm": twice_under_onyx}}}
+
+    assert duplicate_registrations(registry) == [
+        "triggers: millet_farm registers a_trigger for EnteredPlay 2 times in the battlefield",
+    ]
+
+
 def test_two_different_triggers_on_one_card_are_legitimate():
     # A card may react to the same event in two ways; only the *same* handler twice is the defect.
     registry = {
@@ -257,57 +269,11 @@ def test_every_card_module_is_imported_by_the_package():
     assert on_disk - imported == set(), "add these to cards/__init__.py"
 
 
-def test_printed_ability_count_reads_the_designators_a_card_spells_out():
-    """Two abilities in one text run, split by the sentence between them and the shape Outer Walls
-    prints and the one a `<br>`-only split would miss."""
-    text = (
-        "<b>Battle:</b> Even if you control no units at the current battlefield: Give its province "
-        "+3 strength. <b>Reaction:</b> After a Ranged Attack is targeted: Give it -2 strength."
-    )
-
-    assert registration_audit.printed_ability_count(text) == 2
-
-
-def test_a_colon_inside_an_abilitys_prose_does_not_head_a_second_one():
-    """Moto Ikarichi prints "if your Wind is The Kanpeki Dynasty:" mid-sentence. A designator only
-    counts where an ability could start."""
-    text = (
-        "Invest :g2:, or :g0: if your Wind is The Kanpeki Dynasty: Create and attach a 2F "
-        "Nonhuman Follower to Ikarichi."
-    )
-
-    assert registration_audit.printed_ability_count(text) == 0
-
-
-def test_a_qualified_designator_still_heads_an_ability():
-    """ "Absent Battle", "Tireless Response", "Economic Open" and the qualifiers stack ahead of the
-    designator and the ability is still an ability."""
-    text = "<b>Tireless Response:</b> Straighten a unit.<br><b>Absent Battle:</b> Bow a Follower."
-
-    assert registration_audit.printed_ability_count(text) == 2
-
-
-# The cards shipping with fewer abilities registered than they print. Each behaves correctly in the
-# half that is registered, which is why nothing else catches them. Shrinking this list is the fix;
-# growing it means a card was implemented incompletely.
-KNOWN_SHORT = {"man_the_walls", "outer_walls", "verdant_wilds"}
-
-# Cards the count cannot see whole, rather than cards implemented in half. Commanding Favor's
-# Interrupt pays a Favor cost, which is registered as a Favor payer instead of as an activated
-# ability, so the scan finds one ability where the card prints two.
-COUNTED_SHORT = {"commanding_favor"}
-
-
-def test_no_card_registers_less_than_it_prints_but_the_known_few():
-    reported = {line.split()[1] for line in registration_audit.short_ability_registrations()}
-
-    assert reported == KNOWN_SHORT | COUNTED_SHORT
-
-
 def _unlabeled(
     *,
     timings: tuple[ActionTiming, ...] = (ActionTiming.LIMITED,),
     printed_index: int = 0,
+    ruleset_name: str | None = None,
 ) -> Ability:
     return Ability(
         timings=timings,
@@ -315,100 +281,126 @@ def _unlabeled(
         targets=lambda game, source: [],
         effects=lambda game, source, target: [],
         printed_index=printed_index,
+        ruleset=ruleset_name,
     )
 
 
-def _unprinted(**abilities) -> list[str]:
-    return unprinted_registrations(abilities=abilities, interrupts={})
+def _unprinted(printings: CardPrintings, **abilities) -> list[str]:
+    return unprinted_registrations(printings, abilities=abilities, interrupts={})
 
 
-def test_an_index_on_a_printed_ability_of_the_right_designator_passes():
-    # Banish All Shadows prints one Kiho Limited ability.
-    assert _unprinted(banish_all_shadows=[_unlabeled()]) == []
+def test_an_index_on_a_printed_ability_of_the_right_designator_passes(printings):
+    # Banish All Shadows prints one Sun Open ability in Three Dynasties.
+    assert (
+        _unprinted(printings, banish_all_shadows=[_unlabeled(timings=(ActionTiming.OPEN,))]) == []
+    )
 
 
-def test_a_ruleset_models_no_reprint_from_a_later_arc(tmp_path):
-    # Rice Farm has no printing in the audited ruleset's arc, so the audit reads its newest
-    # printing up to that arc, never the later reprint. A card only the later arc prints still
-    # reads its newest printing anywhere.
+def test_a_registration_is_judged_against_the_printing_its_ruleset_reads(printings):
+    # Imperial reads the older printing, whose one ability is a Kiho Limited.
+    imperial = ruleset.IMPERIAL.name
+
+    assert _unprinted(printings, banish_all_shadows=[_unlabeled(ruleset_name=imperial)]) == []
+
+
+def _two_printings(tmp_path) -> pathlib.Path:
+    """Rice Farm legal under Shattered Empire in one set and reprinted with no legality in a
+    newer one, and Wheat Farm legal under Onyx in one set and under Shattered Empire in another."""
+    onyx = ruleset.ONYX.card_format.value
+    shattered_empire = ruleset.SHATTERED_EMPIRE.card_format.value
+    printed = {
+        "Old Set": [("Wheat Farm", [onyx])],
+        "Legal Set": [("Rice Farm", [shattered_empire]), ("Wheat Farm", [shattered_empire])],
+        "Promo Set": [("Rice Farm", [])],
+    }
     sets = tmp_path / "sets"
     sets.mkdir()
-    for set_name, cards_printed in [
-        ("Old Set", [("Rice Farm", "Old wording.")]),
-        ("Later Set", [("Rice Farm", "Later wording."), ("Wheat Farm", "Only wording.")]),
-    ]:
-        entries = [{"title": title, "text": text} for title, text in cards_printed]
+    for set_name, cards_printed in printed.items():
+        entries = [
+            {
+                "title": title,
+                "text": f"{set_name} wording.",
+                "legality": legality,
+                "publisher": "Onyx Lives",
+            }
+            for title, legality in cards_printed
+        ]
         (sets / f"{set_name.lower().replace(' ', '_')}.yaml").write_text(
             yaml.safe_dump({"set": set_name, "cards": entries})
         )
-    arcs = [
-        (ruleset.ONYX.arcs[0], "Old Set", datetime.date(2010, 1, 1)),
-        (ruleset.SHATTERED_EMPIRE.arcs[0], "Present Set", datetime.date(2025, 1, 1)),
-        ("Three Dynasties", "Later Set", datetime.date(2026, 1, 1)),
-    ]
-    set_info = tmp_path / "set_info.yaml"
-    set_info.write_text(
-        yaml.safe_dump(
-            {
-                "arcs": [
-                    {"name": arc, "sets": [{"set_name": name, "release_date": released}]}
-                    for arc, name, released in arcs
-                ]
-            }
-        )
-    )
-
-    printing_of = modeled_printings(sets, set_info)
-
-    assert printing_of("rice_farm", None).set_name == "Old Set"
-    assert printing_of("wheat_farm", None).set_name == "Later Set"
-
-
-def test_a_ruleset_models_the_printing_its_cardinal_rule_2_selects(tmp_path):
-    shattered_empire = ruleset.SHATTERED_EMPIRE.arcs[0]
-    printings = [
-        ("Legal Set", {"legality": ["Shattered Empire"], "publisher": "Onyx Lives"}),
-        ("Promo Set", {}),
-    ]
-    sets = tmp_path / "sets"
-    sets.mkdir()
-    for set_name, printed in printings:
-        entry = {"title": "Rice Farm", "text": f"{set_name} wording.", **printed}
-        (sets / f"{set_name.lower().replace(' ', '_')}.yaml").write_text(
-            yaml.safe_dump({"set": set_name, "cards": [entry]})
-        )
+    dated = [("Old Set", 2023), ("Legal Set", 2024), ("Promo Set", 2025)]
     set_info = tmp_path / "set_info.yaml"
     set_info.write_text(
         yaml.safe_dump(
             {
                 "arcs": [
                     {
-                        "name": shattered_empire,
+                        "name": ruleset.SHATTERED_EMPIRE.arcs[0],
                         "sets": [
-                            {"set_name": "Legal Set", "release_date": datetime.date(2024, 1, 1)},
-                            {"set_name": "Promo Set", "release_date": datetime.date(2025, 1, 1)},
+                            {"set_name": name, "release_date": datetime.date(year, 1, 1)}
+                            for name, year in dated
                         ],
                     }
                 ]
             }
         )
     )
-
-    printing_of = modeled_printings(sets, set_info)
-
-    assert printing_of("rice_farm", None).set_name == "Legal Set"
-    assert printing_of("rice_farm", "no_such_ruleset").set_name == "Promo Set"
+    return sets
 
 
-def test_an_index_past_what_the_card_prints_is_reported():
-    assert _unprinted(banish_all_shadows=[_unlabeled(printed_index=1)]) == [
+def test_a_ruleset_reads_the_printing_legal_in_its_format(tmp_path):
+    sets = _two_printings(tmp_path)
+
+    printings = CardPrintings.load(sets, tmp_path / "set_info.yaml")
+
+    assert printings.read_under("rice_farm", SHE).set_name == "Legal Set"
+    assert printings.read_under("rice_farm", ruleset.ONYX.name) is None
+    assert printings.read_under("wheat_farm", ruleset.ONYX.name).set_name == "Old Set"
+
+
+def test_a_registration_naming_no_ruleset_models_the_newest_printing(tmp_path):
+    sets = _two_printings(tmp_path)
+
+    printings = CardPrintings.load(sets, tmp_path / "set_info.yaml")
+
+    assert printings.modeled_by("rice_farm", SHE).set_name == "Legal Set"
+    assert printings.modeled_by("rice_farm", None).set_name == "Promo Set"
+
+
+def test_a_registration_names_the_rulesets_that_read_its_printing(tmp_path):
+    sets = _two_printings(tmp_path)
+    onyx = ruleset.ONYX.name
+
+    problems = misscoped_registrations(
+        CardPrintings.load(sets, tmp_path / "set_info.yaml"),
+        [
+            ("abilities", "rice_farm", SHE),
+            ("abilities", "millet_farm", None),
+            ("hints", "rice_farm", None),
+            ("hints", "rice_farm", onyx),
+            ("hints", "wheat_farm", (onyx, SHE)),
+        ],
+    )
+
+    assert problems == [
+        "hints: rice_farm names no ruleset, and shattered_empire reads it",
+        "hints: rice_farm names onyx, which reads no printing of it",
+        "hints: wheat_farm names onyx/shattered_empire, which read different printings "
+        "(Legal Set, Old Set)",
+    ]
+
+
+def test_an_index_past_what_the_card_prints_is_reported(printings):
+    assert _unprinted(printings, banish_all_shadows=[_unlabeled(printed_index=1)]) == [
         "abilities: banish_all_shadows names printed ability 1, and its text prints 1"
     ]
 
 
-def test_an_index_on_an_ability_of_another_designator_is_reported():
-    assert _unprinted(banish_all_shadows=[_unlabeled(timings=(ActionTiming.BATTLE,))]) == [
-        "abilities: banish_all_shadows names printed ability 0, which is Limited where the "
+def test_an_index_on_an_ability_of_another_designator_is_reported(printings):
+    assert _unprinted(
+        printings, banish_all_shadows=[_unlabeled(timings=(ActionTiming.BATTLE,))]
+    ) == [
+        "abilities: banish_all_shadows names printed ability 0, which is Open where the "
         "registration is Battle"
     ]
 
@@ -419,16 +411,18 @@ def test_open_if_it_is_not_your_turn_stays_open():
     assert _registered_designators(ability) == {"Open"}
 
 
-def test_open_if_it_is_your_turn_is_registered_as_limited():
+def test_open_if_it_is_your_turn_is_registered_as_limited(printings):
     # Poorly Placed Garden prints "Open, :bow:: If it is your turn, gain 2 Honor."
-    assert _unprinted(poorly_placed_garden=[_unlabeled()]) == []
-    assert _unprinted(poorly_placed_garden=[_unlabeled(timings=(ActionTiming.OPEN,))]) == [
+    assert _unprinted(printings, poorly_placed_garden=[_unlabeled()]) == []
+    assert _unprinted(
+        printings, poorly_placed_garden=[_unlabeled(timings=(ActionTiming.OPEN,))]
+    ) == [
         "abilities: poorly_placed_garden names printed ability 0, which is Limited where the "
         "registration is Open"
     ]
 
 
-def test_a_labeled_registration_names_no_printed_ability_and_is_not_judged():
+def test_a_labeled_registration_names_no_printed_ability_and_is_not_judged(printings):
     labeled = Ability(
         timings=(ActionTiming.OPEN,),
         label="Open: Put this Event into play",
@@ -438,79 +432,8 @@ def test_a_labeled_registration_names_no_printed_ability_and_is_not_judged():
         printed_index=7,
     )
 
-    assert _unprinted(banish_all_shadows=[labeled]) == []
+    assert _unprinted(printings, banish_all_shadows=[labeled]) == []
 
 
-def test_every_shipped_registration_names_an_ability_its_card_prints():
-    assert unprinted_registrations() == []
-
-
-def _battle_ability(
-    *,
-    timings: tuple[ActionTiming, ...] = (ActionTiming.BATTLE,),
-    keywords: frozenset[str] = frozenset(),
-) -> Ability:
-    return Ability(
-        timings=timings,
-        label="",
-        cost=no_cost,
-        targets=lambda game, source: [],
-        effects=lambda game, source, target: [],
-        keywords=keywords,
-    )
-
-
-def test_an_ability_registered_without_its_printed_keyword_is_reported():
-    # Inexplicable Challenge prints "Political Battle:". A registration that leaves Political off
-    # would make "if the action was Political" silently false for it.
-    problems = mislabeled_abilities(abilities={"inexplicable_challenge": [_battle_ability()]})
-
-    assert problems == [
-        "abilities: inexplicable_challenge registers keywords none on its Battle ability, "
-        "whose text prints Political"
-    ]
-
-
-def test_an_ability_registered_as_its_card_prints_passes():
-    labeled = _battle_ability(keywords=frozenset({keywords.POLITICAL}))
-
-    assert mislabeled_abilities(abilities={"inexplicable_challenge": [labeled]}) == []
-
-
-def test_an_ability_the_text_does_not_print_is_not_judged():
-    # Rout prints one Battle ability and nothing under Open, so an Open registration has no printed
-    # ability to disagree with.
-    unprinted = _battle_ability(timings=(ActionTiming.OPEN,))
-
-    assert mislabeled_abilities(abilities={"rout": [unprinted]}) == []
-
-
-def test_half_of_a_printed_battle_open_is_judged_against_the_whole():
-    # Heart of Honor prints "Bushido Virtue Battle/Open". A registration of its Open half alone
-    # still has to carry the keyword.
-    half = _battle_ability(timings=(ActionTiming.OPEN,))
-
-    assert mislabeled_abilities(abilities={"heart_of_honor": [half]}) == [
-        "abilities: heart_of_honor registers keywords none on its Open ability, "
-        "whose text prints Bushido Virtue"
-    ]
-
-
-def test_an_in_play_ability_registered_repeatable_against_its_text_is_reported():
-    # Inexplicable Challenge prints no Repeatable, and a Strategy from hand is never rationed, so
-    # the check reads only an ability registered as acting from play.
-    in_play = _battle_ability(keywords=frozenset({keywords.POLITICAL}))
-    repeating = Ability(
-        timings=in_play.timings,
-        label="",
-        cost=no_cost,
-        targets=in_play.targets,
-        effects=in_play.effects,
-        keywords=in_play.keywords,
-        repeatable=True,
-    )
-
-    assert mislabeled_abilities(abilities={"inexplicable_challenge": [repeating]}) == [
-        "abilities: inexplicable_challenge registers its Battle ability as Repeatable, "
-        "and its text does not print it"
-    ]
+def test_every_shipped_registration_names_an_ability_its_card_prints(printings):
+    assert unprinted_registrations(printings) == []

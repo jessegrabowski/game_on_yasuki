@@ -101,10 +101,14 @@ from yasuki_core.game_pieces.counters import FIRE, SINCERITY, Counter, counter_f
 
 KANPEKI_DYNASTY = "the_kanpeki_dynasty_hantei_xl"
 
-register_event_entry("decree_of_the_hantei", ability_keywords=frozenset({keywords.POLITICAL}))
+register_event_entry(
+    "decree_of_the_hantei",
+    ability_keywords=frozenset({keywords.POLITICAL}),
+    ruleset=ruleset.SHATTERED_EMPIRE.name,
+)
 
 
-@on(ProvinceDestroyed, "decree_of_the_hantei")
+@on(ProvinceDestroyed, "decree_of_the_hantei", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _decree_of_the_hantei_province_destroyed(ctx: TriggerContext) -> list[Effect]:
     """Compassion: After your Province is destroyed, banish this Event from play to destroy a target
     player's rightmost Province. The trait names the player, so the owner is asked whose."""
@@ -156,7 +160,7 @@ O_WIN_EQUIP_DISCOUNT = 1
 O_WIN_MELEE = 3
 
 
-@equip_discount("hida_o_win_experienced")
+@equip_discount("hida_o_win_experienced", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _hida_o_win_experienced_equip_discount(
     game: GameState, personality: L5RCard, card: L5RCard
 ) -> int:
@@ -182,6 +186,7 @@ register_ability(
         targets=attack_targeting(MeleeAttack),
         targeting_message=ATTACK_TARGET,
         effects=_hida_o_win_experienced_effects,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -205,7 +210,11 @@ def _hida_yamadera_dark_human_experienced_2_yu(ctx: TriggerContext) -> list[Effe
     ]
 
 
-register_yu("hida_yamadera_dark_human_experienced_2", _hida_yamadera_dark_human_experienced_2_yu)
+register_yu(
+    "hida_yamadera_dark_human_experienced_2",
+    _hida_yamadera_dark_human_experienced_2_yu,
+    ruleset=ruleset.SHATTERED_EMPIRE.name,
+)
 
 
 def _hida_yamadera_dark_human_experienced_2_ask(game: GameState, yamadera: L5RCard) -> list[Effect]:
@@ -332,7 +341,10 @@ def _matsu_chizuki_experienced_yu(ctx: TriggerContext) -> list[Effect]:
 
 
 register_granted_yu(
-    "matsu_chizuki_experienced", _matsu_chizuki_experienced_reaches, _matsu_chizuki_experienced_yu
+    "matsu_chizuki_experienced",
+    _matsu_chizuki_experienced_reaches,
+    _matsu_chizuki_experienced_yu,
+    ruleset=ruleset.SHATTERED_EMPIRE.name,
 )
 
 
@@ -368,6 +380,7 @@ register_ability(
         targets=_matsu_chizuki_experienced_targets,
         targeting_message=ATTACK_TARGET,
         effects=_matsu_chizuki_experienced_effects,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -377,7 +390,7 @@ register_ability(
 AITSO_PROCLAIM = 3
 
 
-@proclaim_gain("ninube_aitso_doji_yeiko_experienced")
+@proclaim_gain("ninube_aitso_doji_yeiko_experienced", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _ninube_aitso_doji_yeiko_experienced_proclaim_gain(game: GameState, card: L5RCard) -> int:
     """When Proclaiming Aitso, you may gain 3 Honor instead of her Personal Honor."""
     return AITSO_PROCLAIM
@@ -410,6 +423,7 @@ register_interrupt(
         applies=_ninube_aitso_doji_yeiko_experienced_applies,
         located_at=(CardLocation.BATTLEFIELD,),
         cost=_ninube_aitso_doji_yeiko_experienced_cost,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -420,7 +434,7 @@ register_interrupt(
 RUBY_HONOR_LOSS = 3
 
 
-@on(EnteredPlay, "ruby_of_iuchiban_experienced_2")
+@on(EnteredPlay, "ruby_of_iuchiban_experienced_2", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _ruby_of_iuchiban_experienced_2_entered_play(ctx: TriggerContext) -> list[Effect]:
     """After the Ruby enters play, lose 3 Honor."""
     if ctx.event.card_id != ctx.card.id:
@@ -438,7 +452,12 @@ def _ruby_of_iuchiban_experienced_2_lowest(game: GameState, seat: PlayerId) -> t
     return tuple(card.id for card in held if effective_chi(game, card) == lowest)
 
 
-@on(TurnBoundary, "ruby_of_iuchiban_experienced_2", boundary=Boundary.BEGINNING)
+@on(
+    TurnBoundary,
+    "ruby_of_iuchiban_experienced_2",
+    boundary=Boundary.BEGINNING,
+    ruleset=ruleset.SHATTERED_EMPIRE.name,
+)
 def _ruby_of_iuchiban_experienced_2_turn_boundary(ctx: TriggerContext) -> list[Effect]:
     """Every turn costs the active player their lowest-Chi Personality, whoever controls the Ruby.
     A tie is theirs to break."""
@@ -469,7 +488,7 @@ def _resolve_ruby_of_iuchiban_experienced_2_tie(
 SASADAS_OROCHI = "orochi_follower"
 
 
-@on(EnteredPlay, "sasada_pearl_champion_experienced")
+@on(EnteredPlay, "sasada_pearl_champion_experienced", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _sasada_pearl_champion_experienced_entered_play(ctx: TriggerContext) -> list[Effect]:
     """After Sasada enters play, create and attach a 2F Orochi Follower to her."""
     if ctx.event.card_id != ctx.card.id:
@@ -490,7 +509,9 @@ def _shiba_kintaro_the_remembered_experienced_yu(ctx: TriggerContext) -> list[Ef
 
 
 register_yu(
-    "shiba_kintaro_the_remembered_experienced", _shiba_kintaro_the_remembered_experienced_yu
+    "shiba_kintaro_the_remembered_experienced",
+    _shiba_kintaro_the_remembered_experienced_yu,
+    ruleset=ruleset.SHATTERED_EMPIRE.name,
 )
 
 
@@ -530,7 +551,7 @@ def _resolve_shiba_kintaro_the_remembered_experienced_discard(
 SHRINE_OF_COMPASSION_GOLD = 1
 
 
-@gold_handler("shrine_of_compassion_experienced")
+@gold_handler("shrine_of_compassion_experienced", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _shrine_of_compassion_experienced_gold(
     card: L5RCard, game: GameState, seat: PlayerId, targets: tuple[L5RCard, ...]
 ) -> int:
@@ -564,6 +585,7 @@ register_ability(
         targets=_shrine_of_compassion_experienced_targets,
         targeting_message="a non-Event card you control",
         effects=_shrine_of_compassion_experienced_effects,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -588,6 +610,7 @@ register_interrupt(
         cost=bow_cost,
         answers_every=True,
         printed_index=1,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -595,13 +618,13 @@ register_interrupt(
 # --- Shrine of Courtesy ---
 
 
-@recruit_discount("shrine_of_courtesy")
+@recruit_discount("shrine_of_courtesy", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _shrine_of_courtesy_recruit_discount(card: L5RCard, game: GameState, seat: PlayerId) -> int:
     """Courtesy grants -3 Gold Cost while you are the second player (you did not go first)."""
     return 3 if went_second(game, seat) else 0
 
 
-@keyword_grant("shrine_of_courtesy")
+@keyword_grant("shrine_of_courtesy", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _shrine_of_courtesy_keywords(
     game: GameState, shrine: L5RCard, card: L5RCard
 ) -> tuple[str, ...]:
@@ -614,7 +637,7 @@ def _shrine_of_courtesy_keywords(
 # --- Shrine of Sincerity ---
 
 
-@gold_handler("shrine_of_sincerity")
+@gold_handler("shrine_of_sincerity", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _shrine_of_sincerity_gold(
     card: L5RCard, game: GameState, seat: PlayerId, targets: tuple[L5RCard, ...]
 ) -> int:
@@ -646,6 +669,7 @@ register_ability(
         targets=_shrine_of_sincerity_targets,
         targeting_message="a Sincerity card in your Province",
         effects=_shrine_of_sincerity_effects,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -695,7 +719,9 @@ def _struggle_on_bearers(game: GameState, follower: L5RCard) -> tuple[str, ...]:
     )
 
 
-register_granted_yu("struggle_on", _struggle_on_reaches, _struggle_on_yu)
+register_granted_yu(
+    "struggle_on", _struggle_on_reaches, _struggle_on_yu, ruleset=ruleset.SHATTERED_EMPIRE.name
+)
 
 
 @choice_resolver(
@@ -707,7 +733,11 @@ def _resolve_struggle_on(
     return [AttachCard(source_id, chosen[0])]
 
 
-register_terrain("struggle_on", ability_keywords=frozenset({keywords.TERRAIN}))
+register_terrain(
+    "struggle_on",
+    ability_keywords=frozenset({keywords.TERRAIN}),
+    ruleset=ruleset.SHATTERED_EMPIRE.name,
+)
 
 
 # --- The Bad Death of Hida Daizu ---
@@ -771,6 +801,7 @@ register_ability(
         located_at=(CardLocation.HAND,),
         targeting_message="a Personality to banish at the end of the turn",
         targets_after_cost=True,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -780,7 +811,11 @@ register_ability(
 NORITADA_MOVE_HOME = "Move Noritada home"
 
 
-@on(EnteredPlay, "togashi_noritada_defender_of_the_high_house_experienced")
+@on(
+    EnteredPlay,
+    "togashi_noritada_defender_of_the_high_house_experienced",
+    ruleset=ruleset.SHATTERED_EMPIRE.name,
+)
 def _togashi_noritada_defender_of_the_high_house_experienced_entered_play(
     ctx: TriggerContext,
 ) -> list[Effect]:
@@ -851,6 +886,7 @@ register_ability(
         targets=_togashi_noritada_defender_of_the_high_house_experienced_targets,
         targeting_message="an enemy Personality with lower Chi",
         effects=_togashi_noritada_defender_of_the_high_house_experienced_effects,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -865,7 +901,7 @@ def _veteran_of_thunder_yu(ctx: TriggerContext) -> list[Effect]:
     return [CreateToken(THUNDER_VETERAN, ctx.card.owner, ctx.card.id)]
 
 
-register_yu("veteran_of_thunder", _veteran_of_thunder_yu)
+register_yu("veteran_of_thunder", _veteran_of_thunder_yu, ruleset=ruleset.SHATTERED_EMPIRE.name)
 
 
 # --- Yoritomo Robusuta, Master of Gaijin Pepper ---
@@ -895,7 +931,9 @@ def _yoritomo_robusuta_master_of_gaijin_pepper_yu(ctx: TriggerContext) -> list[E
 
 
 register_yu(
-    "yoritomo_robusuta_master_of_gaijin_pepper", _yoritomo_robusuta_master_of_gaijin_pepper_yu
+    "yoritomo_robusuta_master_of_gaijin_pepper",
+    _yoritomo_robusuta_master_of_gaijin_pepper_yu,
+    ruleset=ruleset.SHATTERED_EMPIRE.name,
 )
 
 
@@ -957,5 +995,6 @@ register_ability(
         targets=_yoritomo_robusuta_master_of_gaijin_pepper_targets,
         targeting_message="another player's Personality",
         effects=_yoritomo_robusuta_master_of_gaijin_pepper_effects,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )

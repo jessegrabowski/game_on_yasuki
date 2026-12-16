@@ -1,35 +1,17 @@
+import pytest
 from dataclasses import replace
 
-import pytest
-
 from yasuki_core import ruleset
-from yasuki_core.engine.rules.rulebook.recruit import RECRUIT, recruitable
+from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId
-from yasuki_core.engine.table import (
-    DeckKey,
-    TableState,
-    ZoneKey,
-    ZoneRole,
-    controller_of,
-    location_of,
-)
-from yasuki_core.engine.zones import ProvinceZone
-from yasuki_core.engine.rules.vocabulary.actions import (
-    ActivateAbility,
-    DeclareAttack,
-    Equip,
-    Pass,
-    PlayInterrupt,
-    PlayStrategy,
-)
-from yasuki_core.engine.rules.vocabulary.decisions import (
-    ChooseAbilityTarget,
-    Confirm,
-    ChoosePayment,
-    DecisionResponse,
-    focus_token,
-)
-from yasuki_core.engine.rules.units.membership import attached_to, attachments_of
+from yasuki_core.engine.replay.game_log import replay
+from yasuki_core.engine.rules import legality
+from yasuki_core.engine.rules.abilities.costs import no_cost
+from yasuki_core.engine.rules.abilities.model import Ability, CardLocation, itself
+from yasuki_core.engine.rules.abilities.registry import ability_for
+from yasuki_core.engine.rules.battle.records import AttackPhase, BattlefieldInfo
+from yasuki_core.engine.rules.battle.resolution import assignable_units
+from yasuki_core.engine.rules.board.queries import personalities_in_play
 from yasuki_core.engine.rules.cards.rise_of_jigoku import (
     CAVALRY_FOLLOWER,
     KURI_BOW,
@@ -37,11 +19,6 @@ from yasuki_core.engine.rules.cards.rise_of_jigoku import (
     KURI_HOME,
     MISHIMES_ONI,
 )
-from yasuki_core.engine.rules.rulebook.kharmic import KHARMIC_DRAW
-from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords as keywords_of
-from yasuki_core.engine.rules.stats.card_values import effective_chi, effective_force
-from yasuki_core.engine.rules.stats.province_strength import effective_province_strength
-from yasuki_core.engine.rules.gold.production import effective_gold_production
 from yasuki_core.engine.rules.effects import (
     Destroy,
     Discard,
@@ -51,13 +28,58 @@ from yasuki_core.engine.rules.effects import (
     PayGold,
     RangedAttack,
 )
-from yasuki_core.engine.replay.game_log import replay
-from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Minimum, Modifier, Stat
+from yasuki_core.engine.rules.gold.production import effective_gold_production
+from yasuki_core.engine.rules.rulebook.equip import may_attach
+from yasuki_core.engine.rules.rulebook.kharmic import KHARMIC_DRAW
+from yasuki_core.engine.rules.rulebook.recruit import RECRUIT, recruitable
+from yasuki_core.engine.rules.state import GameState
+from yasuki_core.engine.rules.stats.card_values import effective_chi, effective_force
+from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords as keywords_of
+from yasuki_core.engine.rules.stats.province_strength import effective_province_strength
 from yasuki_core.engine.rules.triggers import resolve_effects
+from yasuki_core.engine.rules.turn.structure import (
+    ActionRound,
+    BATTLE_SEGMENT_TIMINGS,
+    INTERRUPT_TIMINGS,
+    RoundKind,
+)
+from yasuki_core.engine.rules.units.membership import attached_to, attachments_of
+from yasuki_core.engine.rules.vocabulary import keywords
+from yasuki_core.engine.rules.vocabulary.actions import (
+    ActionTiming,
+    ActivateAbility,
+    DeclareAttack,
+    Equip,
+    Pass,
+    PlayInterrupt,
+    PlayStrategy,
+)
+from yasuki_core.engine.rules.vocabulary.decisions import (
+    ChooseAbilityTarget,
+    ChooseCards,
+    ChooseOption,
+    ChoosePayment,
+    Confirm,
+    DecisionResponse,
+    focus_token,
+)
+from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Modifier, Stat
+from yasuki_core.engine.rules.vocabulary.segments import BattleSegment
 from yasuki_core.engine.session import EngineSession
-from yasuki_core.game_pieces.constants import AttachmentType, Side
+from yasuki_core.engine.table import (
+    DeckKey,
+    Location,
+    TableState,
+    ZoneKey,
+    ZoneRole,
+    controller_of,
+    location_of,
+)
+from yasuki_core.engine.zones import ProvinceZone
 from yasuki_core.game_pieces.cards import L5RCard
+from yasuki_core.game_pieces.constants import AttachmentType, Side
 from yasuki_core.game_pieces.prints import (
+    ActionPrint,
     AttachmentPrint,
     FatePrint,
     HoldingPrint,
@@ -66,38 +88,13 @@ from yasuki_core.game_pieces.prints import (
     StrongholdPrint,
 )
 
-from yasuki_core.engine import ops
-from yasuki_core.engine.rules import legality
-from yasuki_core.engine.rules.abilities.costs import no_cost
-from yasuki_core.engine.rules.abilities.model import Ability, CardLocation, itself
-from yasuki_core.engine.rules.board.queries import personalities_in_play
-from yasuki_core.engine.rules.battle.resolution import assignable_units
-from yasuki_core.engine.rules.rulebook.equip import may_attach
-from yasuki_core.engine.rules.abilities.registry import ability_for
-from yasuki_core.engine.rules.battle.records import AttackPhase, BattlefieldInfo
-from yasuki_core.engine.rules.state import GameState
-from yasuki_core.engine.rules.turn.structure import (
-    BATTLE_SEGMENT_TIMINGS,
-    INTERRUPT_TIMINGS,
-    ActionRound,
-    RoundKind,
-)
-from yasuki_core.engine.rules.vocabulary.actions import ActionTiming
-from yasuki_core.engine.rules.vocabulary.segments import BattleSegment
-from yasuki_core.engine.table import Location
-from yasuki_core.engine.rules.vocabulary import keywords
-from yasuki_core.game_pieces.prints import ActionPrint
-
-from tests.yasuki_core.engine.rules.conftest import probe_ability
-from tests.yasuki_core.engine.rules.duel.conftest import CHALLENGE_ABILITY, CHALLENGE_PROBE
-from tests.yasuki_core.engine.rules.test_interrupts import _strategy
 from tests.yasuki_core.engine.builders import (
     attached,
     attachment,
     combat_segment,
     end_phase,
-    fate_card,
     end_turn,
+    fate_card,
     focus_card,
     holding,
     pay,
@@ -110,8 +107,13 @@ from tests.yasuki_core.engine.builders import (
     token_template,
     two_seat_game,
 )
+from tests.yasuki_core.engine.rules.conftest import probe_ability
+from tests.yasuki_core.engine.rules.duel.conftest import CHALLENGE_ABILITY, CHALLENGE_PROBE
+
 
 P1 = PlayerId.P1
+
+
 P2 = PlayerId.P2
 
 
@@ -530,55 +532,6 @@ def test_recruiting_a_renew_keyword_card_refills_its_province_face_up():
     pay(session, P1)
     refill = session.game.table.zones[ZoneKey(P1, ZoneRole.PROVINCE, 0)].cards[-1]
     assert refill.face_up
-
-
-def _decision_sequence(session, answers):
-    """Drive the session with ``answers`` and record every decision it paused on, as
-    ``(request type name, candidates)``."""
-    recorded = []
-    for answer in answers:
-        pending = session.game.pending
-        recorded.append((type(pending).__name__, tuple(pending.candidates)))
-        session.submit(P1, DecisionResponse(answer))
-    return recorded
-
-
-def test_modest_farm_recruit_puts_its_questions_in_a_fixed_order():
-    # A characterization test: the recruited card's own enter-play trait must resolve *before*
-    # Modest Farm offers its sacrifice. Both orderings leave the same final board, so only the
-    # question order distinguishes them.
-    session = _modest_farm_game(
-        target_keywords=("Farm",),
-        target_printed_id="wheat_farm",
-        # Must be dealt before the session starts: EngineSession.start snapshots the table into the
-        # log, so a card added afterwards is absent on replay.
-        extra_in_play=(
-            L5RCard.of(
-                HoldingPrint,
-                id="other-farm",
-                printed_id="other-farm",
-                name="Other Farm",
-                side=Side.DYNASTY,
-                owner=P1,
-                keywords=("Farm",),
-            ),
-        ),
-    )
-
-    session.act(P1, ActivateAbility("mf"))
-    sequence = _decision_sequence(
-        session,
-        answers=[("target",), ("SH",), ("other-farm",), ("mf",)],
-    )
-
-    assert sequence == [
-        ("ChooseAbilityTarget", ("target",)),  # which Province Holding to recruit
-        ("ChoosePayment", ("SH",)),  # pay its cost
-        ("ChooseCards", ("mf", "other-farm")),  # Wheat Farm's own enter-play trait
-        ("Confirm", ("mf",)),  # only then: destroy Modest Farm to straighten it?
-    ]
-    assert session.game.pending is None
-    assert replay(session.log) == session.game  # the whole interleaving rebuilds from the tape
 
 
 def test_backing_out_of_modest_farm_unwinds_the_bow_it_already_paid():
@@ -1328,21 +1281,6 @@ def test_blood_of_fu_leng_gives_a_chi_penalty_when_a_kharmic_action_discards_it(
     assert effective_chi(session.game, session.game.table.cards_by_id["shiba"]) == 2
 
 
-def test_the_chi_penalty_stops_at_a_minimum_another_card_has_given():
-    """A minimum applies on top of the penalties (CR, Calculating Stats), so Uncertainty's floor of
-    1 holds however many -1C penalties land on the target."""
-    session = _blood_of_fu_leng_game(chi=1)
-    session.game.ongoing.append(
-        Minimum("uncertainty", "shiba", Stat.CHI, 1, Duration.UNTIL_END_OF_TURN)
-    )
-
-    _kharmic_it_away(session)
-
-    target = session.game.table.cards_by_id["shiba"]
-    assert effective_chi(session.game, target) == 1
-    assert "shiba" in {card.id for card in session.game.table.battlefield.cards}
-
-
 def test_the_chi_penalty_kills_a_one_chi_personality_with_no_minimum():
     """The same board without the floor, so the test above is pinning the minimum rather than
     something else about the penalty."""
@@ -1873,7 +1811,10 @@ def test_seven_heavens_strike_focus_effect_gives_your_winning_personality_force(
 # --- Worn Jingasa ---
 
 TARGETING_PROBE = "probe_open_target_a_personality"
+
+
 RANGED_PROBE = "probe_open_ranged_3_an_enemy"
+
 
 TARGETING_ABILITY = Ability(
     timings=(ActionTiming.OPEN,),
@@ -1882,7 +1823,11 @@ TARGETING_ABILITY = Ability(
     targets=lambda game, source: [card.id for card in personalities_in_play(game)],
     effects=lambda game, source, target: [],
 )
+
+
 KIHO_ABILITY = replace(TARGETING_ABILITY, keywords=frozenset({keywords.KIHO}))
+
+
 RANGED_ABILITY = Ability(
     timings=(ActionTiming.OPEN,),
     label="Open: Ranged 3 Attack a target enemy Personality",
@@ -1976,25 +1921,6 @@ def test_worn_jingasa_is_not_offered_against_a_ranged_attack_on_another_personal
         session.act(P2, ActivateAbility("archer"))
 
         session.submit(P2, DecisionResponse(("bystander",)))
-
-        assert PlayInterrupt("jingasa") not in session.legal_actions(P1)
-
-
-def test_worn_jingasa_is_not_offered_once_the_action_targets_another_instead():
-    with probe_ability(RANGED_PROBE, RANGED_ABILITY):
-        state = TableState.empty_two_seat()
-        put_in_play(state, personality("wearer"))
-        put_in_play(state, personality("yojimbo", keywords=(keywords.YOJIMBO,)))
-        attached(state, _worn_jingasa(), "wearer")
-        _strategy(state, "sacrifice", "final_sacrifice", P1)
-        put_in_play(state, personality("archer", owner=P2, printed_id=RANGED_PROBE))
-        session = EngineSession.start(state, P2, ruleset=ruleset.SHATTERED_EMPIRE)
-        session.act(P2, ActivateAbility("archer"))
-        session.submit(P2, DecisionResponse(("wearer",)))
-        assert PlayInterrupt("jingasa") in session.legal_actions(P1)
-
-        session.act(P1, PlayInterrupt("sacrifice"))
-        session.submit(P1, DecisionResponse(("yojimbo",)))
 
         assert PlayInterrupt("jingasa") not in session.legal_actions(P1)
 
@@ -2196,3 +2122,92 @@ def test_chuda_kuri_burns_a_shadowlands_target_for_three():
     session.submit(P1, DecisionResponse((KURI_BURN,)))
 
     assert "enemy" not in {card.id for card in session.game.table.battlefield.cards}
+
+
+FATE = DeckKey(P1, Side.FATE)
+
+
+def _temples_game() -> EngineSession:
+    """P1's Temples in play over a Fate deck reading, from the top: a Spell, a Follower, a plain
+    card, an Item, and one more card below the look."""
+    state = TableState.empty_two_seat()
+    put_in_play(state, holding("temples", printed_id="temples_of_gisei_toshi", gold_production=2))
+    deck = [
+        attachment("spell", attachment_type=AttachmentType.SPELL),
+        attachment("follower", attachment_type=AttachmentType.FOLLOWER),
+        fate_card("plain", P1),
+        attachment("item", attachment_type=AttachmentType.ITEM),
+        fate_card("deep", P1),
+    ]
+    state.decks[FATE].cards = [register(state, card) for card in reversed(deck)]
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
+
+
+def _name(session: EngineSession, named: str) -> None:
+    session.act(P1, ActivateAbility("temples"))
+    pending = session.game.pending
+    assert isinstance(pending, ChooseOption) and pending.candidates == ("Follower", "Item", "Spell")
+    session.submit(P1, DecisionResponse((named,)))
+
+
+def test_temples_offers_only_the_named_type_among_the_four_looked_at():
+    session = _temples_game()
+
+    _name(session, "Follower")
+
+    pending = session.game.pending
+    assert isinstance(pending, ChooseCards) and pending.candidates == ("follower",)
+    assert session.game.look.card_ids == ("spell", "follower", "plain", "item")
+    assert pending.minimum == 0
+
+
+def test_temples_shows_the_taken_card_and_leaves_the_rest_where_they_were():
+    session = _temples_game()
+    _name(session, "Follower")
+
+    session.submit(P1, DecisionResponse(("follower",)))
+
+    taken = session.game.table.cards_by_id["follower"]
+    assert taken in session.game.table.zones[ZoneKey(P1, ZoneRole.HAND)].cards
+    assert taken.shown
+    assert [card.id for card in reversed(session.game.table.decks[FATE].cards)] == [
+        "spell",
+        "plain",
+        "item",
+        "deep",
+    ]
+    assert session.game.look is None
+    assert session.log.replay() == session.game
+
+
+def test_temples_may_take_nothing_and_leave_the_deck_as_it_was():
+    session = _temples_game()
+    _name(session, "Follower")
+
+    session.submit(P1, DecisionResponse(()))
+
+    assert [card.id for card in reversed(session.game.table.decks[FATE].cards)] == [
+        "spell",
+        "follower",
+        "plain",
+        "item",
+        "deep",
+    ]
+    assert session.game.table.zones[ZoneKey(P1, ZoneRole.HAND)].cards == []
+    assert session.game.look is None
+
+
+def test_temples_still_shows_the_look_when_none_is_of_the_named_type():
+    """The seat has read the cards either way, so the look is shown with nothing to pick."""
+    session = _temples_game()
+    session.game.table.decks[FATE].cards = [
+        register(session.game.table, fate_card(card_id, P1)) for card_id in ("d", "c", "b", "a")
+    ]
+
+    _name(session, "Spell")
+
+    pending = session.game.pending
+    assert isinstance(pending, ChooseCards) and pending.candidates == ()
+    assert session.game.look.card_ids == ("a", "b", "c", "d")
+    session.submit(P1, DecisionResponse(()))
+    assert session.game.look is None

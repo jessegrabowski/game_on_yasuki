@@ -15,7 +15,7 @@ from yasuki_core.game_pieces.cards import L5RCard
 def resolve_invest(ctx: TriggerContext) -> list[Effect]:
     """After a card enters play, the Invest the action bringing it in paid for resolves, for the
     Gold Invested. The effects are the Invest trait's, not the action's (CR, Invest)."""
-    ability = invest_for(ctx.card)
+    ability = invest_for(ctx.game, ctx.card)
     if ability is None:
         return []
     invested = [

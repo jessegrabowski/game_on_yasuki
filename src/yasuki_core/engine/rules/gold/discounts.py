@@ -22,7 +22,7 @@ recruit_discount = RECRUIT_DISCOUNTS.make_decorator()
 def effective_recruit_discount(game: GameState, card: L5RCard) -> int:
     """The gold ``card`` costs less to recruit from its own conditional cost-reduction ability, or 0
     when it has none."""
-    handler = RECRUIT_DISCOUNTS.get(card.printed_id)
+    handler = RECRUIT_DISCOUNTS.get(card.printed_id, ruleset_name=game.ruleset.name)
     if handler is None:
         return 0
     return handler(card, game, card.owner)
@@ -38,7 +38,7 @@ invest_discount = INVEST_DISCOUNTS.make_decorator()
 
 def effective_invest_discount(game: GameState, card: L5RCard) -> int:
     """The gold ``card``'s Invest costs less from its own conditional reduction, or 0 with none."""
-    handler = INVEST_DISCOUNTS.get(card.printed_id)
+    handler = INVEST_DISCOUNTS.get(card.printed_id, ruleset_name=game.ruleset.name)
     if handler is None:
         return 0
     return handler(card, game, card.owner)
@@ -114,7 +114,8 @@ def effective_action_discount(game: GameState, purchase: Purchase) -> int:
         handler(game, granter, purchase)
         for granter in game.table.battlefield.cards
         if granter.owner is purchase.seat
-        and (handler := ACTION_DISCOUNTS.get(granter.printed_id)) is not None
+        and (handler := ACTION_DISCOUNTS.get(granter.printed_id, ruleset_name=game.ruleset.name))
+        is not None
     )
 
 

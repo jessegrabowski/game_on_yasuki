@@ -38,7 +38,6 @@ yasuki_core.engine.rules.abilities.registry
     printed_line_without_cost
     register_ability
     register_interrupt
-    register_invest
     register_keyword_ability
     register_keyword_interrupt
     register_location_ability

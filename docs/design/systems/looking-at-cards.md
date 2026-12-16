@@ -28,7 +28,7 @@ name the same cards. A resolver asking the next question reads {func}`~.remainin
 the look filtered to the cards still in the deck, so a card an earlier answer moved to hand has
 already left the pool:
 
-```{literalinclude} ../../../src/yasuki_core/engine/rules/cards/a_line_in_the_sand.py
+```{literalinclude} ../../../src/yasuki_core/engine/rules/cards/shattered_empire.py
 :pyobject: _resolve_beset_from_all_sides
 :language: python
 ```

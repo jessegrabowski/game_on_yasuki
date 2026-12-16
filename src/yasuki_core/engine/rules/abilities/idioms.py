@@ -5,7 +5,7 @@ from collections.abc import Callable
 from dataclasses import replace
 
 from yasuki_core.engine.table import controller_of
-from yasuki_core.engine.registrar import HandlerRegistry
+from yasuki_core.engine.registrar import HandlerRegistry, RulesetNames
 from yasuki_core.engine.rules.abilities.costs import no_cost
 from yasuki_core.engine.players import PlayerId, Rulebook
 from yasuki_core.engine.rules.abilities.model import Ability, CardLocation, Label
@@ -91,7 +91,7 @@ def register_entry(
     key: str | None = None,
     label: str | None = None,
     ability_keywords: frozenset[str] = frozenset(),
-    ruleset: str | None = None,
+    ruleset: RulesetNames = None,
 ) -> None:
     """Register ``printed_id``'s ability to put itself into play from hand.
 
@@ -121,8 +121,8 @@ def register_entry(
         an ability. Default None, which shows the printed ability.
     ability_keywords : frozenset of str, optional
         The ability keywords the entry prints, as in "Political Open". Default empty.
-    ruleset : str, optional
-        The name of the one ruleset the entry is in force under, for a card whose text differs
+    ruleset : str or tuple of str, optional
+        The name of each ruleset the entry is in force under, for a card whose text differs
         between arcs. Default None, for a text every arc reads.
     """
     timings = timing if isinstance(timing, tuple) else (timing,)
@@ -172,7 +172,7 @@ def register_entry(
 
 
 def register_ring(
-    printed_id: str, *, ability: Ability, pitch: Label | None, ruleset: str | None = None
+    printed_id: str, *, ability: Ability, pitch: Label | None, ruleset: RulesetNames = None
 ) -> None:
     """Register a Ring's printed ability, and the cast that discards the Ring from hand to use it.
 
@@ -192,8 +192,8 @@ def register_ring(
         :func:`~.printed_line_without_cost` for the trait every Ring prints, or the card's own
         wording for a Ring whose cast does something else. None for a Ring that prints no such
         trait.
-    ruleset : str, optional
-        The name of the one ruleset both registrations are in force under, for a Ring whose text
+    ruleset : str or tuple of str, optional
+        The name of each ruleset both registrations are in force under, for a Ring whose text
         differs between arcs. Default None, for a text every arc reads.
     """
     register_ability(printed_id, replace(ability, ruleset=ruleset))
@@ -243,7 +243,7 @@ def register_trait_entry(
     event_type: type,
     guard: Callable[[TriggerContext], bool],
     *,
-    ruleset: str | None = None,
+    ruleset: RulesetNames = None,
 ) -> None:
     """Register ``printed_id``'s "Play after X" trait: from hand, when ``event_type`` fires and
     ``guard`` holds, its owner is asked whether to put it into play.
@@ -261,8 +261,8 @@ def register_trait_entry(
         The event whose resolution the text names.
     guard : callable
         Maps the trigger context to whether this firing fulfills the condition.
-    ruleset : str, optional
-        The name of the one ruleset the trait is in force under, for a card whose text differs
+    ruleset : str or tuple of str, optional
+        The name of each ruleset the trait is in force under, for a card whose text differs
         between arcs. Default None, for a text every arc reads.
     """
 
@@ -273,7 +273,7 @@ def register_trait_entry(
 
 
 def register_condition_entry(
-    printed_id: str, condition: WatchedCondition, *, ruleset: str | None = None
+    printed_id: str, condition: WatchedCondition, *, ruleset: RulesetNames = None
 ) -> None:
     """Register ``printed_id``'s "Play if X" trait: from hand, each time ``condition`` becomes true,
     its owner is asked whether to put it into play.
@@ -290,8 +290,8 @@ def register_condition_entry(
         The card's printed id.
     condition : callable
         Maps ``(game, card)`` to whether the condition holds for that copy right now.
-    ruleset : str, optional
-        The name of the one ruleset the trait is in force under, for a card whose text differs
+    ruleset : str or tuple of str, optional
+        The name of each ruleset the trait is in force under, for a card whose text differs
         between arcs. Default None, for a text every arc reads.
     """
 
@@ -334,7 +334,7 @@ def register_event_entry(
     *,
     timing: ActionTiming = ActionTiming.OPEN,
     ability_keywords: frozenset[str] = frozenset(),
-    ruleset: str | None = None,
+    ruleset: RulesetNames = None,
 ) -> None:
     """Register ``printed_id``'s "put this Event into play" action, taken from the Province it
     sits face-up in.
@@ -350,7 +350,7 @@ def register_event_entry(
         The designator the entry is taken under. Default ``OPEN``, which most Events print.
     ability_keywords : frozenset of str, optional
         The ability keywords the entry prints, as in "Political Open". Default empty.
-    ruleset : str, optional
+    ruleset : str or tuple of str, optional
         The ruleset the entry is in force under, for an Event whose text one arc rewrote. Default
         None, every arc.
     """
@@ -381,7 +381,7 @@ def register_yu(
     printed_id: str,
     effects: Callable[[TriggerContext], list[Effect]],
     *,
-    ruleset: str | None = None,
+    ruleset: RulesetNames = None,
 ) -> None:
     """Register ``printed_id``'s Yu trait: "Before a card with the Yu trait is destroyed by another
     player's action during battle, or during resolution, resolve the Yu effect" (ShE datasheet, The
@@ -400,8 +400,8 @@ def register_yu(
         The card's printed id.
     effects : callable
         Maps the trigger context to the Yu effect.
-    ruleset : str, optional
-        The name of the one ruleset the trait is in force under. Default None, for every arc.
+    ruleset : str or tuple of str, optional
+        The name of each ruleset the trait is in force under. Default None, for every arc.
 
     Raises
     ------
@@ -421,7 +421,7 @@ def register_granted_yu(
     reaches: Reach,
     effects: Callable[[TriggerContext], list[Effect]],
     *,
-    ruleset: str | None = None,
+    ruleset: RulesetNames = None,
 ) -> None:
     """Register the Yu trait ``printed_id`` gives the cards ``reaches`` names, as "Your Followers
     and Personalities at this battlefield have, 'Yu: ...'" reads, or, with
@@ -438,8 +438,8 @@ def register_granted_yu(
         Maps ``(game, granting card, card)`` to whether the grant gives ``card`` the Yu now.
     effects : callable
         Maps the trigger context to the Yu effect.
-    ruleset : str, optional
-        The name of the one ruleset the grant is in force under. Default None, for every arc.
+    ruleset : str or tuple of str, optional
+        The name of each ruleset the grant is in force under. Default None, for every arc.
 
     Raises
     ------
@@ -566,7 +566,8 @@ def _by_cause(ctx: TriggerContext) -> _YuResolution:
     widenings = [
         widening
         for source in ctx.game.table.battlefield.cards
-        if (widening := YU_WIDENINGS.get(source.printed_id)) is not None
+        if (widening := YU_WIDENINGS.get(source.printed_id, ruleset_name=ctx.game.ruleset.name))
+        is not None
         and widening.covers(ctx.game, source, ctx.card)
     ]
     if any(not widening.chosen for widening in widenings):
@@ -614,6 +615,7 @@ def register_terrain(
     *,
     timings: tuple[ActionTiming, ...] = (ActionTiming.BATTLE,),
     ability_keywords: frozenset[str] = frozenset(),
+    ruleset: RulesetNames = None,
 ) -> None:
     """Register ``printed_id``'s "Battle: Destroy a Terrain (if able). Put this Terrain into play."
 
@@ -631,6 +633,8 @@ def register_terrain(
         The designators the entry is taken under, as in "Battle/Engage". Default ``BATTLE``.
     ability_keywords : frozenset of str, optional
         The ability keywords the entry prints, as in "Political Terrain Battle". Default empty.
+    ruleset : str or tuple of str, optional
+        The name of each ruleset the entry is in force under. Default None, for every arc.
     """
 
     def targets(game: GameState, source: L5RCard) -> list[str]:
@@ -666,6 +670,7 @@ def register_terrain(
             hits_every_target=True,
             located_at=(CardLocation.HAND,),
             keywords=ability_keywords,
+            ruleset=ruleset,
         ),
     )
 

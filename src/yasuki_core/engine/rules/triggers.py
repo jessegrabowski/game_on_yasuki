@@ -3,6 +3,7 @@ from typing import NamedTuple
 from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass, field, replace
 
+from yasuki_core.engine.registrar import RulesetNames
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.vocabulary.game_events import (
     ActionResolved,
@@ -96,15 +97,15 @@ class Registration(NamedTuple):
     ----------
     trigger : callable
         What runs when the event fires.
-    ruleset : str or None
-        The one ruleset the trigger is read under, or None for every arc.
+    ruleset : str, tuple of str, or None
+        Each ruleset the trigger is read under, or None for every arc.
     boundary : Boundary or None
         The edge of its own step the trigger answers, for an event announced at each of them. None
         for an event with one firing.
     """
 
     trigger: Trigger
-    ruleset: str | None
+    ruleset: RulesetNames
     boundary: Boundary | None = None
 
 
@@ -153,7 +154,7 @@ def on(
     printed_id: str,
     *,
     where: tuple[CardLocation, ...] = (CardLocation.BATTLEFIELD,),
-    ruleset: str | None = None,
+    ruleset: RulesetNames = None,
     boundary: Boundary | None = None,
     label: TriggerLabel = printed_trait,
 ) -> Callable[[Trigger], Trigger]:
@@ -169,8 +170,8 @@ def on(
         Where the card must be for the trigger to fire. A card in hand answers only when its
         registration says so, as a Ring whose text reads "Play after X" does. Default the
         battlefield alone.
-    ruleset : str, optional
-        The name of the one ruleset the trigger is in force under, for a card whose text differs
+    ruleset : str or tuple of str, optional
+        The name of each ruleset the trigger is in force under, for a card whose text differs
         between arcs. Default None, for a text every arc reads.
     boundary : :class:`~yasuki_core.engine.rules.vocabulary.segments.Boundary`, optional
         Which edge of its own step the trigger answers. Required for an event announced at both
@@ -233,13 +234,13 @@ class GrantedTrigger(NamedTuple):
         Maps ``(game, granting card, card)`` to whether the grant gives ``card`` the trigger now.
     trigger : callable
         What runs when the event fires, with the reached card as its context card.
-    ruleset : str or None
-        The one ruleset the grant is read under, or None for every arc.
+    ruleset : str, tuple of str, or None
+        Each ruleset the grant is read under, or None for every arc.
     """
 
     reaches: Reach
     trigger: Trigger
-    ruleset: str | None
+    ruleset: RulesetNames
 
 
 # event type -> the granting card's printed id -> the triggers it gives. A granting card answers
@@ -253,7 +254,7 @@ def granted_trigger(
     *,
     reaches: Reach,
     label: TriggerLabel,
-    ruleset: str | None = None,
+    ruleset: RulesetNames = None,
 ) -> Callable[[Trigger], Trigger]:
     """Register the decorated function as a trigger ``printed_id`` gives every card ``reaches``
     names while the granting card is in play, answering the events that name the reached card, as
@@ -270,8 +271,8 @@ def granted_trigger(
         Maps ``(game, granting card, card)`` to whether the grant gives ``card`` the trigger now.
     label : callable
         Maps ``(game, card)`` to the trigger's name for the active player.
-    ruleset : str, optional
-        The name of the one ruleset the grant is in force under. Default None, for every arc.
+    ruleset : str or tuple of str, optional
+        The name of each ruleset the grant is in force under. Default None, for every arc.
     """
 
     def register(trigger: Trigger) -> Trigger:
@@ -301,15 +302,15 @@ class Watch(NamedTuple):
         The trigger run when the condition becomes true.
     where : tuple of :class:`~yasuki_core.engine.rules.vocabulary.locations.CardLocation`
         Where the card must be for the watch to be read.
-    ruleset : str or None
-        The one ruleset the watch is read under, or None for every arc.
+    ruleset : str, tuple of str, or None
+        Each ruleset the watch is read under, or None for every arc.
     """
 
     key: str
     condition: WatchedCondition
     reaction: Trigger
     where: tuple[CardLocation, ...]
-    ruleset: str | None
+    ruleset: RulesetNames
 
 
 # printed id -> the conditions a copy of it watches. Read each time the board settles.
@@ -323,7 +324,7 @@ def watch(
     condition: WatchedCondition,
     reaction: Trigger,
     where: tuple[CardLocation, ...] = (CardLocation.HAND,),
-    ruleset: str | None = None,
+    ruleset: RulesetNames = None,
 ) -> None:
     """Run ``reaction`` for a copy of ``printed_id`` each time ``condition`` becomes true while the
     copy is where ``where`` names, the way a triggered trait answers an event (CR, "If" Triggers).
@@ -344,8 +345,8 @@ def watch(
         The trigger run when the condition becomes true, handed the announcement as its event.
     where : tuple of :class:`~yasuki_core.engine.rules.vocabulary.locations.CardLocation`, optional
         Where the copy must be for the watch to be read. Default the hand alone.
-    ruleset : str, optional
-        The name of the one ruleset the watch is in force under, for a card whose text differs
+    ruleset : str or tuple of str, optional
+        The name of each ruleset the watch is in force under, for a card whose text differs
         between arcs. Default None, for a text every arc reads.
     """
     _WATCHES.setdefault(printed_id, []).append(Watch(key, condition, reaction, where, ruleset))

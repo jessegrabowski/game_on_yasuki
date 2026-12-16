@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 from types import UnionType
 
+from yasuki_core.engine.registrar import RulesetNames
 from yasuki_core.engine.rules.abilities.costs import Cost, no_cost, priced_cost
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming, BattleDesignator
 from yasuki_core.engine.rules.effects import Effect, Simultaneously
@@ -101,8 +102,8 @@ class Interrupt[T: Effect]:
         Whether the Interrupt answers every effect of the action it could, at once, as "negate
         the action's effects" does, instead of one the seat picks. ``interrupt`` is then asked of
         each effect as it comes up to resolve, and its own ``effects`` resolve once. Default False.
-    ruleset : str, optional
-        The name of the one :class:`~yasuki_core.ruleset.Ruleset` the Interrupt is in force under,
+    ruleset : str or tuple of str, optional
+        The name of each :class:`~yasuki_core.ruleset.Ruleset` the Interrupt is in force under,
         for a card whose text was rewritten between arcs under one id. Default None, for an
         Interrupt every arc reads.
     key : str, optional
@@ -134,7 +135,7 @@ class Interrupt[T: Effect]:
     cost: Cost = no_cost
     targets: Callable[[GameState, L5RCard, T], tuple[str, ...]] | None = None
     answers_every: bool = False
-    ruleset: str | None = None
+    ruleset: RulesetNames = None
     key: str | None = None
     keywords: frozenset[str] = frozenset()
     limit: InterruptLimit = InterruptLimit.ONCE_PER_TURN
@@ -295,8 +296,8 @@ class Ability:
         decline it, but resolved as a trait's effects, with no Interrupt step against them. A trait
         is not an action (CR, Traits), so a card reading "your action" does not see its effects.
         Default False.
-    ruleset : str, optional
-        The name of the one :class:`~yasuki_core.ruleset.Ruleset` the ability is in force under,
+    ruleset : str or tuple of str, optional
+        The name of each :class:`~yasuki_core.ruleset.Ruleset` the ability is in force under,
         for a card whose text was rewritten between arcs under one id. Default None, for an
         ability every arc reads.
     from_keyword : str, optional
@@ -355,7 +356,7 @@ class Ability:
     unstoppable: bool = False
     trait: bool = False
     targeting_message: str | None = None
-    ruleset: str | None = None
+    ruleset: RulesetNames = None
     from_keyword: str | None = None
     from_rulebook: bool = False
     targets_after_cost: bool = False

@@ -105,7 +105,9 @@ class PayingAgent:
     def decide(self, request: DecisionRequest, view: GameView) -> DecisionResponse:
         if isinstance(request, ChoosePayment):
             return self._pay(request)
-        if isinstance(request, Confirm) and is_production_window(request, view.table.battlefield):
+        if isinstance(request, Confirm) and is_production_window(
+            request, view.table.battlefield, ruleset_name=view.ruleset_name
+        ):
             declined = DecisionResponse()
             if self._needs_a_grant or not request.accepts(declined):
                 return DecisionResponse(request.candidates)

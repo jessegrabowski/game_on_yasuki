@@ -51,7 +51,7 @@ def disciplined(amount: int) -> DisciplineCost:
 def discipline_cost(game: GameState, card: L5RCard) -> int | None:
     """The Gold ``card``'s Discipline costs, the least of what it prints and what the cards its
     owner controls give it, or None when it has no Discipline."""
-    printed = DISCIPLINES.get(card.printed_id)
+    printed = DISCIPLINES.get(card.printed_id, ruleset_name=game.ruleset.name)
     costs = [] if printed is None else [printed(game, card)]
     costs.extend(
         grant(game, granter, card) for granter, grant in discipline_granters(game, card.owner)
@@ -65,14 +65,16 @@ def discipline_granters(game: GameState, seat: PlayerId) -> list[tuple[L5RCard, 
     return [
         (card, grant)
         for card in game.table.battlefield.cards
-        if card.owner is seat and (grant := DISCIPLINE_GRANTS.get(card.printed_id)) is not None
+        if card.owner is seat
+        and (grant := DISCIPLINE_GRANTS.get(card.printed_id, ruleset_name=game.ruleset.name))
+        is not None
     ]
 
 
-def may_have_discipline(card: L5RCard, *, granted: bool) -> bool:
+def may_have_discipline(game: GameState, card: L5RCard, *, granted: bool) -> bool:
     """Whether ``card`` could have Discipline: it prints one, or a card its owner controls gives
     some, as ``granted`` says. What a pass over a discard pile asks before pricing anything."""
-    return granted or card.printed_id in DISCIPLINES
+    return granted or DISCIPLINES.holds(card.printed_id, ruleset_name=game.ruleset.name)
 
 
 def in_discard_pile(game: GameState, card: L5RCard) -> bool:

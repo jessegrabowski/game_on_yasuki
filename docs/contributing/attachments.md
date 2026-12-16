@@ -22,7 +22,7 @@ and are not the same cost.
 {card}`Touch of Death` charges the written-out form, "Bow this Shugenja to destroy a target bowed
 Personality", and destroys itself as part of the effect:
 
-```{literalinclude} ../../src/yasuki_core/engine/rules/cards/imperial_edition.py
+```{literalinclude} ../../src/yasuki_core/engine/rules/cards/shattered_empire.py
 :start-at: def _touch_of_death_effects(
 :end-at: cost=bow_parent_cost,
 :language: python
@@ -39,7 +39,7 @@ Personality", and destroys itself as part of the effect:
 reads "This Personality has +1PH", and only the second half is a handler. The handler's first line
 says whom the grant reaches, here the Personality the Item hangs on:
 
-```{literalinclude} ../../src/yasuki_core/engine/rules/cards/ivory_edition.py
+```{literalinclude} ../../src/yasuki_core/engine/rules/cards/shattered_empire.py
 :pyobject: _haramaki_do_stat_grant
 :language: python
 ```
@@ -55,7 +55,7 @@ A printed number on an attachment already reaches the unit through {func}`~.unit
 The rulebook's own limits, one Weapon and Two-Handed exclusivity, are already code. A restriction
 that only one card states is registered with that card:
 
-```{literalinclude} ../../src/yasuki_core/engine/rules/cards/the_hidden_city.py
+```{literalinclude} ../../src/yasuki_core/engine/rules/cards/shattered_empire.py
 :pyobject: _brothers_in_arms_attach_restriction
 :language: python
 ```

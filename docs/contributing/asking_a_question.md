@@ -35,7 +35,7 @@ to the opponent, who would otherwise learn the hand held it.
 {class}`~.AskAmount` takes the amounts the seat may name. {card}`Hired Killer` asks how much Gold
 to spend, and the answer decides what the card can reach:
 
-```{literalinclude} ../../src/yasuki_core/engine/rules/cards/lotus_edition.py
+```{literalinclude} ../../src/yasuki_core/engine/rules/cards/shattered_empire.py
 :pyobject: _hired_killer_amounts
 :language: python
 ```
@@ -45,7 +45,7 @@ step C (CR, Action Sequence). {func}`~.declare_amount` asks it, and its answer i
 recorded as the action's `amount_declared`. The ability sets `targets_after_cost`, so its
 `targets` are read once the cost is paid, and they and its `effects` read `game.amount_declared`:
 
-```{literalinclude} ../../src/yasuki_core/engine/rules/cards/lotus_edition.py
+```{literalinclude} ../../src/yasuki_core/engine/rules/cards/shattered_empire.py
 :pyobject: _hired_killer_targets
 :language: python
 ```
@@ -66,7 +66,7 @@ would make it a payment, which neither reaches. A count of targets the amount bu
 {class}`~.Choose` collects ids. {card}`Ichiro Yojimbo` creates a second Follower and lets its
 controller pick who carries it:
 
-```{literalinclude} ../../src/yasuki_core/engine/rules/cards/code_of_bushido.py
+```{literalinclude} ../../src/yasuki_core/engine/rules/cards/shattered_empire.py
 :pyobject: _ichiro_yojimbo_entered_play
 :language: python
 ```
@@ -75,7 +75,7 @@ The candidates are worked out first, and an empty list ends it there. The two nu
 are the minimum and the maximum. The string names the resolver, which turns the answer into
 effects:
 
-```{literalinclude} ../../src/yasuki_core/engine/rules/cards/code_of_bushido.py
+```{literalinclude} ../../src/yasuki_core/engine/rules/cards/shattered_empire.py
 :pyobject: _resolve_ichiro_yojimbo
 :language: python
 ```
@@ -183,7 +183,7 @@ Where one half of a text is a card and the other is not, {class}`~.Choose` takes
 Its `options` are the answers that are not cards, and the seat names one thing: a candidate, or
 an option. {card}`Tamori Tsushima` puts a Ring from hand into play or creates a Yojimbo instead:
 
-```{literalinclude} ../../src/yasuki_core/engine/rules/cards/onyx_edition.py
+```{literalinclude} ../../src/yasuki_core/engine/rules/cards/shattered_empire.py
 :pyobject: _tamori_tsushima_effects
 :language: python
 ```
@@ -205,7 +205,7 @@ for one decision, and the second question repeats what the first already settled
 {class}`~.AskDistribution` hands out several things among several recipients.
 {card}`Suiteiru no Oni` deals Oni Followers among a seat's Personalities:
 
-```{literalinclude} ../../src/yasuki_core/engine/rules/cards/promotional_diamond.py
+```{literalinclude} ../../src/yasuki_core/engine/rules/cards/shattered_empire.py
 :pyobject: _suiteiru_no_oni_effects
 :language: python
 ```
@@ -217,7 +217,7 @@ A recipient named twice gets two.
 {class}`~.Arrange` asks the seat to put cards in an order, for "put the rest back in any order".
 {card}`Banish All Doubt` looks at four, puts one in hand, and puts the other three on the bottom:
 
-```{literalinclude} ../../src/yasuki_core/engine/rules/cards/the_harbinger.py
+```{literalinclude} ../../src/yasuki_core/engine/rules/cards/shattered_empire.py
 :pyobject: _resolve_banish_all_doubt
 :language: python
 ```

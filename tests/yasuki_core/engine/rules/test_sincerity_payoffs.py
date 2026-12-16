@@ -24,7 +24,15 @@ from tests.yasuki_core.engine.builders import province_card
 
 
 def _recruit_game(
-    holding_id, printed_id, *, sincerity, keywords=("Sincerity",), gold_cost=2, gp=2, producer_gp=8
+    holding_id,
+    printed_id,
+    *,
+    sincerity,
+    keywords=("Sincerity",),
+    gold_cost=2,
+    gp=2,
+    producer_gp=8,
+    arc=ruleset.SHATTERED_EMPIRE,
 ):
     """A Dynasty-phase session with a producer and a face-up Sincerity holding, pre-seeded with
     ``sincerity`` tokens, sitting in a province ready to recruit."""
@@ -73,7 +81,7 @@ def _recruit_game(
     province = ProvinceZone(owner=PlayerId.P1)
     province.add(holding)
     state.zones[ZoneKey(PlayerId.P1, ZoneRole.PROVINCE, 0)] = province
-    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
+    session = EngineSession.start(state, PlayerId.P1, ruleset=arc)
     end_phase(session)  # Action -> Battle
     end_phase(session)  # Battle -> Dynasty
     return session
@@ -99,7 +107,9 @@ def test_recruiting_announces_the_sincerity_tokens_it_clears():
 
 
 def test_pawnbroker_turns_each_sincerity_token_into_a_wealth_token():
-    session = _recruit_game("pb", "pawnbroker", sincerity=3, keywords=("Market", "Sincerity"), gp=0)
+    session = _recruit_game(
+        "pb", "pawnbroker", sincerity=3, keywords=("Market", "Sincerity"), gp=0, arc=ruleset.ONYX
+    )
     _recruit(session, "pb")
     assert session.game.table.cards_by_id["pb"].counters == {"wealth": 3}  # 3 sincerity -> 3 wealth
 
@@ -153,6 +163,7 @@ def test_the_kurai_district_court_produces_gold_from_its_sincerity_on_entry():
     session = _recruit_game(
         "kd",
         "the_kurai_district_court",
+        arc=ruleset.ONYX,
         sincerity=3,
         keywords=("Court", "Sincerity"),
         gold_cost=2,
@@ -165,7 +176,9 @@ def test_the_kurai_district_court_produces_gold_from_its_sincerity_on_entry():
 
 
 def test_a_sincerity_payoff_recruit_replays_and_round_trips():
-    session = _recruit_game("pb", "pawnbroker", sincerity=2, keywords=("Market", "Sincerity"), gp=0)
+    session = _recruit_game(
+        "pb", "pawnbroker", sincerity=2, keywords=("Market", "Sincerity"), gp=0, arc=ruleset.ONYX
+    )
     _recruit(session, "pb")
     restored = game_log_from_dict(json.loads(json.dumps(game_log_to_dict(session.log))))
     assert restored.replay() == session.game

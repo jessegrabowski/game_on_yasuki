@@ -104,10 +104,10 @@ def registered_ids(module: pathlib.Path) -> tuple[str, ...]:
     return tuple(card_id for card_id, _ in scoped_registrations(module))
 
 
-def scoped_registrations(module: pathlib.Path) -> tuple[tuple[str, str | None], ...]:
+def scoped_registrations(module: pathlib.Path) -> tuple[tuple[str, tuple[str, ...] | None], ...]:
     """Each card id ``module`` registers a handler for, in source order and with repeats, paired
-    with the ``ruleset`` constant the registration names as ``ruleset=ruleset.X.name``, or None
-    when it names none.
+    with the ``ruleset`` constants the registration names, as ``ruleset=ruleset.X.name`` or a tuple
+    of them, or None when it names none.
 
     Sorted by position rather than taken in walk order: ``ast.walk`` is breadth-first, so a bare
     ``register_ability(...)`` statement is reached before a decorator further up the file, and the
@@ -121,21 +121,22 @@ def scoped_registrations(module: pathlib.Path) -> tuple[tuple[str, str | None], 
                 argument = node.args[-1] if node.func.id == "on" else node.args[0]
                 if isinstance(argument, ast.Constant) and isinstance(argument.value, str):
                     position = (argument.lineno, argument.col_offset)
-                    found.append((position, argument.value, _ruleset_named(node)))
+                    found.append((position, argument.value, _rulesets_named(node)))
     return tuple((card_id, scope) for _, card_id, scope in sorted(found))
 
 
 RULESET_NAME = re.compile(r"ruleset\.(\w+)\.name")
+RULESET_NAMES = re.compile(rf"\(?{RULESET_NAME.pattern}(, {RULESET_NAME.pattern})*,?\)?")
 
 
-def _ruleset_named(registration: ast.Call) -> str | None:
-    """The ``X`` in a ``ruleset=ruleset.X.name`` keyword anywhere in the registration, including on
-    an ``Ability(...)`` built inside it, or None."""
+def _rulesets_named(registration: ast.Call) -> tuple[str, ...] | None:
+    """Each ``X`` in a ``ruleset=ruleset.X.name`` keyword, or a tuple of them, anywhere in the
+    registration, including on an ``Ability(...)`` built inside it, or None."""
     for node in ast.walk(registration):
         if isinstance(node, ast.keyword) and node.arg == "ruleset":
-            spelled = RULESET_NAME.fullmatch(ast.unparse(node.value))
-            if spelled is not None:
-                return spelled.group(1)
+            spelled = ast.unparse(node.value)
+            if RULESET_NAMES.fullmatch(spelled) is not None:
+                return tuple(RULESET_NAME.findall(spelled))
     return None
 
 

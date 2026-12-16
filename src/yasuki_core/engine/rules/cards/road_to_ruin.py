@@ -1,3 +1,5 @@
+from yasuki_core.engine.rules.rulebook.favor_payment import favor_payer
+from yasuki_core import ruleset
 from dataclasses import replace
 
 from yasuki_core.engine.players import PlayerId, Trait
@@ -133,6 +135,28 @@ from yasuki_core.game_pieces.prints import (
 )
 
 
+# --- Commanding Favor ---
+
+
+@favor_payer("commanding_favor", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))
+def _commanding_favor_favor_payer(game: GameState, card: L5RCard) -> list[Effect] | None:
+    """ "Interrupt: Discard this Event from play to pay the action's :favor: cost."
+
+    Implemented as a payer priced at discarding itself rather than as the printed Interrupt. The
+    printed timing cannot be honored: costs are paid at step B of the Action Sequence and Interrupts
+    are played at D. It pays the cost outright rather than substituting for a discard, so it is
+    offered to a seat that holds no Favor at all.
+    """
+    return [Discard(card.id, card.owner)]
+
+
+register_event_entry(
+    "commanding_favor",
+    timing=ActionTiming.DYNASTY,
+    ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
+)
+
+
 # --- Desperate Melee ---
 
 DESPERATE_MELEE_MOST_FOLLOWERS = 2
@@ -218,6 +242,7 @@ register_ability(
         ),
         effects_for_groups=_desperate_melee_effects,
         located_at=(CardLocation.HAND,),
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -248,6 +273,7 @@ register_ability(
         targets=_dull_tanto_targets,
         targeting_message="a Personality",
         effects=_dull_tanto_effects,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -256,7 +282,9 @@ register_ability(
 
 GRIM_REALITY_FORCE_PENALTY = 3
 
-register_discipline("grim_reality", disciplined(2))
+register_discipline(
+    "grim_reality", disciplined(2), ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name)
+)
 
 
 def _grim_reality_targets(game: GameState, source: L5RCard) -> list[str]:
@@ -292,6 +320,7 @@ register_ability(
         targeting_message="an enemy Follower or Personality",
         effects=_grim_reality_effects,
         located_at=(CardLocation.HAND,),
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -390,6 +419,7 @@ register_ability(
         effects=_houhou_experienced_effects,
         hits_every_target=True,
         located_at=(CardLocation.DISCARD,),
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -447,6 +477,7 @@ register_ability(
         effects_for_groups=_is_that_all_fear_effects,
         located_at=(CardLocation.HAND,),
         key="fear",
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 register_ability(
@@ -460,6 +491,7 @@ register_ability(
         located_at=(CardLocation.HAND,),
         key="destroy",
         printed_index=1,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -500,6 +532,7 @@ register_ability(
         targeting_message="an enemy Personality with lower Chi",
         effects=_kakita_harudei_drunkard_effects,
         uses_per_turn=_kakita_harudei_drunkard_uses_per_turn,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -511,7 +544,7 @@ RUMIKO_HONOR_WITH_BEIKO = 2
 BEIKO_SENSEI = "beiko_sensei"
 
 
-@on(Dishonored, "kitsune_rumiko")
+@on(Dishonored, "kitsune_rumiko", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))
 def _kitsune_rumiko_dishonored(ctx: TriggerContext) -> list[Effect]:
     """If Rumiko is ever dishonorable, she commits seppuku. "If ever" is timed after the
     dishonoring (CR, "If" Triggers), and the seppuku is her own trait's doing."""
@@ -541,6 +574,7 @@ register_ability(
         targets=itself,
         effects=_kitsune_rumiko_effects,
         hits_every_target=True,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -550,7 +584,7 @@ register_ability(
 LIKE_A_TWIG_HONOR_LOSS = 3
 
 
-@focus_effect("like_a_twig")
+@focus_effect("like_a_twig", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))
 def _like_a_twig_focus_effect(game: GameState, card: L5RCard) -> list[Effect]:
     """ "As a Focus Effect, both Personalities use their Force as their duel stat, and the loser
     is destroyed." The CR names the duel stat per Personality, so each duelist is told to compare
@@ -653,6 +687,7 @@ register_ability(
         ),
         effects_for_groups=_like_a_twig_effects,
         located_at=(CardLocation.HAND,),
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -662,10 +697,14 @@ register_ability(
 
 OUTLYING_FARMS_GRANT = 2
 
-register_self_grant("outlying_farms", OUTLYING_FARMS_GRANT)
+register_self_grant(
+    "outlying_farms",
+    OUTLYING_FARMS_GRANT,
+    ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
+)
 
 
-@on(ProducingGold, "outlying_farms")
+@on(ProducingGold, "outlying_farms", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))
 def _outlying_farms_producing_gold(ctx: TriggerContext) -> list[Effect]:
     """ "Before this Holding bows to produce Gold, you may give it +2GP." Offered in the window, so
     the grant is inside the yield the bow reads."""
@@ -695,7 +734,7 @@ def _resolve_outlying_farms_grant(
     ]
 
 
-@on(ProducedGold, "outlying_farms")
+@on(ProducedGold, "outlying_farms", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))
 def _outlying_farms_produced_gold(ctx: TriggerContext) -> list[Effect]:
     """ "...if you did, destroy it after it bows." The price waits for the bow, so the Gold the
     grant bought reaches the pool before the card leaves play."""
@@ -751,19 +790,22 @@ register_ability(
         targeting_message="a non-Unique Holding of which you do not control any copies",
         effects=_repairing_the_ruins_effects,
         located_at=(CardLocation.PROVINCE,),
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
 
 # --- Siege of the Great Wall ---
 
-register_event_entry("siege_of_the_great_wall")
+register_event_entry(
+    "siege_of_the_great_wall", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name)
+)
 
 
 # --- Tao Defenders ---
 
 
-@equips_from_discard("tao_defenders")
+@equips_from_discard("tao_defenders", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))
 def _tao_defenders_equips_from_discard(game: GameState, card: L5RCard) -> bool:
     """Compassion: The rulebook Equip ability may target this Follower in the discard pile."""
     return has_compassion(game, card.owner, card)
@@ -792,6 +834,7 @@ register_ability(
         targets=_tao_defenders_targets,
         targeting_message="a non-Shadowlands Ring in your discard pile",
         effects=_tao_defenders_effects,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -821,8 +864,12 @@ def _the_forgotten_entered_play_or_destroyed(ctx: TriggerContext) -> list[Effect
 
 
 # "After this Follower enters play or is destroyed" is one clause, so one handler on both events.
-on(EnteredPlay, "the_forgotten")(_the_forgotten_entered_play_or_destroyed)
-on(Destroyed, "the_forgotten")(_the_forgotten_entered_play_or_destroyed)
+on(EnteredPlay, "the_forgotten", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))(
+    _the_forgotten_entered_play_or_destroyed
+)
+on(Destroyed, "the_forgotten", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))(
+    _the_forgotten_entered_play_or_destroyed
+)
 
 
 @choice_resolver("the_forgotten", prompt="Attach the Undead Follower to your target Personality")
@@ -935,6 +982,7 @@ register_ability(
         ),
         effects_for_groups=_the_hida_ryokans_effects,
         targets_after_cost=True,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -1030,6 +1078,7 @@ _THE_UNICORN_EXPEDITION = Ability(
     targets_any_location=True,
     located_at=(CardLocation.HAND,),
     key="battle",
+    ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
 )
 
 register_ability("the_unicorn_expedition", _THE_UNICORN_EXPEDITION)
@@ -1095,6 +1144,7 @@ register_ability(
         targeting_message="your opposed Personality",
         effects=_unity_of_spirit_effects,
         located_at=(CardLocation.HAND,),
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -1126,6 +1176,7 @@ register_interrupt(
         answers=MeleeAttack | RangedAttack,
         interrupt=_unity_of_spirit_interrupt,
         applies=_unity_of_spirit_applies,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
 
@@ -1156,5 +1207,6 @@ register_ability(
         targets=_verdant_wilds_targets,
         targeting_message="your card",
         effects=_verdant_wilds_effects,
+        ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )

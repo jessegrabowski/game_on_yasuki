@@ -39,7 +39,7 @@ from yasuki_core.engine.rules.vocabulary.decisions import (
     DecisionResponse,
     FocusOrStrike,
 )
-from yasuki_core.engine.rules.cards.emperor_edition import (
+from yasuki_core.engine.rules.cards.shattered_empire import (
     SANCTIONED_DUEL_ACCEPT,
     SANCTIONED_DUEL_RESOLVER,
 )
@@ -622,7 +622,7 @@ def _worthwhile_ability(view: GameView, actions: list[Action]) -> ActivateAbilit
         and not is_dynasty_discard(action)
         and not is_recruit(action)
         and (card := cards.get(action.card_id)) is not None
-        and (hint := ABILITY_HINTS.get(card.printed_id)) is not None
+        and (hint := ABILITY_HINTS.get(card.printed_id, ruleset_name=view.ruleset_name)) is not None
         and hint.worth_activating(view, card)
     ]
     return min(worthwhile, key=lambda action: action.card_id, default=None)
@@ -634,7 +634,11 @@ def _best_ability_target(view: GameView, request: ChooseAbilityTarget) -> str:
     A card without one takes the first candidate, which is what a generic agent would have answered.
     """
     source = identifiable(view).get(request.source_card_id)
-    hint = None if source is None else ABILITY_HINTS.get(source.printed_id)
+    hint = (
+        None
+        if source is None
+        else ABILITY_HINTS.get(source.printed_id, ruleset_name=view.ruleset_name)
+    )
     if hint is None or hint.best_target is None:
         return request.candidates[0]
     return hint.best_target(view, request)

@@ -94,9 +94,14 @@ def challenge_is_legal(game: GameState, challenger_duelist: str, challenged_duel
     if controller_of(game.table, challenger) is controller_of(game.table, challenged):
         return False
     return all(
-        CHALLENGE_RESTRICTIONS[holder.printed_id](game, holder, challenger, challenged)
+        restriction(game, holder, challenger, challenged)
         for holder in in_play.values()
-        if holder.printed_id in CHALLENGE_RESTRICTIONS
+        if (
+            restriction := CHALLENGE_RESTRICTIONS.get(
+                holder.printed_id, ruleset_name=game.ruleset.name
+            )
+        )
+        is not None
     )
 
 
@@ -122,8 +127,9 @@ def challenge_costs(
     return [
         cost
         for holder in game.table.battlefield.cards
-        if holder.printed_id in CHALLENGE_COSTS
-        for cost in CHALLENGE_COSTS[holder.printed_id](game, holder, challenger, challenged)
+        if (costs := CHALLENGE_COSTS.get(holder.printed_id, ruleset_name=game.ruleset.name))
+        is not None
+        for cost in costs(game, holder, challenger, challenged)
     ]
 
 

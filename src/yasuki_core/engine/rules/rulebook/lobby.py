@@ -64,7 +64,7 @@ def lobby_bonus(game: GameState, seat: PlayerId) -> int:
     for card in game.table.battlefield.cards:
         if card.owner is not seat:
             continue
-        grant = LOBBY_BONUSES.get(card.printed_id)
+        grant = LOBBY_BONUSES.get(card.printed_id, ruleset_name=game.ruleset.name)
         if grant is not None:
             total += grant(game, card)
     total += sum(
@@ -112,7 +112,7 @@ def may_lobby(game: GameState, seat: PlayerId) -> bool:
     return not any(
         bar(game, card, seat)
         for card in game.table.battlefield.cards
-        if (bar := LOBBY_BARS.get(card.printed_id)) is not None
+        if (bar := LOBBY_BARS.get(card.printed_id, ruleset_name=game.ruleset.name)) is not None
     )
 
 
@@ -132,7 +132,7 @@ def lobby_candidates(game: GameState, seat: PlayerId) -> list[L5RCard]:
         for card in queries.owned_personalities(game, seat)
         if not card.bowed
         and effective_personal_honor(game, card) >= 1
-        and card.printed_id not in MAY_NOT_LOBBY
+        and not MAY_NOT_LOBBY.holds(card.printed_id, ruleset_name=game.ruleset.name)
     ]
 
 

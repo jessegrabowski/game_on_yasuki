@@ -3,18 +3,24 @@ from yasuki_core.engine.players import PlayerId, Trait
 from yasuki_core.engine.rules.effects import Destroy
 from yasuki_core.engine.rules.triggers import fire, resolve_effects
 from yasuki_core.engine.rules.turn.action_sequence import submit
+from yasuki_core.engine.rules.vocabulary.actions import PlayStrategy
 from yasuki_core.engine.rules.vocabulary.decisions import ChooseCards, DecisionResponse
 from yasuki_core.engine.rules.vocabulary.game_events import Destroyed, EnteredPlay
 from yasuki_core.engine.table import Location, ZoneKey, ZoneRole
-from yasuki_core.game_pieces.constants import AttachmentType
+from yasuki_core.game_pieces.cards import L5RCard
+from yasuki_core.game_pieces.constants import AttachmentType, Side
+from yasuki_core.game_pieces.prints import FatePrint
 
 from tests.yasuki_core.engine.builders import (
     attached,
     attachment,
+    combat_segment,
     personality,
     put_in_play,
+    register,
     two_seat_game,
 )
+
 
 P1, P2 = PlayerId.P1, PlayerId.P2
 
@@ -72,3 +78,46 @@ def test_ashura_destroyed_at_home_reaches_nothing():
     resolve_effects(game, [Destroy("ashura", P2)])
 
     assert game.pending is None
+
+
+# --- Overwhelmed ---
+
+
+def _overwhelmed_battle(champion="champion", enemy="second", *, aide_force=2, first_force=3):
+    session = combat_segment(
+        [
+            personality("champion", printed_id=champion, force=5),
+            personality("aide", force=aide_force),
+            personality("first", owner=P2, force=first_force),
+            personality("second", owner=P2, printed_id=enemy, force=4),
+        ],
+        {"champion": 0, "aide": 0},
+        {"first": 0, "second": 0},
+    )
+    table = session.game.table
+    overwhelmed = L5RCard.of(
+        FatePrint,
+        id="overwhelmed",
+        printed_id="overwhelmed",
+        name="Overwhelmed",
+        side=Side.FATE,
+        owner=P1,
+        gold_cost=0,
+    )
+    table.zones[ZoneKey(P1, ZoneRole.HAND)].add(register(table, overwhelmed))
+    return session
+
+
+def _on_table(session):
+    return {card.id for card in session.game.table.battlefield.cards}
+
+
+def test_ashura_paid_for_overwhelmed_can_leave_the_enemy_too_few_units_to_move_home():
+    session = _overwhelmed_battle(champion="ashura")
+
+    session.act(P1, PlayStrategy("overwhelmed"))
+    assert session.game.pending.resolver == "ashura"
+    session.submit(P1, DecisionResponse(("first",)))
+
+    assert session.game.pending is None
+    assert _on_table(session) == {"aide"}

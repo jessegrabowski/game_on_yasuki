@@ -48,7 +48,9 @@ WAIVER_TAG = "register_bow_waiver"
 def _waiver_on(game: GameState, card: L5RCard) -> L5RCard | None:
     """An attachment on ``card`` whose bow waiver is still unspent this turn, or None for none."""
     for attached in attachments_of(game, card):
-        if attached.printed_id in BOW_WAIVERS and not used_this_turn(game, attached, WAIVER_TAG):
+        if BOW_WAIVERS.holds(
+            attached.printed_id, ruleset_name=game.ruleset.name
+        ) and not used_this_turn(game, attached, WAIVER_TAG):
             return attached
     return None
 

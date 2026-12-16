@@ -16,5 +16,5 @@ register_recruit_restriction = RECRUIT_RESTRICTIONS.make_register()
 
 def may_recruit(game: GameState, seat: PlayerId, card: L5RCard) -> bool:
     """Whether ``card``'s own text lets ``seat`` Recruit it."""
-    restriction = RECRUIT_RESTRICTIONS.get(card.printed_id)
+    restriction = RECRUIT_RESTRICTIONS.get(card.printed_id, ruleset_name=game.ruleset.name)
     return restriction is None or restriction(game, seat)

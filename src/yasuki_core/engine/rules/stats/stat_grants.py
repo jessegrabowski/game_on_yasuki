@@ -23,7 +23,11 @@ stat_grant = STAT_GRANTS.make_decorator()
 
 def stat_granters(game: GameState) -> tuple[L5RCard, ...]:
     """The cards in play whose text gives stats, in play order."""
-    return tuple(card for card in game.table.battlefield.cards if card.printed_id in STAT_GRANTS)
+    return tuple(
+        card
+        for card in game.table.battlefield.cards
+        if STAT_GRANTS.holds(card.printed_id, ruleset_name=game.ruleset.name)
+    )
 
 
 def granted_stats(
@@ -43,7 +47,9 @@ def granted_stats(
         one board. Default None, read off the board here.
     """
     for granting in stat_granters(game) if granters is None else granters:
-        amounts = STAT_GRANTS[granting.printed_id](game, granting, card, stat)
+        amounts = STAT_GRANTS.read(granting.printed_id, ruleset_name=game.ruleset.name)(
+            game, granting, card, stat
+        )
         for clause, amount in enumerate(amounts):
             if amount:
                 yield granting, clause, amount

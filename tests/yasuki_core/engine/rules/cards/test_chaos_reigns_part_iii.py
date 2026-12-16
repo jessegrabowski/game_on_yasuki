@@ -1,33 +1,13 @@
 import pytest
 
 from yasuki_core import ruleset
-from yasuki_core.engine.rules.rulebook.recruit import RECRUIT, RECRUIT_WITH_INVEST
 from yasuki_core.engine.players import PlayerId, Rulebook
+from yasuki_core.engine.replay.game_log import replay
 from yasuki_core.engine.rules import legality
 from yasuki_core.engine.rules.abilities.costs import no_cost
-from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Stat
 from yasuki_core.engine.rules.abilities.model import Ability
 from yasuki_core.engine.rules.abilities.registry import ability_for
 from yasuki_core.engine.rules.board.queries import personalities_in_play
-from yasuki_core.engine.rules.effects import (
-    Bow,
-    DelayedEffect,
-    Destroy,
-    Dishonor,
-    GrantModifier,
-    Effect,
-    Evaluate,
-    StartDuel,
-)
-from yasuki_core.engine.rules.turn.structure import DUEL_CONSEQUENCES
-from yasuki_core.engine.rules.vocabulary.actions import (
-    ActionTiming,
-    ActivateAbility,
-    DeclareAttack,
-    Pass,
-    PlayStrategy,
-)
-from yasuki_core.engine.rules.units.membership import attachments_of
 from yasuki_core.engine.rules.cards.chaos_reigns_part_iii import (
     FUSHICHO,
     HANSHIRO_LOWER,
@@ -37,6 +17,34 @@ from yasuki_core.engine.rules.cards.chaos_reigns_part_iii import (
     NAGA_ZEALOT,
     SUCCESSION_DISCOUNT,
     ZOMBIE_FOLLOWER,
+)
+from yasuki_core.engine.rules.effects import (
+    Bow,
+    DelayedEffect,
+    Destroy,
+    Dishonor,
+    Effect,
+    Evaluate,
+    GrantModifier,
+    StartDuel,
+    TakeFavor,
+)
+from yasuki_core.engine.rules.gold.production import effective_gold_production
+from yasuki_core.engine.rules.rulebook.recruit import RECRUIT, RECRUIT_WITH_INVEST
+from yasuki_core.engine.rules.state import GameState
+from yasuki_core.engine.rules.stats.card_values import effective_force
+from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
+from yasuki_core.engine.rules.stats.province_strength import effective_province_strength
+from yasuki_core.engine.rules.triggers import choice_resolver, fire, resolve_effects
+from yasuki_core.engine.rules.turn.action_sequence import submit
+from yasuki_core.engine.rules.turn.structure import DUEL_CONSEQUENCES
+from yasuki_core.engine.rules.units.membership import attachments_of
+from yasuki_core.engine.rules.vocabulary.actions import (
+    ActionTiming,
+    ActivateAbility,
+    DeclareAttack,
+    Pass,
+    PlayStrategy,
 )
 from yasuki_core.engine.rules.vocabulary.decisions import (
     ArrangeCards,
@@ -49,36 +57,23 @@ from yasuki_core.engine.rules.vocabulary.decisions import (
     STRIKE,
     focus_token,
 )
-from yasuki_core.engine.rules.gold.production import effective_gold_production
-from yasuki_core.engine.rules.stats.card_values import effective_force
-from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
-from yasuki_core.engine.rules.stats.province_strength import effective_province_strength
 from yasuki_core.engine.rules.vocabulary.game_events import EnteredPlay
+from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Stat
 from yasuki_core.engine.rules.vocabulary.segments import BattleSegment
-from yasuki_core.engine.replay.game_log import replay
-from yasuki_core.engine.rules.state import GameState
-from yasuki_core.engine.rules.triggers import choice_resolver, fire, resolve_effects
-from yasuki_core.engine.rules.turn.action_sequence import submit
 from yasuki_core.engine.session import EngineSession
-from yasuki_core.engine.table import (
-    DeckKey,
-    Location,
-    TableState,
-    ZoneKey,
-    ZoneRole,
-    location_of,
-)
+from yasuki_core.engine.table import DeckKey, Location, TableState, ZoneKey, ZoneRole, location_of
 from yasuki_core.engine.zones import ProvinceZone
 from yasuki_core.game_pieces.cards import L5RCard
-from yasuki_core.game_pieces.constants import AttachmentType, Side
-from yasuki_core.game_pieces.prints import ActionPrint, EventPrint, WindPrint
-
-from tests.yasuki_core.engine.rules.conftest import probe_ability
-from tests.yasuki_core.engine.rules.cards.test_lotus_edition import (
-    _answer_everything,
-    _hired_killer,
-    _table,
+from yasuki_core.game_pieces.constants import AttachmentType, IMPERIAL_FAVOR_ID, Side
+from yasuki_core.game_pieces.prints import (
+    ActionPrint,
+    EventPrint,
+    FatePrint,
+    RulebookPrint,
+    StrongholdPrint,
+    WindPrint,
 )
+
 from tests.yasuki_core.engine.builders import (
     attached,
     attachment,
@@ -98,6 +93,13 @@ from tests.yasuki_core.engine.builders import (
     token_template,
     two_seat_game,
 )
+from tests.yasuki_core.engine.rules.cards.test_shattered_empire import (
+    _answer_everything,
+    _hired_killer,
+    _table,
+)
+from tests.yasuki_core.engine.rules.conftest import probe_ability
+
 
 P1, P2 = PlayerId.P1, PlayerId.P2
 
@@ -691,6 +693,8 @@ def test_teru_gets_force_when_the_controller_declines():
 # --- Bayushi Gihei ---
 
 GIHEI_PROBE = "probe_gihei_battle_dishonor"
+
+
 GIHEI_ABILITY = Ability(
     timings=(ActionTiming.BATTLE,),
     label="Battle: dishonor a target enemy Personality",
@@ -1736,3 +1740,106 @@ def test_matters_of_successions_open_straightens_a_bowed_personality():
     session.submit(P1, DecisionResponse(("theirs",)))
 
     assert not session.game.table.cards_by_id["theirs"].bowed
+
+
+# --- Desperate Ground ---
+
+
+def _desperate_ground_battle(enemy="guard"):
+    units = [
+        personality("raider"),
+        personality("second"),
+        personality("guard", owner=PlayerId.P2, printed_id=enemy),
+        personality("armed", owner=PlayerId.P2),
+    ]
+    game = combat_segment(units, {"raider": 0, "second": 0}, {"guard": 0, "armed": 0}).game
+    attached(game, attachment("blade", owner=PlayerId.P2), "armed")
+    terrain_at(game, "desperate_ground", 0)
+    return game
+
+
+def test_a_card_a_yu_destroys_resolves_no_yu_of_its_own():
+    game = _desperate_ground_battle(enemy="bayushi_purimu")
+
+    resolve_effects(game, [Destroy("raider", PlayerId.P2)])
+    submit(game, DecisionResponse(("guard",)))
+
+    assert "guard" not in {card.id for card in game.table.battlefield.cards}
+    assert game.pending is None
+
+
+# --- The Palatial Estate of the Crane ---
+
+
+def _estate_holding_the_favor() -> EngineSession:
+    """P1's Stronghold is the Palatial Estate, P1 holds the Favor and a Fate card to spend."""
+    state = TableState.empty_two_seat()
+    state.creatable_tokens[IMPERIAL_FAVOR_ID] = RulebookPrint(
+        name="The Imperial Favor", side=Side.FATE, printed_id=IMPERIAL_FAVOR_ID
+    )
+    put_in_play(
+        state,
+        L5RCard.of(
+            StrongholdPrint,
+            id="estate",
+            name="The Palatial Estate of the Crane",
+            printed_id="the_palatial_estate_of_the_crane",
+            side=Side.DYNASTY,
+            owner=P1,
+        ),
+    )
+    state.zones[ZoneKey(P1, ZoneRole.HAND)].add(
+        register(
+            state,
+            L5RCard.of(
+                FatePrint, id="fate", printed_id="fate", name="Fate", side=Side.FATE, owner=P1
+            ),
+        )
+    )
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
+    TakeFavor(P1).perform(session.game)
+    return session
+
+
+def test_the_estate_is_not_offered_after_an_action_that_paid_no_favor():
+    session = _estate_holding_the_favor()
+    put_in_play(session.game, holding("traders", printed_id="moto_traders"))
+
+    session.act(P1, ActivateAbility("traders"))
+
+    assert ActivateAbility("estate") not in session.legal_actions(P1)
+
+
+# --- Matsu Gonshiro, Soul of Matsu Shimei ---
+
+GONSHIRO = "matsu_gonshiro_soul_of_matsu_shimei"
+
+
+def _gonshiro_in_a_province() -> EngineSession:
+    state = TableState.empty_two_seat()
+    put_in_play(state, stronghold(P1, gold_production=8))
+    state.decks[DeckKey(P1, Side.DYNASTY)].cards = [register(state, holding("refill", owner=P1))]
+    gonshiro = register(state, personality("gonshiro", printed_id=GONSHIRO, gold_cost=6))
+    gonshiro.turn_face_up()
+    province = ProvinceZone(owner=P1)
+    province.add(gonshiro)
+    state.zones[ZoneKey(P1, ZoneRole.PROVINCE, 0)] = province
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
+    end_phase(session)
+    end_phase(session)
+    return session
+
+
+def test_gonshiros_own_trait_is_not_his_controllers_action():
+    # Gihei reacts to "your action" dishonoring a card at his location, and a trait is not an
+    # action (CR, Traits).
+    session = _gonshiro_in_a_province()
+    put_in_play(session.game, personality("gihei", printed_id="bayushi_gihei", force=3))
+
+    session.act(P1, ActivateAbility("gonshiro", RECRUIT))
+    pay(session, P1)
+
+    game = session.game
+    assert game.pending is None
+    assert game.table.cards_by_id["gonshiro"].dishonorable
+    assert effective_force(game, game.table.cards_by_id["gihei"]) == 3

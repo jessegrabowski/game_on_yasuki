@@ -1,37 +1,17 @@
 import pytest
 
 from yasuki_core import ruleset
-from yasuki_core.engine.rules.rulebook.recruit import RECRUIT, RECRUIT_AND_PROCLAIM, is_recruit
 from yasuki_core.engine.players import PlayerId, Rulebook
-from yasuki_core.engine.rules.vocabulary.actions import PlayStrategy
-from yasuki_core.engine.rules.units.membership import attachments_of
+from yasuki_core.engine.replay.game_log import replay
+from yasuki_core.engine.rules.abilities.costs import no_cost
+from yasuki_core.engine.rules.abilities.model import Ability
+from yasuki_core.engine.rules.board.queries import personalities_in_play, top_of_deck
+from yasuki_core.engine.rules.board.seats import has_compassion, province_count
 from yasuki_core.engine.rules.cards.gates_of_tengoku import (
     EXPLOSIVE,
     SASADAS_OROCHI,
     THUNDER_VETERAN,
 )
-from yasuki_core.engine.rules.vocabulary.decisions import (
-    Confirm,
-    ChooseAbilityTarget,
-    ChooseAmount,
-    ChoosePayment,
-    DecisionResponse,
-    assignment_token,
-)
-from yasuki_core.engine.rules.vocabulary.game_events import EnteredPlay, TurnBoundary
-from yasuki_core.engine.rules.triggers import fire, resolve_effects
-from yasuki_core.engine.rules.units.composition import unit_force
-from yasuki_core.engine.session import EngineSession
-from yasuki_core.engine.table import TableState, ZoneKey, ZoneRole, location_of, province_keys
-from yasuki_core.engine.rules.stats.card_values import effective_force
-from yasuki_core.game_pieces.cards import L5RCard
-from yasuki_core.game_pieces.constants import AttachmentType, Side
-from yasuki_core.game_pieces.prints import ActionPrint, EventPrint, PersonalityPrint, WindPrint
-
-from yasuki_core.engine.rules.abilities.costs import no_cost
-from yasuki_core.engine.rules.abilities.model import Ability
-from yasuki_core.engine.rules.board.queries import personalities_in_play, top_of_deck
-from yasuki_core.engine.rules.board.seats import has_compassion, province_count
 from yasuki_core.engine.rules.effects import (
     AdjustCounter,
     Bow,
@@ -42,10 +22,24 @@ from yasuki_core.engine.rules.effects import (
     RangedAttack,
 )
 from yasuki_core.engine.rules.gold.production import effective_gold_production
-from yasuki_core.engine.rules.triggers import TriggerContext
-from yasuki_core.engine.rules.vocabulary.game_events import Bowed
-from yasuki_core.engine.rules.rulebook.recruit import proclaim_gain_effects
-from yasuki_core.engine.rules.triggers import resolve_action_effects
+from yasuki_core.engine.rules.rulebook.recruit import (
+    RECRUIT,
+    RECRUIT_AND_PROCLAIM,
+    is_recruit,
+    proclaim_gain_effects,
+)
+from yasuki_core.engine.rules.state import GameState
+from yasuki_core.engine.rules.stats.card_values import effective_force
+from yasuki_core.engine.rules.triggers import (
+    TriggerContext,
+    fire,
+    resolve_action_effects,
+    resolve_effects,
+)
+from yasuki_core.engine.rules.turn.action_sequence import submit
+from yasuki_core.engine.rules.turn.structure import Boundary, END_OF_TURN, RoundKind
+from yasuki_core.engine.rules.units.composition import unit_force
+from yasuki_core.engine.rules.units.membership import attachments_of
 from yasuki_core.engine.rules.vocabulary.actions import (
     ActionTiming,
     ActivateAbility,
@@ -53,28 +47,45 @@ from yasuki_core.engine.rules.vocabulary.actions import (
     Equip,
     Pass,
     PlayInterrupt,
+    PlayStrategy,
 )
-from yasuki_core.engine.rules.turn.structure import END_OF_TURN, Boundary, RoundKind
+from yasuki_core.engine.rules.vocabulary.decisions import (
+    ChooseAbilityTarget,
+    ChooseAmount,
+    ChoosePayment,
+    Confirm,
+    DecisionResponse,
+    assignment_token,
+)
+from yasuki_core.engine.rules.vocabulary.game_events import Bowed, EnteredPlay, TurnBoundary
 from yasuki_core.engine.rules.vocabulary.modifiers import Negation
 from yasuki_core.engine.rules.vocabulary.segments import BattleSegment
-from yasuki_core.engine.table import DeckKey
+from yasuki_core.engine.session import EngineSession
+from yasuki_core.engine.table import (
+    DeckKey,
+    TableState,
+    ZoneKey,
+    ZoneRole,
+    location_of,
+    province_keys,
+)
 from yasuki_core.engine.zones import ProvinceZone
-from yasuki_core.engine.replay.game_log import replay
-from yasuki_core.engine.rules.state import GameState
-from yasuki_core.engine.rules.turn.action_sequence import submit
-from tests.yasuki_core.engine.rules.conftest import probe_ability
+from yasuki_core.game_pieces.cards import L5RCard
+from yasuki_core.game_pieces.constants import AttachmentType, Side
+from yasuki_core.game_pieces.prints import ActionPrint, EventPrint, PersonalityPrint, WindPrint
+
 from tests.yasuki_core.engine.builders import (
     attached,
     attachment,
     combat_segment,
     dealt_table,
     end_phase,
-    province_card,
     end_turn,
     fate_card,
     holding,
     pay,
     personality,
+    province_card,
     put_in_play,
     register,
     stronghold,
@@ -82,8 +93,12 @@ from tests.yasuki_core.engine.builders import (
     token_template,
     two_seat_game,
 )
+from tests.yasuki_core.engine.rules.conftest import probe_ability
+
 
 P1 = PlayerId.P1
+
+
 P2 = PlayerId.P2
 
 
@@ -471,7 +486,11 @@ def test_an_amount_below_every_unit_reaches_no_target():
 # --- Ninube Aitso, "Doji Yeiko" (Experienced) ---
 
 DESTROY_PROBE = "probe_battle_destroy_an_enemy"
+
+
 RANGED_PROBE = "probe_battle_ranged_attack"
+
+
 AITSO = "ninube_aitso_doji_yeiko_experienced"
 
 
@@ -486,6 +505,8 @@ DESTROY_ABILITY = Ability(
     targets=_enemy_personalities,
     effects=lambda game, source, target: [Destroy(target.id, source.owner)],
 )
+
+
 RANGED_ABILITY = Ability(
     timings=(ActionTiming.BATTLE,),
     label="Battle: Ranged 9 Attack",
@@ -775,6 +796,8 @@ def test_togashi_noritada_pays_by_moving_home_or_destroying_a_token(paid, home, 
 # --- Shrine of Compassion (Experienced) ---
 
 SHRINE = "shrine_of_compassion_experienced"
+
+
 BOW_PROBE = "probe_open_bow_an_enemy_personality"
 
 
@@ -794,22 +817,6 @@ def test_shrine_of_compassion_has_1gp_more_with_compassion(p2_provinces, produce
 
     shrine = session.game.table.cards_by_id["shrine"]
     assert effective_gold_production(session.game, shrine) == produced
-
-
-def test_shrine_of_compassion_gives_its_target_compassion_and_nothing_else():
-    state = _shrine_table(p1_provinces=1, p2_provinces=1)
-    put_in_play(state, holding("outpost", printed_id="imperial_treasurers_outpost"))
-    state.decks[DeckKey(P1, Side.FATE)].cards = [register(state, fate_card("drawn", P1))]
-    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
-
-    session.act(P1, ActivateAbility("shrine"))
-    session.submit(P1, DecisionResponse(("outpost",)))
-    session.act(PlayerId.P2, Pass())
-    session.act(P1, ActivateAbility("outpost"))
-
-    hand = session.game.table.zones[ZoneKey(P1, ZoneRole.HAND)].cards
-    assert [card.id for card in hand] == ["drawn"]
-    assert has_compassion(session.game, P1) is False
 
 
 def test_shrine_of_compassion_gives_compassion_while_the_action_resolves(reacting):

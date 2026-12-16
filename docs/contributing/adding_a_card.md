@@ -203,26 +203,45 @@ Then by what the card is:
 
 ## Where the code goes
 
-A reprinted card is implemented once, in the set that printed it first, and
-`test_every_card_is_implemented_in_its_first_printing_module` enforces that. Find that set, open
-the module of the same name as its YAML file, and add the card in id order under a header:
+A registration is written against one printing of its card, and it lives in the module of the set
+that printed it. Every registration names the rulesets that read that printing with the `ruleset`
+keyword, as `ruleset=ruleset.SHATTERED_EMPIRE.name`, and
+`test_every_card_is_implemented_in_the_module_of_the_printing_it_models` reads the keyword to check the module. Open the
+module of the same name as the set's YAML file, and add the card in id order under a header:
 
 ```python
 # --- Rice Farm ---
 ```
 
-The module is an address, not a claim about the text. A card's text can be rewritten between arcs
-under one id (Ring of Air is one id across two dozen printings), and the ruleset the engine plays
-under decides which text it models. The first printing still decides the module because it is the
-one location the hooks can compute from an id alone.
+A ruleset reads one printing of a card: the one Cardinal Rule 2 selects for its format, which from
+Emperor Edition on is the newest printing legal in that format. A card's text can be rewritten
+between arcs under one id (Ring of Air is one id across two dozen printings), so a registration
+is in force only under the rulesets it names.
 
-A card whose text differs between arcs is implemented once per ruleset. Each `Ability` names its
-ruleset, and that registration goes in the card's first printing among the sets of the arcs the
-ruleset governs, under its own header. Ring of Air's Onyx Edition ability sits in
-`onyx_edition.py`, its Shattered Empire ability in `shattered_empire.py`, and an implementation
-of its 1995 text would sit in `pre_imperial.py`. The
-placement test reads the `ruleset=ruleset.SHATTERED_EMPIRE.name` keyword off the registration to
-know which rule applies.
+When two rulesets read the same printing, one registration names both, as
+`ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name)`. When they read different printings,
+the card is registered once per printing, each under its own header in its own set's module. Ring
+of Air's Onyx Edition ability sits in `onyx_edition.py` and its Shattered Empire ability in
+`shattered_empire.py`. The registration audit refuses a registration that names a ruleset no
+printing of the card is legal under, one that names several rulesets reading different printings,
+and one that names none while a defined ruleset reads the card.
+
+A card no defined ruleset reads names no ruleset and stays in the module of its first printing.
+
+### Implementing an older ruleset
+
+Cards are implemented against the newest rulesets first, so adding an older ruleset means reading
+each card it shares with a newer one. Read the printing the older ruleset selects against the
+handler the newer one registered.
+
+- The older printing means the same thing. Add the older ruleset's name to the registration. If the
+  older ruleset reads a different printing, the audit refuses the pair, so the two rulesets get one
+  registration each and the second calls the first one's functions.
+- The older printing means something else. Write a new registration under the older ruleset's name,
+  in the module of the set the older ruleset reads. The newer registration stays where it is.
+
+The audit reports every unscoped card the new ruleset reads as soon as the ruleset is added to
+`ruleset.RULESETS`, which is the list of cards to read.
 
 Everything the card does goes in that one block: its triggers, its target predicates, its effects
 helper, its registration. A pre-commit hook asserts the ordering, the one-header-per-card rule, and

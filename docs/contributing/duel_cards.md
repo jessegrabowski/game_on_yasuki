@@ -18,7 +18,7 @@ happen at all, so nothing is created and nothing fails.
 
 {card}`Sanctioned Duel` is the worked example, and its first step is the refusal:
 
-```{literalinclude} ../../src/yasuki_core/engine/rules/cards/emperor_edition.py
+```{literalinclude} ../../src/yasuki_core/engine/rules/cards/shattered_empire.py
 :pyobject: _resolve_sanctioned_duel_refusal
 :language: python
 ```
@@ -35,7 +35,7 @@ Strategy's id in `resolver_context` so the second step knows which card is askin
 "A duel of Force" is not a property of the duel. The CR names the duel stat per Personality, so a
 card that changes it tells each duelist separately:
 
-```{literalinclude} ../../src/yasuki_core/engine/rules/cards/onyx_edition.py
+```{literalinclude} ../../src/yasuki_core/engine/rules/cards/shattered_empire.py
 :pyobject: _hida_haikeru_effects
 :language: python
 ```
@@ -45,7 +45,7 @@ card that changes it tells each duelist separately:
 `@focus_effect(id)` registers what a card does once a strike has revealed it. The handler takes the
 game and the card, and returns effects like any other.
 
-```{literalinclude} ../../src/yasuki_core/engine/rules/cards/the_heavens_will.py
+```{literalinclude} ../../src/yasuki_core/engine/rules/cards/shattered_empire.py
 :pyobject: _discretionary_valor_focus_effect
 :language: python
 ```
@@ -65,7 +65,7 @@ card in hand is a focus source.
 Who won is not known until the duel is decided, so a consequence waits for `DUEL_CONSEQUENCES` and
 reads the outcome there:
 
-```{literalinclude} ../../src/yasuki_core/engine/rules/cards/the_harbinger.py
+```{literalinclude} ../../src/yasuki_core/engine/rules/cards/shattered_empire.py
 :pyobject: _resolve_flashy_technique_winner
 :language: python
 ```

@@ -132,7 +132,7 @@ from yasuki_core.game_pieces.prints import EventPrint, PersonalityPrint
 GOOD_DAY_WINNER = "a_good_day_to_die_2_winner"
 
 
-@focus_effect("a_good_day_to_die_2")
+@focus_effect("a_good_day_to_die_2", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _a_good_day_to_die_2_focus_effect(game: GameState, card: L5RCard) -> list[Effect]:
     """ "As a Focus Effect, if the duel is during battle and the loser is destroyed, destroy the
     winner." Read once the duel's consequences have applied, which is where a loser is destroyed."""
@@ -163,12 +163,15 @@ def _a_good_day_to_die_2_covers(game: GameState, good_day: L5RCard, card: L5RCar
 
 
 register_yu_widening(
-    "a_good_day_to_die_2", YuWidening(covers=_a_good_day_to_die_2_covers, chosen=False)
+    "a_good_day_to_die_2",
+    YuWidening(covers=_a_good_day_to_die_2_covers, chosen=False),
+    ruleset=ruleset.SHATTERED_EMPIRE.name,
 )
 register_terrain(
     "a_good_day_to_die_2",
     timings=(ActionTiming.ENGAGE,),
     ability_keywords=frozenset({keywords.TERRAIN}),
+    ruleset=ruleset.SHATTERED_EMPIRE.name,
 )
 
 
@@ -190,12 +193,12 @@ def _bayushi_gihei_reacts(ctx: TriggerContext, where: Location | None) -> list[E
     ]
 
 
-@on(Destroyed, "bayushi_gihei")
+@on(Destroyed, "bayushi_gihei", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _bayushi_gihei_destroyed(ctx: TriggerContext) -> list[Effect]:
     return _bayushi_gihei_reacts(ctx, ctx.event.left_as.location)
 
 
-@on(Dishonored, "bayushi_gihei")
+@on(Dishonored, "bayushi_gihei", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _bayushi_gihei_dishonored(ctx: TriggerContext) -> list[Effect]:
     dishonored = ctx.game.table.cards_by_id[ctx.event.card_id]
     return _bayushi_gihei_reacts(ctx, location_of(ctx.game.table, dishonored))
@@ -213,7 +216,7 @@ def _bayushi_purimu_yu(ctx: TriggerContext) -> list[Effect]:
     return [Choose(ctx.card.owner, targets, 1, 1, "bayushi_purimu", ctx.card.id)] if targets else []
 
 
-register_yu("bayushi_purimu", _bayushi_purimu_yu)
+register_yu("bayushi_purimu", _bayushi_purimu_yu, ruleset=ruleset.SHATTERED_EMPIRE.name)
 
 
 @choice_resolver("bayushi_purimu", prompt="Bayushi Purimu's Yu: choose a Personality to dishonor")
@@ -234,7 +237,7 @@ def _resolve_bayushi_purimu(
 JOMEI_HONOR_LOSS = 3
 
 
-@on(EnteredPlay, "chuda_jomei")
+@on(EnteredPlay, "chuda_jomei", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _chuda_jomei_entered_play(ctx: TriggerContext) -> list[Effect]:
     """After Jomei enters play, lose 3 Honor."""
     if ctx.event.card_id != ctx.card.id:
@@ -267,6 +270,7 @@ register_ability(
         targets=_chuda_jomei_targets,
         targeting_message="a Human Personality",
         effects=_chuda_jomei_effects,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -360,6 +364,7 @@ register_ability(
         hits_every_target=True,
         effects=_comprehensive_education_effects,
         located_at=(CardLocation.HAND,),
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -387,6 +392,7 @@ register_ability(
         targets=attack_targeting(MeleeAttack),
         targeting_message=ATTACK_TARGET,
         effects=_doji_maya_experienced_effects,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -430,6 +436,7 @@ def _resolve_doji_maya_experienced(
 register_invest(
     "doji_maya_experienced",
     InvestAbility(amounts=(MAYA_INVEST,), effect=_doji_maya_experienced_invest),
+    ruleset=ruleset.SHATTERED_EMPIRE.name,
 )
 
 
@@ -480,6 +487,7 @@ register_ability(
         targets=_doji_teru_targets,
         targeting_message="another player's dishonorable Personality",
         effects=_doji_teru_effects,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -525,6 +533,7 @@ register_ability(
         effects=_hungry_moon_dishonor_effects,
         located_at=(CardLocation.HAND,),
         key="dishonor",
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -539,6 +548,7 @@ register_ability(
         effects=_hungry_moon_wealth_effects,
         located_at=(CardLocation.HAND,),
         key="wealth",
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -558,7 +568,7 @@ def _ijathilu_zealots_yu(ctx: TriggerContext) -> list[Effect]:
     return [Simultaneously(tuple(zealots))]
 
 
-register_yu("ijathilu_zealots", _ijathilu_zealots_yu)
+register_yu("ijathilu_zealots", _ijathilu_zealots_yu, ruleset=ruleset.SHATTERED_EMPIRE.name)
 
 
 def _ijathilu_zealots_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
@@ -573,6 +583,7 @@ register_ability(
         targets=attack_targeting(Fear),
         targeting_message=ATTACK_TARGET,
         effects=_ijathilu_zealots_effects,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -583,7 +594,7 @@ register_ability(
 KAYO_HONOR_LOSS = 4
 
 
-@on(EnteredPlay, "kayo_no_oni")
+@on(EnteredPlay, "kayo_no_oni", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _kayo_no_oni_entered_play(ctx: TriggerContext) -> list[Effect]:
     """After Kayo no Oni enters play, lose 4 Honor."""
     if ctx.event.card_id != ctx.card.id:
@@ -612,6 +623,7 @@ register_ability(
         targets=_kayo_no_oni_targets,
         targeting_message="a Personality with less Chi than Kayo's Force",
         effects=_kayo_no_oni_effects,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -624,7 +636,7 @@ KENGUN_HONOR_LOSS = 2
 UNTAINTED_HONOR_LOSS = 5
 
 
-@on(EnteredPlay, "kengun_grounds")
+@on(EnteredPlay, "kengun_grounds", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _kengun_grounds_entered_play(ctx: TriggerContext) -> list[Effect]:
     """After this Holding enters play, lose 2 Honor."""
     if ctx.event.card_id != ctx.card.id:
@@ -655,6 +667,7 @@ register_ability(
         targets=_kengun_grounds_targets,
         targeting_message="your Personality",
         effects=_kengun_grounds_effects,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -681,7 +694,7 @@ def _matsu_hanshiro_yu(ctx: TriggerContext) -> list[Effect]:
     ]
 
 
-register_yu("matsu_hanshiro", _matsu_hanshiro_yu)
+register_yu("matsu_hanshiro", _matsu_hanshiro_yu, ruleset=ruleset.SHATTERED_EMPIRE.name)
 
 
 @choice_resolver("matsu_hanshiro")
@@ -734,6 +747,7 @@ register_ability(
         targeting_message=ATTACK_TARGET,
         effects=_matsu_hanshiro_effects,
         uses_per_turn=_matsu_hanshiro_uses_per_turn,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -818,6 +832,7 @@ register_ability(
         hits_every_target=True,
         effects=_matters_of_succession_response_effects,
         located_at=(CardLocation.HAND,),
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -833,6 +848,7 @@ register_ability(
         targeting_message="a Personality",
         effects=_matters_of_succession_open_effects,
         located_at=(CardLocation.HAND,),
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -846,7 +862,7 @@ IKARICHI_HONOR_LOSS = 2
 IKARICHI_INVEST = 2
 
 
-@invest_discount("moto_ikarichi_bloodseeker")
+@invest_discount("moto_ikarichi_bloodseeker", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _moto_ikarichi_bloodseeker_invest_discount(
     card: L5RCard, game: GameState, seat: PlayerId
 ) -> int:
@@ -866,10 +882,11 @@ def _moto_ikarichi_bloodseeker_invest(
 register_invest(
     "moto_ikarichi_bloodseeker",
     InvestAbility(amounts=(IKARICHI_INVEST,), effect=_moto_ikarichi_bloodseeker_invest),
+    ruleset=ruleset.SHATTERED_EMPIRE.name,
 )
 
 
-@on(EnteredPlay, "moto_ikarichi_bloodseeker")
+@on(EnteredPlay, "moto_ikarichi_bloodseeker", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _moto_ikarichi_bloodseeker_entered_play(ctx: TriggerContext) -> list[Effect]:
     """After Ikarichi enters play, lose 2 Honor."""
     if ctx.event.card_id != ctx.card.id:
@@ -894,6 +911,7 @@ register_ability(
         targets=attack_targeting(MeleeAttack),
         targeting_message=ATTACK_TARGET,
         effects=_moto_ikarichi_bloodseeker_effects,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -901,7 +919,7 @@ register_ability(
 # --- Moto Traders ---
 
 
-@recruit_discount("moto_traders")
+@recruit_discount("moto_traders", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _moto_traders_recruit_discount(card: L5RCard, game: GameState, seat: PlayerId) -> int:
     """Enters play for 1 less Gold if you control another Merchant Caravan."""
     return 1 if seat_controls_printed(game, seat, keywords.MERCHANT_CARAVAN, other_than=card) else 0
@@ -920,6 +938,7 @@ register_ability(
         targets=itself,
         effects=_moto_traders_effects,
         hits_every_target=True,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -927,7 +946,7 @@ register_ability(
 # --- Tanuki Band ---
 
 
-@gold_handler("tanuki_band")
+@gold_handler("tanuki_band", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _tanuki_band_gold(
     card: L5RCard, game: GameState, seat: PlayerId, targets: tuple[L5RCard, ...]
 ) -> int:
@@ -978,6 +997,7 @@ register_ability(
         targets=_tanuki_band_targets,
         effects=_tanuki_band_effects,
         hits_every_target=True,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -1013,6 +1033,7 @@ register_ability(
         effects=_the_taisen_sorrow_effects,
         hits_every_target=True,
         located_at=(CardLocation.PROVINCE,),
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -1095,6 +1116,7 @@ register_ability(
         targets=itself,
         effects=_tsudaos_grave_effects,
         hits_every_target=True,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -1119,6 +1141,7 @@ register_ability(
         targets=itself,
         effects=_walk_with_tengoku_effects,
         hits_every_target=True,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -1201,6 +1224,7 @@ register_ability(
         ),
         effects_for_groups=_with_regards_effects,
         located_at=(CardLocation.HAND,),
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -1228,6 +1252,7 @@ register_granted_yu(
     "yasuki_soden_captain_of_the_i_horokabe_i_experienced",
     _yasuki_soden_captain_of_the_i_horokabe_i_experienced_reaches,
     _yasuki_soden_captain_of_the_i_horokabe_i_experienced_yu,
+    ruleset=ruleset.SHATTERED_EMPIRE.name,
 )
 
 
@@ -1272,6 +1297,7 @@ register_ability(
         targets=_yasuki_soden_captain_of_the_i_horokabe_i_experienced_targets,
         targeting_message="an enemy card",
         effects=_yasuki_soden_captain_of_the_i_horokabe_i_experienced_effects,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
     ),
 )
 
@@ -1280,4 +1306,9 @@ register_ability(
 
 # "Open: If you are an Akasha Clan player, put this Edict into play." Its Dynasty-phase trigger has
 # no handler yet.
-register_entry("zealotry", clears=keywords.EDICT, condition=plays_clan(ruleset.AKASHA))
+register_entry(
+    "zealotry",
+    clears=keywords.EDICT,
+    condition=plays_clan(ruleset.AKASHA),
+    ruleset=ruleset.SHATTERED_EMPIRE.name,
+)

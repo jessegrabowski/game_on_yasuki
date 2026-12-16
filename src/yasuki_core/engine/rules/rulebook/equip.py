@@ -88,7 +88,8 @@ def equip_discount_onto(game: GameState, personality: L5RCard, card: L5RCard) ->
     return sum(
         handler(game, personality, card)
         for holder in (card, personality)
-        if (handler := EQUIP_DISCOUNTS.get(holder.printed_id)) is not None
+        if (handler := EQUIP_DISCOUNTS.get(holder.printed_id, ruleset_name=game.ruleset.name))
+        is not None
     )
 
 
@@ -112,7 +113,7 @@ def equippable(game: GameState, seat: PlayerId) -> tuple[L5RCard, ...]:
 
 
 def _may_equip_from_discard(game: GameState, card: L5RCard) -> bool:
-    permission = EQUIPS_FROM_DISCARD.get(card.printed_id)
+    permission = EQUIPS_FROM_DISCARD.get(card.printed_id, ruleset_name=game.ruleset.name)
     return permission is not None and permission(game, card)
 
 
@@ -154,7 +155,7 @@ def _texts_admit(
     """Whether the attach restriction each of ``holders`` prints, if any, lets ``card`` join
     ``personality``."""
     for holder in holders:
-        restriction = ATTACH_RESTRICTIONS.get(holder.printed_id)
+        restriction = ATTACH_RESTRICTIONS.get(holder.printed_id, ruleset_name=game.ruleset.name)
         if restriction is not None and not restriction(game, personality, card):
             return False
     return True

@@ -20,7 +20,7 @@ considered_stat = CONSIDERED_STATS.make_decorator()
 def checked_stat(game: GameState, card: L5RCard, stat: Stat, asking: Asking) -> int:
     """``card``'s ``stat`` as ``asking`` checks it: what its text has it considered to have for
     that asker, else its effective value."""
-    considered = CONSIDERED_STATS.get(card.printed_id)
+    considered = CONSIDERED_STATS.get(card.printed_id, ruleset_name=game.ruleset.name)
     if considered is not None:
         value = considered(game, card, stat, asking)
         if value is not None:

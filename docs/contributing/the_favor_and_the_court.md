@@ -31,7 +31,7 @@ not among the options offered.
 {card}`Manjodh` prints an Interrupt. He is implemented as a payer, and the handler says why:
 
 ```{literalinclude} ../../src/yasuki_core/engine/rules/cards/chaos_reigns_part_i.py
-:start-at: @favor_payer("manjodh")
+:start-at: @favor_payer("manjodh"
 :end-before: if card.bowed or has_wind(game, card.owner):
 :language: python
 ```
@@ -52,7 +52,7 @@ A bar is a function, because the card decides which seats it stops. {card}`Wasp 
 about each seat in turn:
 
 ```{literalinclude} ../../src/yasuki_core/engine/rules/cards/spirit_wars.py
-:start-at: @lobby_bar("wasp_sensei")
+:start-at: @lobby_bar("wasp_sensei"
 :end-at: def _wasp_sensei_lobby_bar(game: GameState, card: L5RCard, seat: PlayerId) -> bool:
 :language: python
 ```

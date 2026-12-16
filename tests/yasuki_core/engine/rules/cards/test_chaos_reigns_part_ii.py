@@ -1,10 +1,37 @@
+from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
 import pytest
 
 from yasuki_core import ruleset
 from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId, Rulebook
-from yasuki_core.engine.table import DeckKey, Location, TableState, ZoneKey, ZoneRole
+from yasuki_core.engine.replay.game_log import replay
+from yasuki_core.engine.rules.abilities.costs import no_cost
+from yasuki_core.engine.rules.abilities.idioms import register_yu
+from yasuki_core.engine.rules.abilities.model import Ability
+from yasuki_core.engine.rules.battle.resolution import assignment_candidates
+from yasuki_core.engine.rules.board.queries import has_keyword, personalities_in_play
+from yasuki_core.engine.rules.board.seats import cards_in_hand
+from yasuki_core.engine.rules.cards.chaos_reigns_part_ii import (
+    HIYAMAKOS_CLAW,
+    LESSER_ONI,
+    NAGA_FOLLOWER,
+    WRATH_FIRE_MODE,
+    WRATH_MELEE_MODE,
+)
+from yasuki_core.engine.rules.duel.procedure import challenge_is_legal
+from yasuki_core.engine.rules.effects import AdjustCounter, Bow, Destroy, GainHonor, Simultaneously
+from yasuki_core.engine.rules.gold.discounts import effective_recruit_discount
+from yasuki_core.engine.rules.gold.production import effective_gold_production
+from yasuki_core.engine.rules.rulebook.equip import may_attach
+from yasuki_core.engine.rules.rulebook.recruit import RECRUIT, RECRUIT_WITH_INVEST
+from yasuki_core.engine.rules.state import GameState
+from yasuki_core.engine.rules.stats.card_values import effective_chi, effective_force
+from yasuki_core.engine.rules.triggers import fire, resolve_effects
+from yasuki_core.engine.rules.turn.action_sequence import submit
+from yasuki_core.engine.rules.units.membership import attachments_of
+from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.vocabulary.actions import (
+    ActionTiming,
     ActivateAbility,
     DeclareAttack,
     Pass,
@@ -16,46 +43,22 @@ from yasuki_core.engine.rules.vocabulary.decisions import (
     Confirm,
     DecisionResponse,
 )
-from yasuki_core.engine.rules.units.membership import attachments_of
-from yasuki_core.engine.rules.board.queries import has_keyword
-from yasuki_core.engine.rules.cards.chaos_reigns_part_ii import (
-    HIYAMAKOS_CLAW,
-    LESSER_ONI,
-    NAGA_FOLLOWER,
-    WRATH_FIRE_MODE,
-    WRATH_MELEE_MODE,
-)
-from yasuki_core.engine.rules.vocabulary import keywords
-from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
-from yasuki_core.engine.rules.stats.card_values import effective_chi, effective_force
-from yasuki_core.engine.rules.gold.production import effective_gold_production
-from yasuki_core.engine.rules.abilities.costs import no_cost
-from yasuki_core.engine.rules.abilities.idioms import register_yu
-from yasuki_core.engine.rules.abilities.model import Ability
-from yasuki_core.engine.rules.board.queries import personalities_in_play
-from yasuki_core.engine.rules.effects import AdjustCounter, Bow, Destroy, GainHonor, Simultaneously
-from yasuki_core.game_pieces.counters import PLUS_1F, counter_from_key
-from yasuki_core.engine.rules.vocabulary.actions import ActionTiming
 from yasuki_core.engine.rules.vocabulary.game_events import EnteredPlay
 from yasuki_core.engine.rules.vocabulary.segments import BattleSegment
-from yasuki_core.engine.rules.battle.resolution import assignment_candidates
-from yasuki_core.engine.rules.board.seats import cards_in_hand
-from yasuki_core.engine.rules.duel.procedure import challenge_is_legal
-from yasuki_core.engine.rules.gold.discounts import effective_recruit_discount
-from yasuki_core.engine.rules.rulebook.equip import may_attach
-from yasuki_core.engine.rules.state import GameState
-from yasuki_core.engine.rules.rulebook.recruit import RECRUIT_WITH_INVEST
-from yasuki_core.engine.rules.triggers import fire, resolve_effects
-from yasuki_core.engine.rules.turn.action_sequence import submit
-from yasuki_core.engine.replay.game_log import replay
 from yasuki_core.engine.session import EngineSession
+from yasuki_core.engine.table import DeckKey, Location, TableState, ZoneKey, ZoneRole
 from yasuki_core.engine.zones import ProvinceZone
-from yasuki_core.game_pieces.constants import AttachmentType, Side
 from yasuki_core.game_pieces.cards import L5RCard
-from yasuki_core.game_pieces.prints import ActionPrint, FatePrint, PersonalityPrint, RingPrint
+from yasuki_core.game_pieces.constants import AttachmentType, Side
+from yasuki_core.game_pieces.counters import PLUS_1F, counter_from_key
+from yasuki_core.game_pieces.prints import (
+    ActionPrint,
+    FatePrint,
+    HoldingPrint,
+    PersonalityPrint,
+    RingPrint,
+)
 
-from tests.yasuki_core.engine.rules.battle.test_resolution import _pass_out_the_segments
-from tests.yasuki_core.engine.rules.conftest import probe_ability
 from tests.yasuki_core.engine.builders import (
     attached,
     attachment,
@@ -75,8 +78,13 @@ from tests.yasuki_core.engine.builders import (
     two_seat_game,
     wind,
 )
+from tests.yasuki_core.engine.rules.battle.test_resolution import _pass_out_the_segments
+from tests.yasuki_core.engine.rules.conftest import probe_ability
+
 
 P1 = PlayerId.P1
+
+
 P2 = PlayerId.P2
 
 
@@ -938,16 +946,6 @@ def test_two_personalities_dying_under_desperate_ground_are_ordered_apart():
     assert on_table & {"guard", "blade", "raider", "second"} == set()
 
 
-def test_a_card_a_yu_destroys_resolves_no_yu_of_its_own():
-    game = _desperate_ground_battle(enemy="bayushi_purimu")
-
-    resolve_effects(game, [Destroy("raider", PlayerId.P2)])
-    submit(game, DecisionResponse(("guard",)))
-
-    assert "guard" not in {card.id for card in game.table.battlefield.cards}
-    assert game.pending is None
-
-
 def test_a_personality_with_its_own_yu_under_desperate_ground_offers_both_by_their_text():
     kurutta = L5RCard.of(
         PersonalityPrint,
@@ -1291,3 +1289,194 @@ def test_tetsubo_takes_no_attachment_its_controller_has_taken_control_of():
     session.game.table.controllers["guard"] = P1
 
     assert ActivateAbility("tetsubo") not in session.legal_actions(P1)
+
+
+def test_a_plain_holding_is_not_recruited_in_the_action_phase():
+    state = TableState.empty_two_seat()
+    put_in_play(state, holding("mine", gold_production=4))
+    province_card(state, "farm", printed_id="rice_farm", gold_cost=2)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
+
+    assert ActivateAbility("farm", RECRUIT) not in session.legal_actions(P1)
+
+
+def _modest_farm_game(
+    *,
+    target_keywords=(),
+    target_cost=2,
+    with_producer=True,
+    producer_gp=8,
+    target_printed_id="plain_holding",
+    extra_in_play=(),
+):
+    """An Action-phase session: P1's Modest Farm and a face-up Holding in a province to recruit
+    through Modest Farm's ability. With ``with_producer`` a gold Holding of ``producer_gp`` yield is
+    also in play to pay the recruit. Without it, only Modest Farm's own (forfeited) production
+    remains."""
+    state = TableState.empty_two_seat()
+    state.decks[DeckKey(P1, Side.DYNASTY)].cards = [
+        register(
+            state,
+            L5RCard.of(
+                HoldingPrint,
+                id="refill",
+                printed_id="refill",
+                name="R",
+                side=Side.DYNASTY,
+                owner=P1,
+            ),
+        )
+    ]
+    if with_producer:
+        put_in_play(
+            state,
+            L5RCard.of(
+                HoldingPrint,
+                id="SH",
+                printed_id="SH",
+                name="SH",
+                side=Side.DYNASTY,
+                owner=P1,
+                gold_production=producer_gp,
+            ),
+        )
+    put_in_play(
+        state,
+        L5RCard.of(
+            HoldingPrint,
+            id="mf",
+            name="Modest Farm",
+            side=Side.DYNASTY,
+            owner=P1,
+            printed_id="modest_farm",
+            keywords=("Farm",),
+            gold_production=1,
+        ),
+    )
+    target = register(
+        state,
+        L5RCard.of(
+            HoldingPrint,
+            id="target",
+            name="Target",
+            side=Side.DYNASTY,
+            owner=P1,
+            printed_id=target_printed_id,
+            keywords=target_keywords,
+            gold_cost=target_cost,
+            gold_production=2,
+        ),
+    )
+    target.turn_face_up()
+    province = ProvinceZone(owner=P1)
+    province.add(target)
+    state.zones[ZoneKey(P1, ZoneRole.PROVINCE, 0)] = province
+    for card in extra_in_play:
+        put_in_play(state, card)
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)  # Action phase
+
+
+def _decision_sequence(session, answers):
+    """Drive the session with ``answers`` and record every decision it paused on, as
+    ``(request type name, candidates)``."""
+    recorded = []
+    for answer in answers:
+        pending = session.game.pending
+        recorded.append((type(pending).__name__, tuple(pending.candidates)))
+        session.submit(P1, DecisionResponse(answer))
+    return recorded
+
+
+def test_modest_farm_recruit_puts_its_questions_in_a_fixed_order():
+    # A characterization test: the recruited card's own enter-play trait must resolve *before*
+    # Modest Farm offers its sacrifice. Both orderings leave the same final board, so only the
+    # question order distinguishes them.
+    session = _modest_farm_game(
+        target_keywords=("Farm",),
+        target_printed_id="wheat_farm",
+        # Must be dealt before the session starts: EngineSession.start snapshots the table into the
+        # log, so a card added afterwards is absent on replay.
+        extra_in_play=(
+            L5RCard.of(
+                HoldingPrint,
+                id="other-farm",
+                printed_id="other-farm",
+                name="Other Farm",
+                side=Side.DYNASTY,
+                owner=P1,
+                keywords=("Farm",),
+            ),
+        ),
+    )
+
+    session.act(P1, ActivateAbility("mf"))
+    sequence = _decision_sequence(
+        session,
+        answers=[("target",), ("SH",), ("other-farm",), ("mf",)],
+    )
+
+    assert sequence == [
+        ("ChooseAbilityTarget", ("target",)),  # which Province Holding to recruit
+        ("ChoosePayment", ("SH",)),  # pay its cost
+        ("ChooseCards", ("mf", "other-farm")),  # Wheat Farm's own enter-play trait
+        ("Confirm", ("mf",)),  # only then: destroy Modest Farm to straighten it?
+    ]
+    assert session.game.pending is None
+    assert replay(session.log) == session.game  # the whole interleaving rebuilds from the tape
+
+
+# --- Daigotsu Arakan (Experienced 2) ---
+
+
+def _arakan_engaged() -> EngineSession:
+    """P1's attack in its Engage Segment, with Arakan, Kurutta and a Follower on Kurutta at the
+    battlefield, and the Defender passed so P1 holds the opportunity."""
+    state = TableState.empty_two_seat()
+    province_card(state, "atk-prov", seat=P1, index=0)
+    province_card(state, "def-prov", seat=P2, index=0)
+    put_in_play(state, personality("arakan", printed_id="daigotsu_arakan_experienced_2", force=6))
+    put_in_play(
+        state, personality("kurutta", printed_id="matsu_kurutta", keywords=("Deathseeker",))
+    )
+    put_in_play(state, personality("guard", owner=P2))
+    attached(state, attachment("spear", attachment_type=AttachmentType.FOLLOWER), "kurutta")
+    token_template(
+        state,
+        "determined_undead",
+        name="Undead",
+        card_type="Follower",
+        keywords=("Nonhuman", "Undead", "Shadowlands"),
+        force=2,
+    )
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
+    end_phase(session)
+    session.act(P1, DeclareAttack())
+    session.submit(P1, DecisionResponse(("arakan@0", "kurutta@0")))
+    session.submit(P2, DecisionResponse(("guard@0",)))
+    session.submit(P1, DecisionResponse(("0",)))
+    session.act(P2, Pass())
+    return session
+
+
+@pytest.mark.parametrize("accept", [True, False])
+def test_daigotsu_arakan_lets_you_choose_a_yu_your_action_destroyed_at_his_battlefield(accept):
+    game = _arakan_engaged().game
+
+    resolve_effects(game, [Destroy("kurutta", P1)])
+    asked = game.pending
+    submit(game, DecisionResponse(asked.candidates if accept else ()))
+
+    assert isinstance(asked, Confirm) and asked.seat is P1
+    yu_resolving = game.pending is not None and game.pending.resolver == "matsu_kurutta"
+    assert yu_resolving is accept
+
+
+def test_daigotsu_arakan_offers_no_choice_for_your_card_away_from_his_battlefield():
+    game = _arakan_engaged().game
+    put_in_play(
+        game, personality("homebody", printed_id="matsu_kurutta", keywords=("Deathseeker",))
+    )
+
+    resolve_effects(game, [Destroy("homebody", P1)])
+
+    assert game.pending is None

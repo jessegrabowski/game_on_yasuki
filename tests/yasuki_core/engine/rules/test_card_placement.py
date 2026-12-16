@@ -4,26 +4,32 @@ import yaml
 
 from yasuki_core import ruleset
 
+from yasuki_core.install.registration_audit import CardPrintings
+
 from hooks.card_layout import scoped_registrations
 from tests.yasuki_core.engine.rules.card_modules import card_modules, first_printing_module
 
 
-def _belongs_in(card_id: str, scope: str | None) -> str | None:
-    """The module stem a registration belongs in: the card's first printing overall, or, for one
-    made under a ruleset, its first printing among that ruleset's arcs."""
-    arcs = None if scope is None else getattr(ruleset, scope).arcs
-    return first_printing_module(arcs=arcs).get(card_id)
+def _belongs_in(
+    printings: CardPrintings, card_id: str, scope: tuple[str, ...] | None
+) -> str | None:
+    """The module stem a registration belongs in: the set of the printing its rulesets read, or the
+    card's first printing for one naming none."""
+    if scope is None:
+        return first_printing_module().get(card_id)
+    read = printings.read_under(card_id, getattr(ruleset, scope[0]).name)
+    return None if read is None else read.source.stem
 
 
-def test_every_card_is_implemented_in_its_first_printing_module():
+def test_every_card_is_implemented_in_the_module_of_the_printing_it_models(printings):
     # A reprint is implemented once. Without this, a card printed in five sets could be implemented
     # in any of them, or, worse, in two, and the module layout would stop mirroring the card data.
     misplaced = [
-        f"{card_id} ({scope or 'every ruleset'}) is in {module.stem}.py "
-        f"but belongs in {_belongs_in(card_id, scope)}"
+        f"{card_id} ({'/'.join(scope or ('every ruleset',))}) is in {module.stem}.py "
+        f"but belongs in {_belongs_in(printings, card_id, scope)}"
         for module in card_modules()
         for card_id, scope in sorted(set(scoped_registrations(module)), key=str)
-        if _belongs_in(card_id, scope) != module.stem
+        if _belongs_in(printings, card_id, scope) != module.stem
     ]
 
     assert misplaced == []

@@ -1,5 +1,7 @@
 import pytest
 
+from yasuki_core import ruleset
+from yasuki_core.engine.registrar import named_rulesets
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.effects import Ask, GrantModifier
 from yasuki_core.engine.rules.vocabulary.game_events import ProducingGold
@@ -113,8 +115,8 @@ def test_a_straightened_producer_does_not_regrant_itself():
         GOLD_SELF_GRANT.pop("granting_probe", None)
 
 
-@pytest.mark.parametrize("printed_id", sorted(GOLD_SELF_GRANT))
-def test_every_declared_self_grant_matches_what_its_trigger_grants(printed_id):
+@pytest.mark.parametrize("printed_id, read_under", sorted(GOLD_SELF_GRANT.registrations()))
+def test_every_declared_self_grant_matches_what_its_trigger_grants(printed_id, read_under):
     """Verify the declared self-grant delta matches what the card's window trigger actually
     grants: run the trigger on a board built for the test, answer its question yes, and sum the
     granted amount.
@@ -124,7 +126,8 @@ def test_every_declared_self_grant_matches_what_its_trigger_grants(printed_id):
     claims. The owner goes second so a Courtesy card's grant condition is met, since a board that
     failed it would compare nothing against nothing and pass regardless.
     """
-    game = two_seat_game(first_player=PlayerId.P2)
+    arc = ruleset.named(named_rulesets(read_under)[0])
+    game = two_seat_game(first_player=PlayerId.P2, arc=arc)
     producer = put_in_play(game, holding("probe", owner=PlayerId.P1, printed_id=printed_id))
 
     granted = 0
@@ -143,7 +146,9 @@ def test_every_declared_self_grant_matches_what_its_trigger_grants(printed_id):
             and e.target_id == producer.id
         )
 
-    declared = GOLD_SELF_GRANT[printed_id](producer, game, PlayerId.P1)
+    declared = GOLD_SELF_GRANT.read(printed_id, ruleset_name=game.ruleset.name)(
+        producer, game, PlayerId.P1
+    )
     assert declared > 0, "the board does not satisfy this card's condition, so it proves nothing"
     assert granted == declared
 
@@ -169,7 +174,9 @@ def test_a_producer_asking_its_own_window_is_recognized():
         seat=PlayerId.P1, candidates=("of",), question="?", resolver="r", source_id="of"
     )
 
-    assert is_production_window(asked, project(game, PlayerId.P2).table.battlefield)
+    assert is_production_window(
+        asked, project(game, PlayerId.P2).table.battlefield, ruleset_name=game.ruleset.name
+    )
 
 
 def test_a_card_that_declares_no_grant_raises_no_window():
@@ -181,7 +188,9 @@ def test_a_card_that_declares_no_grant_raises_no_window():
         seat=PlayerId.P1, candidates=("plain",), question="?", resolver="r", source_id="plain"
     )
 
-    assert not is_production_window(asked, project(game, PlayerId.P2).table.battlefield)
+    assert not is_production_window(
+        asked, project(game, PlayerId.P2).table.battlefield, ruleset_name=game.ruleset.name
+    )
 
 
 def test_a_face_down_card_in_play_is_not_mistaken_for_a_window():
@@ -196,4 +205,6 @@ def test_a_face_down_card_in_play_is_not_mistaken_for_a_window():
         seat=PlayerId.P1, candidates=("of",), question="?", resolver="r", source_id="of"
     )
 
-    assert not is_production_window(asked, project(game, PlayerId.P2).table.battlefield)
+    assert not is_production_window(
+        asked, project(game, PlayerId.P2).table.battlefield, ruleset_name=game.ruleset.name
+    )

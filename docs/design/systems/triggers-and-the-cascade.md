@@ -57,9 +57,9 @@ The `departed` branch is the carve-out that makes "after this card is destroyed"
 card is already in a discard pile by the time its destruction is announced, so without it the card
 would be gone before its own trigger could run.
 
-{card}`Goju Kaxt` is the card that needs it. `torn_asunder.py`:
+{card}`Goju Kaxt` is the card that needs it. `shattered_empire.py`:
 
-```{literalinclude} ../../../src/yasuki_core/engine/rules/cards/torn_asunder.py
+```{literalinclude} ../../../src/yasuki_core/engine/rules/cards/shattered_empire.py
 :pyobject: _goju_kaxt_destroyed
 :language: python
 ```

@@ -7,12 +7,6 @@ from yasuki_core.engine.rules import cards  # noqa: F401
 
 
 def _forget(built: FlagRegistry | HandlerRegistry[object]) -> None:
-    """Drop ``built`` from the catalogue by identity.
-
-    ``list.remove`` compares by value, and a registry is a ``Mapping``, so an empty one equals every
-    other empty one. Removing by value takes whichever empty registry comes first and leaves the
-    probe behind, where the emptiness guard in the registration audit then reports it.
-    """
     CARD_REGISTRIES[:] = [held for held in CARD_REGISTRIES if held is not built]
 
 
@@ -77,6 +71,79 @@ def test_the_decorator_hands_back_the_function_it_recorded():
 
     try:
         assert registry.make_decorator()("probe_card")(handler) is handler
-        assert registry["probe_card"] is handler
+        assert registry.read("probe_card", ruleset_name="any") is handler
+    finally:
+        _forget(registry)
+
+
+def test_a_handler_is_read_only_under_the_rulesets_it_names():
+    registry: HandlerRegistry[object] = HandlerRegistry("probe", "already probed")
+    one, both = object(), object()
+
+    try:
+        registry.make_register()("one_probe", one, ruleset="onyx")
+        registry.make_decorator()("both_probe", ruleset=("onyx", "shattered_empire"))(both)
+
+        assert registry.get("one_probe", ruleset_name="onyx") is one
+        assert registry.get("one_probe", ruleset_name="shattered_empire") is None
+        assert not registry.holds("one_probe", ruleset_name="shattered_empire")
+        assert registry.get("both_probe", ruleset_name="shattered_empire") is both
+    finally:
+        _forget(registry)
+
+
+def test_one_card_holds_a_handler_for_each_ruleset_that_reads_it_differently():
+    registry: HandlerRegistry[object] = HandlerRegistry("probe", "already probed")
+    register = registry.make_register()
+    older, newer = object(), object()
+
+    try:
+        register("probe_card", older, ruleset="onyx")
+        register("probe_card", newer, ruleset="shattered_empire")
+
+        assert registry.read("probe_card", ruleset_name="onyx") is older
+        assert registry.read("probe_card", ruleset_name="shattered_empire") is newer
+        with pytest.raises(ValueError, match="probe_card already probed"):
+            register("probe_card", object(), ruleset=("imperial", "onyx"))
+    finally:
+        _forget(registry)
+
+
+def test_a_flag_is_read_only_under_the_rulesets_it_names():
+    flags = FlagRegistry("probe", "already probed")
+
+    try:
+        flags.make_register()("probe_card", ruleset="onyx")
+
+        assert flags.holds("probe_card", ruleset_name="onyx")
+        assert not flags.holds("probe_card", ruleset_name="shattered_empire")
+    finally:
+        _forget(flags)
+
+
+def test_a_handler_naming_no_ruleset_is_read_under_every_one_and_admits_no_other():
+    registry: HandlerRegistry[object] = HandlerRegistry("probe", "already probed")
+    register = registry.make_register()
+    handler = object()
+
+    try:
+        register("probe_card", handler)
+
+        assert registry.read("probe_card", ruleset_name="onyx") is handler
+        assert registry.read("probe_card", ruleset_name="shattered_empire") is handler
+        with pytest.raises(ValueError, match="probe_card already probed"):
+            register("probe_card", object(), ruleset="onyx")
+    finally:
+        _forget(registry)
+
+
+def test_reading_a_handler_under_a_ruleset_it_does_not_name_raises():
+    registry: HandlerRegistry[object] = HandlerRegistry("probe", "already probed")
+
+    try:
+        registry.make_register()("probe_card", object(), ruleset="onyx")
+
+        with pytest.raises(KeyError, match="probe_card"):
+            registry.read("probe_card", ruleset_name="shattered_empire")
     finally:
         _forget(registry)

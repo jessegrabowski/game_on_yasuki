@@ -509,7 +509,10 @@ def pay(session: EngineSession, seat: PlayerId) -> None:
     while pending is not None and pending.seat is seat:
         view = session.project(seat)
         part_of_the_payment = isinstance(pending, ChoosePayment) or (
-            isinstance(pending, Confirm) and is_production_window(pending, view.table.battlefield)
+            isinstance(pending, Confirm)
+            and is_production_window(
+                pending, view.table.battlefield, ruleset_name=view.ruleset_name
+            )
         )
         if not part_of_the_payment:
             return

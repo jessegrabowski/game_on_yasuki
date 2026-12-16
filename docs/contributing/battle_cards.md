@@ -31,7 +31,7 @@ ability is not offered where there is nothing to hit.
 The three attacks take a strength, a target and a cause. That makes most attacking abilities one
 line:
 
-```{literalinclude} ../../src/yasuki_core/engine/rules/cards/a_line_in_the_sand.py
+```{literalinclude} ../../src/yasuki_core/engine/rules/cards/shattered_empire.py
 :pyobject: _legion_of_the_khan_effects
 :language: python
 ```
@@ -44,7 +44,7 @@ says otherwise.
 A card that alters attacks registers a handler instead of an ability. Every card in play is asked
 about every attack, so the handler has to state its own reach:
 
-```{literalinclude} ../../src/yasuki_core/engine/rules/cards/a_line_in_the_sand.py
+```{literalinclude} ../../src/yasuki_core/engine/rules/cards/shattered_empire.py
 :pyobject: _legion_of_the_khan_attack_strength
 :language: python
 ```
