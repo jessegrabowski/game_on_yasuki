@@ -1066,7 +1066,7 @@ register_ability(
         keywords=frozenset({keywords.KIHO, keywords.THUNDER}),
         cost=no_cost,
         targets=_chasing_osano_wo_targets,
-        targeting_message="your performing Monk or Shugenja",
+        targeting_message="your unbowed Monk or Shugenja",
         effects=_chasing_osano_wo_effects,
         located_at=(CardLocation.HAND,),
         targets_any_location=True,
@@ -5797,7 +5797,6 @@ register_ability(
     "tosekiki",
     Ability(
         timings=(ActionTiming.BATTLE,),
-        repeatable=True,
         cost=bow_cost,
         targets=attack_targeting(RangedAttack),
         targeting_message=ATTACK_TARGET,
