@@ -201,6 +201,7 @@ from yasuki_core.engine.rules.board.queries import (
     province_zones,
     register_attacks_past_followers,
     rings_in_play,
+    rings_to_search,
     top_of_deck,
     units_at,
 )
@@ -6348,16 +6349,9 @@ register_ability(
 def _wisdom_gained_findable_rings(
     game: GameState, event_id: str, seat: PlayerId
 ) -> tuple[str, ...]:
-    """The Rings in ``seat``'s Fate deck and Fate discard pile, both piles the search reaches, as
-    the Event's action counts them."""
+    """The Rings the search reaches for ``seat``, as the Event's action counts them."""
     asking = Asking.action(game.table.cards_by_id[event_id])
-    piles = (
-        game.table.decks[DeckKey(seat, Side.FATE)].cards,
-        game.table.zones[ZoneKey(seat, ZoneRole.FATE_DISCARD)].cards,
-    )
-    return tuple(
-        card.id for pile in piles for card in pile if counts_as(game, card, RingPrint, asking)
-    )
+    return tuple(ring.id for ring in rings_to_search(game, seat, asking))
 
 
 def _wisdom_gained_search_order(game: GameState, controller: PlayerId) -> tuple[PlayerId, ...]:

@@ -37,6 +37,7 @@ yasuki_core.engine.rules.board.queries
     rightmost_province
     ring_elements
     rings_in_play
+    rings_to_search
     rulebook_proxy
     rulebook_proxy_id
     sincerity_seed_targets
