@@ -20,6 +20,7 @@ If you have never written one, read [What a card is](what_a_card_is.md) and
 | "Give a target Personality, 'Yu: ...'" | a `GrantAbility` effect naming the card, and `register_granted_yu(id, given_by_effect, effects)` | {card}`The Head of My Enemy` |
 | "Yu effects trigger even when destroyed by your actions" | `register_yu_widening(id, YuWidening(covers, chosen=False))`, or `chosen=True` for "you may choose to have the trait trigger" | {card}`Daigotsu Arakan` |
 | An activated ability with a cost | `register_ability(id, Ability(...))` | {card}`Millet Farm` |
+| "...your target Province" | `Ability(targets=..., targets_provinces=True)`, whose `targets` returns each Province's `ZoneKey.token` and whose `effects` is handed the `ZoneKey` | {card}`The Daimyo's Gift (Experienced 2)` |
 | "Response: after X..." | `register_ability(id, Ability(timings=(ActionTiming.RESPONSE,), ...))` | {card}`Caravansary` |
 | "X have +NF while Y" for the rest of the turn | effects returning `GrantConditionalModifier(...)` | {card}`Flashy Technique` |
 | "cannot attack" | `register_cannot_attack(id)` | {card}`Daidoji Kaede` |

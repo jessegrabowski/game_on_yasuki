@@ -1,6 +1,6 @@
 from dataclasses import dataclass, replace
 
-from yasuki_core.engine.table import controller_of
+from yasuki_core.engine.table import ZoneKey, controller_of
 from yasuki_core.engine.rules import triggers
 from yasuki_core.engine.rules.abilities.model import Ability
 from yasuki_core.engine.rules.abilities.registry import ability_for, use_tags
@@ -181,7 +181,7 @@ class ResolveAbility(Effect):
     card_id : str
         The card whose ability is resolving.
     target_id : str
-        The card the ability targets.
+        The card the ability targets, or the token of the Province it does.
     ability_key : str, optional
         Names the ability among the several the card prints. Default None, the card's only
         ability.
@@ -199,8 +199,11 @@ class ResolveAbility(Effect):
         return f"{self.card_id} targets {self.target_id}"
 
     def narrate(self, game: GameState) -> str:
-        by_id = game.table.cards_by_id
-        return f"{by_id[self.card_id].name} targets {by_id[self.target_id].name}"
+        source = game.table.cards_by_id[self.card_id]
+        ability = ability_for(game, source, self.ability_key)
+        ((target,),) = ability.targets_named(game, ((self.target_id,),))
+        named = _province_named(target) if isinstance(target, ZoneKey) else target.name
+        return f"{source.name} targets {named}"
 
     def perform(self, game: GameState) -> list[GameEvent]:
         _record_targets(game, (self.target_id,))
@@ -222,8 +225,12 @@ class ResolveAbility(Effect):
     def _build(self, game: GameState) -> tuple[Effect, ...]:
         source = game.table.cards_by_id[self.card_id]
         ability = ability_for(game, source, self.ability_key)
-        target = game.table.cards_by_id[self.target_id]
-        return tuple(ability.effects_against(game, source, ((target,),)))
+        groups = ability.targets_named(game, ((self.target_id,),))
+        return tuple(ability.effects_against(game, source, groups))
+
+
+def _province_named(province: ZoneKey) -> str:
+    return f"{province.owner.name}'s province {province.idx}"
 
 
 def apply_ability_target(
@@ -277,9 +284,9 @@ def _hit_every_target(
     source = game.table.cards_by_id[card_id]
     ability = ability_for(game, source, ability_key)
     _record_targets(game, tuple(card_id for group in picked for card_id in group))
-    by_id = game.table.cards_by_id
-    groups = tuple(tuple(by_id[target_id] for target_id in group) for group in picked)
-    effects = ability.effects_against(game, source, groups) if ability is not None else []
+    effects = []
+    if ability is not None:
+        effects = ability.effects_against(game, source, ability.targets_named(game, picked))
     # An ability that hits every card it names takes no target, so it has no targeting to check.
     targeting = None
     if ability is not None and not ability.hits_every_target:
