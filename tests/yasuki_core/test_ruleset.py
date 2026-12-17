@@ -5,7 +5,13 @@ from yasuki_core import DATABASE_DIR, ruleset
 from yasuki_core.engine.rules.duel.focusing import TWENTY_FESTIVALS_FOCUSING
 from yasuki_core.formats import Format
 from yasuki_core.install.format_metadata import FORMAT_METADATA
-from yasuki_core.ruleset import IMPERIAL, ONYX, Ruleset, SHATTERED_EMPIRE, normalize_clan
+from yasuki_core.ruleset import (
+    ONYX,
+    Ruleset,
+    SHATTERED_EMPIRE,
+    THREE_DYNASTIES,
+    normalize_clan,
+)
 from yasuki_core.yaml_io import read_yaml
 
 
@@ -23,6 +29,14 @@ def test_alignment_resolves_variants_and_the_naga_akasha_alias():
 def test_alignment_is_none_for_a_non_alignment_clan():
     assert SHATTERED_EMPIRE.alignment("Fox") is None
     assert SHATTERED_EMPIRE.alignment("Unaligned") is None
+
+
+def test_every_clan_a_three_dynasties_card_prints_is_one_of_its_alignments():
+    # The alignment slugs are typed by hand, so one the set file spells differently aligns nothing.
+    cards = read_yaml(DATABASE_DIR / "sets" / "three_dynasties.yaml")["cards"]
+    printed = {clan for card in cards for clan in card.get("clans", ())} - {"Unaligned"}
+
+    assert {THREE_DYNASTIES.alignment(clan) for clan in printed} == THREE_DYNASTIES.clan_alignments
 
 
 def test_shattered_empire_names_every_segment_it_walks():
@@ -86,8 +100,9 @@ def test_every_ruleset_governs_arcs_the_set_info_names():
     # A registration under a ruleset is placed by the ruleset's arcs, so an arc name the set
     # metadata does not spell would place nothing.
     named = {arc["name"] for arc in read_yaml(DATABASE_DIR / "set_info.yaml")["arcs"]}
+    defined = [held for held in vars(ruleset).values() if isinstance(held, Ruleset)]
 
-    assert {*SHATTERED_EMPIRE.arcs, *IMPERIAL.arcs} <= named
+    assert {arc for held in defined for arc in held.arcs} <= named
 
 
 def test_every_ruleset_reads_cards_as_a_format_of_one_of_its_arcs():
