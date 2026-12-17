@@ -168,11 +168,12 @@ UNICORN = "unicorn"
 # The Attack Phase Sequence the Twenty Festivals CR lists, with its own headings. Fight Battles is
 # the CR's name for the third and the CR does not call that one a Segment, so neither does this.
 #
-# Earlier arcs walk a different sequence. The Cavalry Maneuvers segment between Maneuvers and the
-# battles is the one that will bring this to a head. Adding it is three edits: a member on
-# :class:`~yasuki_core.engine.rules.vocabulary.segments.Segment`, a place in that arc's
-# ``attack_segments``, and a name in its ``segment_names``. Nothing reads the enum's declaration
-# order, so no arc inherits another's sequence.
+# Other arcs walk a different sequence, and the engine opens each segment from the game's own
+# tuple. A segment one arc adds, such as Cavalry Maneuvers between Maneuvers and the battles, is a
+# member on :class:`~yasuki_core.engine.rules.vocabulary.segments.Segment`, the procedure that
+# opens it in ``battle.resolution``, a place in that arc's ``attack_segments``, and a name in its
+# ``segment_names``. Nothing reads the enum's declaration order, so an arc that does not list the
+# segment never enters it.
 _ONYX_SEGMENTS = (Segment.DECLARATION, Segment.MANEUVERS, Segment.FIGHT)
 
 # The Battle Sequence this arc walks inside Fight Battles, named apart from the enum's order for
