@@ -1,25 +1,58 @@
 from yasuki_core import ruleset
+from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.abilities.costs import bow_cost, no_cost
 from yasuki_core.engine.rules.abilities.model import Ability, CardLocation, itself
 from yasuki_core.engine.rules.abilities.registry import register_ability
-from yasuki_core.engine.rules.board.queries import owned_carrying, top_of_deck
+from yasuki_core.engine.rules.board.counts_as import Asking
+from yasuki_core.engine.rules.board.queries import (
+    owned_carrying,
+    province_zones,
+    rings_to_search,
+    top_of_deck,
+)
+from yasuki_core.engine.rules.board.seats import went_second
 from yasuki_core.engine.rules.effects import (
+    AdjustCounter,
+    WinGame,
+    LEAVES_PLAY,
+    Banish,
     Bow,
     Choose,
+    DelayedEffect,
+    Discard,
+    DiscardFromHand,
     DrawCard,
     Effect,
+    Evaluate,
+    GainHonor,
     GrantProvinceStrength,
     LookAtTop,
+    MoveToHand,
     PayGold,
+    PlaceInProvince,
+    Show,
+    ShuffleDeck,
+    TurnFaceUp,
 )
+from yasuki_core.engine.rules.negation import register_negation_in_play
+from yasuki_core.engine.rules.triggers import TriggerContext, choice_resolver, on
 from yasuki_core.engine.rules.rulebook.looks import TAKE_ONE_AND_SHUFFLE
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming, BattleDesignator
-from yasuki_core.engine.rules.vocabulary.modifiers import Duration
-from yasuki_core.engine.table import DeckKey
+from yasuki_core.engine.rules.vocabulary.game_events import (
+    ActionResolved,
+    HonorChanged,
+    NextTime,
+    TurnBoundary,
+)
+from yasuki_core.engine.rules.vocabulary.segments import Boundary
+from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Negation
+from yasuki_core.engine.table import DeckKey, ZoneKey, ZoneRole
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import Side
+from yasuki_core.game_pieces.counters import CLOUT
+from yasuki_core.game_pieces.prints import EventPrint
 
 
 # --- Banish All Shadows ---
@@ -67,6 +100,69 @@ register_ability(
 )
 
 
+# --- Imperial Assembly (Experienced) ---
+
+IMPERIAL_ASSEMBLY_HONOR_GAINED = 3
+IMPERIAL_ASSEMBLY_CLOUT_TO_WIN = 16
+
+
+def _imperial_assembly_experienced_negation(assembly: L5RCard) -> Negation:
+    """ "Card effects will not remove this Holding from play." A prevention (CR, Prevention), so a
+    cost still removes it and so does an effect that will not be negated."""
+    return Negation(
+        assembly.id,
+        Duration.WHILE_SOURCE_IN_PLAY,
+        effect_kind=LEAVES_PLAY,
+        subject_id=assembly.id,
+    )
+
+
+register_negation_in_play(
+    "imperial_assembly_experienced",
+    _imperial_assembly_experienced_negation,
+    ruleset=ruleset.THREE_DYNASTIES.name,
+)
+
+
+def _imperial_assembly_experienced_clout_gained(game: GameState, assembly: L5RCard) -> list[Effect]:
+    """ "At the end of each turn: If you gained 3 or more Honor during it, gain a Clout token." """
+    gained = sum(
+        event.amount
+        for event in game.turn_events
+        if isinstance(event, HonorChanged) and event.seat is assembly.owner and event.amount > 0
+    )
+    if gained < IMPERIAL_ASSEMBLY_HONOR_GAINED:
+        return []
+    return [AdjustCounter(assembly.id, CLOUT, 1)]
+
+
+def _imperial_assembly_experienced_victory(assembly: L5RCard, seat: PlayerId) -> list[Effect]:
+    """ "After your turn begins: If you have 16 or more Clout tokens, you win the game." """
+    if seat is not assembly.owner:
+        return []
+    if assembly.counters.get(CLOUT.key, 0) < IMPERIAL_ASSEMBLY_CLOUT_TO_WIN:
+        return []
+    return [WinGame(seat, "Imperial Assembly")]
+
+
+@on(
+    TurnBoundary,
+    "imperial_assembly_experienced",
+    boundary=Boundary.BEGINNING,
+    ruleset=ruleset.THREE_DYNASTIES.name,
+)
+@on(
+    TurnBoundary,
+    "imperial_assembly_experienced",
+    boundary=Boundary.END,
+    ruleset=ruleset.THREE_DYNASTIES.name,
+)
+def _imperial_assembly_experienced_turn_boundary(ctx: TriggerContext) -> list[Effect]:
+    if ctx.event.boundary is Boundary.END:
+        return _imperial_assembly_experienced_clout_gained(ctx.game, ctx.card)
+    return _imperial_assembly_experienced_victory(ctx.card, ctx.event.seat)
+
+
 # --- Outer Walls ---
 
 OUTER_WALLS_STRENGTH = 3
@@ -90,6 +186,189 @@ register_ability(
         hits_every_target=True,
         located_at=(CardLocation.HAND,),
         battle_designators=frozenset({BattleDesignator.ABSENT}),
+        ruleset=ruleset.THREE_DYNASTIES.name,
+    ),
+)
+
+
+# --- Shinsei's Shrine (Experienced) ---
+
+
+def _shinseis_shrine_experienced_cost(game: GameState, source: L5RCard) -> list[Effect]:
+    seat = source.owner
+    return [*bow_cost(game, source), DiscardFromHand(seat, 1, seat, seat)]
+
+
+@choice_resolver(
+    "shinseis_shrine_experienced_ring", prompt="Search your discard pile and Fate deck for a Ring"
+)
+def _resolve_shinseis_shrine_experienced_ring(
+    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+) -> list[Effect]:
+    if not chosen:
+        return []
+    return [Show(chosen[0]), MoveToHand(chosen[0], seat)]
+
+
+@choice_resolver("shinseis_shrine_experienced_search")
+def _resolve_shinseis_shrine_experienced_search(
+    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+) -> list[Effect]:
+    """ "Search your discard pile and Fate deck for a Ring, show it, and put it in your hand." The
+    seat may let the search fail, and the deck it searched is shuffled whatever it found (CR,
+    Search)."""
+    asking = Asking.action(game.table.cards_by_id[source_id])
+    rings = tuple(ring.id for ring in rings_to_search(game, seat, asking))
+    search = (
+        [Choose(seat, rings, 0, 1, "shinseis_shrine_experienced_ring", source_id)] if rings else []
+    )
+    return [*search, ShuffleDeck(DeckKey(seat, Side.FATE))]
+
+
+def _shinseis_shrine_experienced_effects(
+    game: GameState, source: L5RCard, target: L5RCard
+) -> list[Effect]:
+    """The search, evaluated as it resolves, so it looks through the deck only after the Interrupt
+    step closes."""
+    return [Evaluate("shinseis_shrine_experienced_search", source.id, source.owner)]
+
+
+register_ability(
+    "shinseis_shrine_experienced",
+    Ability(
+        timings=(ActionTiming.OPEN,),
+        keywords=frozenset({keywords.SUN}),
+        cost=_shinseis_shrine_experienced_cost,
+        targets=itself,
+        effects=_shinseis_shrine_experienced_effects,
+        hits_every_target=True,
+        ruleset=ruleset.THREE_DYNASTIES.name,
+    ),
+)
+
+
+# --- Shrine to Amaterasu ---
+
+
+def _shrine_to_amaterasu_cost(game: GameState, source: L5RCard) -> list[Effect]:
+    return [*bow_cost(game, source), Banish(source.id)]
+
+
+def _shrine_to_amaterasu_targets(game: GameState, source: L5RCard) -> list[str]:
+    return [key.token for key, _ in province_zones(game, source.owner)]
+
+
+@choice_resolver("shrine_to_amaterasu_refill")
+def _resolve_shrine_to_amaterasu_refill(
+    game: GameState, source_id: str, province: tuple[str, ...], seat: PlayerId
+) -> list[Effect]:
+    """Ask which discarded Event refills the Province, read once the Province's card has reached
+    the discard pile. With no Event there, the Province refills as any empty one does."""
+    discard = game.table.zones[ZoneKey(seat, ZoneRole.DYNASTY_DISCARD)].cards
+    events = tuple(card.id for card in discard if isinstance(card.printed, EventPrint))
+    if not events:
+        return []
+    resolver = "shrine_to_amaterasu_event"
+    return [Choose(seat, events, 1, 1, resolver, source_id, resolver_context=province)]
+
+
+@choice_resolver(
+    "shrine_to_amaterasu_event", prompt="Refill the Province with your discarded Event"
+)
+def _resolve_shrine_to_amaterasu_event(
+    game: GameState,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
+    resolver_context: tuple[str, ...] = (),
+) -> list[Effect]:
+    """ "Banish the Event after the next time this game it resolves." """
+    event = chosen[0]
+    return [
+        PlaceInProvince(event, ZoneKey.from_token(resolver_context[0])),
+        DelayedEffect(Banish(event), NextTime(ActionResolved, event)),
+    ]
+
+
+def _shrine_to_amaterasu_effects(
+    game: GameState, source: L5RCard, province: ZoneKey
+) -> list[Effect]:
+    """ "Discard a card from your target Province and refill it with your discarded Event,
+    face-up." """
+    seat = source.owner
+    held = game.table.zones[province].cards
+    refill = Evaluate("shrine_to_amaterasu_refill", source.id, seat, (province.token,))
+    return [*(Discard(card.id, seat) for card in held), refill]
+
+
+register_ability(
+    "shrine_to_amaterasu",
+    Ability(
+        timings=(ActionTiming.OPEN,),
+        keywords=frozenset({keywords.SUN}),
+        cost=_shrine_to_amaterasu_cost,
+        targets=_shrine_to_amaterasu_targets,
+        targets_provinces=True,
+        targeting_message="your Province",
+        effects=_shrine_to_amaterasu_effects,
+        ruleset=ruleset.THREE_DYNASTIES.name,
+    ),
+)
+
+
+# --- The Daimyo's Gift (Experienced 2) ---
+
+DAIMYOS_GIFT_HONOR = 1
+
+
+def _the_daimyos_gift_experienced_2_courtesy_targets(game: GameState, source: L5RCard) -> list[str]:
+    """Your Provinces, for a player who did not go first: "Courtesy traits do not take effect if
+    you went first." """
+    seat = source.owner
+    if not went_second(game, seat):
+        return []
+    return [key.token for key, _ in province_zones(game, seat)]
+
+
+def _the_daimyos_gift_experienced_2_courtesy_effects(
+    game: GameState, source: L5RCard, province: ZoneKey
+) -> list[Effect]:
+    """ "Turn a card in your target Province face-up." A Province holding no face-down card turns
+    nothing."""
+    return [TurnFaceUp(card.id) for card in game.table.zones[province].cards if not card.face_up]
+
+
+def _the_daimyos_gift_experienced_2_honor_effects(
+    game: GameState, source: L5RCard, target: L5RCard
+) -> list[Effect]:
+    return [GainHonor(source.owner, DAIMYOS_GIFT_HONOR)]
+
+
+register_ability(
+    "the_daimyos_gift_experienced_2",
+    Ability(
+        timings=(ActionTiming.DYNASTY,),
+        cost=no_cost,
+        targets=_the_daimyos_gift_experienced_2_courtesy_targets,
+        targets_provinces=True,
+        targeting_message="your Province",
+        effects=_the_daimyos_gift_experienced_2_courtesy_effects,
+        tireless=True,
+        key="courtesy",
+        ruleset=ruleset.THREE_DYNASTIES.name,
+    ),
+)
+register_ability(
+    "the_daimyos_gift_experienced_2",
+    Ability(
+        timings=(ActionTiming.OPEN,),
+        keywords=frozenset({keywords.SUN}),
+        printed_index=1,
+        cost=bow_cost,
+        targets=itself,
+        effects=_the_daimyos_gift_experienced_2_honor_effects,
+        hits_every_target=True,
+        key="honor",
         ruleset=ruleset.THREE_DYNASTIES.name,
     ),
 )

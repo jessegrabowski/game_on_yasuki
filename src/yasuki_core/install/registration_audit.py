@@ -12,6 +12,7 @@ from yasuki_core.engine.rules.abilities import registry
 from yasuki_core import DATABASE_DIR, ruleset
 from yasuki_core.engine.rules.abilities.model import Ability, CardLocation, Interrupt
 from yasuki_core.engine.rules.effects import Effect
+from yasuki_core.engine.rules.vocabulary.segments import Boundary
 from yasuki_core.yaml_io import read_yaml
 from yasuki_core.engine.rules import (
     state_based_actions,
@@ -121,20 +122,22 @@ def duplicate_registrations(
 
 
 def _read_together_counts(hooks: Sequence[triggers.Registration]) -> dict[str, int]:
-    """Each trigger name some ruleset would read more than once, with how many times: the same
-    function registered twice under one ruleset, or once for every arc and again under one."""
-    by_name: dict[str, list[RulesetNames]] = {}
+    """Each trigger name some ruleset would read more than once for one event, with how many
+    times: the same function registered twice under one ruleset, or once for every arc and again
+    under one. A function registered at each edge of a step answers a different event at each, so
+    the edges are counted apart."""
+    by_name: dict[tuple[str, Boundary | None], list[RulesetNames]] = {}
     for held in hooks:
-        by_name.setdefault(held.trigger.__qualname__, []).append(held.ruleset)
+        by_name.setdefault((held.trigger.__qualname__, held.boundary), []).append(held.ruleset)
     counts = {}
-    for name, rulesets in sorted(by_name.items()):
+    for (name, _), rulesets in sorted(by_name.items(), key=lambda item: item[0][0]):
         unscoped = rulesets.count(None)
         per_ruleset = Counter(
             name for each in rulesets if each is not None for name in named_rulesets(each)
         )
         widest = unscoped + max(per_ruleset.values(), default=0)
         if widest > 1:
-            counts[name] = widest
+            counts[name] = max(counts.get(name, 0), widest)
     return counts
 
 
