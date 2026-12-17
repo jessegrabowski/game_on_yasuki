@@ -158,6 +158,7 @@ CRANE = "crane"
 DRAGON = "dragon"
 LION = "lion"
 MANTIS = "mantis"
+MINOR_CLAN_ALLIANCE = "minor clan alliance"
 # Naga is a clan a card can carry but not an alignment of its own: it resolves to Akasha below.
 NAGA = "naga"
 PHOENIX = "phoenix"
@@ -225,13 +226,18 @@ SHATTERED_EMPIRE = replace(
     ONYX, name="shattered_empire", card_format=Format.SHATTERED_EMPIRE, arcs=("Shattered Empire",)
 )
 
-# Three Dynasties follows Shattered Empire. Nothing here models a rule the two differ on yet, so it
-# starts as a copy that reads its own printings.
+# Three Dynasties follows Shattered Empire and differs where its Rules Datasheet says. It has eight
+# legal Clan Alignments. A datasheet difference not set here is unmodeled, and the game plays
+# Shattered Empire's rule.
 THREE_DYNASTIES = replace(
     SHATTERED_EMPIRE,
     name="three_dynasties",
     card_format=Format.THREE_DYNASTIES,
     arcs=("Three Dynasties",),
+    clan_alignments=frozenset(
+        {MINOR_CLAN_ALLIANCE, CRAB, CRANE, DRAGON, LION, PHOENIX, SCORPION, UNICORN}
+    ),
+    clan_aliases={},
 )
 
 
