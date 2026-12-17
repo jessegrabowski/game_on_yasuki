@@ -1,5 +1,7 @@
 from dataclasses import replace
 
+import pytest
+
 from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.abilities.registry import _ABILITIES, ability_for, register_ability
@@ -259,8 +261,11 @@ def test_a_stronghold_a_card_already_turned_to_its_front_turns_back():
     assert live["P2-SH"].active_face.name == "Moon"
 
 
-def test_an_arc_without_the_inheritance_rule_deals_no_proxy():
-    session = _second_players_turn(arc=ruleset.IMPERIAL)
+@pytest.mark.parametrize(
+    "arc", [ruleset.IMPERIAL, ruleset.THREE_DYNASTIES], ids=lambda arc: arc.name
+)
+def test_an_arc_without_the_inheritance_rule_deals_no_proxy(arc):
+    session = _second_players_turn(arc=arc)
 
     assert rulebook_proxy(session.game, P2, INHERITANCE_PROXY_ID) is None
     assert not _offered(session, P2)

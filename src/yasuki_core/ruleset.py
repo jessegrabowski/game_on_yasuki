@@ -227,8 +227,8 @@ SHATTERED_EMPIRE = replace(
 )
 
 # Three Dynasties follows Shattered Empire and differs where its Rules Datasheet says. It has eight
-# legal Clan Alignments. A datasheet difference not set here is unmodeled, and the game plays
-# Shattered Empire's rule.
+# legal Clan Alignments and no Inheritance Rule, "as there are no more double-sided Strongholds".
+# A datasheet difference not set here is unmodeled, and the game plays Shattered Empire's rule.
 THREE_DYNASTIES = replace(
     SHATTERED_EMPIRE,
     name="three_dynasties",
@@ -238,6 +238,12 @@ THREE_DYNASTIES = replace(
         {MINOR_CLAN_ALLIANCE, CRAB, CRANE, DRAGON, LION, PHOENIX, SCORPION, UNICORN}
     ),
     clan_aliases={},
+    rulebook_proxies=(
+        CYCLE_PROXY_ID,
+        LEGACY_PROXY_ID,
+        ONYX_FAVOR_PROXY_ID,
+        ONYX_LOBBY_PROXY_ID,
+    ),
 )
 
 
