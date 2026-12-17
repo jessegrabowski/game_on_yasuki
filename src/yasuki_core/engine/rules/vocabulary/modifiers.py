@@ -424,8 +424,9 @@ class Negation:
         are negated. Default None.
     source_title : str, optional
         The title of that card. Default None.
-    effect_kind : type, optional
-        The effect class negated, such as ``Bow`` for "bowing". Default None.
+    effect_kind : type or tuple of type, optional
+        The effect class negated, such as ``Bow`` for "bowing", or each of several, as the effects
+        that take a card out of play are. Default None.
     subject_id : str, optional
         The card the negated effects act on, as each effect's ``subject_id`` declares it. A
         negation naming one is forgotten when that card leaves the table (CR, Card Memory Rule).
@@ -440,7 +441,7 @@ class Negation:
     duration: Lifetime
     source_kind: type | None = None
     source_title: str | None = None
-    effect_kind: type | None = None
+    effect_kind: type | tuple[type, ...] | None = None
     subject_id: str | None = None
     once: bool = False
 

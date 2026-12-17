@@ -24,6 +24,7 @@ If you have never written one, read [What a card is](what_a_card_is.md) and
 | "Response: after X..." | `register_ability(id, Ability(timings=(ActionTiming.RESPONSE,), ...))` | {card}`Caravansary` |
 | "X have +NF while Y" for the rest of the turn | effects returning `GrantConditionalModifier(...)` | {card}`Flashy Technique` |
 | "cannot attack" | `register_cannot_attack(id)` | {card}`Daidoji Kaede` |
+| "Card effects will not remove this Holding from play" | `register_negation_in_play(id, negation)`, where `negation(card)` returns `Negation(card.id, Duration.WHILE_SOURCE_IN_PLAY, effect_kind=LEAVES_PLAY, subject_id=card.id)` | {card}`Imperial Assembly (Experienced)` |
 | "After this card is destroyed, ..." inside an effect, as a Yu says it | effects returning `DelayedEffect(Evaluate(...), NextTime(Destroyed, card_id))` | {card}`Shiba Kintaro, the Remembered (Experienced)` |
 | "After this battle's resolution, if X, ..." | effects returning `DelayedEffect(Evaluate(...), END_OF_BATTLE)` | {card}`Daidoji Tashiko` |
 | "Create a battlefield (not at any Province) ... Fight a battle there" | effects returning `CreateBattle(...)` | {card}`Ambush` |

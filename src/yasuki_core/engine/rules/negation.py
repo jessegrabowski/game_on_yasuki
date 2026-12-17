@@ -1,5 +1,6 @@
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 
+from yasuki_core.engine.registrar import HandlerRegistry
 from yasuki_core.engine.rules.effects import Effect, Negated
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.stats.ongoing_grants import grant_applies
@@ -7,6 +8,15 @@ from yasuki_core.engine.rules.vocabulary.modifiers import Negation
 from yasuki_core.engine.rules.vocabulary.work import Provenance
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.prints import RulebookPrint
+
+# The negation a card's text holds for as long as the card is in play, built from the card in play:
+# "card effects will not remove this Holding from play" negates the effects that would on itself.
+# Read off the battlefield each time, so it holds however the card got there.
+NegationInPlay = Callable[[L5RCard], Negation]
+NEGATIONS_IN_PLAY: HandlerRegistry[NegationInPlay] = HandlerRegistry(
+    "negations in play", "already holds a negation while in play"
+)
+register_negation_in_play = NEGATIONS_IN_PLAY.make_register()
 
 
 def action_provenance(game: GameState, acting: str | None) -> Provenance:
@@ -180,8 +190,16 @@ def _matches_effect(negation: Negation, effect: Effect) -> bool:
 
 
 def _negations(game: GameState) -> list[Negation]:
-    return [
+    """Every negation in force: those granted and still lasting, then those the cards in play
+    hold."""
+    granted = [
         recorded
         for recorded in game.ongoing
         if isinstance(recorded, Negation) and grant_applies(game, recorded)
     ]
+    ruleset_name = game.ruleset.name
+    for card in game.table.battlefield.cards:
+        held = NEGATIONS_IN_PLAY.get(card.printed_id, ruleset_name=ruleset_name)
+        if held is not None:
+            granted.append(held(card))
+    return granted

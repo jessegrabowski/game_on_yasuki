@@ -20,8 +20,10 @@ from yasuki_core.engine.rules.effects import (
 )
 from yasuki_core.engine.rules.interrupts import Replacement, forecast
 from yasuki_core.engine.rules.negation import (
+    NEGATIONS_IN_PLAY,
     action_provenance,
     negate_committed,
+    register_negation_in_play,
     strips_interrupt,
 )
 from yasuki_core.engine.rules.rulebook.cycle import CYCLE_PROXY
@@ -492,3 +494,24 @@ def test_effects_held_for_one_moment_resolve_in_the_order_they_were_held():
     run_stack(game)
 
     assert not farm.bowed
+
+
+def test_a_card_holds_its_registered_negation_only_while_in_play():
+    register_negation_in_play(
+        "unbowed_probe",
+        lambda card: Negation(
+            card.id, Duration.WHILE_SOURCE_IN_PLAY, effect_kind=Bow, subject_id=card.id
+        ),
+    )
+    try:
+        game = two_seat_game()
+        probe = holding("probe", printed_id="unbowed_probe")
+        bow = Bow("probe")
+        register(game.table, probe)
+        assert negate_committed(game, bow, FROM_NO_ACTION) == bow
+
+        put_in_play(game, probe)
+
+        assert negate_committed(game, bow, FROM_NO_ACTION) == Negated(bow)
+    finally:
+        NEGATIONS_IN_PLAY.pop("unbowed_probe")

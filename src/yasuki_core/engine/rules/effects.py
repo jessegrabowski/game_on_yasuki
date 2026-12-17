@@ -2646,6 +2646,11 @@ class PlaceOnDeck(Effect):
     deck: DeckKey
     to_bottom: bool = False
 
+    @property
+    def subject_id(self) -> str | None:
+        """The card placed, when it is the only one."""
+        return self.card_ids[0] if len(self.card_ids) == 1 else None
+
     def describe(self) -> str:
         end = "the bottom" if self.to_bottom else "the top"
         side = self.deck.side.name.lower()
@@ -2715,6 +2720,12 @@ class MoveToDeck(Effect):
         index = self.from_bottom if self.from_bottom is not None else landing_size - self.from_top
         _move_card(game, card, self.deck, deck_index=index)
         return []
+
+
+# The effects that can take a card out of play, which is what a card reading "card effects will
+# not remove this from play" negates on itself. Each moves its card through ``_move_card`` or
+# ``_remove_unit``.
+LEAVES_PLAY = (Destroy, Discard, Banish, MoveToHand, PlaceInProvince, PlaceOnDeck, MoveToDeck)
 
 
 @dataclass(frozen=True, slots=True)
