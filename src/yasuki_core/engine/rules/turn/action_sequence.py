@@ -133,7 +133,7 @@ def perform(game: GameState, action: Action) -> None:
             play_strategy(game, card_id, ability_key, disciplined=disciplined)
         case DeclareAttack():
             resolution.declare_attack(game)
-            resolution.open_maneuvers(game)
+            resolution.open_next_segment(game)
         case PlayInterrupt():
             play_interrupt(game, acted_in.priority, action)
         case _:

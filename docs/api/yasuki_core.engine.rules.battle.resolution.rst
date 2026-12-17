@@ -35,6 +35,7 @@ yasuki_core.engine.rules.battle.resolution
     fight_battle
     fight_next_battle
     open_maneuvers
+    open_next_segment
     resolution_effects
 
 .. automodule:: yasuki_core.engine.rules.battle.resolution

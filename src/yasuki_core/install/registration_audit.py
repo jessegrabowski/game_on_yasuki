@@ -500,6 +500,7 @@ NOT_KEYED_BY_CARD = {
     "BATTLE_SEGMENT_TIMINGS",  # keyed by battle segment
     "FIRED_MOMENTS",  # the moments the flow resolves
     "_AFTER_BATTLE_SEGMENT",  # the segment order
+    "_OPEN_SEGMENT",  # keyed by Attack Phase segment: the procedure that opens each
     "_ACTION_WORDING",  # keyed by action type, for describe_action
     "_RULEBOOK_TRIGGERS",  # keyed by event type: the rulebook's own triggers, no card behind them
     "_LABELS",  # keyed by trigger: how the active player is told each one's name

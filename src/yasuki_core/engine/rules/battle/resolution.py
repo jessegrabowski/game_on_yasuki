@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from dataclasses import dataclass, replace
 
 from yasuki_core.engine import ops
@@ -222,7 +223,7 @@ class OpenCreatedAttack:
             game.stack.append(replace(self, responded=True))
             return
         if _declared_attack(game).kind is AttackKind.RAID:
-            open_maneuvers(game)
+            open_next_segment(game)
             return
         fight_battle(game, 0)
 
@@ -314,7 +315,7 @@ class AfterAssignment:
         if self.seat is attack.attacker:
             _ask_to_assign(game, attack.defender)
             return
-        begin_fight(game)
+        open_next_segment(game)
 
 
 def army_force(game: GameState, battlefield: int, seat: PlayerId) -> int:
@@ -483,6 +484,21 @@ def begin_fight(game: GameState) -> None:
     until every battlefield has had exactly one."""
     _declared_attack(game).segment = Segment.FIGHT
     game.stack.append(FightNextBattle())
+
+
+_OPEN_SEGMENT: dict[Segment, Callable[[GameState], None]] = {
+    Segment.MANEUVERS: open_maneuvers,
+    Segment.FIGHT: begin_fight,
+}
+
+
+def open_next_segment(game: GameState) -> None:
+    """Open the segment the game's ruleset walks after the one the attack is in, or none after the
+    last. Raise ``ValueError`` when the ruleset does not walk the attack's segment."""
+    walked = game.ruleset.attack_segments
+    following = walked[walked.index(_declared_attack(game).segment) + 1 :]
+    if following:
+        _OPEN_SEGMENT[following[0]](game)
 
 
 def fight_next_battle(game: GameState) -> None:

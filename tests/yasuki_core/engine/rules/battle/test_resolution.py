@@ -1,3 +1,5 @@
+from dataclasses import replace
+
 import pytest
 
 from yasuki_core import ruleset
@@ -514,6 +516,21 @@ def test_the_defender_answering_opens_the_fight_segment():
     assert session.game.attack.segment is Segment.FIGHT
     assert isinstance(session.game.pending, ChooseBattlefield)
     assert session.game.pending.seat is PlayerId.P1  # the Attacker chooses where
+
+
+def test_an_attack_never_opens_a_segment_its_ruleset_does_not_walk():
+    state = TableState.empty_two_seat()
+    province_card(state, "def-prov0", seat=PlayerId.P2, index=0)
+    province_card(state, "atk-prov0", seat=PlayerId.P1, index=0)
+    without_maneuvers = replace(
+        ruleset.SHATTERED_EMPIRE, attack_segments=(Segment.DECLARATION, Segment.FIGHT)
+    )
+    session = _to_battle(EngineSession.start(state, PlayerId.P1, ruleset=without_maneuvers))
+
+    session.act(PlayerId.P1, DeclareAttack())
+
+    assert session.game.attack.segment is Segment.FIGHT
+    assert isinstance(session.game.pending, ChooseBattlefield)
 
 
 def test_an_assigned_personality_stands_at_its_battlefield():

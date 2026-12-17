@@ -257,11 +257,15 @@ def in_force(registered: Scoped, *, ruleset_name: str) -> bool:
 # The pre-Gold rulebook, which granted four uses of the Favor rather than two and asked nothing
 # alongside it for the draw. Gold Edition then removed them all, leaving every use to come from a
 # card. The Onyx/ShE datasheet grants two again. Each arc's Favor proxy carries its abilities.
+#
+# Its Attack Phase is Onyx's sequence as a stand-in. The pre-Gold rulebook's own sequence is not
+# modeled.
 IMPERIAL = Ruleset(
     name="imperial",
     card_format=Format.JADE,
     arcs=("Clan Wars", 'Hidden Emperor - "Jade"'),
     clan_alignments=SHATTERED_EMPIRE.clan_alignments,
+    attack_segments=_ONYX_SEGMENTS,
     abilities_once_per_turn=False,
     rulebook_proxies=(PRE_GOLD_FAVOR_PROXY_ID, IMPERIAL_LOBBY_PROXY_ID),
 )

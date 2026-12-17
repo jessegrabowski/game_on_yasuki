@@ -21,6 +21,14 @@ both seats get them:
 An ability printed `Battle:` is an ordinary `register_ability` call carrying
 `ActionTiming.BATTLE`. Nothing else about it is special.
 
+## The Attack Phase's segments
+
+A ruleset lists the segments its Attack Phase walks in `attack_segments`, and the engine takes the
+order from that tuple. {func}`~.open_next_segment` runs when a segment ends: it finds the attack's
+segment in the game's ruleset and opens the one listed after it, so a ruleset that leaves a segment
+out never enters it. Declaring an attack and a Raid Attack both begin in the Declaration Segment and
+hand on this way. A created battle is fought at once and walks no segments.
+
 ## Designators
 
 {class}`~.BattleDesignator` qualifies how a battle action escapes two rules:
