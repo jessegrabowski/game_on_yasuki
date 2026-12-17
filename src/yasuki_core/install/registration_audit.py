@@ -430,7 +430,8 @@ def misscoped_registrations(
 
     A registration is written against one printing of its card, so it names the rulesets that read
     that printing. It may not name none while a defined ruleset reads the card, name a ruleset no
-    printing of the card is legal under, or name several that read different printings.
+    printing of the card is legal under, or name several that read different printings. A rulebook
+    proxy has no printing, so a registration on one may name only rulesets that deal the proxy.
 
     Parameters
     ----------
@@ -459,6 +460,13 @@ def misscoped_registrations(
                 )
             continue
         named = named_rulesets(names)
+        if card_id in proxies.RULEBOOK_PROXY_PRINTS:
+            problems.update(
+                f"{label}: {card_id} names {name}, which deals no such proxy"
+                for name in named
+                if card_id not in ruleset.named(name).rulebook_proxies
+            )
+            continue
         read = {name: printings.read_under(card_id, name) for name in named}
         for name, printing in read.items():
             if printing is None:

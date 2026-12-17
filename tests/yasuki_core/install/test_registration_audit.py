@@ -5,6 +5,11 @@ import sys
 
 import yaml
 
+from yasuki_core.game_pieces.constants import (
+    INHERITANCE_PROXY_ID,
+    LEGACY_PROXY_ID,
+    ONYX_LOBBY_PROXY_ID,
+)
 from yasuki_core import ruleset
 
 
@@ -387,6 +392,22 @@ def test_a_registration_names_the_rulesets_that_read_its_printing(tmp_path):
         "hints: rice_farm names onyx, which reads no printing of it",
         "hints: wheat_farm names onyx/shattered_empire, which read different printings "
         "(Legal Set, Old Set)",
+    ]
+
+
+def test_a_registration_on_a_rulebook_proxy_names_only_rulesets_that_deal_it(printings):
+    # Three Dynasties deals no Inheritance proxy.
+    problems = misscoped_registrations(
+        printings,
+        [
+            ("abilities", LEGACY_PROXY_ID, (SHE, ruleset.THREE_DYNASTIES.name)),
+            ("abilities", INHERITANCE_PROXY_ID, ruleset.THREE_DYNASTIES.name),
+            ("abilities", ONYX_LOBBY_PROXY_ID, None),
+        ],
+    )
+
+    assert problems == [
+        "abilities: the_inheritance_rule names three_dynasties, which deals no such proxy"
     ]
 
 

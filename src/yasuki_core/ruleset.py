@@ -228,7 +228,8 @@ SHATTERED_EMPIRE = replace(
 
 # Three Dynasties follows Shattered Empire and differs where its Rules Datasheet says. It has eight
 # legal Clan Alignments and no Inheritance Rule, "as there are no more double-sided Strongholds".
-# A datasheet difference not set here is unmodeled, and the game plays Shattered Empire's rule.
+# A rulebook ability it words its own way is a registration scoped to it, as its Legacy is. A
+# datasheet difference modeled in neither place plays Shattered Empire's rule.
 THREE_DYNASTIES = replace(
     SHATTERED_EMPIRE,
     name="three_dynasties",
