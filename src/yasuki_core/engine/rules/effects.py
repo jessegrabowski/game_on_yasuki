@@ -3158,6 +3158,28 @@ class RevealProvinces(Effect):
 
 
 @dataclass(frozen=True, slots=True)
+class TurnFaceUp(Effect):
+    """Turn the face-down card ``card_id`` face-up where it lies, announcing the turn. A card
+    already face-up, or one no longer on the table, raises nothing."""
+
+    card_id: str
+
+    @property
+    def subject_id(self) -> str:
+        return self.card_id
+
+    def describe(self) -> str:
+        return f"turn {self.card_id} face-up"
+
+    def perform(self, game: GameState) -> list[GameEvent]:
+        card = game.table.cards_by_id.get(self.card_id)
+        if card is None or card.face_up:
+            return []
+        card.turn_face_up()
+        return [Revealed(self.card_id)]
+
+
+@dataclass(frozen=True, slots=True)
 class CounterOnAttachedProvince(Effect):
     """Put counters on whichever Province ``card_id`` is attached to.
 

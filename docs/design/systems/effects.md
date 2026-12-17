@@ -69,7 +69,7 @@ These raise one: {class}`AdjustCounter <yasuki_core.engine.rules.effects.AdjustC
 {class}`DestroyProvince <yasuki_core.engine.rules.effects.DestroyProvince>`,
 {class}`~.AttachCard`, {class}`~.PutIntoPlay`, {class}`~.CreateToken`, {class}`~.Straighten`,
 {class}`Dishonor <yasuki_core.engine.rules.effects.Dishonor>`,
-{class}`Rehonor <yasuki_core.engine.rules.effects.Rehonor>`, {class}`~.RevealProvinces`,
+{class}`Rehonor <yasuki_core.engine.rules.effects.Rehonor>`, {class}`~.RevealProvinces`, {class}`~.TurnFaceUp`,
 {class}`~.GainHonor`, {class}`~.CreateBattle` through the {class}`~.Assigned` it raises for
 each unit it assigns, and the three attacks through {class}`~.AttackEffect`. Every other effect returns an empty list.
 

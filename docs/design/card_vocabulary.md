@@ -135,6 +135,7 @@ the order they are written" (CR, Order of Effects).
    Straighten
    TakeFavor
    To
+   TurnFaceUp
    TurnOver
    Unpayable
 ```

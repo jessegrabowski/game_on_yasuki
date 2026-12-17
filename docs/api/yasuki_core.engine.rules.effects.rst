@@ -97,6 +97,7 @@ yasuki_core.engine.rules.effects
     TakeControl
     TakeFavor
     To
+    TurnFaceUp
     TurnOver
     Unpayable
     WinGame
