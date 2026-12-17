@@ -5,7 +5,7 @@ from yasuki_core import DATABASE_DIR, ruleset
 from yasuki_core.engine.rules.duel.focusing import TWENTY_FESTIVALS_FOCUSING
 from yasuki_core.formats import Format
 from yasuki_core.install.format_metadata import FORMAT_METADATA
-from yasuki_core.ruleset import IMPERIAL, ONYX, Ruleset, SHATTERED_EMPIRE, normalize_clan
+from yasuki_core.ruleset import ONYX, Ruleset, SHATTERED_EMPIRE, normalize_clan
 from yasuki_core.yaml_io import read_yaml
 
 
@@ -86,8 +86,9 @@ def test_every_ruleset_governs_arcs_the_set_info_names():
     # A registration under a ruleset is placed by the ruleset's arcs, so an arc name the set
     # metadata does not spell would place nothing.
     named = {arc["name"] for arc in read_yaml(DATABASE_DIR / "set_info.yaml")["arcs"]}
+    defined = [held for held in vars(ruleset).values() if isinstance(held, Ruleset)]
 
-    assert {*SHATTERED_EMPIRE.arcs, *IMPERIAL.arcs} <= named
+    assert {arc for held in defined for arc in held.arcs} <= named
 
 
 def test_every_ruleset_reads_cards_as_a_format_of_one_of_its_arcs():
