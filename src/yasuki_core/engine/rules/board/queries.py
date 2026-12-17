@@ -27,7 +27,7 @@ from yasuki_core.engine.table import (
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.vocabulary.segments import BattleSegment
 from yasuki_core.game_pieces.cards import L5RCard
-from yasuki_core.game_pieces.constants import Element
+from yasuki_core.game_pieces.constants import Element, Side
 from yasuki_core.game_pieces.counters import SINCERITY
 from yasuki_core.game_pieces.prints import (
     HoldingPrint,
@@ -278,6 +278,18 @@ def rings_in_play(game: GameState, seat: PlayerId, asking: Asking) -> tuple[L5RC
         card
         for card in game.table.battlefield.cards
         if controller_of(game.table, card) is seat and counts_as(game, card, RingPrint, asking)
+    )
+
+
+def rings_to_search(game: GameState, seat: PlayerId, asking: Asking) -> tuple[L5RCard, ...]:
+    """The Rings in ``seat``'s Fate deck and Fate discard pile, as ``asking`` counts them: what
+    "search your discard pile and Fate deck for a Ring" may find."""
+    piles = (
+        game.table.decks[DeckKey(seat, Side.FATE)].cards,
+        game.table.zones[ZoneKey(seat, ZoneRole.FATE_DISCARD)].cards,
+    )
+    return tuple(
+        card for pile in piles for card in pile if counts_as(game, card, RingPrint, asking)
     )
 
 

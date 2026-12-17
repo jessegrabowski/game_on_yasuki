@@ -1,5 +1,6 @@
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 
+from yasuki_core.engine.registrar import HandlerRegistry
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.abilities.costs import gold_charged, payable
 from yasuki_core.engine.rules.abilities.model import Ability, CardLocation, TargetGroup
@@ -38,7 +39,6 @@ from yasuki_core.engine.rules.board.clans import (
 from yasuki_core.engine.rules.units.composition import in_a_unit
 from yasuki_core.engine.rules.board.queries import (
     has_keyword,
-    province_cards,
     units_at,
 )
 from yasuki_core.engine.rules.rulebook.equip import (
@@ -64,11 +64,11 @@ from yasuki_core.engine.rules.gold.producers import gold_reach
 from yasuki_core.engine.rules.state import GameState, seat_once_key, used_this_turn
 from yasuki_core.engine.rules.turn.structure import ActionRound
 from yasuki_core.engine.rules.rulebook.equip import has_caster, is_spell
-from yasuki_core.engine.table import DeckKey, controller_of, location_of, ZoneRole
+from yasuki_core.engine.table import controller_of, location_of, ZoneRole
 from yasuki_core.engine.rules.battle.records import AttackKind
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.game_pieces.cards import L5RCard
-from yasuki_core.game_pieces.constants import Side
+from yasuki_core.game_pieces.constants import LEGACY_PROXY_ID
 from yasuki_core.game_pieces.prints import (
     AttachmentPrint,
     PersonalityPrint,
@@ -389,13 +389,20 @@ def is_legacy_card(game: GameState, card: L5RCard) -> bool:
     return has_keyword(game, card, keywords.LEGACY)
 
 
+# What a Legacy search looks through, from the game and the searching seat. Each wording of the
+# Legacy ability registers its own on the Legacy proxy, under the rulesets that read that wording.
+LegacySearchPool = Callable[[GameState, PlayerId], list[L5RCard]]
+LEGACY_SEARCH_POOLS: HandlerRegistry[LegacySearchPool] = HandlerRegistry(
+    "legacy search pools", "already has a Legacy search pool"
+)
+register_legacy_search_pool = LEGACY_SEARCH_POOLS.make_register()
+
+
 def legacy_search_pool(game: GameState, seat: PlayerId) -> list[L5RCard]:
-    """Every card ``seat``'s Legacy search looks through: its whole dynasty deck plus the
-    face-down (unrevealed) cards in its provinces, the pool a search dialog shows. Face-up
-    province cards are already recruitable and are not searched."""
-    pool = list(game.table.decks[DeckKey(seat, Side.DYNASTY)].cards)
-    pool.extend(card for card in province_cards(game, seat) if not card.face_up)
-    return pool
+    """Every card ``seat``'s Legacy search looks through, the pool a search dialog shows, as the
+    game's ruleset words the ability. Empty under a ruleset that grants no Legacy ability."""
+    pool = LEGACY_SEARCH_POOLS.get(LEGACY_PROXY_ID, ruleset_name=game.ruleset.name)
+    return [] if pool is None else pool(game, seat)
 
 
 def legacy_candidates(game: GameState, seat: PlayerId) -> list[L5RCard]:

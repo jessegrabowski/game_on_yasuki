@@ -3,6 +3,7 @@ from itertools import zip_longest
 from dataclasses import dataclass, field
 from enum import Enum
 from types import UnionType
+from typing import Any
 
 from yasuki_core.engine.registrar import RulesetNames
 from yasuki_core.engine.rules.abilities.costs import Cost, no_cost, priced_cost
@@ -13,6 +14,7 @@ from yasuki_core.engine.rules.vocabulary.locations import CardLocation
 from yasuki_core.engine.rules.gold.discounts import Purchase
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
+from yasuki_core.engine.table import ZoneKey
 from yasuki_core.game_pieces.cards import L5RCard
 
 
@@ -195,6 +197,11 @@ class TargetGroup:
     targeting_message : str, optional
         What this phrase targets, worded as the card prints it. Default None, which asks for a
         card.
+    provinces : bool, optional
+        Whether the phrase targets Provinces instead of cards, as "your target Province" does (CR,
+        Targeting: "one or more cards or other game entities (such as a Province or player)").
+        ``candidates`` then returns each Province's :attr:`~.ZoneKey.token`, and the ability's
+        effects are handed its :class:`~.ZoneKey`. Default False.
     """
 
     candidates: Callable[[GameState, L5RCard, PickedTargets], list[str]]
@@ -203,6 +210,7 @@ class TargetGroup:
     ) = None
     limits: Callable[[GameState, L5RCard, PickedTargets], tuple[PickLimit, ...]] | None = None
     targeting_message: str | None = None
+    provinces: bool = False
 
     def wanted(
         self, game: GameState, source: L5RCard, picked: PickedTargets, offered: tuple[str, ...]
@@ -250,8 +258,9 @@ class Ability:
         The target prompt reads "Target your Courtier at any location for Inexplicable Challenge".
         Default None, which prompts for a card by the card's name alone.
     effects : callable, optional
-        Maps ``(game, source_card, target_card)`` to the effects the ability emits against a
-        target. Default None, for an ability that sets ``effects_for_targets`` instead.
+        Maps ``(game, source_card, target)`` to the effects the ability emits against a target: a
+        card, or a Province's :class:`~.ZoneKey` for an ability that sets ``targets_provinces``.
+        Default None, for an ability that sets ``effects_for_groups`` instead.
     hits_every_target : bool
         Whether the ability hits every card ``targets`` returns rather than one chosen among them,
         as an untargeted "your other Farms" grant instead of a single pick. Default False.
@@ -261,6 +270,10 @@ class Ability:
     battle_designators : frozenset of BattleDesignator, optional
         The designators qualifying how the ability escapes the Rule of Presence or the Rules of
         Location during a battle. Default empty, which takes both rules as written.
+    targets_provinces : bool, optional
+        Whether ``targets`` names Provinces instead of cards, by each one's
+        :attr:`~.ZoneKey.token`, as "your target Province" does. A phrase declared in
+        ``target_groups`` says so itself. Default False.
     targets_any_location : bool, optional
         Whether the ability reaches a target wherever it stands, granted by the "at any location"
         a card prints, which lifts the Rules of Location off what it may be pointed at but not off
@@ -340,12 +353,13 @@ class Ability:
     timings: tuple[ActionTiming, ...]
     cost: Cost
     targets: Callable[[GameState, L5RCard], list[str]] | None = None
-    effects: Callable[[GameState, L5RCard, L5RCard], list[Effect]] | None = None
+    effects: Callable[[GameState, L5RCard, Any], list[Effect]] | None = None
     label: Label | None = None
     printed_index: int = 0
     hits_every_target: bool = False
     located_at: tuple[CardLocation, ...] = (CardLocation.BATTLEFIELD,)
     battle_designators: frozenset[BattleDesignator] = frozenset()
+    targets_provinces: bool = False
     targets_any_location: bool = False
     key: str | None = None
     limit_key: str | None = None
@@ -363,7 +377,7 @@ class Ability:
     target_groups: tuple[TargetGroup, ...] = ()
     _phrases: tuple[TargetGroup, ...] = field(init=False, default=(), compare=False, repr=False)
     effects_for_groups: (
-        Callable[[GameState, L5RCard, tuple[tuple[L5RCard, ...], ...]], list[Effect]] | None
+        Callable[[GameState, L5RCard, tuple[tuple[Any, ...], ...]], list[Effect]] | None
     ) = None
     challenges_target: bool = False
     derived_from: "Ability | None" = field(default=None, compare=False, repr=False)
@@ -392,6 +406,7 @@ class Ability:
             TargetGroup(
                 candidates=lambda game, source, picked: targets(game, source),
                 targeting_message=self.targeting_message,
+                provinces=self.targets_provinces,
             ),
         )
 
@@ -401,10 +416,21 @@ class Ability:
         is shorthand for. Built once, because legality reads it for every ability it offers."""
         return self._phrases
 
+    def targets_named(
+        self, game: GameState, picked: PickedTargets
+    ) -> tuple[tuple[L5RCard | ZoneKey, ...], ...]:
+        """What the ids in ``picked`` name, one tuple per phrase in print order: cards, or Provinces
+        for a phrase that targets them."""
+        by_id = game.table.cards_by_id
+        return tuple(
+            tuple(ZoneKey.from_token(each) if phrase.provinces else by_id[each] for each in group)
+            for phrase, group in zip(self.phrases, picked)
+        )
+
     def effects_against(
-        self, game: GameState, source: L5RCard, groups: tuple[tuple[L5RCard, ...], ...]
+        self, game: GameState, source: L5RCard, groups: tuple[tuple[Any, ...], ...]
     ) -> list[Effect]:
-        """The effects the ability emits against the cards each of its phrases targeted: built over
+        """The effects the ability emits against what each of its phrases targeted: built over
         the whole set where it sets ``effects_for_groups``, otherwise against each target of its one
         phrase. Against several, one text acts on them all at once, so each step happens to every
         target together before the next (CR, Timing Conflicts: "each step of each procedure takes

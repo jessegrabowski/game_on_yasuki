@@ -248,8 +248,8 @@ class GameRunner:
         return items
 
     def legacy_search_pool(self) -> list:
-        """The cards the human's Legacy search looks through: its whole dynasty deck plus its
-        face-down province cards, for a search dialog to display."""
+        """The cards the human's Legacy search looks through under the game's ruleset, for a search
+        dialog to display."""
         return legality.legacy_search_pool(self.session.game, self.human)
 
     def search_view(self) -> SearchView | None:

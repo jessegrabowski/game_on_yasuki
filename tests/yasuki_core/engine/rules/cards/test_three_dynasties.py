@@ -1,40 +1,49 @@
+import pytest
+
 from yasuki_core import ruleset
+from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId
+from yasuki_core.engine.rules.abilities.idioms import register_event_entry
+from yasuki_core.engine.rules.effects import (
+    Banish,
+    Destroy,
+    Discard,
+    GainHonor,
+    MoveToDeck,
+    MoveToHand,
+    PlaceInProvince,
+    PlaceOnDeck,
+)
+from yasuki_core.engine.rules.gold.producers import reachable_gold
+from yasuki_core.engine.rules.stats.province_strength import effective_province_strength
+from yasuki_core.engine.rules.triggers import pay_costs, resolve_effects
 from yasuki_core.engine.rules.vocabulary.actions import (
     ActivateAbility,
     DeclareAttack,
     Pass,
     PlayStrategy,
 )
-from yasuki_core.engine.rules.vocabulary.decisions import DecisionResponse
-from yasuki_core.engine.rules.gold.producers import reachable_gold
+from yasuki_core.engine.rules.vocabulary.decisions import ChooseCards, DecisionResponse
 from yasuki_core.engine.session import EngineSession
 from yasuki_core.engine.table import DeckKey, TableState, ZoneKey, ZoneRole
+from yasuki_core.engine.zones import ProvinceZone
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import Side
-from yasuki_core.game_pieces.prints import ActionPrint
+from yasuki_core.game_pieces.prints import ActionPrint, EventPrint, FatePrint, RingPrint
 
 from tests.yasuki_core.engine.builders import (
     end_phase,
+    end_turn,
     fate_card,
     holding,
     personality,
     province_card,
     put_in_play,
     register,
-)
-from yasuki_core.engine import ops
-from yasuki_core.engine.rules.vocabulary.decisions import ChooseCards
-from yasuki_core.engine.rules.stats.province_strength import effective_province_strength
-
-from tests.yasuki_core.engine.builders import (
-    end_turn,
     stronghold,
 )
-from yasuki_core.game_pieces.prints import FatePrint
 
-
-P1 = PlayerId.P1
+P1, P2 = PlayerId.P1, PlayerId.P2
 
 
 def _peddler_game(*, other_production: int = 0, cards_in_deck: int = 1) -> EngineSession:
@@ -263,3 +272,272 @@ def test_the_bonus_wears_off_when_the_turn_ends():
     end_turn(session)
 
     assert effective_province_strength(session.game, BATTLED_PROVINCE) == before
+
+
+def _ring(card_id: str) -> L5RCard:
+    return L5RCard.of(
+        RingPrint, id=card_id, printed_id=card_id, name=card_id, side=Side.FATE, owner=P1
+    )
+
+
+def _shrine_game(*, ring_in: str | None, cards_in_hand: int = 1) -> EngineSession:
+    """Shinsei's Shrine in play, a Ring in the Fate deck or discard pile, and a hand to discard."""
+    state = TableState.empty_two_seat()
+    put_in_play(state, holding("shrine", owner=P1, printed_id="shinseis_shrine_experienced"))
+    state.decks[FATE].cards = [register(state, fate_card("fd0", P1))]
+    if ring_in == "deck":
+        state.decks[FATE].cards.append(register(state, _ring("ring")))
+    if ring_in == "discard":
+        state.zones[ZoneKey(P1, ZoneRole.FATE_DISCARD)].add(register(state, _ring("ring")))
+    for index in range(cards_in_hand):
+        state.zones[ZoneKey(P1, ZoneRole.HAND)].add(register(state, fate_card(f"h{index}", P1)))
+    return EngineSession.start(state, P1, ruleset=ruleset.THREE_DYNASTIES)
+
+
+@pytest.mark.parametrize("ring_in", ["deck", "discard"])
+def test_shinseis_shrine_discards_a_card_to_put_a_ring_in_hand(ring_in):
+    session = _shrine_game(ring_in=ring_in)
+
+    session.act(P1, ActivateAbility("shrine"))
+    session.submit(P1, DecisionResponse(("ring",)))
+
+    discard = session.game.table.zones[ZoneKey(P1, ZoneRole.FATE_DISCARD)].cards
+    assert _hand(session) == ["ring"]
+    assert [card.id for card in discard] == ["h0"]
+    assert session.game.table.cards_by_id["shrine"].bowed
+
+
+def test_shinseis_shrine_needs_a_card_to_discard():
+    session = _shrine_game(ring_in="deck", cards_in_hand=0)
+
+    assert ActivateAbility("shrine") not in session.legal_actions(P1)
+
+
+def test_shinseis_shrine_search_may_be_failed_by_choice():
+    session = _shrine_game(ring_in="deck")
+
+    session.act(P1, ActivateAbility("shrine"))
+    session.submit(P1, DecisionResponse(()))
+
+    assert session.game.pending is None
+    assert "ring" in [card.id for card in session.game.table.decks[FATE].cards]
+
+
+def test_shinseis_shrine_finding_no_ring_still_costs_the_discard():
+    session = _shrine_game(ring_in=None)
+
+    session.act(P1, ActivateAbility("shrine"))
+
+    discard = session.game.table.zones[ZoneKey(P1, ZoneRole.FATE_DISCARD)].cards
+    assert session.game.pending is None
+    assert [card.id for card in discard] == ["h0"]
+    assert session.game.table.cards_by_id["shrine"].bowed
+
+
+def _gift_game(*, owner: PlayerId) -> EngineSession:
+    """The Daimyo's Gift in ``owner``'s play on that seat's Dynasty Phase, with a face-down card in
+    its first Province and a face-up one in its second. P1 went first."""
+    state = TableState.empty_two_seat()
+    put_in_play(state, holding("gift", owner=owner, printed_id="the_daimyos_gift_experienced_2"))
+    province_card(state, "hidden", seat=owner, index=0)
+    province_card(state, "shown", seat=owner, index=1)
+    session = EngineSession.start(state, P1, ruleset=ruleset.THREE_DYNASTIES)
+    if owner is P2:
+        end_turn(session)
+    end_phase(session)  # Action -> Battle
+    end_phase(session)  # Battle -> Dynasty
+    session.game.table.cards_by_id["hidden"].turn_face_down()
+    return session
+
+
+def test_the_daimyos_gift_turns_a_card_in_the_target_province_face_up_while_bowed():
+    session = _gift_game(owner=P2)
+    session.game.table.cards_by_id["gift"].bow()
+    province = ZoneKey(P2, ZoneRole.PROVINCE, 0)
+
+    session.act(P2, ActivateAbility("gift", "courtesy"))
+    assert province.token in session.game.pending.candidates
+    session.submit(P2, DecisionResponse((province.token,)))
+
+    assert session.game.table.cards_by_id["hidden"].face_up
+    assert session.game.action_targets == (province.token,)
+
+
+def test_the_daimyos_gift_may_target_a_province_with_no_card_to_turn():
+    session = _gift_game(owner=P2)
+
+    session.act(P2, ActivateAbility("gift", "courtesy"))
+    session.submit(P2, DecisionResponse((ZoneKey(P2, ZoneRole.PROVINCE, 1).token,)))
+
+    assert session.game.pending is None
+    assert not session.game.table.cards_by_id["hidden"].face_up
+
+
+def test_the_daimyos_gift_has_no_courtesy_for_the_player_who_went_first():
+    session = _gift_game(owner=P1)
+
+    assert ActivateAbility("gift", "courtesy") not in session.legal_actions(P1)
+
+
+def test_the_daimyos_gift_bows_to_gain_one_honor():
+    state = TableState.empty_two_seat()
+    put_in_play(state, holding("gift", owner=P1, printed_id="the_daimyos_gift_experienced_2"))
+    session = EngineSession.start(state, P1, ruleset=ruleset.THREE_DYNASTIES)
+    honor = session.game.table.seats[P1].honor
+
+    session.act(P1, ActivateAbility("gift", "honor"))
+
+    assert session.game.table.seats[P1].honor == honor + 1
+    assert session.game.table.cards_by_id["gift"].bowed
+
+
+register_event_entry("amaterasu_probe_event")
+
+
+def _amaterasu_game(*, events_discarded: int = 1) -> EngineSession:
+    """Shrine to Amaterasu in play, a card in P1's first Province, and Events in its discard."""
+    state = TableState.empty_two_seat()
+    put_in_play(state, holding("shrine", owner=P1, printed_id="shrine_to_amaterasu"))
+    province_card(state, "old", seat=P1, index=0)
+    for index in range(events_discarded):
+        event = L5RCard.of(
+            EventPrint,
+            id=f"event{index}",
+            printed_id="amaterasu_probe_event",
+            name="Event",
+            side=Side.DYNASTY,
+            owner=P1,
+        )
+        state.zones[ZoneKey(P1, ZoneRole.DYNASTY_DISCARD)].add(register(state, event))
+    return EngineSession.start(state, P1, ruleset=ruleset.THREE_DYNASTIES)
+
+
+def _zone_ids(session: EngineSession, role: ZoneRole, idx: int | None = None) -> list[str]:
+    return [card.id for card in session.game.table.zones[ZoneKey(P1, role, idx)].cards]
+
+
+def test_shrine_to_amaterasu_refills_the_target_province_with_a_discarded_event_face_up():
+    session = _amaterasu_game()
+
+    session.act(P1, ActivateAbility("shrine"))
+    session.submit(P1, DecisionResponse((ZoneKey(P1, ZoneRole.PROVINCE, 0).token,)))
+    session.submit(P1, DecisionResponse(("event0",)))
+
+    assert _zone_ids(session, ZoneRole.PROVINCE, 0) == ["event0"]
+    assert session.game.table.cards_by_id["event0"].face_up
+    assert _zone_ids(session, ZoneRole.DYNASTY_DISCARD) == ["old"]
+    assert _zone_ids(session, ZoneRole.DYNASTY_BANISH) == ["shrine"]
+
+
+def test_shrine_to_amaterasu_banishes_the_event_after_it_next_resolves():
+    session = _amaterasu_game()
+    session.act(P1, ActivateAbility("shrine"))
+    session.submit(P1, DecisionResponse((ZoneKey(P1, ZoneRole.PROVINCE, 0).token,)))
+    session.submit(P1, DecisionResponse(("event0",)))
+    end_turn(session)
+    end_turn(session)
+
+    session.act(P1, ActivateAbility("event0"))
+
+    assert "event0" in _zone_ids(session, ZoneRole.DYNASTY_BANISH)
+
+
+def test_shrine_to_amaterasu_with_no_discarded_event_leaves_the_province_to_refill():
+    session = _amaterasu_game(events_discarded=0)
+    state = session.game.table
+    state.decks[DeckKey(P1, Side.DYNASTY)].cards = [register(state, holding("next", owner=P1))]
+
+    session.act(P1, ActivateAbility("shrine"))
+    session.submit(P1, DecisionResponse((ZoneKey(P1, ZoneRole.PROVINCE, 0).token,)))
+
+    assert session.game.pending is None
+    assert _zone_ids(session, ZoneRole.PROVINCE, 0) == ["next"]
+
+
+def _assembly_game() -> EngineSession:
+    """Imperial Assembly in play, beside an empty Province a card could be placed in."""
+    state = TableState.empty_two_seat()
+    state.zones[ZoneKey(P1, ZoneRole.PROVINCE, 0)] = ProvinceZone(owner=P1)
+    put_in_play(state, holding("assembly", owner=P1, printed_id="imperial_assembly_experienced"))
+    return EngineSession.start(state, P1, ruleset=ruleset.THREE_DYNASTIES)
+
+
+def _in_play(session: EngineSession, card_id: str) -> bool:
+    return any(card.id == card_id for card in session.game.table.battlefield.cards)
+
+
+@pytest.mark.parametrize(
+    "removal",
+    [
+        Destroy("assembly", P2),
+        Discard("assembly", P2),
+        Banish("assembly"),
+        MoveToHand("assembly", P1),
+        MoveToDeck("assembly", DeckKey(P1, Side.DYNASTY), from_top=0),
+        PlaceOnDeck(("assembly",), DeckKey(P1, Side.DYNASTY)),
+        PlaceInProvince("assembly", ZoneKey(P1, ZoneRole.PROVINCE, 0)),
+    ],
+)
+def test_card_effects_do_not_remove_imperial_assembly_from_play(removal):
+    session = _assembly_game()
+
+    resolve_effects(session.game, [removal])
+
+    assert _in_play(session, "assembly")
+
+
+def test_an_effect_that_will_not_be_negated_removes_imperial_assembly_from_play():
+    session = _assembly_game()
+
+    resolve_effects(session.game, [Destroy("assembly", P2, negatable=False)])
+
+    assert not _in_play(session, "assembly")
+
+
+def test_a_cost_removes_imperial_assembly_from_play():
+    session = _assembly_game()
+
+    pay_costs(session.game, [Banish("assembly")])
+
+    assert not _in_play(session, "assembly")
+
+
+@pytest.mark.parametrize(("gained", "clout"), [((2, 1), 1), ((2,), 0), ((3, -3), 1)])
+def test_imperial_assembly_gains_clout_at_the_end_of_a_turn_with_three_honor_gained(gained, clout):
+    session = _assembly_game()
+    resolve_effects(session.game, [GainHonor(P1, amount) for amount in gained])
+
+    end_turn(session)
+
+    assert session.game.table.cards_by_id["assembly"].counters.get("clout", 0) == clout
+
+
+def test_imperial_assembly_gains_no_clout_for_honor_another_player_gained():
+    session = _assembly_game()
+    resolve_effects(session.game, [GainHonor(P2, 3)])
+
+    end_turn(session)
+
+    assert session.game.table.cards_by_id["assembly"].counters.get("clout", 0) == 0
+
+
+def test_imperial_assembly_gains_clout_for_honor_gained_on_another_players_turn():
+    session = _assembly_game()
+    end_turn(session)
+    resolve_effects(session.game, [GainHonor(P1, 3)])
+
+    end_turn(session)
+
+    assert session.game.table.cards_by_id["assembly"].counters.get("clout", 0) == 1
+
+
+@pytest.mark.parametrize(("clout", "winner"), [(16, P1), (15, None)])
+def test_imperial_assembly_wins_as_its_controllers_turn_begins_with_sixteen_clout(clout, winner):
+    session = _assembly_game()
+    session.game.table.cards_by_id["assembly"].adjust_counter("clout", clout)
+
+    end_turn(session)
+    assert not session.game.game_over
+    end_turn(session)
+
+    assert session.game.winner is winner

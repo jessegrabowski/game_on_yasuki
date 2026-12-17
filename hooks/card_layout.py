@@ -87,6 +87,7 @@ _CALLS = {
     "register_honor_loss_reduction",
     "register_honor_requirement_waiver",
     "register_join_restriction",
+    "register_negation_in_play",
     "register_recruit_restriction",
     "register_threshold_shift",
     "watch",
@@ -318,6 +319,7 @@ ROLES = frozenset(
         "before_entering_play",
         "lobby_bar",
         "focus_effect",
+        "negation",
         # triggers, named for the event they answer
         "action_resolved",
         "assigned",

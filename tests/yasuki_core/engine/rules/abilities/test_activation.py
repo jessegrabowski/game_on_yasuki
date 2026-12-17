@@ -4,7 +4,11 @@ import pytest
 
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules import interrupts, legality
-from yasuki_core.engine.rules.abilities.activation import defer_ability
+from yasuki_core.engine.rules.abilities.activation import (
+    ResolveAbility,
+    defer_ability,
+    lapsed_targets,
+)
 from yasuki_core.engine.rules.abilities.costs import no_cost
 from yasuki_core.engine.rules.abilities.model import Ability, Interrupt, Interruption, TargetGroup
 from yasuki_core.engine.rules.abilities.registry import ability_for
@@ -12,6 +16,7 @@ from yasuki_core.engine.rules.board.queries import (
     opposing_units_in_battle,
     owned_personalities,
     personalities_in_play,
+    province_zones,
 )
 from yasuki_core.engine.rules.effects import Bow, Effect, GainHonor, GrantModifier, Move
 from yasuki_core.engine.rules.state import GameState
@@ -31,7 +36,9 @@ from yasuki_core.engine.rules.vocabulary.decisions import (
 )
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Stat
 from yasuki_core.engine.session import EngineSession
-from yasuki_core.engine.table import Location, location_of
+from yasuki_core.engine import ops
+from yasuki_core.engine.rules.vocabulary.work import Targeting
+from yasuki_core.engine.table import Location, ZoneKey, ZoneRole, location_of
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import Side
 from yasuki_core.game_pieces.prints import ActionPrint
@@ -40,6 +47,7 @@ from tests.yasuki_core.engine.builders import (
     combat_segment,
     holding,
     personality,
+    province_card,
     put_in_play,
     two_seat_game,
 )
@@ -56,6 +64,7 @@ HEAVY_PAIR_PROBE = "heavy_pair_probe"
 HEAVY_PAIR_BOUND = 4
 STALE_PROBE = "stale_bound_probe"
 STALE_PENALTY = -3
+PROVINCE_PROBE = "province_target_probe"
 
 
 def _enemy_personalities(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
@@ -283,3 +292,72 @@ def test_a_target_the_action_itself_moves_still_takes_the_rest_of_its_effects():
     guard = session.game.table.cards_by_id["guard"]
     assert location_of(session.game.table, guard).is_home
     assert guard.bowed
+
+
+def _own_provinces(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
+    return [key.token for key, _ in province_zones(game, source.owner)]
+
+
+def _province_then_enemy_ability() -> Ability:
+    """Two "target" phrases: one of its owner's Provinces, then an enemy Personality."""
+    return Ability(
+        timings=(ActionTiming.OPEN,),
+        cost=no_cost,
+        target_groups=(
+            TargetGroup(
+                candidates=_own_provinces,
+                count=lambda game, source, picked, offered: (1, 1),
+                provinces=True,
+            ),
+            TargetGroup(
+                candidates=_enemy_personalities,
+                count=lambda game, source, picked, offered: (1, 1),
+            ),
+        ),
+        effects_for_groups=lambda game, source, groups: [],
+    )
+
+
+def _province_ability() -> Ability:
+    return Ability(
+        timings=(ActionTiming.OPEN,),
+        cost=no_cost,
+        targets=lambda game, source: _own_provinces(game, source, ()),
+        targets_provinces=True,
+        effects=lambda game, source, province: [],
+    )
+
+
+def test_each_phrase_names_its_targets_as_provinces_or_as_cards():
+    game = two_seat_game()
+    victim = put_in_play(game, personality("P1-victim"))
+    province = ZoneKey(P2, ZoneRole.PROVINCE, 0)
+
+    named = _province_then_enemy_ability().targets_named(game, ((province.token,), ("P1-victim",)))
+
+    assert named == ((province,), (victim,))
+
+
+def test_an_ability_targeting_a_province_narrates_the_province():
+    game = two_seat_game()
+    source = put_in_play(game, holding("P2-src", owner=P2, printed_id=PROVINCE_PROBE))
+    province = ZoneKey(P2, ZoneRole.PROVINCE, 0)
+
+    with probe_ability(PROVINCE_PROBE, _province_ability()):
+        narrated = ResolveAbility(source.id, province.token).narrate(game)
+
+    assert narrated == f"{source.name} targets P2's province 0"
+
+
+def test_a_destroyed_province_is_a_lapsed_target():
+    game = two_seat_game()
+    source = put_in_play(game, holding("P2-src", owner=P2, printed_id=PROVINCE_PROBE))
+    province = ZoneKey(P2, ZoneRole.PROVINCE, 0)
+    province_card(game.table, "P2-pv0", seat=P2, index=0)
+    targeting = Targeting(source.id, None, ((province.token,),))
+
+    with probe_ability(PROVINCE_PROBE, _province_ability()):
+        assert lapsed_targets(game, targeting, ()) == frozenset()
+        ops.destroy_province(game.table, P2, province)
+
+        assert lapsed_targets(game, targeting, ()) == frozenset({province.token})

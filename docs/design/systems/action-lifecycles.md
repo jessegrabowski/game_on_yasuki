@@ -111,7 +111,13 @@ proxy are activated from there. Cycle is the first: `cycle.py` registers it on t
 its key. `legacy.py` registers Legacy on its own proxy the same way, and {func}`~.is_legacy`
 recognizes it. Its banish is the cost, so the seat can still back out at that pick. The search is an
 `Evaluate` effect, which looks through the deck and face-down Provinces only once the Interrupt step
-has closed. `inheritance.py` does the same for Inheritance, whose cost spends the seat's
+has closed. Three Dynasties words Legacy differently, so `legacy.py` registers a second ability on
+the same proxy under the same key, and each registration names the rulesets that read it: once per
+game, the Three Dynasties cost discards a card in a Province, its search reads the deck alone, and
+the found card refills that Province face up. Each wording registers its search pool the same way,
+and {func}`~.legacy_search_pool` reads the one in force for the projection and for the desktop
+client's dialog over the Twenty Festivals search.
+`inheritance.py` does the same for Inheritance, whose cost spends the seat's
 once-per-game use and turns its Stronghold over, and {func}`~.is_inheritance` recognizes it. Lobby
 follows them, with one proxy per arc family because the arcs word it differently: Onyx Edition names
 a proxy carrying the Open Lobby, which Shattered Empire inherits, and the pre-Gold ruleset names one

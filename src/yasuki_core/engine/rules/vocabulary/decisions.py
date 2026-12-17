@@ -513,8 +513,8 @@ class ChooseOption(DecisionRequest):
 @dataclass(frozen=True, slots=True)
 class ChooseAbilityTarget(DecisionRequest):
     """The seat must choose the target of an activated ability it has announced. The candidates are
-    the cards the ability may legally target, all in play, so a client renders them as board
-    selections.
+    the cards the ability may legally target, or the tokens of the Provinces it may, so a client
+    renders them as board selections.
 
     Attributes
     ----------

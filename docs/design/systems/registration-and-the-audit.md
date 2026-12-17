@@ -70,6 +70,10 @@ selects for the ruleset's format.
 - a registration naming a ruleset no printing of the card is legal under
 - a registration naming several rulesets that read different printings
 
+A rulebook proxy has no printing, so a registration on one is held to a different rule: each ruleset
+it names has to deal that proxy. That is what lets one proxy carry a rulebook ability two arcs word
+differently, as Legacy does.
+
 {func}`~yasuki_core.install.registration_audit.unprinted_registrations` judges each registration's
 `printed_index` against the printing its ruleset reads, so a handler written against one wording is
 never compared with another.

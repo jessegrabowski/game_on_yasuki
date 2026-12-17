@@ -184,9 +184,10 @@ def test_a_registration_naming_several_rulesets_names_each_in_order(tmp_path):
     assert scoped_registrations(module) == (("ring_of_air", ("ONYX", "SHATTERED_EMPIRE")),)
 
 
-# Functions that take a printed id and register nothing: a label helper inside the idioms, and the
-# lookup of a rulebook proxy's id.
-NOT_A_REGISTRATION = {"_granted_yu_label", "rulebook_proxy_id"}
+# Functions that take a printed id and register nothing a card module holds: a label helper inside
+# the idioms, the lookup of a rulebook proxy's id, and the Legacy search pool, which the rulebook
+# registers on its own proxy.
+NOT_A_REGISTRATION = {"_granted_yu_label", "rulebook_proxy_id", "register_legacy_search_pool"}
 
 
 def _engine_registration_forms() -> set[str]:

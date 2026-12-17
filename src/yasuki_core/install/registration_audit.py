@@ -12,6 +12,7 @@ from yasuki_core.engine.rules.abilities import registry
 from yasuki_core import DATABASE_DIR, ruleset
 from yasuki_core.engine.rules.abilities.model import Ability, CardLocation, Interrupt
 from yasuki_core.engine.rules.effects import Effect
+from yasuki_core.engine.rules.vocabulary.segments import Boundary
 from yasuki_core.yaml_io import read_yaml
 from yasuki_core.engine.rules import (
     state_based_actions,
@@ -121,20 +122,22 @@ def duplicate_registrations(
 
 
 def _read_together_counts(hooks: Sequence[triggers.Registration]) -> dict[str, int]:
-    """Each trigger name some ruleset would read more than once, with how many times: the same
-    function registered twice under one ruleset, or once for every arc and again under one."""
-    by_name: dict[str, list[RulesetNames]] = {}
+    """Each trigger name some ruleset would read more than once for one event, with how many
+    times: the same function registered twice under one ruleset, or once for every arc and again
+    under one. A function registered at each edge of a step answers a different event at each, so
+    the edges are counted apart."""
+    by_name: dict[tuple[str, Boundary | None], list[RulesetNames]] = {}
     for held in hooks:
-        by_name.setdefault(held.trigger.__qualname__, []).append(held.ruleset)
+        by_name.setdefault((held.trigger.__qualname__, held.boundary), []).append(held.ruleset)
     counts = {}
-    for name, rulesets in sorted(by_name.items()):
+    for (name, _), rulesets in sorted(by_name.items(), key=lambda item: item[0][0]):
         unscoped = rulesets.count(None)
         per_ruleset = Counter(
             name for each in rulesets if each is not None for name in named_rulesets(each)
         )
         widest = unscoped + max(per_ruleset.values(), default=0)
         if widest > 1:
-            counts[name] = widest
+            counts[name] = max(counts.get(name, 0), widest)
     return counts
 
 
@@ -430,7 +433,8 @@ def misscoped_registrations(
 
     A registration is written against one printing of its card, so it names the rulesets that read
     that printing. It may not name none while a defined ruleset reads the card, name a ruleset no
-    printing of the card is legal under, or name several that read different printings.
+    printing of the card is legal under, or name several that read different printings. A rulebook
+    proxy has no printing, so a registration on one may name only rulesets that deal the proxy.
 
     Parameters
     ----------
@@ -459,6 +463,13 @@ def misscoped_registrations(
                 )
             continue
         named = named_rulesets(names)
+        if card_id in proxies.RULEBOOK_PROXY_PRINTS:
+            problems.update(
+                f"{label}: {card_id} names {name}, which deals no such proxy"
+                for name in named
+                if card_id not in ruleset.named(name).rulebook_proxies
+            )
+            continue
         read = {name: printings.read_under(card_id, name) for name in named}
         for name, printing in read.items():
             if printing is None:

@@ -40,6 +40,7 @@ _BY_KEY = {counter.key: counter for counter in ALL_COUNTERS}
 
 # Named handles for the counters the rules engine references directly (triggers, abilities, flow).
 WEALTH = _BY_KEY["wealth"]
+CLOUT = _BY_KEY["clout"]
 SINCERITY = _BY_KEY["sincerity"]
 MINUS_1F = _BY_KEY["minus1f"]
 PLUS_1F = _BY_KEY["plus1f"]

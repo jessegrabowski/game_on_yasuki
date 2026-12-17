@@ -29,7 +29,7 @@ from yasuki_core.engine.rules.turn import action_sequence
 from yasuki_core.engine.replay.game_log import replay
 from yasuki_core.engine.session import EngineSession
 
-from tests.yasuki_core.engine.builders import end_phase, holding, put_in_play, register
+from tests.yasuki_core.engine.builders import end_phase, end_turn, holding, put_in_play, register
 
 
 def _legacy(game: GameState, seat: PlayerId = PlayerId.P1) -> ActivateAbility:
@@ -522,11 +522,11 @@ def test_each_seat_is_dealt_its_own_legacy_proxy():
 
 
 def test_an_arc_without_legacy_deals_no_legacy_proxy():
-    # The Legacy keyword arrived with the Twenty Festivals CR, so the Clan Wars and Jade rulebooks
-    # grant no Legacy ability.
+    # The Clan Wars and Jade rulebooks grant no Legacy ability, so nothing is searched either.
     session = EngineSession.start(_table(), PlayerId.P1, ruleset=ruleset.IMPERIAL)
 
     assert rulebook_proxy(session.game, PlayerId.P1, LEGACY_PROXY_ID) is None
+    assert legality.legacy_search_pool(session.game, PlayerId.P1) == []
 
 
 def test_legacy_resolves_as_a_rulebook_ability(reacting):
@@ -618,3 +618,114 @@ def test_a_negated_legacy_neither_searches_nor_loses_but_keeps_its_banish():
     assert not session.game.game_over
     assert session.game.pending is None
     assert [card.id for card in banish.cards] == ["P1-h0"]
+
+
+def _legacy_offered(session: EngineSession) -> bool:
+    return any(legacy.is_legacy(action) for action in session.legal_actions(PlayerId.P1))
+
+
+def _three_dynasties_session(**kwargs) -> EngineSession:
+    """A Three Dynasties game parked in the Dynasty phase, where its Legacy is on offer."""
+    session = EngineSession.start(
+        _table(**kwargs), PlayerId.P1, seed=7, ruleset=ruleset.THREE_DYNASTIES
+    )
+    end_phase(session)  # Action -> Battle
+    end_phase(session)  # Battle -> Dynasty
+    return session
+
+
+def test_three_dynasties_legacy_refills_the_discarded_province_with_the_found_card_face_up():
+    session = _three_dynasties_session(legacy_in="deck")
+    hand = [card.id for card in session.game.table.zones[ZoneKey(PlayerId.P1, ZoneRole.HAND)].cards]
+
+    session.act(PlayerId.P1, _legacy(session.game))
+    session.submit(PlayerId.P1, DecisionResponse(("P1-pv1",)))
+    session.submit(PlayerId.P1, DecisionResponse(("P1-leg",)))
+
+    table = session.game.table
+    placed = _province(table, 1).cards
+    assert [card.id for card in placed] == ["P1-leg"] and placed[0].face_up
+    assert "P1-pv1" in [
+        card.id for card in table.zones[ZoneKey(PlayerId.P1, ZoneRole.DYNASTY_DISCARD)].cards
+    ]
+    assert [card.id for card in table.zones[ZoneKey(PlayerId.P1, ZoneRole.HAND)].cards] == hand
+
+
+def test_three_dynasties_legacy_is_once_per_game():
+    session = _three_dynasties_session(legacy_in="deck")
+    session.act(PlayerId.P1, _legacy(session.game))
+    session.submit(PlayerId.P1, DecisionResponse(("P1-pv1",)))
+    session.submit(PlayerId.P1, DecisionResponse(("P1-leg",)))
+
+    end_turn(session)
+    end_turn(session)
+    end_phase(session)
+    end_phase(session)
+
+    assert session.game.phase is Phase.DYNASTY and session.game.active is PlayerId.P1
+    assert not _legacy_offered(session)
+
+
+def test_three_dynasties_legacy_finding_no_card_loses_nothing_and_the_province_refills():
+    session = _three_dynasties_session(legacy_in=None)
+
+    session.act(PlayerId.P1, _legacy(session.game))
+    session.submit(PlayerId.P1, DecisionResponse(("P1-pv1",)))
+
+    refilled = _province(session.game.table, 1).cards
+    assert not session.game.game_over
+    assert len(refilled) == 1 and not refilled[0].face_up
+
+
+def test_three_dynasties_legacy_does_not_search_the_provinces():
+    session = _three_dynasties_session(legacy_in="province")
+
+    session.act(PlayerId.P1, _legacy(session.game))
+    session.submit(PlayerId.P1, DecisionResponse(("P1-pv1",)))
+
+    assert session.game.pending is None
+    assert [card.id for card in _province(session.game.table, 0).cards] == ["P1-leg"]
+
+
+def test_the_discarded_province_stays_empty_through_the_interrupt_step_for_the_found_card():
+    state = _opponent_holds_a_negation(_table(legacy_in="deck"))
+    session = EngineSession.start(state, PlayerId.P1, seed=7, ruleset=ruleset.THREE_DYNASTIES)
+    end_phase(session)  # Action -> Battle
+    end_phase(session)  # Battle -> Dynasty
+    session.act(PlayerId.P1, _legacy(session.game))
+    session.submit(PlayerId.P1, DecisionResponse(("P1-pv1",)))
+
+    assert session.game.round.kind is RoundKind.INTERRUPT
+    assert _province(session.game.table, 1).cards == []
+
+    session.act(PlayerId.P2, Pass())
+    session.submit(PlayerId.P1, DecisionResponse(("P1-leg",)))
+
+    assert [card.id for card in _province(session.game.table, 1).cards] == ["P1-leg"]
+
+
+def test_a_three_dynasties_legacy_search_may_be_failed_by_choice():
+    session = _three_dynasties_session(legacy_in="deck")
+
+    session.act(PlayerId.P1, _legacy(session.game))
+    session.submit(PlayerId.P1, DecisionResponse(("P1-pv1",)))
+    session.submit(PlayerId.P1, DecisionResponse(()))
+
+    refilled = _province(session.game.table, 1).cards
+    assert len(refilled) == 1 and not refilled[0].face_up
+    assert not _legacy_offered(session)
+
+
+def test_a_negated_three_dynasties_legacy_keeps_its_discard_and_stays_spent():
+    state = _opponent_holds_a_negation(_table(legacy_in="deck"))
+    session = EngineSession.start(state, PlayerId.P1, seed=7, ruleset=ruleset.THREE_DYNASTIES)
+    end_phase(session)  # Action -> Battle
+    end_phase(session)  # Battle -> Dynasty
+    session.act(PlayerId.P1, _legacy(session.game))
+    session.submit(PlayerId.P1, DecisionResponse(("P1-pv1",)))
+    session.act(PlayerId.P2, PlayInterrupt("P2-negate"))
+
+    discard = session.game.table.zones[ZoneKey(PlayerId.P1, ZoneRole.DYNASTY_DISCARD)].cards
+    assert session.game.pending is None
+    assert "P1-pv1" in [card.id for card in discard]
+    assert not _legacy_offered(session)

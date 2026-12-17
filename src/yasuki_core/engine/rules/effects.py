@@ -2646,6 +2646,11 @@ class PlaceOnDeck(Effect):
     deck: DeckKey
     to_bottom: bool = False
 
+    @property
+    def subject_id(self) -> str | None:
+        """The card placed, when it is the only one."""
+        return self.card_ids[0] if len(self.card_ids) == 1 else None
+
     def describe(self) -> str:
         end = "the bottom" if self.to_bottom else "the top"
         side = self.deck.side.name.lower()
@@ -2715,6 +2720,12 @@ class MoveToDeck(Effect):
         index = self.from_bottom if self.from_bottom is not None else landing_size - self.from_top
         _move_card(game, card, self.deck, deck_index=index)
         return []
+
+
+# The effects that can take a card out of play, which is what a card reading "card effects will
+# not remove this from play" negates on itself. Each moves its card through ``_move_card`` or
+# ``_remove_unit``.
+LEAVES_PLAY = (Destroy, Discard, Banish, MoveToHand, PlaceInProvince, PlaceOnDeck, MoveToDeck)
 
 
 @dataclass(frozen=True, slots=True)
@@ -3155,6 +3166,28 @@ class RevealProvinces(Effect):
 
     def perform(self, game: GameState) -> list[GameEvent]:
         return [Revealed(card_id) for card_id in ops.reveal_provinces(game.table, self.seat)]
+
+
+@dataclass(frozen=True, slots=True)
+class TurnFaceUp(Effect):
+    """Turn the face-down card ``card_id`` face-up where it lies, announcing the turn. A card
+    already face-up, or one no longer on the table, raises nothing."""
+
+    card_id: str
+
+    @property
+    def subject_id(self) -> str:
+        return self.card_id
+
+    def describe(self) -> str:
+        return f"turn {self.card_id} face-up"
+
+    def perform(self, game: GameState) -> list[GameEvent]:
+        card = game.table.cards_by_id.get(self.card_id)
+        if card is None or card.face_up:
+            return []
+        card.turn_face_up()
+        return [Revealed(self.card_id)]
 
 
 @dataclass(frozen=True, slots=True)

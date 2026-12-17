@@ -476,6 +476,9 @@ def yield_after_action(game: GameState, acted_in: ActionRound) -> None:
     if game.round is not acted_in:
         return
     announce_action_resolution(game)
+    # A reaction to the resolution may leave work deferred, as a delayed effect an action scheduled
+    # does, and it resolves before anyone responds.
+    run_stack(game)
     if game.awaiting_decision or game.game_over:
         return
     if open_response_window(game):

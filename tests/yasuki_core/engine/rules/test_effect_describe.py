@@ -94,6 +94,7 @@ from yasuki_core.engine.rules.effects import (
     Show,
     ShuffleDeck,
     Simultaneously,
+    TurnFaceUp,
     Rehonor,
     ReshuffleFromHand,
     RevokeGrants,
@@ -360,6 +361,7 @@ EFFECTS = [
         "air_1 may not straighten until its next Action Phase begins",
     ),
     (RevealProvinces(PlayerId.P1), "reveal P1's provinces"),
+    (TurnFaceUp("a"), "turn a face-up"),
     (Simultaneously((Bow("a"), Bow("b"))), "at once: 2 effects"),
     (To(Bow("a"), (Bow("b"),)), "bow a to: 1 effects"),
     (

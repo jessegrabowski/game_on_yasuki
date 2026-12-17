@@ -148,6 +148,14 @@ the central rule answers where the card may reach.
 Write the predicate for the card's text and let the rule do the rest. A handler that tries to
 reimplement the Rules of Location will drift from them.
 
+A target is a card or a Province (CR, Targeting: "one or more cards or other game entities (such as
+a Province or player)"). An ability reading "your target Province" sets `targets_provinces`, or
+`provinces` on the {class}`~.TargetGroup` of that phrase. Its `targets` then returns each Province's
+{attr}`~yasuki_core.engine.table.ZoneKey.token` and its `effects` is handed the
+{class}`~yasuki_core.engine.table.ZoneKey`. The token is what the action records as its target, what
+the target question offers, and what a client lets the seat click on the board. The Rules of
+Location bind only cards in units, so they leave a Province alone.
+
 An ability whose card challenges the Personality it targets sets `challenges_target`. A card in play
 whose text adds a cost to challenging one of its targets, as `@challenge_cost` registers it, then
 splits the ability: {func}`~.abilities_for` returns a version that may not target that Personality

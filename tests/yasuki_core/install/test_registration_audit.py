@@ -5,6 +5,11 @@ import sys
 
 import yaml
 
+from yasuki_core.game_pieces.constants import (
+    INHERITANCE_PROXY_ID,
+    LEGACY_PROXY_ID,
+    ONYX_LOBBY_PROXY_ID,
+)
 from yasuki_core import ruleset
 
 
@@ -35,7 +40,8 @@ from yasuki_core.engine.rules.rulebook.proxies import RULEBOOK_PROXY_PRINTS
 from yasuki_core.engine.rules.abilities.costs import no_cost
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming
 from yasuki_core.engine.rules.triggers import Registration
-from yasuki_core.engine.rules.vocabulary.game_events import EnteredPlay
+from yasuki_core.engine.rules.vocabulary.game_events import EnteredPlay, TurnBoundary
+from yasuki_core.engine.rules.vocabulary.segments import Boundary
 
 SHE = ruleset.SHATTERED_EMPIRE.name
 
@@ -164,6 +170,17 @@ def test_the_same_trigger_under_two_rulesets_is_legitimate():
     # A card whose text differs between arcs registers once per ruleset, and no ruleset reads both.
     scoped = [Registration(a_trigger, "onyx"), Registration(a_trigger, "shattered_empire")]
     registry = {EnteredPlay: {CardLocation.BATTLEFIELD: {"millet_farm": scoped}}}
+
+    assert duplicate_registrations(registry) == []
+
+
+def test_the_same_trigger_at_each_edge_of_a_turn_is_legitimate():
+    # Each edge announces its own event, so no event reaches the trigger twice.
+    edges = [
+        Registration(a_trigger, None, Boundary.BEGINNING),
+        Registration(a_trigger, None, Boundary.END),
+    ]
+    registry = {TurnBoundary: {CardLocation.BATTLEFIELD: {"millet_farm": edges}}}
 
     assert duplicate_registrations(registry) == []
 
@@ -387,6 +404,22 @@ def test_a_registration_names_the_rulesets_that_read_its_printing(tmp_path):
         "hints: rice_farm names onyx, which reads no printing of it",
         "hints: wheat_farm names onyx/shattered_empire, which read different printings "
         "(Legal Set, Old Set)",
+    ]
+
+
+def test_a_registration_on_a_rulebook_proxy_names_only_rulesets_that_deal_it(printings):
+    # Three Dynasties deals no Inheritance proxy.
+    problems = misscoped_registrations(
+        printings,
+        [
+            ("abilities", LEGACY_PROXY_ID, (SHE, ruleset.THREE_DYNASTIES.name)),
+            ("abilities", INHERITANCE_PROXY_ID, ruleset.THREE_DYNASTIES.name),
+            ("abilities", ONYX_LOBBY_PROXY_ID, None),
+        ],
+    )
+
+    assert problems == [
+        "abilities: the_inheritance_rule names three_dynasties, which deals no such proxy"
     ]
 
 
