@@ -19,6 +19,7 @@ from yasuki_core.engine.rules.effects import (
     AttachCard,
     CreateToken,
     Discard,
+    GrantMinimum,
     GrantModifier,
     GrantStatChangeNegation,
 )
@@ -585,6 +586,35 @@ def test_the_summed_read_and_the_named_changes_agree_on_every_source(granting):
                 assert unbounded_stat(game, card, stat) == printed + named, (card.id, stat)
     # His 2, a counter's 1, the blade's 3, the text's 1 and the record whose source is in play, 3.
     assert unbounded_stat(game, samurai, Stat.FORCE) == 10
+
+
+def test_the_modifier_an_item_prints_may_read_negative_and_a_followers_own_force_may_not():
+    # CR, Minimums and Maximums: "Only Honor Requirement, Family Honor, and modifiers with a + or -
+    # sign can have negative values."
+    game = two_seat_game()
+    bearer = put_in_play(game, personality("bearer", force=3, chi=3))
+    curse = attached(game, attachment("curse", force_modifier=1, chi_modifier=-2), bearer.id)
+    spearmen = attachment("spearmen", attachment_type=AttachmentType.FOLLOWER, force=1, chi=1)
+    attached(game, spearmen, bearer.id)
+    for card in (curse, spearmen):
+        _give_force(game, card, -3)
+
+    assert effective_chi(game, curse) == -2
+    assert effective_force(game, curse) == -2
+    assert effective_force(game, spearmen) == 0
+    assert (effective_force(game, bearer), effective_chi(game, bearer)) == (1, 1)
+
+
+def test_a_minimum_floors_the_modifier_an_item_prints():
+    game = two_seat_game()
+    bearer = put_in_play(game, personality("bearer", force=3))
+    curse = attached(game, attachment("curse", force_modifier=-2), bearer.id)
+
+    resolve_effects(
+        game, [GrantMinimum("src", curse.id, Stat.FORCE, 0, Duration.UNTIL_END_OF_TURN)]
+    )
+
+    assert effective_force(game, curse) == 0
 
 
 def test_cards_transferred_to_a_created_personality_change_his_stats_and_leave_the_old_ones():

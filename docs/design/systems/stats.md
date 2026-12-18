@@ -45,6 +45,11 @@ from the text of a card in play, or from the one maximum the rulebook imposes, a
 Personality's Personal Honor of 0. A minimum above the cap cancels both, so only the basic floor of
 zero remains (CR, Minimums and Maximums).
 
+The basic floor of zero has one exception among the stats read here. The Force and Chi an attachment
+other than a Follower prints are modifiers with a sign, and the CR lets those go negative, so an
+Item printing -2C reads -2 and a penalty can take an Item's +1F below zero. A Follower's own Force
+and Chi are stats like a Personality's and floor at zero.
+
 A stat the card type does not have, and a stat printed as a dash, both read zero and take no
 modifiers at all.
 

@@ -217,7 +217,7 @@ def stat_total(
     stat: Stat,
     base: int,
     granters: Sequence[Granter],
-) -> tuple[int, int, int | None]:
+) -> tuple[int, int | None, int | None]:
     """``base`` plus every active modifier on ``holder``'s ``stat``, with the limits that apply to
     the total. :func:`effective_stat` is this from the printed value, within the limits. A caller
     comes here when something else supplies the base, as a gold handler's yield does.
@@ -243,19 +243,25 @@ def stat_total(
     -------
     total : int
         The stat before any limit applies.
-    minimum : int
-        Zero, or the highest minimum a recorded :class:`~.Minimum` or a card's text gives.
+    minimum : int or None
+        The stat's basic minimum, or the highest minimum a recorded :class:`~.Minimum` or a card's
+        text gives. The basic minimum is zero, and None for the Force and Chi an attachment other
+        than a Follower prints, which are modifiers with a sign and may be negative (CR, Minimums
+        and Maximums).
     maximum : int or None
         The lowest maximum a card's text or the rulebook gives, or None where nothing caps the
-        stat.
+        stat. A minimum above the maximum cancels both, which leaves the basic minimum and no
+        maximum.
     """
     total = base
-    minimum = 0
+    basic_minimum: int | None = 0
     maximum = None
     if isinstance(holder, L5RCard):
         card = holder
         holder_id = card.id
         counters = card.counters
+        if _lends(card, stat):
+            basic_minimum = None
         # The rulebook's one maximum (CR, Honorable and Dishonorable).
         if stat is Stat.PERSONAL_HONOR and card.dishonorable:
             maximum = 0
@@ -263,6 +269,7 @@ def stat_total(
         card = None
         holder_id = holder
         counters = game.table.province_counters.get(holder)
+    minimum = basic_minimum
     stat_name = stat.value
     if counters:
         for key, count in counters.items():
@@ -286,7 +293,7 @@ def stat_total(
                 total += amount
         if limit is not None:
             least, most = limit(game, granting, holder, stat)
-            if least is not None and least > minimum:
+            if least is not None and (minimum is None or least > minimum):
                 minimum = least
             if most is not None and (maximum is None or most < maximum):
                 maximum = most
@@ -312,7 +319,7 @@ def stat_total(
         if isinstance(held, Modifier):
             total += held.amount
         elif isinstance(held, Minimum):
-            if held.value > minimum:
+            if minimum is None or held.value > minimum:
                 minimum = held.value
         elif isinstance(held, ConditionalModifier):
             if card is not None and condition_holds(game, card, held.condition):
@@ -322,6 +329,8 @@ def stat_total(
     if negated and card is not None:
         modifiers = active_modifiers(game, card, stat, granters=granters)
         total = base + sum(modifier.amount for modifier in modifiers)
+    if minimum is not None and maximum is not None and minimum > maximum:
+        return total, basic_minimum, None
     return total, minimum, maximum
 
 
@@ -330,7 +339,7 @@ def _read(
     holder: L5RCard | ZoneKey,
     stat: Stat,
     granters: Sequence[Granter] | None,
-) -> tuple[int, int, int | None] | None:
+) -> tuple[int, int | None, int | None] | None:
     """:func:`stat_total` from what ``holder``'s ``stat`` starts at, or None where it has no such
     stat. A card starts from its printed value. A Province has one stat, its strength, and starts
     from the strength its owner's Stronghold has right now (CR, Province Strength), or from zero
@@ -351,14 +360,14 @@ def _read(
     return stat_total(game, holder, stat, base, granters)
 
 
-def within_limits(total: int, minimum: int, maximum: int | None) -> int:
-    """``total`` floored at ``minimum`` and capped at ``maximum``. A minimum above the maximum
-    cancels both, leaving only the basic floor of zero (CR, Minimums and Maximums)."""
-    if maximum is None:
-        return max(minimum, total)
-    if minimum > maximum:
-        return max(0, total)
-    return max(minimum, min(maximum, total))
+def within_limits(total: int, minimum: int | None, maximum: int | None) -> int:
+    """``total`` floored at ``minimum`` and capped at ``maximum``, where there is one, as
+    :func:`stat_total` returns them."""
+    if minimum is not None and total < minimum:
+        return minimum
+    if maximum is not None and total > maximum:
+        return maximum
+    return total
 
 
 def unbounded_stat(
@@ -395,8 +404,9 @@ def effective_stat(
     The order is the CR's (Calculating Stats): modifiers sum first and the minimum and maximum apply
     to the total, so a 2F card penalized -3F and then given +2F reads 1 rather than 2. A minimum
     above the maximum cancels both, leaving only the basic floor of zero (CR, Minimums and
-    Maximums). A stat absent from the card type, and one printed as a dash, both read zero and take
-    no modifiers at all (CR, Absent Stats).
+    Maximums). The Force and Chi an attachment other than a Follower prints are modifiers with a
+    sign, which have no floor and may read negative. A stat absent from the card type, and one
+    printed as a dash, both read zero and take no modifiers at all (CR, Absent Stats).
 
     Parameters
     ----------
