@@ -53,15 +53,19 @@ def effective_keywords(game: GameState, card: L5RCard) -> frozenset[str]:
     """
     gained: set[str] = set()
     lost: set[str] = set()
-    others = (holder for holder in game.table.battlefield.cards if holder is not card)
-    holders = chain((card,), others)
-    for holder in holders:
-        grant = KEYWORD_GRANTS.get(holder.printed_id, ruleset_name=game.ruleset.name)
-        if grant is not None:
-            gained.update(grant(game, holder, card))
-        loss = KEYWORD_LOSSES.get(holder.printed_id, ruleset_name=game.ruleset.name)
-        if loss is not None:
-            lost.update(loss(game, holder, card))
+    ruleset_name = game.ruleset.name
+    grants = KEYWORD_GRANTS.read_under(ruleset_name)
+    losses = KEYWORD_LOSSES.read_under(ruleset_name)
+    if grants or losses:
+        others = (holder for holder in game.table.battlefield.cards if holder is not card)
+        for holder in chain((card,), others):
+            printed_id = holder.printed_id
+            grant = grants.get(printed_id)
+            if grant is not None:
+                gained.update(grant(game, holder, card))
+            loss = losses.get(printed_id)
+            if loss is not None:
+                lost.update(loss(game, holder, card))
     carried = (
         frozenset(card.keywords)
         .union(_inherited_keywords(card.text))
