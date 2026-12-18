@@ -21,7 +21,7 @@ def granted_keywords(game: GameState, card: L5RCard) -> Iterator[str]:
 # What a card gives a card for its keywords by its own text, read on every keyword read. The handler
 # decides whom it reaches: itself ("Renew while it holds any Sincerity token"), wherever it is, or,
 # while it is in play, any card the text names ("Your Personalities have Siege while opposed"). Keyed
-# by printed id like the other per-card registries, and shaped as ``@stat_grant`` is.
+# by printed id like the other per-card registries, and shaped as ``@card_stat_grant`` is.
 KeywordHandler = Callable[[GameState, L5RCard, L5RCard], tuple[str, ...]]
 KEYWORD_GRANTS: HandlerRegistry[KeywordHandler] = HandlerRegistry(
     "keyword grants", "already has a keyword grant"

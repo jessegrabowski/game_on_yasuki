@@ -33,6 +33,7 @@ If you have never written one, read [What a card is](what_a_card_is.md) and
 | "Raid Battle: ..." | `register_ability(id, Ability(timings=(ActionTiming.BATTLE,), keywords=frozenset({keywords.RAID}), ...))`, which legality offers only during a Raid battle | none yet |
 | Gives a card an ability, as in "she has 'Battle: Ranged 3'" | `@granted_ability(id)` and effects returning `GrantAbility(...)` | {card}`Daidoji Kaede` |
 | A rulebook ability every card with a keyword has, as Kharmic | `register_keyword_ability(Ability(..., from_keyword=..., from_rulebook=True))` | `rulebook/kharmic.py` |
+| An ability on the card that its keyword gives, as a Three Dynasties Terrain's | `register_keyword_ability(Ability(..., from_keyword=...))`, left unmarked as a rulebook ability so its Strategy is played | `rulebook/terrain.py` |
 | A rulebook ability every card at a location has, as Dynasty Discard | `register_location_ability(Ability(..., from_rulebook=True))` | `rulebook/dynasty_discard.py` |
 | Gives every card you own an ability, as "the next time you use the rulebook Kharmic ability, you may ..." | `@granted_ability(id)` and effects returning `GrantSeatAbility(...)` | {card}`The Sacred Ground of the Phoenix` |
 | "Take an additional Battle or Interrupt from your target Ring ... ignoring bow costs" | `@granted_ability(id)` and `@granted_interrupt(id)` with effects returning `GrantSeatAbility(...)` and `AdditionalAction(seat, follow_ups)` | {card}`The Enlightened Path of the Dragon` |
@@ -48,7 +49,7 @@ If you have never written one, read [What a card is](what_a_card_is.md) and
 | Gives another card's abilities Tireless | `@tireless_grant(id)` | {card}`Shrine to Inari` |
 | Gives a card a keyword by its text, itself or another | `@keyword_grant(id)` | {card}`Fortified Farmlands`, {card}`Way of the Crab` |
 | Takes a keyword away by its text, as "is One-Handed" or "loses Samurai" | `@keyword_loss(id)` | {card}`Jade No-Dachi` |
-| Gives a card a stat by its text while in play, itself or another | `@stat_grant(id)` | {card}`Haramaki-do`, {card}`Daidoji Tashiko` |
+| Gives a card a stat by its text while in play, itself or another | `@card_stat_grant(id)` | {card}`Haramaki-do`, {card}`Daidoji Tashiko` |
 | Is considered to have a stat when a certain action checks it | `@considered_stat(id)` | {card}`Dragon Elite Inkyo` |
 | Limits what it will attach to, or what will attach to it | `@attach_restriction(id)` | {card}`Brothers in Arms`, {card}`Hida Zaiberu (Experienced)` |
 | Says a Personality may not be challenged, or may not challenge | `@challenge_restriction(id)` | {card}`Hida Souchou` |
@@ -60,8 +61,9 @@ If you have never written one, read [What a card is](what_a_card_is.md) and
 | "Equip a target Follower" as an effect of the card's own ability | `AttachCard(..., equip=True)`, the Gold Cost checked against what the ability paid | {card}`The Hida Ryokans` |
 | Buys its Invest cheaper, conditionally | `@invest_discount(id)` | {card}`Moto Ikarichi, Bloodseeker` |
 | Changes the strength of an attack | `@attack_strength_against(id)` | {card}`Aseth's Legion` |
-| Changes a Province's strength | `@stat_grant(id)`, whose handler is handed the Province for `Stat.PROVINCE_STRENGTH` | {card}`Defensive Memorial` |
-| "... has a minimum Gold Production of 3", "... have a maximum Force of 3", as a trait | `@stat_limit(id)`, whose handler returns `Limits(minimum=..., maximum=...)` | {card}`Mahatsu Sensei` |
+| Changes a Province's strength | `@province_stat_grant(id)`, whose handler is handed the Province | {card}`Defensive Memorial` |
+| "... has a minimum Gold Production of 3", "... have a maximum Force of 3", as a trait | `@card_stat_limit(id)`, whose handler returns `Limits(minimum=..., maximum=...)` | {card}`Mahatsu Sensei` |
+| "This battlefield's Province has a maximum strength equal to ..." | `@province_stat_limit(id)`, whose handler is handed the Province and returns `Limits` | {card}`Ancient Feud` |
 | "X challenges Y to a duel" | effects returning `StartDuel(...)` | {card}`Sanctioned Duel` |
 | "...to a duel of Force", or any duel stat the arc does not default to | effects returning `GrantDuelStat(...)` | {card}`Hida Haikeru` |
 | "As a Focus Effect, ..." | `@focus_effect(id)` | {card}`Discretionary Valor` |

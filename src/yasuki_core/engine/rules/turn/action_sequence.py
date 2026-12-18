@@ -72,6 +72,7 @@ from yasuki_core.engine.rules.rulebook import (  # noqa: F401
     dishonor,
     dynasty_discard,
     expendable,
+    terrain,
 )
 
 

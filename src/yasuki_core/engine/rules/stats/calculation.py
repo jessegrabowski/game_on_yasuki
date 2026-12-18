@@ -20,7 +20,13 @@ from yasuki_core.engine.rules.vocabulary.modifiers import (
 )
 from yasuki_core.engine.rules.stats.conditions import condition_holds
 from yasuki_core.engine.rules.stats.ongoing_grants import grant_applies
-from yasuki_core.engine.rules.stats.stat_grants import Granter, granted_stats, stat_granters
+from yasuki_core.engine.rules.stats.stat_grants import (
+    Granter,
+    ProvinceGranter,
+    granted_stats,
+    province_granters,
+    stat_granters,
+)
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.table import ZoneKey
@@ -213,25 +219,25 @@ def printed_stat(card: L5RCard, stat: Stat) -> int | None:
 
 def stat_total(
     game: GameState,
-    holder: L5RCard | ZoneKey,
+    card: L5RCard,
     stat: Stat,
     base: int,
     granters: Sequence[Granter],
 ) -> tuple[int, int | None, int | None]:
-    """``base`` plus every active modifier on ``holder``'s ``stat``, with the limits that apply to
+    """``base`` plus every active modifier on ``card``'s ``stat``, with the limits that apply to
     the total. :func:`effective_stat` is this from the printed value, within the limits. A caller
     comes here when something else supplies the base, as a gold handler's yield does.
 
     The sources are those :func:`active_modifiers` names, summed as plain numbers. A
-    :class:`~.StatChangeNegation` reaching ``holder`` needs each change by name, so the sum is then
+    :class:`~.StatChangeNegation` reaching ``card`` needs each change by name, so the sum is then
     taken from :func:`active_modifiers`.
 
     Parameters
     ----------
     game : GameState
         The live game the modifiers are read from.
-    holder : L5RCard or ZoneKey
-        The card being read, or the Province.
+    card : L5RCard
+        The card being read.
     stat : Stat
         Which stat to total.
     base : int
@@ -254,45 +260,34 @@ def stat_total(
         maximum.
     """
     total = base
-    basic_minimum: int | None = 0
-    maximum = None
-    if isinstance(holder, L5RCard):
-        card = holder
-        holder_id = card.id
-        counters = card.counters
-        if _lends(card, stat):
-            basic_minimum = None
-        # The rulebook's one maximum (CR, Honorable and Dishonorable).
-        if stat is Stat.PERSONAL_HONOR and card.dishonorable:
-            maximum = 0
-    else:
-        card = None
-        holder_id = holder
-        counters = game.table.province_counters.get(holder)
+    card_id = card.id
+    basic_minimum = None if _lends(card, stat) else 0
     minimum = basic_minimum
+    # The rulebook's one maximum (CR, Honorable and Dishonorable).
+    maximum = 0 if stat is Stat.PERSONAL_HONOR and card.dishonorable else None
     stat_name = stat.value
+    counters = card.counters
     if counters:
         for key, count in counters.items():
             if count:
                 total += getattr(counter_from_key(key), stat_name, 0) * count
-    if card is not None:
-        # The unit relation is asked of every card, whatever its type: a card's text can have
-        # another type lead a unit, as a Fortification that Followers attach to does.
-        cards_by_id = game.table.cards_by_id
-        for member, leader_id in game.table.units.items():
-            if leader_id == holder_id:
-                total += _lent(game, cards_by_id[member], stat, granters)
-        if stat is Stat.WEAPON_LIMIT and keywords.KENSAI in effective_keywords(game, card):
-            total += 1
-        if stat in _SENSEI_GRANTED_STATS and isinstance(card.printed, StrongholdPrint):
-            for sensei in _senseis_of(game, card.owner):
-                total += getattr(sensei, stat_name)
+    # The unit relation is asked of every card, whatever its type: a card's text can have another
+    # type lead a unit, as a Fortification that Followers attach to does.
+    cards_by_id = game.table.cards_by_id
+    for member, leader_id in game.table.units.items():
+        if leader_id == card_id:
+            total += _lent(game, cards_by_id[member], stat, granters)
+    if stat is Stat.WEAPON_LIMIT and keywords.KENSAI in effective_keywords(game, card):
+        total += 1
+    if stat in _SENSEI_GRANTED_STATS and isinstance(card.printed, StrongholdPrint):
+        for sensei in _senseis_of(game, card.owner):
+            total += getattr(sensei, stat_name)
     for granting, grant, limit in granters:
         if grant is not None:
-            for amount in grant(game, granting, holder, stat):
+            for amount in grant(game, granting, card, stat):
                 total += amount
         if limit is not None:
-            least, most = limit(game, granting, holder, stat)
+            least, most = limit(game, granting, card, stat)
             if least is not None and (minimum is None or least > minimum):
                 minimum = least
             if most is not None and (maximum is None or most < maximum):
@@ -301,13 +296,13 @@ def stat_total(
     negated = False
     for held in game.ongoing:
         if isinstance(held, _TARGETED_RECORDS):
-            if held.stat is not stat or held.target_id != holder_id:
+            if held.stat is not stat or held.target_id != card_id:
                 continue
         elif isinstance(held, ConditionalModifier):
-            if held.stat is not stat or card is None:
+            if held.stat is not stat:
                 continue
         elif isinstance(held, StatChangeNegation):
-            if held.stat is not stat or card is None or card.id not in held.subjects:
+            if held.stat is not stat or card_id not in held.subjects:
                 continue
         else:
             continue
@@ -322,15 +317,57 @@ def stat_total(
             if minimum is None or held.value > minimum:
                 minimum = held.value
         elif isinstance(held, ConditionalModifier):
-            if card is not None and condition_holds(game, card, held.condition):
+            if condition_holds(game, card, held.condition):
                 total += held.amount
         else:
             negated = True
-    if negated and card is not None:
+    if negated:
         modifiers = active_modifiers(game, card, stat, granters=granters)
         total = base + sum(modifier.amount for modifier in modifiers)
     if minimum is not None and maximum is not None and minimum > maximum:
         return total, basic_minimum, None
+    return total, minimum, maximum
+
+
+def _province_strength_total(
+    game: GameState, province: ZoneKey, base: int, granters: Sequence[ProvinceGranter]
+) -> tuple[int, int, int | None]:
+    """:func:`stat_total` for ``province``'s strength: ``base`` with the counters on the slot, what
+    the text of the cards in play gives it and the recorded modifiers on it, and the limits that
+    apply."""
+    total = base
+    minimum = 0
+    maximum = None
+    counters = game.table.province_counters.get(province)
+    if counters:
+        for key, count in counters.items():
+            if count:
+                total += getattr(counter_from_key(key), Stat.PROVINCE_STRENGTH.value, 0) * count
+    for granting, grant, limit in granters:
+        if grant is not None:
+            for amount in grant(game, granting, province):
+                total += amount
+        if limit is not None:
+            least, most = limit(game, granting, province)
+            if least is not None and least > minimum:
+                minimum = least
+            if most is not None and (maximum is None or most < maximum):
+                maximum = most
+    in_play: set[str] | None = None
+    for held in game.ongoing:
+        if not isinstance(held, _TARGETED_RECORDS) or held.target_id != province:
+            continue
+        if held.duration is Duration.WHILE_SOURCE_IN_PLAY:
+            if in_play is None:
+                in_play = {standing.id for standing in game.table.battlefield.cards}
+            if held.source_id not in in_play:
+                continue
+        if isinstance(held, Modifier):
+            total += held.amount
+        elif held.value > minimum:
+            minimum = held.value
+    if maximum is not None and minimum > maximum:
+        return total, 0, None
     return total, minimum, maximum
 
 
@@ -339,25 +376,24 @@ def _read(
     holder: L5RCard | ZoneKey,
     stat: Stat,
     granters: Sequence[Granter] | None,
+    to_provinces: Sequence[ProvinceGranter] | None,
 ) -> tuple[int, int | None, int | None] | None:
-    """:func:`stat_total` from what ``holder``'s ``stat`` starts at, or None where it has no such
-    stat. A card starts from its printed value. A Province has one stat, its strength, and starts
-    from the strength its owner's Stronghold has right now (CR, Province Strength), or from zero
-    where that seat has no Stronghold in play."""
+    """The total and limits of ``holder``'s ``stat`` from what it starts at, or None where it has no
+    such stat. A card starts from its printed value. A Province has one stat, its strength, and
+    starts from the strength its owner's Stronghold has right now (CR, Province Strength), or from
+    zero where that seat has no Stronghold in play."""
     if isinstance(holder, L5RCard):
         base = printed_stat(holder, stat)
         if base is None:
             return None
         granters = stat_granters(game) if granters is None else granters
-    elif stat is Stat.PROVINCE_STRENGTH:
-        granters = stat_granters(game) if granters is None else granters
-        stronghold = seat_stronghold(game, holder.owner)
-        base = (
-            0 if stronghold is None else effective_stat(game, stronghold, stat, granters=granters)
-        )
-    else:
+        return stat_total(game, holder, stat, base, granters)
+    if stat is not Stat.PROVINCE_STRENGTH:
         return None
-    return stat_total(game, holder, stat, base, granters)
+    stronghold = seat_stronghold(game, holder.owner)
+    base = 0 if stronghold is None else effective_stat(game, stronghold, stat, granters=granters)
+    to_provinces = province_granters(game) if to_provinces is None else to_provinces
+    return _province_strength_total(game, holder, base, to_provinces)
 
 
 def within_limits(total: int, minimum: int | None, maximum: int | None) -> int:
@@ -387,7 +423,7 @@ def unbounded_stat(
         The board's :func:`~.stat_granters`, for a caller reading many cards against one board.
         Default None, read off the board here.
     """
-    read = _read(game, holder, stat, granters)
+    read = _read(game, holder, stat, granters, None)
     return 0 if read is None else read[0]
 
 
@@ -397,6 +433,7 @@ def effective_stat(
     stat: Stat,
     *,
     granters: Sequence[Granter] | None = None,
+    province_granters: Sequence[ProvinceGranter] | None = None,
 ) -> int:
     """``holder``'s ``stat`` right now: its base value plus every active modifier on it, floored at
     zero or at whatever higher minimum a card has given it, and capped at whatever maximum applies.
@@ -420,11 +457,14 @@ def effective_stat(
     granters : sequence of Granter, optional
         The board's :func:`~.stat_granters`, for a caller reading many cards against one board.
         Default None, read off the board here.
+    province_granters : sequence of ProvinceGranter, optional
+        The board's :func:`~.province_granters`, which only a Province's read asks, for a caller
+        reading many Provinces against one board. Default None, read off the board here.
 
     Returns
     -------
     value : int
         The modified stat.
     """
-    read = _read(game, holder, stat, granters)
+    read = _read(game, holder, stat, granters, province_granters)
     return 0 if read is None else within_limits(*read)

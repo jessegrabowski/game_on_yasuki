@@ -100,6 +100,20 @@ def test_a_grant_on_the_stronghold_lifts_every_province_at_once():
     assert effective_province_strength(game, ZoneKey(P1, ZoneRole.PROVINCE, 1)) == 4
 
 
+def test_a_modifier_on_a_province_ends_when_its_source_leaves_play():
+    game = _walled_game(printed_strength=3)
+    mason = put_in_play(game, holding("mason"))
+    game.ongoing.append(
+        Modifier("mason", FIRST, Stat.PROVINCE_STRENGTH, 2, Duration.WHILE_SOURCE_IN_PLAY)
+    )
+
+    assert effective_province_strength(game, FIRST) == 5
+
+    game.table.battlefield.remove(mason)
+
+    assert effective_province_strength(game, FIRST) == 3
+
+
 def test_province_strength_floors_at_zero():
     """The CR's Calculating Stats order: the sum takes the minimum, not each term."""
     game = _walled_game(printed_strength=2)

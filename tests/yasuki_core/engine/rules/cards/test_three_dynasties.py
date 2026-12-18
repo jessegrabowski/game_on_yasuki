@@ -3,35 +3,56 @@ import pytest
 from yasuki_core import ruleset
 from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId
+from yasuki_core.engine.rules.abilities.costs import no_cost
 from yasuki_core.engine.rules.abilities.idioms import register_event_entry
+from yasuki_core.engine.rules.abilities.model import Ability
+from yasuki_core.engine.rules.attack_effects import effective_strength
+from yasuki_core.engine.rules.board.queries import personalities_in_play
 from yasuki_core.engine.rules.effects import (
     Banish,
     Destroy,
     Discard,
+    Fear,
     GainHonor,
+    GrantModifier,
     MoveToDeck,
     MoveToHand,
     PlaceInProvince,
     PlaceOnDeck,
+    RangedAttack,
 )
 from yasuki_core.engine.rules.gold.producers import reachable_gold
+from yasuki_core.engine.rules.rulebook.terrain import TERRAIN_KEYWORD_ENTRY
+from yasuki_core.engine.rules.stats.calculation import effective_stat
 from yasuki_core.engine.rules.stats.card_values import effective_province_strength
 from yasuki_core.engine.rules.triggers import pay_costs, resolve_effects
+from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.vocabulary.actions import (
+    ActionTiming,
     ActivateAbility,
     DeclareAttack,
     Pass,
+    PlayInterrupt,
     PlayStrategy,
 )
 from yasuki_core.engine.rules.vocabulary.decisions import ChooseCards, DecisionResponse
+from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Stat
 from yasuki_core.engine.session import EngineSession
 from yasuki_core.engine.table import DeckKey, TableState, ZoneKey, ZoneRole
 from yasuki_core.engine.zones import ProvinceZone
 from yasuki_core.game_pieces.cards import L5RCard
-from yasuki_core.game_pieces.constants import Side
-from yasuki_core.game_pieces.prints import ActionPrint, EventPrint, FatePrint, RingPrint
+from yasuki_core.game_pieces.constants import AttachmentType, Side
+from yasuki_core.game_pieces.prints import (
+    ActionPrint,
+    EventPrint,
+    FatePrint,
+    RingPrint,
+    SenseiPrint,
+)
 
 from tests.yasuki_core.engine.builders import (
+    attachment,
+    combat_segment,
     end_phase,
     end_turn,
     fate_card,
@@ -42,6 +63,7 @@ from tests.yasuki_core.engine.builders import (
     register,
     stronghold,
 )
+from tests.yasuki_core.engine.rules.conftest import probe_ability
 
 P1, P2 = PlayerId.P1, PlayerId.P2
 
@@ -260,6 +282,44 @@ def test_outer_walls_is_played_with_no_units_at_the_battlefield():
     session = _outer_walls_battle(present=False)
 
     assert PlayStrategy("walls") in session.legal_actions(ATTACKER)
+
+
+RANGED_PROBE = "probe_open_ranged_3_an_enemy"
+
+RANGED_ABILITY = Ability(
+    timings=(ActionTiming.OPEN,),
+    label="Open: Ranged 3 Attack a target enemy Personality",
+    cost=no_cost,
+    targets=lambda game, source: [
+        card.id for card in personalities_in_play(game) if card.owner is not source.owner
+    ],
+    effects=lambda game, source, target: [RangedAttack(3, target.id, source.owner)],
+)
+
+
+def test_outer_walls_takes_2_strength_off_a_ranged_attack_whose_target_was_chosen():
+    with probe_ability(RANGED_PROBE, RANGED_ABILITY):
+        state = TableState.empty_two_seat()
+        put_in_play(state, personality("shot", owner=P1, force=2))
+        put_in_play(state, personality("archer", owner=P2, printed_id=RANGED_PROBE))
+        walls = L5RCard.of(
+            ActionPrint,
+            id="walls",
+            name="Outer Walls",
+            printed_id="outer_walls",
+            side=Side.FATE,
+            owner=P1,
+        )
+        state.zones[ZoneKey(P1, ZoneRole.HAND)].add(register(state, walls))
+        session = EngineSession.start(state, P2, ruleset=ruleset.THREE_DYNASTIES)
+        session.act(P2, ActivateAbility("archer"))
+        session.submit(P2, DecisionResponse(("shot",)))
+
+        session.act(P1, PlayInterrupt("walls"))
+
+        table = session.game.table
+        assert "shot" in {card.id for card in table.battlefield.cards}
+        assert walls in table.zones[ZoneKey(P1, ZoneRole.FATE_DISCARD)].cards
 
 
 def test_the_bonus_wears_off_when_the_turn_ends():
@@ -541,3 +601,205 @@ def test_imperial_assembly_wins_as_its_controllers_turn_begins_with_sixteen_clou
     end_turn(session)
 
     assert session.game.winner is winner
+
+
+def _terrain_card(card_id: str, printed_id: str, *, owner: PlayerId = P1) -> L5RCard:
+    return L5RCard.of(
+        ActionPrint,
+        id=card_id,
+        name=printed_id,
+        printed_id=printed_id,
+        side=Side.FATE,
+        owner=owner,
+        keywords=(keywords.TERRAIN,),
+    )
+
+
+def _terrain_battle(
+    printed_id: str,
+    *cards: L5RCard,
+    attachments: tuple[tuple[L5RCard, str], ...] = (),
+    more_attackers: dict[str, int] | None = None,
+    more_defenders: dict[str, int] | None = None,
+) -> EngineSession:
+    """P1's ``a`` attacks P2's ``d``, 3F against 3F, with P1's ``home`` at home and P1 having put
+    the Terrain ``printed_id`` into play at the battlefield through its keyword."""
+    session = combat_segment(
+        [
+            personality("a", owner=P1, force=3),
+            personality("d", owner=P2, force=3),
+            personality("home", owner=P1, force=3),
+            *cards,
+        ],
+        attackers={"a": 0, **(more_attackers or {})},
+        defenders={"d": 0, **(more_defenders or {})},
+        in_hand=[_terrain_card("terrain", printed_id)],
+        attachments=attachments,
+        arc=ruleset.THREE_DYNASTIES,
+    )
+    session.act(P1, PlayStrategy("terrain", TERRAIN_KEYWORD_ENTRY))
+    return session
+
+
+def _force(session: EngineSession, card_id: str) -> int:
+    return effective_stat(session.game, session.game.table.cards_by_id[card_id], Stat.FORCE)
+
+
+def test_contentious_terrain_gives_its_players_personalities_at_its_battlefield_1_force():
+    session = _terrain_battle("contentious_terrain")
+
+    assert (_force(session, "a"), _force(session, "d"), _force(session, "home")) == (4, 3, 3)
+
+
+def test_lonely_battlefield_weakens_personalities_without_followers_and_strengthens_commanders():
+    follower = attachment("f", owner=P2, attachment_type=AttachmentType.FOLLOWER)
+    commander = personality("c", owner=P2, force=3, keywords=(keywords.COMMANDER,))
+
+    session = _terrain_battle("lonely_battlefield", commander, attachments=((follower, "d"),))
+
+    assert (_force(session, "a"), _force(session, "d"), _force(session, "c")) == (1, 3, 2)
+
+
+def _province_strengths(session: EngineSession) -> tuple[int, int]:
+    """The strength of the Province at the battlefield and of P2's other Province."""
+    return (
+        effective_province_strength(session.game, ZoneKey(P2, ZoneRole.PROVINCE, 0)),
+        effective_province_strength(session.game, ZoneKey(P2, ZoneRole.PROVINCE, 1)),
+    )
+
+
+def _give_province_strength(session: EngineSession, index: int, amount: int) -> None:
+    province = ZoneKey(P2, ZoneRole.PROVINCE, index)
+    resolve_effects(
+        session.game,
+        [GrantModifier("a", province, Stat.PROVINCE_STRENGTH, amount, Duration.UNTIL_END_OF_TURN)],
+    )
+
+
+def test_ancient_feud_caps_its_battlefields_province_at_the_strength_its_stronghold_prints():
+    fortress = stronghold(P2, province_strength=5)
+    elsewhere = personality("d1", owner=P2, force=3)
+    session = _terrain_battle("ancient_feud", fortress, elsewhere, more_defenders={"d1": 1})
+
+    _give_province_strength(session, 0, 2)
+    _give_province_strength(session, 1, 2)
+    assert _province_strengths(session) == (5, 7)
+
+    _give_province_strength(session, 0, -3)
+    assert _province_strengths(session) == (4, 7)
+
+
+def test_ancient_feud_counts_what_a_sensei_gives_as_above_the_printed_strength():
+    # CR, Sensei: its modifiers "are continually applied to the Stronghold's stats".
+    teacher = L5RCard.of(
+        SenseiPrint,
+        id="teacher",
+        name="Sensei",
+        printed_id="teacher",
+        side=Side.FATE,
+        owner=P2,
+        province_strength=1,
+    )
+    elsewhere = personality("d1", owner=P2, force=3)
+
+    session = _terrain_battle(
+        "ancient_feud",
+        stronghold(P2, province_strength=5),
+        teacher,
+        elsewhere,
+        more_defenders={"d1": 1},
+    )
+
+    assert _province_strengths(session) == (5, 6)
+
+
+def test_flooded_pass_enters_play_for_a_seat_with_no_units_at_the_battlefield():
+    session = combat_segment(
+        [personality("a", owner=P1, force=3), personality("d", owner=P2, force=3)],
+        attackers={"a": 0},
+        defenders={"d": 0},
+        in_hand=[
+            _terrain_card("flooded", "flooded_pass"),
+            _terrain_card("contentious", "contentious_terrain"),
+        ],
+        arc=ruleset.THREE_DYNASTIES,
+    )
+    ops.return_home(session.game.table, session.game.table.cards_by_id["a"])
+
+    legal = session.legal_actions(P1)
+
+    assert PlayStrategy("flooded", TERRAIN_KEYWORD_ENTRY) in legal
+    assert PlayStrategy("contentious", TERRAIN_KEYWORD_ENTRY) not in legal
+
+
+def test_ancient_feud_takes_back_the_strength_outer_walls_gave_its_province():
+    walls = L5RCard.of(
+        ActionPrint,
+        id="walls",
+        name="Outer Walls",
+        printed_id="outer_walls",
+        side=Side.FATE,
+        owner=P1,
+    )
+    session = combat_segment(
+        [
+            stronghold(P2, province_strength=5),
+            personality("a", owner=P1, force=3),
+            personality("d", owner=P2, force=3),
+        ],
+        attackers={"a": 0},
+        defenders={"d": 0},
+        in_hand=[walls, _terrain_card("terrain", "ancient_feud")],
+        arc=ruleset.THREE_DYNASTIES,
+    )
+    province = ZoneKey(P2, ZoneRole.PROVINCE, 0)
+
+    session.act(P1, PlayStrategy("walls"))
+    assert effective_province_strength(session.game, province) == 8
+
+    session.act(P2, Pass())
+    session.act(P1, PlayStrategy("terrain", TERRAIN_KEYWORD_ENTRY))
+    assert effective_province_strength(session.game, province) == 5
+
+
+def test_flooded_pass_gives_its_province_2_strength_for_each_attacking_personality():
+    fortress = stronghold(P2, province_strength=5)
+    second = personality("a1", owner=P1, force=3)
+    elsewhere = personality("d1", owner=P2, force=3)
+    session = _terrain_battle(
+        "flooded_pass",
+        fortress,
+        second,
+        elsewhere,
+        more_attackers={"a1": 0},
+        more_defenders={"d1": 1},
+    )
+
+    assert _province_strengths(session) == (9, 5)
+
+
+@pytest.mark.parametrize(
+    ("attack", "strength"),
+    [
+        (RangedAttack(3, "d", P1), 4),
+        (RangedAttack(3, "a", P2), 2),
+        (Fear(3, "d", P1), 3),
+    ],
+)
+def test_archers_position_moves_only_ranged_attacks_by_whose_they_are(attack, strength):
+    session = _terrain_battle("archers_position")
+
+    assert effective_strength(session.game, attack) == strength
+
+
+def test_lakeside_retreat_straightens_a_chosen_card_before_the_battle_resolves():
+    session = _terrain_battle("lakeside_retreat")
+    session.game.table.cards_by_id["home"].bow()
+
+    while session.game.pending is None:
+        session.act(session.game.round.priority, Pass())
+    choice = session.game.pending
+    session.submit(P1, DecisionResponse(("home",)))
+
+    assert isinstance(choice, ChooseCards) and choice.candidates == ("home",)
+    assert not session.game.table.cards_by_id["home"].bowed

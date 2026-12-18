@@ -7,7 +7,7 @@ from yasuki_core.engine.rules.duel.procedure import challenge_restriction
 from yasuki_core.engine.rules.gold.cost import effective_gold_cost
 from yasuki_core.engine.rules.gold.discounts import recruit_discount
 from yasuki_core.engine.rules.rulebook.copies import titles
-from yasuki_core.engine.rules.stats.stat_grants import stat_grant
+from yasuki_core.engine.rules.stats.stat_grants import card_stat_grant
 from yasuki_core.engine.rules.abilities.costs import bow_cost, no_cost
 from yasuki_core.engine.rules.abilities.idioms import (
     YuWidening,
@@ -433,7 +433,7 @@ def _hida_souchou_attach_restriction(game: GameState, personality: L5RCard, card
     return not (is_follower(card) and effective_gold_cost(game, card) == 0)
 
 
-@stat_grant("hida_souchou", ruleset=ruleset.SHATTERED_EMPIRE.name)
+@card_stat_grant("hida_souchou", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _hida_souchou_stat_grant(
     game: GameState, souchou: L5RCard, card: L5RCard, stat: Stat
 ) -> tuple[int, ...]:

@@ -35,7 +35,7 @@ Personality", and destroys itself as part of the effect:
 :width: 220px
 ```
 
-`@stat_grant` is for a stat the attachment's text hands over. {card}`Haramaki-do` prints +2F and
+`@card_stat_grant` is for a stat the attachment's text hands over. {card}`Haramaki-do` prints +2F and
 reads "This Personality has +1PH", and only the second half is a handler. The handler's first line
 says whom the grant reaches, here the Personality the Item hangs on:
 

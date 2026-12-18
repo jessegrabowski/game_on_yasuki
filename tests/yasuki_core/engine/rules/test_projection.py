@@ -40,6 +40,7 @@ from tests.yasuki_core.engine.builders import (
     province_card,
     put_in_play,
     register,
+    stronghold,
     terrain_at,
     two_seat_game,
 )
@@ -674,6 +675,22 @@ def test_a_fortification_the_viewer_cannot_identify_reaches_it_as_a_back():
     assert [card.card_id for card in view.attack.battlefields[0].province.fortifications] == [
         "p2-wall"
     ]
+
+
+def test_a_battlefields_province_reaches_the_view_at_the_strength_it_has_right_now():
+    game = two_seat_game()
+    put_in_play(game, stronghold(PlayerId.P2, province_strength=3))
+    for index in range(2):
+        province_card(game, f"p2-holding{index}", seat=PlayerId.P2, index=index, face_up=True)
+    walled = ZoneKey(PlayerId.P2, ZoneRole.PROVINCE, 0)
+    wall = holding("wall", owner=PlayerId.P2, printed_id="makeshift_fortifications")
+    attached(game, wall, walled)
+    ops.adjust_province_counter(game.table, walled, "wall", 1)
+    resolution.declare_attack(game, PlayerId.P1)
+
+    lanes = project(game, PlayerId.P1).attack.battlefields
+
+    assert [lane.province.strength for lane in lanes] == [7, 3]
 
 
 def test_a_terrain_reaches_the_view_of_its_own_battlefield():

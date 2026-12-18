@@ -316,10 +316,10 @@ class Ability:
     from_keyword : str, optional
         The keyword whose rulebook ability this is, as the two Kharmic abilities are the Kharmic
         keyword's: set on an ability the keyword confers on every card carrying it, and on a
-        variant of one that another card grants. Such an ability is activated wherever its card
-        sits, the hand included, where a card's own ability would instead be played. A keyword's
-        ability is a rulebook ability, so ``from_rulebook`` is set with it. Default None, for a
-        card's own ability.
+        variant of one that another card grants. One marked ``from_rulebook`` is activated
+        wherever its card sits, the hand included. One left unmarked is on its card although the
+        keyword gives it, as the Three Dynasties Terrain ability is (CR, Terrain), so a Strategy
+        carrying it is played. Default None, for a card's own ability.
     from_rulebook : bool, optional
         Whether the rulebook confers this ability rather than the card printing it: through a
         keyword, on every card at a location as Dynasty Discard is, or on a proxy in a seat's
@@ -383,12 +383,10 @@ class Ability:
     derived_from: "Ability | None" = field(default=None, compare=False, repr=False)
 
     def __post_init__(self) -> None:
-        """Raise ValueError for a keyword's ability not marked ``from_rulebook``, one that declares
-        neither or both of ``targets`` and ``target_groups``, one that gives neither or both of
-        ``effects`` and ``effects_for_groups``, or one printing several target phrases whose
-        effects are built per target, which could not tell the phrases apart."""
-        if self.from_keyword is not None and not self.from_rulebook:
-            raise ValueError(f"the {self.from_keyword} ability is a rulebook ability")
+        """Raise ValueError for an ability that declares neither or both of ``targets`` and
+        ``target_groups``, one that gives neither or both of ``effects`` and
+        ``effects_for_groups``, or one printing several target phrases whose effects are built per
+        target, which could not tell the phrases apart."""
         if (self.targets is None) == (not self.target_groups):
             raise ValueError("an ability declares its targets in one phrase or in groups, not both")
         if (self.effects is None) == (self.effects_for_groups is None):

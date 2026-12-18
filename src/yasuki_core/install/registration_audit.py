@@ -209,15 +209,21 @@ def unregistered_card_ids(registries: dict[str, frozenset[str]] | None = None) -
     return problems
 
 
-# A printed designator whose registration goes by another name: the older arcs print Reaction for
-# the action the ShE datasheet calls a Response, and the engine registers both as RESPONSE.
-_AS_REGISTERED = {"Reaction": "Response"}
+# A printed designator whose registration goes by another name. The older arcs print Reaction for
+# the action the ShE datasheet calls a Response, and the engine registers both as RESPONSE. Three
+# Dynasties prints Reaction as well for one taken to an action's targets before it resolves (CR,
+# Action Sequence step D), which the engine registers as an Interrupt.
+_AS_REGISTERED = {"Reaction": ("Response", "Interrupt")}
 # The ShE templating of a Limited action: an Open designator whose text opens on the turn condition.
 _ON_YOUR_TURN = re.compile(r"If it is your turn\b")
 
 
 def _registered_designators(ability: TextBoxAbility) -> frozenset[str]:
-    words = frozenset(_AS_REGISTERED.get(word, word) for word in ability.designators)
+    words = frozenset(
+        registered
+        for word in ability.designators
+        for registered in _AS_REGISTERED.get(word, (word,))
+    )
     if "Open" in words and _ON_YOUR_TURN.match(ability.text):
         return (words - {"Open"}) | {"Limited"}
     return words

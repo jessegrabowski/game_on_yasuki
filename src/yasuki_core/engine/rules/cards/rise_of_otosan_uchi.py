@@ -99,7 +99,7 @@ from yasuki_core.engine.rules.effects import (
     Unpayable,
 )
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords, keyword_loss
-from yasuki_core.engine.rules.stats.stat_grants import stat_grant
+from yasuki_core.engine.rules.stats.stat_grants import card_stat_grant
 from yasuki_core.engine.rules.stats.card_values import (
     effective_chi,
     effective_force,
@@ -1113,7 +1113,10 @@ def _kokujin_sato_experienced_entered_play(ctx: TriggerContext) -> list[Effect]:
     return [GainHonor(ctx.card.owner, -SATO_HONOR_LOSS, source_id=ctx.card.id)]
 
 
-@stat_grant("kokujin_sato_experienced", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))
+@card_stat_grant(
+    "kokujin_sato_experienced",
+    ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
+)
 def _kokujin_sato_experienced_stat_grant(
     game: GameState, source: L5RCard, card: L5RCard, stat: Stat
 ) -> tuple[int, ...]:

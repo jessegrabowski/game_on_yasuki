@@ -18,8 +18,16 @@ from yasuki_core.engine.rules.duel.procedure import (
     challenge_cost,
     challenge_restriction,
 )
-from yasuki_core.engine.rules.stats.stat_grants import STAT_GRANTS, stat_grant
-from yasuki_core.engine.rules.stats.stat_limits import STAT_LIMITS, stat_limit
+from yasuki_core.engine.rules.stats.stat_grants import (
+    PROVINCE_STRENGTH_GRANTS,
+    STAT_GRANTS,
+    card_stat_grant,
+)
+from yasuki_core.engine.rules.stats.stat_limits import (
+    PROVINCE_STRENGTH_LIMITS,
+    STAT_LIMITS,
+    card_stat_limit,
+)
 from yasuki_core.engine.rules.vocabulary.segments import Boundary
 
 
@@ -56,13 +64,14 @@ def granting():
     gives."""
     registered: list[str] = []
 
-    def _register(printed_id: str, grant) -> None:
-        stat_grant(printed_id)(grant)
+    def _register(printed_id: str, grant, *, decorator=card_stat_grant) -> None:
+        decorator(printed_id)(grant)
         registered.append(printed_id)
 
     yield _register
     for printed_id in registered:
         STAT_GRANTS.pop(printed_id, None)
+        PROVINCE_STRENGTH_GRANTS.pop(printed_id, None)
 
 
 @pytest.fixture
@@ -71,13 +80,14 @@ def limiting():
     gives."""
     registered: list[str] = []
 
-    def _register(printed_id: str, limit) -> None:
-        stat_limit(printed_id)(limit)
+    def _register(printed_id: str, limit, *, decorator=card_stat_limit) -> None:
+        decorator(printed_id)(limit)
         registered.append(printed_id)
 
     yield _register
     for printed_id in registered:
         STAT_LIMITS.pop(printed_id, None)
+        PROVINCE_STRENGTH_LIMITS.pop(printed_id, None)
 
 
 @pytest.fixture

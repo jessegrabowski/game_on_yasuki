@@ -13,7 +13,7 @@ from yasuki_core.engine.rules.abilities.registry import (
 from yasuki_core.engine.rules.action_record import action_keywords
 from yasuki_core.engine.rules.board.queries import has_keyword, owned_personalities
 from yasuki_core.engine.rules.duel.procedure import challenge_cost
-from yasuki_core.engine.rules.stats.stat_grants import stat_grant
+from yasuki_core.engine.rules.stats.stat_grants import card_stat_grant
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Stat
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming, ActivateAbility
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
@@ -103,7 +103,7 @@ def _hida_gojiro_tetsubo_master_experienced_has_a_tetsubo(game: GameState, gojir
     return any(has_keyword(game, card, keywords.TETSUBO) for card in attachments_of(game, gojiro))
 
 
-@stat_grant("hida_gojiro_tetsubo_master_experienced", ruleset=ruleset.SHATTERED_EMPIRE.name)
+@card_stat_grant("hida_gojiro_tetsubo_master_experienced", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _hida_gojiro_tetsubo_master_experienced_stat_grant(
     game: GameState, gojiro: L5RCard, card: L5RCard, stat: Stat
 ) -> tuple[int, ...]:
