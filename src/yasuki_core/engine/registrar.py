@@ -1,4 +1,4 @@
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Mapping
 from typing import Any, NamedTuple, Protocol, overload
 
 # Every per-card registry built here, in creation order. What validation reads instead of a
@@ -132,6 +132,7 @@ class HandlerRegistry[T]:
         self.label = label
         self.complaint = complaint
         self._handlers: dict[str, tuple[_Held[T], ...]] = {}
+        self._read_under: dict[str, dict[str, T]] = {}
         CARD_REGISTRIES.append(self)
 
     def _record(self, printed_id: str, handler: T, ruleset: RulesetNames) -> None:
@@ -139,6 +140,7 @@ class HandlerRegistry[T]:
         if any(read_together(ruleset, each.ruleset) for each in held):
             raise ValueError(f"{printed_id} {self.complaint}")
         self._handlers[printed_id] = (*held, _Held(handler, ruleset))
+        self._read_under.clear()
 
     def make_decorator(self) -> DecorateHandler[T]:
         """The decorator that records a card's handler here, to bind to a bare-noun name.
@@ -174,6 +176,7 @@ class HandlerRegistry[T]:
         """Forget ``printed_id`` under every ruleset and return the handler it registered first, or
         ``default`` when it has none."""
         held = self._handlers.pop(printed_id, None)
+        self._read_under.clear()
         return default if held is None else held[0].handler
 
     # Most lookups miss, since few cards register in any one registry, and the engine makes them
@@ -207,6 +210,21 @@ class HandlerRegistry[T]:
         return held is not None and any(
             reads(each.ruleset, ruleset_name=ruleset_name) for each in held
         )
+
+    def read_under(self, ruleset_name: str) -> Mapping[str, T]:
+        """Every handler read under the ruleset called ``ruleset_name``, by printed id: what
+        :meth:`get` answers one id at a time, for a caller asking it of every card on the board.
+        Built once for a ruleset and again after a registration changes."""
+        handlers = self._read_under.get(ruleset_name)
+        if handlers is None:
+            handlers = {
+                printed_id: each.handler
+                for printed_id, held in self._handlers.items()
+                for each in held
+                if reads(each.ruleset, ruleset_name=ruleset_name)
+            }
+            self._read_under[ruleset_name] = handlers
+        return handlers
 
     def registrations(self) -> Iterator[tuple[str, RulesetNames]]:
         """Each printed id with the ruleset names one of its registrations carries."""

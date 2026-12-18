@@ -19,9 +19,9 @@ def _defending(game: GameState, card: L5RCard) -> bool:
 def _in_the_army_of(game: GameState, card: L5RCard, seat: PlayerId) -> bool:
     """Whether ``card`` is a Personality ``seat`` controls at the battlefield now being fought."""
     attack = game.attack
-    if attack is None or attack.current is None or controller_of(game.table, card) is not seat:
+    if attack is None or attack.current is None or not isinstance(card.printed, PersonalityPrint):
         return False
-    if not isinstance(card.printed, PersonalityPrint):
+    if controller_of(game.table, card) is not seat:
         return False
     return location_of(game.table, card).battlefield == attack.current
 

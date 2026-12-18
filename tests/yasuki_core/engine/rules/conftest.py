@@ -19,6 +19,7 @@ from yasuki_core.engine.rules.duel.procedure import (
     challenge_restriction,
 )
 from yasuki_core.engine.rules.stats.stat_grants import STAT_GRANTS, stat_grant
+from yasuki_core.engine.rules.stats.stat_limits import STAT_LIMITS, stat_limit
 from yasuki_core.engine.rules.vocabulary.segments import Boundary
 
 
@@ -62,6 +63,21 @@ def granting():
     yield _register
     for printed_id in registered:
         STAT_GRANTS.pop(printed_id, None)
+
+
+@pytest.fixture
+def limiting():
+    """Register stat limits for one test and clear them afterwards, for the reason ``reacting``
+    gives."""
+    registered: list[str] = []
+
+    def _register(printed_id: str, limit) -> None:
+        stat_limit(printed_id)(limit)
+        registered.append(printed_id)
+
+    yield _register
+    for printed_id in registered:
+        STAT_LIMITS.pop(printed_id, None)
 
 
 @pytest.fixture

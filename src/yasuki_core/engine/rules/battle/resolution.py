@@ -14,7 +14,7 @@ from yasuki_core.engine.rules.vocabulary.decisions import (
     assignment_token,
 )
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
-from yasuki_core.engine.rules.stats.province_strength import effective_province_strength
+from yasuki_core.engine.rules.stats.card_values import effective_province_strength
 from yasuki_core.engine.rules.effects import (
     Bow,
     Destroy,

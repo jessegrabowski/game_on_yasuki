@@ -74,7 +74,6 @@ from yasuki_core.engine.rules.effects import (
     GrantSeatAbility,
     GrantConditionalModifier,
     GrantLobbyBonus,
-    GrantProvinceStrength,
     GrantModifier,
     Invest,
     PayFavorCost,
@@ -260,10 +259,14 @@ EFFECTS = [
         "court gives P1 a +5 Lobby Bonus (WHILE_SOURCE_IN_PLAY)",
     ),
     (
-        GrantProvinceStrength(
-            "walls", ZoneKey(PlayerId.P2, ZoneRole.PROVINCE, 0), 3, Duration.UNTIL_END_OF_TURN
+        GrantModifier(
+            "walls",
+            ZoneKey(PlayerId.P2, ZoneRole.PROVINCE, 0),
+            Stat.PROVINCE_STRENGTH,
+            3,
+            Duration.UNTIL_END_OF_TURN,
         ),
-        "walls gives P2:province:0 +3 province strength (UNTIL_END_OF_TURN)",
+        "walls grants P2:province:0 +3 PROVINCE_STRENGTH (UNTIL_END_OF_TURN)",
     ),
     (
         RangedAttack(3, "ashigaru", PlayerId.P1),

@@ -147,3 +147,23 @@ def test_reading_a_handler_under_a_ruleset_it_does_not_name_raises():
             registry.read("probe_card", ruleset_name="shattered_empire")
     finally:
         _forget(registry)
+
+
+def test_the_handlers_read_under_a_ruleset_follow_each_registration_and_removal():
+    registry: HandlerRegistry[object] = HandlerRegistry("probe", "already probed")
+    register = registry.make_register()
+    one, every = object(), object()
+
+    try:
+        register("one_probe", one, ruleset="onyx")
+        assert registry.read_under("onyx") == {"one_probe": one}
+        assert registry.read_under("shattered_empire") == {}
+
+        register("every_probe", every)
+        assert registry.read_under("onyx") == {"one_probe": one, "every_probe": every}
+        assert registry.read_under("shattered_empire") == {"every_probe": every}
+
+        registry.pop("one_probe")
+        assert registry.read_under("onyx") == {"every_probe": every}
+    finally:
+        _forget(registry)

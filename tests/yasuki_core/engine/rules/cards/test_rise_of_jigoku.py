@@ -33,9 +33,12 @@ from yasuki_core.engine.rules.rulebook.equip import may_attach
 from yasuki_core.engine.rules.rulebook.kharmic import KHARMIC_DRAW
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT, recruitable
 from yasuki_core.engine.rules.state import GameState
-from yasuki_core.engine.rules.stats.card_values import effective_chi, effective_force
+from yasuki_core.engine.rules.stats.card_values import (
+    effective_chi,
+    effective_force,
+    effective_province_strength,
+)
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords as keywords_of
-from yasuki_core.engine.rules.stats.province_strength import effective_province_strength
 from yasuki_core.engine.rules.triggers import resolve_effects
 from yasuki_core.engine.rules.turn.structure import (
     ActionRound,

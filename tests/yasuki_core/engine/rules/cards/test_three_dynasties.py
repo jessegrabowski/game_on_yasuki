@@ -15,7 +15,7 @@ from yasuki_core.engine.rules.effects import (
     PlaceOnDeck,
 )
 from yasuki_core.engine.rules.gold.producers import reachable_gold
-from yasuki_core.engine.rules.stats.province_strength import effective_province_strength
+from yasuki_core.engine.rules.stats.card_values import effective_province_strength
 from yasuki_core.engine.rules.triggers import pay_costs, resolve_effects
 from yasuki_core.engine.rules.vocabulary.actions import (
     ActivateAbility,

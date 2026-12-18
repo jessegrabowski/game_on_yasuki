@@ -8,7 +8,8 @@ from yasuki_core.engine.rules.vocabulary.game_events import Bowed, ProducedGold,
 from yasuki_core.engine.rules.vocabulary.modifiers import Stat
 from yasuki_core.engine.registrar import HandlerRegistry
 from yasuki_core.engine.rules.state import GameState
-from yasuki_core.engine.rules.stats.calculation import active_modifiers
+from yasuki_core.engine.rules.stats.calculation import stat_total, within_limits
+from yasuki_core.engine.rules.stats.stat_grants import stat_granters
 from yasuki_core.engine.table import controller_of
 from yasuki_core.game_pieces.cards import L5RCard
 
@@ -33,8 +34,9 @@ def effective_gold_production(
 ) -> int:
     """The gold ``card`` produces right now: its registered handler's result against the live views,
     or its printed ``gold_production`` when no handler is registered, plus every active Gold
-    Production modifier on it (wealth counters, ability grants), floored at zero. A card with no
-    Gold Production stat produces 0 and receives no modifiers (the stat is absent).
+    Production modifier on it (wealth counters, ability grants), floored at zero or at whatever
+    higher minimum a card has given it, and capped at whatever maximum applies. A card with no Gold
+    Production stat produces 0 and receives no modifiers (the stat is absent).
 
     Parameters
     ----------
@@ -58,10 +60,8 @@ def effective_gold_production(
         base = card.gold_production
     else:
         base = handler(card, game, controller_of(game.table, card), targets)
-    total = base + sum(
-        modifier.amount for modifier in active_modifiers(game, card, Stat.GOLD_PRODUCTION)
-    )
-    return max(0, total)
+    total = stat_total(game, card, Stat.GOLD_PRODUCTION, base, stat_granters(game))
+    return within_limits(*total)
 
 
 @dataclass(frozen=True, slots=True)

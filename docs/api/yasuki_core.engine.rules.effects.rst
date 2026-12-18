@@ -60,7 +60,6 @@ yasuki_core.engine.rules.effects
     GrantModifier
     GrantNegation
     GrantPriority
-    GrantProvinceStrength
     GrantSeatAbility
     GrantStatChangeNegation
     InterruptingEffect

@@ -39,7 +39,7 @@ def seat_wind(game: GameState, seat: PlayerId) -> L5RCard | None:
 def seat_stronghold(game: GameState, seat: PlayerId | None) -> L5RCard | None:
     """``seat``'s Stronghold, or None when it has none in play."""
     for card in game.table.battlefield.cards:
-        if controller_of(game.table, card) is seat and isinstance(card.printed, StrongholdPrint):
+        if isinstance(card.printed, StrongholdPrint) and controller_of(game.table, card) is seat:
             return card
     return None
 

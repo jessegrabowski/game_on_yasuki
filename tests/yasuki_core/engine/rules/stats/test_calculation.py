@@ -3,7 +3,12 @@ import pytest
 from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.battle.records import AttackPhase, BattlefieldInfo
-from yasuki_core.engine.rules.stats.calculation import effective_stat, is_modified, unbounded_stat
+from yasuki_core.engine.rules.stats.calculation import (
+    active_modifiers,
+    effective_stat,
+    printed_stat,
+    unbounded_stat,
+)
 from yasuki_core.engine.rules.stats.card_values import (
     effective_chi,
     effective_force,
@@ -11,7 +16,10 @@ from yasuki_core.engine.rules.stats.card_values import (
 )
 from yasuki_core.engine.rules.effects import (
     AdjustCounter,
+    AttachCard,
+    CreateToken,
     Discard,
+    GrantMinimum,
     GrantModifier,
     GrantStatChangeNegation,
 )
@@ -41,6 +49,9 @@ from tests.yasuki_core.engine.builders import (
     holding,
     personality,
     put_in_play,
+    sensei,
+    stronghold,
+    token_template,
     two_seat_game,
 )
 
@@ -170,33 +181,6 @@ def test_a_conditional_grant_adjusts_only_the_stat_it_names():
     _attacked_by(game, samurai)
 
     assert effective_chi(game, samurai) == 3
-
-
-def test_is_modified_answers_for_a_modifier_on_any_stat():
-    plain = _personality("plain")
-    blessed = _personality("blessed", counters={"aura": 1})
-    honored = _personality("honored")
-    kensai = L5RCard.of(
-        PersonalityPrint,
-        id="kensai",
-        printed_id="kensai",
-        name="kensai",
-        side=Side.DYNASTY,
-        owner=PlayerId.P1,
-        force=2,
-        chi=3,
-        keywords=("Kensai",),
-    )
-    game = _game(
-        plain, [Modifier("src", honored.id, Stat.PERSONAL_HONOR, 1, Duration.UNTIL_END_OF_TURN)]
-    )
-    for card in (blessed, honored, kensai):
-        put_in_play(game, card)
-
-    assert not is_modified(game, plain)
-    assert is_modified(game, blessed)
-    assert is_modified(game, honored)
-    assert is_modified(game, kensai)
 
 
 def test_the_minimum_applies_to_the_total_rather_than_to_each_step():
@@ -436,6 +420,17 @@ def _negate(game: GameState, *cards: L5RCard, changes: StatChanges, reaches_new=
     resolve_effects(game, [negation])
 
 
+def test_a_second_negation_that_spares_a_penalty_does_not_restore_it():
+    samurai = _personality(force=5)
+    game = _game(samurai)
+    _negate(game, samurai, changes=StatChanges.PENALTIES, reaches_new=True)
+    _negate(game, samurai, changes=StatChanges.BONUSES, reaches_new=True)
+
+    _give_force(game, samurai, -3)
+
+    assert effective_force(game, samurai) == 5
+
+
 def _give_force(game: GameState, card: L5RCard, amount: int) -> None:
     resolve_effects(
         game, [GrantModifier("src", card.id, Stat.FORCE, amount, Duration.UNTIL_END_OF_TURN)]
@@ -556,3 +551,122 @@ def test_a_negation_lapses_at_the_end_of_the_turn():
     reach_moment(game, END_OF_TURN)
 
     assert not any(isinstance(held, StatChangeNegation) for held in game.ongoing)
+
+
+def _one_force_to_every_bowed_card(game, source, holder, stat):
+    return (1,) if stat is Stat.FORCE and holder.bowed else ()
+
+
+def test_the_summed_read_and_the_named_changes_agree_on_every_source(granting):
+    granting("grant_probe", _one_force_to_every_bowed_card)
+    game = two_seat_game()
+    seat_stronghold = put_in_play(game, stronghold(gold_production=4, province_strength=6))
+    put_in_play(game, sensei(gold_production=1))
+    put_in_play(game, holding("shrine", printed_id="grant_probe"))
+    samurai = put_in_play(game, personality("samurai", force=2, chi=3, keywords=("Kensai",)))
+    samurai.bow()
+    samurai.adjust_counter(PLUS_1F.key, 1)
+    blade = attached(game, attachment("blade", force_modifier=2), samurai.id)
+    blade.adjust_counter(PLUS_1F.key, 1)
+    spearmen = attachment("spearmen", attachment_type=AttachmentType.FOLLOWER, force=2, chi=1)
+    attached(game, spearmen, samurai.id)
+    _attacked_by(game, samurai)
+    game.ongoing += [
+        Modifier(seat_stronghold.id, samurai.id, Stat.FORCE, 3, Duration.WHILE_SOURCE_IN_PLAY),
+        Modifier("gone", samurai.id, Stat.FORCE, 5, Duration.WHILE_SOURCE_IN_PLAY),
+        Modifier("src", samurai.id, Stat.CHI, -1, Duration.UNTIL_END_OF_TURN),
+        ConditionalModifier("src", Condition.ATTACKING, Stat.CHI, 2, Duration.UNTIL_END_OF_TURN),
+    ]
+
+    for card in game.table.battlefield.cards:
+        for stat in Stat:
+            printed = printed_stat(card, stat)
+            if printed is not None:
+                named = sum(modifier.amount for modifier in active_modifiers(game, card, stat))
+                assert unbounded_stat(game, card, stat) == printed + named, (card.id, stat)
+    # His 2, a counter's 1, the blade's 3, the text's 1 and the record whose source is in play, 3.
+    assert unbounded_stat(game, samurai, Stat.FORCE) == 10
+
+
+def test_the_modifier_an_item_prints_may_read_negative_and_a_followers_own_force_may_not():
+    # CR, Minimums and Maximums: "Only Honor Requirement, Family Honor, and modifiers with a + or -
+    # sign can have negative values."
+    game = two_seat_game()
+    bearer = put_in_play(game, personality("bearer", force=3, chi=3))
+    curse = attached(game, attachment("curse", force_modifier=1, chi_modifier=-2), bearer.id)
+    spearmen = attachment("spearmen", attachment_type=AttachmentType.FOLLOWER, force=1, chi=1)
+    attached(game, spearmen, bearer.id)
+    for card in (curse, spearmen):
+        _give_force(game, card, -3)
+
+    assert effective_chi(game, curse) == -2
+    assert effective_force(game, curse) == -2
+    assert effective_force(game, spearmen) == 0
+    assert (effective_force(game, bearer), effective_chi(game, bearer)) == (1, 1)
+
+
+def test_a_minimum_floors_the_modifier_an_item_prints():
+    game = two_seat_game()
+    bearer = put_in_play(game, personality("bearer", force=3))
+    curse = attached(game, attachment("curse", force_modifier=-2), bearer.id)
+
+    resolve_effects(
+        game, [GrantMinimum("src", curse.id, Stat.FORCE, 0, Duration.UNTIL_END_OF_TURN)]
+    )
+
+    assert effective_force(game, curse) == 0
+
+
+def test_cards_transferred_to_a_created_personality_change_his_stats_and_leave_the_old_ones():
+    # Shireikan: "Create a 1F/1C/1PH Bushi Personality ... Transfer all cards from this Personality
+    # to the Bushi."
+    game = two_seat_game()
+    token_template(game, "bushi", name="Bushi", card_type="Personality", force=1, chi=1)
+    commander = put_in_play(game, personality("commander", force=3, chi=3))
+    blade = attached(game, attachment("blade", force_modifier=2, chi_modifier=1), commander.id)
+    blade.adjust_counter(PLUS_1F.key, 1)
+    spearmen = attachment("spearmen", attachment_type=AttachmentType.FOLLOWER, force=2, chi=1)
+    attached(game, spearmen, commander.id)
+    resolve_effects(game, [CreateToken("bushi", PlayerId.P1, "shireikan")])
+    bushi = game.table.battlefield.cards[-1]
+
+    resolve_effects(game, [AttachCard(blade.id, bushi.id), AttachCard(spearmen.id, bushi.id)])
+
+    assert (effective_force(game, bushi), effective_chi(game, bushi)) == (4, 2)
+    assert (effective_force(game, commander), effective_chi(game, commander)) == (3, 3)
+    assert effective_force(game, spearmen) == 2
+
+
+def test_a_force_bonus_to_every_card_of_a_kind_reaches_followers_and_items_as_their_own():
+    # Kamoko's Avatar: "Give your other Cavalry cards there +1F." A card is not only a Personality.
+    game = two_seat_game()
+    rider = put_in_play(game, personality("rider", force=3))
+    lance = attached(game, attachment("lance", force_modifier=2), rider.id)
+    outriders = attachment("outriders", attachment_type=AttachmentType.FOLLOWER, force=2, chi=1)
+    attached(game, outriders, rider.id)
+
+    for card in (lance, outriders):
+        _give_force(game, card, 1)
+
+    assert effective_force(game, outriders) == 3
+    assert effective_force(game, lance) == 3
+    assert effective_force(game, rider) == 6  # his 3 and the lance's 3, the Followers' apart
+
+
+def test_a_card_of_any_type_reads_what_is_attached_to_it():
+    # Barracks: "You may Equip and attach Followers to this Fortification as if it were a
+    # Personality." A Holding prints no stat an attachment lends, so the card leading the second
+    # unit here is a Follower, which does. Both relations are written by hand: no effect attaches to
+    # anything but a Personality yet.
+    game = two_seat_game()
+    barracks = put_in_play(game, holding("barracks", gold_production=2))
+    garrison = put_in_play(
+        game, attachment("garrison", attachment_type=AttachmentType.FOLLOWER, force=2, chi=1)
+    )
+    banner = put_in_play(game, attachment("banner", force_modifier=2))
+    game.table.units[garrison.id] = barracks.id
+    game.table.units[banner.id] = garrison.id
+
+    assert effective_force(game, garrison) == 4
+    assert effective_stat(game, barracks, Stat.GOLD_PRODUCTION) == 2
+    assert effective_force(game, barracks) == 0

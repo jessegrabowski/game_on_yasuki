@@ -40,7 +40,7 @@ Follower hook, there isn't one, and a handler that needs to know asks the field.
 
 There is no Province print, because a Province is not a card. It is a slot on the board, and its
 strength comes from `province_strength` on the Stronghold. A card that strengthens one records a
-`ProvinceModifier` rather than modifying a card.
+`Modifier` naming the slot rather than a card.
 
 Four data types resolve to nothing at all: Proxy, Other, Clock and Territory. Proxy entries are the
 token templates a card creates, reached by id from a `CreateToken` effect rather than played from

@@ -79,7 +79,6 @@ from yasuki_core.engine.rules.effects import (
     GainHonor,
     GrantKeyword,
     GrantModifier,
-    GrantProvinceStrength,
     MeleeAttack,
     MoveToHand,
     PlaceInProvince,
@@ -706,10 +705,16 @@ def _resolve_matsu_hanshiro(
     Ongoing)."""
     battlefield = location_of(game.table, game.table.cards_by_id[source_id]).battlefield
     province = game.attack.battlefields[battlefield].province
+    if province is None:
+        return []
     amount = (
         -HANSHIRO_PROVINCE_STRENGTH if chosen[0] == HANSHIRO_LOWER else HANSHIRO_PROVINCE_STRENGTH
     )
-    return [GrantProvinceStrength(source_id, province, amount, Duration.UNTIL_END_OF_TURN)]
+    return [
+        GrantModifier(
+            source_id, province, Stat.PROVINCE_STRENGTH, amount, Duration.UNTIL_END_OF_TURN
+        )
+    ]
 
 
 def _matsu_hanshiro_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:

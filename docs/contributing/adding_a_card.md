@@ -28,7 +28,7 @@ If you have never written one, read [What a card is](what_a_card_is.md) and
 | "After this card is destroyed, ..." inside an effect, as a Yu says it | effects returning `DelayedEffect(Evaluate(...), NextTime(Destroyed, card_id))` | {card}`Shiba Kintaro, the Remembered (Experienced)` |
 | "After this battle's resolution, if X, ..." | effects returning `DelayedEffect(Evaluate(...), END_OF_BATTLE)` | {card}`Daidoji Tashiko` |
 | "Create a battlefield (not at any Province) ... Fight a battle there" | effects returning `CreateBattle(...)` | {card}`Ambush` |
-| "Give the current Province +N strength" | effects returning `GrantProvinceStrength(source.id, game.attack.current_province, ...)`, which changes nothing at a battlefield with no Province | {card}`Outer Walls` |
+| "Give the current Province +N strength" | effects returning `GrantModifier(source.id, province, Stat.PROVINCE_STRENGTH, ...)` for `game.attack.current_province`, and no grant where the battlefield is at no Province | {card}`Outer Walls` |
 | "Create a Raid Attack" | effects returning `CreateRaidAttack(...)`, with `ExemptFromResolutionBow(..., keyword=...)` for a "whose resolution does not bow your X" rider | {card}`The Shattered Stormfront of the Mantis` |
 | "Raid Battle: ..." | `register_ability(id, Ability(timings=(ActionTiming.BATTLE,), keywords=frozenset({keywords.RAID}), ...))`, which legality offers only during a Raid battle | none yet |
 | Gives a card an ability, as in "she has 'Battle: Ranged 3'" | `@granted_ability(id)` and effects returning `GrantAbility(...)` | {card}`Daidoji Kaede` |
@@ -60,7 +60,8 @@ If you have never written one, read [What a card is](what_a_card_is.md) and
 | "Equip a target Follower" as an effect of the card's own ability | `AttachCard(..., equip=True)`, the Gold Cost checked against what the ability paid | {card}`The Hida Ryokans` |
 | Buys its Invest cheaper, conditionally | `@invest_discount(id)` | {card}`Moto Ikarichi, Bloodseeker` |
 | Changes the strength of an attack | `@attack_strength_against(id)` | {card}`Aseth's Legion` |
-| Changes a Province's strength | `@province_strength_grant(id)` | {card}`Defensive Memorial` |
+| Changes a Province's strength | `@stat_grant(id)`, whose handler is handed the Province for `Stat.PROVINCE_STRENGTH` | {card}`Defensive Memorial` |
+| "... has a minimum Gold Production of 3", "... have a maximum Force of 3", as a trait | `@stat_limit(id)`, whose handler returns `Limits(minimum=..., maximum=...)` | {card}`Mahatsu Sensei` |
 | "X challenges Y to a duel" | effects returning `StartDuel(...)` | {card}`Sanctioned Duel` |
 | "...to a duel of Force", or any duel stat the arc does not default to | effects returning `GrantDuelStat(...)` | {card}`Hida Haikeru` |
 | "As a Focus Effect, ..." | `@focus_effect(id)` | {card}`Discretionary Valor` |
@@ -261,8 +262,8 @@ id:
 Name every function in the block for the card and the job it does, as `_<card id>_<role>`, where the
 role is one of `cost`, `targets`, `effects`, `interrupt`, `uses_per_turn`, an entry point of a
 registry (`gold`, `invest`, `keywords`, `keyword_loss`, `recruit_discount`, `invest_discount`,
-`stat_grant`, `considered_stat`, `attach_restriction`, `challenge_restriction`, `challenge_cost`, `refill_face_up`, `discipline_grant`, `equip_discount`,
-`equips_from_discard`, `attack_strength`, `province_strength`, `lobby_bonus`, `lobby_bar`,
+`stat_grant`, `stat_limit`, `considered_stat`, `attach_restriction`, `challenge_restriction`, `challenge_cost`, `refill_face_up`, `discipline_grant`, `equip_discount`,
+`equips_from_discard`, `attack_strength`, `lobby_bonus`, `lobby_bar`,
 `favor_payer`, `entry_state`, `before_entering_play`), or the event a trigger answers
 (`entered_play`, `destroyed`, `straightened`, `dishonored`, `rehonored`, `turn_boundary`,
 `counter_changed`, `province_destroying`, `province_destroyed`, `battle_ended`, `card_discarded`,

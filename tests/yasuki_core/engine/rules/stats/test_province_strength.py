@@ -1,10 +1,13 @@
 import json
 
+import pytest
+
 from yasuki_core import ruleset
 from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId
-from yasuki_core.engine.rules.effects import GrantProvinceStrength
-from yasuki_core.engine.rules.stats.province_strength import effective_province_strength
+from yasuki_core.engine.rules.effects import GrantMinimum, GrantModifier
+from yasuki_core.engine.rules.stats.calculation import effective_stat
+from yasuki_core.engine.rules.stats.card_values import effective_province_strength
 from yasuki_core.engine.rules.triggers import resolve_effects
 from yasuki_core.engine.session import EngineSession
 from yasuki_core.engine.replay.snapshot import InitialRecord, decode_initial, encode_initial
@@ -159,13 +162,29 @@ def test_destroying_a_province_takes_its_counters_with_it():
     assert game.table.province_counters == {}
 
 
-def test_a_grant_naming_no_province_changes_nothing():
-    # "Give the current Province +3" at a battlefield not associated with any Province: the action
-    # is announceable (CR, Good Faith Rule), and the grant has nothing to rest on.
+def test_a_grant_of_any_stat_but_strength_to_a_province_raises():
     game = _walled_game()
-    before = effective_province_strength(game, FIRST)
 
-    resolve_effects(game, [GrantProvinceStrength("SH", None, 3, Duration.UNTIL_END_OF_TURN)])
-
-    assert effective_province_strength(game, FIRST) == before
+    with pytest.raises(ValueError, match="a Province has no FORCE"):
+        resolve_effects(
+            game, [GrantModifier("SH", FIRST, Stat.FORCE, 3, Duration.UNTIL_END_OF_TURN)]
+        )
+    with pytest.raises(ValueError, match="a Province has no CHI"):
+        resolve_effects(game, [GrantMinimum("SH", FIRST, Stat.CHI, 3, Duration.UNTIL_END_OF_TURN)])
     assert game.ongoing == []
+
+
+def test_a_province_has_no_stat_but_its_strength():
+    game = _walled_game()
+    ops.adjust_province_counter(game.table, FIRST, "wall", 2)
+
+    assert effective_stat(game, FIRST, Stat.FORCE) == 0
+
+
+def test_a_minimum_floors_a_provinces_strength():
+    game = _walled_game(printed_strength=1)
+    resolve_effects(
+        game, [GrantMinimum("SH", FIRST, Stat.PROVINCE_STRENGTH, 4, Duration.UNTIL_END_OF_TURN)]
+    )
+
+    assert effective_province_strength(game, FIRST) == 4

@@ -109,8 +109,8 @@ yasuki_core
     yasuki_core.engine.rules.stats.conditions <yasuki_core.engine.rules.stats.conditions>
     yasuki_core.engine.rules.stats.keyword_grants <yasuki_core.engine.rules.stats.keyword_grants>
     yasuki_core.engine.rules.stats.ongoing_grants <yasuki_core.engine.rules.stats.ongoing_grants>
-    yasuki_core.engine.rules.stats.province_strength <yasuki_core.engine.rules.stats.province_strength>
     yasuki_core.engine.rules.stats.stat_grants <yasuki_core.engine.rules.stats.stat_grants>
+    yasuki_core.engine.rules.stats.stat_limits <yasuki_core.engine.rules.stats.stat_limits>
     yasuki_core.engine.rules.triggers <yasuki_core.engine.rules.triggers>
     yasuki_core.engine.rules.turn.action_sequence <yasuki_core.engine.rules.turn.action_sequence>
     yasuki_core.engine.rules.turn.provinces <yasuki_core.engine.rules.turn.provinces>

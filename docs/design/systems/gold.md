@@ -8,8 +8,10 @@ has to be answered before a seat commits to anything.
 
 {func}`~.effective_gold_production` answers what one card makes right now. It is the printed
 `gold_production`, or a registered handler's result where the card has one, plus every active Gold
-Production modifier, floored at zero. A card with no Gold Production stat produces nothing and
-takes no modifiers.
+Production modifier, summed by {func}`~.stat_total` and then floored and capped as any stat is:
+at zero, or at
+a minimum a card gives it. A card with no Gold Production stat produces nothing and takes no
+modifiers.
 
 `@gold_handler` registers one, and it is the right hook whenever the amount is not fixed.
 {card}`Jade Works` produces a different amount depending on what is being bought.

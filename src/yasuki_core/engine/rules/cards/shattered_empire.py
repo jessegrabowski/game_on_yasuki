@@ -30,7 +30,7 @@ from yasuki_core.engine.rules.board.queries import (
     ring_elements,
     sincerity_seed_targets,
 )
-from yasuki_core.engine.rules.board.seats import has_compassion, opposing_seats
+from yasuki_core.engine.rules.board.seats import has_compassion, opposing_seats, seat_stronghold
 from yasuki_core.engine.rules.duel.procedure import (
     challenge_can_be_made,
     challenge_costs,
@@ -97,7 +97,6 @@ from yasuki_core.engine.rules.state_based_actions import ThresholdShift, registe
 from yasuki_core.engine.rules.stats.calculation import effective_stat
 from yasuki_core.engine.rules.stats.checked import considered_stat
 from yasuki_core.engine.rules.stats.conditions import condition_holds
-from yasuki_core.engine.rules.stats.province_strength import province_strength_grant
 from yasuki_core.engine.rules.turn.structure import BEGINNING_OF_COMBAT
 from yasuki_core.engine.rules.units.composition import followers_of, in_a_unit, unit_force
 from yasuki_core.engine.rules.units.membership import shares_unit, unit_of
@@ -231,7 +230,6 @@ from yasuki_core.engine.rules.effects import (
     GrantDuelStat,
     GrantModifier,
     GrantNegation,
-    GrantProvinceStrength,
     GrantSeatAbility,
     LookAtTop,
     MeleeAttack,
@@ -258,6 +256,7 @@ from yasuki_core.engine.rules.stats.card_values import (
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords, keyword_grant
 from yasuki_core.engine.rules.stats.calculation import unbounded_stat
 from yasuki_core.engine.rules.stats.stat_grants import stat_grant
+from yasuki_core.engine.rules.stats.stat_limits import NO_LIMITS, Limits, stat_limit
 from yasuki_core.engine.rules.action_record import action_round
 from yasuki_core.engine.rules.interrupts import held_action_timings, INTERRUPT_TAG, answered_by
 from yasuki_core.engine.rules.legality import permitted_timings_in
@@ -1098,8 +1097,12 @@ def _resolve_collapsing_bridge(
     of Effects), and the Holding is destroyed after it."""
     province = ZoneKey.from_token(chosen[0])
     return [
-        GrantProvinceStrength(
-            source_id, province, COLLAPSING_BRIDGE_STRENGTH, Duration.UNTIL_END_OF_TURN
+        GrantModifier(
+            source_id,
+            province,
+            Stat.PROVINCE_STRENGTH,
+            COLLAPSING_BRIDGE_STRENGTH,
+            Duration.UNTIL_END_OF_TURN,
         ),
         Destroy(source_id, seat),
     ]
@@ -1630,11 +1633,17 @@ register_ability(
 # --- Defensive Memorial ---
 
 
-@province_strength_grant("defensive_memorial", ruleset=ruleset.SHATTERED_EMPIRE.name)
-def _defensive_memorial_province_strength(game: GameState, card: L5RCard, province: ZoneKey) -> int:
+@stat_grant("defensive_memorial", ruleset=ruleset.SHATTERED_EMPIRE.name)
+def _defensive_memorial_stat_grant(
+    game: GameState, source: L5RCard, holder: L5RCard | ZoneKey, stat: Stat
+) -> tuple[int, ...]:
     """ "This Province has +2 strength." Its other two lines need no handler: a Holding enters play
     bowed by the rulebook, and ":bow:: Produce 2 Gold" is the Gold Production it prints."""
-    return 2
+    if stat is not Stat.PROVINCE_STRENGTH:
+        return ()
+    if game.table.province_attachments.get(source.id) != holder:
+        return ()
+    return (2,)
 
 
 # --- Developed Quarry ---
@@ -3170,6 +3179,112 @@ def _lonely_battlefield_stat_grant(
 
 
 register_terrain("lonely_battlefield", ruleset=ruleset.SHATTERED_EMPIRE.name)
+
+
+# --- Mahatsu Sensei ---
+
+MAHATSU_SENSEI_GOLD_PRODUCTION = 3
+
+
+@stat_limit("mahatsu_sensei", ruleset=ruleset.SHATTERED_EMPIRE.name)
+def _mahatsu_sensei_stat_limit(
+    game: GameState, source: L5RCard, holder: L5RCard | ZoneKey, stat: Stat
+) -> Limits:
+    """ "Your Stronghold has a minimum Gold Production of 3." """
+    if stat is not Stat.GOLD_PRODUCTION or not isinstance(holder, L5RCard):
+        return NO_LIMITS
+    if not isinstance(holder.printed, StrongholdPrint):
+        return NO_LIMITS
+    if holder is not seat_stronghold(game, source.owner):
+        return NO_LIMITS
+    return Limits(minimum=MAHATSU_SENSEI_GOLD_PRODUCTION)
+
+
+def _mahatsu_sensei_cost(game: GameState, source: L5RCard) -> list[Effect]:
+    """ ":bow:: Bow your Stronghold to ..." Both bow, and a seat with no Stronghold standing
+    cannot pay."""
+    stronghold = seat_stronghold(game, source.owner)
+    if stronghold is None:
+        return [Unpayable("no Stronghold to bow")]
+    return [*bow_cost(game, source), Bow(stronghold.id)]
+
+
+def _mahatsu_sensei_rings_in(
+    game: GameState, source_id: str, pile: list[L5RCard]
+) -> tuple[str, ...]:
+    """The non-attachment, non-Shadowlands Rings in ``pile``, as the Sensei's action counts
+    them."""
+    asking = Asking.action(game.table.cards_by_id[source_id])
+    return tuple(
+        card.id
+        for card in pile
+        if counts_as(game, card, RingPrint, asking)
+        and not isinstance(card.printed, AttachmentPrint)
+        and keywords.SHADOWLANDS not in effective_keywords(game, card)
+    )
+
+
+def _mahatsu_sensei_search_fate_deck(
+    game: GameState, source_id: str, seat: PlayerId
+) -> list[Effect]:
+    """The second area searched. The deck is shuffled whatever the search found (CR, Search)."""
+    deck = DeckKey(seat, Side.FATE)
+    rings = _mahatsu_sensei_rings_in(game, source_id, game.table.decks[deck].cards)
+    search = [Choose(seat, rings, 0, 1, "mahatsu_sensei_ring", source_id)] if rings else []
+    return [*search, ShuffleDeck(deck)]
+
+
+@choice_resolver("mahatsu_sensei_ring", prompt="Search your Fate deck for a Ring")
+def _resolve_mahatsu_sensei_ring(
+    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+) -> list[Effect]:
+    if not chosen:
+        return []
+    return [Show(chosen[0]), MoveToHand(chosen[0], seat)]
+
+
+@choice_resolver("mahatsu_sensei_discard_ring", prompt="Search your discard pile for a Ring")
+def _resolve_mahatsu_sensei_discard_ring(
+    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+) -> list[Effect]:
+    """A Ring found in the discard pile ends the search with the Fate deck unsearched, so it is not
+    shuffled. Finding none there moves on to the deck (CR, Search)."""
+    if not chosen:
+        return _mahatsu_sensei_search_fate_deck(game, source_id, seat)
+    return [Show(chosen[0]), MoveToHand(chosen[0], seat)]
+
+
+@choice_resolver("mahatsu_sensei_search")
+def _resolve_mahatsu_sensei_search(
+    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+) -> list[Effect]:
+    """ "Search your discard pile, then Fate deck, for a non-attachment, non-:shadowlands: Ring,
+    show it, and put it in your hand." The areas are searched in the order printed, and the seat
+    says what it found in the first before moving to the second (CR, Search)."""
+    discard = game.table.zones[ZoneKey(seat, ZoneRole.FATE_DISCARD)].cards
+    rings = _mahatsu_sensei_rings_in(game, source_id, discard)
+    if not rings:
+        return _mahatsu_sensei_search_fate_deck(game, source_id, seat)
+    return [Choose(seat, rings, 0, 1, "mahatsu_sensei_discard_ring", source_id)]
+
+
+def _mahatsu_sensei_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+    """The search, evaluated as it resolves, so it looks through the piles only after the Interrupt
+    step closes."""
+    return [Evaluate("mahatsu_sensei_search", source.id, source.owner)]
+
+
+register_ability(
+    "mahatsu_sensei",
+    Ability(
+        timings=(ActionTiming.OPEN,),
+        cost=_mahatsu_sensei_cost,
+        targets=itself,
+        effects=_mahatsu_sensei_effects,
+        hits_every_target=True,
+        ruleset=ruleset.SHATTERED_EMPIRE.name,
+    ),
+)
 
 
 # --- Matsu Gonshiro, Soul of Matsu Shimei ---
@@ -6046,8 +6161,12 @@ def _resolve_way_of_the_crane_experienced_won(
     return [
         GainHonor(seat, WAY_OF_THE_CRANE_HONOR, source_id=source_id),
         *(
-            GrantProvinceStrength(
-                source_id, province, WAY_OF_THE_CRANE_STRENGTH, Duration.UNTIL_END_OF_TURN
+            GrantModifier(
+                source_id,
+                province,
+                Stat.PROVINCE_STRENGTH,
+                WAY_OF_THE_CRANE_STRENGTH,
+                Duration.UNTIL_END_OF_TURN,
             )
             for province, _ in province_zones(game, seat)
         ),

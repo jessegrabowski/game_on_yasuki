@@ -25,7 +25,7 @@ from yasuki_core.engine.rules.effects import (
     Effect,
     Evaluate,
     GainHonor,
-    GrantProvinceStrength,
+    GrantModifier,
     LookAtTop,
     MoveToHand,
     PayGold,
@@ -47,7 +47,7 @@ from yasuki_core.engine.rules.vocabulary.game_events import (
     TurnBoundary,
 )
 from yasuki_core.engine.rules.vocabulary.segments import Boundary
-from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Negation
+from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Negation, Stat
 from yasuki_core.engine.table import DeckKey, ZoneKey, ZoneRole
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import Side
@@ -171,8 +171,16 @@ OUTER_WALLS_STRENGTH = 3
 def _outer_walls_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
     """Strengthen the Province the battle is being fought at."""
     province = game.attack.current_province
+    if province is None:
+        return []
     return [
-        GrantProvinceStrength(source.id, province, OUTER_WALLS_STRENGTH, Duration.UNTIL_END_OF_TURN)
+        GrantModifier(
+            source.id,
+            province,
+            Stat.PROVINCE_STRENGTH,
+            OUTER_WALLS_STRENGTH,
+            Duration.UNTIL_END_OF_TURN,
+        )
     ]
 
 

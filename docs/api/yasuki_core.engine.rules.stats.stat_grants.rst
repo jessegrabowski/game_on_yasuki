@@ -3,6 +3,12 @@ yasuki_core.engine.rules.stats.stat_grants
 
 .. currentmodule:: yasuki_core.engine.rules.stats.stat_grants
 
+.. rubric:: Classes
+
+.. autosummary::
+
+    Granter
+
 .. rubric:: Functions
 
 .. autosummary::

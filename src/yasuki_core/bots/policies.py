@@ -376,9 +376,8 @@ def _province_strength_floor(view: GameView, seat: PlayerId) -> int:
     """The least Strength any of ``seat``'s Provinces can have: what its Stronghold gives them.
 
     Counters on a Province slot and the Fortifications attached to it add to this, and neither can
-    be evaluated from a view.
-    :data:`~yasuki_core.engine.rules.stats.province_strength.PROVINCE_STRENGTH_GRANTS` takes the
-    live game.
+    be evaluated from a view. :data:`~yasuki_core.engine.rules.stats.stat_grants.STAT_GRANTS` takes
+    the live game.
     """
     return max(
         (
