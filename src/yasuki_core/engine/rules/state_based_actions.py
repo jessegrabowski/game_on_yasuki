@@ -68,8 +68,8 @@ def chi_death(game: GameState) -> list[Effect]:
         card
         for card in game.table.battlefield.cards
         if isinstance(card.printed, PersonalityPrint)
-        and effective_chi(game, card, granters=granters) == 0
         and not _exempt_from_chi_death(card)
+        and effective_chi(game, card, granters=granters) == 0
     )
     destroys = (Destroy(card.id, Rulebook.CHI_DEATH) for card in dying)
     return [destroy for destroy in destroys if not continuously_negated(game, destroy)]

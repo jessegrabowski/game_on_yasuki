@@ -87,9 +87,9 @@ def _the_impregnable_fortress_of_the_crab_stat_grant(
     attack = game.attack
     if stat is not Stat.FORCE or card.owner is not source.owner or attack is None:
         return ()
-    if ruleset.CRAB not in card_alignments(game, card):
-        return ()
     if location_of(game.table, card).battlefield != attack.current:
+        return ()
+    if ruleset.CRAB not in card_alignments(game, card):
         return ()
     return (1 if opposing_units_in_battle(game, source.owner) else 0,)
 
