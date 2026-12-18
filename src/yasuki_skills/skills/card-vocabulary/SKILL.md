@@ -3,15 +3,15 @@ name: card-vocabulary
 description: >
   Use this for what a card is able to say: the effects a handler returns, the events it can react
   to, the decisions it can ask for, how costs are paid, and how a card's stats and gold are
-  computed. Fires on "add an effect", "what effect do I return", "the vocabulary cannot express
-  this", "add a new game event", "how do costs work", "why is this card's Force wrong", "add a
-  keyword", "why did my Focus Effect not resolve", "the duel does not end", and on any engine change
-  under rules/vocabulary, rules/abilities, rules/stats, rules/gold, rules/units, rules/battle or
-  rules/duel. Read it before inventing a way to say something, because the vocabulary is a closed
-  set of dataclasses that the effect applier and the projection layer both have to understand, and a
-  handler that mutates the board instead of returning an effect breaks undo. This skill covers what
-  a handler may return; writing the handler for a printed card is implementing-a-card, and the turn
-  machine that calls it is turns-and-actions.
+  computed. Fires on "add an effect", "change how an effect resolves", "make an effect ask a
+  question", "the vocabulary cannot express this", "add a new game event", "how do costs work",
+  "why is this card's Force wrong", "add a keyword", and on any engine change to rules/effects.py,
+  rules/triggers.py (the cascade) or rules/interrupts.py (the Interrupt step), or under
+  rules/vocabulary, rules/abilities, rules/stats, rules/gold, rules/units, rules/battle or
+  rules/duel. Read it before adding a term or changing one, because the vocabulary is a closed set
+  of dataclasses that the effect applier and the projection layer both have to understand, and a
+  handler that mutates the board instead of returning an effect breaks undo. Writing a printed
+  card's handler is implementing-a-card, and the turn machine is turns-and-actions.
 ---
 
 # The card vocabulary
@@ -24,6 +24,8 @@ description: >
 - `src/yasuki_core/engine/rules/effects.py`: the effect dataclasses and what applying one does
 - `src/yasuki_core/engine/rules/triggers.py`: the cascade: an effect commits, the handlers its
   events fire resolve completely, and only then does the next effect apply
+- `src/yasuki_core/engine/rules/interrupts.py`: the Interrupt step: what an action is forecast to
+  do, and the Interrupts bound to those effects
 - `src/yasuki_core/engine/rules/abilities/`: `model.py`, `registry.py`, `activation.py`,
   `costs.py`, `invest.py`, `strategy.py`, `idioms.py`
 - `src/yasuki_core/engine/rules/stats/` and `rules/gold/`: effective values and the gold economy
@@ -63,6 +65,12 @@ the cards that have it. A granted trigger fires as the reached card's own. An ef
 `given_by_effect` as its `reaches`. A card letting a Yu resolve though its controller's own action
 destroyed the card registers a `YuWidening` with `register_yu_widening`, chosen when its text says
 "you may choose".
+An effect that cannot finish without an answer is an `InterruptingEffect`, and the walk pauses on
+it. An Interrupt binds to an effect the action was forecast to do and is spent as that effect comes
+up, before any question it asks, so an effect is open to the Interrupt step only while it has
+nothing left to ask. Read `docs/design/systems/triggers-and-the-cascade.md`,
+`decisions-and-resumption.md` and the Interrupt section of `abilities-and-costs.md` before making an
+effect pause or changing what is interruptible or negatable.
 `docs/design/systems/effects.md` has the rules and the CR lines behind them.
 
 Stats are computed rather than stored: a card's printed value is the starting point, and grants and
