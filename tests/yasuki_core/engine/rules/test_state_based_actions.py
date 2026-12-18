@@ -308,6 +308,21 @@ def test_chi_death_clears_the_whole_unit_off_the_board():
     assert game.table.units == {}
 
 
+def test_blacksteel_blades_minus_two_chi_kills_a_two_chi_personality_and_spares_a_three():
+    # Blacksteel Blade, an Item printing +2F/-2C and no text.
+    doomed = _personality("doomed", chi=2)
+    sturdy = _personality("sturdy", chi=3)
+    game = _in_play(doomed, sturdy)
+
+    for bearer in ("doomed", "sturdy"):
+        blade = attachment(f"blade-{bearer}", force_modifier=2, chi_modifier=-2)
+        attached(game, blade, bearer)
+    triggers.enforce_state_based_actions(game)
+
+    assert _battlefield(game) == {"sturdy", "blade-sturdy"}
+    assert game.table.units == {"blade-sturdy": "sturdy"}
+
+
 def test_one_death_causing_another_resolves_and_terminates():
     """The check is a fixpoint: the effects it demands re-enter the same walk, so a death that
     drives another Personality to zero Chi kills them in the same settle."""
