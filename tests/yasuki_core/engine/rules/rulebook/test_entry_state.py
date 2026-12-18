@@ -3,6 +3,7 @@ import pytest
 from yasuki_core.engine.rules.rulebook.entry_state import (
     ENTRY_STATES,
     EntryState,
+    enter_in_entry_state,
     entry_state,
     entry_state_of,
 )
@@ -39,3 +40,14 @@ def test_a_cards_entry_state_overrides_only_the_fields_it_sets():
         ENTRY_STATES.pop("guard_probe")
 
     assert state == EntryState(bowed=False, dishonorable=True)
+
+
+def test_a_face_down_card_entering_play_is_turned_face_up_in_its_entry_state():
+    game = two_seat_game()
+    farm = holding("farm")
+    farm.turn_face_down()
+
+    enter_in_entry_state(game, farm)
+
+    assert farm.face_up
+    assert farm.bowed

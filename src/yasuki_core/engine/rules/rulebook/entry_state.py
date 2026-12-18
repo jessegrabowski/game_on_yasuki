@@ -50,3 +50,17 @@ def entry_state_of(game: GameState, card: L5RCard) -> EntryState:
     default = EntryState(bowed=isinstance(card.printed, HoldingPrint))
     handler = ENTRY_STATES.get(card.printed_id, ruleset_name=game.ruleset.name)
     return default if handler is None else handler(game, card).over(default)
+
+
+def enter_in_entry_state(game: GameState, card: L5RCard) -> None:
+    """Put ``card``, just arrived in play, face up and in the state :func:`entry_state_of` gives it.
+    Direct writes, since arriving in a state is not bowing or being dishonored (CR, Bowed and
+    Unbowed) and nothing is announced."""
+    card.turn_face_up()
+    state = entry_state_of(game, card)
+    if state.bowed:
+        card.bow()
+    if state.dishonorable is True:
+        card.dishonor()
+    elif state.dishonorable is False:
+        card.rehonor()

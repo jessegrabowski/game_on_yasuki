@@ -2,15 +2,13 @@ from dataclasses import dataclass
 
 from collections.abc import Callable
 
-from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules import triggers
 from yasuki_core.engine.rules.abilities.invest import equip_invest_amount
-from yasuki_core.engine.rules.effects import Invest
+from yasuki_core.engine.rules.effects import AttachCard, Invest
 from yasuki_core.engine.rules.units.membership import attachments_of
 from yasuki_core.engine.rules.board.queries import owned_personalities
 from yasuki_core.engine.rules.vocabulary.decisions import ChooseEquipTarget, DecisionResponse
-from yasuki_core.engine.rules.vocabulary.game_events import EnteredPlay
 from yasuki_core.engine.rules.gold.cost import effective_gold_cost
 from yasuki_core.engine.rules.gold.discounts import discounted_gold, equip_purchase
 from yasuki_core.engine.rules.gold.payment import RequestPayment
@@ -18,7 +16,7 @@ from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
 from yasuki_core.engine.registrar import HandlerRegistry
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.stats.card_values import effective_weapon_limit
-from yasuki_core.engine.table import BATTLEFIELD, UNPLACED_BOARD_POS, ZoneKey, ZoneRole
+from yasuki_core.engine.table import ZoneKey, ZoneRole
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.prints import CardPrint
@@ -281,17 +279,20 @@ def apply_equip_target(
 
 
 def resolve_equip(game: GameState, card_id: str, target_id: str) -> None:
-    """Bring the paid-for attachment out of its hand or discard pile and onto its Personality."""
-    card = game.table.cards_by_id[card_id]
-    hand = game.table.zones[ZoneKey(card.owner, ZoneRole.HAND)]
-    from_hand = any(held is card for held in hand.cards)
+    """Bring the paid-for attachment out of its hand or discard pile and onto its Personality.
+
+    Raises
+    ------
+    RuntimeError
+        If the card does not arrive, which the Equip's legality rules out before it is paid for.
+    """
     game.announced_cards -= {card_id}
-    ops.move_card(game.table, card, BATTLEFIELD, position=UNPLACED_BOARD_POS)
-    ops.attach_to_personality(game.table, card, game.table.cards_by_id[target_id])
-    # Queued beneath the settling, which may stop to ask a question: the board is legal before
-    # anything is told the card arrived, for the reason _put_into_play gives.
-    entered = EnteredPlay(card_id, from_hand=from_hand, equipped=True)
-    game.stack.append(triggers.AnnounceEvent(entered))
+    arrival = AttachCard(card_id, target_id, equip=True).perform(game)
+    if not arrival:
+        raise RuntimeError(f"{card_id} was Equipped to {target_id} and did not enter play")
+    # Queued beneath the settling, which may stop to ask a question, so the board is legal before
+    # anything is told the card arrived.
+    game.stack.extend(triggers.AnnounceEvent(entered) for entered in arrival)
     triggers.enforce_state_based_actions(game)
 
 

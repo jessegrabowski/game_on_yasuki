@@ -13,6 +13,7 @@ yasuki_core.engine.rules.rulebook.entry_state
 
 .. autosummary::
 
+    enter_in_entry_state
     entry_state_of
 
 .. automodule:: yasuki_core.engine.rules.rulebook.entry_state

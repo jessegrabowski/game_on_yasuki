@@ -70,7 +70,7 @@ def register_ability_hint(printed_id: str, hint: AbilityHint) -> None:
     _OPTIONAL_COST_ANSWERS.update(hint.optional_cost_answers)
 
 
-def optional_cost_answer(resolver: str) -> Callable[[GameView, ChooseCards], bool] | None:
+def optional_cost_answer(resolver: str | None) -> Callable[[GameView, ChooseCards], bool] | None:
     """The hint answering the optional cost ``resolver`` offers, or None when no card claims it."""
     return _OPTIONAL_COST_ANSWERS.get(resolver)
 
