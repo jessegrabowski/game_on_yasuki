@@ -39,7 +39,7 @@ from yasuki_core.engine.rules.stats.card_values import (
     effective_personal_honor,
 )
 from yasuki_core.engine.rules.stats.checked import checked_stat
-from yasuki_core.engine.rules.stats.province_strength import province_strength_grant
+from yasuki_core.engine.rules.stats.stat_grants import stat_grant
 from yasuki_core.engine.rules.gold.cost import effective_gold_cost, unit_gold_cost
 from yasuki_core.engine.rules.gold.discounts import Purchase, action_discount
 from yasuki_core.engine.rules.gold.production import effective_gold_production, gold_handler
@@ -862,15 +862,17 @@ register_ability(
 # --- Makeshift Fortifications ---
 
 
-@province_strength_grant(
-    "makeshift_fortifications", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name)
-)
-def _makeshift_fortifications_province_strength(
-    game: GameState, card: L5RCard, province: ZoneKey
-) -> int:
+@stat_grant("makeshift_fortifications", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name))
+def _makeshift_fortifications_stat_grant(
+    game: GameState, source: L5RCard, holder: L5RCard | ZoneKey, stat: Stat
+) -> tuple[int, ...]:
     """ "This Province has +3PS." A continuous grant read off the board, so it lasts exactly as long
     as the Fortification stays attached and needs no bookkeeping when it leaves."""
-    return 3
+    if stat is not Stat.PROVINCE_STRENGTH:
+        return ()
+    if game.table.province_attachments.get(source.id) != holder:
+        return ()
+    return (3,)
 
 
 # --- Mishime Sensei ---

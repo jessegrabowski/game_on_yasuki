@@ -21,7 +21,6 @@ yasuki_core.engine.rules.vocabulary.modifiers
     Minimum
     Modifier
     Negation
-    ProvinceModifier
     RecordedChange
     SeatAbilityGrant
     Stat

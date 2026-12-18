@@ -17,7 +17,8 @@ from yasuki_core.engine import ops
 from yasuki_core.engine.rules import triggers
 from yasuki_core.engine.rules.battle import resolution
 from yasuki_core.engine.rules.effects import Discard
-from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Modifier, Stat
+from yasuki_core.engine.rules.stats.stat_limits import NO_LIMITS, Limits
+from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Minimum, Modifier, Stat
 from yasuki_core.engine.rules.duel.procedure import declare_duel
 from yasuki_core.engine.rules.projection import _identifiable_ids, project
 from yasuki_core.engine.rules.turn.action_sequence import submit
@@ -283,6 +284,37 @@ def test_a_modified_cards_effective_stats_reach_the_view():
 
     assert view.stat(farm, Stat.GOLD_PRODUCTION) == 4  # printed 2, +1 per Wealth
     assert farm.gold_production == 2  # the card itself still answers what it was printed at
+
+
+def _gold_production_of_at_least_three(game, source, holder, stat):
+    return Limits(minimum=3) if stat is Stat.GOLD_PRODUCTION else NO_LIMITS
+
+
+def test_a_stat_only_a_limit_moved_reaches_the_view(limiting):
+    limiting("limit_probe", _gold_production_of_at_least_three)
+    game = two_seat_game()
+    farm = put_in_play(game, holding("farm", printed_id="limit_probe", gold_production=1))
+    disgraced = put_in_play(game, personality("disgraced", personal_honor=3))
+    disgraced.dishonor()
+    frail = put_in_play(game, personality("frail", chi=1))
+    game.ongoing.append(Minimum("src", frail.id, Stat.CHI, 4, Duration.UNTIL_END_OF_TURN))
+
+    view = project(game, PlayerId.P1)
+
+    assert view.stat(farm, Stat.GOLD_PRODUCTION) == 3
+    assert view.stat(disgraced, Stat.PERSONAL_HONOR) == 0
+    assert view.stat(frail, Stat.CHI) == 4
+
+
+def test_an_unmodified_item_shows_the_modifier_it_prints_as_its_stat():
+    game = two_seat_game()
+    bearer = put_in_play(game, personality("bearer", force=2))
+    blade = attached(game, attachment("blade", force_modifier=2), bearer.id)
+
+    view = project(game, PlayerId.P1)
+
+    assert blade.id not in view.stats
+    assert view.stat(blade, Stat.FORCE) == 2
 
 
 def _one_force_to_every_bowed_personality(game, source, card, stat):

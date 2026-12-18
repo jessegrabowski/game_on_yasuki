@@ -107,7 +107,6 @@ the order they are written" (CR, Order of Effects).
    GrantKeyword
    GrantMinimum
    GrantLobbyBonus
-   GrantProvinceStrength
    GrantSeatAbility
    GrantModifier
    InterruptingEffect
@@ -271,7 +270,6 @@ set a card can return.
    LobbyModifier
    Minimum
    Modifier
-   ProvinceModifier
    RecordedChange
    SeatAbilityGrant
    StatChangeNegation

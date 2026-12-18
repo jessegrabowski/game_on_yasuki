@@ -32,9 +32,8 @@ from yasuki_core.engine.rules.effects import (
 from yasuki_core.engine.rules.gold.production import effective_gold_production
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT, RECRUIT_WITH_INVEST
 from yasuki_core.engine.rules.state import GameState
-from yasuki_core.engine.rules.stats.card_values import effective_force
+from yasuki_core.engine.rules.stats.card_values import effective_force, effective_province_strength
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
-from yasuki_core.engine.rules.stats.province_strength import effective_province_strength
 from yasuki_core.engine.rules.triggers import choice_resolver, fire, resolve_effects
 from yasuki_core.engine.rules.turn.action_sequence import submit
 from yasuki_core.engine.rules.turn.structure import DUEL_CONSEQUENCES

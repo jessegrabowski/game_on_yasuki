@@ -71,7 +71,6 @@ from yasuki_core.engine.rules.vocabulary.modifiers import (
     Modifier,
     Negation,
     Ongoing,
-    ProvinceModifier,
     SeatAbilityGrant,
     Stat,
     StatChangeNegation,
@@ -1088,29 +1087,43 @@ def _next_record(game: GameState) -> int:
     return game.records_made
 
 
+def _named(target_id: str | ZoneKey) -> str:
+    return target_id.token if isinstance(target_id, ZoneKey) else target_id
+
+
+def _refuse_a_stat_no_province_has(target_id: str | ZoneKey, stat: Stat) -> None:
+    if isinstance(target_id, ZoneKey) and stat is not Stat.PROVINCE_STRENGTH:
+        raise ValueError(f"a Province has no {stat.name}, only its strength")
+
+
 @dataclass(frozen=True, slots=True)
 class GrantModifier(Effect):
     """Record a continuous stat modifier: the ``source`` card grants ``target`` a change of
     ``amount`` to ``stat`` for ``duration``. The single created-effect entry point. A card's
-    counters and attachments grant their bonuses without one (they are derived on read)."""
+    counters and attachments grant their bonuses without one (they are derived on read).
+
+    The target is a card, by its id, or a Province, by its :class:`~.ZoneKey`. A Province has one
+    stat, its strength (CR, Province Strength), so a grant of any other to one raises.
+    """
 
     source_id: str
-    target_id: str
+    target_id: str | ZoneKey
     stat: Stat
     amount: int
     duration: Lifetime
 
     @property
-    def subject_id(self) -> str:
-        return self.target_id
+    def subject_id(self) -> str | None:
+        return self.target_id if isinstance(self.target_id, str) else None
 
     def describe(self) -> str:
         return (
-            f"{self.source_id} grants {self.target_id} {self.amount:+d} "
+            f"{self.source_id} grants {_named(self.target_id)} {self.amount:+d} "
             f"{self.stat.name} ({describe_lifetime(self.duration)})"
         )
 
     def perform(self, game: GameState) -> list[GameEvent]:
+        _refuse_a_stat_no_province_has(self.target_id, self.stat)
         game.ongoing.append(
             Modifier(
                 self.source_id,
@@ -1353,27 +1366,28 @@ class GrantMinimum(Effect):
     """Record a continuous stat minimum: the ``source`` card floors ``target``'s ``stat`` at
     ``value`` for ``duration`` (CR, Minimums and Maximums).
 
-    The minimum counterpart of :class:`~.GrantModifier`. For "to a minimum of N" wording, use
-    :class:`~.GrantModifier` with a capped amount instead.
+    The minimum counterpart of :class:`~.GrantModifier`, with the same targets. For "to a minimum
+    of N" wording, use :class:`~.GrantModifier` with a capped amount instead.
     """
 
     source_id: str
-    target_id: str
+    target_id: str | ZoneKey
     stat: Stat
     value: int
     duration: Lifetime
 
     @property
-    def subject_id(self) -> str:
-        return self.target_id
+    def subject_id(self) -> str | None:
+        return self.target_id if isinstance(self.target_id, str) else None
 
     def describe(self) -> str:
         return (
-            f"{self.source_id} gives {self.target_id} a minimum {self.stat.name} of {self.value} "
-            f"({describe_lifetime(self.duration)})"
+            f"{self.source_id} gives {_named(self.target_id)} a minimum {self.stat.name} of "
+            f"{self.value} ({describe_lifetime(self.duration)})"
         )
 
     def perform(self, game: GameState) -> list[GameEvent]:
+        _refuse_a_stat_no_province_has(self.target_id, self.stat)
         game.ongoing.append(
             Minimum(self.source_id, self.target_id, self.stat, self.value, self.duration)
         )
@@ -1406,39 +1420,6 @@ class GrantDuelStat(Effect):
     def perform(self, game: GameState) -> list[GameEvent]:
         game.ongoing.append(
             DuelStatOverride(self.source_id, self.target_id, self.stat, self.duration)
-        )
-        return []
-
-
-@dataclass(frozen=True, slots=True)
-class GrantProvinceStrength(Effect):
-    """Record a continuous Province Strength modifier: the ``source`` card adjusts ``province`` by
-    ``amount`` for ``duration``.
-
-    The Province counterpart of :class:`~.GrantModifier`, targeting a province slot instead of a
-    Personality. A grant naming no Province changes nothing, the way an effect reaching a card
-    that has left the table does: a card that gives "the current Province" strength is still
-    announceable at a battlefield not associated with any Province (CR, Good Faith Rule, which
-    bars only unpayable costs, unmeetable targeting and a failing leading "If").
-    """
-
-    source_id: str
-    province: ZoneKey | None
-    amount: int
-    duration: Lifetime
-
-    def describe(self) -> str:
-        where = "no province" if self.province is None else self.province.token
-        return (
-            f"{self.source_id} gives {where} {self.amount:+d} province strength "
-            f"({describe_lifetime(self.duration)})"
-        )
-
-    def perform(self, game: GameState) -> list[GameEvent]:
-        if self.province is None:
-            return []
-        game.ongoing.append(
-            ProvinceModifier(self.source_id, self.province, self.amount, self.duration)
         )
         return []
 

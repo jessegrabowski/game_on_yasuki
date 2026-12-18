@@ -47,9 +47,10 @@ from yasuki_core.engine.rules.vocabulary.modifiers import (
     Duration,
     Lifetime,
     LobbyModifier,
+    Minimum,
+    Modifier,
     Negation,
     Ongoing,
-    ProvinceModifier,
     SeatAbilityGrant,
 )
 from yasuki_core.engine.rules.vocabulary.actions import Action
@@ -1136,7 +1137,9 @@ def _forget_ongoing_on_cards_off_the_table(game: GameState) -> None:
 def _names_no_card_off(record: Ongoing, on_table: set[str]) -> bool:
     """Whether ``record`` names no card that is off the table."""
     match record:
-        case ConditionalModifier() | ProvinceModifier() | LobbyModifier() | SeatAbilityGrant():
+        case ConditionalModifier() | LobbyModifier() | SeatAbilityGrant():
+            return True
+        case Modifier(target_id=ZoneKey()) | Minimum(target_id=ZoneKey()):
             return True
         case Negation(subject_id=subject_id):
             return subject_id is None or subject_id in on_table

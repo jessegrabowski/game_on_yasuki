@@ -62,7 +62,6 @@ from yasuki_core.engine.rules.vocabulary.modifiers import (
     AbilityGrant,
     Duration,
     Modifier,
-    ProvinceModifier,
     SeatAbilityGrant,
     Stat,
 )
@@ -930,7 +929,9 @@ def test_gaining_a_province_creates_it_leftmost_under_an_id_no_province_has_held
         register(game.table, holding("refill"))
     ]
     middle = ZoneKey(PlayerId.P1, ZoneRole.PROVINCE, 1)
-    game.ongoing.append(ProvinceModifier("wall", middle, 5, Duration.UNTIL_END_OF_TURN))
+    game.ongoing.append(
+        Modifier("wall", middle, Stat.PROVINCE_STRENGTH, 5, Duration.UNTIL_END_OF_TURN)
+    )
 
     resolve_effects(game, [DestroyProvince(PlayerId.P2, middle), GainProvince(PlayerId.P1)])
 

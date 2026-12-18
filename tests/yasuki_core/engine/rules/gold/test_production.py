@@ -4,6 +4,8 @@ from yasuki_core.engine.rules.gold.production import (
     effective_gold_production,
     gold_handler,
 )
+from yasuki_core.engine.rules.stats.stat_limits import NO_LIMITS, Limits
+from yasuki_core.engine.rules.vocabulary.modifiers import Stat
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import Side
 from yasuki_core.game_pieces.prints import PersonalityPrint, StrongholdPrint
@@ -64,6 +66,29 @@ def test_a_registered_handler_overrides_with_the_game_the_seat_and_targets():
     assert seen_game is game
     assert seat is PlayerId.P1
     assert targets == (me_sh,)
+
+
+def test_a_limit_applies_to_what_a_handler_yields(limiting):
+    limiting(
+        "probe_holding",
+        lambda game, source, holder, stat: (
+            Limits(maximum=4) if stat is Stat.GOLD_PRODUCTION else NO_LIMITS
+        ),
+    )
+    game = two_seat_game()
+    probe = put_in_play(game, holding("P1-h", printed_id="probe_holding", gold_production=2))
+    probe.adjust_counter("wealth", 1)
+
+    @gold_handler("probe_holding")
+    def _probe(card, game_, seat, targets):
+        return 6
+
+    try:
+        result = effective_gold_production(game, probe)
+    finally:
+        GOLD_HANDLERS.pop("probe_holding", None)
+
+    assert result == 4  # the handler's 6 and the Wealth token's 1, capped
 
 
 def _ancestral_estate(seat):

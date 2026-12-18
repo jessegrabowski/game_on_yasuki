@@ -13,9 +13,9 @@ class Stat(Enum):
     derived source can look it up with ``getattr(card, stat.value)``. More stats join as the rules
     engine grows.
 
-    Province Strength has no effective-read function yet, because nothing asks for it until
-    battle exists. Modifiers over it are recorded all the same, by a sensei's grant and by the
-    counters that carry a per-count delta.
+    Province Strength is a stat of a Stronghold and of a Province (CR, Province Strength). A
+    Province is a slot on the board, so whatever names the holder of a stat names a card by its id
+    or a Province by its :class:`~.ZoneKey`.
     """
 
     CHI = "chi"
@@ -62,17 +62,17 @@ def describe_lifetime(lifetime: Lifetime) -> str:
 
 @dataclass(frozen=True, slots=True)
 class Modifier:
-    """A continuous effect that adjusts one card's stat by a fixed amount while active. Every stat
-    change (counter grant, attachment bonus, ability effect) is one of these, summed
-    on demand to compute a card's effective stat.
+    """A continuous effect that adjusts one card's stat, or one Province's strength, by a fixed
+    amount while active. Every stat change (counter grant, attachment bonus, ability effect) is one
+    of these, summed on demand to compute the effective stat.
 
     Attributes
     ----------
     source_id : str
         The card the modifier comes from, used to expire ``WHILE_SOURCE_IN_PLAY`` modifiers when it
         leaves play and to attribute the effect.
-    target_id : str
-        The card whose stat is adjusted.
+    target_id : str or ZoneKey
+        The card whose stat is adjusted, or the Province whose strength is.
     stat : Stat
         Which stat is adjusted.
     amount : int
@@ -86,7 +86,7 @@ class Modifier:
     """
 
     source_id: str
-    target_id: str
+    target_id: str | ZoneKey
     stat: Stat
     amount: int
     duration: Lifetime
@@ -264,8 +264,8 @@ class EnlightenmentExclusion:
 
 @dataclass(frozen=True, slots=True)
 class Minimum:
-    """A continuous effect that floors one card's stat while active: "a target Personality has a
-    minimum Chi of 1" (CR, Minimums and Maximums).
+    """A continuous effect that floors one card's stat, or one Province's strength, while active:
+    "a target Personality has a minimum Chi of 1" (CR, Minimums and Maximums).
 
     A minimum is applied on top of the bonuses and penalties rather than among them: the stat totals
     first, and only then is raised to meet the floor (CR, Calculating Stats). Where several apply to
@@ -277,8 +277,8 @@ class Minimum:
     source_id : str
         The card the minimum comes from, used to expire a ``WHILE_SOURCE_IN_PLAY`` minimum when it
         leaves play and to attribute the effect.
-    target_id : str
-        The card whose stat is floored.
+    target_id : str or ZoneKey
+        The card whose stat is floored, or the Province whose strength is.
     stat : Stat
         Which stat the floor applies to.
     value : int
@@ -288,7 +288,7 @@ class Minimum:
     """
 
     source_id: str
-    target_id: str
+    target_id: str | ZoneKey
     stat: Stat
     value: int
     duration: Lifetime
@@ -320,32 +320,6 @@ class DuelStatOverride:
     target_id: str
     stat: Stat
     duration: Duration
-
-
-@dataclass(frozen=True, slots=True)
-class ProvinceModifier:
-    """A continuous effect that adjusts one Province's strength while active.
-
-    A Province is a slot rather than a card, so it cannot be the target of a :class:`~.Modifier`. A
-    card that strengthens one for the turn records this instead.
-
-    Attributes
-    ----------
-    source_id : str
-        The card the modifier comes from, used to expire a ``WHILE_SOURCE_IN_PLAY`` one when it
-        leaves play and to attribute the effect.
-    province : ZoneKey
-        The Province slot whose strength is adjusted.
-    amount : int
-        The bonus (positive) or penalty (negative) added to the strength.
-    duration : Duration or Moment
-        When the modifier stops applying.
-    """
-
-    source_id: str
-    province: ZoneKey
-    amount: int
-    duration: Lifetime
 
 
 @dataclass(frozen=True, slots=True)
@@ -521,8 +495,9 @@ class TokenChange:
     count: int
 
 
-# What a stat change is told apart by while it lasts. Each names the card it changes. A change that
-# is no bonus or penalty, as an Item's or a Sensei's printed modifier, has none.
+# What a stat change is told apart by while it lasts. Each names the card it changes, and none
+# names a Province, which no negation reaches. A change that is no bonus or penalty, as an Item's or
+# a Sensei's printed modifier, has none.
 ChangeIdentity = RecordedChange | TextChange | AttachedChange | TokenChange
 
 
@@ -627,7 +602,6 @@ Ongoing = (
     | KeywordGrant
     | EnlightenmentExclusion
     | Minimum
-    | ProvinceModifier
     | LobbyModifier
     | CompassionGrant
     | Negation

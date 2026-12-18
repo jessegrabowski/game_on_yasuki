@@ -122,9 +122,9 @@ from yasuki_core.engine.rules.stats.card_values import (
     effective_chi,
     effective_force,
     effective_personal_honor,
+    effective_province_strength,
 )
 from yasuki_core.engine.rules.stats.ongoing_grants import named_duel_stat
-from yasuki_core.engine.rules.stats.province_strength import effective_province_strength
 from yasuki_core.engine.rules.triggers import (
     fire,
     pay_costs,
@@ -10569,3 +10569,103 @@ def test_the_final_sacrifice_game_replays_to_the_same_board():
     session.submit(P1, DecisionResponse(("yojimbo",)))
 
     assert replay(session.log) == session.game
+
+
+# --- Mahatsu Sensei ---
+
+MAHATSU_DECK = ("fd0", "fd1", "fd2", "fd3", "fd4", "fd5")
+
+
+def _mahatsu_game(
+    *,
+    production: int = 4,
+    in_discard: tuple[L5RCard, ...] = (),
+    in_deck: tuple[L5RCard, ...] = (),
+) -> EngineSession:
+    """P1's Mahatsu Sensei beside a Stronghold, over a Fate discard pile and a Fate deck."""
+    state = TableState.empty_two_seat()
+    put_in_play(state, stronghold(P1, gold_production=production))
+    put_in_play(state, sensei(P1, printed_id="mahatsu_sensei", gold_production=-1))
+    for card in in_discard:
+        state.zones[ZoneKey(P1, ZoneRole.FATE_DISCARD)].add(register(state, card))
+    state.decks[DeckKey(P1, Side.FATE)].cards = [
+        *(register(state, fate_card(card_id, P1)) for card_id in MAHATSU_DECK),
+        *(register(state, card) for card in in_deck),
+    ]
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
+
+
+@pytest.mark.parametrize(("production", "produced"), [(1, 3), (4, 3), (6, 5)])
+def test_mahatsu_sensei_gives_the_stronghold_a_minimum_gold_production_of_three(
+    production, produced
+):
+    session = _mahatsu_game(production=production)
+    own = session.game.table.cards_by_id["P1-SH"]
+
+    assert effective_gold_production(session.game, own) == produced
+
+
+def test_mahatsu_sensei_gives_no_minimum_to_another_seats_stronghold_or_to_a_holding():
+    session = _mahatsu_game()
+    theirs = put_in_play(session.game, stronghold(P2, gold_production=1))
+    farm = put_in_play(session.game, holding("farm", gold_production=1))
+
+    assert effective_gold_production(session.game, theirs) == 1
+    assert effective_gold_production(session.game, farm) == 1
+
+
+def test_mahatsu_sensei_takes_a_ring_from_the_discard_pile_and_leaves_the_deck_unsearched():
+    session = _mahatsu_game(
+        in_discard=(_ring_card("discarded", P1),), in_deck=(_ring_card("decked", P1),)
+    )
+
+    session.act(P1, ActivateAbility("P1-sensei"))
+    choice = session.game.pending
+    session.submit(P1, DecisionResponse(("discarded",)))
+
+    assert isinstance(choice, ChooseCards) and choice.candidates == ("discarded",)
+    assert _hand_ids(session.game) == ["discarded"]
+    assert _fate_deck_ids(session, P1) == [*MAHATSU_DECK, "decked"]
+    assert session.game.table.cards_by_id["P1-sensei"].bowed
+    assert session.game.table.cards_by_id["P1-SH"].bowed
+
+
+def test_mahatsu_sensei_searches_the_fate_deck_after_finding_nothing_in_the_discard_pile():
+    session = _mahatsu_game(
+        in_discard=(_ring_card("discarded", P1),), in_deck=(_ring_card("decked", P1),)
+    )
+
+    session.act(P1, ActivateAbility("P1-sensei"))
+    session.submit(P1, DecisionResponse(()))
+    choice = session.game.pending
+    session.submit(P1, DecisionResponse(("decked",)))
+
+    assert isinstance(choice, ChooseCards) and choice.candidates == ("decked",)
+    assert _hand_ids(session.game) == ["decked"]
+    assert sorted(_fate_deck_ids(session, P1)) == sorted(MAHATSU_DECK)
+    assert _fate_deck_ids(session, P1) != list(MAHATSU_DECK)
+
+
+def test_mahatsu_sensei_does_not_find_a_shadowlands_ring():
+    tainted = L5RCard.of(
+        RingPrint,
+        id="tainted",
+        printed_id="tainted",
+        name="tainted",
+        side=Side.FATE,
+        owner=P1,
+        keywords=(keywords.SHADOWLANDS,),
+    )
+    session = _mahatsu_game(in_discard=(tainted,))
+
+    session.act(P1, ActivateAbility("P1-sensei"))
+
+    assert session.game.pending is None
+    assert _hand_ids(session.game) == []
+
+
+def test_mahatsu_sensei_needs_its_stronghold_unbowed():
+    session = _mahatsu_game()
+    session.game.table.cards_by_id["P1-SH"].bow()
+
+    assert ActivateAbility("P1-sensei") not in session.legal_actions(P1)

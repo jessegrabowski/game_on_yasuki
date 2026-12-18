@@ -10,26 +10,24 @@ thing wherever it appears: ask the board what this is, do not read the print.
 No effective value is ever stored. The CR gives a stat no state beyond its printed number and
 whatever is true of the board when someone reads it, so every read derives the value again from
 counters, attachments, the cards in play and the records in force, and there is no cache to
-invalidate when the board changes. A read costs a few hundred nanoseconds, and that is the budget
-every derived source spends within.
+invalidate when the board changes. On a board of 31 cards and 9 records a read of a bare
+Personality's Force costs about 4 microseconds, and one with an Item, a Follower and a recorded
+modifier about 7. That is the budget every derived source spends within.
 
 ## The read path
 
-{func}`~.unbounded_stat` sums the printed value and every active modifier:
+{func}`~.unbounded_stat` sums the base value and every active modifier. A card's base is the value
+it prints, and a Province's is the strength its owner's Stronghold has right now:
 
 ```{literalinclude} ../../../src/yasuki_core/engine/rules/stats/calculation.py
-:start-at: base = printed_stat(card, stat)
-:end-at: return base + sum(modifier.amount for modifier in modifiers)
-:dedent: 4
+:pyobject: _read
 :language: python
 ```
 
-{func}`~.effective_stat` floors and caps that total:
+{func}`~.effective_stat` floors and caps that total, through {func}`~.within_limits`:
 
 ```{literalinclude} ../../../src/yasuki_core/engine/rules/stats/calculation.py
-:start-at: if printed_stat(card, stat) is None:
-:end-at: return max(floor, min(cap, total))
-:dedent: 4
+:pyobject: within_limits
 :language: python
 ```
 
@@ -41,18 +39,25 @@ An effect that sets a stat measures from the unbounded total, because the CR set
 counting maximums or minimums" (CR, Setting Stats to Values). A 2F card penalized -3F reads 0, but
 setting it to 2 takes +3F, since its unbounded total is -1.
 
-The one maximum the rulebook imposes is a dishonorable Personality's Personal Honor of 0, and
-{func}`~.stat_maximum` is where it lives. A minimum granted above that cap cancels both, so only
-the basic floor of zero remains (CR, Minimums and Maximums).
+One pass gathers the total with the floor and the cap, the most restrictive of each. The floor is
+zero unless a recorded {class}`~.Minimum` or the text of a card in play raises it. The cap comes
+from the text of a card in play, or from the one maximum the rulebook imposes, a dishonorable
+Personality's Personal Honor of 0. A minimum above the cap cancels both, so only the basic floor of
+zero remains (CR, Minimums and Maximums).
 
 A stat the card type does not have, and a stat printed as a dash, both read zero and take no
 modifiers at all.
 
+The read sums plain numbers. {func}`~.active_modifiers` lists the same sources as named changes,
+for a caller that explains a stat or negates part of it, and a read comes to it only when a
+{class}`~.StatChangeNegation` reaches the card being read. A new source goes into both, and
+`test_calculation.py` holds them to the same totals.
+
 A caller reading many cards against one board passes the board's {func}`~.stat_granters` as
-`granters`, so the cards whose text grants stats are found once for the whole batch rather than
-once per read. The projection and the Chi death check both do. It is not a cache: nothing outlives
-the call. {func}`~.is_modified` asks every stat of a card in one pass, which is how the projection
-decides which cards carry effective stats.
+`granters`, so the cards whose text grants or limits stats are found once for the whole batch
+rather than once per read. The projection and the Chi death check both do. It is not a cache:
+nothing outlives the call. The projection reads every stat of every card the viewer may identify
+and carries those of a card with any stat that reads other than as printed, whatever moved it.
 
 The named readers wrap it. {func}`~.effective_force`, {func}`~.effective_chi`,
 {func}`~.effective_personal_honor` and {func}`~.effective_weapon_limit` each pass one `Stat`.
@@ -75,9 +80,10 @@ the card leaves. Because nothing stores it, it can be code, and `@stat_grant` is
 
 Each payload has one atom per kind. A stat delta is {class}`~.Modifier` or
 {class}`~.ConditionalModifier` when recorded and `@stat_grant` when derived. A keyword is
-{class}`~.KeywordGrant` or `@keyword_grant`. An ability is {class}`~.AbilityGrant` and a stat
-floor is {class}`~.Minimum`, and neither has a derived form until a card asks for one. A new derived hook
-takes `(game, granting, card, ...)` and decides its own scope in its first line, and a new record
+{class}`~.KeywordGrant` or `@keyword_grant`. A stat floor is {class}`~.Minimum` when recorded and
+`@stat_limit` when derived. An ability is {class}`~.AbilityGrant`, which has no derived form until a
+card asks for one. A new derived hook takes `(game, granting, holder, ...)` and decides its own
+scope in its first line, and a new record
 takes a target or a condition and a fixed value. A derived handler runs on every read of every
 card while its card is in play, so it rejects the cards outside its scope before doing any other
 work and keeps nothing between calls.
@@ -116,8 +122,11 @@ card's own: a Strategy printing "Terrain Battle:" is a Terrain.
 {class}`~.Minimum` floors a stat instead of adding to it, and applies to the total rather than to
 any one part of it. Where several apply to one stat, the most restrictive wins.
 
-{class}`~.ProvinceModifier` targets a Province. A Province is a slot on the board and not a card,
-so a `Modifier` cannot name one at all.
+A Province is a slot on the board and not a card, and it has one stat, its strength. The records
+that name a card by its id name a Province by its {class}`~.ZoneKey`: a {class}`~.Modifier` on
+Province Strength, or a {class}`~.Minimum`. {func}`~.effective_stat` reads either holder. A
+Province's base is the strength its owner's Stronghold has right now, and the counters on the slot,
+the text of the cards in play and the recorded modifiers add to it.
 
 {class}`~.LobbyModifier` rests on a player. A Lobby Bonus is not a property of any card, and the
 datasheet adds that an adjustment to Family Honor through one is neither an Honor gain nor an
@@ -154,9 +163,9 @@ whether the record reaches the card being read: a `Modifier` compares its `targe
 `ConditionalModifier` asks {func}`~.condition_holds`:
 
 ```{literalinclude} ../../../src/yasuki_core/engine/rules/stats/calculation.py
-:start-at: for held in recorded:
-:end-at: yield RecordedChange(card.id, held.serial), conditional
-:dedent: 4
+:start-at: if isinstance(held, Modifier):
+:end-at: yield RecordedChange(card_id, held.serial), conditional
+:dedent: 8
 :language: python
 ```
 
@@ -197,8 +206,12 @@ itself or another, uses `@keyword_grant`, with a handler of the same shape:
 {card}`Fortified Farmlands` reaches itself, wherever it is, and {card}`Way of the Crab` reaches your
 opposed Personalities while it is in play. A card whose text takes a keyword away uses
 `@keyword_loss` the same way, applied after every grant, as {card}`Jade No-Dachi` stops being
-Two-Handed on a Berserker. A card that changes a Province's strength uses
-`@province_strength_grant`.
+Two-Handed on a Berserker. A card that changes a Province's strength uses `@stat_grant` too. Its
+handler is handed the Province, for Province Strength alone, and names the one its text reaches:
+{card}`Makeshift Fortifications` the Province it is attached to. A card whose text puts a minimum or
+a maximum on a stat uses `@stat_limit`, with a handler handed the same holders that returns
+{class}`~.Limits`, as {card}`Mahatsu Sensei` gives its Stronghold a minimum Gold Production of 3. A minimum an action gives for a duration is a recorded {class}`~.Minimum`
+instead, because the card that gave it need not stay in play.
 
 A card that negates bonuses or penalties returns {class}`~.GrantStatChangeNegation`. Only the
 changes standing on its subjects when it commits are negated, since negating an ongoing kind of

@@ -1,32 +1,59 @@
 from collections.abc import Callable, Iterator, Sequence
+from typing import NamedTuple
 
 from yasuki_core.engine.registrar import HandlerRegistry
 from yasuki_core.engine.rules.state import GameState
+from yasuki_core.engine.rules.stats.stat_limits import STAT_LIMITS, StatLimitHandler
 from yasuki_core.engine.rules.vocabulary.modifiers import Stat
+from yasuki_core.engine.table import ZoneKey
 from yasuki_core.game_pieces.cards import L5RCard
 
 
-# What a card in play gives a card for a stat by its own text, read off the board on every stat
-# read and gone the moment the granting card leaves play. The handler decides whom it reaches:
-# itself ("While opposed, Tashiko has a Force bonus..."), the Personality it hangs on ("This
-# Personality has +1PH"), or any card the text names. It returns one amount per clause of the text
-# that gives the stat, in print order, zero for a clause that gives this card nothing, and nothing
-# at all for a card no clause reaches: a bonus and a penalty from one text stay two changes, which
-# a negation of one of them tells apart (CR, Bonuses and Penalties). Keyed by printed id like the
-# other per-card registries.
-StatGrantHandler = Callable[[GameState, L5RCard, L5RCard, Stat], tuple[int, ...]]
+# What a card in play gives a card or a Province for a stat by its own text, read off the board on
+# every stat read and gone the moment the granting card leaves play. The handler decides whom it
+# reaches: itself ("While opposed, Tashiko has a Force bonus..."), the Personality it hangs on
+# ("This Personality has +1PH"), the Province it is attached to ("This Province has +3PS"), or any
+# card the text names. It is handed a Province only for Province Strength, the one stat a Province
+# has, so a handler that turns away every other stat first never sees one. It returns one amount
+# per clause of the text that gives the stat, in print order, zero for a clause that gives this
+# holder nothing, and nothing at all for a holder no clause reaches: a bonus and a penalty from one
+# text stay two changes, which a negation of one of them tells apart (CR, Bonuses and Penalties).
+# Keyed by printed id like the other per-card registries.
+StatGrantHandler = Callable[[GameState, L5RCard, L5RCard | ZoneKey, Stat], tuple[int, ...]]
 STAT_GRANTS: HandlerRegistry[StatGrantHandler] = HandlerRegistry(
     "stat grants", "already has a stat grant"
 )
 stat_grant = STAT_GRANTS.make_decorator()
 
 
-def stat_granters(game: GameState) -> tuple[L5RCard, ...]:
-    """The cards in play whose text gives stats, in play order."""
+class Granter(NamedTuple):
+    """A card in play whose text gives stats or limits them, with the handlers that say so.
+
+    Attributes
+    ----------
+    card : L5RCard
+        The card in play.
+    grant : callable, optional
+        Its ``@stat_grant`` handler under the game's ruleset, or None when it has none.
+    limit : callable, optional
+        Its ``@stat_limit`` handler under the game's ruleset, or None when it has none.
+    """
+
+    card: L5RCard
+    grant: StatGrantHandler | None
+    limit: StatLimitHandler | None
+
+
+def stat_granters(game: GameState) -> tuple[Granter, ...]:
+    """The cards in play whose text gives stats or limits them, in play order: what every stat read
+    asks, found once for a caller reading many stats against one board."""
+    ruleset_name = game.ruleset.name
+    grants = STAT_GRANTS.read_under(ruleset_name)
+    limits = STAT_LIMITS.read_under(ruleset_name)
     return tuple(
-        card
+        Granter(card, grants.get(printed_id), limits.get(printed_id))
         for card in game.table.battlefield.cards
-        if STAT_GRANTS.holds(card.printed_id, ruleset_name=game.ruleset.name)
+        if (printed_id := card.printed_id) in grants or printed_id in limits
     )
 
 
@@ -35,21 +62,20 @@ def granted_stats(
     card: L5RCard,
     stat: Stat,
     *,
-    granters: Sequence[L5RCard] | None = None,
+    granters: Sequence[Granter] | None = None,
 ) -> Iterator[tuple[L5RCard, int, int]]:
     """Each clause of a card in play's text that gives ``card`` something for ``stat`` right now:
-    the card, the clause's place in its text, and the amount, in play order.
+    the granting card, the clause's place in its text, and the amount, in play order.
 
     Parameters
     ----------
-    granters : sequence of L5RCard, optional
+    granters : sequence of Granter, optional
         What :func:`stat_granters` returns for this board, for a caller reading many cards against
         one board. Default None, read off the board here.
     """
-    for granting in stat_granters(game) if granters is None else granters:
-        amounts = STAT_GRANTS.read(granting.printed_id, ruleset_name=game.ruleset.name)(
-            game, granting, card, stat
-        )
-        for clause, amount in enumerate(amounts):
+    for granting, grant, _ in stat_granters(game) if granters is None else granters:
+        if grant is None:
+            continue
+        for clause, amount in enumerate(grant(game, granting, card, stat)):
             if amount:
                 yield granting, clause, amount

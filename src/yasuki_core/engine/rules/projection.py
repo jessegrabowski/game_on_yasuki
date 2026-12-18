@@ -1,4 +1,3 @@
-from collections.abc import Iterator
 from dataclasses import dataclass, replace
 
 from yasuki_core.engine.players import PlayerId
@@ -7,8 +6,8 @@ from yasuki_core.engine.rules.battle import resolution
 from yasuki_core.engine.rules.duel.procedure import duel_stat
 from yasuki_core.engine.rules.duel.records import DuelRecord
 from yasuki_core.engine.rules.units.membership import attachments_of
-from yasuki_core.engine.rules.stats.calculation import effective_stat, is_modified
-from yasuki_core.engine.rules.stats.province_strength import effective_province_strength
+from yasuki_core.engine.rules.stats.calculation import effective_stat, printed_stat
+from yasuki_core.engine.rules.stats.card_values import effective_province_strength
 from yasuki_core.engine.rules.stats.stat_grants import stat_granters
 from yasuki_core.engine.rules.vocabulary.modifiers import Stat
 from yasuki_core.engine.rules.state import GameState
@@ -320,7 +319,7 @@ class GameView:
         modified = self.stats.get(card.id)
         if modified is not None:
             return modified[stat]
-        printed = getattr(card, stat.value, None)
+        printed = printed_stat(card, stat)
         return 0 if printed is None else printed  # absent, or printed as a dash
 
 
@@ -351,22 +350,23 @@ def _responding_to(game: GameState) -> str | None:
     return game.action_taken
 
 
-def _modified_cards(game: GameState, identifiable: set[str]) -> Iterator[L5RCard]:
-    """Every identifiable card any active modifier reaches.
+def _effective_stats(game: GameState, identifiable: set[str]) -> dict[str, dict[Stat, int]]:
+    """The effective stats of every identifiable card with a stat that reads other than as printed,
+    whatever moved it: a modifier, a minimum or a maximum.
 
-    Only some modifier sources are recorded on the game: a counter and a granted effect are, while
-    an attachment's printed modifier, a Sensei's grant to its Stronghold and a Kensai's raised
-    weapon limit are derived from the board as it stands. :func:`~.is_modified` reads every source
-    :func:`~.active_modifiers` knows about, so it is what decides.
-
-    A card no modifier reaches has only its printed stats, which :meth:`GameView.stat` reads
+    A card whose stats all read as printed is left out, and :meth:`GameView.stat` reads them
     straight off it. A card the viewer may not identify is skipped: its stats would say what it is,
     and a view carries only what its seat is entitled to.
     """
     granters = stat_granters(game)
+    moved: dict[str, dict[Stat, int]] = {}
     for card in game.table.cards_by_id.values():
-        if card.id in identifiable and is_modified(game, card, granters=granters):
-            yield card
+        if card.id not in identifiable:
+            continue
+        stats = {stat: effective_stat(game, card, stat, granters=granters) for stat in Stat}
+        if any(value != (printed_stat(card, stat) or 0) for stat, value in stats.items()):
+            moved[card.id] = stats
+    return moved
 
 
 def project(game: GameState, viewer: PlayerId) -> GameView:
@@ -396,10 +396,7 @@ def project(game: GameState, viewer: PlayerId) -> GameView:
         ),
         attack=attack,
         duel=_project_duel(game, table),
-        stats={
-            card.id: {stat: effective_stat(game, card, stat) for stat in Stat}
-            for card in _modified_cards(game, _identifiable_ids(table))
-        },
+        stats=_effective_stats(game, _identifiable_ids(table)),
         unit_force=_unit_forces(game, _identifiable_ids(table)),
     )
 

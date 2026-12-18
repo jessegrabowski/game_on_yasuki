@@ -85,7 +85,6 @@ from yasuki_core.engine.rules.effects import (
     GrantKeyword,
     GrantModifier,
     GrantNegation,
-    GrantProvinceStrength,
     LookAtTop,
     MeleeAttack,
     Move,
@@ -101,7 +100,11 @@ from yasuki_core.engine.rules.effects import (
 )
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords, keyword_loss
 from yasuki_core.engine.rules.stats.stat_grants import stat_grant
-from yasuki_core.engine.rules.stats.card_values import effective_chi, effective_force
+from yasuki_core.engine.rules.stats.card_values import (
+    effective_chi,
+    effective_force,
+    effective_province_strength,
+)
 from yasuki_core.engine.rules.gold.cost import effective_gold_cost
 from yasuki_core.engine.rules.board.clans import seat_alignment_name
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Negation, Stat
@@ -118,7 +121,6 @@ from yasuki_core.engine.rules.vocabulary.decisions import PickedTargets
 from yasuki_core.engine.rules.units.membership import attached_to, attachments_of, unit_of
 from yasuki_core.engine.rules.state import GameState, used_this_turn
 from yasuki_core.engine.rules.state_based_actions import register_no_enlightenment
-from yasuki_core.engine.rules.stats.province_strength import effective_province_strength
 from yasuki_core.engine.rules.units.composition import followers_of
 from yasuki_core.engine.rules.vocabulary.game_events import (
     BattleEnded,
@@ -644,7 +646,9 @@ def _dark_ring_of_earth_experienced_cost(game: GameState, source: L5RCard) -> li
         # where an effect naming it would simply do nothing.
         return [Unpayable("the battlefield is not at any Province")]
     strength = effective_province_strength(game, province)
-    lowered = GrantProvinceStrength(source.id, province, -strength, Duration.UNTIL_END_OF_TURN)
+    lowered = GrantModifier(
+        source.id, province, Stat.PROVINCE_STRENGTH, -strength, Duration.UNTIL_END_OF_TURN
+    )
     return [*bow_cost(game, source), lowered]
 
 
@@ -1307,10 +1311,14 @@ def _man_the_walls_effects(game: GameState, source: L5RCard, target: L5RCard) ->
     it later, leaves the Province as strong as it was made.
     """
     province = game.attack.current_province
+    if province is None:
+        return [Bow(target.id)]
     bonus = effective_force(game, target)
     return [
         Bow(target.id),
-        GrantProvinceStrength(source.id, province, bonus, Duration.UNTIL_END_OF_TURN),
+        GrantModifier(
+            source.id, province, Stat.PROVINCE_STRENGTH, bonus, Duration.UNTIL_END_OF_TURN
+        ),
     ]
 
 
