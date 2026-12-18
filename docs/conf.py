@@ -224,6 +224,7 @@ numpydoc_xref_aliases = {
     "Policy": "yasuki_core.bots.policies.Policy",
     "PromptBox": "yasuki_gui.ui.prompt_box.PromptBox",
     "Provenance": "yasuki_core.engine.rules.vocabulary.work.Provenance",
+    "ProvinceGranter": "yasuki_core.engine.rules.stats.stat_grants.ProvinceGranter",
     "ResolvedDeck": "yasuki_core.game_pieces.factory.ResolvedDeck",
     "Rulebook": "yasuki_core.engine.players.Rulebook",
     "SearchQuery": "yasuki_core.search.query.SearchQuery",

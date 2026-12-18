@@ -81,12 +81,12 @@ record holds only data: a target id or a {class}`~.Condition`, and a fixed amoun
 
 A derived change comes from a card in play. Nothing is written anywhere, since the card being on
 the battlefield is the whole record. It is read off the board on every read and ends the moment
-the card leaves. Because nothing stores it, it can be code, and `@stat_grant` is that code.
+the card leaves. Because nothing stores it, it can be code, and `@card_stat_grant` is that code.
 
 Each payload has one atom per kind. A stat delta is {class}`~.Modifier` or
-{class}`~.ConditionalModifier` when recorded and `@stat_grant` when derived. A keyword is
+{class}`~.ConditionalModifier` when recorded and `@card_stat_grant` when derived. A keyword is
 {class}`~.KeywordGrant` or `@keyword_grant`. A stat floor is {class}`~.Minimum` when recorded and
-`@stat_limit` when derived. An ability is {class}`~.AbilityGrant`, which has no derived form until a
+`@card_stat_limit` when derived. An ability is {class}`~.AbilityGrant`, which has no derived form until a
 card asks for one. A new derived hook takes `(game, granting, holder, ...)` and decides its own
 scope in its first line, and a new record
 takes a target or a condition and a fixed value. A derived handler runs on every read of every
@@ -203,7 +203,7 @@ ends when its *target* leaves the table, because a card that leaves play ceases 
 
 ## Where a card plugs in
 
-A card in play whose text gives a stat to a card, itself or another, uses `@stat_grant`, and its
+A card in play whose text gives a stat to a card, itself or another, uses `@card_stat_grant`, and its
 handler returns one amount per clause of the text that gives the stat, so {card}`Lonely Battlefield`
 returns its -2F and its +1F apart. The handler names the scope: {card}`Haramaki-do` reaches the Personality it hangs on, and
 {card}`Daidoji Tashiko` reaches herself while opposed. A card whose text gives a keyword to a card,
@@ -211,11 +211,12 @@ itself or another, uses `@keyword_grant`, with a handler of the same shape:
 {card}`Fortified Farmlands` reaches itself, wherever it is, and {card}`Way of the Crab` reaches your
 opposed Personalities while it is in play. A card whose text takes a keyword away uses
 `@keyword_loss` the same way, applied after every grant, as {card}`Jade No-Dachi` stops being
-Two-Handed on a Berserker. A card that changes a Province's strength uses `@stat_grant` too. Its
-handler is handed the Province, for Province Strength alone, and names the one its text reaches:
-{card}`Makeshift Fortifications` the Province it is attached to. A card whose text puts a minimum or
-a maximum on a stat uses `@stat_limit`, with a handler handed the same holders that returns
-{class}`~.Limits`, as {card}`Mahatsu Sensei` gives its Stronghold a minimum Gold Production of 3. A minimum an action gives for a duration is a recorded {class}`~.Minimum`
+Two-Handed on a Berserker. A card that changes a Province's strength uses
+`@province_stat_grant`. Its handler is handed the Province and no stat, since a Province's one stat
+is its strength, and names the Province its text reaches: {card}`Makeshift Fortifications` the one
+it is attached to. A card whose text puts a minimum or a maximum on a card's stat uses
+`@card_stat_limit`, and one that limits a Province's strength uses `@province_stat_limit`.
+Either handler returns {class}`~.Limits`, as {card}`Mahatsu Sensei` gives its Stronghold a minimum Gold Production of 3. A minimum an action gives for a duration is a recorded {class}`~.Minimum`
 instead, because the card that gave it need not stay in play.
 
 A card that negates bonuses or penalties returns {class}`~.GrantStatChangeNegation`. Only the

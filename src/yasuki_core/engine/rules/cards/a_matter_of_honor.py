@@ -10,7 +10,7 @@ from yasuki_core.engine.rules.board.queries import (
 )
 from yasuki_core.engine.rules.effects import Effect, GrantModifier
 from yasuki_core.engine.rules.stats.card_values import effective_personal_honor
-from yasuki_core.engine.rules.stats.stat_grants import stat_grant
+from yasuki_core.engine.rules.stats.stat_grants import card_stat_grant
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming
@@ -79,7 +79,7 @@ register_ability(
 # --- The Impregnable Fortress of the Crab ---
 
 
-@stat_grant("the_impregnable_fortress_of_the_crab")
+@card_stat_grant("the_impregnable_fortress_of_the_crab")
 def _the_impregnable_fortress_of_the_crab_stat_grant(
     game: GameState, source: L5RCard, card: L5RCard, stat: Stat
 ) -> tuple[int, ...]:
@@ -97,7 +97,7 @@ def _the_impregnable_fortress_of_the_crab_stat_grant(
 # --- The Impregnable Fortress of the Crab (back) ---
 
 
-@stat_grant("the_impregnable_fortress_of_the_crab__back")
+@card_stat_grant("the_impregnable_fortress_of_the_crab__back")
 def _the_impregnable_fortress_of_the_crab__back_stat_grant(
     game: GameState, source: L5RCard, card: L5RCard, stat: Stat
 ) -> tuple[int, ...]:

@@ -255,8 +255,8 @@ from yasuki_core.engine.rules.stats.card_values import (
 )
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords, keyword_grant
 from yasuki_core.engine.rules.stats.calculation import unbounded_stat
-from yasuki_core.engine.rules.stats.stat_grants import stat_grant
-from yasuki_core.engine.rules.stats.stat_limits import NO_LIMITS, Limits, stat_limit
+from yasuki_core.engine.rules.stats.stat_grants import card_stat_grant, province_stat_grant
+from yasuki_core.engine.rules.stats.stat_limits import Limits, NO_LIMITS, card_stat_limit
 from yasuki_core.engine.rules.action_record import action_round
 from yasuki_core.engine.rules.interrupts import held_action_timings, INTERRUPT_TAG, answered_by
 from yasuki_core.engine.rules.legality import permitted_timings_in
@@ -1169,7 +1169,7 @@ register_event_entry("confront_your_truth", ruleset=ruleset.SHATTERED_EMPIRE.nam
 CONTENTIOUS_TERRAIN_FORCE = 1
 
 
-@stat_grant("contentious_terrain", ruleset=ruleset.SHATTERED_EMPIRE.name)
+@card_stat_grant("contentious_terrain", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _contentious_terrain_stat_grant(
     game: GameState, source: L5RCard, card: L5RCard, stat: Stat
 ) -> tuple[int, ...]:
@@ -1280,7 +1280,7 @@ TASHIKO_HONOR = 2
 register_cannot_attack("daidoji_tashiko", ruleset=ruleset.SHATTERED_EMPIRE.name)
 
 
-@stat_grant("daidoji_tashiko", ruleset=ruleset.SHATTERED_EMPIRE.name)
+@card_stat_grant("daidoji_tashiko", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _daidoji_tashiko_stat_grant(
     game: GameState, source: L5RCard, card: L5RCard, stat: Stat
 ) -> tuple[int, ...]:
@@ -1633,15 +1633,13 @@ register_ability(
 # --- Defensive Memorial ---
 
 
-@stat_grant("defensive_memorial", ruleset=ruleset.SHATTERED_EMPIRE.name)
+@province_stat_grant("defensive_memorial", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _defensive_memorial_stat_grant(
-    game: GameState, source: L5RCard, holder: L5RCard | ZoneKey, stat: Stat
+    game: GameState, source: L5RCard, province: ZoneKey
 ) -> tuple[int, ...]:
     """ "This Province has +2 strength." Its other two lines need no handler: a Holding enters play
     bowed by the rulebook, and ":bow:: Produce 2 Gold" is the Gold Production it prints."""
-    if stat is not Stat.PROVINCE_STRENGTH:
-        return ()
-    if game.table.province_attachments.get(source.id) != holder:
+    if game.table.province_attachments.get(source.id) != province:
         return ()
     return (2,)
 
@@ -2152,7 +2150,7 @@ def _goju_kaxt_destroyed(ctx: TriggerContext) -> list[Effect]:
 HARAMAKI_DO_FEAR = 3
 
 
-@stat_grant("haramaki_do", ruleset=ruleset.SHATTERED_EMPIRE.name)
+@card_stat_grant("haramaki_do", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _haramaki_do_stat_grant(
     game: GameState, source: L5RCard, card: L5RCard, stat: Stat
 ) -> tuple[int, ...]:
@@ -3162,7 +3160,7 @@ LONELY_BATTLEFIELD_PENALTY = -2
 LONELY_BATTLEFIELD_COMMANDER_BONUS = 1
 
 
-@stat_grant("lonely_battlefield", ruleset=ruleset.SHATTERED_EMPIRE.name)
+@card_stat_grant("lonely_battlefield", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _lonely_battlefield_stat_grant(
     game: GameState, source: L5RCard, card: L5RCard, stat: Stat
 ) -> tuple[int, ...]:
@@ -3186,16 +3184,14 @@ register_terrain("lonely_battlefield", ruleset=ruleset.SHATTERED_EMPIRE.name)
 MAHATSU_SENSEI_GOLD_PRODUCTION = 3
 
 
-@stat_limit("mahatsu_sensei", ruleset=ruleset.SHATTERED_EMPIRE.name)
+@card_stat_limit("mahatsu_sensei", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _mahatsu_sensei_stat_limit(
-    game: GameState, source: L5RCard, holder: L5RCard | ZoneKey, stat: Stat
+    game: GameState, source: L5RCard, card: L5RCard, stat: Stat
 ) -> Limits:
     """ "Your Stronghold has a minimum Gold Production of 3." """
-    if stat is not Stat.GOLD_PRODUCTION or not isinstance(holder, L5RCard):
+    if stat is not Stat.GOLD_PRODUCTION or not isinstance(card.printed, StrongholdPrint):
         return NO_LIMITS
-    if not isinstance(holder.printed, StrongholdPrint):
-        return NO_LIMITS
-    if holder is not seat_stronghold(game, source.owner):
+    if card is not seat_stronghold(game, source.owner):
         return NO_LIMITS
     return Limits(minimum=MAHATSU_SENSEI_GOLD_PRODUCTION)
 
@@ -4348,7 +4344,7 @@ register_ability(
 # --- Shadowlands Ambassador ---
 
 
-@stat_grant("shadowlands_ambassador", ruleset=ruleset.SHATTERED_EMPIRE.name)
+@card_stat_grant("shadowlands_ambassador", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _shadowlands_ambassador_stat_grant(
     game: GameState, source: L5RCard, card: L5RCard, stat: Stat
 ) -> tuple[int, ...]:
@@ -4885,7 +4881,7 @@ register_ability(
 # --- The Ancient Castle of the Lion (back) ---
 
 
-@stat_grant("the_ancient_castle_of_the_lion__back", ruleset=ruleset.SHATTERED_EMPIRE.name)
+@card_stat_grant("the_ancient_castle_of_the_lion__back", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _the_ancient_castle_of_the_lion__back_stat_grant(
     game: GameState, source: L5RCard, card: L5RCard, stat: Stat
 ) -> tuple[int, ...]:
@@ -5781,7 +5777,7 @@ TOGASHI_KORIMI_DEFENDING_FORCE = 2
 
 # The Shattered Empire printing, "Response, :bow:: After you Recruit Korimi, draw a card." Its
 # Emperor printing made the draw an optional trait on entry, and its Ivory printing an Interrupt.
-@stat_grant("togashi_korimi", ruleset=ruleset.SHATTERED_EMPIRE.name)
+@card_stat_grant("togashi_korimi", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _togashi_korimi_stat_grant(
     game: GameState, source: L5RCard, card: L5RCard, stat: Stat
 ) -> tuple[int, ...]:
@@ -6615,7 +6611,7 @@ def _yamigatai_experienced_province_destroying(ctx: TriggerContext) -> list[Effe
     return [] if ring is None else [PutIntoPlay(ring.id)]
 
 
-@stat_grant("yamigatai_experienced", ruleset=ruleset.SHATTERED_EMPIRE.name)
+@card_stat_grant("yamigatai_experienced", ruleset=ruleset.SHATTERED_EMPIRE.name)
 def _yamigatai_experienced_stat_grant(
     game: GameState, yamigatai: L5RCard, card: L5RCard, stat: Stat
 ) -> tuple[int, ...]:

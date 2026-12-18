@@ -8,12 +8,14 @@ yasuki_core.engine.rules.stats.stat_grants
 .. autosummary::
 
     Granter
+    ProvinceGranter
 
 .. rubric:: Functions
 
 .. autosummary::
 
     granted_stats
+    province_granters
     stat_granters
 
 .. automodule:: yasuki_core.engine.rules.stats.stat_grants

@@ -1,7 +1,7 @@
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.stats.calculation import effective_stat
 from yasuki_core.engine.rules.stats.card_values import effective_force, effective_personal_honor
-from yasuki_core.engine.rules.stats.stat_limits import Limits
+from yasuki_core.engine.rules.stats.stat_limits import Limits, province_stat_limit
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Minimum, Modifier, Stat
 from yasuki_core.engine.table import ZoneKey, ZoneRole
 from yasuki_core.engine.zones import ProvinceZone
@@ -101,10 +101,46 @@ def test_a_recorded_minimum_above_a_texts_maximum_cancels_both(limiting):
     assert effective_force(game, hero) == 6
 
 
+def test_a_texts_minimum_floors_a_provinces_strength_and_no_cards_stat(limiting):
+    limiting(
+        "limit_probe",
+        lambda game, source, province: Limits(minimum=5),
+        decorator=province_stat_limit,
+    )
+    game = two_seat_game()
+    fortress = put_in_play(game, stronghold(P1, province_strength=2))
+    put_in_play(game, holding("shrine", printed_id="limit_probe"))
+    game.table.zones[FIRST] = ProvinceZone(owner=P1)
+
+    assert effective_stat(game, FIRST, Stat.PROVINCE_STRENGTH) == 5
+    assert effective_stat(game, fortress, Stat.PROVINCE_STRENGTH) == 2
+
+
+def test_a_recorded_minimum_above_a_texts_maximum_cancels_both_on_a_province(limiting):
+    limiting(
+        "limit_probe",
+        lambda game, source, province: Limits(maximum=3),
+        decorator=province_stat_limit,
+    )
+    game = two_seat_game()
+    put_in_play(game, stronghold(P1, province_strength=6))
+    put_in_play(game, holding("shrine", printed_id="limit_probe"))
+    game.table.zones[FIRST] = ProvinceZone(owner=P1)
+
+    assert effective_stat(game, FIRST, Stat.PROVINCE_STRENGTH) == 3
+
+    game.ongoing.append(
+        Minimum("src", FIRST, Stat.PROVINCE_STRENGTH, 4, Duration.UNTIL_END_OF_TURN)
+    )
+
+    assert effective_stat(game, FIRST, Stat.PROVINCE_STRENGTH) == 6
+
+
 def test_a_maximum_caps_a_provinces_strength_and_leaves_a_penalty_in_force(limiting):
     limiting(
         "limit_probe",
-        lambda game, source, holder, stat: Limits(maximum=4) if holder == FIRST else Limits(),
+        lambda game, source, province: Limits(maximum=4) if province == FIRST else Limits(),
+        decorator=province_stat_limit,
     )
     game = two_seat_game()
     put_in_play(game, stronghold(P1, province_strength=4))

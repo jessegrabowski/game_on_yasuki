@@ -1,3 +1,4 @@
+from collections.abc import Sequence
 from dataclasses import dataclass, replace
 
 from yasuki_core.engine.players import PlayerId
@@ -8,7 +9,12 @@ from yasuki_core.engine.rules.duel.records import DuelRecord
 from yasuki_core.engine.rules.units.membership import attachments_of
 from yasuki_core.engine.rules.stats.calculation import effective_stat, printed_stat
 from yasuki_core.engine.rules.stats.card_values import effective_province_strength
-from yasuki_core.engine.rules.stats.stat_grants import stat_granters
+from yasuki_core.engine.rules.stats.stat_grants import (
+    Granter,
+    ProvinceGranter,
+    province_granters,
+    stat_granters,
+)
 from yasuki_core.engine.rules.vocabulary.modifiers import Stat
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.battle.records import AttackPhase, BattleOutcome, BattlefieldInfo
@@ -350,7 +356,9 @@ def _responding_to(game: GameState) -> str | None:
     return game.action_taken
 
 
-def _effective_stats(game: GameState, identifiable: set[str]) -> dict[str, dict[Stat, int]]:
+def _effective_stats(
+    game: GameState, identifiable: set[str], granters: Sequence[Granter]
+) -> dict[str, dict[Stat, int]]:
     """The effective stats of every identifiable card with a stat that reads other than as printed,
     whatever moved it: a modifier, a minimum or a maximum.
 
@@ -358,7 +366,6 @@ def _effective_stats(game: GameState, identifiable: set[str]) -> dict[str, dict[
     straight off it. A card the viewer may not identify is skipped: its stats would say what it is,
     and a view carries only what its seat is entitled to.
     """
-    granters = stat_granters(game)
     moved: dict[str, dict[Stat, int]] = {}
     for card in game.table.cards_by_id.values():
         if card.id not in identifiable:
@@ -376,7 +383,8 @@ def project(game: GameState, viewer: PlayerId) -> GameView:
     carrying a modifier."""
     pending = game.pending if game.pending is not None and game.pending.seat is viewer else None
     table = _without_the_resolution_area(game, redact(game.table, viewer))
-    attack = _project_attack(game, table)
+    granters = stat_granters(game)
+    attack = _project_attack(game, table, granters)
     return GameView(
         viewer=viewer,
         ruleset_name=game.ruleset.name,
@@ -396,7 +404,7 @@ def project(game: GameState, viewer: PlayerId) -> GameView:
         ),
         attack=attack,
         duel=_project_duel(game, table),
-        stats=_effective_stats(game, _identifiable_ids(table)),
+        stats=_effective_stats(game, _identifiable_ids(table), granters),
         unit_force=_unit_forces(game, _identifiable_ids(table)),
     )
 
@@ -587,7 +595,9 @@ def _destroyed_names(game: GameState, outcome: BattleOutcome | None) -> tuple[st
     return tuple(cards[card_id].name for card_id in outcome.destroyed if card_id in cards)
 
 
-def _project_attack(game: GameState, table: ViewSnapshot) -> AttackView | None:
+def _project_attack(
+    game: GameState, table: ViewSnapshot, granters: Sequence[Granter]
+) -> AttackView | None:
     """The attack in progress as ``table``'s viewer sees it, or None outside one.
 
     The Force totals are the ones resolution would use, so a client showing them shows what the
@@ -596,6 +606,7 @@ def _project_attack(game: GameState, table: ViewSnapshot) -> AttackView | None:
     attack = game.attack
     if attack is None:
         return None
+    to_provinces = province_granters(game)
     return AttackView(
         attacker=attack.attacker,
         defender=attack.defender,
@@ -610,14 +621,20 @@ def _project_attack(game: GameState, table: ViewSnapshot) -> AttackView | None:
         battle_segments=game.ruleset.battle_segments,
         current=attack.current,
         battlefields=tuple(
-            _project_battlefield(game, table, attack, index, info)
+            _project_battlefield(game, table, attack, index, info, granters, to_provinces)
             for index, info in enumerate(attack.battlefields)
         ),
     )
 
 
 def _project_battlefield(
-    game: GameState, table: ViewSnapshot, attack: AttackPhase, index: int, info: BattlefieldInfo
+    game: GameState,
+    table: ViewSnapshot,
+    attack: AttackPhase,
+    index: int,
+    info: BattlefieldInfo,
+    granters: Sequence[Granter],
+    province_granters: Sequence[ProvinceGranter],
 ) -> BattlefieldView:
     """One lane of the attack view: the battlefield at ``index`` as the snapshot's viewer sees
     it."""
@@ -628,7 +645,9 @@ def _project_battlefield(
             key=info.province,
             occupant=_occupant(table, info.province),
             fortifications=_fortifications(table, info.province),
-            strength=effective_province_strength(game, info.province),
+            strength=effective_province_strength(
+                game, info.province, granters=granters, province_granters=province_granters
+            ),
         )
     )
     return BattlefieldView(

@@ -43,7 +43,7 @@ from yasuki_core.engine.rules.triggers import TriggerContext, choice_resolver, o
 from yasuki_core.engine.rules.rulebook.looks import TAKE_ONE_AND_SHUFFLE
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
-from yasuki_core.engine.rules.stats.stat_grants import stat_grant
+from yasuki_core.engine.rules.stats.stat_grants import card_stat_grant
 from yasuki_core.engine.rules.units.composition import followers_of, is_follower
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming, BattleDesignator
@@ -130,7 +130,7 @@ register_ability(
 CONTENTIOUS_TERRAIN_FORCE = 1
 
 
-@stat_grant("contentious_terrain", ruleset=ruleset.THREE_DYNASTIES.name)
+@card_stat_grant("contentious_terrain", ruleset=ruleset.THREE_DYNASTIES.name)
 def _contentious_terrain_stat_grant(
     game: GameState, source: L5RCard, card: L5RCard, stat: Stat
 ) -> tuple[int, ...]:
@@ -243,7 +243,7 @@ LONELY_BATTLEFIELD_PENALTY = -2
 LONELY_BATTLEFIELD_COMMANDER_BONUS = 1
 
 
-@stat_grant("lonely_battlefield", ruleset=ruleset.THREE_DYNASTIES.name)
+@card_stat_grant("lonely_battlefield", ruleset=ruleset.THREE_DYNASTIES.name)
 def _lonely_battlefield_stat_grant(
     game: GameState, source: L5RCard, card: L5RCard, stat: Stat
 ) -> tuple[int, ...]:
