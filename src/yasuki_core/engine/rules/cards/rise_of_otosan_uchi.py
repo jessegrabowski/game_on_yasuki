@@ -19,9 +19,8 @@ from yasuki_core.engine.rules.abilities.model import (
     TargetGroup,
     itself,
 )
+from yasuki_core.engine.rules.rulebook.entry_state import EntryState, entry_state
 from yasuki_core.engine.rules.abilities.registry import (
-    EntryState,
-    entry_state,
     granted_ability,
     register_interrupt,
     register_may_remain_bowed,

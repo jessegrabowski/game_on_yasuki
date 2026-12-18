@@ -12,9 +12,8 @@ from yasuki_core.engine.rules.abilities.idioms import (
     one_wealth,
     register_terrain,
 )
+from yasuki_core.engine.rules.rulebook.entry_state import EntryState, entry_state
 from yasuki_core.engine.rules.abilities.registry import (
-    EntryState,
-    entry_state,
     invest_amounts,
     printed_ability_line,
 )

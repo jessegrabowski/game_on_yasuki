@@ -8,14 +8,13 @@ from yasuki_core.engine.rules import triggers
 from yasuki_core.engine.rules.abilities.costs import priced_cost
 from yasuki_core.engine.rules.abilities.model import Ability, CardLocation
 from yasuki_core.engine.rules.abilities.registry import (
-    EntryState,
     effects_before_entering_play,
-    entry_state_of,
     ability_for,
     invest_amounts,
     register_location_ability,
 )
 from yasuki_core.engine.rules.board.clans import shares_seat_alignment
+from yasuki_core.engine.rules.rulebook.entry_state import EntryState, entry_state_of
 from yasuki_core.engine.rules.board.queries import province_key_holding, province_zones
 from yasuki_core.engine.rules.board.seats import cards_in_play
 from yasuki_core.engine.rules.effects import (
