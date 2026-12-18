@@ -33,6 +33,7 @@ If you have never written one, read [What a card is](what_a_card_is.md) and
 | "Raid Battle: ..." | `register_ability(id, Ability(timings=(ActionTiming.BATTLE,), keywords=frozenset({keywords.RAID}), ...))`, which legality offers only during a Raid battle | none yet |
 | Gives a card an ability, as in "she has 'Battle: Ranged 3'" | `@granted_ability(id)` and effects returning `GrantAbility(...)` | {card}`Daidoji Kaede` |
 | A rulebook ability every card with a keyword has, as Kharmic | `register_keyword_ability(Ability(..., from_keyword=..., from_rulebook=True))` | `rulebook/kharmic.py` |
+| An ability on the card that its keyword gives, as a Three Dynasties Terrain's | `register_keyword_ability(Ability(..., from_keyword=...))`, left unmarked as a rulebook ability so its Strategy is played | `rulebook/terrain.py` |
 | A rulebook ability every card at a location has, as Dynasty Discard | `register_location_ability(Ability(..., from_rulebook=True))` | `rulebook/dynasty_discard.py` |
 | Gives every card you own an ability, as "the next time you use the rulebook Kharmic ability, you may ..." | `@granted_ability(id)` and effects returning `GrantSeatAbility(...)` | {card}`The Sacred Ground of the Phoenix` |
 | "Take an additional Battle or Interrupt from your target Ring ... ignoring bow costs" | `@granted_ability(id)` and `@granted_interrupt(id)` with effects returning `GrantSeatAbility(...)` and `AdditionalAction(seat, follow_ups)` | {card}`The Enlightened Path of the Dragon` |

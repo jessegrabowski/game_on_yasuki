@@ -30,6 +30,7 @@ yasuki_core.engine.rules.abilities.idioms
     register_trait_entry
     register_yu
     resolved_favor_actions
+    terrain_entry
 
 .. automodule:: yasuki_core.engine.rules.abilities.idioms
     :members:

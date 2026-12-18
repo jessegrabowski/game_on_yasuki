@@ -424,13 +424,6 @@ def test_a_rulebook_ability_may_not_take_a_key_a_printed_card_holds():
     assert "probe_only" not in _RULEBOOK_KEYS
 
 
-def test_a_keyword_ability_is_a_rulebook_ability():
-    plain = _ABILITIES["millet_farm"][0]
-
-    with pytest.raises(ValueError, match="is a rulebook ability"):
-        replace(plain, key="probe", from_keyword="Probe")
-
-
 def test_an_ability_builds_its_effects_one_way():
     plain = _ABILITIES["millet_farm"][0]
 

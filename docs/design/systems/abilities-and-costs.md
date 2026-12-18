@@ -124,10 +124,12 @@ abilities come with the Kharmic keyword (ShE datasheet). {func}`~.register_keywo
 it under the keyword its `from_keyword` names, and `abilities_for` reads
 {func}`~.effective_keywords` for the card, so a keyword another card grants brings the ability
 with it. It always carries a `key`, because it sits beside whatever the card prints, and an
-action naming no key means the card's own ability. `from_keyword` also decides what a card in
-hand does with it: a card's own hand ability is played, as a Strategy is, while a keyword ability
-is activated in place, so {func}`~.activatable` offers it from the hand and {func}`~.playable`
-leaves it out.
+action naming no key means the card's own ability. `from_rulebook` decides what a card in hand
+does with it: a card's own hand ability is played, as a Strategy is, while a keyword ability marked
+`from_rulebook` is activated in place, so {func}`~.activatable` offers it from the hand and
+{func}`~.playable` leaves it out. The Three Dynasties Terrain ability is the keyword ability left
+unmarked, because its CR entry puts the ability on the card while the keyword grants it, so a
+Terrain is played as the Strategy it is.
 
 A location ability is one the rulebook attaches to where a card sits, as Dynasty Discard is on
 every face-up Province card. {func}`~.register_location_ability` files it under each location its
@@ -137,7 +139,7 @@ every face-up Province card. {func}`~.register_location_ability` files it under 
 Every rulebook ability sets `Ability.from_rulebook`, whether a keyword confers it, a location does,
 or it sits on a proxy in a seat's rulebook zone as Cycle, Legacy and Inheritance do. Each is a
 player ability, so it plays no card, takes no keyword from the card it sits on, and is not announced
-as printed. A keyword ability that leaves `from_rulebook` unset is refused when it is built.
+as printed.
 
 ## What narrows a target list
 
