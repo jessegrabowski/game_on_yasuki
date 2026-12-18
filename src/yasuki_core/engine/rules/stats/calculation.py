@@ -116,7 +116,10 @@ def _modifiers(
         return
     for identity, modifier in changes:
         amount = modifier.amount
-        negated = max(negation.negated(modifier.stat, amount, identity) for negation in negations)
+        # Every negation's answer has the sign of the amount, so the largest is the most negated.
+        negated = max(
+            (negation.negated(modifier.stat, amount, identity) for negation in negations), key=abs
+        )
         if negated == 0:
             yield modifier
         elif negated != amount:

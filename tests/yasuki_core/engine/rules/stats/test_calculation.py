@@ -442,6 +442,17 @@ def _give_force(game: GameState, card: L5RCard, amount: int) -> None:
     )
 
 
+def test_a_second_negation_that_spares_a_penalty_does_not_restore_it():
+    samurai = _personality(force=5)
+    game = _game(samurai)
+    _negate(game, samurai, changes=StatChanges.PENALTIES, reaches_new=True)
+    _negate(game, samurai, changes=StatChanges.BONUSES, reaches_new=True)
+
+    _give_force(game, samurai, -3)
+
+    assert effective_force(game, samurai) == 5
+
+
 def _adjust_minus_one_force(game: GameState, card: L5RCard, delta: int) -> None:
     resolve_effects(game, [AdjustCounter(card.id, MINUS_1F, delta)])
 
