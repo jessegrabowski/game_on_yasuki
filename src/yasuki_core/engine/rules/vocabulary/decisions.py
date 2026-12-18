@@ -918,8 +918,9 @@ class ChooseCards(DecisionRequest):
         The fewest cards the seat may choose, zero when the effect is optional.
     maximum : int
         The most cards the seat may choose.
-    resolver : str
-        The registered choice resolver that turns the chosen ids into effects.
+    resolver : str or None
+        The registered choice resolver that turns the chosen ids into effects, or None where the
+        effect that asked takes the answer itself.
     source_id : str, optional
         A card id handed to the resolver as its context. Which card that is belongs to the resolver,
         often the one whose trigger raised the choice, sometimes the card being acted on. None
@@ -934,18 +935,22 @@ class ChooseCards(DecisionRequest):
         Named answers offered beside the cards, for a text whose alternative is not on the board:
         Tamori Tsushima creates a Yojimbo instead of putting a Ring into play. One of them is a
         whole answer, so a request carrying them takes one card at a time. Default none.
+    question : str or None, optional
+        What is being chosen, as the seat reads it, for a request with no resolver to have
+        registered a prompt. Default None.
     """
 
     minimum: int
     maximum: int
-    resolver: str
+    resolver: str | None
     source_id: str | None = None
     resolver_context: tuple[str, ...] = ()
     declinable: bool = False
     options: tuple[str, ...] = ()
+    question: str | None = None
 
     def prompt(self, partial: DecisionResponse = DecisionResponse()) -> str:
-        registered = CHOICE_PROMPTS.get(self.resolver)
+        registered = self.question if self.resolver is None else CHOICE_PROMPTS.get(self.resolver)
         asked = self._asked() if registered is None else registered
         note = self.limit_note(partial)
         return f"{asked} ({note})" if note else asked
@@ -975,7 +980,7 @@ class ChooseCards(DecisionRequest):
     @property
     def pick_label(self) -> str:
         """What picking one card does, as a client words the entry it offers on the card."""
-        return CHOICE_PICKS.get(self.resolver, "Choose")
+        return "Choose" if self.resolver is None else CHOICE_PICKS.get(self.resolver, "Choose")
 
     @property
     def names_one_answer(self) -> bool:

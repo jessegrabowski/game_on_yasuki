@@ -10,6 +10,7 @@ from yasuki_core.engine.rules.battle.records import BowExemption
 from yasuki_core.engine.rules.board.seats import cards_in_hand
 from yasuki_core.engine.rules.rulebook import favor_proxy
 from yasuki_core.engine.rules.rulebook.copies import may_enter_as_unique
+from yasuki_core.engine.rules.rulebook.entry_state import enter_in_entry_state
 from yasuki_core.engine.rules.rulebook.joining import may_join
 from yasuki_core.engine.rules.rulebook.recruit_restrictions import may_recruit
 from yasuki_core.engine.players import Cause, PlayerId, Rulebook, Trait
@@ -106,7 +107,7 @@ from yasuki_core.engine.table import (
     province_keys,
 )
 from yasuki_core.game_pieces.constants import Side
-from yasuki_core.game_pieces.prints import PersonalityPrint
+from yasuki_core.game_pieces.prints import AttachmentPrint, PersonalityPrint
 from yasuki_core.game_pieces.counters import Counter
 
 
@@ -1824,68 +1825,27 @@ class GrantKeyword(Effect):
 
 
 @dataclass(frozen=True, slots=True)
-class AttachCard(Effect):
-    """Attach a card to a Personality, from wherever it is.
-
-    The other half of the Equip distinction: a card that says "attach" reaches the same board as the
-    Equip action without its cost, its timing or its legality (CR, Equip). A card already in play
-    moves units. One elsewhere arrives on the battlefield first, and only if it may join its owner
-    (CR, Join).
-
-    Attributes
-    ----------
-    card_id : str
-        The card to attach.
-    target_id : str
-        The Personality it attaches to.
-    equip : bool, optional
-        Whether this is an Equip used as an effect: the Equip action's effects, announced as an
-        Equip, which a card reading "if he Equipped" counts. The card using it checks the Gold Cost
-        against what its action paid (CR, Equip). Default False, a plain attach.
-    """
-
-    card_id: str
-    target_id: str
-    equip: bool = False
-
-    @property
-    def subject_id(self) -> str:
-        return self.card_id
-
-    def describe(self) -> str:
-        verb = "equip" if self.equip else "attach"
-        return f"{verb} {self.card_id} to {self.target_id}"
-
-    def perform(self, game: GameState) -> list[GameEvent]:
-        card = game.table.cards_by_id.get(self.card_id)
-        personality = game.table.cards_by_id.get(self.target_id)
-        if card is None or personality is None:
-            return []
-        entering = not any(held is card for held in game.table.battlefield.cards)
-        if entering and not may_join(game, card.owner, card):
-            return []
-        hand = game.table.zones[ZoneKey(card.owner, ZoneRole.HAND)]
-        from_hand = any(held is card for held in hand.cards)
-        if entering:
-            ops.move_card(game.table, card, BATTLEFIELD, position=UNPLACED_BOARD_POS)
-        ops.attach_to_personality(game.table, card, personality)
-        if not entering:
-            return []
-        return [EnteredPlay(self.card_id, from_hand=from_hand, equipped=self.equip)]
-
-
-@dataclass(frozen=True, slots=True)
-class PutIntoPlay(Effect):
-    """Move ``card_id`` onto the battlefield, unplaced.
+class PutIntoPlay(InterruptingEffect):
+    """Move ``card_id`` onto the battlefield, unplaced, in the state :func:`~.entry_state_of` gives
+    it.
 
     What a card that puts itself into play does: an Edict, a Kata, a Terrain. The played card is
     not discarded afterward because it is no longer in hand (CR, Action Sequence step F).
     Does nothing for a card already there.
 
+    A card that is in play only attached arrives attached to what ``attaches_to`` names: a
+    Fortification to a Province, an attachment to a Personality. A Fortification with nothing named
+    pauses for its owner to choose one of their Provinces, and the answer takes this effect's place
+    with that Province named. While it has that to ask it is not open to the Interrupt step, and a
+    negation in force still stops it before the question.
+
     Attributes
     ----------
     card_id : str
         The card entering play.
+    attaches_to : str or ZoneKey or None, optional
+        What the card attaches to as it arrives: a Province, or the id of a Personality. Default
+        None, which asks a Fortification's owner for a Province.
     battlefield : int, optional
         The battlefield it enters play at, for a Terrain, which stands there in no unit (CR,
         Location). Default None, which puts it in its owner's home.
@@ -1893,9 +1853,15 @@ class PutIntoPlay(Effect):
         Ongoing records the card enters play under, as "if you put a Ring into play, while it
         remains in play, it does not count towards an Enlightenment Victory" has it. Laid as the
         card arrives, so no state-based action reads it without them. Default none.
+
+    Raises
+    ------
+    ValueError
+        If a card that attaches arrives with nothing of the right kind named.
     """
 
     card_id: str
+    attaches_to: str | ZoneKey | None = None
     battlefield: int | None = None
     entering_under: tuple[Ongoing, ...] = ()
 
@@ -1903,27 +1869,122 @@ class PutIntoPlay(Effect):
     def subject_id(self) -> str:
         return self.card_id
 
+    @property
+    def answers_in_place(self) -> bool:
+        """True: the Province chosen is not known until the seat answers, so no
+        :meth:`~.InterruptingEffect.possible_answers` are listed, and the answer is this effect
+        with it named."""
+        return True
+
+    def is_interruptible(self, game: GameState) -> bool:
+        """Whether nothing is left to ask. An Interrupt is spent as the effect it answers comes
+        up, ahead of any question, so one that still has to ask is not offered to the step."""
+        return not self.pauses(game)
+
+    def is_negatable(self, game: GameState) -> bool:
+        return self.negatable
+
+    def pauses(self, game: GameState) -> bool:
+        if self._host() is not None:
+            return False
+        card = self._entering(game)
+        return card is not None and keywords.FORTIFICATION in effective_keywords(game, card)
+
+    def request(self, game: GameState) -> DecisionRequest:
+        seat = game.table.cards_by_id[self.card_id].owner
+        return ChooseCards(
+            seat=seat,
+            candidates=tuple(key.token for key in province_keys(game.table, seat)),
+            minimum=1,
+            maximum=1,
+            resolver=None,
+            source_id=self.card_id,
+            question="Choose a Province for the Fortification",
+        )
+
+    def answered(self, choices: tuple[str, ...]) -> Effect:
+        return replace(self, attaches_to=ZoneKey.from_token(choices[0]))
+
     def describe(self) -> str:
         if self.battlefield is not None:
             return f"put {self.card_id} into play at battlefield {self.battlefield}"
         return f"put {self.card_id} into play"
 
     def perform(self, game: GameState) -> list[GameEvent]:
-        card = game.table.cards_by_id.get(self.card_id)
-        if card is None or any(held is card for held in game.table.battlefield.cards):
-            return []
-        if not may_join(game, card.owner, card):
+        card = self._entering(game)
+        if card is None:
             return []
         hand = game.table.zones[ZoneKey(card.owner, ZoneRole.HAND)]
         from_hand = any(held is card for held in hand.cards)
         ops.move_card(game.table, card, BATTLEFIELD, position=UNPLACED_BOARD_POS)
+        enter_in_entry_state(game, card)
+        host = self._host()
+        if keywords.FORTIFICATION in effective_keywords(game, card):
+            if not isinstance(host, ZoneKey):
+                raise ValueError(f"{card.id} is entering play with no Province to attach to")
+            ops.attach_to_province(game.table, card, host)
+        elif isinstance(host, str):
+            ops.attach_to_personality(game.table, card, game.table.cards_by_id[host])
+        elif isinstance(card.printed, AttachmentPrint):
+            raise ValueError(f"{card.id} is entering play with no Personality to attach to")
         # Not through place_unit: a Terrain is no unit, and the presence record it keeps is of
         # units alone.
         if self.battlefield is not None:
             assert game.attack is not None and 0 <= self.battlefield < len(game.attack.battlefields)
             ops.set_location(game.table, card, Location.at_battlefield(self.battlefield))
         game.ongoing.extend(self.entering_under)
-        return [EnteredPlay(self.card_id, from_hand=from_hand)]
+        return [self._arrival(from_hand)]
+
+    def _entering(self, game: GameState) -> L5RCard | None:
+        """The card, where it would enter play: one out of play that its owner may have join."""
+        card = game.table.cards_by_id.get(self.card_id)
+        if card is None or any(held is card for held in game.table.battlefield.cards):
+            return None
+        return card if may_join(game, card.owner, card) else None
+
+    def _host(self) -> str | ZoneKey | None:
+        """What the card attaches to, or None while nothing is named."""
+        return self.attaches_to
+
+    def _arrival(self, from_hand: bool) -> EnteredPlay:
+        return EnteredPlay(self.card_id, from_hand=from_hand)
+
+
+@dataclass(frozen=True, slots=True)
+class AttachCard(PutIntoPlay):
+    """Attach a card to the Personality ``attaches_to`` names, from wherever it is.
+
+    The other half of the Equip distinction: a card that says "attach" reaches the same board as the
+    Equip action without its cost, its timing or its legality (CR, Equip). A card already in play
+    moves units. One elsewhere is put into play attached, as :class:`PutIntoPlay` does it.
+
+    Attributes
+    ----------
+    equip : bool, optional
+        Whether this is an Equip used as an effect: the Equip action's effects, announced as an
+        Equip, which a card reading "if he Equipped" counts. The card using it checks the Gold Cost
+        against what its action paid (CR, Equip). Default False, a plain attach.
+    """
+
+    equip: bool = False
+
+    def describe(self) -> str:
+        verb = "equip" if self.equip else "attach"
+        return f"{verb} {self.card_id} to {self.attaches_to}"
+
+    def perform(self, game: GameState) -> list[GameEvent]:
+        by_id = game.table.cards_by_id
+        card = by_id.get(self.card_id)
+        personality = by_id.get(self.attaches_to) if isinstance(self.attaches_to, str) else None
+        if card is None or personality is None:
+            return []
+        if any(held is card for held in game.table.battlefield.cards):
+            ops.attach_to_personality(game.table, card, personality)
+            return []
+        return PutIntoPlay.perform(self, game)
+
+    def _arrival(self, from_hand: bool) -> EnteredPlay:
+        return EnteredPlay(self.card_id, from_hand=from_hand, equipped=self.equip)
 
 
 @dataclass(frozen=True, slots=True)
@@ -3023,24 +3084,20 @@ class DelayStraighten(Effect):
 
 
 @dataclass(frozen=True, slots=True)
-class Recruit(Effect):
-    """Bring ``card_id`` into play as a Recruit, in its entry state and with a Fortification
-    attached to a Province (CR, Recruit). What its arrival is followed by resolves behind the
-    reactions to it: its Sincerity tokens are removed, a Proclaim adds its Personal Honor, and the
-    Province it left is refilled.
+class Recruit(PutIntoPlay):
+    """Put ``card_id`` into play as a Recruit (CR, Recruit): what :class:`PutIntoPlay` does, for a
+    card that may be Recruited. What its arrival is followed by resolves behind the reactions to
+    it: its Sincerity tokens are removed, a Proclaim adds its Personal Honor, and the Province it
+    left is refilled.
 
     A card put into play is not Recruited, and only this effect's arrival reports ``recruited``.
 
     Attributes
     ----------
-    card_id : str
-        The card being Recruited.
     from_province : ZoneKey or None
-        The Province the card is Recruited from, or None for a card Recruited from anywhere else,
-        which leaves no Province to refill.
-    fortifies : ZoneKey or None, optional
-        The Province a Fortification Recruited from anywhere else attaches to, as its controller
-        chose (CR, Fortification). Default None.
+        The Province the card is Recruited from, which a Fortification attaches to, or None for a
+        card Recruited from anywhere else, which leaves no Province to refill and has a
+        Fortification's owner choose one (CR, Fortification).
     renew : bool, optional
         Whether the vacated Province refills face-up whatever the card's own Renew keyword says.
         Default False.
@@ -3048,15 +3105,9 @@ class Recruit(Effect):
         Whether the Recruit is Proclaimed. Default False.
     """
 
-    card_id: str
-    from_province: ZoneKey | None
-    fortifies: ZoneKey | None = None
+    from_province: ZoneKey | None = field(kw_only=True)
     renew: bool = False
     proclaim: bool = False
-
-    @property
-    def subject_id(self) -> str:
-        return self.card_id
 
     def describe(self) -> str:
         return f"recruit {self.card_id}"
@@ -3068,23 +3119,23 @@ class Recruit(Effect):
         The Honor Requirement is checked here rather than only where the rulebook offers a Recruit,
         so a card that Recruits by returning this effect meets it too.
         """
+        return self._entering(game) is not None
+
+    def _entering(self, game: GameState) -> L5RCard | None:
         # The Recruit procedure imports this module for the effects it resolves, so importing it
         # at the top would close that cycle.
         from yasuki_core.engine.rules.rulebook.recruit import meets_honor_requirement
 
-        card = game.table.cards_by_id[self.card_id]
-        if not may_join(game, card.owner, card) or not may_recruit(game, card.owner, card):
-            return False
-        return meets_honor_requirement(game, card)
+        card = PutIntoPlay._entering(self, game)
+        if card is None or not may_recruit(game, card.owner, card):
+            return None
+        return card if meets_honor_requirement(game, card) else None
 
-    def perform(self, game: GameState) -> list[GameEvent]:
-        # The Recruit procedure imports this module for the effects it resolves, so importing it
-        # here would close that cycle.
-        from yasuki_core.engine.rules.rulebook.recruit import bring_into_play
+    def _host(self) -> str | ZoneKey | None:
+        return self.from_province if self.attaches_to is None else self.attaches_to
 
-        if not self.would_happen(game):
-            return []
-        return bring_into_play(game, self)
+    def _arrival(self, from_hand: bool) -> EnteredPlay:
+        return EnteredPlay(self.card_id, from_hand=from_hand, recruited=True)
 
     def proclamation(self, game: GameState) -> tuple[Effect, ...]:
         """The Proclaim's Honor gain, the one part of what follows the arrival that is the Recruit

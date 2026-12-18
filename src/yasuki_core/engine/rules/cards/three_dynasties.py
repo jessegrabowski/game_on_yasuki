@@ -21,6 +21,7 @@ from yasuki_core.engine.rules.board.queries import (
     units_at,
 )
 from yasuki_core.engine.rules.board.seats import seat_stronghold, went_second
+from yasuki_core.engine.rules.gold.cost import effective_gold_cost
 from yasuki_core.engine.rules.effects import (
     AdjustCounter,
     AdjustPending,
@@ -44,6 +45,7 @@ from yasuki_core.engine.rules.effects import (
     MoveToHand,
     PayGold,
     PlaceInProvince,
+    PutIntoPlay,
     Show,
     ShuffleDeck,
     TurnFaceUp,
@@ -63,6 +65,7 @@ from yasuki_core.engine.rules.vocabulary.actions import ActionTiming, BattleDesi
 from yasuki_core.engine.rules.vocabulary.game_events import (
     ActionResolved,
     BattleSegmentStarted,
+    EnteredPlay,
     HonorChanged,
     NextTime,
     TurnBoundary,
@@ -73,7 +76,7 @@ from yasuki_core.engine.table import DeckKey, ZoneKey, ZoneRole, location_of
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import Side
 from yasuki_core.game_pieces.counters import CLOUT
-from yasuki_core.game_pieces.prints import EventPrint, PersonalityPrint
+from yasuki_core.game_pieces.prints import EventPrint, HoldingPrint, PersonalityPrint
 
 
 # --- Ancient Feud ---
@@ -205,6 +208,64 @@ register_ability(
         TERRAIN_KEYWORD_ABILITY,
         label="Absent Battle: Destroy a Terrain (if able). Put this Terrain into play.",
         battle_designators=frozenset({BattleDesignator.ABSENT}),
+        ruleset=ruleset.THREE_DYNASTIES.name,
+    ),
+)
+
+
+# --- Ide Igo, Caravan Master (Experienced) ---
+
+
+def _ide_igo_caravan_master_experienced_search_pool(
+    game: GameState, igo: L5RCard
+) -> tuple[str, ...]:
+    """The Holdings in his owner's Dynasty deck with lower Gold Cost than his."""
+    his_cost = effective_gold_cost(game, igo)
+    return tuple(
+        card.id
+        for card in game.table.decks[DeckKey(igo.owner, Side.DYNASTY)].cards
+        if isinstance(card.printed, HoldingPrint) and effective_gold_cost(game, card) < his_cost
+    )
+
+
+@on(EnteredPlay, "ide_igo_caravan_master_experienced", ruleset=ruleset.THREE_DYNASTIES.name)
+def _ide_igo_caravan_master_experienced_entered_play(ctx: TriggerContext) -> list[Effect]:
+    """ "After Igo enters play: Search your Dynasty deck for a Holding with lower Gold Cost and put
+    it into play, ignoring costs (bowed)." """
+    if ctx.event.card_id != ctx.card.id:
+        return []
+    pool = _ide_igo_caravan_master_experienced_search_pool(ctx.game, ctx.card)
+    if not pool:
+        return []
+    return [Choose(ctx.card.owner, pool, 1, 1, "ide_igo_caravan_master_experienced", ctx.card.id)]
+
+
+@choice_resolver(
+    "ide_igo_caravan_master_experienced",
+    prompt="Search your Dynasty deck for a Holding with lower Gold Cost",
+)
+def _resolve_ide_igo_caravan_master_experienced(
+    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+) -> list[Effect]:
+    return [PutIntoPlay(chosen[0]), ShuffleDeck(DeckKey(seat, Side.DYNASTY))]
+
+
+def _ide_igo_caravan_master_experienced_effects(
+    game: GameState, source: L5RCard, target: L5RCard
+) -> list[Effect]:
+    """ "Draw a card, then discard a card." """
+    seat = source.owner
+    return [DrawCard(seat), DiscardFromHand(seat, 1, seat, seat)]
+
+
+register_ability(
+    "ide_igo_caravan_master_experienced",
+    Ability(
+        timings=(ActionTiming.OPEN,),
+        cost=bow_cost,
+        targets=itself,
+        effects=_ide_igo_caravan_master_experienced_effects,
+        hits_every_target=True,
         ruleset=ruleset.THREE_DYNASTIES.name,
     ),
 )

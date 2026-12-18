@@ -86,9 +86,9 @@ Interrupt step, and the enter-play triggers happen the way they would otherwise.
 
 `rulebook/recruit.py` is the longest and the one to read first. It registers the rulebook Recruit
 as three abilities every face-up Province card carries, plain, Proclaimed and Invested, paid by
-{func}`~.recruit_gold` and resolved by {func}`~.recruit_effects`. {func}`~.bring_into_play` and
-{func}`~.effects_after_entering_play` are what the {class}`~.effects.Recruit` effect does. A card
-that Recruits calls {func}`~.recruit_card`.
+{func}`~.recruit_gold` and resolved by {func}`~.recruit_effects`. The {class}`~.effects.Recruit`
+effect is a {class}`~.PutIntoPlay` for a card that may be Recruited, followed by
+{func}`~.effects_after_entering_play`. A card that Recruits calls {func}`~.recruit_card`.
 
 `rulebook/equip.py` carries the attachment rules, including {func}`~.may_attach`,
 {func}`~.equip_targets` and {func}`~.creation_targets`, which judges a token template rather than

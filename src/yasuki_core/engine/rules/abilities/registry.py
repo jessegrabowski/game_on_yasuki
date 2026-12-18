@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from dataclasses import dataclass, replace
+from dataclasses import replace
 from typing import TypeGuard
 
 from yasuki_core.engine.table import controller_of
@@ -31,7 +31,6 @@ from yasuki_core.engine.rules.vocabulary.locations import location_holding
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.text_split import Ability as PrintedAbility
 from yasuki_core.game_pieces.text_split import split_text_box
-from yasuki_core.game_pieces.prints import HoldingPrint
 
 
 # Cards their controller may leave bowed rather than straightening at the start of their turn (the
@@ -68,51 +67,6 @@ register_invest = _INVEST.make_register()
 _INTERRUPTS: dict[str, tuple[Interrupt, ...]] = {}
 # The Interrupts a keyword confers on every card carrying it, by the keyword's lowercase form.
 KEYWORD_INTERRUPTS: dict[str, tuple[Interrupt, ...]] = {}
-
-
-@dataclass(frozen=True, slots=True)
-class EntryState:
-    """The state a card is in as it enters play. Arriving in a state is not a change of state: a
-    card entering play bowed did not bow (CR, Bowed and Unbowed), so nothing announces it and no
-    card reacts to it.
-
-    Attributes
-    ----------
-    bowed : bool or None
-        Whether the card arrives bowed. None leaves whatever was decided before this one. Default
-        None.
-    dishonorable : bool or None
-        Whether the Personality arrives dishonorable. None leaves his status as it stands, since
-        entering play does not change it (CR, Honorable and Dishonorable). Default None.
-    """
-
-    bowed: bool | None = None
-    dishonorable: bool | None = None
-
-    def over(self, base: "EntryState") -> "EntryState":
-        """This state laid over ``base``: every field set here wins, and the rest are ``base``'s."""
-        return EntryState(
-            bowed=base.bowed if self.bowed is None else self.bowed,
-            dishonorable=base.dishonorable if self.dishonorable is None else self.dishonorable,
-        )
-
-
-# Cards whose own text says what state they enter play in ("Enters play unbowed", "Gakuya enters
-# play dishonorable"). The handler answers for the card, given the game, and its answer is laid over
-# the rulebook's default.
-EntryStateHandler = Callable[[GameState, L5RCard], EntryState]
-ENTRY_STATES: HandlerRegistry[EntryStateHandler] = HandlerRegistry(
-    "entry states", "already names the state it enters play in"
-)
-entry_state = ENTRY_STATES.make_decorator()
-
-
-def entry_state_of(game: GameState, card: L5RCard) -> EntryState:
-    """The state ``card`` enters play in: the rulebook's default, a Holding bowed and anything else
-    unbowed with its status unchanged, under whatever the card's own text says."""
-    default = EntryState(bowed=isinstance(card.printed, HoldingPrint))
-    handler = ENTRY_STATES.get(card.printed_id, ruleset_name=game.ruleset.name)
-    return default if handler is None else handler(game, card).over(default)
 
 
 # Personalities whose text says they cannot attack: the Attacker may not assign them to a

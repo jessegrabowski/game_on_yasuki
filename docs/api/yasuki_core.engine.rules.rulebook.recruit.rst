@@ -7,7 +7,6 @@ yasuki_core.engine.rules.rulebook.recruit
 
 .. autosummary::
 
-    bring_into_play
     effects_after_entering_play
     is_recruit
     meets_honor_requirement

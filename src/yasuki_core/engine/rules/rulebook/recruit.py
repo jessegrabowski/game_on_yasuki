@@ -1,29 +1,25 @@
 from collections.abc import Callable
 from typing import TypeGuard
 
-from yasuki_core.engine import ops
 from yasuki_core.engine.registrar import FlagRegistry, HandlerRegistry
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules import triggers
 from yasuki_core.engine.rules.abilities.costs import priced_cost
 from yasuki_core.engine.rules.abilities.model import Ability, CardLocation
 from yasuki_core.engine.rules.abilities.registry import (
-    EntryState,
     effects_before_entering_play,
-    entry_state_of,
     ability_for,
     invest_amounts,
     register_location_ability,
 )
 from yasuki_core.engine.rules.board.clans import shares_seat_alignment
-from yasuki_core.engine.rules.board.queries import province_key_holding, province_zones
+from yasuki_core.engine.rules.board.queries import province_key_holding
 from yasuki_core.engine.rules.board.seats import cards_in_play
 from yasuki_core.engine.rules.effects import (
     AdjustCounter,
     Ask,
     AskAmount,
     Attributed,
-    Choose,
     Effect,
     GainHonor,
     Invest,
@@ -32,7 +28,6 @@ from yasuki_core.engine.rules.effects import (
     RefillProvince,
     SpendSeatOncePerTurn,
 )
-from yasuki_core.engine.rules.vocabulary.game_events import EnteredPlay, GameEvent
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
 from yasuki_core.engine.rules.legality import PROCLAIM, can_proclaim, recruit_cost
 from yasuki_core.engine.rules.rulebook.joining import may_join
@@ -41,7 +36,7 @@ from yasuki_core.engine.rules.vocabulary.actions import Action, ActionTiming, Ac
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.vocabulary.work import Provenance
 from yasuki_core.engine.rules.stats.card_values import effective_personal_honor
-from yasuki_core.engine.table import BATTLEFIELD, UNPLACED_BOARD_POS, ZoneKey, controller_of
+from yasuki_core.engine.table import controller_of
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.counters import SINCERITY
@@ -72,25 +67,8 @@ def recruit_card(
     if not meets_honor_requirement(game, card):
         return []
     payment = recruit_gold(game, card, lowered_by=lowered_by)
-    from_province = province_key_holding(game, seat, card.id)
-    if from_province is None and keywords.FORTIFICATION in effective_keywords(game, card):
-        slots = tuple(key.token for key, _ in province_zones(game, seat))
-        return [*payment, Choose(seat, slots, 1, 1, FORTIFY, card.id)]
-    arrival = Recruit(card.id, from_province=from_province, renew=renew)
+    arrival = Recruit(card.id, from_province=province_key_holding(game, seat, card.id), renew=renew)
     return [*payment, *recruit_effects(game, arrival)]
-
-
-FORTIFY = "fortify"
-
-
-@triggers.choice_resolver(FORTIFY, prompt="Choose a Province for the Fortification")
-def _recruit_into_the_chosen_province(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
-) -> list[Effect]:
-    """Recruit the Fortification, attaching it to the Province the seat named. A Province is a
-    slot rather than the card standing in it, so an empty one is as attachable as any other."""
-    arrival = Recruit(source_id, from_province=None, fortifies=ZoneKey.from_token(chosen[0]))
-    return recruit_effects(game, arrival)
 
 
 def recruit_effects(game: GameState, arrival: Recruit) -> list[Effect]:
@@ -100,35 +78,6 @@ def recruit_effects(game: GameState, arrival: Recruit) -> list[Effect]:
     card = game.table.cards_by_id[arrival.card_id]
     before = effects_before_entering_play(game, card)
     return [*(Attributed(effect, Provenance()) for effect in before), arrival]
-
-
-def bring_into_play(game: GameState, arrival: Recruit) -> list[GameEvent]:
-    """Move the Recruited card into play in its entry state, a Fortification attached to its
-    Province, and announce that it was Recruited."""
-    card = game.table.cards_by_id[arrival.card_id]
-    # Enter unplaced so the client clusters the new card into the seat's home row by the stronghold,
-    # rather than dropping it at the origin.
-    ops.move_card(game.table, card, BATTLEFIELD, position=UNPLACED_BOARD_POS)
-    _arrive(card, entry_state_of(game, card))
-    if keywords.FORTIFICATION in effective_keywords(game, card):
-        province = arrival.fortifies if arrival.from_province is None else arrival.from_province
-        if province is None:
-            raise ValueError(
-                f"{card.id} is a Fortification Recruited with no Province to attach to"
-            )
-        ops.attach_to_province(game.table, card, province)
-    return [EnteredPlay(card.id, recruited=True)]
-
-
-def _arrive(card: L5RCard, state: EntryState) -> None:
-    """Put ``card`` in its entry state. Direct writes, since arriving in a state is not bowing or
-    being dishonored (CR, Bowed and Unbowed) and nothing is announced."""
-    if state.bowed:
-        card.bow()
-    if state.dishonorable is True:
-        card.dishonor()
-    elif state.dishonorable is False:
-        card.rehonor()
 
 
 # What a card's own text says about the Province a Recruit leaves: Famous Bazaar's "After you

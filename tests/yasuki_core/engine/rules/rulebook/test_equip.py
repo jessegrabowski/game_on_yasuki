@@ -15,6 +15,7 @@ from yasuki_core.engine.rules.rulebook.equip import (
     creation_targets,
     equips_from_discard,
     has_caster,
+    resolve_equip,
     is_spell,
     may_cast_spells,
     equip_targets,
@@ -288,6 +289,27 @@ def test_attaching_as_an_effect_costs_nothing_and_asks_nothing():
     assert katana in game.table.battlefield.cards
     assert game.gold == gold_before
     assert [event.card_id for event in events] == [katana.id]
+
+
+def test_a_paid_equip_that_does_not_arrive_is_refused():
+    game = two_seat_game()
+    hero = put_in_play(game, personality("hero"))
+    katana = put_in_play(game, attachment("katana"))
+
+    with pytest.raises(RuntimeError, match="did not enter play"):
+        resolve_equip(game, katana.id, hero.id)
+
+
+def test_a_face_down_card_attached_from_out_of_play_arrives_face_up():
+    game = two_seat_game()
+    hero = put_in_play(game, personality("hero"))
+    katana = register(game.table, attachment("katana"))
+    katana.turn_face_down()
+
+    AttachCard(katana.id, hero.id).perform(game)
+
+    assert katana.face_up
+    assert game.table.units == {katana.id: hero.id}
 
 
 def test_attaching_a_card_already_in_play_moves_it_without_re_entering():

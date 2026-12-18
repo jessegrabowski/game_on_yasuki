@@ -729,7 +729,7 @@ def _advance(game: GameState, frames: list[_Frame]) -> None:
                 _stash(game, frames)
                 game.stack.append(ApplyEffects((effect.effect,), effect.provenance))
                 return
-            stands = as_modified(game, effect) if _modifiable(effect, provenance) else effect
+            stands = as_modified(game, effect) if _modifiable(game, effect, provenance) else effect
             impending = stands.impending(game)
             unannounced = [
                 event for event in impending if _announced_as(event) not in top.announced
@@ -741,7 +741,7 @@ def _advance(game: GameState, frames: list[_Frame]) -> None:
                 top.pending.insert(0, popped)
                 frames.append(_Events(unannounced))
                 continue
-            if _modifiable(effect, provenance):
+            if _modifiable(game, effect, provenance):
                 effect = _modified(game, effect)
             if not provenance.paying:
                 effect = negate_committed(game, effect, provenance)
@@ -842,7 +842,7 @@ def _group_impending(
     ``once`` negation hiding only the first member it will spend itself on. Empty when nothing
     answers any of it. A member the forecast misses is announced as it comes up."""
     members = [
-        as_modified(game, member) if _modifiable(member, provenance) else member
+        as_modified(game, member) if _modifiable(game, member, provenance) else member
         for member in _group_members(effects)
     ]
     impending = [(member, member.impending(game)) for member in members]
@@ -880,10 +880,12 @@ def _will_be_negated(game: GameState, stands: Effect, provenance: Provenance) ->
     return not provenance.paying and would_negate(game, stands, provenance, [])
 
 
-def _modifiable(effect: Effect, provenance: Provenance) -> bool:
+def _modifiable(game: GameState, effect: Effect, provenance: Provenance) -> bool:
     """Whether the Interrupts taken against the action can modify ``effect``: one of the action's
     own effects, other than a question it asks."""
-    return provenance.interruptible and not isinstance(effect, InterruptingEffect)
+    return provenance.interruptible and (
+        not isinstance(effect, InterruptingEffect) or effect.is_interruptible(game)
+    )
 
 
 def happens_as(game: GameState, first: Effect, committing: Effect) -> bool:

@@ -21,7 +21,12 @@ commits each in turn, draining the events they raise until no further events are
 An `InterruptingEffect` pauses the cascade rather than committing. The walker records the decision
 its `request` returns, stashes the remainder of the cascade, and resumes once the seat answers. An
 effect cannot declare itself interrupting without supplying that decision, because `request` is
-abstract on the category.
+abstract on the category. Most are questions and nothing else. A few are effects that ask only when
+they must, and commit like any other when `pauses` says there is nothing to ask: `DiscardFromHand`
+asks when its holder has more cards than it takes, and `PutIntoPlay` asks which Province a
+Fortification attaches to when none is named. An Interrupt is spent as the effect it answers comes
+up, ahead of any question, so `PutIntoPlay` is open to the Interrupt step only when it has nothing
+to ask.
 
 An action's own effects are held beneath the Interrupt step before any of them resolves. The
 walker leaves them on the stack as a `HeldAction` while an Interrupt round is open over them, opens

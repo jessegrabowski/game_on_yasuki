@@ -27,6 +27,7 @@ from yasuki_core.engine.rules.effects import (
     Destroy,
     Fear,
     Discard,
+    DrawCard,
     DiscardFavor,
     DiscardFromHand,
     Dishonor,
@@ -35,7 +36,9 @@ from yasuki_core.engine.rules.effects import (
     GainHonor,
     GainProvince,
     PlaceInProvince,
+    PutIntoPlay,
     Effect,
+    Recruit,
     Rehonor,
     ReshuffleFromHand,
     RevokeGrants,
@@ -43,6 +46,7 @@ from yasuki_core.engine.rules.effects import (
     TurnOver,
     seppuku,
     TakeFavor,
+    To,
     InterruptingEffect,
     LookAtHand,
     Unpayable,
@@ -66,6 +70,7 @@ from yasuki_core.engine.rules.vocabulary.modifiers import (
     Stat,
 )
 from yasuki_core.engine.table import DeckKey, TableState, ZoneKey, ZoneRole, province_keys
+from yasuki_core.engine.zones import ProvinceZone
 from yasuki_core.game_pieces.constants import AttachmentType, Side
 from yasuki_core.game_pieces.prints import AttachmentPrint, PersonalityPrint
 from yasuki_core.game_pieces.counters import WEALTH
@@ -1092,3 +1097,106 @@ def test_a_card_that_never_reached_play_is_remembered_not_at_all():
     resolve_effects(game, [Discard("unplayed", PlayerId.P1)])
 
     assert "unplayed" not in game.last_known
+
+
+def test_a_card_put_into_play_arrives_in_its_entry_state_without_bowing():
+    game = two_seat_game()
+    farm = register(game.table, holding("farm"))
+    hero = register(game.table, personality("hero"))
+
+    events = [*PutIntoPlay("farm").perform(game), *PutIntoPlay("hero").perform(game)]
+
+    assert farm.bowed
+    assert not hero.bowed
+    assert events == [EnteredPlay("farm"), EnteredPlay("hero")]
+
+
+def test_a_fortification_put_into_play_attaches_to_the_province_its_owner_chooses():
+    game = two_seat_game()
+    wall = register(game.table, holding("wall", keywords=("Fortification",)))
+    provinces = tuple(ZoneKey(PlayerId.P1, ZoneRole.PROVINCE, index) for index in range(2))
+    for key in provinces:
+        game.table.zones[key] = ProvinceZone(owner=PlayerId.P1)
+    drawn = register(game.table, fate_card("drawn", PlayerId.P1))
+    game.table.decks[DeckKey(PlayerId.P1, Side.FATE)].cards = [drawn]
+
+    resolve_effects(game, [To(PutIntoPlay("wall"), (DrawCard(PlayerId.P1),))])
+
+    assert game.pending.seat is PlayerId.P1
+    assert game.pending.candidates == tuple(key.token for key in provinces)
+    assert game.pending.prompt() == "Choose a Province for the Fortification"
+    assert not any(held is wall for held in game.table.battlefield.cards)
+
+    submit(game, DecisionResponse((provinces[1].token,)))
+
+    assert game.table.province_attachments["wall"] == provinces[1]
+    assert wall.bowed
+    assert drawn in game.table.zones[ZoneKey(PlayerId.P1, ZoneRole.HAND)].cards
+
+
+def test_an_arrival_is_open_to_the_interrupt_step_only_with_nothing_left_to_ask():
+    game = two_seat_game()
+    register(game.table, holding("wall", keywords=("Fortification",)))
+    register(game.table, holding("farm"))
+    province = ZoneKey(PlayerId.P1, ZoneRole.PROVINCE, 0)
+    game.table.zones[province] = ProvinceZone(owner=PlayerId.P1)
+
+    assert not PutIntoPlay("wall").is_interruptible(game)
+    assert PutIntoPlay("wall", attaches_to=province).is_interruptible(game)
+    assert PutIntoPlay("farm").is_interruptible(game)
+    assert Recruit("wall", from_province=province).is_interruptible(game)
+    assert PutIntoPlay("wall").is_negatable(game)
+
+
+def test_a_fortification_reaching_play_with_no_province_named_is_refused():
+    game = two_seat_game()
+    register(game.table, holding("wall", keywords=("Fortification",)))
+
+    with pytest.raises(ValueError, match="no Province to attach to"):
+        PutIntoPlay("wall").perform(game)
+
+
+def test_an_attachment_put_into_play_attaches_to_the_personality_named():
+    game = two_seat_game()
+    hero = put_in_play(game, personality("hero"))
+    register(game.table, attachment("blade"))
+
+    resolve_effects(game, [PutIntoPlay("blade", attaches_to="hero")])
+
+    assert game.table.units["blade"] == hero.id
+
+
+def test_an_attachment_put_into_play_with_no_personality_named_is_refused():
+    game = two_seat_game()
+    register(game.table, attachment("blade"))
+
+    with pytest.raises(ValueError, match="no Personality to attach to"):
+        PutIntoPlay("blade").perform(game)
+
+
+def test_a_fortification_recruited_from_outside_a_province_asks_the_same_question():
+    game = two_seat_game()
+    register(game.table, holding("wall", keywords=("Fortification",)))
+    province = ZoneKey(PlayerId.P1, ZoneRole.PROVINCE, 0)
+    game.table.zones[province] = ProvinceZone(owner=PlayerId.P1)
+
+    resolve_effects(game, [Recruit("wall", from_province=None)])
+
+    assert game.pending.prompt() == "Choose a Province for the Fortification"
+
+    submit(game, DecisionResponse((province.token,)))
+
+    assert game.table.province_attachments["wall"] == province
+    assert EnteredPlay("wall", recruited=True) in game.turn_events
+
+
+def test_a_fortification_put_into_play_with_its_province_named_asks_nothing():
+    game = two_seat_game()
+    register(game.table, holding("wall", keywords=("Fortification",)))
+    province = ZoneKey(PlayerId.P1, ZoneRole.PROVINCE, 0)
+    game.table.zones[province] = ProvinceZone(owner=PlayerId.P1)
+
+    resolve_effects(game, [PutIntoPlay("wall", attaches_to=province)])
+
+    assert game.pending is None
+    assert game.table.province_attachments["wall"] == province
