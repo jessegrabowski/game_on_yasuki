@@ -215,8 +215,8 @@ Two-Handed on a Berserker. A card that changes a Province's strength uses
 `@province_stat_grant`. Its handler is handed the Province and no stat, since a Province's one stat
 is its strength, and names the Province its text reaches: {card}`Makeshift Fortifications` the one
 it is attached to. A card whose text puts a minimum or a maximum on a card's stat uses
-`@card_stat_limit`, and one that limits a Province's strength uses `@province_stat_limit`.
-Either handler returns {class}`~.Limits`, as {card}`Mahatsu Sensei` gives its Stronghold a minimum Gold Production of 3. A minimum an action gives for a duration is a recorded {class}`~.Minimum`
+`@card_stat_limit`, and one that limits a Province's strength uses `@province_stat_limit`, as
+{card}`Ancient Feud` does. Either handler returns {class}`~.Limits`, as {card}`Mahatsu Sensei` gives its Stronghold a minimum Gold Production of 3. A minimum an action gives for a duration is a recorded {class}`~.Minimum`
 instead, because the card that gave it need not stay in play.
 
 A card that negates bonuses or penalties returns {class}`~.GrantStatChangeNegation`. Only the

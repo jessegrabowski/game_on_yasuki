@@ -63,6 +63,7 @@ If you have never written one, read [What a card is](what_a_card_is.md) and
 | Changes the strength of an attack | `@attack_strength_against(id)` | {card}`Aseth's Legion` |
 | Changes a Province's strength | `@province_stat_grant(id)`, whose handler is handed the Province | {card}`Defensive Memorial` |
 | "... has a minimum Gold Production of 3", "... have a maximum Force of 3", as a trait | `@card_stat_limit(id)`, whose handler returns `Limits(minimum=..., maximum=...)` | {card}`Mahatsu Sensei` |
+| "This battlefield's Province has a maximum strength equal to ..." | `@province_stat_limit(id)`, whose handler is handed the Province and returns `Limits` | {card}`Ancient Feud` |
 | "X challenges Y to a duel" | effects returning `StartDuel(...)` | {card}`Sanctioned Duel` |
 | "...to a duel of Force", or any duel stat the arc does not default to | effects returning `GrantDuelStat(...)` | {card}`Hida Haikeru` |
 | "As a Focus Effect, ..." | `@focus_effect(id)` | {card}`Discretionary Valor` |

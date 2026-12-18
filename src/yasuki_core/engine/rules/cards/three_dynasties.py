@@ -1,8 +1,16 @@
+from dataclasses import replace
+
 from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.abilities.costs import bow_cost, no_cost
-from yasuki_core.engine.rules.abilities.model import Ability, CardLocation, itself
-from yasuki_core.engine.rules.abilities.registry import register_ability
+from yasuki_core.engine.rules.abilities.model import (
+    Ability,
+    CardLocation,
+    Interrupt,
+    Interruption,
+    itself,
+)
+from yasuki_core.engine.rules.abilities.registry import register_ability, register_interrupt
 from yasuki_core.engine.rules.attack_effects import attack_strength_against
 from yasuki_core.engine.rules.board.counts_as import Asking
 from yasuki_core.engine.rules.board.queries import (
@@ -10,10 +18,12 @@ from yasuki_core.engine.rules.board.queries import (
     province_zones,
     rings_to_search,
     top_of_deck,
+    units_at,
 )
-from yasuki_core.engine.rules.board.seats import went_second
+from yasuki_core.engine.rules.board.seats import seat_stronghold, went_second
 from yasuki_core.engine.rules.effects import (
     AdjustCounter,
+    AdjustPending,
     AttackEffect,
     RangedAttack,
     Straighten,
@@ -41,9 +51,12 @@ from yasuki_core.engine.rules.effects import (
 from yasuki_core.engine.rules.negation import register_negation_in_play
 from yasuki_core.engine.rules.triggers import TriggerContext, choice_resolver, on
 from yasuki_core.engine.rules.rulebook.looks import TAKE_ONE_AND_SHUFFLE
+from yasuki_core.engine.rules.rulebook.terrain import TERRAIN_KEYWORD_ABILITY
 from yasuki_core.engine.rules.state import GameState
+from yasuki_core.engine.rules.stats.calculation import printed_stat
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
-from yasuki_core.engine.rules.stats.stat_grants import card_stat_grant
+from yasuki_core.engine.rules.stats.stat_grants import card_stat_grant, province_stat_grant
+from yasuki_core.engine.rules.stats.stat_limits import Limits, NO_LIMITS, province_stat_limit
 from yasuki_core.engine.rules.units.composition import followers_of, is_follower
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming, BattleDesignator
@@ -61,6 +74,26 @@ from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import Side
 from yasuki_core.game_pieces.counters import CLOUT
 from yasuki_core.game_pieces.prints import EventPrint, PersonalityPrint
+
+
+# --- Ancient Feud ---
+
+
+@province_stat_limit("ancient_feud", ruleset=ruleset.THREE_DYNASTIES.name)
+def _ancient_feud_stat_limit(game: GameState, source: L5RCard, province: ZoneKey) -> Limits:
+    """ "This battlefield's Province has a maximum strength equal to its printed strength." The
+    strength a Province prints is the one its owner's Stronghold prints, since what a Sensei gives
+    is a modifier (CR, Sensei)."""
+    attack = game.attack
+    battlefield = location_of(game.table, source).battlefield
+    if attack is None or battlefield is None:
+        return NO_LIMITS
+    if province != attack.battlefields[battlefield].province:
+        return NO_LIMITS
+    stronghold = seat_stronghold(game, province.owner)
+    if stronghold is None:
+        return NO_LIMITS
+    return Limits(maximum=printed_stat(stronghold, Stat.PROVINCE_STRENGTH))
 
 
 # --- Archer's Position ---
@@ -143,6 +176,38 @@ def _contentious_terrain_stat_grant(
     if battlefield is None or location_of(game.table, card).battlefield != battlefield:
         return ()
     return (CONTENTIOUS_TERRAIN_FORCE,)
+
+
+# --- Flooded Pass ---
+
+FLOODED_PASS_PROVINCE_STRENGTH = 2
+
+
+@province_stat_grant("flooded_pass", ruleset=ruleset.THREE_DYNASTIES.name)
+def _flooded_pass_stat_grant(
+    game: GameState, source: L5RCard, province: ZoneKey
+) -> tuple[int, ...]:
+    """ "This Province has +2PS for each attacking Personality." """
+    attack = game.attack
+    battlefield = location_of(game.table, source).battlefield
+    if attack is None or battlefield is None:
+        return ()
+    if province != attack.battlefields[battlefield].province:
+        return ()
+    attacking = units_at(game, battlefield, attack.attacker)
+    return (FLOODED_PASS_PROVINCE_STRENGTH * len(attacking),)
+
+
+# "This Terrain's ability has Absent."
+register_ability(
+    "flooded_pass",
+    replace(
+        TERRAIN_KEYWORD_ABILITY,
+        label="Absent Battle: Destroy a Terrain (if able). Put this Terrain into play.",
+        battle_designators=frozenset({BattleDesignator.ABSENT}),
+        ruleset=ruleset.THREE_DYNASTIES.name,
+    ),
+)
 
 
 # --- Imperial Assembly (Experienced) ---
@@ -262,6 +327,7 @@ def _lonely_battlefield_stat_grant(
 # --- Outer Walls ---
 
 OUTER_WALLS_STRENGTH = 3
+OUTER_WALLS_RANGED_PENALTY = -2
 
 
 def _outer_walls_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
@@ -290,6 +356,27 @@ register_ability(
         hits_every_target=True,
         located_at=(CardLocation.HAND,),
         battle_designators=frozenset({BattleDesignator.ABSENT}),
+        ruleset=ruleset.THREE_DYNASTIES.name,
+    ),
+)
+
+
+def _outer_walls_interrupt(game: GameState, source: L5RCard, effect: RangedAttack) -> Interruption:
+    return Interruption(
+        replacement=effect, effects=(AdjustPending(effect, OUTER_WALLS_RANGED_PENALTY),)
+    )
+
+
+# "Reaction: After a :ranged:'s target is chosen: Give it -2 strength." Three Dynasties takes a
+# Reaction to an action's targets where earlier arcs had the Interrupt step (CR, Action Sequence
+# step D), so the Interrupt step offers it. A Ranged Attack no action makes, or one whose target is
+# chosen as its action resolves, has no such step and is not answered.
+register_interrupt(
+    "outer_walls",
+    Interrupt(
+        answers=RangedAttack,
+        interrupt=_outer_walls_interrupt,
+        printed_index=1,
         ruleset=ruleset.THREE_DYNASTIES.name,
     ),
 )
