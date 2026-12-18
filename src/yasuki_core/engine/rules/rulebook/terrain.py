@@ -12,15 +12,14 @@ TERRAIN_KEYWORD_ENTRY = "terrain_keyword_entry"
 # keyword" (Three Dynasties CR, Terrain), so it is left unmarked as a rulebook ability and its
 # Strategy is played. Earlier arcs print the ability on each Terrain, which register_terrain models
 # card by card.
-register_keyword_ability(
-    replace(
-        terrain_entry(
-            timings=(ActionTiming.BATTLE,),
-            ability_keywords=frozenset(),
-            ruleset=ruleset.THREE_DYNASTIES.name,
-        ),
-        label="Battle: Destroy a Terrain (if able). Put this Terrain into play.",
-        key=TERRAIN_KEYWORD_ENTRY,
-        from_keyword=keywords.TERRAIN,
-    )
+TERRAIN_KEYWORD_ABILITY = replace(
+    terrain_entry(
+        timings=(ActionTiming.BATTLE,),
+        ability_keywords=frozenset(),
+        ruleset=ruleset.THREE_DYNASTIES.name,
+    ),
+    label="Battle: Destroy a Terrain (if able). Put this Terrain into play.",
+    key=TERRAIN_KEYWORD_ENTRY,
+    from_keyword=keywords.TERRAIN,
 )
+register_keyword_ability(TERRAIN_KEYWORD_ABILITY)

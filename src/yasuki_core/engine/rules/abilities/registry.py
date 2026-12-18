@@ -200,11 +200,15 @@ def register_ability(printed_id: str, value: Ability) -> None:
     second ability arrives unkeyed, or if it repeats a key already registered for the card. Two
     abilities naming different rulesets are never read together, so they do not collide. Raise
     ValueError as well for a printed ability under a key the rulebook uses, or a rulebook ability
-    under a key a printed card holds, since a rulebook action is recognized by its key alone.
+    under a key a printed card holds, since a rulebook action is recognized by its key alone. The
+    one printed ability allowed a rulebook key is the card's own version of an ability a keyword
+    confers, as in "This Terrain's ability has Absent": it names that keyword as its
+    ``from_keyword`` and takes the conferred ability's key, and the card has it in place of the
+    conferred one.
     """
     if value.from_rulebook:
         _refuse_printed_key(value.key)
-    elif value.key in _RULEBOOK_KEYS:
+    elif value.key in _RULEBOOK_KEYS and not _confers(value.from_keyword, value.key):
         raise ValueError(f"{printed_id} keys an ability {value.key!r}, which the rulebook reserves")
     registered = _ABILITIES.get(printed_id, ())
     beside = [held for held in registered if read_together(held.ruleset, value.ruleset)]
@@ -237,6 +241,13 @@ def holds_seat_grant(game: GameState, seat: PlayerId) -> bool:
 # The keys the rulebook's own abilities are registered under, wherever they sit. A printed card
 # may not take one, which is what lets a rulebook action be recognized by its key alone.
 _RULEBOOK_KEYS: set[str] = set()
+
+
+def _confers(keyword: str | None, key: str | None) -> bool:
+    """Whether ``keyword`` confers an ability keyed ``key``."""
+    if keyword is None:
+        return False
+    return any(held.key == key for held in KEYWORD_ABILITIES.get(keyword.lower(), ()))
 
 
 def _refuse_printed_key(key: str | None) -> None:
@@ -422,10 +433,11 @@ def abilities_for(game: GameState, card: L5RCard) -> tuple[Ability, ...]:
     it or every card of its owner's, in the order they were granted, then the ones its keywords
     confer, then the ones the rulebook confers on every card where it sits. A conferred ability
     yields to a granted one under the same key, which is how a card changes a rulebook ability for
-    a while."""
+    a while, and to a printed one, which is how a card prints its own version of the ability its
+    keyword confers."""
     printed = printed_abilities(game, card)
     granted = _granted(game, card, GRANTED_ABILITIES)
-    shadowed = {held.key for held in granted}
+    shadowed = {held.key for held in (*printed, *granted)}
     conferred = tuple(held for held in _conferred(game, card) if held.key not in shadowed)
     held = (*printed, *granted, *conferred)
     if not any(ability.challenges_target for ability in held):

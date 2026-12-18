@@ -391,6 +391,27 @@ def test_a_granted_ability_under_a_keyword_abilitys_key_stands_in_for_it():
         GRANTED_ABILITIES.pop("grant_probe", None)
 
 
+def test_a_printed_ability_naming_the_keyword_stands_in_for_the_ability_it_confers():
+    plain = _ABILITIES["millet_farm"][0]
+    conferred = replace(plain, key="probe", from_keyword="Probe", from_rulebook=True)
+    register_keyword_ability(conferred)
+
+    try:
+        with pytest.raises(ValueError, match="which the rulebook reserves"):
+            register_ability("own_probe", replace(plain, key="probe", from_keyword="Other"))
+        register_ability("own_probe", replace(plain, key="probe", from_keyword="Probe"))
+        game = two_seat_game()
+        own = put_in_play(game, holding("own", printed_id="own_probe", keywords=("probe",)))
+        farm = put_in_play(game, holding("farm", printed_id="millet_farm", keywords=("probe",)))
+
+        assert abilities_for(game, own) == _ABILITIES["own_probe"]
+        assert ability_for(game, farm, "probe") is conferred
+    finally:
+        KEYWORD_ABILITIES.pop("probe", None)
+        _RULEBOOK_KEYS.discard("probe")
+        _ABILITIES.pop("own_probe", None)
+
+
 def test_a_keyword_ability_must_name_its_keyword_and_a_key():
     plain = _ABILITIES["millet_farm"][0]
 
