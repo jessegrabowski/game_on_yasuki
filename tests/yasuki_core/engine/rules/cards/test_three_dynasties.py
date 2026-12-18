@@ -19,6 +19,7 @@ from yasuki_core.engine.rules.effects import (
     MoveToHand,
     PlaceInProvince,
     PlaceOnDeck,
+    PutIntoPlay,
     RangedAttack,
 )
 from yasuki_core.engine.rules.gold.producers import reachable_gold
@@ -803,3 +804,85 @@ def test_lakeside_retreat_straightens_a_chosen_card_before_the_battle_resolves()
 
     assert isinstance(choice, ChooseCards) and choice.candidates == ("home",)
     assert not session.game.table.cards_by_id["home"].bowed
+
+
+def _igo_game(*, cheaper_holding: bool = True) -> EngineSession:
+    """Ide Igo in a Province, with a Dynasty deck holding one Holding at each of 3 and 4 Gold and a
+    1 Gold Personality."""
+    state = TableState.empty_two_seat()
+    igo = personality("igo", printed_id="ide_igo_caravan_master_experienced", gold_cost=4)
+    state.zones[ZoneKey(P1, ZoneRole.PROVINCE, 0)] = ProvinceZone(
+        owner=P1, cards=[register(state, igo)]
+    )
+    deck = [holding("dear", gold_cost=4), personality("cheap-samurai", gold_cost=1)]
+    if cheaper_holding:
+        deck.append(holding("cheap", gold_cost=3))
+    for card in deck:
+        card.turn_face_down()
+    state.decks[DeckKey(P1, Side.DYNASTY)].cards = [register(state, card) for card in deck]
+    state.zones[ZoneKey(P1, ZoneRole.HAND)].cards = [register(state, fate_card("held", P1))]
+    state.decks[DeckKey(P1, Side.FATE)].cards = [register(state, fate_card("drawn", P1))]
+    return EngineSession.start(state, P1, ruleset=ruleset.THREE_DYNASTIES)
+
+
+def test_ide_igo_puts_a_holding_with_lower_gold_cost_into_play_from_his_dynasty_deck():
+    session = _igo_game()
+
+    resolve_effects(session.game, [PutIntoPlay("igo")])
+
+    assert session.game.pending.candidates == ("cheap",)
+
+    session.submit(P1, DecisionResponse(("cheap",)))
+
+    found = session.game.table.cards_by_id["cheap"]
+    assert _in_play(session, "cheap")
+    assert found.bowed and found.face_up
+    deck = session.game.table.decks[DeckKey(P1, Side.DYNASTY)].cards
+    assert "cheap" not in {card.id for card in deck}
+
+
+def test_ide_igo_puts_a_fortification_into_play_on_the_province_his_owner_chooses():
+    session = _igo_game()
+    table = session.game.table
+    wall = register(table, holding("wall", gold_cost=2, keywords=("Fortification",)))
+    table.decks[DeckKey(P1, Side.DYNASTY)].cards.append(wall)
+    province = ZoneKey(P1, ZoneRole.PROVINCE, 1)
+    table.zones[province] = ProvinceZone(owner=P1)
+
+    resolve_effects(session.game, [PutIntoPlay("igo")])
+    session.submit(P1, DecisionResponse(("wall",)))
+    session.submit(P1, DecisionResponse((province.token,)))
+
+    assert table.province_attachments["wall"] == province
+    assert session.game.pending is None
+
+
+def test_ide_igo_finds_nothing_in_a_deck_with_no_holding_of_lower_gold_cost():
+    session = _igo_game(cheaper_holding=False)
+
+    resolve_effects(session.game, [PutIntoPlay("igo")])
+
+    assert session.game.pending is None
+    assert not _in_play(session, "dear")
+
+
+def test_ide_igo_searches_only_as_he_enters_play_himself():
+    session = _igo_game()
+    resolve_effects(session.game, [PutIntoPlay("igo")])
+    session.submit(P1, DecisionResponse(("cheap",)))
+
+    resolve_effects(session.game, [PutIntoPlay("cheap-samurai")])
+
+    assert _in_play(session, "cheap-samurai")
+    assert session.game.pending is None
+
+
+def test_ide_igo_bows_to_draw_a_card_then_discard_a_card():
+    session = _igo_game(cheaper_holding=False)
+    resolve_effects(session.game, [PutIntoPlay("igo")])
+
+    session.act(P1, ActivateAbility("igo"))
+    session.submit(P1, DecisionResponse(("held",)))
+
+    assert _hand(session) == ["drawn"]
+    assert session.game.table.cards_by_id["igo"].bowed
