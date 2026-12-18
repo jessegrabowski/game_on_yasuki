@@ -3,6 +3,7 @@ from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.abilities.costs import bow_cost, no_cost
 from yasuki_core.engine.rules.abilities.model import Ability, CardLocation, itself
 from yasuki_core.engine.rules.abilities.registry import register_ability
+from yasuki_core.engine.rules.attack_effects import attack_strength_against
 from yasuki_core.engine.rules.board.counts_as import Asking
 from yasuki_core.engine.rules.board.queries import (
     owned_carrying,
@@ -13,6 +14,9 @@ from yasuki_core.engine.rules.board.queries import (
 from yasuki_core.engine.rules.board.seats import went_second
 from yasuki_core.engine.rules.effects import (
     AdjustCounter,
+    AttackEffect,
+    RangedAttack,
+    Straighten,
     WinGame,
     LEAVES_PLAY,
     Banish,
@@ -38,21 +42,42 @@ from yasuki_core.engine.rules.negation import register_negation_in_play
 from yasuki_core.engine.rules.triggers import TriggerContext, choice_resolver, on
 from yasuki_core.engine.rules.rulebook.looks import TAKE_ONE_AND_SHUFFLE
 from yasuki_core.engine.rules.state import GameState
+from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
+from yasuki_core.engine.rules.stats.stat_grants import stat_grant
+from yasuki_core.engine.rules.units.composition import followers_of, is_follower
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming, BattleDesignator
 from yasuki_core.engine.rules.vocabulary.game_events import (
     ActionResolved,
+    BattleSegmentStarted,
     HonorChanged,
     NextTime,
     TurnBoundary,
 )
-from yasuki_core.engine.rules.vocabulary.segments import Boundary
+from yasuki_core.engine.rules.vocabulary.segments import BattleSegment, Boundary
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Negation, Stat
-from yasuki_core.engine.table import DeckKey, ZoneKey, ZoneRole
+from yasuki_core.engine.table import DeckKey, ZoneKey, ZoneRole, location_of
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import Side
 from yasuki_core.game_pieces.counters import CLOUT
-from yasuki_core.game_pieces.prints import EventPrint
+from yasuki_core.game_pieces.prints import EventPrint, PersonalityPrint
+
+
+# --- Archer's Position ---
+
+ARCHERS_POSITION_BONUS = 1
+ARCHERS_POSITION_PENALTY = -1
+
+
+@attack_strength_against("archers_position", ruleset=ruleset.THREE_DYNASTIES.name)
+def _archers_position_attack_strength(
+    game: GameState, card: L5RCard, target: L5RCard, attack: AttackEffect
+) -> int:
+    """ "Your :ranged: have +1 strength. Other players' :ranged: have -1 strength." A Ranged
+    Attack no player makes is neither."""
+    if not isinstance(attack, RangedAttack) or not isinstance(attack.cause, PlayerId):
+        return 0
+    return ARCHERS_POSITION_BONUS if attack.cause is card.owner else ARCHERS_POSITION_PENALTY
 
 
 # --- Banish All Shadows ---
@@ -98,6 +123,26 @@ register_ability(
         ruleset=ruleset.THREE_DYNASTIES.name,
     ),
 )
+
+
+# --- Contentious Terrain ---
+
+CONTENTIOUS_TERRAIN_FORCE = 1
+
+
+@stat_grant("contentious_terrain", ruleset=ruleset.THREE_DYNASTIES.name)
+def _contentious_terrain_stat_grant(
+    game: GameState, source: L5RCard, card: L5RCard, stat: Stat
+) -> tuple[int, ...]:
+    """ "Your Personalities at this battlefield have +1F." """
+    if stat is not Stat.FORCE or card.owner is not source.owner:
+        return ()
+    if not isinstance(card.printed, PersonalityPrint):
+        return ()
+    battlefield = location_of(game.table, source).battlefield
+    if battlefield is None or location_of(game.table, card).battlefield != battlefield:
+        return ()
+    return (CONTENTIOUS_TERRAIN_FORCE,)
 
 
 # --- Imperial Assembly (Experienced) ---
@@ -161,6 +206,57 @@ def _imperial_assembly_experienced_turn_boundary(ctx: TriggerContext) -> list[Ef
     if ctx.event.boundary is Boundary.END:
         return _imperial_assembly_experienced_clout_gained(ctx.game, ctx.card)
     return _imperial_assembly_experienced_victory(ctx.card, ctx.event.seat)
+
+
+# --- Lakeside Retreat ---
+
+
+@on(BattleSegmentStarted, "lakeside_retreat", ruleset=ruleset.THREE_DYNASTIES.name)
+def _lakeside_retreat_battle_segment_started(ctx: TriggerContext) -> list[Effect]:
+    """ "Before this battle resolves: Straighten a Follower or Personality." The text names no
+    side and no battlefield, so any bowed one in play may be chosen."""
+    event = ctx.event
+    if event.segment is not BattleSegment.RESOLUTION:
+        return []
+    if location_of(ctx.game.table, ctx.card).battlefield != event.battlefield:
+        return []
+    bowed = tuple(
+        card.id
+        for card in ctx.game.table.battlefield.cards
+        if card.bowed and (is_follower(card) or isinstance(card.printed, PersonalityPrint))
+    )
+    if not bowed:
+        return []
+    return [Choose(ctx.card.owner, bowed, 1, 1, "lakeside_retreat_straighten", ctx.card.id)]
+
+
+@choice_resolver("lakeside_retreat_straighten", prompt="Straighten a Follower or Personality")
+def _resolve_lakeside_retreat_straighten(
+    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+) -> list[Effect]:
+    return [Straighten(chosen[0])]
+
+
+# --- Lonely Battlefield ---
+
+LONELY_BATTLEFIELD_PENALTY = -2
+LONELY_BATTLEFIELD_COMMANDER_BONUS = 1
+
+
+@stat_grant("lonely_battlefield", ruleset=ruleset.THREE_DYNASTIES.name)
+def _lonely_battlefield_stat_grant(
+    game: GameState, source: L5RCard, card: L5RCard, stat: Stat
+) -> tuple[int, ...]:
+    """ "Personalities without Followers have -2F. Commanders have +1F." The text names no
+    battlefield, so it reaches every such card in play."""
+    if stat is not Stat.FORCE or not any(held is card for held in game.table.battlefield.cards):
+        return ()
+    alone = isinstance(card.printed, PersonalityPrint) and not followers_of(game, card)
+    commander = keywords.COMMANDER in effective_keywords(game, card)
+    return (
+        LONELY_BATTLEFIELD_PENALTY if alone else 0,
+        LONELY_BATTLEFIELD_COMMANDER_BONUS if commander else 0,
+    )
 
 
 # --- Outer Walls ---

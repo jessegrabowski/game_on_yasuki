@@ -8,15 +8,22 @@ from yasuki_core.engine.rules.effects import (
     Banish,
     Destroy,
     Discard,
+    Fear,
     GainHonor,
     MoveToDeck,
     MoveToHand,
     PlaceInProvince,
     PlaceOnDeck,
+    RangedAttack,
 )
+from yasuki_core.engine.rules.attack_effects import effective_strength
 from yasuki_core.engine.rules.gold.producers import reachable_gold
+from yasuki_core.engine.rules.rulebook.terrain import TERRAIN_KEYWORD_ENTRY
+from yasuki_core.engine.rules.stats.calculation import effective_stat
 from yasuki_core.engine.rules.stats.card_values import effective_province_strength
 from yasuki_core.engine.rules.triggers import pay_costs, resolve_effects
+from yasuki_core.engine.rules.vocabulary import keywords
+from yasuki_core.engine.rules.vocabulary.modifiers import Stat
 from yasuki_core.engine.rules.vocabulary.actions import (
     ActivateAbility,
     DeclareAttack,
@@ -28,10 +35,12 @@ from yasuki_core.engine.session import EngineSession
 from yasuki_core.engine.table import DeckKey, TableState, ZoneKey, ZoneRole
 from yasuki_core.engine.zones import ProvinceZone
 from yasuki_core.game_pieces.cards import L5RCard
-from yasuki_core.game_pieces.constants import Side
+from yasuki_core.game_pieces.constants import AttachmentType, Side
 from yasuki_core.game_pieces.prints import ActionPrint, EventPrint, FatePrint, RingPrint
 
 from tests.yasuki_core.engine.builders import (
+    attachment,
+    combat_segment,
     end_phase,
     end_turn,
     fate_card,
@@ -541,3 +550,83 @@ def test_imperial_assembly_wins_as_its_controllers_turn_begins_with_sixteen_clou
     end_turn(session)
 
     assert session.game.winner is winner
+
+
+def _terrain_card(card_id: str, printed_id: str, *, owner: PlayerId = P1) -> L5RCard:
+    return L5RCard.of(
+        ActionPrint,
+        id=card_id,
+        name=printed_id,
+        printed_id=printed_id,
+        side=Side.FATE,
+        owner=owner,
+        keywords=(keywords.TERRAIN,),
+    )
+
+
+def _terrain_battle(
+    printed_id: str, *cards: L5RCard, attachments: tuple[tuple[L5RCard, str], ...] = ()
+) -> EngineSession:
+    """P1's ``a`` attacks P2's ``d``, 3F against 3F, with P1's ``home`` at home and P1 having put
+    the Terrain ``printed_id`` into play at the battlefield through its keyword."""
+    session = combat_segment(
+        [
+            personality("a", owner=P1, force=3),
+            personality("d", owner=P2, force=3),
+            personality("home", owner=P1, force=3),
+            *cards,
+        ],
+        attackers={"a": 0},
+        defenders={"d": 0},
+        in_hand=[_terrain_card("terrain", printed_id)],
+        attachments=attachments,
+        arc=ruleset.THREE_DYNASTIES,
+    )
+    session.act(P1, PlayStrategy("terrain", TERRAIN_KEYWORD_ENTRY))
+    return session
+
+
+def _force(session: EngineSession, card_id: str) -> int:
+    return effective_stat(session.game, session.game.table.cards_by_id[card_id], Stat.FORCE)
+
+
+def test_contentious_terrain_gives_its_players_personalities_at_its_battlefield_1_force():
+    session = _terrain_battle("contentious_terrain")
+
+    assert (_force(session, "a"), _force(session, "d"), _force(session, "home")) == (4, 3, 3)
+
+
+def test_lonely_battlefield_weakens_personalities_without_followers_and_strengthens_commanders():
+    follower = attachment("f", owner=P2, attachment_type=AttachmentType.FOLLOWER)
+    commander = personality("c", owner=P2, force=3, keywords=(keywords.COMMANDER,))
+
+    session = _terrain_battle("lonely_battlefield", commander, attachments=((follower, "d"),))
+
+    assert (_force(session, "a"), _force(session, "d"), _force(session, "c")) == (1, 3, 2)
+
+
+@pytest.mark.parametrize(
+    ("attack", "strength"),
+    [
+        (RangedAttack(3, "d", P1), 4),
+        (RangedAttack(3, "a", P2), 2),
+        (Fear(3, "d", P1), 3),
+    ],
+)
+def test_archers_position_moves_only_ranged_attacks_by_whose_they_are(attack, strength):
+    session = _terrain_battle("archers_position")
+
+    assert effective_strength(session.game, attack) == strength
+
+
+def test_lakeside_retreat_straightens_a_chosen_card_before_the_battle_resolves():
+    session = _terrain_battle("lakeside_retreat")
+    session.game.table.cards_by_id["home"].bow()
+
+    while session.game.pending is None:
+        session.act(session.game.round.priority, Pass())
+    choice = session.game.pending
+    session.submit(P1, DecisionResponse(("home",)))
+
+    assert isinstance(choice, ChooseCards) and choice.candidates == ("home",)
+    assert not session.game.table.cards_by_id["home"].bowed
