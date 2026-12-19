@@ -356,6 +356,28 @@ def test_card_detail_lists_an_errata_d_cards_revisions_with_their_source(client)
     assert "diff" in original
 
 
+def test_card_detail_diffs_a_prior_revisions_keywords_against_the_current_ones(client):
+    body = client.get("/api/cards/togashi_tozuki_soul_of_togashi_jusai").json()
+
+    original, current = body["revisions"]
+    assert "Samurai" in original["keywords"]
+    assert sorted(current["keywords"]) == sorted(set(body["card"]["keywords"]))
+    removed = [
+        segment["text"]
+        for row in original["keyword_diff"]
+        if row["type"] == "del"
+        for segment in row["segments"]
+        if segment["kind"] == "chg"
+    ]
+    assert "".join(removed).strip(" ,") == "Samurai"
+
+
+def test_card_detail_gives_no_keyword_diff_where_errata_left_the_keywords_alone(client):
+    original, _ = client.get("/api/cards/political_standoff").json()["revisions"]
+
+    assert original["keyword_diff"] == []
+
+
 def test_card_page_renders_og_tags(client):
     # The shareable /card page server-renders OpenGraph tags so links unfurl in chat. The
     # set_slug in the path pins which printing's art the tags point at; an unknown card is a 404.

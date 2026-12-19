@@ -165,7 +165,8 @@ An entry's `keywords` replaces the card's whole keyword list, so it states every
 has after the change, as the set file would. An entry without the key leaves the keywords as they
 were. The loader writes the newest list any revision gives to `card_keywords` and records each
 revision's own list in `card_revisions.keywords`, with revision 0 holding the list of the printing
-the oldest erratum names. The printing's entry in the set file keeps the
+the oldest erratum names. The compare view shows the keywords an erratum added or removed above the
+text diff. The printing's entry in the set file keeps the
 keywords it was printed with, which stay in `print_keywords`.
 
 Errata cover **text, art, stats and keywords**. Type, clan, uniqueness, title and flavor-text

@@ -387,6 +387,15 @@
   font-size: 1.02rem;
   line-height: 1.5;
 }
+.compare-diff-body .diff-label {
+  padding: 4px 10px;
+  font-family: inherit;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  background: var(--line);
+}
 .compare-select {
   font: inherit;
   font-size: 0.75rem;
