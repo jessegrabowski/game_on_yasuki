@@ -2,11 +2,16 @@ from enum import Enum
 
 
 class Segment(Enum):
-    """The Attack Phase's segments, in the order the CR walks them. A battle fought inside the Fight
-    Segment has segments of its own, described in :class:`~.BattleSegment`."""
+    """The Attack Phase's segments. A battle fought inside the Fight Segment has segments of its
+    own, described in :class:`~.BattleSegment`.
+
+    An arc walks the ones its ruleset lists. ``MANEUVERS`` is the segment every unit may assign in,
+    which an arc that also walks ``CAVALRY_MANEUVERS`` calls Infantry Maneuvers.
+    """
 
     DECLARATION = "declaration"
     MANEUVERS = "maneuvers"
+    CAVALRY_MANEUVERS = "cavalry_maneuvers"
     FIGHT = "fight"
 
 

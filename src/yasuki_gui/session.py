@@ -19,9 +19,14 @@ from yasuki_core.game_pieces.prints import (
     StrongholdPrint,
 )
 
-# The deck dealt to both seats on launch. Bundled in the repo so the desktop has a real board out of
-# the box; rendering its art needs the set images on disk (SETS_DIR / YASUKI_SETS_DIR).
-DEMO_DECK_PATH = Path(__file__).parent / "assets" / "decks" / "spider_oni_control.yaml"
+# Bundled in the repo so the desktop has a real board out of the box. Rendering a deck's art needs
+# the set images on disk (SETS_DIR / YASUKI_SETS_DIR).
+_DECKS_DIR = Path(__file__).parent / "assets" / "decks"
+DEMO_DECK_PATH = _DECKS_DIR / "spider_oni_control.yaml"
+
+# The decks dealt on launch, two Three Dynasties starters to match the ruleset the client opens on.
+HUMAN_DECK_PATH = _DECKS_DIR / "three_dynasties_unicorn_starter.yaml"
+OPPONENT_DECK_PATH = _DECKS_DIR / "three_dynasties_lion_starter.yaml"
 
 # A placeholder deck large enough to fill four provinces and draw an opening hand with cards to
 # spare. Real decks will come from the database once campaign loading lands; this keeps the client

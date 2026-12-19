@@ -73,7 +73,9 @@ from yasuki_core.engine.redaction import redact
 from yasuki_core.engine.setup import (
     BAMBOO_HARVESTERS_ID,
     flip_second_player_stronghold,
+    is_bamboo_harvesters,
     settle_bamboo_harvesters,
+    with_bamboo_harvesters,
     setup_seat,
 )
 from yasuki_core.game_pieces.factory import (
@@ -131,13 +133,6 @@ _DEFAULT_DECK_NAME = "Imported Deck"
 # Final fallback label when a deck has neither a name nor a client filename.
 _UNNAMED_DECK_LABEL = "a deck"
 _DECK_SECTIONS = ("pre_game", "dynasty", "fate")
-# The Harvesters a deal adds for a seat whose decklist lists none.
-_BAMBOO_HARVESTERS_ENTRY = {
-    "name": "Bamboo Harvesters",
-    "count": 1,
-    "set_name": "Three Dynasties",
-    "art": None,
-}
 
 
 def _record_judge_question(
@@ -177,28 +172,10 @@ def _entry_names(entry: dict):
         yield entry["art"]["name"]
 
 
-def _with_bamboo_harvesters(parsed: dict) -> dict:
-    """``parsed`` with its Bamboo Harvesters in the pre-game section: the entry the player listed,
-    moved there from whichever section holds it, or a Three Dynasties copy when no section lists
-    one. The Harvesters never starts the game in the deck (CR XV.4 Three Dynasties), so one listed
-    under Dynasty is still dealt beside the stronghold."""
-    listed = next(
-        (entry for section in _DECK_SECTIONS for entry in parsed[section] if _is_harvesters(entry)),
-        _BAMBOO_HARVESTERS_ENTRY,
-    )
-    rest = {
-        section: [entry for entry in parsed[section] if not _is_harvesters(entry)]
-        for section in _DECK_SECTIONS
-    }
-    return {**parsed, **rest, "pre_game": [*rest["pre_game"], listed]}
-
-
-def _is_harvesters(entry: dict) -> bool:
-    return card_slug(entry["name"]) == BAMBOO_HARVESTERS_ID
-
-
 def _lists_bamboo_harvesters(parsed: dict) -> bool:
-    return any(_is_harvesters(entry) for section in _DECK_SECTIONS for entry in parsed[section])
+    return any(
+        is_bamboo_harvesters(entry) for section in _DECK_SECTIONS for entry in parsed[section]
+    )
 
 
 async def _send(ws: WebSocket, payload: dict):
@@ -1024,7 +1001,7 @@ class GameRoom:
             for seat, user in owners.items()
         }
         decks = {
-            seat: _with_bamboo_harvesters(self.pending_decks[user].parsed)
+            seat: with_bamboo_harvesters(self.pending_decks[user].parsed)
             for seat, user in owners.items()
         }
         # Fetch the recipients and any art-swap donors (a borrowed printing's card may not otherwise

@@ -133,6 +133,39 @@ def test_gold_already_in_the_pool_pays_for_the_peddler():
 FATE = DeckKey(P1, Side.FATE)
 
 
+def _harvesters_game() -> EngineSession:
+    """Bamboo Harvesters as the deal leaves it, bowed in the play of P2, who went second, with a
+    Province on each side."""
+    state = TableState.empty_two_seat()
+    for seat in (P1, P2):
+        put_in_play(state, stronghold(seat, province_strength=6))
+        province_card(state, f"{seat.name}-prov", seat=seat, index=0)
+    put_in_play(state, holding("harvesters", owner=P2, printed_id="bamboo_harvesters"))
+    state.cards_by_id["harvesters"].bow()
+    return EngineSession.start(state, P1, ruleset=ruleset.THREE_DYNASTIES)
+
+
+def test_bamboo_harvesters_stays_bowed_through_its_controllers_first_turn():
+    session = _harvesters_game()
+    harvesters = session.game.table.cards_by_id["harvesters"]
+
+    end_turn(session)
+    assert session.game.active is P2 and harvesters.bowed
+
+    end_turn(session)
+    end_turn(session)
+    assert session.game.active is P2 and not harvesters.bowed
+
+
+def test_bamboo_harvesters_gives_its_controllers_provinces_2_strength():
+    game = _harvesters_game().game
+
+    mine = effective_province_strength(game, ZoneKey(P2, ZoneRole.PROVINCE, 0))
+    theirs = effective_province_strength(game, ZoneKey(P1, ZoneRole.PROVINCE, 0))
+
+    assert (mine, theirs) == (8, 6)
+
+
 def _shadows_game(deck: tuple[str, ...] = ("a", "b", "c", "d", "e")) -> EngineSession:
     """P1 holding Banish All Shadows, an unbowed Monk, a Shugenja, a plain Bushi, and a Fate deck
     reading ``deck`` from the top."""

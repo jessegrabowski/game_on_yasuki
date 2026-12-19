@@ -5,14 +5,14 @@ from numpy.random import Generator
 from yasuki_core import ruleset
 from yasuki_gui.services.game_host import GameHost
 from yasuki_gui.services.presenter import Presenter
-from yasuki_gui.session import DEMO_DECK_PATH
+from yasuki_gui.session import HUMAN_DECK_PATH, OPPONENT_DECK_PATH
 from yasuki_gui.ui.game_window import GameWindow
 
 
 def build_client(
     *,
-    human_deck: Path = DEMO_DECK_PATH,
-    opponent_deck: Path = DEMO_DECK_PATH,
+    human_deck: Path = HUMAN_DECK_PATH,
+    opponent_deck: Path = OPPONENT_DECK_PATH,
     rng: Generator | None = None,
 ) -> Presenter:
     """Build the desktop client and hand back the presenter driving it, with its opening board
@@ -21,9 +21,9 @@ def build_client(
     Parameters
     ----------
     human_deck : pathlib.Path, optional
-        The decklist dealt to the human. Default the bundled deck.
+        The decklist dealt to the human. Default the bundled Three Dynasties Unicorn starter.
     opponent_deck : pathlib.Path, optional
-        The decklist dealt to the AI opponent. Default the bundled deck, a mirror match.
+        The decklist dealt to the AI opponent. Default the bundled Three Dynasties Lion starter.
     rng : numpy.random.Generator, optional
         Deals every game this client starts, including the ones a deck load restarts. Default
         None, which deals from system entropy: what a game wants, where a repeated opening is a

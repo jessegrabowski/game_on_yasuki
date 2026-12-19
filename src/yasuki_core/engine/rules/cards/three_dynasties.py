@@ -33,6 +33,7 @@ from yasuki_core.engine.rules.effects import (
     Banish,
     Bow,
     Choose,
+    DelayStraighten,
     DelayedEffect,
     Discard,
     DiscardFromHand,
@@ -72,7 +73,8 @@ from yasuki_core.engine.rules.vocabulary.game_events import (
 )
 from yasuki_core.engine.rules.vocabulary.segments import BattleSegment, Boundary
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Negation, Stat
-from yasuki_core.engine.table import DeckKey, ZoneKey, ZoneRole, location_of
+from yasuki_core.engine.table import DeckKey, ZoneKey, ZoneRole, controller_of, location_of
+from yasuki_core.engine.rules.turn.structure import BEGINNING_OF_TURN
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import Side
 from yasuki_core.game_pieces.counters import CLOUT
@@ -114,6 +116,43 @@ def _archers_position_attack_strength(
     if not isinstance(attack, RangedAttack) or not isinstance(attack.cause, PlayerId):
         return 0
     return ARCHERS_POSITION_BONUS if attack.cause is card.owner else ARCHERS_POSITION_PENALTY
+
+
+# --- Bamboo Harvesters ---
+
+BAMBOO_HARVESTERS_PROVINCE_STRENGTH = 2
+BAMBOO_HARVESTERS_STRAIGHTENS_IN_TURN = 2
+
+
+@on(
+    TurnBoundary,
+    "bamboo_harvesters",
+    boundary=Boundary.BEGINNING,
+    ruleset=ruleset.THREE_DYNASTIES.name,
+)
+def _bamboo_harvesters_turn_boundary(ctx: TriggerContext) -> list[Effect]:
+    """ "This Holding begins the game in play, bowed, and will not straighten before your second
+    turn." The deal bows it. The prohibition is imposed as the game's first turn begins, which is
+    before any turn of its controller's, who did not go first (CR XV.4 Three Dynasties)."""
+    if ctx.game.turn != 1:
+        return []
+    return [
+        DelayStraighten(
+            ctx.card.id,
+            until=BEGINNING_OF_TURN,
+            turns=BAMBOO_HARVESTERS_STRAIGHTENS_IN_TURN,
+        )
+    ]
+
+
+@province_stat_grant("bamboo_harvesters", ruleset=ruleset.THREE_DYNASTIES.name)
+def _bamboo_harvesters_stat_grant(
+    game: GameState, source: L5RCard, province: ZoneKey
+) -> tuple[int, ...]:
+    """ "You have +2PS." """
+    if province.owner is not controller_of(game.table, source):
+        return ()
+    return (BAMBOO_HARVESTERS_PROVINCE_STRENGTH,)
 
 
 # --- Banish All Shadows ---

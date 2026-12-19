@@ -145,11 +145,10 @@ class AttackPhase:
         Default None.
     kind : AttackKind
         Which rule made this attack. Default ``AttackKind.DECLARED``.
-    assigned_in : dict mapping str to str
-        Each assigned Personality to the maneuvers window it assigned in. The current rules run one
-        window, so every entry names the same one. Earlier editions ran Infantry Maneuvers and
-        Cavalry Maneuvers as two, and cards ask which of them a unit came in on. Recording where a
-        unit ended up would not answer that. Default empty.
+    assigned_in : dict mapping str to Segment
+        Each Personality a seat assigned to the segment it assigned in. An arc with two Maneuvers
+        segments has cards that ask which of them a unit came in on, and where the unit ended up
+        would not answer that. Default empty.
     """
 
     attacker: PlayerId
@@ -160,7 +159,7 @@ class AttackPhase:
     current: int | None = None
     battle_segment: BattleSegment | None = None
     kind: AttackKind = AttackKind.DECLARED
-    assigned_in: dict[str, str] = field(default_factory=dict)
+    assigned_in: dict[str, Segment] = field(default_factory=dict)
 
     def amend(self, battlefield: int, **changes: object) -> None:
         """Record ``changes`` on the battlefield at index ``battlefield``."""

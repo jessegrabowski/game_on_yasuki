@@ -12,7 +12,12 @@ from yasuki_core.database import (
 )
 from yasuki_core.decklist import parse_deck_yaml
 from yasuki_core.engine.players import PlayerId
-from yasuki_core.engine.setup import flip_second_player_stronghold, setup_seat
+from yasuki_core.engine.setup import (
+    flip_second_player_stronghold,
+    settle_bamboo_harvesters,
+    setup_seat,
+    with_bamboo_harvesters,
+)
 from yasuki_core.engine.table import TableState
 from yasuki_core.game_pieces.factory import build_token_templates, resolve_decklist
 from yasuki_core.ruleset import Ruleset
@@ -57,7 +62,8 @@ def build_state_from_deck(
     tuple of (TableState, PlayerId)
         The dealt table and the seat taking the first turn. Turn order is resolved by Family Honor:
         the lower-honor seat goes second and has its stronghold flipped to its back face, when it
-        has one. Two seats on equal honor are separated by a draw.
+        has one. Two seats on equal honor are separated by a draw. Under a ruleset that deals
+        Bamboo Harvesters, the seat going second has one in play, bowed.
     """
     seats = ((PlayerId.P1, deck_path), (PlayerId.P2, opponent_deck_path or deck_path))
     state = TableState.empty_two_seat(p1_name, p2_name)
@@ -73,6 +79,8 @@ def build_state_from_deck(
         key = str(path)
         if key not in resolved_by_path:
             parsed = parse_deck_yaml(Path(path).read_text())
+            if ruleset.deals_bamboo_harvesters:
+                parsed = with_bamboo_harvesters(parsed)
             records = get_cards_by_names(_deck_card_names(parsed), card_format=ruleset.card_format)
             backs = get_back_faces(back_face_ids(records))
             # One relational pull of every token the deck can create, so a card that creates one
@@ -85,6 +93,8 @@ def build_state_from_deck(
         resolved = resolve_decklist(parsed, records, seat, creates, backs=backs)
         setup_seat(state, seat, resolved, rng=seat_rngs[seat])
     second = flip_second_player_stronghold(state, (PlayerId.P1, PlayerId.P2), rng=order_stream)
+    if ruleset.deals_bamboo_harvesters:
+        settle_bamboo_harvesters(state, (PlayerId.P1, PlayerId.P2), second=second)
     first = PlayerId.P2 if second is PlayerId.P1 else PlayerId.P1
     state.validate()
     return state, first
