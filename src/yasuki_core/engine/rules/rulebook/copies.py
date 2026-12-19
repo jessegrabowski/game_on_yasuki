@@ -10,9 +10,9 @@ from yasuki_core.game_pieces.cards import L5RCard
 
 
 def copy_may_enter(game: GameState, seat: PlayerId, card: L5RCard) -> bool:
-    """Whether the limits on copies leave ``seat`` free to bring ``card`` into play: Unique, one
-    per controller, and Singular, one on the table."""
-    return may_enter_as_unique(game, seat, card) and may_enter_as_singular(game, card)
+    """Whether the limits on copies leave ``seat`` free to bring ``card`` into play: Unique and
+    Singular, each one per controller."""
+    return may_enter_as_unique(game, seat, card) and may_enter_as_singular(game, seat, card)
 
 
 def may_enter_as_unique(game: GameState, seat: PlayerId, card: L5RCard) -> bool:
@@ -32,13 +32,19 @@ def may_enter_as_unique(game: GameState, seat: PlayerId, card: L5RCard) -> bool:
     )
 
 
-def may_enter_as_singular(game: GameState, card: L5RCard) -> bool:
-    """Whether Singular leaves ``card`` free to enter play: always, unless it is Singular and a
-    card with the same title is in play under any seat (ShE datasheet, Singular)."""
+def may_enter_as_singular(game: GameState, seat: PlayerId, card: L5RCard) -> bool:
+    """Whether Singular leaves ``seat`` free to bring ``card`` into play: always, unless it is
+    Singular and the seat already controls a copy of it (ShE datasheet, Singular).
+
+    Each player is limited separately, so a copy another seat controls keeps nothing out. A copy is
+    a card with the same title, as the CR uses the word (IV.6.3, XIII.6), so another experience
+    version is one: different Experienced levels are different copies for deck construction alone
+    (CR II.9).
+    """
     if not has_keyword(game, card, keywords.SINGULAR):
         return True
     own = titles(card)
-    return not any(held is not card and titles(held) & own for held in game.table.battlefield.cards)
+    return not any(held is not card and titles(held) & own for held in cards_in_play(game, seat))
 
 
 # A print built from no database record has no title: the desktop sandbox's cards, created tokens,

@@ -59,7 +59,7 @@ activated where the card sits.
 Unique, Singular and a card's own "Will not join" are rules on every route into play rather than
 actions of their own. {func}`~.may_join` asks all three: {func}`~.copy_may_enter` refuses a Unique
 card while its seat controls a Unique card with the same title (CR, Unique), and a Singular card
-while a card with the same title is in play under any seat (ShE datasheet, Singular), and a card
+while its seat controls a card with the same title (ShE datasheet, Singular), and a card
 registered with `register_join_restriction` says which players it will not come under the control of
 (CR, Join). It is asked by the Recruit and Equip offers, by the entry abilities
 {func}`~.register_entry` and {func}`~.register_event_entry` build, and by the `PutIntoPlay` and
