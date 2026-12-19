@@ -1,4 +1,4 @@
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
 
 from yasuki_core.engine import ops
@@ -26,7 +26,7 @@ from yasuki_core.engine.rules.effects import (
     Simultaneously,
 )
 from yasuki_core.engine.rules.board.queries import terrains_at, units_at
-from yasuki_core.engine.rules.units.composition import unit_force
+from yasuki_core.engine.rules.units.composition import unit_force, unit_keywords
 from yasuki_core.engine.rules import triggers
 from yasuki_core.engine.rules.abilities.registry import may_attack
 from yasuki_core.engine.rules.vocabulary.game_events import (
@@ -55,11 +55,6 @@ from yasuki_core.engine.rules.vocabulary.segments import BattleSegment, Boundary
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.prints import PersonalityPrint
-
-# The single maneuvers window the current rules run. Gold through Emperor Edition ran two, Infantry
-# Maneuvers then Cavalry Maneuvers, and cards still ask which of them a unit assigned in; this is
-# the name there is to record while there is one.
-MANEUVERS_WINDOW = "maneuvers"
 
 
 def _declared_attack(game: GameState) -> AttackPhase:
@@ -250,15 +245,45 @@ def assignable_units(game: GameState, seat: PlayerId) -> list[L5RCard]:
 
 
 def assignment_candidates(game: GameState, seat: PlayerId) -> tuple[str, ...]:
-    """Every place ``seat`` could send a unit: each assignable Personality paired with each
-    battlefield the attack created. Empty outside a declared attack."""
+    """Every place ``seat`` could send a unit in the open segment: each Personality that may assign
+    in it paired with each battlefield it may assign to. Empty outside a declared attack.
+
+    The Cavalry Maneuvers Segment takes Cavalry units alone, and only to the battlefields its arc
+    opens to them (CR XI.3.2.1.2).
+    """
     attack = game.attack
     if attack is None:
         return ()
+    units = assignable_units(game, seat)
+    battlefields = range(len(attack.battlefields))
+    if attack.segment is Segment.CAVALRY_MANEUVERS:
+        units = [unit for unit in units if keywords.CAVALRY in unit_keywords(game, unit)]
+        battlefields = _battlefields_open_to_cavalry(game, attack)
     return tuple(
-        assignment_token(card.id, battlefield)
-        for card in assignable_units(game, seat)
-        for battlefield in range(len(attack.battlefields))
+        assignment_token(card.id, battlefield) for card in units for battlefield in battlefields
+    )
+
+
+def _battlefields_open_to_cavalry(game: GameState, attack: AttackPhase) -> Sequence[int]:
+    """The battlefields a Cavalry unit may assign to in the Cavalry Maneuvers Segment: every one,
+    in an arc that lets Cavalry assign to an empty battlefield or once the Defender has assigned no
+    Personalities, and otherwise the ones with a unit on either side."""
+    every = range(len(attack.battlefields))
+    if game.ruleset.cavalry_assign_to_empty_battlefields or not _defender_assigned(game, attack):
+        return every
+    return [
+        battlefield
+        for battlefield in every
+        if any(units_at(game, battlefield, seat) for seat in (attack.attacker, attack.defender))
+    ]
+
+
+def _defender_assigned(game: GameState, attack: AttackPhase) -> bool:
+    by_id = game.table.cards_by_id
+    return any(
+        controller_of(game.table, by_id[card_id]) is attack.defender
+        for card_id in attack.assigned_in
+        if card_id in by_id
     )
 
 
@@ -273,12 +298,26 @@ def open_maneuvers(game: GameState) -> None:
     _ask_to_assign(game, attack.attacker)
 
 
-def _ask_to_assign(game: GameState, seat: PlayerId) -> None:
-    """Put the assignment question to ``seat``."""
+def open_cavalry_maneuvers(game: GameState) -> None:
+    """Begin the Cavalry Maneuvers Segment, in which each seat that has a Cavalry unit to send is
+    asked where, the Attacker first."""
     attack = _declared_attack(game)
+    attack.segment = Segment.CAVALRY_MANEUVERS
+    _ask_to_assign(game, attack.attacker)
+
+
+def _ask_to_assign(game: GameState, seat: PlayerId) -> None:
+    """Put the assignment question to ``seat``, or in the Cavalry Maneuvers Segment carry on past a
+    seat with nothing to send. The Maneuvers Segment asks every seat, since leaving every unit home
+    is its answer to the attack."""
+    attack = _declared_attack(game)
+    candidates = assignment_candidates(game, seat)
+    if attack.segment is Segment.CAVALRY_MANEUVERS and not candidates:
+        AfterAssignment(seat).resume(game)
+        return
     game.pending = AssignUnits(
         seat=seat,
-        candidates=assignment_candidates(game, seat),
+        candidates=candidates,
         battlefields=len(attack.battlefields),
     )
 
@@ -295,7 +334,7 @@ def apply_assignment(game: GameState, request: AssignUnits, response: DecisionRe
     for token in response.choices:
         card_id, battlefield = assignment(token)
         place_unit(game, game.table.cards_by_id[card_id], Location.at_battlefield(battlefield))
-        attack.assigned_in[card_id] = MANEUVERS_WINDOW
+        attack.assigned_in[card_id] = attack.segment
         assigned.append(Assigned(card_id, battlefield, request.seat))
     game.stack.append(AfterAssignment(request.seat))
     if assigned:
@@ -304,7 +343,7 @@ def apply_assignment(game: GameState, request: AssignUnits, response: DecisionRe
 
 @dataclass(frozen=True, slots=True)
 class AfterAssignment:
-    """Continue the Maneuvers Segment once ``seat``'s assignment and whatever it triggered have
+    """Continue a Maneuvers segment once ``seat``'s assignment and whatever it triggered have
     settled: the Defender is asked after the Attacker, and the Defender answering ends the
     segment."""
 
@@ -488,6 +527,7 @@ def begin_fight(game: GameState) -> None:
 
 _OPEN_SEGMENT: dict[Segment, Callable[[GameState], None]] = {
     Segment.MANEUVERS: open_maneuvers,
+    Segment.CAVALRY_MANEUVERS: open_cavalry_maneuvers,
     Segment.FIGHT: begin_fight,
 }
 

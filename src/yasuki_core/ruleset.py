@@ -77,6 +77,11 @@ class Ruleset:
         equivalent of.
     segment_names : dict mapping Segment to str
         What this arc's rulebook calls each of ``attack_segments``, shown to the player.
+    cavalry_assign_to_empty_battlefields : bool
+        Whether a Cavalry unit may assign to an empty battlefield in the Cavalry Maneuvers Segment.
+        Three Dynasties refuses it unless the Defender assigned no Personalities (CR XI.3.2.1.2).
+        Read only by an arc that walks the segment. Default True, the rule of every earlier arc
+        that had one.
     battle_segments : tuple of BattleSegment
         One battle's segments in the order this arc's Battle Sequence walks them, nested inside the
         Fight Battles segment.
@@ -109,6 +114,7 @@ class Ruleset:
     dishonor_loss_at: int = -20
     attack_segments: tuple[Segment, ...] = ()
     segment_names: dict[Segment, str] = field(default_factory=dict)
+    cavalry_assign_to_empty_battlefields: bool = True
     battle_segments: tuple[BattleSegment, ...] = ()
     battle_segment_names: dict[BattleSegment, str] = field(default_factory=dict)
     abilities_once_per_turn: bool = True
@@ -228,6 +234,7 @@ SHATTERED_EMPIRE = replace(
 
 # Three Dynasties follows Shattered Empire and differs where its Rules Datasheet says. It has eight
 # legal Clan Alignments and no Inheritance Rule, "as there are no more double-sided Strongholds".
+# Its Attack Phase assigns in two segments, Infantry Maneuvers then Cavalry Maneuvers (CR XI.3.2.1).
 # A rulebook ability it words its own way is a registration scoped to it, as its Legacy is. A
 # datasheet difference modeled in neither place plays Shattered Empire's rule.
 THREE_DYNASTIES = replace(
@@ -239,6 +246,19 @@ THREE_DYNASTIES = replace(
         {MINOR_CLAN_ALLIANCE, CRAB, CRANE, DRAGON, LION, PHOENIX, SCORPION, UNICORN}
     ),
     clan_aliases={},
+    attack_segments=(
+        Segment.DECLARATION,
+        Segment.MANEUVERS,
+        Segment.CAVALRY_MANEUVERS,
+        Segment.FIGHT,
+    ),
+    segment_names={
+        Segment.DECLARATION: "Declaration Segment",
+        Segment.MANEUVERS: "Infantry Maneuvers Segment",
+        Segment.CAVALRY_MANEUVERS: "Cavalry Maneuvers Segment",
+        Segment.FIGHT: "Fight Battles",
+    },
+    cavalry_assign_to_empty_battlefields=False,
     rulebook_proxies=(
         CYCLE_PROXY_ID,
         LEGACY_PROXY_ID,
@@ -270,9 +290,13 @@ def in_force(registered: Scoped, *, ruleset_name: str) -> bool:
 
 # The Jade Edition rulebook divides the Attack Phase into five Segments: Declaration, Infantry
 # Maneuvers, Cavalry Maneuvers, Battle Actions and Resolution, the last two resolved for each battle
-# (4. Attack Phase). This is incomplete. The one Maneuvers Segment stands for Infantry Maneuvers,
-# and Cavalry Maneuvers is missing because the engine has no such segment.
-_IMPERIAL_SEGMENTS = (Segment.DECLARATION, Segment.MANEUVERS, Segment.FIGHT)
+# (4. Attack Phase). The Maneuvers Segment stands for Infantry Maneuvers.
+_IMPERIAL_SEGMENTS = (
+    Segment.DECLARATION,
+    Segment.MANEUVERS,
+    Segment.CAVALRY_MANEUVERS,
+    Segment.FIGHT,
+)
 
 # The pre-Gold rulebook, which granted four uses of the Favor rather than two and asked nothing
 # alongside it for the draw. Gold Edition then removed them all, leaving every use to come from a
