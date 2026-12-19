@@ -24,6 +24,10 @@ from yasuki_core.sim.metrics import (
 # nothing, so the name rides along in the output either way.
 DEFAULT_POLICY = "economic"
 
+# The ruleset a run is played under when none is named. Its name rides along in the output for the
+# same reason the policy's does.
+DEFAULT_RULESET = ruleset.THREE_DYNASTIES.name
+
 # Hands dealt per turn to estimate the clearance probability. Its standard error is at worst one
 # point at this count, which is finer than the differences between decks the runs are asked about.
 CLEARANCE_SAMPLES = 500
@@ -58,6 +62,17 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--turns", type=int, default=10, help="last turn of each game. Default 10")
     parser.add_argument("--seed", type=int, default=0, help="root seed for every stream. Default 0")
     parser.add_argument(
+        "--ruleset",
+        choices=[each.name for each in ruleset.RULESETS],
+        default=DEFAULT_RULESET,
+        metavar="NAME",
+        help=(
+            "ruleset every game is played under "
+            f"(one of: {', '.join(each.name for each in ruleset.RULESETS)}). "
+            f"Default {DEFAULT_RULESET}"
+        ),
+    )
+    parser.add_argument(
         "--policy",
         action="append",
         choices=sorted(POLICIES),
@@ -90,7 +105,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 agent,
                 games=args.games,
                 turn_limit=args.turns,
-                ruleset=ruleset.SHATTERED_EMPIRE,
+                ruleset=ruleset.named(args.ruleset),
                 seed=args.seed,
                 metrics=turn_start_metrics(args.seed),
                 end_of_turn=TURN_END_METRICS,
@@ -112,6 +127,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 played,
                 deck=args.deck.stem,
                 policy=name,
+                ruleset=args.ruleset,
                 seed=args.seed,
                 games=args.games,
                 turns=args.turns,
