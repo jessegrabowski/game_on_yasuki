@@ -82,6 +82,7 @@ def test_a_deck_loaded_after_a_ruleset_change_is_dealt_under_the_new_ruleset():
     assert host.session.game.ruleset is ruleset.THREE_DYNASTIES
 
 
+@pytest.mark.db
 def test_a_ruleset_no_game_can_be_dealt_under_leaves_the_game_and_its_ruleset():
     host = GameHost(MISSING, MISSING, rng=default_rng(7), ruleset=ruleset.SHATTERED_EMPIRE)
     before = host.runner
