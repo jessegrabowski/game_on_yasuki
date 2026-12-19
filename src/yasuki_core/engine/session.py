@@ -33,7 +33,7 @@ def _backs_out(pending: DecisionRequest) -> bool:
 def _has_shown_cards(game: GameState) -> bool:
     """Whether a seat is looking at cards or the action has already shown one a hidden card.
     Unwinding would not make it forget either."""
-    return game.look is not None or game.hidden_card_shown
+    return game.look is not None or game.action_record.hidden_card_shown
 
 
 def _inside_the_interrupt_step(entry: object) -> bool:

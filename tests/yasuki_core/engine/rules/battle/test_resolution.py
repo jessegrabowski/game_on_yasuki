@@ -1741,7 +1741,8 @@ def test_a_created_battle_suspends_the_action_phase_round_and_hands_it_back():
 
         attack = session.game.attack
         assert attack is not None and attack.current == 0
-        assert session.game.action_resolved
+        assert session.game.action_record.resolved
+        assert session.game.resolving == []
         assert session.game.round.kind is RoundKind.BATTLE_SEGMENT
         assert session.game.round_stack == [phase_round]
 

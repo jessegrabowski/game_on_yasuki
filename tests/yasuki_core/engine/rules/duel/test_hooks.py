@@ -490,8 +490,8 @@ KILL_ABILITY = Ability(
 
 
 class _BindsToNothing:
-    """What an Interrupt leaves on ``game.modifications`` for an effect the action has not reached
-    yet. It answers no effect, so it is only ever spent by the action finishing."""
+    """What an Interrupt leaves on ``game.action_record.modifications`` for an effect the action
+    has not reached yet. It answers no effect, so it is only ever spent by the action finishing."""
 
     def answers(self, effect: Effect) -> bool:
         return False
@@ -529,17 +529,18 @@ def test_every_duel_window_opens_on_the_first_seat_in_turn_order():
 
 
 def test_a_duel_window_does_not_spend_what_an_interrupt_bound_to_the_action():
-    # `game.modifications` is spent when the action finishes. A duel window is a round the action
-    # opened while still resolving, so the window opening must not count as the action finishing.
+    # `game.action_record.modifications` is spent when the action finishes. A duel window is a
+    # round the action opened while still resolving, so the window opening must not count as the
+    # action finishing.
     with probe_ability(HOOK_PROBE, DUEL_ABILITY), probe_ability(PARRY_PROBE, PARRY_ABILITY):
         session = _duel_game(responder=PARRY_PROBE)
         session.act(P1, ActivateAbility("challenger"))
-        session.game.modifications.append(_BindsToNothing())
+        session.game.action_record.modifications.append(_BindsToNothing())
 
         session.submit(P1, DecisionResponse(("rival",)))
 
         assert session.game.round.kind is RoundKind.DUEL_WINDOW
-        assert len(session.game.modifications) == 1
+        assert len(session.game.action_record.modifications) == 1
 
 
 def test_a_duel_that_ends_while_its_window_is_open_drains_the_window():

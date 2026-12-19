@@ -276,8 +276,9 @@ def _latest_fashions_targets(game: GameState, source: L5RCard) -> list[str]:
     wearer = attached_to(game, source)
     if wearer is None:
         return []
-    from_wearer = isinstance(game.action, ActivateAbility) and game.action.card_id == wearer.id
-    return [source.id] if from_wearer or wearer.id in game.action_targets else []
+    record = game.action_record
+    from_wearer = isinstance(record.action, ActivateAbility) and record.action.card_id == wearer.id
+    return [source.id] if from_wearer or wearer.id in record.targets else []
 
 
 def _latest_fashions_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:

@@ -814,7 +814,7 @@ def test_a_response_step_over_a_battles_resolution_names_the_segment():
     # The last action recorded is whatever preceded the battle, and naming it would tell the seat
     # it is responding to the wrong thing.
     game = two_seat_game()
-    game.action_taken = "the attack"
+    game.action_record.taken = "the attack"
     game.attack = AttackPhase(
         attacker=PlayerId.P1,
         defender=PlayerId.P2,

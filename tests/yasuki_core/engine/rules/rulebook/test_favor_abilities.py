@@ -459,7 +459,7 @@ def test_the_imperial_favor_prevents_another_players_honor_loss(game):
     # holder's (Accumulated Rulings, Imperial Favor).
     TakeFavor(P1).perform(game)
     honor = game.table.seats[P2].honor
-    game.action = DeclareAttack()
+    game.action_record.action = DeclareAttack()
     resolve_action_effects(game, [GainHonor(P2, -3)])
     game.round = replace(game.round, priority=P1)
     prevent = PlayInterrupt(_proxy(game).id)
@@ -472,7 +472,7 @@ def test_the_imperial_favor_prevents_another_players_honor_loss(game):
 
     assert game.table.seats[P2].honor == honor
     assert game.favor_holder is None
-    assert not game.action_is_favor, "the Interrupt's Favor payment is not the attack's"
+    assert not game.action_record.is_favor, "the Interrupt's Favor payment is not the attack's"
 
 
 @pre_gold_arc
@@ -488,7 +488,7 @@ def test_the_imperial_favors_interrupt_is_political(game):
 @pre_gold_arc
 def test_the_imperial_favor_does_not_answer_an_honor_gain(game):
     TakeFavor(P1).perform(game)
-    game.action = DeclareAttack()
+    game.action_record.action = DeclareAttack()
     resolve_action_effects(game, [GainHonor(P2, 3)])
 
     assert game.round.kind is not RoundKind.INTERRUPT
@@ -496,7 +496,7 @@ def test_the_imperial_favor_does_not_answer_an_honor_gain(game):
 
 @pre_gold_arc
 def test_no_seat_can_prevent_a_loss_while_nobody_holds_the_favor(game):
-    game.action = DeclareAttack()
+    game.action_record.action = DeclareAttack()
     resolve_action_effects(game, [GainHonor(P2, -3)])
 
     assert game.round.kind is not RoundKind.INTERRUPT

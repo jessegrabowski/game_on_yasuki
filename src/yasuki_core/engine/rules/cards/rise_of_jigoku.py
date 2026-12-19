@@ -596,7 +596,7 @@ def _forgotten_mine_bears(game: GameState, bearer: L5RCard, card: L5RCard) -> bo
     discount = FORGOTTEN_MINE_ITEM_DISCOUNT if card.attachment_type is AttachmentType.ITEM else 0
     discount += equip_discount_onto(game, bearer, card)
     price = max(0, effective_gold_cost(game, card) - discount)
-    return price == game.amount_declared and may_attach(game, bearer, card)
+    return price == game.action_record.amount_declared and may_attach(game, bearer, card)
 
 
 def _forgotten_mine_bearers(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
@@ -1469,7 +1469,10 @@ def _worn_jingasa_action_resolved(ctx: TriggerContext) -> list[Effect]:
     wearer = attached_to(ctx.game, ctx.card)
     if wearer is None or ctx.event.seat is not ctx.card.owner:
         return []
-    if keywords.KIHO not in action_keywords(ctx.game) or wearer.id not in ctx.game.action_targets:
+    if (
+        keywords.KIHO not in action_keywords(ctx.game)
+        or wearer.id not in ctx.game.action_record.targets
+    ):
         return []
     bonus = GrantModifier(
         ctx.card.id, wearer.id, Stat.FORCE, JINGASA_KIHO_FORCE, Duration.UNTIL_END_OF_TURN

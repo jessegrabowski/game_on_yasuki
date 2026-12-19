@@ -353,7 +353,7 @@ def _responding_to(game: GameState) -> str | None:
     if attack is not None and attack.battle_segment is BattleSegment.RESOLUTION:
         segment = game.ruleset.battle_segment_name(BattleSegment.RESOLUTION)
         return f"the battle's {segment}"
-    return game.action_taken
+    return game.action_record.taken
 
 
 def _effective_stats(
@@ -397,7 +397,7 @@ def project(game: GameState, viewer: PlayerId) -> GameView:
         favor_holder=game.favor_holder,
         pending=pending,
         responding_to=_responding_to(game),
-        interrupting=(game.action_taken if game.round.kind is RoundKind.INTERRUPT else None),
+        interrupting=(game.action_record.taken if game.round.kind is RoundKind.INTERRUPT else None),
         legacy_pool=tuple(sorted(legacy_candidates(game, viewer), key=lambda card: card.id)),
         dynasty_deck=tuple(
             sorted(game.table.decks[DeckKey(viewer, Side.DYNASTY)].cards, key=lambda card: card.id)

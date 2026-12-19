@@ -1303,7 +1303,7 @@ def test_discarding_it_any_other_way_gives_no_penalty(action):
     """The card names a Kharmic action, so reaching the discard by another route, or during an
     action that is not Kharmic, leaves the board alone."""
     session = _blood_of_fu_leng_game(chi=3)
-    session.game.action = action
+    session.game.action_record.action = action
 
     resolve_effects(session.game, [Discard("blood", P1)])
 

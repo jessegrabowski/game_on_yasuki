@@ -1494,7 +1494,7 @@ class PayFavorCost(Effect):
 
     def perform(self, game: GameState) -> list[GameEvent]:
         if game.round.kind not in STEP_ROUNDS:
-            game.action_is_favor = True
+            game.action_record.is_favor = True
         return []
 
 
@@ -2188,7 +2188,7 @@ class AskAmount(InterruptingEffect):
         return len(self.amounts) != 1
 
     def perform(self, game: GameState) -> list[GameEvent]:
-        game.amount_declared = self.amounts[0]
+        game.action_record.amount_declared = self.amounts[0]
         return []
 
     def follow_on(self, game: GameState) -> tuple[Effect, ...]:
@@ -2331,8 +2331,9 @@ class AskOption(InterruptingEffect):
 @dataclass(frozen=True, slots=True)
 class DeclareOptions(Effect):
     """Declare ``options`` for the action now resolving, the outcomes its cost was paid for, which
-    its effects read as ``game.options_declared`` (CR, Action Sequence step B). Part of the cost a
-    resolver turns an answer into, so only the action's own question declares anything."""
+    its effects read as ``game.action_record.options_declared`` (CR, Action Sequence step B). Part
+    of the cost a resolver turns an answer into, so only the action's own question declares
+    anything."""
 
     options: tuple[str, ...]
 
@@ -2340,7 +2341,7 @@ class DeclareOptions(Effect):
         return f"declare {', '.join(self.options)}"
 
     def perform(self, game: GameState) -> list[GameEvent]:
-        game.options_declared = self.options
+        game.action_record.options_declared = self.options
         return []
 
 
@@ -3021,7 +3022,7 @@ class AdjustPending(Effect):
         return f"{self.bound.describe()}, adjusted by {self.delta:+d}"
 
     def perform(self, game: GameState) -> list[GameEvent]:
-        game.modifications.append(Adjustment(self.bound, self.delta))
+        game.action_record.modifications.append(Adjustment(self.bound, self.delta))
         return []
 
 

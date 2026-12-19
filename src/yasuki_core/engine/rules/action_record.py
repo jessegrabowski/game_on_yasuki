@@ -24,9 +24,10 @@ def action_round(game: GameState) -> ActionRound:
 
 
 def resolving_ability(game: GameState) -> Ability | None:
-    """The ability the action now resolving was taken from, or None for an action taken from none:
-    a rulebook action, or no action at all."""
-    return ability_of(game, game.action)
+    """The ability the action of ``game.action_record`` was taken from, which inside an Interrupt
+    step or a Response Step is the action answered. None for an action taken from none: a rulebook
+    action, or no action at all."""
+    return ability_of(game, game.action_record.action)
 
 
 def ability_of(game: GameState, action: Action | None) -> Ability | None:
@@ -79,7 +80,7 @@ def action_keywords(game: GameState) -> frozenset[str]:
     A card's ability carries the keywords its registration declares, and so does a rulebook ability,
     so Lobby is Political.
     """
-    match game.action:
+    match game.action_record.action:
         case ActivateAbility() | PlayStrategy():
             ability = resolving_ability(game)
             return frozenset() if ability is None else ability.keywords

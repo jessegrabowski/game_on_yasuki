@@ -506,8 +506,8 @@ def _crane_edict_in_play(
         state.zones[ZoneKey(P1, ZoneRole.HAND)].add(register(state, fate_card(card_id, P1)))
     state.decks[DeckKey(P1, Side.FATE)].cards = [register(state, fate_card(c, P1)) for c in deck]
     game = GameState.start(state, P1, seed=0, ruleset=ruleset.SHATTERED_EMPIRE)
-    game.action_seat = P1
-    game.action_events[:] = [FavorDiscarded(P1)]
+    game.action_record.seat = P1
+    game.action_record.events[:] = [FavorDiscarded(P1)]
     return game
 
 
@@ -592,7 +592,7 @@ def test_way_of_the_crane_draws_once_per_turn():
     sequence.open_response_window(game)
     action_sequence.perform(game, CRANE_DRAW)
     submit(game, DecisionResponse(("held",)))
-    game.action_events[:] = [FavorDiscarded(P1)]
+    game.action_record.events[:] = [FavorDiscarded(P1)]
 
     assert sequence.open_response_window(game) is False
 
@@ -603,7 +603,7 @@ def test_passing_on_way_of_the_crane_keeps_it_for_later_in_the_turn():
     while game.round.kind is RoundKind.RESPONSE:
         action_sequence.perform(game, Pass())
     assert _hand_ids(game) == ["held"]
-    game.action_events[:] = [FavorDiscarded(P1)]
+    game.action_record.events[:] = [FavorDiscarded(P1)]
 
     assert sequence.open_response_window(game) is True
 
@@ -612,7 +612,7 @@ def test_way_of_the_crane_counts_your_action_discarding_the_other_seats_favor():
     """Lies, Lies, Lies... (Experienced): "The player with :favor: discards it." Your action, so
     the trait answers it."""
     game = _crane_edict_in_play()
-    game.action_events[:] = [FavorDiscarded(PlayerId.P2)]
+    game.action_record.events[:] = [FavorDiscarded(PlayerId.P2)]
 
     assert sequence.open_response_window(game) is True
 
@@ -621,7 +621,7 @@ def test_way_of_the_crane_counts_your_action_discarding_the_other_seats_favor():
 
 def test_way_of_the_crane_ignores_a_favor_discarded_by_the_other_seats_action():
     game = _crane_edict_in_play()
-    game.action_seat = PlayerId.P2
+    game.action_record.seat = PlayerId.P2
 
     assert sequence.open_response_window(game) is False
 
@@ -4258,8 +4258,8 @@ def test_discarding_the_favor_for_the_second_clause_is_not_a_favor_cost():
     in the effect text, so a card watching for a Favor action sees none."""
     game = _oaths_game(yojimbo=True)
     source, ability = _oaths(game)
-    game.action = ActivateAbility(source.id)
-    game.action_seat = PlayerId.P1
+    game.action_record.action = ActivateAbility(source.id)
+    game.action_record.seat = PlayerId.P1
     estate = put_in_play(
         game,
         L5RCard.of(
@@ -5065,7 +5065,7 @@ def test_okura_is_not_offered_against_an_effect_it_does_not_answer():
     game = two_seat_game()
     _honor_card(game.table, "P2-honor0", DEFENDER)
     _strategy(game.table, "okura", "okura_is_released", DEFENDER)
-    game.action = DeclareAttack()
+    game.action_record.action = DeclareAttack()
 
     resolve_action_effects(game, [GainHonor(ATTACKER, 2)])
 
@@ -5080,7 +5080,7 @@ def test_okura_is_not_offered_when_its_gold_cost_is_out_of_reach():
     game = two_seat_game()
     target = put_in_play(game, personality("guard", owner=DEFENDER, force=2))
     _strategy(game.table, "okura", "okura_is_released", DEFENDER, gold_cost=1)
-    game.action = DeclareAttack()
+    game.action_record.action = DeclareAttack()
 
     resolve_action_effects(game, [Fear(2, target.id, ATTACKER)])
 
@@ -5748,8 +5748,8 @@ def test_the_personality_chosen_is_the_actions_target():
     session.act(PLAYER, PlayStrategy(card.id))
     _answer_everything(session, amount=8)
 
-    assert session.game.action_targets == ("dear",)
-    assert session.game.amount_declared == 8
+    assert session.game.action_record.targets == ("dear",)
+    assert session.game.action_record.amount_declared == 8
 
 
 ANCIENT_CASTLE = "the_ancient_castle_of_the_lion"
@@ -10207,7 +10207,7 @@ def test_plain_library_is_not_offered_for_an_arrival_no_recruit_brought():
     session.act(P1, ActivateAbility("library", RECRUIT))
     pay(session, P1)
 
-    session.game.action_events[:] = [EnteredPlay("library")]
+    session.game.action_record.events[:] = [EnteredPlay("library")]
 
     assert ActivateAbility("library") not in session.legal_actions(P1)
 
@@ -10536,7 +10536,7 @@ def test_final_sacrifice_targets_a_yojimbo_and_the_action_goes_for_him_instead()
     on_the_table = {card.id for card in session.game.table.battlefield.cards}
     assert "courtier" in on_the_table and not session.game.table.cards_by_id["courtier"].bowed
     assert "yojimbo" not in on_the_table
-    assert session.game.action_targets == ("yojimbo",)
+    assert session.game.action_record.targets == ("yojimbo",)
 
 
 def test_final_sacrifice_is_not_offered_when_no_yojimbo_is_a_legal_target():
@@ -10554,8 +10554,8 @@ def test_final_sacrifice_answers_the_targeting_and_not_what_the_action_then_does
     put_in_play(game, personality("courtier", keywords=("Courtier",)))
     put_in_play(game, personality("yojimbo", keywords=("Yojimbo",)))
     _strategy(game.table, "sacrifice", "final_sacrifice", P1)
-    game.action = ActivateAbility("P2-src")
-    game.action_targets = ("courtier",)
+    game.action_record.action = ActivateAbility("P2-src")
+    game.action_record.targets = ("courtier",)
 
     resolve_action_effects(game, [Bow("courtier")])
 

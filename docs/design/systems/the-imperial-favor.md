@@ -74,7 +74,7 @@ A card that can pay for somebody registers `@favor_payer`, keyed by printed id. 
 could pay is offered together, the way the Pay Costs step offers every Gold producer. With one payer
 there is nothing to ask, and with none the cost is unpayable and the ability is never offered.
 
-{attr}`GameState.action_is_favor <yasuki_core.engine.rules.state.GameState.action_is_favor>` marks
+{attr}`ActionRecord.is_favor <yasuki_core.engine.rules.vocabulary.work.ActionRecord.is_favor>` marks
 the action in progress as a Favor action, which is what {class}`~.PayFavorCost` sets.
 
 ## Lobby is beside the Favor, not inside it

@@ -449,7 +449,7 @@ def _is_that_all_fear_effects(
 
 def _is_that_all_destroy_targets(game: GameState, source: L5RCard) -> list[str]:
     """The attachment the action was from, while it is in play with 0 Gold Cost."""
-    match game.action:
+    match game.action_record.action:
         case ActivateAbility(card_id=card_id):
             card = game.table.cards_by_id.get(card_id)
         case _:
@@ -931,7 +931,7 @@ def _the_hida_ryokans_followers(
     game: GameState, source: L5RCard, picked: PickedTargets
 ) -> list[str]:
     """ "A target Follower from your hand" that some opposed Personality takes for the amount."""
-    paid = game.amount_declared
+    paid = game.action_record.amount_declared
     return list(
         dict.fromkeys(
             follower.id
@@ -946,7 +946,7 @@ def _the_hida_ryokans_personalities(
 ) -> list[str]:
     """ "Your target opposed Personality" who takes the chosen Follower for the amount."""
     (follower_id,) = picked[0]
-    paid = game.amount_declared
+    paid = game.action_record.amount_declared
     return [
         personality.id
         for follower, personality, price in _the_hida_ryokans_pairings(game, source)
@@ -960,7 +960,7 @@ def _the_hida_ryokans_effects(
     """Equip the Follower to the Personality, its Gold Cost checked against the amount paid
     (CR, Equip)."""
     (follower,), (personality,) = groups
-    if _the_hida_ryokans_price(game, follower, personality) != game.amount_declared:
+    if _the_hida_ryokans_price(game, follower, personality) != game.action_record.amount_declared:
         return []
     return [AttachCard(follower.id, personality.id, equip=True)]
 
@@ -1020,7 +1020,7 @@ def _the_unicorn_expedition_effects(
     of the same occurrence as the move."""
     if not opposing_units_in_battle(game, source.owner):
         return []
-    invested = game.options_declared
+    invested = game.action_record.options_declared
     straighten = UNICORN_EXPEDITION_STRAIGHTEN in invested
     unit = unit_of(game, target)
     move = Move(target.id, Location.at_battlefield(game.attack.current))

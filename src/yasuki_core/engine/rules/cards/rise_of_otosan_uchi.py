@@ -372,7 +372,7 @@ def _bound_in_blood_target_count(
     """The bodies the amount bought: half the Gold spent, rounded down, to a most of four. The card
     names one number, so it is both the fewest and the most, and a seat with fewer Personalities on
     offer than the Gold bought binds all of them."""
-    bought = min(MOST_SACRIFICES, (game.amount_declared or 0) // GOLD_PER_SACRIFICE)
+    bought = min(MOST_SACRIFICES, (game.action_record.amount_declared or 0) // GOLD_PER_SACRIFICE)
     bodies = min(bought, len(offered))
     return bodies, bodies
 

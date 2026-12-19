@@ -132,8 +132,8 @@ def test_a_favor_cost_nobody_can_pay_is_unpayable(game):
 
 def _resolve(game: GameState, action, effects) -> None:
     """Announce ``action`` and pay ``effects``, the way perform does before an ability resolves."""
-    game.action = action
-    game.action_is_favor = False
+    game.action_record.action = action
+    game.action_record.is_favor = False
     resolve_effects(game, effects)
 
 

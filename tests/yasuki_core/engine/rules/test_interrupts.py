@@ -40,6 +40,7 @@ from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.triggers import (
     as_modified,
     choice_resolver,
+    begin_action,
     resolve_action_effects,
     resolve_effects,
 )
@@ -71,7 +72,12 @@ from yasuki_core.engine.rules.vocabulary.decisions import (
     ChoosePayment,
     DecisionResponse,
 )
-from yasuki_core.engine.rules.vocabulary.game_events import CardDiscarded, Destroyed, Straightened
+from yasuki_core.engine.rules.vocabulary.game_events import (
+    Bowed,
+    CardDiscarded,
+    Destroyed,
+    Straightened,
+)
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Negation, SeatAbilityGrant
 from yasuki_core.engine.rules.negation import action_provenance
 from yasuki_core.engine.rules.vocabulary.segments import BattleSegment
@@ -518,7 +524,7 @@ def test_backing_out_of_the_adjustment_reopens_the_offer():
     assert "P2-honor0" in [card.id for card in hand.cards]
     assert PlayInterrupt("P2-honor0", "honor") in session.legal_actions(P2)
     assert _honor(session, P1) == 0
-    assert session.game.modifications == []
+    assert session.game.action_record.modifications == []
     _discard_to_interrupt(session, P2, "P2-honor0", HONOR_DOWN)
     assert _honor(session, P1) == PERSONAL_HONOR - 1
 
@@ -816,7 +822,7 @@ def test_a_step_with_a_pending_adjustment_replays_to_the_same_board():
     session = _fear_announced({DEFENDER: 2})
     _discard_to_interrupt(session, DEFENDER, "P2-courage0", COURAGE_DOWN)
     assert _asked(session) is DEFENDER
-    assert session.game.modifications
+    assert session.game.action_record.modifications
 
     assert replay(session.log) == session.game
 
@@ -871,7 +877,7 @@ def test_a_negated_attack_leaves_its_outcome_unreached():
 
 
 def _event_names(session: EngineSession) -> list[str]:
-    return [type(event).__name__ for event in session.game.action_events]
+    return [type(event).__name__ for event in session.game.action_record.events]
 
 
 def test_a_rulebook_discard_rejoins_the_cascade_where_the_fear_stood():
@@ -917,7 +923,8 @@ def test_a_played_interrupts_own_effects_resolve_inside_the_step_and_are_not_the
     discard = session.game.table.zones[ZoneKey(DEFENDER, ZoneRole.FATE_DISCARD)].cards
     assert [card.id for card in discard] == ["probe"]
     assert [
-        (type(event).__name__, getattr(event, "seat", None)) for event in session.game.action_events
+        (type(event).__name__, getattr(event, "seat", None))
+        for event in session.game.action_record.events
     ] == [("Bowed", None), ("HonorChanged", ATTACKER)]
 
 
@@ -927,7 +934,7 @@ def test_a_played_interrupts_own_effects_resolve_inside_the_step_and_are_not_the
 def _inside_an_action() -> GameState:
     game = two_seat_game()
     _honor_card(game.table, "P2-honor0", P2)
-    game.action = DeclareAttack()
+    game.action_record.action = DeclareAttack()
     return game
 
 
@@ -1034,7 +1041,7 @@ def test_a_cost_is_not_open_to_the_interrupt_step_but_the_effect_is():
 def test_a_delayed_change_at_the_end_of_the_turn_asks_nobody():
     game = GameState.start(dealt_table(hand=0), P1, ruleset=ruleset.SHATTERED_EMPIRE)
     _honor_card(game.table, "P2-honor0", P2)
-    game.action = DeclareAttack()
+    game.action_record.action = DeclareAttack()
     game.delayed.append((END_OF_TURN, GainHonor(P1, -2)))
 
     for _ in range(3):
@@ -1103,8 +1110,8 @@ def _substitution_game(*, stand_in_bowed: bool = False, probe_cost: int = 0) -> 
     if stand_in_bowed:
         stand_in.bow()
     _strategy(game.table, "P1-sub", "substitute_probe", P1, gold_cost=probe_cost)
-    game.action = ActivateAbility(source.id)
-    game.action_seat = P2
+    game.action_record.action = ActivateAbility(source.id)
+    game.action_record.seat = P2
     return game
 
 
@@ -1118,13 +1125,13 @@ def _on_the_table(game: GameState) -> set[str]:
 def test_a_negation_of_the_actions_effects_leaves_what_it_targeted():
     game = _substitution_game()
     game.ongoing.append(Negation("ring", END_OF_TURN, source_kind=HoldingPrint))
-    game.interrupts_offered = True
+    game.action_record.interrupts_offered = True
 
     resolve_action_effects(
         game, [TARGETING.built(game)], provenance=action_provenance(game, "P2-src")
     )
 
-    assert game.action_targets == ("P1-victim",)
+    assert game.action_record.targets == ("P1-victim",)
     assert not game.table.cards_by_id["P1-victim"].bowed
     assert "P1-victim" in _on_the_table(game)
 
@@ -1142,14 +1149,14 @@ def test_the_actions_targeting_is_held_at_the_step_ahead_of_what_it_does():
         "destroy P1-victim",
     ]
     assert not game.table.cards_by_id["P1-victim"].bowed
-    assert game.action_targets == ()
+    assert game.action_record.targets == ()
 
 
 def test_the_held_actions_designators_outlast_an_interrupt_announced_against_it():
     game = _substitution_game()
     resolve_action_effects(game, [TARGETING])
 
-    game.action = PlayInterrupt("P1-sub")
+    game.action_record.action = PlayInterrupt("P1-sub")
 
     assert interrupts.held_action_timings(game) == (ActionTiming.OPEN,)
 
@@ -1179,7 +1186,7 @@ def test_substituting_the_target_resolves_the_whole_ability_against_the_stand_in
     assert game.pending is None
     assert "P1-victim" in _on_the_table(game) and not game.table.cards_by_id["P1-victim"].bowed
     assert "P1-stand-in" not in _on_the_table(game)
-    assert game.action_targets == ("P1-stand-in",)
+    assert game.action_record.targets == ("P1-stand-in",)
 
 
 def test_a_stand_in_the_action_could_not_target_is_not_offered():
@@ -1229,7 +1236,7 @@ def test_backing_out_of_the_interrupts_payment_unwinds_the_interrupt():
     session.cancel(P1)
 
     assert session.game.pending is None and _asked(session) is P1
-    assert session.game.action == ActivateAbility("P2-src")
+    assert session.game.action_record.action == ActivateAbility("P2-src")
     assert PlayInterrupt("P1-sub") in session.legal_actions(P1)
 
 
@@ -1353,12 +1360,12 @@ def test_an_interrupt_bound_to_an_effect_the_action_never_produces_is_spent_with
         {DEFENDER: 1}, strategies=(("probe", "bow_negating_probe", DEFENDER),)
     )
     session.act(DEFENDER, PlayInterrupt("probe"))
-    assert session.game.modifications
+    assert session.game.action_record.modifications
     _discard_to_interrupt(session, DEFENDER, "P2-courage0", COURAGE_DOWN)
 
     assert session.game.pending is None
     assert not _guard_bowed(session)
-    assert session.game.modifications == []
+    assert session.game.action_record.modifications == []
 
 
 def test_an_abilitys_effects_are_built_once_so_a_modification_finds_what_it_answered():
@@ -1501,8 +1508,8 @@ def test_an_interrupt_leaves_the_action_record_as_the_interrupted_action():
 
     session.act(DEFENDER, PlayInterrupt("okura"))
 
-    assert session.game.action == ActivateAbility("raider")
-    assert session.game.action_seat is ATTACKER
+    assert session.game.action_record.action == ActivateAbility("raider")
+    assert session.game.action_record.seat is ATTACKER
 
 
 @choice_resolver("interrupt_probe_choice", prompt="Pick one")
@@ -1596,8 +1603,8 @@ def test_a_substituted_ability_resolves_with_the_values_the_step_forecast():
     _strategy(game.table, "P1-sub", "substitute_probe", P1)
     _strategy(game.table, "P1-gift", "gift_probe", P1)
     _honor_card(game.table, "P1-honor0", P1)
-    game.action = ActivateAbility("P2-src")
-    game.action_seat = P2
+    game.action_record.action = ActivateAbility("P2-src")
+    game.action_record.seat = P2
     resolve_action_effects(game, [ResolveAbility("P2-src", "P1-victim").built(game)])
     action_sequence.perform(game, PlayInterrupt("P1-sub"))
     action_sequence.submit(game, DecisionResponse(("P1-stand-in",)))
@@ -1625,7 +1632,7 @@ def test_cancelling_the_actions_own_question_unwinds_the_action_past_the_step():
     assert session.can_cancel(P1)
     session.cancel(P1)
 
-    assert session.game.pending is None and session.game.action is None
+    assert session.game.pending is None and session.game.action_record.action is None
     assert session.game.round.kind is not RoundKind.INTERRUPT
     assert session.game.table.seats[P1].honor == 0
     assert ActivateAbility("P1-src") in session.legal_actions(P1)
@@ -1734,3 +1741,30 @@ def test_a_granted_interrupt_still_answers_after_its_grant_is_gone():
 
     assert game.round.kind is not RoundKind.INTERRUPT
     assert not farm.bowed
+
+
+def test_an_interrupt_resolves_above_the_action_it_answers_and_ends_beneath_it(reacting):
+    game = _inside_an_action()
+    put_in_play(game, holding("watcher", printed_id="path_probe"))
+    put_in_play(game, personality("bowing"))
+    paths: list = []
+
+    def _record_the_path(ctx):
+        paths.append(ctx.path)
+        return []
+
+    reacting(Bowed, "path_probe", _record_the_path)
+    game.action_record = begin_action(game, DeclareAttack(), P1)
+    key, wording = HONOR_DOWN
+
+    resolve_action_effects(game, [GainHonor(P1, 2), Bow("bowing")])
+    action_sequence.perform(game, PlayInterrupt("P2-honor0", key))
+
+    held, interrupting = game.resolving
+    assert (held, interrupting.seat) == (game.action_record, P2)
+
+    action_sequence.submit(game, DecisionResponse((wording,)))
+
+    answered, *_ = paths[-1]
+    assert [type(node.action) for node in answered.children] == [PlayInterrupt]
+    assert game.resolving == []

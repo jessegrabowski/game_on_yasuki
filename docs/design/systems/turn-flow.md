@@ -67,6 +67,15 @@ opens the Response Step once they have resolved (between E and F). Each reports 
 at all, since a step nobody could act in is a pass nobody needs to be asked for, and each opens on
 the first seat in turn order holding something to take rather than on the active seat.
 
+Each action has an {class}`~.ActionRecord` from the moment it is dispatched.
+{func}`~yasuki_core.engine.rules.triggers.begin_action` puts it on `game.resolving`, and an
+Interrupt or a Response taken in a step gets one above the action it answers. An action ends,
+and its record leaves the list, in one of four places: {func}`~.yield_after_action` ends it once
+its resolution is announced and before the Response Step opens, a declared attack ends as its
+battle opens, an action that creates an attack ends before that attack opens, and an action
+backed out of at its payment is dropped. `game.action_record` is the record of the action last
+taken outside a step, which stays for the Response Step to read after the action has ended.
+
 A step closes back to the suspended round once no seat holds anything to take in it: consecutive
 passes where every seat holds one, and no pass at all where the only holder takes what it held.
 Nobody is asked to pass a step with nothing left in it. {func}`~.close_response_window` runs

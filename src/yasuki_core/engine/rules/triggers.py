@@ -57,6 +57,8 @@ from yasuki_core.engine.rules.vocabulary.actions import Action
 from yasuki_core.engine.rules.vocabulary.locations import CardLocation
 from yasuki_core.engine.rules.vocabulary.segments import Boundary
 from yasuki_core.engine.rules.vocabulary.work import (
+    ActionNode,
+    ActionRecord,
     EffectNode,
     EffectsNode,
     OccurrenceNode,
@@ -95,12 +97,22 @@ class TriggerContext:
     _frames: "Sequence[_Frame]" = ()
 
     @property
-    def path(self) -> tuple[EffectsNode | OccurrenceNode, ...]:
+    def path(self) -> tuple[ActionNode | EffectsNode | OccurrenceNode, ...]:
         """The open path of the resolution tree down to the occurrence the event belongs to,
-        outermost first, each node holding what has resolved beneath it so far. The path starts
-        where its walk did, so effects handed to the work stack to resolve apart do not show the
-        walk that handed them over. Empty for a trigger asked outside a walk."""
-        return tuple(_node(frame) for frame in self._frames)
+        outermost first, each node holding what has resolved beneath it so far. The actions still
+        resolving come first, then the frames of the walk. Effects handed to the work stack to
+        resolve apart begin a walk of their own, so they show the action and not the walk that
+        handed them over. Empty for a trigger asked outside a walk and outside an action."""
+        actions = (_action_node(action) for action in self.game.resolving)
+        return (*actions, *(_node(frame) for frame in self._frames))
+
+    @property
+    def action(self) -> ActionNode | None:
+        """The action the event happened under: the last :class:`~.ActionNode` of the path, which
+        inside an Interrupt step or a Response Step is the action taken there and not the one it
+        answers. None once the action has ended, or outside any."""
+        resolving = self.game.resolving
+        return _action_node(resolving[-1]) if resolving else None
 
 
 Trigger = Callable[[TriggerContext], list[Effect]]
@@ -740,7 +752,7 @@ def _advance(game: GameState, frames: list[_Frame]) -> None:
         top = frames[-1]
         if isinstance(top, _Effects):
             if not top.pending:
-                _close(frames)
+                _close(game, frames)
                 continue
             popped = effect = top.pending.pop(0)
             provenance = top.provenance
@@ -873,7 +885,7 @@ def _advance(game: GameState, frames: list[_Frame]) -> None:
             # nothing to commit the per-effect check never runs. Judge it before returning.
             _settle_state_based_actions(game, top.queue)
             if not top.queue:
-                _close(frames)
+                _close(game, frames)
                 continue
             top.following_on = True
         top.ordering = False
@@ -892,13 +904,18 @@ def _advance(game: GameState, frames: list[_Frame]) -> None:
             top.firing = _triggered(game, top.firing, frames)
 
 
-def _close(frames: list[_Frame]) -> None:
+def _close(game: GameState, frames: list[_Frame]) -> None:
     """Drop the finished frame on top, hanging what resolved in it from the frame beneath. An
     occurrence hangs after the effect that raised it, or before the effect it was announced ahead
     of. A frame nothing happened in leaves no node, unless a triggered trait returned it. A frame
-    over one of its own kind, which a stash may hold and no walk builds, hands its nodes down."""
+    over one of its own kind, which a stash may hold and no walk builds, hands its nodes down. The
+    walk's last frame hangs from the action now resolving, and from nothing outside one."""
     frame = frames.pop()
     if not frames:
+        if game.resolving:
+            # A walk begun from effects opens on a frame with no events, which is no occurrence.
+            announced = frame.happened or frame.followed
+            game.resolving[-1].nodes.extend((_node(frame),) if announced else frame.nodes)
         return
     beneath = frames[-1]
     if isinstance(frame, _Effects):
@@ -923,6 +940,44 @@ def _close(frames: list[_Frame]) -> None:
         )
     else:
         beneath.nodes.append(occurrence)
+
+
+def _action_node(record: ActionRecord) -> ActionNode:
+    return ActionNode(action=record.action, seat=record.seat, children=tuple(record.nodes))
+
+
+def begin_action(game: GameState, action: Action, seat: PlayerId) -> ActionRecord:
+    """Begin the record of ``action``, announced by ``seat``, and return it. Every walk that
+    finishes before :func:`~.end_action` hangs beneath its node of the resolution tree."""
+    record = ActionRecord(action=action, seat=seat, rounds_beneath=len(game.round_stack))
+    game.resolving.append(record)
+    return record
+
+
+def _taken_in_this_round(game: GameState) -> bool:
+    """Whether the action last begun was taken in the round now open. One held beneath a step is
+    still resolving, and a question answered outside any action has none."""
+    resolving = game.resolving
+    return bool(resolving) and resolving[-1].rounds_beneath == len(game.round_stack)
+
+
+def end_action(game: GameState) -> None:
+    """End the action taken in the round now open, where one is resolving. Its node hangs from the
+    action it was taken under, and is kept by nothing where there is none."""
+    if not _taken_in_this_round(game):
+        return
+    ended = game.resolving.pop()
+    if game.resolving:
+        game.resolving[-1].nodes.append(_action_node(ended))
+    # The record outlives the action for a Response to read. The tree beneath it does not.
+    ended.nodes.clear()
+
+
+def abandon_action(game: GameState) -> None:
+    """Drop the action taken in the round now open, where one is resolving, leaving no node: an
+    action backed out of was never taken."""
+    if _taken_in_this_round(game):
+        game.resolving.pop()
 
 
 @overload
@@ -1028,7 +1083,7 @@ def _announce(game: GameState, event: GameEvent) -> None:
     if not inside_a_step and not isinstance(
         event, ActionResolved | ConditionFulfilled | Destroying | ProvinceDestroying
     ):
-        game.action_events.append(event)
+        game.action_record.events.append(event)
     _trace.append(type(event).__name__)
 
 
@@ -1120,7 +1175,7 @@ def as_modified(game: GameState, effect: Effect) -> Effect:
     spending them: every modification bound to it applies in the order the Interrupts were taken.
     One that would negate an effect that cannot be negated changes nothing."""
     original = effect
-    for modification in game.modifications:
+    for modification in game.action_record.modifications:
         if modification.answers(original):
             modified = modification.apply(game, effect)
             if not (isinstance(modified, Negated) and not effect.is_negatable(game)):
@@ -1131,7 +1186,8 @@ def as_modified(game: GameState, effect: Effect) -> Effect:
 def _modified(game: GameState, effect: Effect) -> Effect:
     """``effect`` as :func:`as_modified` reads it, spending every modification bound to it."""
     modified = as_modified(game, effect)
-    game.modifications[:] = [m for m in game.modifications if not m.answers(effect)]
+    modifications = game.action_record.modifications
+    modifications[:] = [m for m in modifications if not m.answers(effect)]
     return modified
 
 
@@ -1767,11 +1823,11 @@ def resolve_action_effects(
 
     _refuse_mid_decision(game, "resolve_action_effects")
     provenance = replace(provenance, interruptible=True)
-    if game.interrupts_offered:
+    if game.action_record.interrupts_offered:
         _begin(game, effects, provenance=provenance)
         return
-    game.interrupts_offered = True
-    held = HeldAction(tuple(effects), provenance, targeting, game.action)
+    game.action_record.interrupts_offered = True
+    held = HeldAction(tuple(effects), provenance, targeting, game.action_record.action)
     game.stack.append(held)
     if not open_interrupt_window(game):
         # Nothing was played between targeting and resolution, so no target can have lapsed.
@@ -1785,7 +1841,7 @@ def action_did[E: GameEvent](game: GameState, kind: type[E]) -> tuple[E, ...]:
     What a Response reads to know what it is answering: "discarded a Fate card" and "Recruits this
     Holding" are facts about the action rather than about the board it leaves behind.
     """
-    return tuple(event for event in game.action_events if isinstance(event, kind))
+    return tuple(event for event in game.action_record.events if isinstance(event, kind))
 
 
 def action_recruited(game: GameState, card_id: str) -> bool:

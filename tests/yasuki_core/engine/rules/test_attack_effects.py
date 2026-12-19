@@ -796,6 +796,15 @@ def test_the_jade_legion_ignores_a_shadowlands_death_in_the_resolution_after_its
     assert Straightened("jade") not in session.game.turn_events
 
 
+def test_a_declared_attack_has_ended_before_an_action_is_taken_in_its_battle():
+    session = _jade_legion_attacks()
+    assert session.game.resolving == []
+
+    session.act(ATTACKER, ActivateAbility("jade"))
+
+    assert [resolving.action for resolving in session.game.resolving] == [ActivateAbility("jade")]
+
+
 def test_only_the_jade_legion_that_attacked_straightens():
     """Two copies share a printed id, so both subscribe to every destruction. The trigger fires
     for each. The one that did not take the action has to stay bowed."""

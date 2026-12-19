@@ -7,6 +7,8 @@ yasuki_core.engine.rules.vocabulary.work
 
 .. autosummary::
 
+    ActionNode
+    ActionRecord
     EffectNode
     EffectsNode
     Modification
