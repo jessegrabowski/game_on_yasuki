@@ -1679,7 +1679,7 @@ cards:
   text: 'After a turn ends, if another player played any :shadowlands: cards during that turn: Permanently
     give Doru +3F.<br><b>Reaction:</b> After your Crab Clan Personality is chosen as an action''s target:
     The player taking the action must discard a card or its effects are negated.'
-  gold_cost: 8
+  gold_cost: 7
   force: 4
   chi: 3
   personal_honor: 2
