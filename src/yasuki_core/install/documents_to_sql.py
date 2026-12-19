@@ -15,13 +15,15 @@ class DocumentEntry(NamedTuple):
     """What one document says about one card.
 
     ``printing_id`` names the printing the document amends, whose text is the card's wording before
-    the change. ``stats`` holds only the stats the document changes.
+    the change. ``stats`` holds only the stats the document changes. ``keywords`` is the card's
+    whole keyword list after the change, or None when the document leaves the keywords alone.
     """
 
     card_id: str
     printing_id: str
     rules_text: str
     stats: dict[str, int]
+    keywords: list[str] | None
     art: str | None
     notes: str | None
 
@@ -76,6 +78,7 @@ def _read_document(path: Path) -> Document:
                 printing_id=entry["printing"],
                 rules_text=entry["text"],
                 stats=entry.get("stats") or {},
+                keywords=entry.get("keywords"),
                 art=entry.get("art"),
                 notes=entry.get("notes"),
             )

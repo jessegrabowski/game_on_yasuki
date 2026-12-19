@@ -1,0 +1,95 @@
+title: Onyx Lives December 2026 Errata
+issuer: The Onyx Lives Project
+date: 2026-12-19
+url: https://sites.google.com/view/the-onyx-lives-project/home/december-errata
+entries:
+- card: kuni_doru_soul_of_kuni_daigo
+  printing: three_dynasties
+  text: 'After a turn ends, if another player played any :shadowlands: cards during that turn: Permanently
+    give Doru +3F.<br><b>Reaction:</b> After your Crab Clan Shugenja is chosen as an action''s target:
+    The player taking the action may discard a card; if they don''t, its effects are negated.'
+  stats:
+    gold_cost: 6
+  art: kuni_doru_soul_of_kuni_daigo__errata_2026_12.jpg
+- card: yasuki_juzo_soul_of_yasuki_jekku
+  printing: three_dynasties
+  text: '<b>Economic Sun Open, :g3::</b> Target another player''s Personality. Their controller may dishonor
+    them; if this didn''t dishonor them, give a Wealth token to your bowed Holding. Their controller loses
+    1 Honor, or 2 Honor if their printed Personal Honor is 3 or greater.'
+  stats:
+    gold_cost: 6
+  art: yasuki_juzo_soul_of_yasuki_jekku__errata_2026_12.jpg
+- card: togashi_tozuki_soul_of_togashi_jusai
+  printing: three_dynasties
+  text: 'Tozuki may not have more than five Fire tokens, and may not straighten if he has any Fire tokens.
+    Before Tozuki straightens: Remove a Fire token from him instead.<br><b>Battle/Open:</b> Give Tozuki
+    one to five +1F/+1C Fire tokens.'
+  keywords:
+  - Fire
+  - Monk
+  - Tattooed
+  art: togashi_tozuki_soul_of_togashi_jusai__errata_2026_12.jpg
+- card: shosuro_shigiri
+  printing: three_dynasties
+  text: '<b>Raid Battle:</b> :ranged: 4, which may be compared against the target''s Chi if it is a Personality.'
+  art: shosuro_shigiri__errata_2026_12.jpg
+- card: asceticism
+  printing: three_dynasties
+  text: 'After another player announces the rulebook Equip ability, once per turn: The attachment it targets
+    costs :g2: more until it enters play.<br><b>Open:</b> Put this Edict into play. Discard your other
+    Edicts in play.'
+  art: asceticism__errata_2026_12.jpg
+- card: covert_attack
+  printing: three_dynasties
+  text: <b>Engage:</b> The Attacker has the first opportunity to take a Battle action or pass in this
+    battle, and has Recon at this battlefield if their army contains any Ninja, or Scout, Personalities.
+  art: covert_attack__errata_2026_12.jpg
+- card: reinforce_the_gates
+  printing: three_dynasties
+  text: '<b>Reaction:</b> After a player announces a Battle action before the Defender''s first normal
+    opportunity to act or pass: Negate its effects.<br><b>Absent Battle:</b> Move a target unopposed Personality
+    to a battlefield where they would be opposed.'
+  art: reinforce_the_gates__errata_2026_12.jpg
+- card: the_light_of_justice
+  printing: three_dynasties
+  text: '<b>Absent Battle:</b> If your target Magistrate at home would be opposed: Move them to the current
+    battlefield and straighten their unit if they moved. If any dishonorable Personalities are now opposing
+    them, you may take an additional action.'
+  art: the_light_of_justice__errata_2026_12.jpg
+- card: unpredictable_strategy
+  printing: three_dynasties
+  text: <b>Battle:</b> Target a Personality and another Personality controlled by the same player at any
+    other location. Switch the two targets' locations. Straighten all cards in their units if they moved.
+  art: unpredictable_strategy__errata_2026_12.jpg
+- card: gates_of_persistence
+  printing: three_dynasties
+  text: 'After another player targets one of your Heroes with an action, once per turn: They must discard
+    a card.<br><b>Battle:</b> Give your target Personality +2F for each Personality opposing them. If
+    they are a Hero, give them <b>Elite</b>.'
+  art: gates_of_persistence__errata_2026_12.jpg
+- card: sacred_watch_palace
+  printing: three_dynasties
+  text: 'After you play a Terrain, once per turn: If they would be opposed, create a 2F/1C/2PH Samurai
+    • Scout Lion Clan Personality.<br><b>Battle:</b> If you are the Attacker: Destroy a Terrain <i>(if
+    able)</i>, then create and put into play a Terrain Strategy with the trait, "You have Recon. Your
+    opposed Personalities at this battlefield have +1F."'
+  art: sacred_watch_palace__errata_2026_12.jpg
+- card: broken_blade_fortress
+  printing: three_dynasties
+  text: 'You have Recon at Raid battlefields.<br><b>Raid Open:</b> Create a Raid Attack whose resolution
+    does not bow your Scouts. After the battle ends, if you won it, :ranged: 4 which may target a Follower,
+    or Personality without Followers, in the Defender''s home or one of their Provinces.'
+  art: broken_blade_fortress__errata_2026_12.jpg
+- card: city_of_sacrifice
+  printing: three_dynasties
+  text: Your Human Shugenja have Courtier. You have +1PS for each different element keyword among your
+    Shugenja.<br><b>Sun Open:</b> Show the top card of your Fate deck. If its Focus Value is greater than
+    the number of different element keywords among your Shugenja, discard it. Otherwise, draw it.
+  art: city_of_sacrifice__errata_2026_12.jpg
+- card: western_provinces_iweko_miaka
+  printing: three_dynasties
+  text: You have a +1 Lobby bonus for each of your attachments and Personalities. If no other player has
+    your Wind, you begin the game with :favor:.<br><b>Political Sun Open, :bow:, :favor::</b> Target zero
+    to two of a player's Provinces. Put any cards in them on the bottom of that player's deck and refill
+    them face-up.
+  art: western_provinces_iweko_miaka__errata_2026_12.jpg

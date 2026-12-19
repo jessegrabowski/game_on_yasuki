@@ -20,6 +20,8 @@ entries:
   text: new wording
   stats:
     gold_cost: 3
+  keywords:
+  - Mine
   art: iron_mine__errata.jpg
 - card: border_keep
   printing: emerald_edition
@@ -43,6 +45,7 @@ def test_read_documents_reads_one_document_per_file(tmp_path):
                     printing_id="imperial_edition",
                     rules_text="new wording",
                     stats={"gold_cost": 3},
+                    keywords=["Mine"],
                     art="iron_mine__errata.jpg",
                     notes=None,
                 ),
@@ -51,6 +54,7 @@ def test_read_documents_reads_one_document_per_file(tmp_path):
                     printing_id="emerald_edition",
                     rules_text="other wording",
                     stats={},
+                    keywords=None,
                     art=None,
                     notes=None,
                 ),
@@ -105,6 +109,7 @@ def _document_naming(card_id: str, printing_id: str) -> Document:
         printing_id=printing_id,
         rules_text="wording",
         stats={},
+        keywords=None,
         art=None,
         notes=None,
     )

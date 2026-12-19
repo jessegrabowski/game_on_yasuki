@@ -228,7 +228,12 @@ function renderComparison() {
   const selected = revisions.find((r) => r.revision_index === selIndex) || revisions[0];
   $('compareDiffHead').innerHTML =
     `${esc(revLabel(selected))} <span class="compare-arrow">→</span> ${esc(currentLabel())}`;
-  $('compareDiff').innerHTML = renderUnified(selected.diff || []);
+  const keywordRows = selected.keyword_diff || [];
+  const keywordSection = keywordRows.length
+    ? `<div class="diff-label">Keywords</div>${renderUnified(keywordRows)}` +
+      `<div class="diff-label">Text</div>`
+    : '';
+  $('compareDiff').innerHTML = keywordSection + renderUnified(selected.diff || []);
   $('compareOldImg').src = revImgSrc(selected);
   setSrcLink('compareOldSrc', selected);
 }

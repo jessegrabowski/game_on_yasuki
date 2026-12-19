@@ -22,6 +22,7 @@ def _printing(
     publisher: str | None = None,
     text: str = "",
     stats: dict[str, int | None] | None = None,
+    keywords: tuple[str, ...] = (),
 ) -> Printing[str]:
     return Printing(
         released=datetime.date(year, 1, 1) if year else None,
@@ -29,6 +30,7 @@ def _printing(
         legal_in=frozenset(legal_in),
         text=text,
         stats=stats or {},
+        keywords=keywords,
         source=source,
     )
 
@@ -111,8 +113,8 @@ def test_a_card_without_errata_reads_as_its_printing():
 def test_the_newest_erratum_gives_the_text_and_stat_changes_accumulate():
     printing = _printing("gold", 2001, text="printed", stats={"force": 2, "chi": 2, "gold_cost": 5})
     errata = [
-        Erratum(datetime.date(2003, 1, 1), "second wording", {"chi": 4}),
-        Erratum(datetime.date(2002, 1, 1), "first wording", {"force": 3, "chi": 3}),
+        Erratum(datetime.date(2003, 1, 1), "second wording", {"chi": 4}, keywords=None),
+        Erratum(datetime.date(2002, 1, 1), "first wording", {"force": 3, "chi": 3}, keywords=None),
     ]
 
     state = _state([printing], errata)
@@ -122,9 +124,25 @@ def test_the_newest_erratum_gives_the_text_and_stat_changes_accumulate():
     assert printing.stats == {"force": 2, "chi": 2, "gold_cost": 5}
 
 
+def test_the_newest_erratum_listing_keywords_replaces_the_printed_list():
+    printing = _printing("gold", 2001, keywords=("Monk", "Samurai", "Tattooed"))
+    errata = [
+        Erratum(datetime.date(2004, 1, 1), "third wording", {}, keywords=None),
+        Erratum(datetime.date(2003, 1, 1), "second wording", {}, keywords=["Monk"]),
+        Erratum(datetime.date(2002, 1, 1), "first wording", {}, keywords=["Monk", "Tattooed"]),
+    ]
+
+    assert _state([printing], errata).keywords == ("Monk",)
+    assert _state([printing], errata, closes=datetime.date(2003, 1, 1)).keywords == (
+        "Monk",
+        "Tattooed",
+    )
+    assert _state([printing], errata=[]).keywords == ("Monk", "Samurai", "Tattooed")
+
+
 def test_an_erratum_dated_once_the_arc_has_closed_is_not_in_force():
     printing = _printing("gold", 2001, text="printed", stats={"force": 2})
-    late = Erratum(datetime.date(2004, 1, 1), "late wording", {"force": 9})
+    late = Erratum(datetime.date(2004, 1, 1), "late wording", {"force": 9}, keywords=None)
 
     state = _state([printing], [late], closes=datetime.date(2004, 1, 1))
 

@@ -113,9 +113,11 @@ def _amendment(**overrides) -> Amendment:
         "effective_date": datetime.date(2026, 7, 1),
         "rules_text": "new text",
         "stats": {},
+        "keywords": None,
         "image_path": None,
         "notes": None,
         "home_text": "",
+        "home_keywords": [],
     }
     return Amendment(**{**fields, **overrides})
 
@@ -142,14 +144,22 @@ def test_build_revisions_puts_original_first_and_current_last():
 
 def test_build_revisions_sorts_amendments_by_effective_date():
     amendments = [
-        _amendment(effective_date=datetime.date(2026, 7, 1), rules_text="second"),
-        _amendment(effective_date=datetime.date(2024, 1, 1), rules_text="first"),
+        _amendment(
+            effective_date=datetime.date(2026, 7, 1), rules_text="second", home_keywords=["Mine"]
+        ),
+        _amendment(
+            effective_date=datetime.date(2024, 1, 1),
+            rules_text="first",
+            keywords=["Mine"],
+            home_keywords=["Mine", "Iron"],
+        ),
     ]
 
     revisions = build_revisions("orig", amendments)
 
     assert [r.rules_text for r in revisions] == ["orig", "first", "second"]
     assert [r.revision_index for r in revisions] == [0, 1, 2]
+    assert [r.keywords for r in revisions] == [["Mine", "Iron"], ["Mine"], None]
 
 
 def test_revision_baseline_uses_oldest_amendments_home_text():
@@ -424,6 +434,7 @@ def _document_amending(printing_id: str, **entry_overrides) -> Document:
         "printing_id": printing_id,
         "rules_text": "amended wording",
         "stats": {},
+        "keywords": None,
         "art": None,
         "notes": None,
     }
@@ -461,6 +472,43 @@ def test_stage_cards_builds_a_cards_revisions_from_a_document_entry(tmp_path):
     assert (amended.image_path, amended.notes) == ("sets/old_set/iron_mine__errata.jpg", "a note")
     card = staged.cards["iron_mine"]
     assert (card[_RULES_TEXT_COL], card[_STAT_COL["gold_cost"]]) == ("amended wording", 4)
+
+
+def test_stage_cards_replaces_a_cards_keywords_with_the_list_a_document_gives(tmp_path):
+    staged = _stage_two_printings(
+        tmp_path,
+        older={"title": "Iron Mine", "keywords": ["Mine", "Iron"]},
+        newer={
+            "title": "Iron Mine",
+            "text": "<b>Political Open:</b> Bow a card.",
+            "keywords": ["Mine"],
+            "legality": ["Legacy"],
+        },
+        documents=(_document_amending("old_set", keywords=["Mine", "Political"]),),
+    )
+
+    assert staged.keyword_links == {("iron_mine", "Mine"), ("iron_mine", "Political")}
+    assert staged.print_keyword_links == {
+        ("iron_mine", "old_set", "Mine"),
+        ("iron_mine", "old_set", "Iron"),
+        ("iron_mine", "new_set", "Mine"),
+    }
+    assert [row.keywords for row in staged.revision_rows] == [
+        ["Mine", "Iron"],
+        ["Mine", "Political"],
+    ]
+    assert staged.state_inherited_links == set()
+
+
+@pytest.mark.parametrize("keywords", ["Mine", ["Mine", 3]], ids=["a string", "a non-string item"])
+def test_stage_cards_refuses_keywords_that_are_not_a_list_of_strings(tmp_path, keywords):
+    with pytest.raises(ValueError, match="july_errata gives iron_mine keywords"):
+        _stage_two_printings(
+            tmp_path,
+            older={"title": "Iron Mine"},
+            newer={"title": "Iron Mine"},
+            documents=(_document_amending("old_set", keywords=keywords),),
+        )
 
 
 def test_stage_cards_refuses_a_document_naming_a_printing_the_card_lacks(tmp_path):

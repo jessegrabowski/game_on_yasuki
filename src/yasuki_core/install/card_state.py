@@ -26,24 +26,28 @@ class Printing[T](NamedTuple):
     legal_in: frozenset[str]
     text: str
     stats: Mapping[str, int | None]
+    keywords: Sequence[str]
     source: T
 
 
 class Erratum(NamedTuple):
-    """One document entry amending a card: its new text and the stats it changes."""
+    """One document entry amending a card: its new text, the stats it changes, and the card's
+    whole keyword list when it changes that, else None."""
 
     effective_date: datetime.date
     rules_text: str
     stats: Mapping[str, int]
+    keywords: Sequence[str] | None
 
 
 class CardState[T](NamedTuple):
-    """A card as a format reads it: the printing it follows, and that printing's text and stats
-    after errata."""
+    """A card as a format reads it: the printing it follows, and that printing's text, stats and
+    keywords after errata."""
 
     printing: Printing[T]
     text: str
     stats: dict[str, int | None]
+    keywords: tuple[str, ...]
 
 
 def select_printing[T](
@@ -96,7 +100,8 @@ def resolve_card_state[T](
     A card's state in a format: the printing the format follows, amended by the errata in force.
 
     The newest erratum in force gives the text. Stat changes accumulate in date order, so a stat an
-    earlier erratum changed holds until a later one changes it again.
+    earlier erratum changed holds until a later one changes it again. The newest erratum in force
+    that lists keywords gives the whole keyword list.
 
     Parameters
     ----------
@@ -124,11 +129,15 @@ def resolve_card_state[T](
         key=lambda erratum: erratum.effective_date,
     )
     stats = dict(printing.stats)
+    keywords = printing.keywords
     for erratum in in_force:
         stats.update(erratum.stats)
+        if erratum.keywords is not None:
+            keywords = erratum.keywords
 
     return CardState(
         printing=printing,
         text=in_force[-1].rules_text if in_force else printing.text,
         stats=stats,
+        keywords=tuple(keywords),
     )

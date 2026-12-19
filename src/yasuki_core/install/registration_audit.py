@@ -302,6 +302,7 @@ class CardPrintings:
                 legal_in=frozenset(front.legality),
                 text=front.text,
                 stats={},
+                keywords=(),
                 source=held[source],
             )
             for source, front in fronts.items()

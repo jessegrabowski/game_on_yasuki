@@ -209,6 +209,17 @@ def _prints_with_layout(card: dict, card_id: str) -> list[dict]:
     return prints
 
 
+def _keywords_by_revision(revisions: list[dict]) -> list[list[str]]:
+    """Each revision's keyword list: its own, or that of the newest earlier revision giving one."""
+    keywords: list[list[str]] = []
+    in_force: list[str] = []
+    for revision in revisions:
+        if revision["keywords"] is not None:
+            in_force = revision["keywords"]
+        keywords.append(in_force)
+    return keywords
+
+
 @router.get("/cards/{card_id}")
 @limiter.limit(_READ_RATE_LIMIT)
 async def get_card(
@@ -235,12 +246,18 @@ async def get_card(
         # Errata history, oldest first; empty for cards that were never errata'd. The card's `text`
         # is already the current revision, so the page shows the latest by default and can walk
         # back. Each prior revision carries a word-level diff against the current text for the
-        # compare view.
+        # compare view, and one against the current keywords, empty when they match.
         revisions = await to_thread(get_card_revisions, card_id)
         if revisions:
             current_text = revisions[-1]["rules_text"]
-            for rev in revisions[:-1]:
+            keywords = _keywords_by_revision(revisions)
+            for rev, rev_keywords in zip(revisions[:-1], keywords):
                 rev["diff"] = unified_diff(rev["rules_text"], current_text)
+                rev["keyword_diff"] = (
+                    []
+                    if rev_keywords == keywords[-1]
+                    else unified_diff(", ".join(rev_keywords), ", ".join(keywords[-1]))
+                )
 
         return {
             "card": card,
