@@ -321,7 +321,8 @@ class Presenter:
             # Assigning is a process, and the board carries it: units are picked, sent to a
             # battlefield, and the whole map goes over as the one answer the CR's simultaneous
             # assignment calls for.
-            return self._assignment_prompt(), [("Done assigning", self.submit_assignment, True)]
+            step = f"{view.attack.segment_name}: {self._assignment_prompt()}"
+            return step, [("Done assigning", self.submit_assignment, True)]
         if isinstance(pending, ChooseOption) and pending.maximum > 1:
             # Answered in the panel that ticks the outcomes (opened in present), not from here.
             return pending.prompt(), []
@@ -592,16 +593,12 @@ class Presenter:
         other guide through."""
         field = self.window.field
         if field.selection and field.selection_zone is None:
-            picked = len(field.selection)
-            return f"{picked} picked at home - press Assign here under the battlefield you want"
+            return f"{len(field.selection)} picked - press Assign here under a battlefield"
         if field.selection:
-            picked = len(field.selection)
-            return f"{picked} picked at the battlefield - right-click one to recall them"
+            return f"{len(field.selection)} picked - right-click one to recall them"
         if not field.assigned_units():
-            return (
-                "Click the Personalities you want to attack with, then press a battlefield's button"
-            )
-        return "Click more Personalities to send, or press Done assigning to fight the battles"
+            return "Pick Personalities, then a battlefield"
+        return "Pick more, or press Done assigning"
 
     def submit_assignment(self) -> None:
         """Answer the assignment with every unit that was sent somewhere. Sending nothing keeps the

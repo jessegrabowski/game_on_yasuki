@@ -34,6 +34,7 @@ yasuki_core.engine.rules.battle.resolution
     end_attack_phase
     fight_battle
     fight_next_battle
+    open_cavalry_maneuvers
     open_maneuvers
     open_next_segment
     resolution_effects

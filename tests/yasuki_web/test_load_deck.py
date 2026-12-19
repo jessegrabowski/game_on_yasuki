@@ -3,12 +3,12 @@ import asyncio
 import pytest
 from pydantic import ValidationError
 
-from yasuki_web.websocket import GameRoom, PendingDeck, _entry_names, _with_bamboo_harvesters
+from yasuki_web.websocket import GameRoom, PendingDeck, _entry_names
 from yasuki_web.schemas import ClientMessage, LoadDeckRequest
 from yasuki_web.rooms import new_room, rooms
 from yasuki_core.decklist import parse_deck_yaml
 from yasuki_core.engine.players import PlayerId
-from yasuki_core.engine.setup import BAMBOO_HARVESTERS_ID
+from yasuki_core.engine.setup import BAMBOO_HARVESTERS_ID, with_bamboo_harvesters
 
 from tests.yasuki_web._support import FakeWS, account
 
@@ -163,7 +163,7 @@ def test_entry_names_is_just_the_card_without_an_art_swap():
 def test_a_deck_without_bamboo_harvesters_is_dealt_one_before_the_game():
     parsed = parse_deck_yaml(DECK_YAML)
 
-    dealt = _with_bamboo_harvesters(parsed)
+    dealt = with_bamboo_harvesters(parsed)
 
     assert [entry["name"] for entry in dealt["pre_game"]] == ["Kyuden Hida", "Bamboo Harvesters"]
     assert [entry["name"] for entry in parsed["pre_game"]] == ["Kyuden Hida"]
@@ -173,7 +173,7 @@ def test_a_deck_without_bamboo_harvesters_is_dealt_one_before_the_game():
 def test_a_bamboo_harvesters_filed_under_dynasty_is_dealt_from_pre_game(listed):
     parsed = parse_deck_yaml(DECK_YAML.replace("Fate:", f"  - {listed} [Emperor Edition]\n\nFate:"))
 
-    dealt = _with_bamboo_harvesters(parsed)
+    dealt = with_bamboo_harvesters(parsed)
 
     assert [entry["name"] for entry in dealt["dynasty"]] == ["Kuni Yori"]
     assert dealt["pre_game"][-1] == {

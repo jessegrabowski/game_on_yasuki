@@ -770,6 +770,15 @@ def test_an_honor_tie_leaves_both_harvesters_bowed():
     ]
 
 
+def test_a_caller_that_settled_turn_order_names_the_seat_that_keeps_its_harvesters():
+    state = _table_with_harvesters(7, 7)
+
+    settle_bamboo_harvesters(state, (PlayerId.P1, PlayerId.P2), second=PlayerId.P1)
+
+    assert "P2-harvesters" not in state.cards_by_id
+    assert state.cards_by_id["P1-harvesters"].bowed
+
+
 def test_a_lone_seat_keeps_its_harvesters_bowed():
     state = _table_with_harvesters(10, 4)
 

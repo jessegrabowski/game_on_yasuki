@@ -39,11 +39,16 @@ def test_every_clan_a_three_dynasties_card_prints_is_one_of_its_alignments():
     assert {THREE_DYNASTIES.alignment(clan) for clan in printed} == THREE_DYNASTIES.clan_alignments
 
 
-def test_shattered_empire_names_every_segment_it_walks():
+def test_three_dynasties_alone_deals_bamboo_harvesters():
+    assert [arc.name for arc in ruleset.RULESETS if arc.deals_bamboo_harvesters] == [
+        THREE_DYNASTIES.name
+    ]
+
+
+@pytest.mark.parametrize("arc", [SHATTERED_EMPIRE, THREE_DYNASTIES], ids=lambda arc: arc.name)
+def test_an_arc_names_every_segment_it_walks(arc):
     # The sequence and the names are separate fields on one arc, so they can disagree. An arc that
     # walks a segment it cannot name reaches the prompt box and raises there instead.
-    arc = SHATTERED_EMPIRE
-
     assert set(arc.attack_segments) == set(arc.segment_names)
     assert all(arc.segment_name(segment) for segment in arc.attack_segments)
     assert set(arc.battle_segments) == set(arc.battle_segment_names)

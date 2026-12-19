@@ -31,9 +31,17 @@ segment reads `RESOLUTION` for as long as the step is open, which is what a card
 battle's Resolution Segment" checks.
 
 Two segment vocabularies sit below the phases. `Segment` names the Attack Phase's steps,
-`DECLARATION`, `MANEUVERS` and `FIGHT`. `BattleSegment` names one battle's, `ENGAGE`, `COMBAT`,
-`RESOLUTION` and `AFTER_RESOLUTION`. Which segments an arc uses, and in what order, is arc
-configuration and not a property of the enum, so `Ruleset` carries the order.
+`DECLARATION`, `MANEUVERS`, `CAVALRY_MANEUVERS` and `FIGHT`. `BattleSegment` names one battle's,
+`ENGAGE`, `COMBAT`, `RESOLUTION` and `AFTER_RESOLUTION`. Which segments an arc uses, and in what
+order, is arc configuration and not a property of the enum, so `Ruleset` carries the order.
+
+Shattered Empire assigns in one Maneuvers Segment. Three Dynasties walks `MANEUVERS` under the name
+Infantry Maneuvers and then `CAVALRY_MANEUVERS`, in which only a Cavalry unit may assign. Both run
+the same assignment, Attacker then Defender, and {func}`~.assignment_candidates` narrows what the
+second one offers. Whether Cavalry may assign to an empty battlefield there is the ruleset's
+`cavalry_assign_to_empty_battlefields`: Three Dynasties refuses it unless the Defender assigned no
+Personalities, and the earlier arcs that had the segment allowed it. `AttackPhase.assigned_in`
+records the segment each unit assigned in.
 
 ## Priority
 

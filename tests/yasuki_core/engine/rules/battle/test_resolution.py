@@ -553,14 +553,128 @@ def test_assigning_takes_the_whole_unit_along():
     assert location_of(session.game.table, follower).battlefield == 0
 
 
-def test_an_assignment_names_the_window_it_happened_in():
-    # Cards ask which maneuvers window a unit came in on, not merely where it ended up. There is one
-    # window under these rules, so every entry names it.
+def test_an_assignment_names_the_segment_it_happened_in():
     session, heroes = _declared(defender_provinces=1)
 
     session.submit(PlayerId.P1, DecisionResponse((assignment_token(heroes[0], 0),)))
 
-    assert session.game.attack.assigned_in == {heroes[0]: resolution.MANEUVERS_WINDOW}
+    assert session.game.attack.assigned_in == {heroes[0]: Segment.MANEUVERS}
+
+
+def _two_maneuvers(
+    *, defender_provinces: int = 2, empty_battlefields: bool = False
+) -> EngineSession:
+    """A declared attack under an arc that walks both Maneuvers segments, paused on the Attacker's
+    first assignment. Each seat has a Cavalry Personality ``rider`` and one who is not, ``walker``,
+    at home."""
+    state = TableState.empty_two_seat()
+    for idx in range(defender_provinces):
+        province_card(state, f"def-prov{idx}", seat=PlayerId.P2, index=idx)
+    province_card(state, "atk-prov0", seat=PlayerId.P1, index=0)
+    for seat in PlayerId:
+        put_in_play(
+            state,
+            personality(f"{seat.name}-rider", owner=seat, keywords=(keywords.CAVALRY,)),
+        )
+        put_in_play(state, personality(f"{seat.name}-walker", owner=seat))
+    arc = replace(ruleset.THREE_DYNASTIES, cavalry_assign_to_empty_battlefields=empty_battlefields)
+    session = _to_battle(EngineSession.start(state, PlayerId.P1, ruleset=arc))
+    session.act(PlayerId.P1, DeclareAttack())
+    return session
+
+
+def test_cavalry_maneuvers_follows_the_first_assignment_and_takes_cavalry_alone():
+    session = _two_maneuvers()
+
+    session.submit(PlayerId.P1, DecisionResponse((assignment_token("P1-walker", 0),)))
+    session.submit(PlayerId.P2, DecisionResponse((assignment_token("P2-walker", 0),)))
+
+    assert session.game.attack.segment is Segment.CAVALRY_MANEUVERS
+    pending = session.game.pending
+    assert isinstance(pending, AssignUnits) and pending.seat is PlayerId.P1
+    # The rider alone, and only where a unit already stands.
+    assert pending.candidates == (assignment_token("P1-rider", 0),)
+
+    session.submit(PlayerId.P1, DecisionResponse((assignment_token("P1-rider", 0),)))
+
+    assert session.game.attack.assigned_in["P1-rider"] is Segment.CAVALRY_MANEUVERS
+    assert session.game.pending.seat is PlayerId.P2
+    assert session.game.pending.candidates == (assignment_token("P2-rider", 0),)
+
+    session.submit(PlayerId.P2, DecisionResponse())
+
+    assert session.game.attack.segment is Segment.FIGHT
+
+
+def test_a_cavalry_unit_may_also_assign_in_the_first_maneuvers_segment():
+    session = _two_maneuvers()
+
+    assert assignment_token("P1-rider", 1) in session.game.pending.candidates
+
+
+def test_cavalry_may_assign_anywhere_once_the_defender_has_assigned_no_personalities():
+    session = _two_maneuvers()
+
+    session.submit(PlayerId.P1, DecisionResponse((assignment_token("P1-walker", 0),)))
+    session.submit(PlayerId.P2, DecisionResponse())
+
+    assert session.game.pending.candidates == (
+        assignment_token("P1-rider", 0),
+        assignment_token("P1-rider", 1),
+    )
+
+
+def test_a_unit_on_either_side_opens_its_battlefield_to_cavalry():
+    session = _two_maneuvers(defender_provinces=3)
+
+    session.submit(PlayerId.P1, DecisionResponse((assignment_token("P1-walker", 1),)))
+    session.submit(PlayerId.P2, DecisionResponse((assignment_token("P2-walker", 0),)))
+
+    assert session.game.pending.candidates == (
+        assignment_token("P1-rider", 0),
+        assignment_token("P1-rider", 1),
+    )
+
+
+def test_an_arc_may_let_cavalry_assign_to_an_empty_battlefield():
+    session = _two_maneuvers(empty_battlefields=True)
+
+    session.submit(PlayerId.P1, DecisionResponse((assignment_token("P1-walker", 0),)))
+    session.submit(PlayerId.P2, DecisionResponse((assignment_token("P2-walker", 0),)))
+
+    assert assignment_token("P1-rider", 1) in session.game.pending.candidates
+
+
+def test_a_follower_without_cavalry_keeps_its_unit_out_of_cavalry_maneuvers():
+    session = _two_maneuvers()
+    attached(
+        session.game,
+        attachment("retainer", owner=PlayerId.P1, attachment_type=AttachmentType.FOLLOWER),
+        "P1-rider",
+    )
+
+    session.submit(PlayerId.P1, DecisionResponse())
+    session.submit(PlayerId.P2, DecisionResponse())
+
+    # The Attacker's unit is Infantry now and is passed over. The Defender's rider is asked.
+    assert session.game.attack.segment is Segment.CAVALRY_MANEUVERS
+    assert session.game.pending.seat is PlayerId.P2
+
+
+def test_cavalry_maneuvers_asks_no_seat_with_no_cavalry_to_send():
+    session = _two_maneuvers()
+
+    session.submit(
+        PlayerId.P1,
+        DecisionResponse((assignment_token("P1-walker", 0), assignment_token("P1-rider", 0))),
+    )
+    session.submit(
+        PlayerId.P2,
+        DecisionResponse((assignment_token("P2-walker", 0), assignment_token("P2-rider", 0))),
+    )
+
+    assert session.game.attack.segment is Segment.FIGHT
+    assert isinstance(session.game.pending, ChooseBattlefield)
 
 
 def test_a_unit_that_stayed_home_names_no_window():

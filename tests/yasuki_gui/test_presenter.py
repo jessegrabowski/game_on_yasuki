@@ -1224,9 +1224,7 @@ def test_a_battle_can_be_fought_to_its_end_from_the_board(a_battle):
     assert session.game.table.cards_by_id["hero"].bowed  # After Resolution bows the attackers
 
 
-def test_the_prompt_box_names_the_next_step_at_every_point(a_battle):
-    """The board carries the interaction, so the prompt box has to carry the instructions. A player
-    who does not already know the flow has nothing else to read."""
+def test_the_prompt_box_names_the_segment_and_the_next_step_at_every_point(a_battle):
     presenter, window, _ = a_battle
     _press(presenter, "Declare an attack")
     said = [presenter._prompt(presenter.host.runner.view())[0]]
@@ -1237,9 +1235,9 @@ def test_the_prompt_box_names_the_next_step_at_every_point(a_battle):
     said.append(presenter._prompt(presenter.host.runner.view())[0])
 
     assert said == [
-        "Click the Personalities you want to attack with, then press a battlefield's button",
-        "1 picked at home - press Assign here under the battlefield you want",
-        "Click more Personalities to send, or press Done assigning to fight the battles",
+        "Maneuvers Segment: Pick Personalities, then a battlefield",
+        "Maneuvers Segment: 1 picked - press Assign here under a battlefield",
+        "Maneuvers Segment: Pick more, or press Done assigning",
     ]
 
 
