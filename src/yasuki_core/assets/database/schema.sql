@@ -355,6 +355,10 @@ CREATE TABLE card_revisions (
   -- Stat changes this revision introduced (gold_cost, focus, ...); empty when the errata was text
   -- only. Cumulative current values live on the cards row.
   stats          JSONB NOT NULL DEFAULT '{}'::jsonb,
+  -- The card's whole keyword list as this revision states it; null when the revision left the
+  -- keywords as they were. Revision 0 holds the keywords of the printing the oldest erratum names.
+  -- The current list lives in card_keywords.
+  keywords       TEXT[],
   image_path     TEXT,               -- this revision's card render; null falls back to the print art
   notes          TEXT,
   PRIMARY KEY (card_id, revision_index)

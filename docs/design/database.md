@@ -140,6 +140,10 @@ entries:
   # optional integer stat changes, e.g.
   # stats:
   #   force: 5
+  # optional; the card's whole keyword list after the change, e.g.
+  # keywords:
+  # - Courtier
+  # - Loyal
 ```
 
 The file's name without `.yaml` is the document's id. `printing` is a printing id of the card: the
@@ -147,16 +151,25 @@ set's slug, suffixed `_2`, `_3` when the card has several printings in that set.
 text becomes revision 0, the wording the history view compares against, and its set directory holds
 the `art` file.
 
-On reload, the loader mirrors the **newest** revision's text (and any stat overrides) onto the `cards`
-row, so every read path and deck shows the current wording. It records the full ordered history in
-`card_revisions` (revision 0 = original, highest index = current). The card page shows the current
-text with an **errata badge** and an expandable history. The errata render leads the art carousel with
-the pre-errata art one click away.
+On reload, the loader mirrors the **newest** revision's text (and any stat and keyword changes) onto
+the `cards` row, so every read path and deck shows the current wording. It records the full ordered
+history in `card_revisions` (revision 0 = original, highest index = current). The card page shows
+the current text with an **errata badge** and an expandable history. The errata render leads the art
+carousel with the pre-errata art one click away.
 
 A missing or unparseable `date` is a hard error (loud, not a silent null), and so is an entry that
-names a card id or printing the set files lack, or a stat change that is not an integer stat. This
-pass covers **text + art + stats**. Keyword/type/uniqueness errata are *not* yet modelled (they'd need the junction tables
-extended).
+names a card id or printing the set files lack, a stat change that is not an integer stat, or
+`keywords` that are not a list of strings.
+
+An entry's `keywords` replaces the card's whole keyword list, so it states every keyword the card
+has after the change, as the set file would. An entry without the key leaves the keywords as they
+were. The loader writes the newest list any revision gives to `card_keywords` and records each
+revision's own list in `card_revisions.keywords`, with revision 0 holding the list of the printing
+the oldest erratum names. The printing's entry in the set file keeps the
+keywords it was printed with, which stay in `print_keywords`.
+
+Errata cover **text, art, stats and keywords**. Type, clan, uniqueness, title and flavor-text
+errata are *not* yet modelled.
 
 ### Add or Replace Card Art (Including Errata Renders)
 

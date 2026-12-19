@@ -201,6 +201,7 @@ class RevisionRow(NamedTuple):
     document_id: str | None
     rules_text: str
     stats: Json
+    keywords: list[str] | None
     image_path: str | None
     notes: str | None
 
@@ -243,6 +244,7 @@ class CardRevision(NamedTuple):
     document_id: str | None
     rules_text: str
     stats: dict[str, int]
+    keywords: list[str] | None
     image_path: str | None
     notes: str | None
 
@@ -250,47 +252,50 @@ class CardRevision(NamedTuple):
 class Amendment(NamedTuple):
     """One document entry, resolved against the printing it names.
 
-    ``image_path`` is the entry's render under that printing's set, and ``home_text`` is that
-    printing's own text.
+    ``image_path`` is the entry's render under that printing's set, and ``home_text`` and
+    ``home_keywords`` are that printing's own text and keywords.
     """
 
     document_id: str
     effective_date: datetime.date
     rules_text: str
     stats: dict[str, int]
+    keywords: list[str] | None
     image_path: str | None
     notes: str | None
     home_text: str
+    home_keywords: list[str]
 
 
 def build_revisions(original_text: str, amendments: list[Amendment]) -> list[CardRevision]:
     """Build a card's ordered revision list from its original rules text and its amendments.
 
-    Revision 0 is the original text. Amendments follow sorted by effective date, so the last element
-    is the current version.
+    Revision 0 is the original text, with the keywords of the printing the oldest amendment names.
+    Amendments follow sorted by effective date, so the last element is the current version.
 
     Parameters
     ----------
     original_text : str
         The card's rules text before any amendment.
     amendments : list of Amendment
-        The amendments collected for the card, in any order.
+        The amendments collected for the card, in any order. At least one.
 
     Returns
     -------
     revisions : list of CardRevision
         Revisions ordered oldest to newest, with the original at index 0.
     """
+    ordered = sorted(amendments, key=lambda amendment: amendment.effective_date)
     original = CardRevision(
         revision_index=0,
         effective_date=None,
         document_id=None,
         rules_text=original_text,
         stats={},
+        keywords=ordered[0].home_keywords,
         image_path=None,
         notes=None,
     )
-    ordered = sorted(amendments, key=lambda amendment: amendment.effective_date)
     return [original] + [
         CardRevision(
             revision_index=index,
@@ -298,6 +303,7 @@ def build_revisions(original_text: str, amendments: list[Amendment]) -> list[Car
             document_id=amendment.document_id,
             rules_text=amendment.rules_text,
             stats=amendment.stats,
+            keywords=amendment.keywords,
             image_path=amendment.image_path,
             notes=amendment.notes,
         )
@@ -315,7 +321,7 @@ def _revision_baseline(amendments: list[Amendment], fallback: str) -> str:
 
 
 def _amendments(
-    documents: list[Document], homes: dict[tuple[str, str], tuple[str, str]]
+    documents: list[Document], homes: dict[tuple[str, str], tuple[str, str, list[str]]]
 ) -> dict[str, list[Amendment]]:
     """Group every document entry by the card it amends.
 
@@ -324,8 +330,9 @@ def _amendments(
     documents : list of Document
         The documents, already checked by
         :func:`~yasuki_core.install.documents_to_sql.validate_documents`.
-    homes : dict of (str, str) to (str, str)
-        The set slug and the text of every staged printing, keyed ``(card_id, printing_id)``.
+    homes : dict of (str, str) to (str, str, list of str)
+        The set slug, the text and the keywords of every staged printing, keyed
+        ``(card_id, printing_id)``.
 
     Returns
     -------
@@ -335,8 +342,8 @@ def _amendments(
     Raises
     ------
     ValueError
-        If an entry changes something that is not a stat column, or gives a stat a value that is
-        not an integer.
+        If an entry changes something that is not a stat column, gives a stat a value that is
+        not an integer, or gives keywords that are not a list of strings.
     """
     amendments: dict[str, list[Amendment]] = {}
     for document in documents:
@@ -352,16 +359,26 @@ def _amendments(
                     f"document {document.document_id} gives {entry.card_id} stat changes that are "
                     f"not integer stats: {bad_stats}"
                 )
-            slug, home_text = homes[entry.card_id, entry.printing_id]
+            if entry.keywords is not None and not (
+                isinstance(entry.keywords, list)
+                and all(isinstance(keyword, str) for keyword in entry.keywords)
+            ):
+                raise ValueError(
+                    f"document {document.document_id} gives {entry.card_id} keywords that are not "
+                    f"a list of strings: {entry.keywords!r}"
+                )
+            slug, home_text, home_keywords = homes[entry.card_id, entry.printing_id]
             amendments.setdefault(entry.card_id, []).append(
                 Amendment(
                     document_id=document.document_id,
                     effective_date=document.effective_date,
                     rules_text=entry.rules_text,
                     stats=entry.stats,
+                    keywords=entry.keywords,
                     image_path=f"sets/{slug}/{entry.art}" if entry.art else None,
                     notes=entry.notes,
                     home_text=home_text,
+                    home_keywords=home_keywords,
                 )
             )
     return amendments
@@ -390,6 +407,7 @@ def _revision_rows(card_id: str, revisions: list[CardRevision]) -> list[Revision
             document_id=revision.document_id,
             rules_text=revision.rules_text,
             stats=Json(revision.stats),
+            keywords=revision.keywords,
             image_path=revision.image_path,
             notes=revision.notes,
         )
@@ -678,9 +696,9 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow], documents: list[Docume
     Raises
     ------
     ValueError
-        If a document entry names a card id or printing the set files lack, or changes something
-        that is not an integer stat. Also if a printing is legal in a format FORMAT_METADATA does
-        not describe.
+        If a document entry names a card id or printing the set files lack, changes something
+        that is not an integer stat, or gives keywords that are not a list of strings. Also if a
+        printing is legal in a format FORMAT_METADATA does not describe.
     """
     yaml_files = sorted(cards_dir.glob("*.yaml"))
     if not yaml_files:
@@ -690,7 +708,7 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow], documents: list[Docume
     cards = staged.cards
     card_names: dict[str, str] = {}
     back_ids: set[str] = set()
-    homes: dict[tuple[str, str], tuple[str, str]] = {}
+    homes: dict[tuple[str, str], tuple[str, str, list[str]]] = {}
 
     printings: dict[str, list[Printing[StagedPrinting]]] = {}
 
@@ -719,6 +737,7 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow], documents: list[Docume
                     legal_in=frozenset(entry.get("legality", [])),
                     text=entry.get("text") or "",
                     stats=_split_stats(entry)[0],
+                    keywords=entry.get("keywords", []),
                     source=StagedPrinting(printing_id=printing_id, entry=entry),
                 )
             )
@@ -734,7 +753,11 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow], documents: list[Docume
             staged.grants_links.update((card_id, key) for key in entry.get("grants", []))
 
             staged.print_rows.append(_print_columns(entry, card_id, printing_id, set_name))
-            homes[card_id, printing_id] = (slug, entry.get("text") or "")
+            homes[card_id, printing_id] = (
+                slug,
+                entry.get("text") or "",
+                entry.get("keywords", []),
+            )
             staged.number_map[(card_id, printing_id)] = parse_collector_numbers(
                 entry.get("collector_number")
             )
@@ -752,6 +775,7 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow], documents: list[Docume
                 effective_date=amendment.effective_date,
                 rules_text=amendment.rules_text,
                 stats=amendment.stats,
+                keywords=amendment.keywords,
             )
             for amendment in card_amendments
         ]
@@ -773,7 +797,7 @@ def stage_cards(cards_dir: Path, sets: dict[str, SetRow], documents: list[Docume
         staged.clan_links.update((card_id, c) for c in entry.get("clans", []))
         staged.type_links.update((card_id, t) for t in entry.get("types", []))
         staged.deck_links.update((card_id, d) for d in entry.get("decks", []))
-        for kw in entry.get("keywords", []):
+        for kw in state.keywords:
             staged.keywords.add(kw)
             staged.keyword_links.add((card_id, kw))
 
@@ -844,9 +868,8 @@ def _stage_card_states(
             )
         )
         staged.ability_table.extend(ability_rows(card_id, format_name, state.text))
-        printed = selected.entry.get("keywords", [])
         for kw in ability_keywords(state.text):
-            if kw not in printed:
+            if kw not in state.keywords:
                 staged.keywords.add(kw)
                 staged.state_inherited_links.add((card_id, format_name, kw))
 
@@ -945,8 +968,9 @@ def _insert_all(cur, staged: StagedCards) -> None:
     cur.executemany(
         """
         INSERT INTO card_revisions
-          (card_id, revision_index, effective_date, document_id, rules_text, stats, image_path, notes)
-        VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+          (card_id, revision_index, effective_date, document_id, rules_text, stats, keywords,
+           image_path, notes)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
         ON CONFLICT (card_id, revision_index) DO NOTHING
         """,
         staged.revision_rows,
