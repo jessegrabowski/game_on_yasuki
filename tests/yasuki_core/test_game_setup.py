@@ -6,7 +6,7 @@ from yasuki_core.engine.table import DeckKey, ZoneKey, ZoneRole
 from yasuki_core.game_pieces.constants import Side
 from yasuki_core.game_pieces.prints import StrongholdPrint
 from yasuki_core.game_setup import build_state_from_deck
-from yasuki_core.ruleset import SHATTERED_EMPIRE
+from yasuki_core.ruleset import SHATTERED_EMPIRE, THREE_DYNASTIES
 
 # The only real decklist in the repo is the one the desktop client bundles. Core has no deck asset
 # of its own, and inventing one to avoid the import would be a second thing to keep current.
@@ -132,6 +132,36 @@ def test_the_lower_honor_seat_goes_second_with_its_stronghold_flipped():
     assert state.seats[second].honor < state.seats[first].honor
     assert _stronghold(state, second).showing_back
     assert not _stronghold(state, first).showing_back
+
+
+@pytest.mark.parametrize("arc, dealt", [(THREE_DYNASTIES, 1), (SHATTERED_EMPIRE, 0)])
+def test_three_dynasties_deals_the_second_player_a_bowed_bamboo_harvesters(arc, dealt):
+    deck = DECKS / "three_dynasties_unicorn_starter.yaml"
+    state, first = build_state_from_deck(deck, ruleset=arc, rng=default_rng(7))
+
+    harvesters = [
+        card for card in state.battlefield.cards if card.printed_id == "bamboo_harvesters"
+    ]
+
+    assert len(harvesters) == dealt
+    assert all(card.owner is not first and card.bowed for card in harvesters)
+
+
+def test_a_listed_bamboo_harvesters_is_left_as_dealt_outside_three_dynasties(tmp_path):
+    listed = (
+        (DECKS / "three_dynasties_unicorn_starter.yaml")
+        .read_text()
+        .replace("Pre-Game: # (2)\n", "Pre-Game: # (3)\n  - Bamboo Harvesters [Three Dynasties]\n")
+    )
+    deck = tmp_path / "listed.yaml"
+    deck.write_text(listed)
+
+    state, _ = build_state_from_deck(deck, ruleset=SHATTERED_EMPIRE, rng=default_rng(7))
+
+    harvesters = [
+        card for card in state.battlefield.cards if card.printed_id == "bamboo_harvesters"
+    ]
+    assert [card.bowed for card in harvesters] == [False, False]
 
 
 def test_a_mirror_match_still_settles_turn_order():

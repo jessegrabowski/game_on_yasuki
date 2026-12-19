@@ -98,6 +98,9 @@ class Ruleset:
         card does. Default the Twenty Festivals CR's.
     duel_stat_default : Stat
         The stat a duel compares where nothing overrides it. Default Chi, the CR's.
+    deals_bamboo_harvesters : bool
+        Whether every deck is dealt a Bamboo Harvesters outside its decks, listed or not, kept by
+        the player with Courtesy alone (CR XV.4 Three Dynasties). Default False.
     rulebook_proxies : tuple of str
         The ids of the proxy cards dealt to each seat's rulebook zone as a game begins, one per
         rulebook ability family the arc grants, whose abilities are activated from there. Empty for
@@ -121,6 +124,7 @@ class Ruleset:
     ring_entry: RingEntry = RingEntry.IMMEDIATE
     focus_procedure: FocusProcedure = TWENTY_FESTIVALS_FOCUSING
     duel_stat_default: Stat = Stat.CHI
+    deals_bamboo_harvesters: bool = False
     rulebook_proxies: tuple[str, ...] = ()
 
     def segment_name(self, segment: Segment) -> str:
@@ -259,6 +263,7 @@ THREE_DYNASTIES = replace(
         Segment.FIGHT: "Fight Battles",
     },
     cavalry_assign_to_empty_battlefields=False,
+    deals_bamboo_harvesters=True,
     rulebook_proxies=(
         CYCLE_PROXY_ID,
         LEGACY_PROXY_ID,

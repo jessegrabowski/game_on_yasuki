@@ -1,5 +1,6 @@
 from numpy.random import Generator
 
+from yasuki_core.card_identity import card_slug
 from yasuki_core.engine.ops import remove_card
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import TableState, ZoneKey, ZoneRole, DeckKey, BoardPos
@@ -12,6 +13,14 @@ from yasuki_core.game_pieces.prints import SenseiPrint, StrongholdPrint
 # The Three Dynasties Holding that starts the game in play beside the stronghold instead of in the
 # Dynasty deck (CR XV.4 Three Dynasties).
 BAMBOO_HARVESTERS_ID = "bamboo_harvesters"
+# The Harvesters a deal adds for a seat whose decklist lists none.
+_BAMBOO_HARVESTERS_ENTRY = {
+    "name": "Bamboo Harvesters",
+    "count": 1,
+    "set_name": "Three Dynasties",
+    "art": None,
+}
+_DECK_SECTIONS = ("pre_game", "dynasty", "fate")
 
 # Pre-game permanents start as loose, face-up battlefield cards at a negative sentinel position; the
 # client recognizes an unplaced pre-game card and lays it out next to that seat's dynasty deck,
@@ -148,13 +157,40 @@ def flip_second_player_stronghold(
     return loser
 
 
-def settle_bamboo_harvesters(state: TableState, seats: tuple[PlayerId, ...]) -> None:
+def is_bamboo_harvesters(entry: dict) -> bool:
+    """Whether a decklist entry names Bamboo Harvesters."""
+    return card_slug(entry["name"]) == BAMBOO_HARVESTERS_ID
+
+
+def with_bamboo_harvesters(parsed: dict) -> dict:
+    """``parsed`` with its Bamboo Harvesters in the pre-game section: the entry the player listed,
+    moved there from whichever section holds it, or a Three Dynasties copy when no section lists
+    one. The Harvesters never starts the game in the deck (CR XV.4 Three Dynasties), so one listed
+    under Dynasty is still dealt beside the stronghold."""
+    listed = next(
+        (
+            entry
+            for section in _DECK_SECTIONS
+            for entry in parsed[section]
+            if is_bamboo_harvesters(entry)
+        ),
+        _BAMBOO_HARVESTERS_ENTRY,
+    )
+    rest = {
+        section: [entry for entry in parsed[section] if not is_bamboo_harvesters(entry)]
+        for section in _DECK_SECTIONS
+    }
+    return {**parsed, **rest, "pre_game": [*rest["pre_game"], listed]}
+
+
+def settle_bamboo_harvesters(
+    state: TableState, seats: tuple[PlayerId, ...], *, second: PlayerId | None = None
+) -> None:
     """Bow every Bamboo Harvesters dealt onto the battlefield, and take the first player's off the
-    table when Family Honor decides who goes first between two seats.
+    table once turn order between two seats is known.
 
     The Harvesters begins the game in play, bowed, for a player with Courtesy, one who did not go
-    first, and otherwise remains out of play (CR XV.4 Three Dynasties). An honor tie leaves turn
-    order to the players, so both seats keep theirs, as does a lone seat.
+    first, and otherwise remains out of play (CR XV.4 Three Dynasties).
 
     Parameters
     ----------
@@ -162,6 +198,10 @@ def settle_bamboo_harvesters(state: TableState, seats: tuple[PlayerId, ...]) -> 
         The table, already set up for every seat.
     seats : tuple of PlayerId
         The seated players. Turn order is decided only between exactly two.
+    second : PlayerId, optional
+        The seat going second, for a caller that has settled turn order. Default None, which reads
+        it from Family Honor and on a tie leaves turn order to the players, so both seats keep
+        theirs.
     """
     harvesters = [
         card for card in state.battlefield.cards if card.printed_id == BAMBOO_HARVESTERS_ID
@@ -170,7 +210,8 @@ def settle_bamboo_harvesters(state: TableState, seats: tuple[PlayerId, ...]) -> 
         card.bow()
     if len(seats) != 2:
         return
-    second = _lower_honor_seat(state, seats)
+    if second is None:
+        second = _lower_honor_seat(state, seats)
     if second is None:
         return
     for card in harvesters:
