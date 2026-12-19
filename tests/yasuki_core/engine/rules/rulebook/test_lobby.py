@@ -244,14 +244,28 @@ def test_the_lobby_is_political_while_it_resolves(arc):
 
 
 @pytest.mark.parametrize(
-    "arc, designators",
+    "arc, timing, wording",
     [
-        (ruleset.SHATTERED_EMPIRE, "Political Open"),
-        (ruleset.THREE_DYNASTIES, "Lobby Political Open"),
+        (
+            ruleset.SHATTERED_EMPIRE,
+            ActionTiming.LIMITED,
+            "Political Open: If it is your turn and you have higher Family Honor than each other "
+            "player, bow your target unbowed Personality with 1 or more Personal Honor to take the "
+            "Imperial Favor.",
+        ),
+        (
+            ruleset.THREE_DYNASTIES,
+            ActionTiming.SUN_OPEN,
+            "Lobby Political Sun Open: If you have higher Family Honor than each other player, bow "
+            "your target unbowed Personality with 1 or more Personal Honor to take the Imperial "
+            "Favor.",
+        ),
     ],
     ids=["shattered_empire", "three_dynasties"],
 )
-def test_the_board_menu_offers_lobby_with_its_printed_wording(arc, designators):
+def test_the_board_menu_offers_lobby_under_its_rulesets_designator_and_wording(
+    arc, timing, wording
+):
     session = EngineSession.start(TableState.empty_two_seat(), P1, ruleset=arc)
     game = session.game
     game.table.seats[P1].honor = 10
@@ -259,12 +273,8 @@ def test_the_board_menu_offers_lobby_with_its_printed_wording(arc, designators):
     put_in_play(game, personality("courtier", name="Doji Kuwanan", personal_honor=2))
     runner = GameRunner(session, P1)
 
-    assert (
-        f"{designators}: If it is your turn and you have higher Family Honor than each other "
-        "player, bow your target unbowed Personality with 1 or more Personal Honor to take the "
-        "Imperial Favor.",
-        _lobby(game),
-    ) in runner.board_menu()
+    assert (wording, _lobby(game)) in runner.board_menu()
+    assert legality.timings_of(game, _lobby(game)) == {timing}
 
 
 def test_taking_lobby_spends_its_once_per_turn_use(arc):

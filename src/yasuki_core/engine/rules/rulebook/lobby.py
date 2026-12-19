@@ -208,17 +208,11 @@ def _onyx_lobby_effects(game: GameState, source: L5RCard, target: L5RCard) -> li
     return [TakeFavor(source.owner)]
 
 
-_ONYX_LOBBY_TEXT = (
-    "If it is your turn and you have higher Family Honor than each other player, bow your target "
-    "unbowed Personality with 1 or more Personal Honor to take the Imperial Favor."
-)
-
-
-def _onyx_lobby(*, designators: str, read_under: RulesetNames) -> Ability:
-    """The Onyx Lobby under the designators one ruleset prints ahead of its text."""
+def _onyx_lobby(*, timing: ActionTiming, label: str, read_under: RulesetNames) -> Ability:
+    """The Onyx Lobby under the designator and wording one ruleset gives it."""
     return Ability(
-        timings=(ActionTiming.LIMITED,),
-        label=f"{designators}: {_ONYX_LOBBY_TEXT}",
+        timings=(timing,),
+        label=label,
         cost=_lobby_cost,
         targets=_onyx_lobby_targets,
         effects=_onyx_lobby_effects,
@@ -234,14 +228,29 @@ def _onyx_lobby(*, designators: str, read_under: RulesetNames) -> Ability:
 register_ability(
     ONYX_LOBBY_PROXY_ID,
     _onyx_lobby(
-        designators="Political Open",
+        timing=ActionTiming.LIMITED,
+        label=(
+            "Political Open: If it is your turn and you have higher Family Honor than each other "
+            "player, bow your target unbowed Personality with 1 or more Personal Honor to take the "
+            "Imperial Favor."
+        ),
         read_under=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
 )
-# Three Dynasties prints the Lobby keyword ahead of the same text (CR XI.3.1.3).
+# CR 0.12 XI.3.1.3 prints "Lobby Political Open: If it is your turn and ...". Three Dynasties words
+# an Open restricted to your own turn as a Sun Open, as it does the Favor draw (CR XI.3.1.4), so the
+# turn condition is the designator's here.
 register_ability(
     ONYX_LOBBY_PROXY_ID,
-    _onyx_lobby(designators="Lobby Political Open", read_under=ruleset.THREE_DYNASTIES.name),
+    _onyx_lobby(
+        timing=ActionTiming.SUN_OPEN,
+        label=(
+            "Lobby Political Sun Open: If you have higher Family Honor than each other player, bow "
+            "your target unbowed Personality with 1 or more Personal Honor to take the Imperial "
+            "Favor."
+        ),
+        read_under=ruleset.THREE_DYNASTIES.name,
+    ),
 )
 
 
