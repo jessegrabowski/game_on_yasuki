@@ -374,7 +374,7 @@ def unprinted_registrations(
                 f"{card_id}[{a.key}]" if a.key else card_id,
                 a.printed_index,
                 a.ruleset,
-                frozenset(t.name.capitalize() for t in a.timings),
+                frozenset(t.name.replace("_", " ").title() for t in a.timings),
             )
             for a in abilities.get(card_id, ())
             if not isinstance(a.label, str)

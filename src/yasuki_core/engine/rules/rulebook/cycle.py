@@ -1,6 +1,8 @@
 from typing import TypeGuard
 
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
+from yasuki_core.engine.registrar import RulesetNames
 from yasuki_core.engine.rules import triggers
 from yasuki_core.engine.rules.abilities.model import Ability, CardLocation, itself
 from yasuki_core.engine.rules.abilities.registry import register_ability
@@ -74,15 +76,18 @@ def _cycle_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Ef
     ]
 
 
-register_ability(
-    CYCLE_PROXY_ID,
-    Ability(
-        timings=(ActionTiming.LIMITED,),
-        label=(
-            "Limited: If it is your first turn, choose one or more face-up cards in your "
-            "Provinces. Put them on the bottom of your deck in any order. Then (after refilling "
-            "Provinces), turn all cards in your Provinces face-up."
-        ),
+_CYCLE_TEXT = (
+    "If it is your first turn, choose one or more face-up cards in your Provinces. Put them on the "
+    "bottom of your deck in any order. Then (after refilling Provinces), turn all cards in your "
+    "Provinces face-up."
+)
+
+
+def _cycle(*, timing: ActionTiming, designator: str, read_under: RulesetNames) -> Ability:
+    """Cycle under the designator one ruleset gives it."""
+    return Ability(
+        timings=(timing,),
+        label=f"{designator}: {_CYCLE_TEXT}",
         cost=_cycle_cost,
         targets=_cycle_targets,
         effects=_cycle_effects,
@@ -90,6 +95,26 @@ register_ability(
         key=CYCLE,
         located_at=(CardLocation.RULEBOOK,),
         from_rulebook=True,
+        ruleset=read_under,
+    )
+
+
+register_ability(
+    CYCLE_PROXY_ID,
+    _cycle(
+        timing=ActionTiming.LIMITED,
+        designator="Limited",
+        read_under=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
+    ),
+)
+# CR 0.12 XI.3.1.1 still prints Limited, a designator Three Dynasties no longer has. It is an
+# erratum in the CR: Cycle is a Sun Open there.
+register_ability(
+    CYCLE_PROXY_ID,
+    _cycle(
+        timing=ActionTiming.SUN_OPEN,
+        designator="Sun Open",
+        read_under=ruleset.THREE_DYNASTIES.name,
     ),
 )
 

@@ -7,7 +7,18 @@ from yasuki_core.game_pieces.reminders import is_reminder
 # else in an ability's bold prefix is an ability keyword, which the CR inherits up to the card:
 # "a Strategy with a Political ability is a Political Strategy".
 DESIGNATORS = frozenset(
-    {"Open", "Battle", "Limited", "Engage", "Dynasty", "Interrupt", "Reaction", "Response"}
+    {
+        "Open",
+        "Battle",
+        "Limited",
+        "Engage",
+        "Dynasty",
+        "Interrupt",
+        "Reaction",
+        "Response",
+        "Moon Open",
+        "Sun Open",
+    }
 )
 # Modifiers say how an ability behaves or how far it reaches. They are a closed set, and unlike a
 # keyword nothing in the game refers to one as a thing: no card destroys "a Tireless" the way cards
@@ -25,13 +36,19 @@ FOCUS_EFFECT = "As a Focus Effect,"
 
 _ICON_BODY = r"[A-Za-z0-9_*]+:"
 _ICON = f":{_ICON_BODY}"
-_DESIG = "|".join(sorted(DESIGNATORS))
+_TWO_WORD_DESIG = "|".join(
+    designator.replace(" ", r"\s+") for designator in sorted(DESIGNATORS) if " " in designator
+)
+# The two-word designators first, so "Sun Open" is read whole and never as a keyword ahead of Open.
+_DESIG = "|".join(
+    [_TWO_WORD_DESIG, *sorted(designator for designator in DESIGNATORS if " " not in designator)]
+)
 _TAGS = re.compile(r"<[^>]+>")
 _BREAK = re.compile(r"<br\s*/?>|\n")
 
 # [keywords] [designator(/designator...)] [, cost [or cost]] :
 _ANCHOR = re.compile(
-    rf"(?P<kw>(?:[A-Z][a-z]+\s+){{0,3}})"
+    rf"(?P<kw>(?:(?!(?:{_TWO_WORD_DESIG})\b)[A-Z][a-z]+\s+){{0,3}})"
     rf"(?P<desig>(?:{_DESIG})(?:\s*/\s*(?:{_DESIG}))*)"
     rf"(?P<cost>(?:\s*,?\s*(?:{_ICON})(?:\s+or\s+{_ICON})?)*)"
     rf"\s*:"
@@ -191,7 +208,7 @@ def _segment_abilities(plain: str) -> list[Ability]:
         keywords, modifiers = _classify_prefix(_classifying_words(groups.get("kw")))
         out.append(
             Ability(
-                designators=tuple(_words(groups.get("desig"))),
+                designators=_designators(groups.get("desig")),
                 keywords=keywords,
                 modifiers=modifiers,
                 cost=(groups.get("cost") or "").strip(" ,") or None,
@@ -200,6 +217,13 @@ def _segment_abilities(plain: str) -> list[Ability]:
             )
         )
     return out
+
+
+def _designators(part: str | None) -> tuple[str, ...]:
+    """The designators of a prefix, each whole: "Battle/Sun Open" is a Battle and a Sun Open."""
+    return tuple(
+        " ".join(designator.split()) for designator in (part or "").split("/") if designator.strip()
+    )
 
 
 def _words(part: str | None) -> list[str]:

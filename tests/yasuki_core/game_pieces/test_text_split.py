@@ -42,12 +42,32 @@ def test_a_cost_with_no_designator_is_still_an_ability():
     [
         ("Battle/Open", ("Battle", "Open")),
         ("Battle/Interrupt/Open", ("Battle", "Interrupt", "Open")),
+        ("Sun Open", ("Sun Open",)),
+        ("Moon Open", ("Moon Open",)),
+        ("Battle/Sun Open", ("Battle", "Sun Open")),
     ],
 )
 def test_an_ability_may_carry_several_designators(head, designators):
     ability = split_text_box(f"{head}: Gain 1 Honor.").abilities[0]
 
     assert ability.designators == designators
+
+
+def test_moon_open_is_a_designator_and_not_a_keyword_ahead_of_open():
+    # CR IV.4, and Isawa Utaro's text, reminder and all.
+    box = split_text_box(
+        "<i>(<b>Moon</b> actions may not be taken on your turn.)</i><br>"
+        "<b>Tireless Moon Open:</b> Straighten Utaro."
+    )
+    [ability] = box.abilities
+
+    assert (ability.designators, ability.keywords, ability.modifiers) == (
+        ("Moon Open",),
+        (),
+        ("Tireless",),
+    )
+    assert box.traits == ()
+    assert len(box.reminders) == 1
 
 
 def test_a_named_trait_opens_a_new_trait():

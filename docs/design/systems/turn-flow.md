@@ -96,6 +96,8 @@ first poll. That is the one case where a seat holding a Response is not asked.
 `ActionTiming` names the round a card's ability may be taken in, and who acts first.
 
 - `OPEN` and `LIMITED` belong to the Action Phase, `LIMITED` restricted to the active player
+- `SUN_OPEN` and `MOON_OPEN`, which Three Dynasties prints, belong to the Action Phase, `SUN_OPEN`
+  restricted to the active player and `MOON_OPEN` to everyone else (CR VII.3.2)
 - `DYNASTY` belongs to the Dynasty phase, active player only
 - `ATTACK` belongs to the Attack Phase's Declaration Segment
 - `ENGAGE` and `BATTLE` belong to a battle's Engage and Combat Segments, Defender acting first

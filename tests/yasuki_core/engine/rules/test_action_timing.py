@@ -46,6 +46,19 @@ register_ability(
     ),
 )
 
+for probe, timing in (("sun_probe", ActionTiming.SUN_OPEN), ("moon_probe", ActionTiming.MOON_OPEN)):
+    register_ability(
+        probe,
+        Ability(
+            timings=(timing,),
+            label="test",
+            cost=lambda game, source: [],
+            targets=itself,
+            effects=lambda game, source, target: [],
+            hits_every_target=True,
+        ),
+    )
+
 
 def _phases_fixture():
     """P1 holding one Open ability and one Dynasty ability, each with a legal target.
@@ -145,6 +158,44 @@ def test_each_phase_permits_only_the_designators_its_round_allows():
     assert legality.permits(session.game, PlayerId.P1, ActionTiming.DYNASTY)
     assert not legality.permits(session.game, PlayerId.P1, ActionTiming.OPEN)
     assert not legality.permits(session.game, PlayerId.P1, ActionTiming.LIMITED)
+
+
+def test_a_sun_open_is_the_active_players_and_a_moon_open_everyone_elses():
+    # CR VII.3.2.
+    session = _phases_fixture()
+
+    assert legality.permits(session.game, PlayerId.P1, ActionTiming.SUN_OPEN)
+    assert not legality.permits(session.game, PlayerId.P1, ActionTiming.MOON_OPEN)
+    assert legality.permits(session.game, PlayerId.P2, ActionTiming.MOON_OPEN)
+    assert not legality.permits(session.game, PlayerId.P2, ActionTiming.SUN_OPEN)
+
+    end_phase(session)
+
+    assert not legality.permits(session.game, PlayerId.P1, ActionTiming.SUN_OPEN)
+
+
+def _abilities_offered(game, seat: PlayerId) -> set[str]:
+    return {
+        action.card_id
+        for action in legality.legal_actions(game, seat)
+        if isinstance(action, ActivateAbility)
+    }
+
+
+def test_a_seat_is_offered_its_sun_open_on_its_own_turn_and_its_moon_open_on_anothers():
+    session = EngineSession.start(
+        TableState.empty_two_seat(), PlayerId.P1, ruleset=ruleset.THREE_DYNASTIES
+    )
+    game = session.game
+    for seat in PlayerId:
+        put_in_play(game, holding(f"{seat.name}-sun", owner=seat, printed_id="sun_probe"))
+        put_in_play(game, holding(f"{seat.name}-moon", owner=seat, printed_id="moon_probe"))
+
+    assert _abilities_offered(game, PlayerId.P1) == {"P1-sun"}
+
+    session.act(PlayerId.P1, ActivateAbility("P1-sun"))
+
+    assert _abilities_offered(game, PlayerId.P2) == {"P2-moon"}
 
 
 def test_a_phase_offers_only_the_abilities_its_round_permits():

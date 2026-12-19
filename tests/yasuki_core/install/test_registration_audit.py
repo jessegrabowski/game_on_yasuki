@@ -309,7 +309,8 @@ def _unprinted(printings: CardPrintings, **abilities) -> list[str]:
 def test_an_index_on_a_printed_ability_of_the_right_designator_passes(printings):
     # Banish All Shadows prints one Sun Open ability in Three Dynasties.
     assert (
-        _unprinted(printings, banish_all_shadows=[_unlabeled(timings=(ActionTiming.OPEN,))]) == []
+        _unprinted(printings, banish_all_shadows=[_unlabeled(timings=(ActionTiming.SUN_OPEN,))])
+        == []
     )
 
 
@@ -433,8 +434,15 @@ def test_an_index_on_an_ability_of_another_designator_is_reported(printings):
     assert _unprinted(
         printings, banish_all_shadows=[_unlabeled(timings=(ActionTiming.BATTLE,))]
     ) == [
-        "abilities: banish_all_shadows names printed ability 0, which is Open where the "
+        "abilities: banish_all_shadows names printed ability 0, which is Sun Open where the "
         "registration is Battle"
+    ]
+
+
+def test_a_sun_open_registered_as_open_is_reported(printings):
+    assert _unprinted(printings, banish_all_shadows=[_unlabeled(timings=(ActionTiming.OPEN,))]) == [
+        "abilities: banish_all_shadows names printed ability 0, which is Sun Open where the "
+        "registration is Open"
     ]
 
 

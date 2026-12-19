@@ -119,6 +119,9 @@ REMINDER_TEXT = {
 # the engine derives it rather than reading it. Kept apart from REMINDER_TEXT because that map is
 # also the keyword glossary, and there is no keyword to look these up under.
 UNKEYED_REMINDER_TEXT = (
+    # Moon Open and Sun Open are designators, not keywords (CR IV.4), so these have no key.
+    "Moon actions may not be taken on your turn.",
+    "Sun actions may only be taken on your turn.",
     # On Poisoned Weapon, after the -3C it applies: the duel ending is what the rules do when a
     # duelist dies, not something the card decides.
     "If this destroys the Personality, the duel ends immediately without resolution.",

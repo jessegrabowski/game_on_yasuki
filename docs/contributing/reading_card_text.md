@@ -54,6 +54,14 @@ you have higher Family Honor" is Limited too, and only the part after "and" belo
 
 "If it is not your turn" is the opposite restriction and stays Open.
 
+## "Sun Open" and "Moon Open" are designators
+
+Three Dynasties prints the turn restriction ahead of Open. A Sun Open may be taken only on your own
+turn and a Moon Open only on another player's (CR VII.3.2). Both words are part of the designator,
+not keywords (CR IV.4), so neither rises to the card. Register them as `ActionTiming.SUN_OPEN` and
+`ActionTiming.MOON_OPEN`, and leave the turn out of `targets`. A card printing "Battle/Sun Open"
+carries `BATTLE` and `SUN_OPEN`. The registration audit fails an `OPEN` registration of either.
+
 ## The bow icon bows the card the ability is on
 
 On an attachment it looks like the Personality pays. The Comprehensive Rules: "the bowing icon
