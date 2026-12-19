@@ -37,6 +37,7 @@ from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import Side
 from yasuki_core.game_pieces.factory import build_print, side_of_record
 from yasuki_core.game_pieces.text_split import strip_markup
+from yasuki_core.ruleset import Ruleset
 from yasuki_gui.services.game_runner import SearchView
 from yasuki_gui.services.game_host import GameHost
 from yasuki_gui.labels import turn_context
@@ -764,8 +765,18 @@ class Presenter:
         self.host.load_opponent_deck(path)
         self.present_new_game()
 
+    def ruleset_in_play(self) -> Ruleset:
+        """The rules the live game is played under."""
+        return self.host.ruleset
+
+    def play_under(self, ruleset: Ruleset) -> None:
+        """Start a fresh game of the same decks under ``ruleset`` and show it."""
+        self.host.play_under(ruleset)
+        self.present_new_game()
+
     def present_new_game(self) -> None:
-        """Render the game the host has just dealt. Every deck load ends here."""
+        """Render the game the host has just dealt. Every deck load and ruleset change ends
+        here."""
         field = self.window.field
         # Ahead of the relayout below, which rebuilds the panels and reads the seats off this table.
         field.state = self.host.session.game.table

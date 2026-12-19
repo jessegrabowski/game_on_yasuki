@@ -7,7 +7,7 @@ from yasuki_core.engine.rules.turn.structure import Phase
 from yasuki_core.engine.rules.vocabulary.segments import BattleSegment, Segment
 from yasuki_core.engine.session import EngineSession
 from yasuki_core.engine.table import TableState
-from yasuki_gui.labels import BATTLE_SEGMENT_CHIPS, PHASE_LABELS, turn_context
+from yasuki_gui.labels import BATTLE_SEGMENT_CHIPS, PHASE_LABELS, ruleset_label, turn_context
 
 from tests.yasuki_core.engine.builders import personality, province_card, put_in_play
 
@@ -111,6 +111,13 @@ def test_between_battles_the_heading_falls_back_to_the_attack_phase_segment():
 
     assert session.game.attack.battle_segment is None
     assert turn_context(session.project(P1)) == "Your Fight Battles"
+
+
+def test_every_ruleset_is_picked_by_a_name_of_its_own():
+    labels = [ruleset_label(each) for each in ruleset.RULESETS]
+
+    assert "Three Dynasties" in labels
+    assert len(set(labels)) == len(labels)
 
 
 def test_every_phase_the_engine_has_carries_a_name():

@@ -1,6 +1,7 @@
 import pytest
 from numpy.random import default_rng
 
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.rulebook.cycle import is_cycle
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility, Pass
@@ -118,6 +119,17 @@ def test_loading_a_deck_restarts_the_game_on_it(client):
 
     assert _stronghold_name(client, opponent) != before
     # The board has to be re-pointed at the new game, not left rendering the old one.
+    assert client.window.field.state is client.host.session.game.table
+
+
+def test_playing_under_another_ruleset_restarts_the_game_under_it(client):
+    before = client.host.session.game
+    other = ruleset.SHATTERED_EMPIRE
+
+    client.play_under(other)
+
+    assert client.host.session.game is not before
+    assert client.ruleset_in_play() is other
     assert client.window.field.state is client.host.session.game.table
 
 

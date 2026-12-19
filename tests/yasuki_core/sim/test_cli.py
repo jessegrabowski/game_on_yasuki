@@ -1,6 +1,7 @@
 import psycopg
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.bots.policies import EconomicCyclePolicy, EconomicPolicy
 from yasuki_core.sim import cli
@@ -35,7 +36,31 @@ def test_the_flags_reach_the_run(monkeypatch, tmp_path):
     assert str(calls[0]["deck"]) == DECK
     assert calls[0]["games"] == 7 and calls[0]["turn_limit"] == 3 and calls[0]["seed"] == 11
     assert isinstance(calls[0]["policy"], EconomicPolicy)  # the default when none is named
+    assert calls[0]["ruleset"] is ruleset.THREE_DYNASTIES  # likewise
     assert out.exists()
+
+
+def test_the_named_ruleset_is_played_and_written_on_every_row(monkeypatch, tmp_path):
+    calls = []
+    monkeypatch.setattr(cli, "run_games", _fake_run(calls))
+    out = tmp_path / "run.csv"
+
+    cli.main([DECK, "--out", str(out), "--ruleset", "shattered_empire"])
+
+    assert calls[0]["ruleset"] is ruleset.SHATTERED_EMPIRE
+    header, *rows = out.read_text().splitlines()
+    column = header.split(",").index("ruleset")
+    assert rows and {row.split(",")[column] for row in rows} == {"shattered_empire"}
+
+
+def test_an_unknown_ruleset_is_refused_before_anything_runs(monkeypatch, tmp_path):
+    calls = []
+    monkeypatch.setattr(cli, "run_games", _fake_run(calls))
+
+    with pytest.raises(SystemExit):
+        cli.main([DECK, "--out", str(tmp_path / "run.csv"), "--ruleset", "nonesuch"])
+
+    assert calls == []
 
 
 def test_a_repeated_policy_flag_sweeps_into_one_table(monkeypatch, tmp_path):
@@ -110,6 +135,6 @@ def test_a_written_run_reads_back_with_its_provenance(tmp_path):
     table = pq.read_table(out)
     assert table.num_rows > 0
     # Provenance first, so a table concatenated with another can be told apart later.
-    assert table.column_names[:5] == ["deck", "policy", "seed", "games", "turns"]
+    assert table.column_names[:6] == ["deck", "policy", "ruleset", "seed", "games", "turns"]
     assert set(table.column("policy").to_pylist()) == {"economic"}
     assert set(table.column("deck").to_pylist()) == {"spider_oni_control"}

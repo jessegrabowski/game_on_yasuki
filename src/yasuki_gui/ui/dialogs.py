@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import filedialog
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import Side
@@ -227,8 +227,13 @@ class Dialogs:
         self,
         current_name: str,
         current_avatar: str | None,
-        on_apply: Callable[[str, str | None], None],
+        on_apply: Callable[[str, str | None, str], None],
+        *,
+        ruleset: str,
+        rulesets: Sequence[str],
     ) -> None:
+        """Ask for the player's name and avatar and the ruleset to play under, one of ``rulesets``
+        with ``ruleset`` selected, and hand all three to ``on_apply`` on OK."""
         win = tk.Toplevel(self.toplevel)
         win.title("Preferences")
         win.transient(self.toplevel)
@@ -263,13 +268,16 @@ class Dialogs:
         tk.Button(frm, text="Browse…", command=browse).grid(
             row=1, column=2, sticky="w", pady=(8, 0), padx=(8, 0)
         )
+        tk.Label(frm, text="Ruleset:").grid(row=2, column=0, sticky="e", padx=(0, 8), pady=(8, 0))
+        ruleset_var = tk.StringVar(value=ruleset)
+        tk.OptionMenu(frm, ruleset_var, *rulesets).grid(row=2, column=1, sticky="w", pady=(8, 0))
         # Buttons
         btns = tk.Frame(frm)
-        btns.grid(row=2, column=0, columnspan=3, pady=(12, 0))
+        btns.grid(row=3, column=0, columnspan=3, pady=(12, 0))
 
         def apply_close() -> None:
             try:
-                on_apply(name_var.get(), (avatar_var.get() or None))
+                on_apply(name_var.get(), (avatar_var.get() or None), ruleset_var.get())
             finally:
                 win.destroy()
 

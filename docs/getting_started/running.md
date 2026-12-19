@@ -21,6 +21,10 @@ Or as a Python module:
 pixi run python -m yasuki_gui
 ```
 
+A game is played under the Three Dynasties ruleset unless another is chosen. App > Preferences has a
+Ruleset drop-down, and choosing another ruleset there deals a new game of the same decks under it.
+The choice lasts until the client is closed.
+
 ## API server
 
 ```bash

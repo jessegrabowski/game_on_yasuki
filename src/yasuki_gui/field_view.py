@@ -15,6 +15,7 @@ from yasuki_core.game_pieces.prints import (
     StrongholdPrint,
     WindPrint,
 )
+from yasuki_core.ruleset import Ruleset
 from yasuki_gui import theme
 from yasuki_gui.config import DEFAULT_HOTKEYS, Hotkeys
 from yasuki_gui.constants import ATTACH_STACK_OFFSET, CARD_H, CARD_W, HOME_STACK_OFFSET
@@ -147,6 +148,10 @@ class FieldView(tk.Canvas):
         self.on_debug_card_to_province: Callable[[], None] | None = None
         self.on_debug_spawn_personality: Callable[[], None] | None = None
         self.load_opponent_deck_from_file: Callable[[str], None] | None = None
+        # Preferences reads the ruleset in play through the first and starts a game under another
+        # through the second.
+        self.ruleset_in_play: Callable[[], Ruleset] | None = None
+        self.play_under_ruleset: Callable[[Ruleset], None] | None = None
 
         # Set by whoever owns the window; the controller draws the view-key preview through it.
         self.preview: CardPreview | None = None

@@ -35,7 +35,7 @@ def build_client(
         The client's controller, holding the host it plays and the window it draws on.
     """
     # The human always sits at P1; who takes the first turn is decided by Family Honor at deal.
-    host = GameHost(human_deck, opponent_deck, ruleset=ruleset.SHATTERED_EMPIRE, rng=rng)
+    host = GameHost(human_deck, opponent_deck, ruleset=ruleset.THREE_DYNASTIES, rng=rng)
     window = GameWindow(host.session.game.table, host.human_seat)
     presenter = Presenter(host, window)
     window.bind_to(presenter)
