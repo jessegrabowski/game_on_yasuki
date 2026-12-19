@@ -1,7 +1,9 @@
 from collections.abc import Callable
 from typing import TypeGuard
 
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
+from yasuki_core.engine.registrar import RulesetNames
 from yasuki_core.engine.rules.abilities.model import (
     Ability,
     CardLocation,
@@ -131,6 +133,7 @@ def _favor_ability(
     extra_cost: SeatCost | None = None,
     targets: Callable[[GameState, L5RCard], list[str]] = itself,
     battle_designators: frozenset[BattleDesignator] = frozenset(),
+    read_under: RulesetNames = None,
 ) -> Ability:
     """A rulebook use of the Favor on its proxy. Every arc makes each use Political: the datasheet
     prints the keyword, and the pre-Gold glossary counts "using the Imperial Favor" as Political."""
@@ -146,6 +149,7 @@ def _favor_ability(
         battle_designators=battle_designators,
         located_at=(CardLocation.RULEBOOK,),
         from_rulebook=True,
+        ruleset=read_under,
     )
 
 
@@ -246,6 +250,19 @@ register_ability(
         label="Political Open, :favor:: If it is your turn, discard a Fate card to draw a card.",
         effects=_draw,
         extra_cost=_discard_a_fate_card,
+        read_under=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
+    ),
+)
+# Three Dynasties makes it a Sun Open and strikes "If it is your turn" (CR XI.3.1.4).
+register_ability(
+    ONYX_FAVOR_PROXY_ID,
+    _favor_ability(
+        key=DISCARD_TO_DRAW,
+        timing=ActionTiming.SUN_OPEN,
+        label="Political Sun Open, :favor:: Discard a Fate card to draw a card.",
+        effects=_draw,
+        extra_cost=_discard_a_fate_card,
+        read_under=ruleset.THREE_DYNASTIES.name,
     ),
 )
 register_ability(

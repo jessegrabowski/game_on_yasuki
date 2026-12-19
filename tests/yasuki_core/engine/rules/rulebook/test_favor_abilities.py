@@ -7,7 +7,12 @@ from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules import legality
 from yasuki_core.engine.rules.abilities.costs import payable
-from yasuki_core.engine.rules.abilities.registry import abilities_for, ability_for, interrupt_for
+from yasuki_core.engine.rules.abilities.registry import (
+    abilities_for,
+    ability_for,
+    ability_label,
+    interrupt_for,
+)
 from yasuki_core.engine.rules.rulebook.kharmic import KHARMIC_DRAW
 from yasuki_core.engine.rules.rulebook.lobby import is_lobby
 from yasuki_core.engine.rules.battle.records import AttackPhase, BattlefieldInfo
@@ -148,12 +153,23 @@ def test_the_kharmic_draw_is_no_favor_ability_though_it_shares_the_key(game):
     assert not is_favor_ability(ActivateAbility("P1-kharmic", KHARMIC_DRAW))
 
 
+@pytest.mark.parametrize("arc", [ruleset.THREE_DYNASTIES], ids=["three_dynasties"])
+def test_the_three_dynasties_draw_is_a_sun_open_worded_as_its_cr_prints_it(game):
+    proxy = _proxy(game)
+    ability = ability_for(game, proxy, "discard_to_draw")
+
+    assert legality.timings_of(game, _favor(game, "discard_to_draw")) == {ActionTiming.SUN_OPEN}
+    assert ability_label(proxy, ability) == (
+        "Political Sun Open, :favor:: Discard a Fate card to draw a card."
+    )
+
+
 @pytest.mark.parametrize(
     ("arc", "key"),
     [(ruleset.SHATTERED_EMPIRE, "discard_to_draw"), (ruleset.IMPERIAL, "draw")],
     ids=["shattered_empire", "imperial"],
 )
-def test_the_shared_draw_ability_is_limited_in_every_arc(game, key):
+def test_the_shared_draw_ability_is_limited_in_the_older_arcs(game, key):
     # Pre-Gold prints Limited, and ShE prints "Open: If it is your turn", which is the same action.
     assert legality.timings_of(game, _favor(game, key)) == {ActionTiming.LIMITED}
 
