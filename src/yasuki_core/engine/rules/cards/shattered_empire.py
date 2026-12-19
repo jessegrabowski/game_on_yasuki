@@ -5502,7 +5502,7 @@ def _the_sacred_ground_of_the_phoenix_action_resolved(ctx: TriggerContext) -> li
         isinstance(recorded, SeatAbilityGrant) and recorded.source_id == ctx.card.id
         for recorded in ctx.game.ongoing
     )
-    if not licensed or ctx.event.seat is not ctx.card.owner or not is_kharmic_action(ctx.game):
+    if not licensed or ctx.event.seat is not ctx.card.owner or not is_kharmic_action(ctx):
         return []
     return [RevokeGrants(ctx.card.id)]
 

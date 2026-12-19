@@ -6782,7 +6782,7 @@ def test_a_licensed_use_on_a_non_kharmic_card_reads_as_a_kharmic_action_while_it
     state.zones[ZoneKey(P1, ZoneRole.HAND)].add(register(state, probe))
 
     def saw_a_kharmic_action(ctx):
-        if ctx.event.card_id == ctx.card.id and is_kharmic_action(ctx.game):
+        if ctx.event.card_id == ctx.card.id and is_kharmic_action(ctx):
             ctx.card.set_note("kharmic")
         return []
 

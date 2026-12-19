@@ -199,11 +199,12 @@ def _blood_of_fu_leng_card_discarded(ctx: TriggerContext) -> list[Effect]:
     """Put the Chi penalty to a target Personality once a Kharmic action has discarded the card.
 
     A Kharmic action is the only discard it reacts to, so reaching the pile any other way (pitched
-    to hand size or discarded by another card) does nothing.
+    to hand size, or discarded by another card while a Kharmic action resolves) does nothing.
     """
     if ctx.event.card_id != ctx.card.id:
         return []
-    if not is_kharmic_action(ctx.game):
+    discarding = raised_by(ctx)
+    if discarding is None or not discarding.provenance.interruptible or not is_kharmic_action(ctx):
         return []
     targets = tuple(card.id for card in personalities_in_play(ctx.game))
     if not targets:

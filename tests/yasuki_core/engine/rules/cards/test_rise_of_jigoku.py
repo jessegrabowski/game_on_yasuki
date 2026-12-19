@@ -39,7 +39,7 @@ from yasuki_core.engine.rules.stats.card_values import (
     effective_province_strength,
 )
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords as keywords_of
-from yasuki_core.engine.rules.triggers import resolve_effects
+from yasuki_core.engine.rules.triggers import begin_action, resolve_effects
 from yasuki_core.engine.rules.turn.structure import (
     ActionRound,
     BATTLE_SEGMENT_TIMINGS,
@@ -1300,10 +1300,51 @@ def test_the_chi_penalty_kills_a_one_chi_personality_with_no_minimum():
     ids=["outside any action", "during another action"],
 )
 def test_discarding_it_any_other_way_gives_no_penalty(action):
-    """The card names a Kharmic action, so reaching the discard by another route, or during an
-    action that is not Kharmic, leaves the board alone."""
     session = _blood_of_fu_leng_game(chi=3)
-    session.game.action_record.action = action
+    if action is not None:
+        begin_action(session.game, action, P1)
+
+    resolve_effects(session.game, [Discard("blood", P1)])
+
+    assert session.game.pending is None
+    assert effective_chi(session.game, session.game.table.cards_by_id["shiba"]) == 3
+
+
+def _another_kharmic_card_in_hand(session: EngineSession) -> None:
+    other = register(
+        session.game.table,
+        L5RCard.of(
+            FatePrint,
+            id="other",
+            name="other",
+            printed_id="plain_kharmic",
+            side=Side.FATE,
+            owner=P1,
+            keywords=(keywords.KHARMIC,),
+        ),
+    )
+    session.game.table.zones[ZoneKey(P1, ZoneRole.HAND)].add(other)
+
+
+def test_discarding_it_after_a_kharmic_action_on_another_card_has_ended_gives_no_penalty():
+    session = _blood_of_fu_leng_game(chi=3)
+    _another_kharmic_card_in_hand(session)
+    session.act(P1, ActivateAbility("other", KHARMIC_DRAW))
+    pay(session, P1)
+
+    resolve_effects(session.game, [Discard("blood", P1)])
+
+    assert session.game.pending is None
+    assert effective_chi(session.game, session.game.table.cards_by_id["shiba"]) == 3
+
+
+@pytest.mark.parametrize("interrupted", [False, True], ids=["another card", "an Interrupt"])
+def test_a_discard_that_is_not_the_kharmic_actions_own_gives_no_penalty(interrupted):
+    session = _blood_of_fu_leng_game(chi=3)
+    _another_kharmic_card_in_hand(session)
+    begin_action(session.game, ActivateAbility("other", KHARMIC_DRAW), P1)
+    if interrupted:
+        begin_action(session.game, PlayInterrupt("shiba"), P2)
 
     resolve_effects(session.game, [Discard("blood", P1)])
 
