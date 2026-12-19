@@ -43,8 +43,8 @@ class RoundTimings:
 # own Engage and Combat Segments will open rounds of their own.
 PHASE_TIMINGS: dict[Phase, RoundTimings] = {
     Phase.ACTION: RoundTimings(
-        active=frozenset({ActionTiming.OPEN, ActionTiming.LIMITED}),
-        others=frozenset({ActionTiming.OPEN}),
+        active=frozenset({ActionTiming.OPEN, ActionTiming.LIMITED, ActionTiming.SUN_OPEN}),
+        others=frozenset({ActionTiming.OPEN, ActionTiming.MOON_OPEN}),
     ),
     Phase.BATTLE: RoundTimings(active=frozenset({ActionTiming.ATTACK}), others=frozenset()),
     Phase.DYNASTY: RoundTimings(active=frozenset({ActionTiming.DYNASTY}), others=frozenset()),

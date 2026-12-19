@@ -47,8 +47,12 @@ def test_a_phase_opens_a_round_the_active_seat_holds():
 
     assert session.game.round.priority is PlayerId.P1
     assert session.game.round.passes == 0
-    assert session.game.round.timings.active == frozenset({ActionTiming.OPEN, ActionTiming.LIMITED})
-    assert session.game.round.timings.others == frozenset({ActionTiming.OPEN})
+    assert session.game.round.timings.active == frozenset(
+        {ActionTiming.OPEN, ActionTiming.LIMITED, ActionTiming.SUN_OPEN}
+    )
+    assert session.game.round.timings.others == frozenset(
+        {ActionTiming.OPEN, ActionTiming.MOON_OPEN}
+    )
 
 
 def test_the_dynasty_phase_opens_a_round_permitting_only_dynasty_actions():

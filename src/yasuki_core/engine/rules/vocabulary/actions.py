@@ -28,6 +28,9 @@ class ActionTiming(Enum):
 
     - ``OPEN``: the Action Phase, by any player
     - ``LIMITED``: the Action Phase, only by the active player
+    - ``SUN_OPEN``: the Action Phase, only by the active player (CR VII.3.2) [3D]
+    - ``MOON_OPEN``: the Action Phase, only by a player other than the active one (CR VII.3.2)
+      [3D]
     - ``DYNASTY``: the Dynasty phase, only by the active player
     - ``ATTACK``: the Attack Phase's Declaration Segment, only by the active player
     - ``ENGAGE``: a battle's Engage Segment, by any player, the Defender acting first
@@ -42,6 +45,8 @@ class ActionTiming(Enum):
 
     OPEN = "open"
     LIMITED = "limited"
+    SUN_OPEN = "sun_open"
+    MOON_OPEN = "moon_open"
     DYNASTY = "dynasty"
     ATTACK = "attack"
     ENGAGE = "engage"
