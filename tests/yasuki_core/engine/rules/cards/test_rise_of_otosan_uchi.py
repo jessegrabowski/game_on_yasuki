@@ -557,7 +557,7 @@ def test_every_personality_bound_is_a_target_of_the_action():
     pay(session, P1)
     session.submit(P1, DecisionResponse(("acolyte", "novice")))
 
-    assert session.game.action_targets == ("acolyte", "novice")
+    assert session.game.action_record.targets == ("acolyte", "novice")
 
 
 def test_a_negation_of_the_spells_actions_binds_no_one():

@@ -6,7 +6,6 @@ from numpy.random import Generator, default_rng
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.table import TableState, ZoneRole
 from yasuki_core.game_pieces.cards import L5RCard
-from yasuki_core.engine.rules.vocabulary.actions import Action
 from yasuki_core.engine.rules.battle.records import AttackPhase
 from yasuki_core.engine.rules.duel.records import DuelRecord
 from yasuki_core.engine.rules.vocabulary.segments import DuelStep
@@ -22,7 +21,7 @@ from yasuki_core.engine.rules.turn.structure import (
     Phase,
 )
 from yasuki_core.engine.rules.vocabulary.victory import VictoryRule
-from yasuki_core.engine.rules.vocabulary.work import Modification, WorkItem
+from yasuki_core.engine.rules.vocabulary.work import ActionRecord, WorkItem
 
 # The ruleset module builds on engine modules that import this one.
 if TYPE_CHECKING:
@@ -182,42 +181,15 @@ class GameState:
         The cards that have already taken a Response in the Response Step now open. A card answers a
         given Step once. Nothing else rations a Response, which costs no bow. Cleared as each Step
         opens. Ephemeral and rebuilt by replay. Default empty.
-    action : Action or None
-        The action now resolving, or None outside one: what a card reacting "from a Kharmic action"
-        reads to know which action it is reacting to. Ephemeral and rebuilt by replay. Default None.
-    action_taken : str
-        What the action now resolving is, worded for a player: what a Response Step names as the
-        thing it is answering. Empty outside an action. Ephemeral and rebuilt by replay.
-    action_seat : PlayerId or None
-        The seat that announced the action now resolving, or None outside one. Ephemeral and
-        rebuilt by replay. Default None.
-    action_targets : tuple of str
-        The cards the action now resolving has been pointed at, in the order its abilities hit
-        them: the target a seat chose, or every card an untargeted ability reached. A card picked
-        inside a later question is not among them. Ephemeral and rebuilt by replay. Default empty.
-    amount_declared : int or None
-        The amount the action now resolving declared when it was asked for one, such as a variable
-        cost's :X:, which the ability's targets and effects read. None outside one, or for an action
-        that declared none. Ephemeral and rebuilt by replay. Default None.
-    options_declared : tuple of str
-        The outcomes the action now resolving declared while its costs were paid, such as the
-        Invests a Strategy's action is paid with, which the ability's effects read. Set by
-        :class:`~.DeclareOptions`, so an option question asked by anything else leaves it alone.
-        Empty outside one. Ephemeral and rebuilt by replay. Default empty.
-    action_is_favor : bool
-        Whether the action now resolving has paid a Favor cost, which is what makes it a Favor
-        action. Settled during payment rather than at announcement, because an action with an
-        alternate cost is one only when the Favor is the half actually paid (ShE datasheet, The
-        Favor Icon). Ephemeral and rebuilt by replay. Default False.
-    action_events : list of GameEvent
-        What the action now resolving has done so far, in the order it happened, cleared as the next
-        action begins. What an Interrupt or a Response does inside its own round is left out. A
-        Response reads it to ask what it is responding to: "discarded a Fate card" is a fact about
-        the action rather than about the board it left behind. Ephemeral and rebuilt by replay.
-    action_resolved : bool
-        Whether the action now resolving has announced its :class:`~.ActionResolved`, so the
-        announcement is made once however many answers hand the opportunity on. Ephemeral and
-        rebuilt by replay. Default False.
+    action_record : ActionRecord
+        The record of the action an Interrupt or a Response answers: the action last taken
+        outside a step, kept after it ends for its Response Step to read. Replaced as the next
+        action begins, and by an empty record at a turn or phase boundary. Ephemeral and rebuilt
+        by replay.
+    resolving : list of ActionRecord
+        The actions still resolving, outermost first: the action taken, and above it each action
+        taken while it was held, as an Interrupt is. An action leaves as it ends, so the list is
+        empty between actions. Ephemeral and rebuilt by replay. Default empty.
     turn_events : tuple of GameEvent
         Every event of the turn so far, in the order it happened, including what Interrupt and
         Response steps did. What a card folds over to count what happened this turn, as "after
@@ -245,28 +217,10 @@ class GameState:
         Whether the question now pending arose outside any action, as a debug step's does, so
         answering it, and what follows from the answer, hands no opportunity on. Ephemeral and
         rebuilt by replay. Default False.
-    interrupts_taken : set of (str, PlayerId)
-        The once-per-action rulebook Interrupts taken against the action now resolving, as the
-        Interrupt's key and the seat that took it. Cleared as the next action begins. Ephemeral
-        and rebuilt by replay. Default empty.
     additional_grant : AdditionalGrant or None
         The additional action the action now resolving granted, waiting for its round to hand on
         the opportunity (CR, Additional Action). Spent as it opens. Ephemeral and rebuilt by
         replay. Default None.
-    interrupts_offered : bool
-        Whether the action now resolving has opened its Interrupt step. An action opens one,
-        over the effects it first hands to step E, and what it defers behind them resolves without
-        another (CR, Action Sequence step D). Cleared as the next action begins. Ephemeral and
-        rebuilt by replay. Default False.
-    modifications : list of Modification
-        What the Interrupts taken against the action now resolving make of its effects, each
-        bound to the effect it answers and applied as that effect comes up to resolve. Cleared as
-        the next action begins. Ephemeral and rebuilt by replay. Default empty.
-    hidden_card_shown : bool
-        Whether the action now resolving has shown a seat a hidden card, as a search does. No
-        decision it raises may be backed out of after that, since a seat cannot unsee what it was
-        shown. Cleared once the action resolves and as the next one begins. Ephemeral and rebuilt
-        by replay. Default False.
     """
 
     table: TableState
@@ -303,26 +257,15 @@ class GameState:
     delayed: list[tuple[Moment | NextTime, object]] = field(default_factory=list)
     round_stack: list[ActionRound] = field(default_factory=list)
     responded: set[str] = field(default_factory=set)
-    action: Action | None = None
-    action_taken: str = ""
-    action_seat: PlayerId | None = None
-    action_targets: tuple[str, ...] = ()
-    amount_declared: int | None = None
-    options_declared: tuple[str, ...] = ()
-    action_is_favor: bool = False
-    action_events: list[GameEvent] = field(default_factory=list)
-    action_resolved: bool = False
+    action_record: ActionRecord = field(default_factory=ActionRecord)
+    resolving: list[ActionRecord] = field(default_factory=list)
     turn_events: tuple[GameEvent, ...] = ()
     previous_turn_events: tuple[GameEvent, ...] = ()
     conditions_holding: frozenset[tuple[str, str]] = frozenset()
     banished_on_leaving_play: frozenset[str] = frozenset()
     announced_cards: frozenset[str] = frozenset()
     asked_outside_action: bool = False
-    interrupts_taken: set[tuple[str, PlayerId]] = field(default_factory=set)
     additional_grant: AdditionalGrant | None = None
-    interrupts_offered: bool = False
-    modifications: list[Modification] = field(default_factory=list)
-    hidden_card_shown: bool = False
 
     @property
     def awaiting_decision(self) -> bool:
@@ -475,7 +418,7 @@ class GameState:
         if seat in card.peekers:
             return
         card.add_peeker(seat)
-        self.hidden_card_shown = True
+        self.action_record.hidden_card_shown = True
 
 
 def once_key(card: L5RCard, tag: str, turn: int) -> str:

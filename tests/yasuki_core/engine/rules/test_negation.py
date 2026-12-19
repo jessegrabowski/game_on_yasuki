@@ -174,7 +174,7 @@ def test_a_once_negation_naming_a_source_negates_all_of_that_sources_first_actio
     assert not farm.bowed
     assert not mine.bowed
 
-    game.interrupts_offered = False
+    game.action_record.interrupts_offered = False
     second = action_provenance(game, plan.id)
     resolve_action_effects(game, [Bow(farm.id)], provenance=second)
     assert farm.bowed
@@ -434,15 +434,15 @@ def test_an_interrupt_cannot_negate_an_effect_that_cannot_be_negated():
     game = two_seat_game()
     hero = put_in_play(game, personality("hero"))
     destroy = Destroy(hero.id, PlayerId.P1, negatable=False)
-    game.modifications.append(
+    game.action_record.modifications.append(
         Replacement(bound=destroy, card_id="ward", replacement=Negated(destroy))
     )
-    game.interrupts_offered = True
+    game.action_record.interrupts_offered = True
 
     resolve_action_effects(game, [destroy])
 
     assert hero not in game.table.battlefield.cards
-    assert game.modifications == []
+    assert game.action_record.modifications == []
 
 
 def test_a_forecast_reads_an_interrupt_negation_of_an_unnegatable_effect_as_changing_nothing():
@@ -450,10 +450,10 @@ def test_a_forecast_reads_an_interrupt_negation_of_an_unnegatable_effect_as_chan
     hero = put_in_play(game, personality("hero"))
     destroy = Destroy(hero.id, PlayerId.P1, negatable=False)
     ward = Replacement(bound=destroy, card_id="ward", replacement=Negated(destroy))
-    game.modifications.append(ward)
+    game.action_record.modifications.append(ward)
 
     assert as_modified(game, destroy) == destroy
-    assert game.modifications == [ward]
+    assert game.action_record.modifications == [ward]
 
 
 def test_a_strategys_delayed_effect_is_negated_by_a_negation_made_after_it_was_held():

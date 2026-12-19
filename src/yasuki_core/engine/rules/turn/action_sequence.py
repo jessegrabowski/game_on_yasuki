@@ -102,21 +102,12 @@ def perform(game: GameState, action: Action) -> None:
     # Read before the handler runs: one that opens a round of its own leaves that round on
     # `game.round`, and the round to hand on from is the one the action was taken in.
     acted_in = game.round
-    # An Interrupt or a Response answers "the action", which stays the one it answers.
-    if not isinstance(action, Pass) and game.round.kind not in STEP_ROUNDS:
-        game.action_events.clear()
-        game.action_resolved = False
-        game.action_taken = describe_action(game, action)
-        game.action_seat = game.round.priority
-        game.action_targets = ()
-        game.amount_declared = None
-        game.options_declared = ()
-        game.action_is_favor = False
-        game.action = action
-        game.interrupts_taken.clear()
-        game.interrupts_offered = False
-        game.modifications.clear()
-        game.hidden_card_shown = False
+    if not isinstance(action, Pass):
+        record = triggers.begin_action(game, action, acted_in.priority)
+        # An Interrupt or a Response answers "the action", which stays the one it answers.
+        if game.round.kind not in STEP_ROUNDS:
+            record.taken = describe_action(game, action)
+            game.action_record = record
     # "Resolved no printed actions" during a battle counts Interrupts and Responses too, so the
     # record is kept here, where every action a seat takes passes.
     if is_printed_action(game, action):
@@ -134,6 +125,8 @@ def perform(game: GameState, action: Action) -> None:
             play_strategy(game, card_id, ability_key, disciplined=disciplined)
         case DeclareAttack():
             resolution.declare_attack(game)
+            # The attack is declared, and the battle it leads to is no part of the action.
+            triggers.end_action(game)
             resolution.open_next_segment(game)
         case PlayInterrupt():
             play_interrupt(game, acted_in.priority, action)
@@ -241,6 +234,7 @@ def cancel(game: GameState) -> None:
         case ChoosePayment(target_id=target_id):
             game.announced_cards -= {target_id}
             _cancel_payment(game)
+            triggers.abandon_action(game)
         case _:
             raise ValueError(f"{type(request).__name__} cannot be canceled")
     game.pending = None
@@ -278,7 +272,7 @@ def _apply_amount_choice(
     game: GameState, request: ChooseAmount, response: DecisionResponse
 ) -> None:
     """Record the named amount as the action's ``amount_declared``, then hand it to the resolver."""
-    game.amount_declared = int(response.choices[0])
+    game.action_record.amount_declared = int(response.choices[0])
     _apply_card_choice(game, request, response)
 
 

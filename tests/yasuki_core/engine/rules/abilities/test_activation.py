@@ -99,8 +99,8 @@ def test_one_card_targeted_by_a_declared_group_is_held_as_the_actions_targeting(
     put_in_play(game, personality("P1-victim"))
     put_in_play(game, personality("P1-stand-in"))
     _strategy(game.table, "P1-sub", "substitute_probe", P1, gold_cost=0)
-    game.action = ActivateAbility(source.id)
-    game.action_seat = P2
+    game.action_record.action = ActivateAbility(source.id)
+    game.action_record.seat = P2
 
     with probe_ability(GROUPED_PROBE, _grouped_ability()):
         defer_ability(game, source, ability_for(game, source), plays_card=False)
@@ -150,8 +150,8 @@ def test_a_cost_that_lowers_the_ceiling_drops_the_candidates_it_shuts_out():
     game = two_seat_game()
     source = put_in_play(game, personality("P1-src", printed_id=STALE_PROBE, force=6))
     put_in_play(game, personality("P2-heavy", owner=P2, force=4))
-    game.action = ActivateAbility(source.id)
-    game.action_seat = P1
+    game.action_record.action = ActivateAbility(source.id)
+    game.action_record.seat = P1
 
     with probe_ability(STALE_PROBE, _stale_bound_ability()):
         ability = ability_for(game, source)

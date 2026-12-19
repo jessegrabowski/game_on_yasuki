@@ -196,7 +196,9 @@ def _responder_game() -> GameState:
         ),
     )
     game = GameState.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
-    game.action_events[:] = [CardDiscarded("some-fate", Side.FATE, PlayerId.P1, CardLocation.HAND)]
+    game.action_record.events[:] = [
+        CardDiscarded("some-fate", Side.FATE, PlayerId.P1, CardLocation.HAND)
+    ]
     return game
 
 

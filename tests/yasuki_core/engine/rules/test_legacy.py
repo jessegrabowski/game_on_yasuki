@@ -470,8 +470,8 @@ def test_a_resolved_legacy_no_longer_bars_backing_out():
     session.submit(PlayerId.P1, DecisionResponse(("P1-leg",)))
     session.submit(PlayerId.P1, DecisionResponse(("P1-pv1",)))
 
-    assert session.game.action_resolved
-    assert not session.game.hidden_card_shown
+    assert session.game.action_record.resolved
+    assert not session.game.action_record.hidden_card_shown
 
 
 def test_the_search_does_not_show_the_pool_to_the_opponent():
@@ -584,9 +584,11 @@ def test_the_search_waits_for_the_interrupt_step_after_the_banish():
     session.submit(PlayerId.P1, DecisionResponse(("P1-h0",)))
 
     assert session.game.round.kind is RoundKind.INTERRUPT
-    assert session.game.action_taken == "the ability on Legacy"  # the banner the opponent reads
+    assert (
+        session.game.action_record.taken == "the ability on Legacy"
+    )  # the banner the opponent reads
     assert buried.peekers == frozenset()
-    assert not session.game.hidden_card_shown
+    assert not session.game.action_record.hidden_card_shown
 
     session.act(PlayerId.P2, Pass())
     assert session.game.pending.resolver == legacy.FIND_RESOLVER

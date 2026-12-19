@@ -47,7 +47,7 @@ def test_no_action_has_no_keywords():
 def test_an_ability_carries_the_keywords_its_registration_declares():
     game = two_seat_game()
     put_in_play(game, holding("court", printed_id="training_court"))
-    game.action = ActivateAbility("court")
+    game.action_record.action = ActivateAbility("court")
 
     assert action_keywords(game) == {keywords.POLITICAL}
 
@@ -57,7 +57,9 @@ def test_lobby_is_political():
     game = two_seat_game()
     proxies.spawn_rulebook_proxies(game)
 
-    game.action = ActivateAbility(rulebook_proxy(game, P1, ONYX_LOBBY_PROXY_ID).id, LOBBY)
+    game.action_record.action = ActivateAbility(
+        rulebook_proxy(game, P1, ONYX_LOBBY_PROXY_ID).id, LOBBY
+    )
     assert action_keywords(game) == {keywords.POLITICAL}
 
 
@@ -67,14 +69,14 @@ def test_the_datasheet_favor_abilities_are_political(arc, key):
     # ShE datasheet: "Political Open, (Favor): ..." and "Political Battle, (Favor): ...".
     game = two_seat_game(arc=arc)
     proxies.spawn_rulebook_proxies(game)
-    game.action = datasheet_favor_ability(key)
+    game.action_record.action = datasheet_favor_ability(key)
 
     assert action_keywords(game) == {keywords.POLITICAL}
 
 
 def test_a_recruit_carries_no_keywords():
     game = two_seat_game()
-    game.action = ActivateAbility("anything", RECRUIT)
+    game.action_record.action = ActivateAbility("anything", RECRUIT)
 
     assert action_keywords(game) == frozenset()
 

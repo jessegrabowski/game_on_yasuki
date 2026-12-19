@@ -77,14 +77,20 @@ once-per-game key, {func}`~.seat_game_key`, carries none.
 the turn the delay began and the edge of its controller's next Action Phase that lifts it, the
 beginning or the end.
 
-`action_is_favor` says the action now resolving paid a Favor cost. It is settled during payment
-rather than at announcement, since an action with an alternate cost is a Favor action only when the
-Favor is the half actually paid.
+`action_record` is the {class}`~.ActionRecord` of the action now resolving, which is the one an
+Interrupt or a Response answers. Everything known of one action is on it, so a card reads
+`game.action_record.amount_declared` and never a field of the state itself. `resolving` lists the
+records of the actions still resolving, outermost first, and
+[The stack and the tree](../stack-and-tree.md) covers what hangs from them.
 
-`action_seat` is the seat that announced the action now resolving, and `action_targets` the cards
-its abilities were pointed at, in order. Both are what a Response reads when its card says "if the
-action was yours" or "if it targeted this Personality". `action_events` is what the action did, in
-order, for a Response that asks "if it discarded a Fate card". What an Interrupt or a Response does
+Its `is_favor` says the action paid a Favor cost. It is settled during payment and not at
+announcement, since an action with an alternate cost is a Favor action only when the Favor is the
+half actually paid.
+
+Its `seat` is the seat that announced the action, and `targets` the cards its abilities were
+pointed at, in order. Both are what a Response reads when its card says "if the action was yours"
+or "if it targeted this Personality". `events` is what the action did, in order, for a Response
+that asks "if it discarded a Fate card". What an Interrupt or a Response does
 inside its own round is left out of it, since a Strategy played as an Interrupt to your opponent's
 action is your doing and not the action's. `turn_events` is the same record for the whole turn,
 steps included, and `ActionResolved` is on it once per action, so a card that counts what happened

@@ -915,7 +915,7 @@ register_granted_yu(
 def _togashi_bairei_bowed_an_enemy_here(game: GameState, source: L5RCard) -> bool:
     """ "If the action was yours and bowed an enemy Personality at this battlefield." """
     here = location_of(game.table, source).battlefield
-    if here is None or game.action_seat is not source.owner:
+    if here is None or game.action_record.seat is not source.owner:
         return False
     bowed = (game.table.cards_by_id.get(event.card_id) for event in action_did(game, Bowed))
     return any(

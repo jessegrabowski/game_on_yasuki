@@ -199,11 +199,12 @@ def _blood_of_fu_leng_card_discarded(ctx: TriggerContext) -> list[Effect]:
     """Put the Chi penalty to a target Personality once a Kharmic action has discarded the card.
 
     A Kharmic action is the only discard it reacts to, so reaching the pile any other way (pitched
-    to hand size or discarded by another card) does nothing.
+    to hand size, or discarded by another card while a Kharmic action resolves) does nothing.
     """
     if ctx.event.card_id != ctx.card.id:
         return []
-    if not is_kharmic_action(ctx.game):
+    discarding = raised_by(ctx)
+    if discarding is None or not discarding.provenance.interruptible or not is_kharmic_action(ctx):
         return []
     targets = tuple(card.id for card in personalities_in_play(ctx.game))
     if not targets:
@@ -596,7 +597,7 @@ def _forgotten_mine_bears(game: GameState, bearer: L5RCard, card: L5RCard) -> bo
     discount = FORGOTTEN_MINE_ITEM_DISCOUNT if card.attachment_type is AttachmentType.ITEM else 0
     discount += equip_discount_onto(game, bearer, card)
     price = max(0, effective_gold_cost(game, card) - discount)
-    return price == game.amount_declared and may_attach(game, bearer, card)
+    return price == game.action_record.amount_declared and may_attach(game, bearer, card)
 
 
 def _forgotten_mine_bearers(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
@@ -1469,7 +1470,10 @@ def _worn_jingasa_action_resolved(ctx: TriggerContext) -> list[Effect]:
     wearer = attached_to(ctx.game, ctx.card)
     if wearer is None or ctx.event.seat is not ctx.card.owner:
         return []
-    if keywords.KIHO not in action_keywords(ctx.game) or wearer.id not in ctx.game.action_targets:
+    if (
+        keywords.KIHO not in action_keywords(ctx.game)
+        or wearer.id not in ctx.game.action_record.targets
+    ):
         return []
     bonus = GrantModifier(
         ctx.card.id, wearer.id, Stat.FORCE, JINGASA_KIHO_FORCE, Duration.UNTIL_END_OF_TURN

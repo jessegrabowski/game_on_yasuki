@@ -214,9 +214,13 @@ class OpenCreatedAttack:
             game.stack.append(replace(self, announced=True))
             announce_action_resolution(game)
             return
-        if not self.responded and open_response_window(game):
-            game.stack.append(replace(self, responded=True))
-            return
+        if not self.responded:
+            # The creating action ends here, once what answered its resolution has resolved, and
+            # the attack it created is no part of it.
+            triggers.end_action(game)
+            if open_response_window(game):
+                game.stack.append(replace(self, responded=True))
+                return
         if _declared_attack(game).kind is AttackKind.RAID:
             open_next_segment(game)
             return
@@ -679,7 +683,7 @@ def _resolve_battle(game: GameState, battlefield: int) -> None:
     honor_before = _honor(game)
     # Where this battle's events start. Every battle of an Attack Phase runs inside one action, so
     # an outcome reading the action's events rather than its own would collect its predecessors'.
-    events_before = len(game.action_events)
+    events_before = len(game.action_record.events)
     province = attack.battlefields[battlefield].province
     province_stood = province is not None and province in game.table.zones
 
@@ -848,7 +852,7 @@ def _resolution_destructions(game: GameState, events_before: int) -> list[Destro
     """The destructions the resolution announced, in the order they went."""
     return [
         event
-        for event in game.action_events[events_before:]
+        for event in game.action_record.events[events_before:]
         if isinstance(event, Destroyed) and event.cause is Rulebook.BATTLE_RESOLUTION
     ]
 

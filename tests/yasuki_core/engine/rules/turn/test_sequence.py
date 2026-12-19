@@ -28,7 +28,7 @@ from yasuki_core.engine.rules.vocabulary.modifiers import (
     Duration,
     Stat,
 )
-from yasuki_core.engine.rules.triggers import choice_resolver
+from yasuki_core.engine.rules.triggers import begin_action, choice_resolver
 from yasuki_core.engine.rules.turn.structure import (
     ActionRound,
     BATTLE_SEGMENT_TIMINGS,
@@ -457,13 +457,13 @@ def test_a_pause_on_the_turn_starting_leaves_a_clean_record_for_the_first_action
         boundary=Boundary.BEGINNING,
     )
     game = GameState.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
-    game.action_taken = "the Recruit of something"
+    game.action_record.taken = "the Recruit of something"
 
     sequence.begin_game(game)
     assert game.pending is not None
     _answer(game)
 
-    assert game.action_events == [] and game.action_taken == ""
+    assert game.action_record.events == [] and game.action_record.taken == ""
     assert not game.stack and game.round.priority is game.active
 
 
@@ -572,7 +572,7 @@ def _responder_game(*holders: PlayerId) -> GameState:
             ),
         )
     game = GameState.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
-    game.action_events[:] = [
+    game.action_record.events[:] = [
         CardDiscarded(f"some-fate-{seat.name}", Side.FATE, seat, CardLocation.HAND)
         for seat in holders
     ]
@@ -582,7 +582,7 @@ def _responder_game(*holders: PlayerId) -> GameState:
 def test_a_response_step_opens_only_when_a_seat_holds_a_response():
     """A Step nobody could act in is a pass nobody needs to be asked for."""
     game = _responder_game()
-    game.action_events.clear()  # the discard the Caravansary answers never happened
+    game.action_record.events.clear()  # the discard the Caravansary answers never happened
 
     assert sequence.open_response_window(game) is False
     assert game.round_stack == []
@@ -604,8 +604,8 @@ def test_a_response_opens_under_a_suspended_round_that_is_not_a_response_step():
 
 
 class _BindsToNothing:
-    """What an Interrupt leaves on ``game.modifications`` for an effect that never comes up. It
-    answers no effect, so only the action finishing takes it off."""
+    """What an Interrupt leaves on ``game.action_record.modifications`` for an effect that never
+    comes up. It answers no effect, so only the action finishing takes it off."""
 
     def answers(self, effect) -> bool:
         return False
@@ -619,13 +619,13 @@ def test_a_resolved_response_spends_what_an_interrupt_bound_to_the_action():
     # left to answer the next Response's effects.
     game = _responder_game(PlayerId.P1, PlayerId.P2)
     sequence.open_response_window(game)
-    game.modifications.append(_BindsToNothing())
+    game.action_record.modifications.append(_BindsToNothing())
 
     action_sequence.perform(game, ActivateAbility("caravansary-P1"))
 
     assert game.round.kind is RoundKind.RESPONSE
     assert game.round.priority is PlayerId.P2
-    assert game.modifications == []
+    assert game.action_record.modifications == []
 
 
 def test_a_duel_window_is_a_round_over_the_one_the_duel_is_being_fought_in():
@@ -750,6 +750,18 @@ def test_a_seat_that_gains_a_response_mid_step_is_asked_before_the_step_closes()
     assert game.round.priority is PlayerId.P2
 
 
+def test_a_response_ends_in_its_step_and_leaves_the_record_of_the_action_it_answers():
+    game = _responder_game(PlayerId.P1, PlayerId.P2)
+    answered = game.action_record
+    sequence.open_response_window(game)
+
+    action_sequence.perform(game, ActivateAbility("caravansary-P1"))
+
+    assert game.round.kind is RoundKind.RESPONSE
+    assert game.action_record is answered
+    assert game.resolving == []
+
+
 def test_a_new_phase_leaves_no_response_step_open():
     game = _responder_game()
     sequence.open_response_window(game)
@@ -792,7 +804,7 @@ def test_a_suspended_round_that_is_not_a_response_step_names_nothing_either():
     suspends the phase round without being a Response Step, and a view that went by stack depth
     would have the prompt claim the seat was answering the last action taken."""
     game = _responder_game()
-    game.action_taken = "the Recruit of Caravansary"
+    game.action_record.taken = "the Recruit of Caravansary"
     game.round_stack.append(game.round)
     game.round = ActionRound(timings=game.round.timings, priority=game.active)
 
@@ -816,15 +828,14 @@ def test_answering_the_turn_start_question_keeps_your_own_first_opportunity():
 
 
 def test_a_turn_boundary_forgets_the_action_a_response_would_answer():
-    """A Step opens on what the action just resolved did. An event still recorded a turn later is
-    not that, and would open a Step on an action long gone."""
     game = _responder_game()
-    game.action_taken = "the Recruit of something"
+    game.action_record = begin_action(game, ActivateAbility("caravansary-P1"), PlayerId.P1)
 
     sequence.begin_game(game)
 
-    assert game.action_events == []
-    assert game.action_taken == ""
+    assert game.action_record.events == []
+    assert game.action_record.action is None
+    assert game.resolving == []
     assert sequence.open_response_window(game) is False
 
 
@@ -834,7 +845,7 @@ def test_opening_a_turn_records_none_of_its_own_events_as_an_action():
 
     sequence.begin_game(game)
 
-    assert game.action_events == []
+    assert game.action_record.events == []
 
 
 def test_a_straighten_delay_lifts_after_its_own_controller_s_action_phase():

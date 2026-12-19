@@ -454,7 +454,7 @@ def test_the_daimyos_gift_turns_a_card_in_the_target_province_face_up_while_bowe
     session.submit(P2, DecisionResponse((province.token,)))
 
     assert session.game.table.cards_by_id["hidden"].face_up
-    assert session.game.action_targets == (province.token,)
+    assert session.game.action_record.targets == (province.token,)
 
 
 def test_the_daimyos_gift_may_target_a_province_with_no_card_to_turn():

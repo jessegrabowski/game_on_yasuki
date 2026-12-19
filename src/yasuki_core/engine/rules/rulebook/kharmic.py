@@ -1,6 +1,6 @@
 from yasuki_core.engine.rules.abilities.model import Ability, CardLocation, itself
 from yasuki_core.engine.rules.abilities.registry import register_keyword_ability
-from yasuki_core.engine.rules.action_record import resolving_ability
+from yasuki_core.engine.rules.action_record import ability_of
 from yasuki_core.engine.rules.board.queries import province_key_of
 from yasuki_core.engine.rules.effects import (
     Discard,
@@ -10,6 +10,7 @@ from yasuki_core.engine.rules.effects import (
     RefillProvince,
 )
 from yasuki_core.engine.rules.state import GameState
+from yasuki_core.engine.rules.triggers import TriggerContext
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming
 from yasuki_core.game_pieces.cards import L5RCard
@@ -21,9 +22,13 @@ KHARMIC_DRAW = "draw"
 KHARMIC_REFILL = "refill"
 
 
-def is_kharmic_action(game: GameState) -> bool:
-    """Whether the action now resolving is one of the rulebook Kharmic abilities."""
-    ability = resolving_ability(game)
+def is_kharmic_action(ctx: TriggerContext) -> bool:
+    """Whether the event ``ctx`` answers happened under one of the rulebook Kharmic abilities.
+    What happens after a Kharmic action has ended, or in an Interrupt to one, did not."""
+    action = ctx.action
+    if action is None:
+        return False
+    ability = ability_of(ctx.game, action.action)
     return ability is not None and ability.from_keyword == keywords.KHARMIC
 
 

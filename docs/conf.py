@@ -133,6 +133,8 @@ numpydoc_xref_aliases = {
     "boolean": "bool",
     "callable": "callable",
     "dict": "dict",
+    "ActionNode": "yasuki_core.engine.rules.vocabulary.work.ActionNode",
+    "ActionRecord": "yasuki_core.engine.rules.vocabulary.work.ActionRecord",
     "EffectNode": "yasuki_core.engine.rules.vocabulary.work.EffectNode",
     "EffectsNode": "yasuki_core.engine.rules.vocabulary.work.EffectsNode",
     "False": "False",

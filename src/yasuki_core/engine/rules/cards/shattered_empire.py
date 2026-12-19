@@ -1926,7 +1926,7 @@ def _doji_yasuko_soul_of_doji_takeji_recruit_discount(
 
 def _doji_yasuko_soul_of_doji_takeji_targets(game: GameState, source: L5RCard) -> list[str]:
     """Itself, once the action just resolved was a Strategy from which a player gained Honor."""
-    if not isinstance(game.action, PlayStrategy):
+    if not isinstance(game.action_record.action, PlayStrategy):
         return []
     gained = any(event.amount > 0 for event in action_did(game, HonorChanged))
     return [source.id] if gained else []
@@ -2690,12 +2690,12 @@ def _hired_killer_targets(game: GameState, source: L5RCard) -> list[str]:
     can cost the same, so a choice remains once the amount is settled. An amount that reaches none
     targets nothing, and the card does nothing more, the Honor loss included (CR, Action Sequence
     step E)."""
-    if game.amount_declared is None:
+    if game.action_record.amount_declared is None:
         return []
     return [
         card.id
         for card in personalities_in_play(game)
-        if unit_gold_cost(game, card) == game.amount_declared - PAID_ABOVE_UNIT_COST
+        if unit_gold_cost(game, card) == game.action_record.amount_declared - PAID_ABOVE_UNIT_COST
     ]
 
 
@@ -5440,7 +5440,7 @@ register_ability(
 
 def _the_palatial_estate_of_the_crane_targets(game: GameState, source: L5RCard) -> list[str]:
     """Itself, once the action just resolved was its controller's and paid the Favor."""
-    paid = game.action_is_favor and game.action_seat is source.owner
+    paid = game.action_record.is_favor and game.action_record.seat is source.owner
     return [source.id] if paid else []
 
 
@@ -5502,7 +5502,7 @@ def _the_sacred_ground_of_the_phoenix_action_resolved(ctx: TriggerContext) -> li
         isinstance(recorded, SeatAbilityGrant) and recorded.source_id == ctx.card.id
         for recorded in ctx.game.ongoing
     )
-    if not licensed or ctx.event.seat is not ctx.card.owner or not is_kharmic_action(ctx.game):
+    if not licensed or ctx.event.seat is not ctx.card.owner or not is_kharmic_action(ctx):
         return []
     return [RevokeGrants(ctx.card.id)]
 
@@ -5790,7 +5790,7 @@ def _togashi_korimi_stat_grant(
 
 def _togashi_korimi_targets(game: GameState, source: L5RCard) -> list[str]:
     """Herself, once the action just resolved was her controller's and Recruited her."""
-    if game.action_seat is not source.owner or not action_recruited(game, source.id):
+    if game.action_record.seat is not source.owner or not action_recruited(game, source.id):
         return []
     return [source.id]
 
@@ -6190,7 +6190,7 @@ def _way_of_the_crane_experienced_targets(game: GameState, source: L5RCard) -> l
     the holder discard it counts, and a discard of your own Favor that was not your action does
     not.
     """
-    if game.action_seat is not source.owner:
+    if game.action_record.seat is not source.owner:
         return []
     return [source.id] if action_did(game, FavorDiscarded) else []
 

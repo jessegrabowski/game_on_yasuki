@@ -1,6 +1,8 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Protocol
 
+from yasuki_core.engine.players import PlayerId
+from yasuki_core.engine.rules.vocabulary.actions import Action
 from yasuki_core.engine.rules.vocabulary.modifiers import Negation
 
 
@@ -21,10 +23,10 @@ class WorkItem(Protocol):
 
 
 class Modification(Protocol):
-    """What an Interrupt makes of one of the action's effects, held on ``GameState.modifications``
-    from the Interrupt step until that effect comes up to resolve (CR, Interrupt Actions: an
-    Interrupt "may modify the effects of the action it interrupts", and what it does "is delayed
-    until those effects occur")."""
+    """What an Interrupt makes of one of the action's effects, held on
+    ``ActionRecord.modifications`` from the Interrupt step until that effect comes up to resolve
+    (CR, Interrupt Actions: an Interrupt "may modify the effects of the action it interrupts", and
+    what it does "is delayed until those effects occur")."""
 
     def answers(self, effect: "Effect") -> bool:
         """Whether ``effect``, as the action first handed it to step E, is the one this modifies."""
@@ -162,3 +164,97 @@ class EffectsNode:
     answering: "GameEvent | None" = None
     simultaneous: bool = False
     children: tuple["EffectNode | OccurrenceNode", ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class ActionNode:
+    """One action on the resolution tree, from its announcement to its end.
+
+    Attributes
+    ----------
+    action : Action
+        The action taken.
+    seat : PlayerId
+        The seat that took it.
+    children : tuple of EffectsNode, OccurrenceNode or ActionNode, optional
+        What has resolved beneath the action, in order. Each walk begun while it was resolving stands
+        as the effects it began with, or as the occurrence it announced. An action taken while
+        this one was still resolving, as an Interrupt is, stands as its own node. Default none.
+    """
+
+    action: Action
+    seat: PlayerId
+    children: tuple["EffectsNode | OccurrenceNode | ActionNode", ...] = ()
+
+
+@dataclass(slots=True)
+class ActionRecord:
+    """What is known of one action, from its announcement on. The record of no action is empty.
+
+    An Interrupt or a Response has a record of its own while it resolves, which carries only its
+    ``action``, ``seat``, ``rounds_beneath`` and ``nodes``. Everything else it declares or does
+    is written to the record of the action it answers.
+
+    Attributes
+    ----------
+    action : Action or None, optional
+        The action taken. Default None.
+    seat : PlayerId or None, optional
+        The seat that announced it. An ability may be activated on a card the seat does not
+        control, as a Kharmic ability on a card in hand is, so the seat is recorded and not read
+        off the card. Default None.
+    rounds_beneath : int, optional
+        How many rounds stood suspended beneath the round the action was taken in. An action
+        taken in a step opened over another is one deeper than the action the step answers.
+        Default 0.
+    taken : str, optional
+        The action worded for a player, as "the Recruit of Courts of Otosan Uchi". Default empty.
+    targets : tuple of str, optional
+        Every card the action has targeted or, where it hits every target, affected. A card
+        picked inside a later question is not among them. Default none.
+    amount_declared : int or None, optional
+        The amount the action's player declared for it (CR, Action Sequence step B). Default
+        None.
+    options_declared : tuple of str, optional
+        The options the action's player declared for it (CR, Action Sequence step B). Set by
+        :class:`~.DeclareOptions`, so an option question asked by anything else leaves it alone.
+        Default none.
+    is_favor : bool, optional
+        Whether discarding the Imperial Favor was part of the action's cost. Default False.
+    events : list of GameEvent, optional
+        What the action has done so far, in the order it happened. What an Interrupt or a
+        Response does inside its own round is left out. Default none.
+    resolved : bool, optional
+        Whether the action's :class:`~.ActionResolved` has been announced. Default False.
+    interrupts_taken : set of (str, PlayerId), optional
+        The once-per-action rulebook Interrupts taken against the action, as the Interrupt's key
+        and the seat that took it. Default none.
+    interrupts_offered : bool, optional
+        Whether the action has opened its Interrupt step (CR, Action Sequence step D). Default
+        False.
+    modifications : list of Modification, optional
+        What the Interrupts taken against the action make of its effects, each bound to the
+        effect it answers and applied as that effect comes up to resolve. Default none.
+    hidden_card_shown : bool, optional
+        Whether the action has shown a seat a hidden card, as a search does, after which no
+        decision it raises may be backed out of. Default False.
+    nodes : list of EffectsNode, OccurrenceNode or ActionNode, optional
+        The children its :class:`~.ActionNode` has so far, emptied as the action ends. Default
+        none.
+    """
+
+    action: Action | None = None
+    seat: PlayerId | None = None
+    rounds_beneath: int = 0
+    taken: str = ""
+    targets: tuple[str, ...] = ()
+    amount_declared: int | None = None
+    options_declared: tuple[str, ...] = ()
+    is_favor: bool = False
+    events: list["GameEvent"] = field(default_factory=list)
+    resolved: bool = False
+    interrupts_taken: set[tuple[str, PlayerId]] = field(default_factory=set)
+    interrupts_offered: bool = False
+    modifications: list[Modification] = field(default_factory=list)
+    hidden_card_shown: bool = False
+    nodes: list["EffectsNode | OccurrenceNode | ActionNode"] = field(default_factory=list)

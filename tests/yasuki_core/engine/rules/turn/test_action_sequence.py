@@ -9,12 +9,12 @@ from yasuki_core.engine.rules.board.queries import personalities_in_play, rulebo
 from yasuki_core.engine.rules.rulebook import proxies
 from yasuki_core.engine.rules.rulebook.lobby import LOBBY
 from yasuki_core.engine.rules.turn import action_sequence, sequence
-from yasuki_core.engine.rules.vocabulary.actions import ActionTiming, ActivateAbility
+from yasuki_core.engine.rules.vocabulary.actions import ActionTiming, ActivateAbility, Equip
 from yasuki_core.engine.rules.effects import AskOption
 from yasuki_core.engine.rules.triggers import choice_resolver, resolve_effects
 from yasuki_core.engine.rules.vocabulary.decisions import DecisionResponse
 from yasuki_core.engine.session import EngineSession
-from yasuki_core.engine.table import TableState
+from yasuki_core.engine.table import TableState, ZoneKey, ZoneRole
 from yasuki_core.game_pieces.constants import ONYX_LOBBY_PROXY_ID
 
 from tests.yasuki_core.engine.builders import (
@@ -23,6 +23,7 @@ from tests.yasuki_core.engine.builders import (
     holding,
     personality,
     put_in_play,
+    register,
     two_seat_game,
 )
 
@@ -48,10 +49,10 @@ def test_the_announcing_seat_is_recorded_until_the_action_is_forgotten():
 
     action_sequence.perform(game, lobby)
 
-    assert game.action_seat is P1
+    assert game.action_record.seat is P1
     sequence.forget_action(game)
-    assert game.action_seat is None
-    assert game.action_targets == ()
+    assert game.action_record.seat is None
+    assert game.action_record.targets == ()
 
 
 def test_an_amount_declared_is_cleared_by_the_next_action_and_by_forgetting_it():
@@ -60,14 +61,14 @@ def test_an_amount_declared_is_cleared_by_the_next_action_and_by_forgetting_it()
     put_in_play(game, personality("courtier", personal_honor=2))
     proxies.spawn_rulebook_proxies(game)
     lobby = ActivateAbility(rulebook_proxy(game, P1, ONYX_LOBBY_PROXY_ID).id, LOBBY)
-    game.amount_declared = 8
+    game.action_record.amount_declared = 8
 
     action_sequence.perform(game, lobby)
-    assert game.amount_declared is None
+    assert game.action_record.amount_declared is None
 
-    game.amount_declared = 8
+    game.action_record.amount_declared = 8
     sequence.forget_action(game)
-    assert game.amount_declared is None
+    assert game.action_record.amount_declared is None
 
 
 def test_options_declared_are_cleared_by_the_next_action_and_by_forgetting_it():
@@ -76,14 +77,14 @@ def test_options_declared_are_cleared_by_the_next_action_and_by_forgetting_it():
     put_in_play(game, personality("courtier", personal_honor=2))
     proxies.spawn_rulebook_proxies(game)
     lobby = ActivateAbility(rulebook_proxy(game, P1, ONYX_LOBBY_PROXY_ID).id, LOBBY)
-    game.options_declared = ("Invest 2",)
+    game.action_record.options_declared = ("Invest 2",)
 
     action_sequence.perform(game, lobby)
-    assert game.options_declared == ()
+    assert game.action_record.options_declared == ()
 
-    game.options_declared = ("Invest 2",)
+    game.action_record.options_declared = ("Invest 2",)
     sequence.forget_action(game)
-    assert game.options_declared == ()
+    assert game.action_record.options_declared == ()
 
 
 @choice_resolver("unrelated_option_probe")
@@ -93,7 +94,7 @@ def _resolve_unrelated_option_probe(game, source_id, chosen, seat):
 
 def test_answering_another_option_question_leaves_the_declared_options_alone():
     session = EngineSession.start(TableState.empty_two_seat(), P1, ruleset=ruleset.SHATTERED_EMPIRE)
-    session.game.options_declared = ("Invest 2",)
+    session.game.action_record.options_declared = ("Invest 2",)
     asked = AskOption(
         P1, ("Gain 1 Honor", "Lose 1 Honor"), "Gain or lose?", "unrelated_option_probe", "probe"
     )
@@ -101,7 +102,7 @@ def test_answering_another_option_question_leaves_the_declared_options_alone():
 
     session.submit(P1, DecisionResponse(("Gain 1 Honor",)))
 
-    assert session.game.options_declared == ("Invest 2",)
+    assert session.game.action_record.options_declared == ("Invest 2",)
 
 
 def test_a_chosen_target_is_recorded_on_the_action():
@@ -114,7 +115,37 @@ def test_a_chosen_target_is_recorded_on_the_action():
     session.act(P1, ActivateAbility("tanto"))
     session.submit(P1, DecisionResponse(("bystander",)))
 
-    assert session.game.action_targets == ("bystander",)
+    assert session.game.action_record.targets == ("bystander",)
+
+
+def test_an_action_is_resolving_until_it_ends():
+    state = TableState.empty_two_seat()
+    put_in_play(state, personality("bearer"))
+    put_in_play(state, personality("bystander"))
+    attached(state, attachment("tanto", printed_id="dull_tanto"), "bearer")
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
+
+    session.act(P1, ActivateAbility("tanto"))
+
+    (resolving,) = session.game.resolving
+    assert (resolving.action, resolving.seat) == (ActivateAbility("tanto"), P1)
+
+    session.submit(P1, DecisionResponse(("bystander",)))
+
+    assert session.game.resolving == []
+
+
+def test_an_action_backed_out_of_at_its_payment_is_no_longer_resolving():
+    game = two_seat_game()
+    put_in_play(game, personality("bearer"))
+    blade = register(game.table, attachment("blade", gold_cost=1))
+    game.table.zones[ZoneKey(P1, ZoneRole.HAND)].add(blade)
+    action_sequence.perform(game, Equip(blade.id))
+    assert [resolving.action for resolving in game.resolving] == [Equip(blade.id)]
+
+    action_sequence.cancel(game)
+
+    assert game.resolving == []
 
 
 def test_every_card_an_untargeted_ability_hits_is_recorded_on_the_action():
@@ -124,7 +155,7 @@ def test_every_card_an_untargeted_ability_hits_is_recorded_on_the_action():
 
     session.act(P1, ActivateAbility("traders"))
 
-    assert session.game.action_targets == ("traders",)
+    assert session.game.action_record.targets == ("traders",)
 
 
 RESPONSE_PROBE = "probe_response_targets_a_personality"
@@ -160,7 +191,7 @@ def test_a_responses_own_target_is_not_recorded_on_the_action_it_answers():
         session.act(P1, ActivateAbility("responder"))
         session.submit(P1, DecisionResponse(("bystander",)))
 
-        assert isinstance(session.game.action, ActivateAbility)
-        assert session.game.action_targets == ("traders",)
+        assert isinstance(session.game.action_record.action, ActivateAbility)
+        assert session.game.action_record.targets == ("traders",)
     finally:
         _ABILITIES.pop(RESPONSE_PROBE)

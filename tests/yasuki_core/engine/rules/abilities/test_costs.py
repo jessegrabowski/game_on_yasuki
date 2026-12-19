@@ -103,14 +103,14 @@ def test_naming_an_amount_charges_nothing_its_resolver_does_not():
         lambda game, source: AskAmount(PlayerId.P1, (1, 2), "How many?", "amount_probe", source.id)
     )
 
-    assert game.amount_declared == 2
+    assert game.action_record.amount_declared == 2
     assert game.pending is None
 
 
 def test_a_declared_amount_of_gold_is_charged():
     game = _answer_two(lambda game, source: declare_amount(game, source, (1, 2), "How much?"))
 
-    assert game.amount_declared == 2
+    assert game.action_record.amount_declared == 2
     assert isinstance(game.pending, ChoosePayment) and game.pending.amount == 2
 
 

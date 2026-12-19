@@ -44,6 +44,7 @@ from yasuki_core.engine.rules.vocabulary.game_events import (
     ProducingGold,
     TurnBoundary,
 )
+from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility
 from yasuki_core.engine.rules.vocabulary.segments import Boundary
 from yasuki_core.engine.rules.vocabulary.locations import CardLocation
 from yasuki_core.engine.rules.vocabulary.work import Provenance
@@ -82,11 +83,13 @@ from yasuki_core.engine.rules.triggers import (
     action_destroyed_personality,
     apply_effect,
     choice_resolver,
+    end_action,
     enforce_state_based_actions,
     fire,
     fire_all,
     lapse_ongoing,
     on,
+    begin_action,
     printed_trait,
     raised_by,
     reach_moment,
@@ -264,16 +267,16 @@ def test_an_interrupt_answers_a_member_of_an_actions_group():
     hero = put_in_play(game, personality("hero"))
     put_in_play(game, personality("bystander"))
     destroy = Destroy(hero.id, PlayerId.P1)
-    game.modifications.append(
+    game.action_record.modifications.append(
         Replacement(bound=destroy, card_id="ward", replacement=Negated(destroy))
     )
-    game.interrupts_offered = True
+    game.action_record.interrupts_offered = True
 
     resolve_action_effects(game, [Simultaneously((destroy, Bow("bystander")))])
 
     assert hero in game.table.battlefield.cards
     assert game.table.cards_by_id["bystander"].bowed
-    assert game.modifications == []
+    assert game.action_record.modifications == []
 
 
 def test_the_interrupt_step_foresees_each_member_of_a_group():
@@ -386,10 +389,10 @@ def test_an_effect_an_interrupt_substituted_did_not_happen():
     game = two_seat_game()
     samurai = put_in_play(game, personality("samurai"))
     other = put_in_play(game, personality("other"))
-    game.modifications.append(
+    game.action_record.modifications.append(
         Replacement(bound=Bow(samurai.id), card_id="ward", replacement=Bow(other.id))
     )
-    game.interrupts_offered = True
+    game.action_record.interrupts_offered = True
 
     resolve_action_effects(game, [To(Bow(samurai.id), (GainHonor(PlayerId.P1, 2),))])
 
@@ -400,8 +403,8 @@ def test_an_effect_an_interrupt_substituted_did_not_happen():
 def test_an_effect_an_interrupt_adjusted_still_happened():
     game = two_seat_game()
     gain = GainHonor(PlayerId.P1, 1)
-    game.modifications.append(Adjustment(gain, 1))
-    game.interrupts_offered = True
+    game.action_record.modifications.append(Adjustment(gain, 1))
+    game.action_record.interrupts_offered = True
 
     resolve_action_effects(game, [To(gain, (GainHonor(PlayerId.P1, 2),))])
 
@@ -420,7 +423,7 @@ def test_the_interrupt_step_does_not_foresee_what_depends_on_a_substituted_effec
     game = two_seat_game()
     samurai = put_in_play(game, personality("samurai"))
     other = put_in_play(game, personality("other"))
-    game.modifications.append(
+    game.action_record.modifications.append(
         Replacement(bound=Bow(samurai.id), card_id="ward", replacement=Bow(other.id))
     )
 
@@ -1488,7 +1491,7 @@ def test_an_event_inside_an_interrupt_or_response_round_is_not_the_actions(kind)
     resolve_effects(game, [GainHonor(PlayerId.P1, 1)])
 
     assert game.table.seats[PlayerId.P1].honor == 1
-    assert game.action_events == []
+    assert game.action_record.events == []
 
 
 @choice_resolver("hand_probe_answer")
@@ -2026,10 +2029,10 @@ def _negated_by_a_lasting_negation(game, destroy):
 
 
 def _negated_by_an_interrupt(game, destroy):
-    game.modifications.append(
+    game.action_record.modifications.append(
         Replacement(bound=destroy, card_id="ward", replacement=Negated(destroy))
     )
-    game.interrupts_offered = True
+    game.action_record.interrupts_offered = True
     resolve_action_effects(game, [destroy])
 
 
@@ -2112,7 +2115,7 @@ def test_an_announced_destruction_is_not_among_what_the_action_did(reacting):
     resolve_action_effects(game, [Destroy(dying.id, PlayerId.P2)])
 
     assert any(isinstance(event, Destroying) for event in game.turn_events)
-    assert not any(isinstance(event, Destroying) for event in game.action_events)
+    assert not any(isinstance(event, Destroying) for event in game.action_record.events)
 
 
 @pytest.mark.parametrize(
@@ -2396,3 +2399,78 @@ def test_what_the_rules_demand_next_was_raised_by_no_effect(reacting):
     resolve_effects(game, [AdjustCounter(doomed.id, counter_from_key("blood"), 1)])
 
     assert seen[-1] == (Destroyed, None)
+
+
+def test_a_trigger_reads_the_action_its_event_happened_under(reacting):
+    seen: list = []
+
+    def _record_the_action(ctx):
+        seen.append((ctx.action, ctx.path))
+        return []
+
+    game = _watched_game(reacting, Bowed, _record_the_action)
+    put_in_play(game, personality("bowing"))
+    held, taken = ActivateAbility("held"), ActivateAbility("watcher")
+    begin_action(game, held, PlayerId.P2)
+    begin_action(game, taken, PlayerId.P1)
+
+    resolve_effects(game, [GainHonor(PlayerId.P1, 1)])
+    resolve_effects(game, [Bow("bowing")])
+
+    under, (outermost, innermost, *_) = seen[-1]
+    (earlier,) = under.children
+    assert (under.action, under.seat) == (taken, PlayerId.P1)
+    assert [type(node.effect) for node in earlier.children] == [GainHonor]
+    assert (outermost.action, innermost) == (held, under)
+
+
+def test_a_trigger_asked_outside_any_action_reads_none(reacting):
+    seen: list = []
+
+    def _record_the_action(ctx):
+        seen.append(ctx.action)
+        return []
+
+    game = _watched_game(reacting, Bowed, _record_the_action)
+    put_in_play(game, personality("bowing"))
+
+    resolve_effects(game, [Bow("bowing")])
+
+    assert seen == [None]
+
+
+def test_an_action_that_ends_hangs_from_the_action_it_was_taken_under():
+    game = two_seat_game()
+    put_in_play(game, personality("bowing"))
+    held, answer = ActivateAbility("held"), ActivateAbility("answer")
+    begin_action(game, held, PlayerId.P1)
+    begin_action(game, answer, PlayerId.P2)
+    resolve_effects(game, [Bow("bowing")])
+
+    end_action(game)
+
+    (resolving,) = game.resolving
+    (ended,) = resolving.nodes
+    assert (ended.action, ended.seat) == (answer, PlayerId.P2)
+    assert [node.effect for walk in ended.children for node in walk.children] == [Bow("bowing")]
+
+
+def test_an_action_held_beneath_a_step_is_not_ended_from_inside_the_step():
+    game = two_seat_game()
+    held = begin_action(game, ActivateAbility("held"), PlayerId.P1)
+    game.round_stack.append(game.round)
+
+    end_action(game)
+
+    assert game.resolving == [held]
+
+
+def test_an_action_that_ends_under_no_other_is_kept_by_nothing():
+    game = two_seat_game()
+    taken = begin_action(game, ActivateAbility("taken"), PlayerId.P1)
+    resolve_effects(game, [GainHonor(PlayerId.P1, 1)])
+    assert taken.nodes
+
+    end_action(game)
+
+    assert (game.resolving, taken.nodes) == ([], [])

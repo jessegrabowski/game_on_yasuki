@@ -20,8 +20,9 @@ link above.
 
 `game` is the live board, `card` is the copy whose trigger is firing, and `event` is what just
 happened. `path` is the open path of the resolution tree down to the occurrence `event` belongs to,
-built from the walk's frames when it is read. {func}`~yasuki_core.engine.rules.triggers.raised_by`
-reads the innermost step of it: the effects that raised the event, whose provenance says whether
+built when it is read from the actions still resolving and then the walk's frames. `action` is
+the last action on it, the one the event happened under, or None outside any.
+{func}`~yasuki_core.engine.rules.triggers.raised_by` reads the innermost step of it: the effects that raised the event, whose provenance says whether
 they are an action's own, a triggered trait's, a cost's or a rulebook procedure's. It returns None
 for an event no effect raised, and for one the state-based rules demanded after an effect, such as
 a Personality destroyed for having zero Chi. [The stack and the tree](../stack-and-tree.md) covers

@@ -115,7 +115,7 @@ def test_showing_a_seat_an_unseen_card_marks_the_action():
     game.show_to(card, PlayerId.P1)
 
     assert PlayerId.P1 in card.peekers
-    assert game.hidden_card_shown
+    assert game.action_record.hidden_card_shown
 
 
 def test_showing_a_seat_a_card_it_has_seen_marks_nothing():
@@ -125,7 +125,7 @@ def test_showing_a_seat_a_card_it_has_seen_marks_nothing():
 
     game.show_to(card, PlayerId.P1)
 
-    assert not game.hidden_card_shown
+    assert not game.action_record.hidden_card_shown
 
 
 def test_a_seat_dealt_provinces_can_lose_them_all():

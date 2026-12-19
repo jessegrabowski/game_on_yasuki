@@ -337,4 +337,4 @@ def _record_targets(game: GameState, target_ids: tuple[str, ...]) -> None:
     """Add ``target_ids`` to the resolving action's record, unless the ability is a Response: the
     record then belongs to the action being responded to, which every responder reads."""
     if game.round.kind is not RoundKind.RESPONSE:
-        game.action_targets += target_ids
+        game.action_record.targets += target_ids

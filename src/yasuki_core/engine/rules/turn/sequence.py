@@ -2,6 +2,7 @@ from dataclasses import dataclass
 
 from dataclasses import replace
 
+from yasuki_core.engine.rules.vocabulary.work import ActionRecord
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration
 from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId, Rulebook
@@ -202,19 +203,8 @@ def forget_action(game: GameState) -> None:
     A Response asks what the action it follows did. Anything still recorded across a turn or phase
     boundary is not that, and would let a Step open on an action two turns gone.
     """
-    game.action_events.clear()
-    game.action_resolved = False
-    game.action_taken = ""
-    game.action_seat = None
-    game.action_targets = ()
-    game.amount_declared = None
-    game.options_declared = ()
-    game.action_is_favor = False
-    game.action = None
-    game.interrupts_taken.clear()
-    game.interrupts_offered = False
-    game.modifications.clear()
-    game.hidden_card_shown = False
+    game.action_record = ActionRecord()
+    game.resolving.clear()
 
 
 def open_round(game: GameState) -> None:
@@ -472,7 +462,7 @@ def yield_after_action(game: GameState, acted_in: ActionRound) -> None:
     # Not where the action is still resolving: the Interrupt step holds it, and a duel window is a
     # round it opened mid-resolution, so what was bound waits for it either way.
     if game.round.kind not in ROUNDS_OVER_HELD_WORK:
-        game.modifications.clear()
+        game.action_record.modifications.clear()
     if game.round is not acted_in:
         return
     announce_action_resolution(game)
@@ -481,6 +471,7 @@ def yield_after_action(game: GameState, acted_in: ActionRound) -> None:
     run_stack(game)
     if game.awaiting_decision or game.game_over:
         return
+    triggers.end_action(game)
     if open_response_window(game):
         return
     yield_priority(game, passed=False)
@@ -492,23 +483,24 @@ def announce_action_resolution(game: GameState) -> None:
     puts it. An action taken inside an Interrupt or Response step is not announced, because the
     action record names the action it answers. A created battle announces here too, since the
     action that created it has resolved before the battle is fought (CR, Timing)."""
-    if game.action_resolved or game.action is None or game.action_seat is None:
+    record = game.action_record
+    if record.resolved or record.action is None or record.seat is None:
         return
     if game.round.kind in STEP_ROUNDS:
         return
-    game.action_resolved = True
+    record.resolved = True
     # A resolved action is past unwinding, so what it showed cannot bar a Response's own cancel.
-    game.hidden_card_shown = False
+    record.hidden_card_shown = False
     game.ongoing = [
         recorded
         for recorded in game.ongoing
         if recorded.duration is not Duration.UNTIL_ACTION_RESOLVES
     ]
     resolved = ActionResolved(
-        seat=game.action_seat,
-        card_id=getattr(game.action, "card_id", None),
+        seat=record.seat,
+        card_id=getattr(record.action, "card_id", None),
         favor=is_favor_action(game),
-        printed=is_printed_action(game, game.action),
+        printed=is_printed_action(game, record.action),
     )
     triggers.fire(game, resolved)
 

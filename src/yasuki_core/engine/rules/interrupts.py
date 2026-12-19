@@ -196,7 +196,7 @@ def _within_limit(game: GameState, seat: PlayerId, card: L5RCard, interrupt: Int
             once = game.ruleset.abilities_once_per_turn
             return not (once and used_this_turn(game, card, INTERRUPT_TAG))
         case InterruptLimit.ONCE_PER_ACTION:
-            return (_action_tag(card, interrupt), seat) not in game.interrupts_taken
+            return (_action_tag(card, interrupt), seat) not in game.action_record.interrupts_taken
         case InterruptLimit.UNLIMITED:
             return True
 
@@ -294,7 +294,7 @@ def held_action_targets(game: GameState) -> tuple[str, ...]:
     target of a targeting still waiting there to resolve, as an Interrupt substituting it leaves it
     (CR, Action Sequence step D)."""
     waiting = (triggers.as_modified(game, effect) for effect in foreseen_now(game))
-    return game.action_targets + tuple(
+    return game.action_record.targets + tuple(
         targeting.target_id for targeting in waiting if isinstance(targeting, ResolveAbility)
     )
 
@@ -346,7 +346,7 @@ def open_interrupt_window(game: GameState) -> bool:
 def _window_timings(game: GameState) -> RoundTimings:
     if not action_is_unstoppable(game):
         return INTERRUPT_TIMINGS
-    acting_is_active = game.action_seat is game.active
+    acting_is_active = game.action_record.seat is game.active
     return RoundTimings(
         active=frozenset({ActionTiming.INTERRUPT}) if acting_is_active else frozenset(),
         others=frozenset() if acting_is_active else frozenset({ActionTiming.INTERRUPT}),
@@ -476,12 +476,12 @@ def _play(
     if not strips_interrupt(game, interruption.replacement, provenance):
         if interrupt.answers_every:
             bound = answered_by(game, card, interrupt, foreseen)
-            game.modifications.extend(
+            game.action_record.modifications.extend(
                 Replacement(bound=each, card_id=card.id, target_id=target_id, interrupt=interrupt)
                 for each in bound
             )
         elif interruption.replacement != effect:
-            game.modifications.append(
+            game.action_record.modifications.append(
                 Replacement(
                     bound=effect,
                     card_id=card.id,
@@ -509,7 +509,7 @@ def _claim(game: GameState, seat: PlayerId, card: L5RCard, interrupt: Interrupt)
         case InterruptLimit.ONCE_PER_TURN:
             return [SpendOncePerTurn(card.id, INTERRUPT_TAG)]
         case InterruptLimit.ONCE_PER_ACTION:
-            game.interrupts_taken.add((_action_tag(card, interrupt), seat))
+            game.action_record.interrupts_taken.add((_action_tag(card, interrupt), seat))
             return []
         case InterruptLimit.UNLIMITED:
             return []

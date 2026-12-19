@@ -21,15 +21,18 @@ yasuki_core.engine.rules.triggers
 
 .. autosummary::
 
+    abandon_action
     action_destroyed_personality
     action_did
     action_recruited
     apply_effect
     as_modified
     at_cap
+    begin_action
     caused_by
     choice_resolver
     discard_delayed
+    end_action
     enforce_state_based_actions
     fire
     fire_all

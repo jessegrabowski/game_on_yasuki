@@ -90,15 +90,15 @@ def is_favor_action(game: GameState) -> bool:
     takes it counts. An ability designated Favor settles it either way (ShE datasheet, The Favor
     Icon). The designator belongs to the ability, so it is read only off an action taken from one.
     """
-    if game.action_is_favor:
+    if game.action_record.is_favor:
         return True
     # The keyword designates an ability, so it is read only off the actions taken from the card's
     # own. A card carrying it is not turned into a Favor action by being recruited, equipped, or
     # spent, all of which are the rulebook's abilities.
-    if not isinstance(game.action, ActivateAbility | PlayStrategy):
+    if not isinstance(game.action_record.action, ActivateAbility | PlayStrategy):
         return False
     ability = resolving_ability(game)
     if ability is not None and ability.from_rulebook:
         return False
-    card = game.table.cards_by_id.get(game.action.card_id)
+    card = game.table.cards_by_id.get(game.action_record.action.card_id)
     return card is not None and keywords.FAVOR in effective_keywords(game, card)

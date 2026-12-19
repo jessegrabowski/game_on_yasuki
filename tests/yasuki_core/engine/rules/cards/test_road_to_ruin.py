@@ -1456,7 +1456,7 @@ def test_desperate_melee_records_both_phrases_as_the_actions_targets():
     session.submit(P1, DecisionResponse(("mine",)))
     session.submit(P1, DecisionResponse(("cheap",)))
 
-    assert set(session.game.action_targets) == {"mine", "cheap"}
+    assert set(session.game.action_record.targets) == {"mine", "cheap"}
 
 
 def test_desperate_melee_is_not_played_with_no_enemy_follower_to_target():

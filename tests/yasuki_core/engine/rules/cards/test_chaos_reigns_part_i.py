@@ -241,7 +241,7 @@ def test_a_discard_no_player_made_offers_nothing():
         [DiscardFromHand(P1, 1, Rulebook.MAXIMUM_HAND_SIZE, P1, candidates=("spare-fate-0",))],
     )
 
-    assert game.action_events[-1] == CardDiscarded(
+    assert game.action_record.events[-1] == CardDiscarded(
         "spare-fate-0", Side.FATE, Rulebook.MAXIMUM_HAND_SIZE, CardLocation.HAND
     )
     assert not _step_is_open(session)
@@ -258,7 +258,7 @@ def test_a_caravansary_is_not_offered_for_the_discard_of_your_own_interrupt():
     session.act(DEFENDER, PlayInterrupt("okura"))
 
     assert session.game.round.kind is not RoundKind.RESPONSE
-    assert not any(isinstance(event, CardDiscarded) for event in session.game.action_events)
+    assert not any(isinstance(event, CardDiscarded) for event in session.game.action_record.events)
 
 
 def test_a_caravansary_already_at_three_is_not_offered():
@@ -351,7 +351,7 @@ def test_nothing_may_discard_the_favor_in_the_seats_place():
 def test_bowing_the_yojimbo_instead_leaves_the_favor_untouched():
     game = _oaths_game(yojimbo=True)
     source, ability = _oaths(game)
-    game.action = ActivateAbility(source.id)
+    game.action_record.action = ActivateAbility(source.id)
 
     resolve_effects(game, ability.effects(game, source, game.table.cards_by_id["guard"]))
     submit(game, DecisionResponse(choices=("kakita",)))
