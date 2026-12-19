@@ -7,6 +7,7 @@ yasuki_gui.labels
 
 .. autosummary::
 
+    ruleset_label
     turn_context
 
 .. automodule:: yasuki_gui.labels

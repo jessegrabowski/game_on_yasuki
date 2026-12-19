@@ -80,6 +80,19 @@ class GameHost:
         """The live session. Replaced with the runner whenever a new game starts."""
         return self.runner.session
 
+    @property
+    def ruleset(self) -> Ruleset:
+        """The rules the live game is played under."""
+        return self._ruleset
+
+    def play_under(self, ruleset: Ruleset) -> None:
+        """Start a fresh game of the same decks under ``ruleset``, which every later game this host
+        starts is played under too. A deal that fails leaves the ruleset and the running game as
+        they were."""
+        runner = self._deal(self._decks, ruleset)
+        self._ruleset = ruleset
+        self.runner = runner
+
     def token_templates(self, card_id: str) -> TokenTemplates:
         """The templates of the tokens the card ``card_id`` can create, which a deal fetches for
         the cards it deals and a debug card brings with it."""
@@ -102,20 +115,20 @@ class GameHost:
         and that cannot be read is an error to report, not a reason to deal something else.
         """
         candidate = self._decks | {slot: Path(path)}
-        runner = self._deal(candidate)
+        runner = self._deal(candidate, self._ruleset)
         self._decks = candidate
         self.runner = runner
 
-    def _deal(self, decks: dict[str, Path]) -> GameRunner:
+    def _deal(self, decks: dict[str, Path], ruleset: Ruleset) -> GameRunner:
         state, first_player = build_state_from_deck(
             decks["human"],
             opponent_deck_path=decks["opponent"],
             p1_name="You",
             p2_name="Opponent",
-            ruleset=self._ruleset,
+            ruleset=ruleset,
             rng=self._rng,
         )
-        return self._runner_for(state, first_player)
+        return self._runner_for(state, first_player, ruleset)
 
     def _deal_or_fall_back(self) -> GameRunner:
         """Deal the chosen decks, or the DB-free placeholder ones when the database is unreachable
@@ -125,11 +138,13 @@ class GameHost:
         propagates.
         """
         try:
-            return self._deal(self._decks)
+            return self._deal(self._decks, self._ruleset)
         except (OSError, psycopg.OperationalError) as exc:
             logger.warning("Could not deal the chosen decks, using the placeholder deck: %s", exc)
-            return self._runner_for(*build_demo_state())
+            return self._runner_for(*build_demo_state(), self._ruleset)
 
-    def _runner_for(self, state: TableState, first_player: PlayerId) -> GameRunner:
-        session = EngineSession.start(state, first_player, ruleset=self._ruleset)
+    def _runner_for(
+        self, state: TableState, first_player: PlayerId, ruleset: Ruleset
+    ) -> GameRunner:
+        session = EngineSession.start(state, first_player, ruleset=ruleset)
         return GameRunner(session, self.human_seat, _opponent_controls())

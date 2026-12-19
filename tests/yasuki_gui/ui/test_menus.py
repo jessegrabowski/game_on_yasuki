@@ -3,6 +3,7 @@ from unittest.mock import Mock, patch
 
 import pytest
 
+from yasuki_core import ruleset
 from yasuki_gui.ui.menus import build_menubar
 
 from tests.yasuki_gui.conftest import menubar_cascades
@@ -59,10 +60,45 @@ class TestBuildMenubar:
         assert "Deck" in menu_labels
 
     @patch("yasuki_gui.ui.menus.Dialogs")
-    def test_preferences_command(self, mock_dialogs_class, root, mock_field_view):
-        mock_dialogs = Mock()
-        mock_dialogs_class.return_value = mock_dialogs
-        assert mock_field_view.profile_name == "TestPlayer"
+    def test_preferences_offers_every_ruleset_with_the_one_in_play_chosen(
+        self, mock_dialogs_class, root, mock_field_view
+    ):
+        mock_field_view.ruleset_in_play.return_value = ruleset.THREE_DYNASTIES
+
+        menubar_cascades(build_menubar(root, mock_field_view))["App"].invoke(0)
+
+        offered = mock_dialogs_class.return_value.preferences.call_args.kwargs
+        assert offered["ruleset"] == "Three Dynasties"
+        assert offered["rulesets"] == ("Onyx", "Shattered Empire", "Three Dynasties", "Imperial")
+
+    @patch("yasuki_gui.ui.menus.Dialogs")
+    def test_choosing_another_ruleset_starts_a_game_under_it(
+        self, mock_dialogs_class, root, mock_field_view
+    ):
+        mock_field_view.ruleset_in_play.return_value = ruleset.THREE_DYNASTIES
+        menubar_cascades(build_menubar(root, mock_field_view))["App"].invoke(0)
+        on_apply = mock_dialogs_class.return_value.preferences.call_args.args[2]
+
+        on_apply("Ada", None, "Three Dynasties")
+        mock_field_view.play_under_ruleset.assert_not_called()
+
+        on_apply("Ada", None, "Shattered Empire")
+        mock_field_view.play_under_ruleset.assert_called_once_with(ruleset.SHATTERED_EMPIRE)
+
+    @patch("yasuki_gui.ui.menus.messagebox")
+    @patch("yasuki_gui.ui.menus.Dialogs")
+    def test_a_ruleset_no_game_can_be_dealt_under_is_reported(
+        self, mock_dialogs_class, mock_messagebox, root, mock_field_view
+    ):
+        mock_field_view.ruleset_in_play.return_value = ruleset.THREE_DYNASTIES
+        mock_field_view.play_under_ruleset.side_effect = FileNotFoundError("no_such_deck.yaml")
+        menubar_cascades(build_menubar(root, mock_field_view))["App"].invoke(0)
+        on_apply = mock_dialogs_class.return_value.preferences.call_args.args[2]
+
+        on_apply("Ada", None, "Shattered Empire")
+
+        message = mock_messagebox.showerror.call_args.args[1]
+        assert "Shattered Empire" in message and "no_such_deck.yaml" in message
 
     @patch("yasuki_gui.ui.menus.filedialog")
     def test_load_deck_command_with_file(self, mock_filedialog, root, mock_field_view):

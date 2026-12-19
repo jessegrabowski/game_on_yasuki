@@ -59,6 +59,41 @@ def test_loading_a_deck_deals_a_new_game_from_it():
 
 
 @pytest.mark.db
+def test_playing_under_another_ruleset_deals_a_new_game_of_the_same_decks_under_it():
+    host = _host()
+    before = host.runner
+    strongholds = [_stronghold_name(host, seat) for seat in PlayerId]
+
+    host.play_under(ruleset.THREE_DYNASTIES)
+
+    assert host.runner is not before
+    assert host.ruleset is ruleset.THREE_DYNASTIES
+    assert host.session.game.ruleset is ruleset.THREE_DYNASTIES
+    assert [_stronghold_name(host, seat) for seat in PlayerId] == strongholds
+
+
+@pytest.mark.db
+def test_a_deck_loaded_after_a_ruleset_change_is_dealt_under_the_new_ruleset():
+    host = _host()
+    host.play_under(ruleset.THREE_DYNASTIES)
+
+    host.load_opponent_deck(LOW_HONOR)
+
+    assert host.session.game.ruleset is ruleset.THREE_DYNASTIES
+
+
+def test_a_ruleset_no_game_can_be_dealt_under_leaves_the_game_and_its_ruleset():
+    host = GameHost(MISSING, MISSING, rng=default_rng(7), ruleset=ruleset.SHATTERED_EMPIRE)
+    before = host.runner
+
+    with pytest.raises(FileNotFoundError):
+        host.play_under(ruleset.THREE_DYNASTIES)
+
+    assert host.runner is before
+    assert host.ruleset is ruleset.SHATTERED_EMPIRE
+
+
+@pytest.mark.db
 def test_loading_a_deck_replaces_the_runner():
     host = _host()
     before = host.runner

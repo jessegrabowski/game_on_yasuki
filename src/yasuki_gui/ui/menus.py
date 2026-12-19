@@ -2,6 +2,8 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox
 
+from yasuki_core.ruleset import RULESETS
+from yasuki_gui.labels import ruleset_label
 from yasuki_gui.ui.dialogs import Dialogs
 from yasuki_gui.ui.images import ImageProvider
 from yasuki_gui.ui.deck_builder import open_deck_builder as _open_deck_builder
@@ -20,13 +22,34 @@ def build_menubar(root: tk.Misc, field_view, *, debug: bool = False) -> tk.Menu:
         avatar = getattr(field_view, "profile_avatar", None)
         dialogs = Dialogs(root, ImageProvider(root))
 
-        def apply_prefs(new_name: str, new_avatar: str | None) -> None:
+        in_play = field_view.ruleset_in_play()
+        by_label = {ruleset_label(each): each for each in RULESETS}
+
+        def apply_prefs(new_name: str, new_avatar: str | None, new_ruleset: str) -> None:
             setattr(field_view, "profile_name", new_name)
             setattr(field_view, "profile_avatar", new_avatar)
             if field_view.apply_profile_to_panels is not None:
                 field_view.apply_profile_to_panels()
+            # A new ruleset deals a new game, so one left as it was leaves the game running.
+            chosen = by_label[new_ruleset]
+            if chosen is in_play:
+                return
+            try:
+                field_view.play_under_ruleset(chosen)
+            except Exception as exc:
+                messagebox.showerror(
+                    "Preferences",
+                    f"Failed to start a game under {new_ruleset}:\n{exc}",
+                    parent=root,
+                )
 
-        dialogs.preferences(name, avatar, apply_prefs)
+        dialogs.preferences(
+            name,
+            avatar,
+            apply_prefs,
+            ruleset=ruleset_label(in_play),
+            rulesets=tuple(by_label),
+        )
 
     app_menu.add_command(label="Preferences…", command=open_prefs)
     app_menu.add_separator()

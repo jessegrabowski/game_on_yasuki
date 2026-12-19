@@ -24,6 +24,11 @@ def dialogs(root, image_provider):
     return Dialogs(root, image_provider)
 
 
+def _descendants(widget: tk.Misc) -> list[tk.Misc]:
+    children = widget.winfo_children()
+    return children + [each for child in children for each in _descendants(child)]
+
+
 class TestDialogs:
     def test_initialization(self, root, image_provider):
         dialogs = Dialogs(root, image_provider)
@@ -37,7 +42,25 @@ class TestDialogs:
 
         dialogs.deck_reveal_top(mock_deck_visual)
 
-    def test_preferences(self, dialogs):
+    def test_preferences_hands_back_the_name_and_the_ruleset_picked(self, root, dialogs):
         on_apply = Mock()
+        dialogs.preferences(
+            "TestPlayer",
+            None,
+            on_apply,
+            ruleset="Three Dynasties",
+            rulesets=("Shattered Empire", "Three Dynasties"),
+        )
+        widgets = _descendants(root)
+        picker = next(widget for widget in widgets if isinstance(widget, tk.OptionMenu))
+        ok = next(
+            widget
+            for widget in widgets
+            if isinstance(widget, tk.Button) and widget.cget("text") == "OK"
+        )
+        assert root.getvar(str(picker.cget("textvariable"))) == "Three Dynasties"
 
-        dialogs.preferences("TestPlayer", None, on_apply)
+        root.setvar(str(picker.cget("textvariable")), "Shattered Empire")
+        ok.invoke()
+
+        on_apply.assert_called_once_with("TestPlayer", None, "Shattered Empire")

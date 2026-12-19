@@ -1,6 +1,7 @@
 from yasuki_core.engine.rules.projection import GameView
 from yasuki_core.engine.rules.turn.structure import Phase
 from yasuki_core.engine.rules.vocabulary.segments import BattleSegment
+from yasuki_core.ruleset import Ruleset
 
 # The CR's own names for the turn's phases, in its Turn Sequence. The engine's middle phase is
 # named BATTLE; the CR calls it the Attack Phase, and the player is shown the CR's name.
@@ -20,6 +21,11 @@ BATTLE_SEGMENT_CHIPS: dict[BattleSegment, str] = {
     BattleSegment.RESOLUTION: "Resolution",
     BattleSegment.AFTER_RESOLUTION: "After-Resolution",
 }
+
+
+def ruleset_label(ruleset: Ruleset) -> str:
+    """The name a player picks ``ruleset`` by."""
+    return ruleset.name.replace("_", " ").title()
 
 
 def turn_context(view: GameView) -> str:

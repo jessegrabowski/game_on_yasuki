@@ -464,6 +464,8 @@ def test_the_window_wires_every_board_hook_to_the_presenter(board):
     assert field.on_board_menu == presenter.on_board_menu
     assert field.load_deck_from_file == presenter.load_human_deck
     assert field.load_opponent_deck_from_file == presenter.load_opponent_deck
+    assert field.ruleset_in_play == presenter.ruleset_in_play
+    assert field.play_under_ruleset == presenter.play_under
 
 
 def test_the_window_binds_undo_and_escape_to_the_presenter(board):
