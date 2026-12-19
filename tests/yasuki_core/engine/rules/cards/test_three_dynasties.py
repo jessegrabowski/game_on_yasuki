@@ -839,7 +839,9 @@ def test_lakeside_retreat_straightens_a_chosen_card_before_the_battle_resolves()
     assert not session.game.table.cards_by_id["home"].bowed
 
 
-def _igo_game(*, cheaper_holding: bool = True) -> EngineSession:
+def _igo_game(
+    *, cheaper_holding: bool = True, cheap_keywords: tuple[str, ...] = ()
+) -> EngineSession:
     """Ide Igo in a Province, with a Dynasty deck holding one Holding at each of 3 and 4 Gold and a
     1 Gold Personality."""
     state = TableState.empty_two_seat()
@@ -849,7 +851,7 @@ def _igo_game(*, cheaper_holding: bool = True) -> EngineSession:
     )
     deck = [holding("dear", gold_cost=4), personality("cheap-samurai", gold_cost=1)]
     if cheaper_holding:
-        deck.append(holding("cheap", gold_cost=3))
+        deck.append(holding("cheap", gold_cost=3, keywords=cheap_keywords))
     for card in deck:
         card.turn_face_down()
     state.decks[DeckKey(P1, Side.DYNASTY)].cards = [register(state, card) for card in deck]
@@ -897,6 +899,25 @@ def test_ide_igo_finds_nothing_in_a_deck_with_no_holding_of_lower_gold_cost():
 
     assert session.game.pending is None
     assert not _in_play(session, "dear")
+
+
+def test_ide_igo_is_not_offered_a_holding_that_may_not_enter_play():
+    session = _igo_game(cheap_keywords=(keywords.SINGULAR,))
+    put_in_play(session.game, holding("copy", printed_id="cheap"))
+
+    resolve_effects(session.game, [PutIntoPlay("igo")])
+
+    assert session.game.pending is None
+
+
+def test_ide_igo_puts_a_singular_holding_into_play_beside_another_players_copy():
+    session = _igo_game(cheap_keywords=(keywords.SINGULAR,))
+    put_in_play(session.game, holding("theirs", owner=P2, printed_id="cheap"))
+
+    resolve_effects(session.game, [PutIntoPlay("igo")])
+    session.submit(P1, DecisionResponse(("cheap",)))
+
+    assert _in_play(session, "cheap")
 
 
 def test_ide_igo_searches_only_as_he_enters_play_himself():

@@ -243,10 +243,32 @@ def _singular(card_id: str, *, owner: PlayerId = P1, title: str = "probe_shadow"
     )
 
 
-def test_a_singular_card_is_withheld_while_any_seat_has_a_copy_in_play():
-    session = _dynasty_phase(_singular("theirs", owner=P2), province=_singular("dup"))
+def test_a_singular_card_is_withheld_while_its_seat_has_a_copy_in_play():
+    session = _dynasty_phase(_singular("mine"), province=_singular("dup"))
 
     assert ActivateAbility("dup", RECRUIT) not in session.legal_actions(P1)
+
+
+def test_a_singular_card_is_offered_while_only_another_seat_has_a_copy_in_play():
+    session = _dynasty_phase(_singular("theirs", owner=P2), province=_singular("dup"))
+
+    assert ActivateAbility("dup", RECRUIT) in session.legal_actions(P1)
+
+
+def test_a_singular_card_is_withheld_beside_another_experience_version_of_it():
+    experienced = _titled_personality(
+        "exp", title="probe_shadow_experienced", play_title="Probe Shadow", is_unique=False
+    )
+    base = _titled_personality(
+        "base",
+        title="probe_shadow",
+        play_title="Probe Shadow",
+        is_unique=False,
+        keywords=(keywords.SINGULAR,),
+    )
+    session = _dynasty_phase(experienced, province=base)
+
+    assert ActivateAbility("base", RECRUIT) not in session.legal_actions(P1)
 
 
 def test_a_singular_card_of_another_title_is_offered():
@@ -267,7 +289,7 @@ def test_a_singular_event_is_not_offered_beside_its_copy():
         owner=P1,
         keywords=(keywords.SINGULAR,),
     )
-    in_play = _singular("theirs", owner=P2, title="singular_event_probe")
+    in_play = _singular("mine", title="singular_event_probe")
     session = _dynasty_phase(in_play, province=event)
 
     assert not any(

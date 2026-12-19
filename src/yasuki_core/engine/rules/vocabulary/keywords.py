@@ -42,8 +42,8 @@ KENSAI = "Kensai"
 EDICT = "Edict"
 KATA = "Kata"
 
-# Only one copy of a Singular card may be in play at a time, under any seat (ShE datasheet,
-# Singular). Deck construction is not limited, unlike Unique.
+# A player may have only one copy of a Singular card in play at a time (ShE datasheet, Singular).
+# Deck construction is not limited, unlike Unique.
 SINGULAR = "Singular"
 
 # The boldface keyword marking a card the Courage rulebook Interrupt can discard to move a Fear

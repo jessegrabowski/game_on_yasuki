@@ -53,6 +53,7 @@ from yasuki_core.engine.rules.effects import (
 )
 from yasuki_core.engine.rules.negation import register_negation_in_play
 from yasuki_core.engine.rules.triggers import TriggerContext, choice_resolver, on
+from yasuki_core.engine.rules.rulebook.joining import may_join
 from yasuki_core.engine.rules.rulebook.looks import TAKE_ONE_AND_SHUFFLE
 from yasuki_core.engine.rules.rulebook.terrain import TERRAIN_KEYWORD_ABILITY
 from yasuki_core.engine.rules.state import GameState
@@ -258,12 +259,15 @@ register_ability(
 def _ide_igo_caravan_master_experienced_search_pool(
     game: GameState, igo: L5RCard
 ) -> tuple[str, ...]:
-    """The Holdings in his owner's Dynasty deck with lower Gold Cost than his."""
+    """The Holdings in his owner's Dynasty deck with lower Gold Cost than his that may join his
+    owner. One that may not could not be put into play, so it is not offered."""
     his_cost = effective_gold_cost(game, igo)
     return tuple(
         card.id
         for card in game.table.decks[DeckKey(igo.owner, Side.DYNASTY)].cards
-        if isinstance(card.printed, HoldingPrint) and effective_gold_cost(game, card) < his_cost
+        if isinstance(card.printed, HoldingPrint)
+        and effective_gold_cost(game, card) < his_cost
+        and may_join(game, igo.owner, card)
     )
 
 

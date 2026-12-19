@@ -357,7 +357,7 @@ def test_a_once_negation_of_discarding_waits_for_a_discard_that_would_happen():
 
 def test_a_once_negation_of_recruiting_waits_for_a_card_that_may_enter_play():
     game = two_seat_game()
-    put_in_play(game, holding("P2-shrine", owner=PlayerId.P2, printed_id="shrine"))
+    put_in_play(game, holding("in-play-shrine", owner=PlayerId.P1, printed_id="shrine"))
     target = province_card(game, "P1-shrine", printed_id="shrine", keywords=(keywords.SINGULAR,))
     negation = Negation("any", END_OF_TURN, effect_kind=Recruit, once=True)
     game.ongoing.append(negation)
