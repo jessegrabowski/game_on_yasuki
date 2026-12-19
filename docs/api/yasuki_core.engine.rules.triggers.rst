@@ -40,6 +40,7 @@ yasuki_core.engine.rules.triggers
     on
     pay_costs
     printed_trait
+    raised_by
     reach_moment
     resolve_action_effects
     resolve_choice

@@ -88,6 +88,7 @@ from yasuki_core.engine.rules.triggers import (
     lapse_ongoing,
     on,
     printed_trait,
+    raised_by,
     reach_moment,
     resolve_delayed,
     resolve_action_effects,
@@ -2177,6 +2178,14 @@ def _recording_the_path(seen):
     return _record
 
 
+def _reading_what_raised(seen):
+    def _read(ctx):
+        seen.append((type(ctx.event), raised_by(ctx)))
+        return []
+
+    return _read
+
+
 def _sees_and_does_nothing(ctx):
     return []
 
@@ -2296,8 +2305,10 @@ def test_the_occurrence_the_rules_demand_follows_on_the_node_of_the_one_before(r
 
 
 def test_a_paused_walk_keeps_its_nodes_and_finishes_the_same_tree(reacting):
+    seen: list = []
     path: list = []
     game = _watched_game(reacting, HonorChanged, _recording_the_path(path))
+    reacting(HonorChanged, "tree_probe", _reading_what_raised(seen))
     put_in_play(game, personality("asker"))
     put_in_play(game, personality("other"))
     asking = Choose(PlayerId.P1, (), 0, 0, "test_sandwich", "asker")
@@ -2312,3 +2323,76 @@ def test_a_paused_walk_keeps_its_nodes_and_finishes_the_same_tree(reacting):
     walk = path[-1][-2]
     assert [type(node.effect) for node in walk.children] == [Bow, AdjustCounter, GainHonor]
     assert [type(event) for event in walk.children[0].after[0].events] == [Bowed]
+    assert seen[-1] == (HonorChanged, walk)
+
+
+def test_a_trait_reads_the_effects_that_raised_its_event(reacting):
+    seen: list = []
+    game = _watched_game(reacting, Bowed, _reading_what_raised(seen))
+    put_in_play(game, personality("bowing"))
+    paying = Provenance(paying=True)
+
+    resolve_effects(game, [Bow("bowing")], provenance=paying)
+
+    kind, source = seen[-1]
+    assert (kind, source.provenance, source.card_id) == (Bowed, paying, None)
+
+
+def test_a_trait_reads_the_effects_that_announced_its_event(reacting):
+    seen: list = []
+    game = _watched_game(reacting, Destroying, _reading_what_raised(seen))
+    put_in_play(game, holding("answerer", printed_id="announcing_probe"))
+    put_in_play(game, personality("doomed"))
+    reacting(Destroying, "announcing_probe", _gain_one_honor)
+    paying = Provenance(paying=True)
+
+    resolve_effects(game, [Destroy("doomed", PlayerId.P2)], provenance=paying)
+
+    kind, source = seen[-1]
+    assert (kind, source.provenance) == (Destroying, paying)
+
+
+def test_a_trait_reads_the_effects_that_raised_a_groups_events(reacting):
+    seen: list = []
+    game = _watched_game(reacting, Bowed, _reading_what_raised(seen))
+    put_in_play(game, personality("first"))
+    put_in_play(game, personality("second"))
+    paying = Provenance(paying=True)
+
+    resolve_effects(game, [Simultaneously((Bow("first"), Bow("second")))], provenance=paying)
+
+    assert [(kind, source.provenance, source.simultaneous) for kind, source in seen[-2:]] == [
+        (Bowed, paying, False)
+    ] * 2
+
+
+def test_a_trait_reads_the_trait_whose_effects_raised_its_event(reacting):
+    seen: list = []
+    game = _watched_game(reacting, HonorChanged, _reading_what_raised(seen))
+    put_in_play(game, holding("answerer", printed_id="answering_probe"))
+    put_in_play(game, personality("bowing"))
+    reacting(Bowed, "answering_probe", _gain_one_honor)
+
+    resolve_effects(game, [Bow("bowing")])
+
+    kind, source = seen[-1]
+    assert (kind, source.card_id, source.provenance.triggered) == (HonorChanged, "answerer", True)
+
+
+def test_an_event_announced_on_its_own_was_raised_by_no_effect(reacting):
+    seen: list = []
+    game = _watched_game(reacting, Bowed, _reading_what_raised(seen))
+
+    fire(game, Bowed("watcher"))
+
+    assert seen[-1] == (Bowed, None)
+
+
+def test_what_the_rules_demand_next_was_raised_by_no_effect(reacting):
+    seen: list = []
+    game = _watched_game(reacting, Destroyed, _reading_what_raised(seen))
+    doomed = put_in_play(game, personality("doomed", chi=1))
+
+    resolve_effects(game, [AdjustCounter(doomed.id, counter_from_key("blood"), 1)])
+
+    assert seen[-1] == (Destroyed, None)

@@ -3,7 +3,7 @@ import pytest
 from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility, DeclareAttack, Equip, Pass
-from yasuki_core.engine.rules.vocabulary.game_events import EnteredPlay
+from yasuki_core.engine.rules.vocabulary.game_events import EnteredPlay, Straightened
 from yasuki_core.engine.rules.vocabulary.decisions import ChooseBattlefield, DecisionResponse
 from yasuki_core.engine.rules.abilities.registry import ability_for
 from yasuki_core.engine.rules.attack_effects import effective_strength
@@ -777,6 +777,23 @@ def test_the_jade_legion_ignores_a_shadowlands_death_it_did_not_cause():
 
     assert not _in_play(session, "guard")
     assert session.game.table.cards_by_id["jade"].bowed
+
+
+def test_the_jade_legion_ignores_a_shadowlands_death_in_the_resolution_after_its_attack():
+    session = _jade_legion_attacks(defender_keywords=("Shadowlands",))
+    session.game.ongoing += [
+        Modifier("banner", "guard", Stat.FORCE, 3, Duration.UNTIL_END_OF_TURN),
+        Modifier("banner", "hero", Stat.FORCE, 6, Duration.UNTIL_END_OF_TURN),
+    ]
+    session.act(ATTACKER, ActivateAbility("jade"))
+    session.submit(ATTACKER, DecisionResponse(("guard",)))
+    assert _in_play(session, "guard")
+
+    session.act(DEFENDER, Pass())
+    session.act(ATTACKER, Pass())
+
+    assert not _in_play(session, "guard")
+    assert Straightened("jade") not in session.game.turn_events
 
 
 def test_only_the_jade_legion_that_attacked_straightens():

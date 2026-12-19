@@ -458,6 +458,22 @@ def caused_by(ctx: TriggerContext, seat: PlayerId) -> bool:
     return ctx.event.cause is seat
 
 
+def raised_by(ctx: TriggerContext) -> EffectsNode | None:
+    """The effects on the resolution tree that raised the event ``ctx`` answers, or announced it
+    as about to happen. Their ``provenance`` says whether they are an action's own, a triggered
+    trait's, a cost's or a rulebook procedure's, and ``card_id`` names the card of a trait that
+    returned them. None when no effect raised the event: it was announced on its own, it belongs
+    to the occurrence the rules demanded next, or the trigger was asked outside a walk."""
+    if len(ctx._frames) < 2:
+        return None
+    source, occurrence = ctx._frames[-2], ctx._frames[-1]
+    if not isinstance(source, _Effects) or not isinstance(occurrence, _Events):
+        return None
+    if any(event is ctx.event for event in occurrence.followed):
+        return None
+    return _node(source)
+
+
 def apply_effect(game: GameState, effect: Effect) -> list[GameEvent]:
     """Commit one effect and return the events it raises, for the fixpoint walk to drain. This is
     the single mutation boundary. Triggers themselves never mutate."""

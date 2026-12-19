@@ -140,6 +140,18 @@ would answer wrongly. `Destroyed.left_as` is the card as it stood, where and und
 A dishonored card is still in play,
 so the `Dishonored` handler looks the card up and reads its location from the board.
 
+`cause` names a seat, and some text needs the card. {card}`Jade Legion` reads *"If this destroyed
+any Shadowlands cards, straighten this Follower"*, which is false when the same player's other card
+did the destroying, and false when battle resolution did.
+{func}`~yasuki_core.engine.rules.triggers.raised_by` returns the effects that raised the event, as
+a node of the resolution tree. Its `provenance` says whether they are an action's own and which
+card's action that was:
+
+```{literalinclude} ../../src/yasuki_core/engine/rules/cards/rise_of_jigoku.py
+:pyobject: _jade_legion_destroyed
+:language: python
+```
+
 ## Returning effects, not changes
 
 Your trigger returns effects. It never writes to the board.
