@@ -11193,7 +11193,7 @@ cards:
   publisher_url: https://sites.google.com/view/the-onyx-lives-project/home
 - title: Sacred Watch Palace
   creates:
-  - lion_samurai_scout_personality_1_1_2
+  - lion_samurai_scout_personality_2_1_2
   - reconnaissance_terrain_strategy
   types:
   - Stronghold
