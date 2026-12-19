@@ -220,12 +220,19 @@ them, and only P2 is asked about it. On Magic's stack every pending trigger is p
 
 ## How the engine walks the tree
 
-The engine never builds the tree. A depth-first walk needs only the path from the root to the node
-it is on, together with what is still to do at each level of that path. The engine keeps that path
-as a stack of frames, bottom first, and the walk always works on the top frame. Pushing a frame
-descends into a child. Dropping a finished frame returns to the parent, which is whatever frame
-sits beneath it. A frame resumes only once everything above it is gone, so the order the walk
-visits nodes is the tree's depth-first order, and finished branches leave nothing behind.
+A depth-first walk needs only the path from the root to the node it is on, together with what is
+still to do at each level of that path. The engine keeps that path as a stack of frames, bottom
+first, and the walk always works on the top frame. Pushing a frame descends into a child. Dropping
+a finished frame returns to the parent, which is whatever frame sits beneath it. A frame resumes
+only once everything above it is gone, so the order the walk visits nodes is the tree's depth-first
+order.
+
+A finished branch leaves a node behind on its parent: an {class}`~.EffectsNode` for a list of
+effects, an {class}`~.EffectNode` for each effect that committed, and an
+{class}`~.OccurrenceNode` for each occurrence. Each open frame therefore holds the tree of what has
+resolved beneath it so far, and a trigger reads the open path as
+{attr}`TriggerContext.path <yasuki_core.engine.rules.triggers.TriggerContext.path>`. The record
+ends with the walk. When the bottom frame is dropped, nothing keeps its tree.
 
 There are two kinds of frame, and the walk alternates between them. The live walk in
 `triggers._advance` holds mutable versions of both. A pause freezes them into

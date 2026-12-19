@@ -97,7 +97,6 @@ from yasuki_core.engine.rules.vocabulary.game_events import (
 )
 from yasuki_core.engine.rules.vocabulary.actions import (
     ActionTiming,
-    ActivateAbility,
 )
 from yasuki_core.engine.rules.vocabulary.decisions import (
     PickedTargets,
@@ -112,7 +111,13 @@ from yasuki_core.engine.rules.duel.procedure import decided_duel, decided_outcom
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.turn.structure import DUEL_CONSEQUENCES, END_OF_TURN
 from yasuki_core.game_pieces.counters import FIRE
-from yasuki_core.engine.rules.triggers import TriggerContext, action_did, choice_resolver, on
+from yasuki_core.engine.rules.triggers import (
+    TriggerContext,
+    action_did,
+    choice_resolver,
+    on,
+    raised_by,
+)
 from yasuki_core.engine.rules.board.queries import province_holdings
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.game_pieces.cards import L5RCard
@@ -834,11 +839,13 @@ def _jade_legion_effects(game: GameState, source: L5RCard, target: L5RCard) -> l
 def _jade_legion_destroyed(ctx: TriggerContext) -> list[Effect]:
     """Straighten the Legion when its own attack destroys a Shadowlands card.
 
-    ``Destroyed`` names the seat that caused it rather than the card, so the action being resolved
-    is what says the destruction was this Follower's doing.
+    ``Destroyed`` names the seat that caused it and no card, so the Legion reads the effects that
+    raised it. Only its own action's effects count.
     """
-    action = ctx.game.action
-    if not isinstance(action, ActivateAbility) or action.card_id != ctx.card.id:
+    source = raised_by(ctx)
+    if source is None:
+        return []
+    if not source.provenance.interruptible or source.provenance.acting != ctx.card.id:
         return []
     destroyed = ctx.game.table.cards_by_id.get(ctx.event.card_id)
     if destroyed is None or keywords.SHADOWLANDS not in effective_keywords(ctx.game, destroyed):
