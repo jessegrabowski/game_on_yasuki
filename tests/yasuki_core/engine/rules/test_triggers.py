@@ -53,6 +53,7 @@ from yasuki_core.engine.rules.effects import (
     Effect,
     DestroyProvince,
     Ask,
+    AttachCard,
     AdjustCounter,
     Adjustment,
     ApplyEffects,
@@ -2166,3 +2167,148 @@ def test_a_waiting_trigger_on_a_flipped_card_is_named_by_its_backs_trait():
     castle.flip_face()
 
     assert printed_trait(two_seat_game(), castle) == "After you Recruit a Holding, draw a card."
+
+
+def _recording_the_path(seen):
+    def _record(ctx):
+        seen.append(ctx.path)
+        return []
+
+    return _record
+
+
+def _sees_and_does_nothing(ctx):
+    return []
+
+
+def _watched_game(reacting, event, trigger):
+    game = two_seat_game()
+    put_in_play(game, holding("watcher", printed_id="tree_probe"))
+    reacting(event, "tree_probe", trigger)
+    return game
+
+
+def test_an_effect_hangs_what_it_raised_and_the_trait_that_answered(reacting):
+    path: list = []
+    game = _watched_game(reacting, HonorChanged, _recording_the_path(path))
+    put_in_play(game, holding("answerer", printed_id="answering_probe"))
+    put_in_play(game, personality("bowing"))
+    reacting(Bowed, "answering_probe", _sees_and_does_nothing)
+
+    resolve_effects(game, [Bow("bowing"), GainHonor(PlayerId.P1, 1)])
+
+    *_, walk, occurrence = path[-1]
+    bow, gain = walk.children
+    (raised,) = bow.after
+    (trait,) = raised.children
+    assert (bow.effect, bow.before) == (Bow("bowing"), ())
+    assert [type(event) for event in raised.events] == [Bowed]
+    assert (trait.card_id, trait.answering, trait.children) == ("answerer", raised.events[0], ())
+    assert trait.provenance.triggered
+    assert (type(gain.effect), gain.after) == (GainHonor, ())
+    assert [type(event) for event in occurrence.events] == [HonorChanged]
+
+
+def test_what_is_announced_ahead_of_an_effect_hangs_before_it(reacting):
+    path: list = []
+    game = _watched_game(reacting, Destroyed, _recording_the_path(path))
+    put_in_play(game, holding("answerer", printed_id="announcing_probe"))
+    put_in_play(game, personality("doomed"))
+    reacting(Destroying, "announcing_probe", _gain_one_honor)
+
+    resolve_effects(game, [Destroy("doomed", PlayerId.P2)])
+
+    (destroy,) = path[-1][-2].children
+    (announced,) = destroy.before
+    assert [type(event) for event in announced.events] == [Destroying]
+    assert [trait.card_id for trait in announced.children] == ["answerer"]
+
+
+def test_a_second_announcement_ahead_of_an_effect_keeps_the_first(reacting):
+    path: list = []
+    game = _watched_game(reacting, Destroyed, _recording_the_path(path))
+    put_in_play(game, holding("answerer", printed_id="announcing_probe"))
+    put_in_play(game, personality("doomed"))
+    register(game.table, attachment("late"))
+
+    def _attach_to_the_doomed(ctx):
+        return [AttachCard("late", "doomed")] if ctx.event.card_id == "doomed" else []
+
+    reacting(Destroying, "announcing_probe", _attach_to_the_doomed)
+
+    resolve_effects(game, [Destroy("doomed", PlayerId.P2)])
+
+    (destroy,) = path[-1][-2].children
+    assert [event.card_id for announced in destroy.before for event in announced.events] == [
+        "doomed",
+        "late",
+    ]
+
+
+def test_a_groups_members_hang_beneath_the_one_occurrence_they_raise(reacting):
+    path: list = []
+    game = _watched_game(reacting, Bowed, _recording_the_path(path))
+    put_in_play(game, personality("first"))
+    put_in_play(game, personality("second"))
+    group = Simultaneously((Bow("first"), Bow("second")))
+
+    resolve_effects(game, [group])
+
+    *_, walk, occurrence = path[-1]
+    (members,) = occurrence.children
+    assert [node.effect for node in walk.children] == [group]
+    assert [type(event) for event in occurrence.events] == [Bowed, Bowed]
+    assert members.simultaneous
+    assert [node.effect for node in members.children] == [Bow("first"), Bow("second")]
+
+
+def test_what_is_announced_ahead_of_a_whole_group_stands_among_its_members(reacting):
+    path: list = []
+    game = _watched_game(reacting, Destroyed, _recording_the_path(path))
+    put_in_play(game, holding("answerer", printed_id="announcing_probe"))
+    put_in_play(game, personality("first"))
+    put_in_play(game, personality("second"))
+
+    def _gain_honor_for_the_first(ctx):
+        return [GainHonor(PlayerId.P1, 1)] if ctx.event.card_id == "first" else []
+
+    reacting(Destroying, "announcing_probe", _gain_honor_for_the_first)
+    destroys = (Destroy("first", PlayerId.P2), Destroy("second", PlayerId.P2))
+
+    resolve_effects(game, [Simultaneously(destroys)])
+
+    (members,) = path[-1][-1].children
+    announced, *destroyed = members.children
+    assert [event.card_id for event in announced.events] == ["first", "second"]
+    assert [(node.effect, node.before) for node in destroyed] == [(d, ()) for d in destroys]
+
+
+def test_the_occurrence_the_rules_demand_follows_on_the_node_of_the_one_before(reacting):
+    path: list = []
+    game = _watched_game(reacting, Destroyed, _recording_the_path(path))
+    doomed = put_in_play(game, personality("doomed", chi=1))
+
+    resolve_effects(game, [AdjustCounter(doomed.id, counter_from_key("blood"), 1)])
+
+    occurrence = path[-1][-1]
+    assert [type(event) for event in occurrence.events] == [CounterChanged]
+    assert [type(event) for event in occurrence.following] == [Destroyed]
+
+
+def test_a_paused_walk_keeps_its_nodes_and_finishes_the_same_tree(reacting):
+    path: list = []
+    game = _watched_game(reacting, HonorChanged, _recording_the_path(path))
+    put_in_play(game, personality("asker"))
+    put_in_play(game, personality("other"))
+    asking = Choose(PlayerId.P1, (), 0, 0, "test_sandwich", "asker")
+
+    resolve_effects(game, [Bow("other"), asking, GainHonor(PlayerId.P1, 1)])
+
+    paused = game.stack[-1].frames[-1]
+    assert [node.effect for node in paused.nodes] == [Bow("other")]
+
+    action_sequence.submit(game, DecisionResponse(()))
+
+    walk = path[-1][-2]
+    assert [type(node.effect) for node in walk.children] == [Bow, AdjustCounter, GainHonor]
+    assert [type(event) for event in walk.children[0].after[0].events] == [Bowed]

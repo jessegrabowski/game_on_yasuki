@@ -7,7 +7,10 @@ yasuki_core.engine.rules.vocabulary.work
 
 .. autosummary::
 
+    EffectNode
+    EffectsNode
     Modification
+    OccurrenceNode
     Provenance
     Targeting
     WorkItem

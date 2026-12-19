@@ -19,7 +19,9 @@ link above.
 ```
 
 `game` is the live board, `card` is the copy whose trigger is firing, and `event` is what just
-happened. A trigger takes one of these and returns a list of effects:
+happened. `path` is the open path of the resolution tree down to the occurrence `event` belongs to,
+built from the walk's frames when it is read. [The stack and the tree](../stack-and-tree.md) covers
+what the nodes hold. A trigger takes one context and returns a list of effects:
 
 `rise_of_jigoku.py`:
 
@@ -114,7 +116,7 @@ body:
 
 ```{literalinclude} ../../../src/yasuki_core/engine/rules/triggers.py
 :start-at: while frames:
-:end-at: top.firing = _triggered(game, top.firing)
+:end-at: top.firing = _triggered(game, top.firing, frames)
 :language: python
 ```
 

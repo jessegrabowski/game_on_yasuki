@@ -1,5 +1,5 @@
 import collections
-from typing import NamedTuple
+from typing import NamedTuple, overload
 from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass, field, replace
 
@@ -56,7 +56,13 @@ from yasuki_core.engine.rules.vocabulary.modifiers import (
 from yasuki_core.engine.rules.vocabulary.actions import Action
 from yasuki_core.engine.rules.vocabulary.locations import CardLocation
 from yasuki_core.engine.rules.vocabulary.segments import Boundary
-from yasuki_core.engine.rules.vocabulary.work import Provenance, Targeting
+from yasuki_core.engine.rules.vocabulary.work import (
+    EffectNode,
+    EffectsNode,
+    OccurrenceNode,
+    Provenance,
+    Targeting,
+)
 from yasuki_core.ruleset import in_force
 from yasuki_core.engine.table import ZoneKey, ZoneRole
 from yasuki_core.game_pieces.cards import L5RCard
@@ -86,6 +92,15 @@ class TriggerContext:
     game: GameState
     card: L5RCard
     event: GameEvent
+    _frames: "Sequence[_Frame]" = ()
+
+    @property
+    def path(self) -> tuple[EffectsNode | OccurrenceNode, ...]:
+        """The open path of the resolution tree down to the occurrence the event belongs to,
+        outermost first, each node holding what has resolved beneath it so far. The path starts
+        where its walk did, so effects handed to the work stack to resolve apart do not show the
+        walk that handed them over. Empty for a trigger asked outside a walk."""
+        return tuple(_node(frame) for frame in self._frames)
 
 
 Trigger = Callable[[TriggerContext], list[Effect]]
@@ -610,12 +625,18 @@ class _Effects:
     """Effects a walk still has to apply, in order, and where they came from. A ``simultaneous``
     frame is a group's, whose events gather in the events frame beneath it. ``announced`` holds what
     has been announced as about to be destroyed and has not yet been: each card by its id and each
-    Province by its token."""
+    Province by its token. ``card_id``, ``answering``, ``nodes`` and ``before`` build the frame's
+    :class:`~.EffectsNode`. ``before`` is a list only between an announcement and the effect it was
+    made ahead of."""
 
     pending: list[Effect]
     provenance: Provenance
     simultaneous: bool = False
     announced: frozenset[str] = frozenset()
+    card_id: str | None = None
+    answering: GameEvent | None = None
+    nodes: list[EffectNode | OccurrenceNode] = field(default_factory=list)
+    before: list[OccurrenceNode] | None = None
 
 
 @dataclass(slots=True)
@@ -623,13 +644,19 @@ class _Events:
     """One occurrence's events still to announce, the triggered traits they triggered still to
     fire, each with the event it answers, the trigger the active player named to fire next, the
     events of the occurrence that follows this one, announced once this one has resolved, and
-    whether the active player is ordering this occurrence's triggers."""
+    whether the active player is ordering this occurrence's triggers. ``happened``, ``followed`` and
+    ``nodes`` build the frame's :class:`~.OccurrenceNode`. ``following_on`` says the walk has
+    reached the occurrence that follows, whose events gather in ``followed``."""
 
     queue: list[GameEvent]
     firing: list[tuple[L5RCard, Trigger, GameEvent]] = field(default_factory=list)
     chosen: str | None = None
     following: list[GameEvent] = field(default_factory=list)
     ordering: bool = False
+    happened: list[GameEvent] = field(default_factory=list)
+    followed: list[GameEvent] = field(default_factory=list)
+    following_on: bool = False
+    nodes: list[EffectsNode] = field(default_factory=list)
 
 
 _Frame = _Effects | _Events
@@ -697,7 +724,7 @@ def _advance(game: GameState, frames: list[_Frame]) -> None:
         top = frames[-1]
         if isinstance(top, _Effects):
             if not top.pending:
-                frames.pop()
+                _close(frames)
                 continue
             popped = effect = top.pending.pop(0)
             provenance = top.provenance
@@ -716,6 +743,7 @@ def _advance(game: GameState, frames: list[_Frame]) -> None:
                 if top.simultaneous:
                     top.pending[:0] = effect.effects
                 else:
+                    top.nodes.append(EffectNode(effect))
                     frames.append(_Events([]))
                     group = _Effects(list(effect.effects), provenance, simultaneous=True)
                     frames.append(group)
@@ -739,6 +767,8 @@ def _advance(game: GameState, frames: list[_Frame]) -> None:
             ):
                 top.announced |= {_announced_as(event) for event in unannounced}
                 top.pending.insert(0, popped)
+                if top.before is None:
+                    top.before = []
                 frames.append(_Events(unannounced))
                 continue
             if _modifiable(game, effect, provenance):
@@ -763,6 +793,8 @@ def _advance(game: GameState, frames: list[_Frame]) -> None:
             _trace.append(f"    {effect.describe()}")
             happens = bool(contingent) and happens_as(game, first, effect)
             raised = apply_effect(game, effect)
+            top.nodes.append(EffectNode(effect, before=tuple(top.before or ())))
+            top.before = None
             # A group's frame holds every member's announcement, so only this member's leaves. Any
             # other frame announced at most the effect it put back at its head, which this is.
             if top.simultaneous:
@@ -794,7 +826,7 @@ def _advance(game: GameState, frames: list[_Frame]) -> None:
             entry_offer_first = _in_hand(game, top.firing[0][0])
             ordering = top.ordering or len(public) > 1
             if top.chosen is None and public and ordering and not entry_offer_first:
-                idle = [entry for entry in public.values() if not _acts(game, entry)]
+                idle = [entry for entry in public.values() if not _acts(game, entry, frames)]
                 if idle:
                     top.firing = [entry for entry in top.firing if entry not in idle]
                     continue
@@ -807,18 +839,27 @@ def _advance(game: GameState, frames: list[_Frame]) -> None:
             if isinstance(trigger, _Held):
                 game.delayed.remove((trigger.until, trigger.effect))
             _trace.append(f"  {card.printed_id} ({card.id}) reacts")
-            effects = list(trigger(TriggerContext(game, card, event)))
-            frames.append(_Effects(effects, Provenance(triggered=not opens_a_window(event))))
+            effects = list(trigger(TriggerContext(game, card, event, frames)))
+            frames.append(
+                _Effects(
+                    effects,
+                    Provenance(triggered=not opens_a_window(event)),
+                    card_id=card.id,
+                    answering=event,
+                )
+            )
             continue
         if not top.queue and top.following:
             top.queue, top.following = top.following, []
+            top.following_on = True
         if not top.queue:
             # The walk can be entered on a board something else already made illegal, and with
             # nothing to commit the per-effect check never runs. Judge it before returning.
             _settle_state_based_actions(game, top.queue)
             if not top.queue:
-                frames.pop()
+                _close(frames)
                 continue
+            top.following_on = True
         top.ordering = False
         while top.queue:
             resolved += 1
@@ -829,9 +870,64 @@ def _advance(game: GameState, frames: list[_Frame]) -> None:
                 )
             event = top.queue.pop(0)
             _announce(game, event)
+            (top.followed if top.following_on else top.happened).append(event)
             top.firing.extend((card, trigger, event) for card, trigger in _collect(game, event))
         if len(top.firing) > 1:
-            top.firing = _triggered(game, top.firing)
+            top.firing = _triggered(game, top.firing, frames)
+
+
+def _close(frames: list[_Frame]) -> None:
+    """Drop the finished frame on top, hanging what resolved in it from the frame beneath. An
+    occurrence hangs after the effect that raised it, or before the effect it was announced ahead
+    of. A frame nothing happened in leaves no node, unless a triggered trait returned it. A frame
+    over one of its own kind, which a stash may hold and no walk builds, hands its nodes down."""
+    frame = frames.pop()
+    if not frames:
+        return
+    beneath = frames[-1]
+    if isinstance(frame, _Effects):
+        # An announcement whose effect never committed stays where it was made.
+        frame.nodes.extend(frame.before or ())
+        if isinstance(beneath, _Effects):
+            beneath.nodes.extend(frame.nodes)
+        elif frame.nodes or frame.card_id is not None:
+            beneath.nodes.append(_node(frame))
+        return
+    if isinstance(beneath, _Events):
+        beneath.nodes.extend(frame.nodes)
+        return
+    if not (frame.happened or frame.followed or frame.nodes):
+        return
+    occurrence = _node(frame)
+    if beneath.before is not None:
+        beneath.before.append(occurrence)
+    elif beneath.nodes and isinstance(last := beneath.nodes[-1], EffectNode):
+        beneath.nodes[-1] = EffectNode(
+            effect=last.effect, before=last.before, after=(*last.after, occurrence)
+        )
+    else:
+        beneath.nodes.append(occurrence)
+
+
+@overload
+def _node(frame: _Effects) -> EffectsNode: ...
+@overload
+def _node(frame: _Events) -> OccurrenceNode: ...
+def _node(frame: _Frame) -> EffectsNode | OccurrenceNode:
+    """``frame`` as a node of the resolution tree, holding what has resolved in it so far."""
+    if isinstance(frame, _Effects):
+        return EffectsNode(
+            provenance=frame.provenance,
+            card_id=frame.card_id,
+            answering=frame.answering,
+            simultaneous=frame.simultaneous,
+            children=tuple(frame.nodes),
+        )
+    return OccurrenceNode(
+        events=tuple(frame.happened),
+        following=tuple(frame.followed),
+        children=tuple(frame.nodes),
+    )
 
 
 def _group_impending(
@@ -939,15 +1035,15 @@ def _still_collected(game: GameState, firing: list[_Firing]) -> list[_Firing]:
     return kept
 
 
-def _acts(game: GameState, entry: _Firing) -> bool:
+def _acts(game: GameState, entry: _Firing, frames: list[_Frame]) -> bool:
     """Whether ``entry`` would do something on the board as it now stands, which a trigger whose
     condition an earlier one undid no longer does. Handlers never change the board, so asking one
     is safe."""
     card, trigger, event = entry
-    return bool(list(trigger(TriggerContext(game, card, event))))
+    return bool(list(trigger(TriggerContext(game, card, event, frames))))
 
 
-def _triggered(game: GameState, firing: list[_Firing]) -> list[_Firing]:
+def _triggered(game: GameState, firing: list[_Firing], frames: list[_Frame]) -> list[_Firing]:
     """The triggered traits in ``firing`` whose condition the occurrence met, which return effects
     on the board it left, those of cards in a hand first. A trait that returns nothing was not
     triggered, whatever a sibling's resolution makes of the board later. A card in a hand answers
@@ -957,7 +1053,7 @@ def _triggered(game: GameState, firing: list[_Firing]) -> list[_Firing]:
     acting = [
         (card, trigger, event)
         for card, trigger, event in firing
-        if list(trigger(TriggerContext(game, card, event)))
+        if list(trigger(TriggerContext(game, card, event, frames)))
     ]
     return sorted(acting, key=lambda entry: not _in_hand(game, entry[0]))
 
@@ -1287,12 +1383,25 @@ class EffectsFrame:
         events frame beneath. Default False.
     announced : frozenset of str, optional
         The cards whose destruction has been announced and has not yet committed. Default none.
+    card_id : str or None, optional
+        The card whose triggered trait returned the effects. Default None.
+    answering : GameEvent or None, optional
+        The event that trait answered. Default None.
+    nodes : tuple of EffectNode or OccurrenceNode, optional
+        The resolution tree of what has resolved here so far. Default none.
+    before : tuple of OccurrenceNode or None, optional
+        The occurrences announced ahead of the next effect to commit. None unless an announcement
+        has been made and its effect has not yet committed, which is the default.
     """
 
     effects: tuple[Effect, ...]
     provenance: Provenance = Provenance()
     simultaneous: bool = False
     announced: frozenset[str] = frozenset()
+    card_id: str | None = None
+    answering: GameEvent | None = None
+    nodes: tuple[EffectNode | OccurrenceNode, ...] = ()
+    before: tuple[OccurrenceNode, ...] | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -1312,6 +1421,14 @@ class EventsFrame:
     ordering : bool, optional
         Whether the active player is ordering this occurrence's triggers, and so is asked for each
         until none they may see is left. Default False.
+    happened : tuple of GameEvent, optional
+        The occurrence's events announced so far. Default none.
+    followed : tuple of GameEvent, optional
+        The events announced so far of the occurrence that follows. Default none.
+    following_on : bool, optional
+        Whether the walk has reached the occurrence that follows. Default False.
+    nodes : tuple of EffectsNode, optional
+        The resolution tree of what has resolved in answer so far. Default none.
     """
 
     queue: tuple[GameEvent, ...]
@@ -1319,6 +1436,10 @@ class EventsFrame:
     chosen: str | None = None
     following: tuple[GameEvent, ...] = ()
     ordering: bool = False
+    happened: tuple[GameEvent, ...] = ()
+    followed: tuple[GameEvent, ...] = ()
+    following_on: bool = False
+    nodes: tuple[EffectsNode, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -1359,24 +1480,58 @@ def _stash(game: GameState, frames: list[_Frame]) -> None:
 def _frozen(frame: _Frame) -> EffectsFrame | EventsFrame:
     if isinstance(frame, _Effects):
         return EffectsFrame(
-            tuple(frame.pending), frame.provenance, frame.simultaneous, frame.announced
+            effects=tuple(frame.pending),
+            provenance=frame.provenance,
+            simultaneous=frame.simultaneous,
+            announced=frame.announced,
+            card_id=frame.card_id,
+            answering=frame.answering,
+            nodes=tuple(frame.nodes),
+            before=None if frame.before is None else tuple(frame.before),
         )
     firing = tuple((card.id, trigger, event) for card, trigger, event in frame.firing)
     return EventsFrame(
-        tuple(frame.queue), firing, frame.chosen, tuple(frame.following), frame.ordering
+        queue=tuple(frame.queue),
+        firing=firing,
+        chosen=frame.chosen,
+        following=tuple(frame.following),
+        ordering=frame.ordering,
+        happened=tuple(frame.happened),
+        followed=tuple(frame.followed),
+        following_on=frame.following_on,
+        nodes=tuple(frame.nodes),
     )
 
 
 def _thawed(game: GameState, frame: EffectsFrame | EventsFrame) -> _Frame:
     """``frame`` for the walk to resume, dropping the triggers whose card has left the table."""
     if isinstance(frame, EffectsFrame):
-        return _Effects(list(frame.effects), frame.provenance, frame.simultaneous, frame.announced)
+        return _Effects(
+            pending=list(frame.effects),
+            provenance=frame.provenance,
+            simultaneous=frame.simultaneous,
+            announced=frame.announced,
+            card_id=frame.card_id,
+            answering=frame.answering,
+            nodes=list(frame.nodes),
+            before=None if frame.before is None else list(frame.before),
+        )
     firing = [
         (game.table.cards_by_id[card_id], trigger, event)
         for card_id, trigger, event in frame.firing
         if card_id in game.table.cards_by_id
     ]
-    return _Events(list(frame.queue), firing, frame.chosen, list(frame.following), frame.ordering)
+    return _Events(
+        queue=list(frame.queue),
+        firing=firing,
+        chosen=frame.chosen,
+        following=list(frame.following),
+        ordering=frame.ordering,
+        happened=list(frame.happened),
+        followed=list(frame.followed),
+        following_on=frame.following_on,
+        nodes=list(frame.nodes),
+    )
 
 
 def resume_cascade(game: GameState, item: ResumeCascade, produced: list[Effect]) -> None:

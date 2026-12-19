@@ -6,6 +6,7 @@ from yasuki_core.engine.rules.vocabulary.modifiers import Negation
 
 if TYPE_CHECKING:
     from yasuki_core.engine.rules.effects import Effect
+    from yasuki_core.engine.rules.vocabulary.game_events import GameEvent
     from yasuki_core.engine.rules.state import GameState
 
 
@@ -90,3 +91,74 @@ class Provenance:
     acting: str | None = None
     negations: tuple[Negation, ...] = ()
     lapsed: frozenset[str] = frozenset()
+
+
+@dataclass(frozen=True, slots=True)
+class EffectNode:
+    """One effect on the resolution tree, as it committed.
+
+    Attributes
+    ----------
+    effect : Effect
+        The effect as it was applied, after any modification or negation. A
+        :class:`~.Simultaneously` group stands here as itself, with its members beneath the
+        occurrence in ``after``.
+    before : tuple of OccurrenceNode, optional
+        What was announced as about to happen before the effect committed, and what answered it.
+        Default none.
+    after : tuple of OccurrenceNode, optional
+        What the effect raised, and what answered it. Default none.
+    """
+
+    effect: "Effect"
+    before: tuple["OccurrenceNode", ...] = ()
+    after: tuple["OccurrenceNode", ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class OccurrenceNode:
+    """One occurrence on the resolution tree: the events announced together and what answered
+    them.
+
+    Attributes
+    ----------
+    events : tuple of GameEvent
+        The occurrence's events, in the order they were announced.
+    following : tuple of GameEvent, optional
+        The events of the occurrence that followed this one, announced once this one had resolved.
+        Default none.
+    children : tuple of EffectsNode, optional
+        The effects that resolved in answer, in order: each triggered trait that fired, and the
+        effects a walk or a :class:`~.Simultaneously` group began with. Default none.
+    """
+
+    events: tuple["GameEvent", ...]
+    following: tuple["GameEvent", ...] = ()
+    children: tuple["EffectsNode", ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class EffectsNode:
+    """Effects from one source on the resolution tree, in the order they resolved.
+
+    Attributes
+    ----------
+    provenance : Provenance
+        Where the effects came from.
+    card_id : str or None, optional
+        The card whose triggered trait returned the effects. Default None, for effects no trait
+        returned.
+    answering : GameEvent or None, optional
+        The event that trait answered. Default None.
+    simultaneous : bool, optional
+        Whether the effects are a :class:`~.Simultaneously` group's members. Default False.
+    children : tuple of EffectNode or OccurrenceNode, optional
+        Each effect that committed. An occurrence stands among them where it was announced ahead
+        of a whole group, or ahead of an effect that then never committed. Default none.
+    """
+
+    provenance: Provenance
+    card_id: str | None = None
+    answering: "GameEvent | None" = None
+    simultaneous: bool = False
+    children: tuple["EffectNode | OccurrenceNode", ...] = ()
