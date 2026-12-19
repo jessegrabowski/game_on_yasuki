@@ -1,9 +1,13 @@
+import pytest
+
 from yasuki_core import ruleset
 from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId
+from yasuki_core.engine.rules import legality
+from yasuki_core.engine.rules.abilities.registry import ability_for, ability_label
 from yasuki_core.engine.rules.board.queries import rulebook_proxy
 from yasuki_core.engine.rules.rulebook.cycle import CYCLE
-from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility
+from yasuki_core.engine.rules.vocabulary.actions import ActionTiming, ActivateAbility
 from yasuki_core.engine.rules.vocabulary.decisions import ChooseCards, DecisionResponse
 from yasuki_core.engine.rules.vocabulary.game_events import ActionResolved, Revealed
 from yasuki_core.engine.session import EngineSession
@@ -87,6 +91,25 @@ def _province_cards(session: EngineSession, seat: PlayerId = P1) -> list[list[st
         [card.id for card in zone.cards if card.face_up]
         for _, zone in sorted(provinces, key=lambda province: province[0])
     ]
+
+
+@pytest.mark.parametrize(
+    "arc, timing, designator",
+    [
+        (ruleset.SHATTERED_EMPIRE, ActionTiming.LIMITED, "Limited"),
+        (ruleset.THREE_DYNASTIES, ActionTiming.SUN_OPEN, "Sun Open"),
+    ],
+    ids=["shattered_empire", "three_dynasties"],
+)
+def test_cycle_carries_the_designator_its_ruleset_gives_it(arc, timing, designator):
+    session = _session(arc=arc)
+    proxy = rulebook_proxy(session.game, P1, CYCLE_PROXY_ID)
+
+    assert legality.timings_of(session.game, _cycle(session)) == {timing}
+    assert ability_label(proxy, ability_for(session.game, proxy, CYCLE)).startswith(
+        f"{designator}: If it is your first turn"
+    )
+    assert _cycle(session) in session.legal_actions(P1)
 
 
 def test_cycle_is_offered_on_a_seats_opening_turn():
