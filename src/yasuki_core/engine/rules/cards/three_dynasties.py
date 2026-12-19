@@ -188,8 +188,7 @@ def _banish_all_shadows_effects(game: GameState, source: L5RCard, target: L5RCar
 register_ability(
     "banish_all_shadows",
     Ability(
-        timings=(ActionTiming.OPEN,),
-        keywords=frozenset({keywords.SUN}),
+        timings=(ActionTiming.SUN_OPEN,),
         cost=no_cost,
         targets=_banish_all_shadows_targets,
         targeting_message="your Monk or Shugenja",
@@ -527,8 +526,7 @@ def _shinseis_shrine_experienced_effects(
 register_ability(
     "shinseis_shrine_experienced",
     Ability(
-        timings=(ActionTiming.OPEN,),
-        keywords=frozenset({keywords.SUN}),
+        timings=(ActionTiming.SUN_OPEN,),
         cost=_shinseis_shrine_experienced_cost,
         targets=itself,
         effects=_shinseis_shrine_experienced_effects,
@@ -595,8 +593,7 @@ def _shrine_to_amaterasu_effects(
 register_ability(
     "shrine_to_amaterasu",
     Ability(
-        timings=(ActionTiming.OPEN,),
-        keywords=frozenset({keywords.SUN}),
+        timings=(ActionTiming.SUN_OPEN,),
         cost=_shrine_to_amaterasu_cost,
         targets=_shrine_to_amaterasu_targets,
         targets_provinces=True,
@@ -652,8 +649,7 @@ register_ability(
 register_ability(
     "the_daimyos_gift_experienced_2",
     Ability(
-        timings=(ActionTiming.OPEN,),
-        keywords=frozenset({keywords.SUN}),
+        timings=(ActionTiming.SUN_OPEN,),
         printed_index=1,
         cost=bow_cost,
         targets=itself,
@@ -684,8 +680,7 @@ def _traveling_peddler_effects(game: GameState, source: L5RCard, target: L5RCard
 register_ability(
     "traveling_peddler",
     Ability(
-        timings=(ActionTiming.OPEN,),
-        keywords=frozenset({keywords.SUN}),
+        timings=(ActionTiming.SUN_OPEN,),
         cost=_traveling_peddler_cost,
         targets=itself,
         effects=_traveling_peddler_effects,
