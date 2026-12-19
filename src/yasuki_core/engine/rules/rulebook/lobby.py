@@ -1,6 +1,7 @@
 from collections.abc import Callable
 from typing import TypeGuard
 
+from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules import triggers
 from yasuki_core.engine.rules.abilities.model import Ability, CardLocation, itself
@@ -18,7 +19,7 @@ from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.vocabulary.actions import Action, ActionTiming, ActivateAbility
 from yasuki_core.engine.rules.vocabulary.modifiers import LobbyModifier
 from yasuki_core.engine.rules.stats.ongoing_grants import grant_applies
-from yasuki_core.engine.registrar import FlagRegistry, HandlerRegistry
+from yasuki_core.engine.registrar import FlagRegistry, HandlerRegistry, RulesetNames
 from yasuki_core.engine.rules.state import GameState, seat_once_key
 from yasuki_core.engine.rules.stats.card_values import effective_personal_honor
 from yasuki_core.game_pieces.cards import L5RCard
@@ -207,15 +208,17 @@ def _onyx_lobby_effects(game: GameState, source: L5RCard, target: L5RCard) -> li
     return [TakeFavor(source.owner)]
 
 
-register_ability(
-    ONYX_LOBBY_PROXY_ID,
-    Ability(
+_ONYX_LOBBY_TEXT = (
+    "If it is your turn and you have higher Family Honor than each other player, bow your target "
+    "unbowed Personality with 1 or more Personal Honor to take the Imperial Favor."
+)
+
+
+def _onyx_lobby(*, designators: str, read_under: RulesetNames) -> Ability:
+    """The Onyx Lobby under the designators one ruleset prints ahead of its text."""
+    return Ability(
         timings=(ActionTiming.LIMITED,),
-        label=(
-            "Political Open: If it is your turn and you have higher Family Honor than each other "
-            "player, bow your target unbowed Personality with 1 or more Personal Honor to take the "
-            "Imperial Favor."
-        ),
+        label=f"{designators}: {_ONYX_LOBBY_TEXT}",
         cost=_lobby_cost,
         targets=_onyx_lobby_targets,
         effects=_onyx_lobby_effects,
@@ -224,7 +227,21 @@ register_ability(
         keywords=frozenset({keywords.POLITICAL}),
         located_at=(CardLocation.RULEBOOK,),
         from_rulebook=True,
+        ruleset=read_under,
+    )
+
+
+register_ability(
+    ONYX_LOBBY_PROXY_ID,
+    _onyx_lobby(
+        designators="Political Open",
+        read_under=(ruleset.ONYX.name, ruleset.SHATTERED_EMPIRE.name),
     ),
+)
+# Three Dynasties prints the Lobby keyword ahead of the same text (CR XI.3.1.3).
+register_ability(
+    ONYX_LOBBY_PROXY_ID,
+    _onyx_lobby(designators="Lobby Political Open", read_under=ruleset.THREE_DYNASTIES.name),
 )
 
 

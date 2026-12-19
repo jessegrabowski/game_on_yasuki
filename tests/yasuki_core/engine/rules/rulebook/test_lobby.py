@@ -40,6 +40,7 @@ P2 = PlayerId.P2
 
 LOBBY_PROXIES = {
     ruleset.SHATTERED_EMPIRE.name: ONYX_LOBBY_PROXY_ID,
+    ruleset.THREE_DYNASTIES.name: ONYX_LOBBY_PROXY_ID,
     ruleset.IMPERIAL.name: IMPERIAL_LOBBY_PROXY_ID,
 }
 
@@ -242,8 +243,16 @@ def test_the_lobby_is_political_while_it_resolves(arc):
     assert action_keywords(game) == frozenset({keywords.POLITICAL})
 
 
-def test_the_board_menu_offers_lobby_with_its_printed_wording():
-    session = EngineSession.start(TableState.empty_two_seat(), P1, ruleset=ruleset.SHATTERED_EMPIRE)
+@pytest.mark.parametrize(
+    "arc, designators",
+    [
+        (ruleset.SHATTERED_EMPIRE, "Political Open"),
+        (ruleset.THREE_DYNASTIES, "Lobby Political Open"),
+    ],
+    ids=["shattered_empire", "three_dynasties"],
+)
+def test_the_board_menu_offers_lobby_with_its_printed_wording(arc, designators):
+    session = EngineSession.start(TableState.empty_two_seat(), P1, ruleset=arc)
     game = session.game
     game.table.seats[P1].honor = 10
     game.table.seats[P2].honor = 5
@@ -251,7 +260,7 @@ def test_the_board_menu_offers_lobby_with_its_printed_wording():
     runner = GameRunner(session, P1)
 
     assert (
-        "Political Open: If it is your turn and you have higher Family Honor than each other "
+        f"{designators}: If it is your turn and you have higher Family Honor than each other "
         "player, bow your target unbowed Personality with 1 or more Personal Honor to take the "
         "Imperial Favor.",
         _lobby(game),
