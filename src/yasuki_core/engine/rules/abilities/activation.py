@@ -167,11 +167,11 @@ def defer_ability(game: GameState, card: L5RCard, ability: Ability, *, plays_car
 
 @dataclass(frozen=True, slots=True)
 class ResolveAbility(Effect):
-    """An ability about to resolve against the target its seat chose: the action's targeting, held
+    """An ability about to resolve against the targets its seat chose: the action's targeting, held
     at the Interrupt step ahead of everything the ability does (CR, Action Sequence step D).
 
-    Performing it records the target as the action's and hands the ability's effects against
-    that target on as its follow-on. The effects are built once, as the target is chosen, so what
+    Performing it records the targets as the action's and hands the ability's effects against
+    them on as its follow-on. The effects are built once, as the targets are chosen, so what
     the Interrupt window forecasts is what resolves and an Interrupt bound to one of them finds
     it. An Interrupt that substitutes targeting replaces this effect with one naming the new
     target and no built effects, so the ability is built afresh against that target.
@@ -180,33 +180,41 @@ class ResolveAbility(Effect):
     ----------
     card_id : str
         The card whose ability is resolving.
-    target_id : str
-        The card the ability targets, or the token of the Province it does.
+    targets : tuple of tuple of str
+        What each "target" phrase took, in print order: card ids, or the tokens of Provinces.
     ability_key : str, optional
         Names the ability among the several the card prints. Default None, the card's only
         ability.
     effects : tuple of Effect, optional
-        The ability's effects against the target, built as the target was chosen. Default None,
+        The ability's effects against the targets, built as they were chosen. Default None,
         built when first read.
     """
 
     card_id: str
-    target_id: str
+    targets: PickedTargets
     ability_key: str | None = None
     effects: tuple[Effect, ...] | None = None
 
+    @property
+    def target_ids(self) -> tuple[str, ...]:
+        """Everything the ability targets, phrase by phrase in print order."""
+        return tuple(target_id for group in self.targets for target_id in group)
+
     def describe(self) -> str:
-        return f"{self.card_id} targets {self.target_id}"
+        return f"{self.card_id} targets {', '.join(self.target_ids)}"
 
     def narrate(self, game: GameState) -> str:
         source = game.table.cards_by_id[self.card_id]
         ability = ability_for(game, source, self.ability_key)
-        ((target,),) = ability.targets_named(game, ((self.target_id,),))
-        named = _province_named(target) if isinstance(target, ZoneKey) else target.name
+        named = ", ".join(
+            _province_named(target) if isinstance(target, ZoneKey) else target.name
+            for group in ability.targets_named(game, self.targets)
+            for target in group
+        )
         return f"{source.name} targets {named}"
 
     def perform(self, game: GameState) -> list[GameEvent]:
-        _record_targets(game, (self.target_id,))
+        _record_targets(game, self.target_ids)
         return []
 
     def is_negatable(self, game: GameState) -> bool:
@@ -218,14 +226,14 @@ class ResolveAbility(Effect):
         return self.effects if self.effects is not None else self._build(game)
 
     def built(self, game: GameState) -> "ResolveAbility":
-        """This targeting with the ability's effects built against its target on the board as it
+        """This targeting with the ability's effects built against its targets on the board as it
         stands."""
         return replace(self, effects=self._build(game))
 
     def _build(self, game: GameState) -> tuple[Effect, ...]:
         source = game.table.cards_by_id[self.card_id]
         ability = ability_for(game, source, self.ability_key)
-        groups = ability.targets_named(game, ((self.target_id,),))
+        groups = ability.targets_named(game, self.targets)
         return tuple(ability.effects_against(game, source, groups))
 
 
@@ -266,7 +274,7 @@ def _advance(
         # One card targeted by one phrase, however that phrase was declared: held at the Interrupt
         # step as the action's targeting, so an Interrupt may read it and substitute for it (CR,
         # Substitution and Targets).
-        held = ResolveAbility(card_id, picked[0][0], ability_key)
+        held = ResolveAbility(card_id, picked, ability_key)
         targeting = Targeting(card_id, ability_key, picked)
         _resolve(game, source, ability, [held.built(game)], targeting)
         return
@@ -325,7 +333,7 @@ def lapsed_targets(
     picked = targeting.picked
     held = next((effect for effect in effects if isinstance(effect, ResolveAbility)), None)
     if held is not None:
-        picked = ((triggers.as_modified(game, held).target_id,),)
+        picked = triggers.as_modified(game, held).targets
     lapsed: set[str] = set()
     for index, group in enumerate(picked):
         offered = set(group_targets(game, source, ability, ability.phrases[index], picked[:index]))

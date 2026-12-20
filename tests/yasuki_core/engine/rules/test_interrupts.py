@@ -348,7 +348,7 @@ register_interrupt(
         label="Interrupt: the action targets your other Personality instead, if legal",
         answers=ResolveAbility,
         interrupt=lambda game, source, targeting, target: Interruption(
-            replace(targeting, target_id=target.id, effects=None)
+            replace(targeting, targets=((target.id,),), effects=None)
         ),
         targets=lambda game, source, targeting: interrupts.legal_substitutes(
             game, targeting, [card.id for card in owned_personalities(game, source.owner)]
@@ -1121,7 +1121,7 @@ def _substitution_game(*, stand_in_bowed: bool = False, probe_cost: int = 0) -> 
     return game
 
 
-TARGETING = ResolveAbility("P2-src", "P1-victim")
+TARGETING = ResolveAbility("P2-src", (("P1-victim",),))
 
 
 def _on_the_table(game: GameState) -> set[str]:
@@ -1156,6 +1156,28 @@ def test_the_actions_targeting_is_held_at_the_step_ahead_of_what_it_does():
     ]
     assert not game.table.cards_by_id["P1-victim"].bowed
     assert game.action_record.targets == ()
+
+
+def test_a_targeting_of_two_cards_offers_no_substitute_and_resolves_against_both():
+    game = _substitution_game()
+    both = ResolveAbility("P2-src", (("P1-victim", "P1-stand-in"),))
+    put_in_play(game, personality("P1-third"))
+
+    assert interrupts.legal_substitutes(game, both, ["P1-third"]) == ()
+    resolve_action_effects(game, [both])
+
+    assert game.pending is None
+    assert _on_the_table(game) & {"P1-victim", "P1-stand-in"} == set()
+    assert game.action_record.targets == ("P1-victim", "P1-stand-in")
+
+
+def test_a_targeting_waiting_at_the_step_counts_among_the_held_actions_targets():
+    game = _substitution_game()
+
+    resolve_action_effects(game, [TARGETING])
+
+    assert game.action_record.targets == ()
+    assert interrupts.held_action_targets(game) == ("P1-victim",)
 
 
 def test_the_held_actions_designators_outlast_an_interrupt_announced_against_it():
@@ -1611,7 +1633,7 @@ def test_a_substituted_ability_resolves_with_the_values_the_step_forecast():
     _honor_card(game.table, "P1-honor0", P1)
     game.action_record.action = ActivateAbility("P2-src")
     game.action_record.seat = P2
-    resolve_action_effects(game, [ResolveAbility("P2-src", "P1-victim").built(game)])
+    resolve_action_effects(game, [ResolveAbility("P2-src", (("P1-victim",),)).built(game)])
     action_sequence.perform(game, PlayInterrupt("P1-sub"))
     action_sequence.submit(game, DecisionResponse(("P1-stand-in",)))
     action_sequence.perform(game, PlayInterrupt("P1-honor0", "honor"))

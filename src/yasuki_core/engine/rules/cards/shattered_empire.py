@@ -2054,7 +2054,7 @@ def _final_sacrifice_interrupt(
 ) -> Interruption:
     """ "Interrupt: Target your Yojimbo. The action targets him instead of another card, if
     legal." """
-    return Interruption(replace(targeting, target_id=target.id, effects=None))
+    return Interruption(replace(targeting, targets=((target.id,),), effects=None))
 
 
 register_interrupt(
