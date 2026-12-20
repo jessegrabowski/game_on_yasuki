@@ -1,3 +1,4 @@
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Protocol
 
@@ -10,6 +11,7 @@ if TYPE_CHECKING:
     from yasuki_core.engine.rules.effects import Effect
     from yasuki_core.engine.rules.vocabulary.game_events import GameEvent
     from yasuki_core.engine.rules.state import GameState
+    from yasuki_core.engine.rules.triggers import EffectsFrame, EventsFrame, _Frame
 
 
 class WorkItem(Protocol):
@@ -177,14 +179,61 @@ class ActionNode:
     seat : PlayerId
         The seat that took it.
     children : tuple of EffectsNode, OccurrenceNode or ActionNode, optional
-        What has resolved beneath the action, in order. Each walk begun while it was resolving stands
-        as the effects it began with, or as the occurrence it announced. An action taken while
-        this one was still resolving, as an Interrupt is, stands as its own node. Default none.
+        What has resolved beneath the action. Each walk begun while it was resolving stands as
+        the effects it began with, or as the occurrence it announced, in the order the walks
+        began. An action taken while this one was still resolving, as an Interrupt is, stands as
+        its own node once it has ended. A walk still unfinished holds what has resolved in it so
+        far. Default none.
     """
 
     action: Action
     seat: PlayerId
     children: tuple["EffectsNode | OccurrenceNode | ActionNode", ...] = ()
+
+    def did[E: GameEvent](self, kind: type[E]) -> tuple[E, ...]:
+        """Every event of ``kind`` the action has announced so far, walk by walk in the order the
+        walks began. What an action taken while this one was resolving did is left out: an
+        Interrupt played to an action is its own player's doing and not the action's."""
+        return tuple(event for event in _resolved_beneath(self) if isinstance(event, kind))
+
+
+type _Node = EffectNode | OccurrenceNode | EffectsNode | ActionNode
+
+
+def _resolved_beneath(action: ActionNode) -> Iterator["_Node | GameEvent"]:
+    """Every node beneath ``action``, and every event where it was announced. Events come in the
+    order they happened, and so do effects: what the rules demanded next comes after everything
+    that answered the occurrence. An effect comes ahead of what was announced before it. An action
+    taken while ``action`` was resolving is yielded, and what is beneath it is not."""
+    waiting: list[_Node | GameEvent] = list(reversed(action.children))
+    while waiting:
+        entry = waiting.pop()
+        yield entry
+        if isinstance(entry, EffectNode):
+            waiting.extend(reversed((*entry.before, *entry.after)))
+        elif isinstance(entry, OccurrenceNode):
+            waiting.extend(reversed((*entry.events, *entry.children, *entry.following)))
+        elif isinstance(entry, EffectsNode):
+            waiting.extend(reversed(entry.children))
+
+
+@dataclass(slots=True)
+class Walk:
+    """One walk begun beneath an action, which is part of the resolution tree from the moment it
+    begins.
+
+    Attributes
+    ----------
+    frames : sequence of frames or None
+        The walker's frames, first frame first, while the walk is unfinished: the ones it is
+        working in, or the ones it stashed to wait for an answer. None once the walk has finished.
+    nodes : tuple of EffectsNode or OccurrenceNode, optional
+        What the walk left once it finished: the occurrence it announced, or the effects it began
+        with where it announced none. Default none.
+    """
+
+    frames: "Sequence[_Frame] | Sequence[EffectsFrame | EventsFrame] | None"
+    nodes: tuple[EffectsNode | OccurrenceNode, ...] = ()
 
 
 @dataclass(slots=True)
@@ -192,8 +241,8 @@ class ActionRecord:
     """What is known of one action, from its announcement on. The record of no action is empty.
 
     An Interrupt or a Response has a record of its own while it resolves, which carries only its
-    ``action``, ``seat``, ``rounds_beneath`` and ``nodes``. Everything else it declares or does
-    is written to the record of the action it answers.
+    ``action``, ``seat``, ``rounds_beneath`` and ``beneath``. Everything else it declares or
+    does is written to the record of the action it answers.
 
     Attributes
     ----------
@@ -238,9 +287,10 @@ class ActionRecord:
     hidden_card_shown : bool, optional
         Whether the action has shown a seat a hidden card, as a search does, after which no
         decision it raises may be backed out of. Default False.
-    nodes : list of EffectsNode, OccurrenceNode or ActionNode, optional
-        The children its :class:`~.ActionNode` has so far, emptied as the action ends. Default
-        none.
+    beneath : list of Walk or ActionNode, optional
+        Each walk begun beneath the action, and each action taken while it resolved, once ended,
+        in the order they began. Its :class:`~.ActionNode` is built from them. Emptied as the
+        action ends. Default none.
     """
 
     action: Action | None = None
@@ -257,4 +307,4 @@ class ActionRecord:
     interrupts_offered: bool = False
     modifications: list[Modification] = field(default_factory=list)
     hidden_card_shown: bool = False
-    nodes: list["EffectsNode | OccurrenceNode | ActionNode"] = field(default_factory=list)
+    beneath: list[Walk | ActionNode] = field(default_factory=list)

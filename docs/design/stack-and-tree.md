@@ -237,18 +237,26 @@ One action is several walks: its cost, the Gold it is paid with, its own effects
 announcement that it resolved each begin a walk of their own. The action is therefore a node above
 the walks. {func}`~yasuki_core.engine.rules.triggers.begin_action` begins the action's
 {class}`~.ActionRecord` where the action is dispatched, which stands on the tree as an
-{class}`~.ActionNode`: every walk that finishes while the action is resolving hangs beneath it,
+{class}`~.ActionNode`: every walk begun while the action is resolving hangs beneath it,
 and it stands on every path read in the meantime, ahead of the walk's frames. An Interrupt is
 taken while the action it answers is held, so its node hangs beneath that action's and follows it
 on the path. `TriggerContext.action` is the last action on the path, which is the one an event
-happened under.
+happened under. The action's record holds each walk begun beneath it as a {class}`~.Walk`, with
+the walker's own frames while the walk is unfinished and the nodes it left once it has finished.
+The action's children are those walks in the order they began, and a walk still unfinished reads
+as what has resolved in it so far, whether the walker is in it now or has stashed it to wait for an
+answer. On a path the walk now walking stands once, as its frames, and is left out of its
+action's node there.
+{meth}`~.ActionNode.did` reads what the action has done from those walks. It leaves out what an
+action taken while this one was resolving did, since an Interrupt played to an action is its own
+player's doing.
 {func}`~yasuki_core.engine.rules.triggers.end_action` ends the action once what answered its
 resolution has resolved. A declared attack ends as its battle opens, and an action that creates an
 attack ends before that attack opens, so no battle is part of the action that led to it. A
 declared attack's resolution is announced inside its battle, after the action has ended, so that
 one announcement stands under no action. Nothing keeps the node of an action taken under no
 other: its record stays for a Response to read and the tree beneath it is emptied. A walk begun
-outside any action is kept by nothing either.
+outside any action stands beneath none, even where it finishes while one is resolving.
 
 There are two kinds of frame, and the walk alternates between them. The live walk in
 `triggers._advance` holds mutable versions of both. A pause freezes them into
