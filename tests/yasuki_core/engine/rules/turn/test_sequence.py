@@ -464,7 +464,7 @@ def test_a_pause_on_the_turn_starting_leaves_a_clean_record_for_the_first_action
     assert game.pending is not None
     _answer(game)
 
-    assert game.action_record.events == [] and game.action_record.taken == ""
+    assert game.action_record.beneath == [] and game.action_record.taken == ""
     assert not game.stack and game.round.priority is game.active
 
 
@@ -837,19 +837,18 @@ def test_a_turn_boundary_forgets_the_action_a_response_would_answer():
 
     sequence.begin_game(game)
 
-    assert game.action_record.events == []
     assert game.action_record.action is None
     assert game.resolving == []
     assert sequence.open_response_window(game) is False
 
 
-def test_opening_a_turn_records_none_of_its_own_events_as_an_action():
+def test_opening_a_turn_stands_nothing_beneath_an_action():
     """Straightening and revealing are steps of the turn, not something a seat may respond to."""
     game = _responder_game()
 
     sequence.begin_game(game)
 
-    assert game.action_record.events == []
+    assert game.action_record.beneath == []
 
 
 def test_a_straighten_delay_lifts_after_its_own_controller_s_action_phase():

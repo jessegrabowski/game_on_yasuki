@@ -207,15 +207,41 @@ class ActionNode:
         )
 
 
+@dataclass(frozen=True, slots=True)
+class BattleResolutionNode:
+    """One battle's resolution on the resolution tree (CR, Battle Resolution). It is no action:
+    nothing is taken, and no Interrupt answers it.
+
+    Attributes
+    ----------
+    battlefield : int
+        The battlefield whose battle resolved.
+    children : tuple of EffectsNode, OccurrenceNode or ActionNode, optional
+        What has resolved beneath the resolution, as beneath an :class:`~.ActionNode`. Default
+        none.
+    """
+
+    battlefield: int
+    children: tuple["EffectsNode | OccurrenceNode | ActionNode", ...] = ()
+
+    def did[E: GameEvent](self, kind: type[E]) -> tuple[E, ...]:
+        """Every event of ``kind`` the resolution has announced so far, in the order it
+        happened. What an action taken while it was resolving did is left out."""
+        return tuple(event for event in _resolved_beneath(self) if isinstance(event, kind))
+
+
 type _Node = EffectNode | OccurrenceNode | EffectsNode | ActionNode
 
 
-def _resolved_beneath(action: ActionNode) -> Iterator["_Node | GameEvent"]:
-    """Every node beneath ``action``, and every event where it was announced. Events come in the
-    order they happened, and so do effects: what the rules demanded next comes after everything
-    that answered the occurrence. An effect comes ahead of what was announced before it. An action
-    taken while ``action`` was resolving is yielded, and what is beneath it is not."""
-    waiting: list[_Node | GameEvent] = list(reversed(action.children))
+def _resolved_beneath(
+    standing: ActionNode | BattleResolutionNode,
+) -> Iterator["_Node | GameEvent"]:
+    """Every node beneath ``standing``, and every event where it was announced. Events come in
+    the order they happened, and so do effects: what the rules demanded next comes after
+    everything that answered the occurrence. An effect comes ahead of what was announced before
+    it. An action taken while ``standing`` was resolving is yielded, and what is beneath it is
+    not."""
+    waiting: list[_Node | GameEvent] = list(reversed(standing.children))
     while waiting:
         entry = waiting.pop()
         yield entry
@@ -247,12 +273,30 @@ class Walk:
 
 
 @dataclass(slots=True)
+class BattleResolutionRecord:
+    """One battle's resolution while it resolves, which its :class:`~.BattleResolutionNode` is
+    built from.
+
+    Attributes
+    ----------
+    battlefield : int
+        The battlefield whose battle is resolving.
+    beneath : list of Walk or ActionNode, optional
+        Each walk begun beneath the resolution, and each action taken while it resolved, once
+        ended, in the order they began. Default none.
+    """
+
+    battlefield: int
+    beneath: list[Walk | ActionNode] = field(default_factory=list)
+
+
+@dataclass(slots=True)
 class ActionRecord:
     """What is known of one action, from its announcement on. The record of no action is empty.
 
     An Interrupt or a Response has a record of its own while it resolves, which carries only its
-    ``action``, ``seat``, ``rounds_beneath`` and ``beneath``. Everything else it declares or
-    does is written to the record of the action it answers.
+    ``action``, ``seat``, ``rounds_beneath`` and ``beneath``. Everything else it declares is
+    written to the record of the action it answers.
 
     Attributes
     ----------
@@ -278,11 +322,6 @@ class ActionRecord:
         The options the action's player declared for it (CR, Action Sequence step B). Set by
         :class:`~.DeclareOptions`, so an option question asked by anything else leaves it alone.
         Default none.
-    events : list of GameEvent, optional
-        What has been announced since the action was taken, in the order it happened, battle
-        resolution's events included. What an Interrupt or a Response does inside its own round
-        is left out. Battle resolution reads its own destructions from it. What the action did
-        is read from its :class:`~.ActionNode`. Default none.
     interrupts_taken : set of (str, PlayerId), optional
         The once-per-action rulebook Interrupts taken against the action, as the Interrupt's key
         and the seat that took it. Default none.
@@ -308,7 +347,6 @@ class ActionRecord:
     targets: tuple[str, ...] = ()
     amount_declared: int | None = None
     options_declared: tuple[str, ...] = ()
-    events: list["GameEvent"] = field(default_factory=list)
     interrupts_taken: set[tuple[str, PlayerId]] = field(default_factory=set)
     interrupts_offered: bool = False
     modifications: list[Modification] = field(default_factory=list)

@@ -135,6 +135,7 @@ numpydoc_xref_aliases = {
     "dict": "dict",
     "ActionNode": "yasuki_core.engine.rules.vocabulary.work.ActionNode",
     "ActionRecord": "yasuki_core.engine.rules.vocabulary.work.ActionRecord",
+    "BattleResolutionRecord": "yasuki_core.engine.rules.vocabulary.work.BattleResolutionRecord",
     "EffectNode": "yasuki_core.engine.rules.vocabulary.work.EffectNode",
     "EffectsNode": "yasuki_core.engine.rules.vocabulary.work.EffectsNode",
     "False": "False",

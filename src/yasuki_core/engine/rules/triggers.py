@@ -6,7 +6,6 @@ from dataclasses import dataclass, field, replace
 from yasuki_core.engine.registrar import RulesetNames
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.vocabulary.game_events import (
-    ActionResolved,
     CardDiscarded,
     ConditionFulfilled,
     Destroyed,
@@ -15,7 +14,6 @@ from yasuki_core.engine.rules.vocabulary.game_events import (
     EnteredPlay,
     GameEvent,
     NextTime,
-    ProvinceDestroying,
     names_both_edges,
     opens_a_window,
 )
@@ -37,7 +35,7 @@ from yasuki_core.engine.rules.effects import (
 from yasuki_core.engine.rules import state_based_actions
 from yasuki_core.engine.rules.negation import negate_committed, spend_once, would_negate
 from yasuki_core.engine.rules.state import GameState
-from yasuki_core.engine.rules.turn.structure import END_OF_TURN, STEP_ROUNDS, Moment
+from yasuki_core.engine.rules.turn.structure import END_OF_TURN, Moment
 from yasuki_core.engine.rules.stats.ongoing_grants import grant_applies
 from yasuki_core.engine.rules.vocabulary.modifiers import (
     AbilityGrant,
@@ -59,6 +57,8 @@ from yasuki_core.engine.rules.vocabulary.segments import Boundary
 from yasuki_core.engine.rules.vocabulary.work import (
     ActionNode,
     ActionRecord,
+    BattleResolutionNode,
+    BattleResolutionRecord,
     EffectNode,
     EffectsNode,
     OccurrenceNode,
@@ -98,24 +98,27 @@ class TriggerContext:
     _frames: "Sequence[_Frame]" = ()
 
     @property
-    def path(self) -> tuple[ActionNode | EffectsNode | OccurrenceNode, ...]:
+    def path(self) -> tuple[ActionNode | BattleResolutionNode | EffectsNode | OccurrenceNode, ...]:
         """The open path of the resolution tree down to the occurrence the event belongs to,
-        outermost first. The actions still resolving come first, then the frames of the walk.
-        Each node holds what has resolved beneath it apart from the node that follows it on the
-        path, so the walk stands once, as its frames, and not again within its action. Effects
-        handed to the work stack to resolve apart begin a walk of their own, so they show the
-        action and not the walk that handed them over. Empty for a trigger asked outside a walk
-        and outside an action."""
-        actions = (_action_node(record, walking=self._frames) for record in self.game.resolving)
-        return (*actions, *(_node(frame) for frame in self._frames))
+        outermost first. The actions and the battle resolution still resolving come first, then
+        the frames of the walk. Each node holds what has resolved beneath it apart from the node
+        that follows it on the path, so the walk stands once, as its frames, and not again within
+        its action. Effects handed to the work stack to resolve apart begin a walk of their own,
+        so they show the action and not the walk that handed them over. Empty for a trigger asked
+        outside a walk and outside an action."""
+        resolving = (_standing_node(record, walking=self._frames) for record in self.game.resolving)
+        return (*resolving, *(_node(frame) for frame in self._frames))
 
     @property
     def action(self) -> ActionNode | None:
         """The action now resolving, which the event happened under, with everything that has
         resolved beneath it so far. Inside an Interrupt step or a Response Step it is the action
-        taken there and not the one it answers. None once the action has ended, or outside any."""
+        taken there and not the one it answers. None once the action has ended, or outside any,
+        as during a battle's resolution."""
         resolving = self.game.resolving
-        return _action_node(resolving[-1], walking=None) if resolving else None
+        if not resolving or not isinstance(resolving[-1], ActionRecord):
+            return None
+        return _action_node(resolving[-1], walking=None)
 
 
 Trigger = Callable[[TriggerContext], list[Effect]]
@@ -963,10 +966,27 @@ def _hang(frames: list[_Frame]) -> None:
 
 
 def _action_node(record: ActionRecord, *, walking: "Sequence[_Frame] | None") -> ActionNode:
-    """``record``'s action as a node of the resolution tree: every walk begun beneath it and every
-    action taken while it resolved, in the order they began. A walk still unfinished stands as
-    what has resolved in it so far, except the one whose frames are ``walking``, which is left
-    out."""
+    """``record``'s action as a node of the resolution tree, holding what stands beneath it."""
+    return ActionNode(
+        action=record.action, seat=record.seat, children=_standing_beneath(record, walking=walking)
+    )
+
+
+def _standing_node(
+    record: ActionRecord | BattleResolutionRecord, *, walking: "Sequence[_Frame] | None"
+) -> ActionNode | BattleResolutionNode:
+    """``record`` as a node of the resolution tree, holding what stands beneath it."""
+    if isinstance(record, ActionRecord):
+        return _action_node(record, walking=walking)
+    return BattleResolutionNode(record.battlefield, _standing_beneath(record, walking=walking))
+
+
+def _standing_beneath(
+    record: ActionRecord | BattleResolutionRecord, *, walking: "Sequence[_Frame] | None"
+) -> tuple[EffectsNode | OccurrenceNode | ActionNode, ...]:
+    """Every walk begun beneath ``record`` and every action taken while it resolved, in the order
+    they began. A walk still unfinished stands as what has resolved in it so far, except the one
+    whose frames are ``walking``, which is left out."""
     children: list[EffectsNode | OccurrenceNode | ActionNode] = []
     for begun in record.beneath:
         if isinstance(begun, ActionNode):
@@ -978,7 +998,7 @@ def _action_node(record: ActionRecord, *, walking: "Sequence[_Frame] | None") ->
             while len(folding) > 1:
                 _hang(folding)
             children.extend(_standing(cast(_Events, folding[0])))
-    return ActionNode(action=record.action, seat=record.seat, children=tuple(children))
+    return tuple(children)
 
 
 def _bare(frame: "_Frame | EffectsFrame | EventsFrame") -> _Frame:
@@ -1021,7 +1041,11 @@ def _taken_in_this_round(game: GameState) -> bool:
     """Whether the action last begun was taken in the round now open. One held beneath a step is
     still resolving, and a question answered outside any action has none."""
     resolving = game.resolving
-    return bool(resolving) and resolving[-1].rounds_beneath == len(game.round_stack)
+    return (
+        bool(resolving)
+        and isinstance(resolving[-1], ActionRecord)
+        and resolving[-1].rounds_beneath == len(game.round_stack)
+    )
 
 
 def end_action(game: GameState) -> None:
@@ -1033,6 +1057,21 @@ def end_action(game: GameState) -> None:
     ended = game.resolving.pop()
     if game.resolving:
         game.resolving[-1].beneath.append(_action_node(ended, walking=None))
+
+
+def begin_battle_resolution(game: GameState, battlefield: int) -> None:
+    """Begin the resolution of the battle at ``battlefield``. Every walk begun before
+    :func:`~.end_battle_resolution` hangs beneath its node of the resolution tree."""
+    game.resolving.append(BattleResolutionRecord(battlefield))
+
+
+def end_battle_resolution(game: GameState) -> BattleResolutionNode:
+    """End the battle resolution now resolving and return its node, with everything that resolved
+    beneath it."""
+    record = game.resolving.pop()
+    if not isinstance(record, BattleResolutionRecord):
+        raise RuntimeError("no battle resolution is the last thing resolving")
+    return BattleResolutionNode(record.battlefield, _standing_beneath(record, walking=None))
 
 
 def abandon_action(game: GameState) -> None:
@@ -1136,17 +1175,8 @@ def _group_events(frames: list[_Frame]) -> _Events:
 
 
 def _announce(game: GameState, event: GameEvent) -> None:
-    """Record ``event`` as having happened this turn, and in the journal battle resolution reads
-    its own destructions from."""
+    """Record ``event`` as having happened this turn."""
     game.turn_events += (event,)
-    # What an Interrupt or a Response does inside its own round is no part of what the round it
-    # answers did, and an announcement that something is about to happen or has resolved is not a
-    # thing done.
-    inside_a_step = game.round.kind in STEP_ROUNDS
-    if not inside_a_step and not isinstance(
-        event, ActionResolved | ConditionFulfilled | Destroying | ProvinceDestroying
-    ):
-        game.action_record.events.append(event)
     _trace.append(type(event).__name__)
 
 

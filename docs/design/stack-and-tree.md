@@ -259,6 +259,15 @@ from. Its record stays for a Response to read, with everything that resolved ben
 next action replaces the record or a turn or phase boundary forgets it. A walk begun
 outside any action stands beneath none, even where it finishes while one is resolving.
 
+A battle's resolution is no action: nothing is taken, and no Interrupt answers it. It still
+stands on the tree, as a {class}`~.BattleResolutionNode`.
+{func}`~yasuki_core.engine.rules.triggers.begin_battle_resolution` begins it, every walk begun
+before {func}`~yasuki_core.engine.rules.triggers.end_battle_resolution` hangs beneath it, and it
+stands on every path read in the meantime, where `TriggerContext.action` is None. Ending it
+returns the node, which is where the resolution's outcome reads the destructions it made. A card
+that reads "if the action destroyed him" asks an action's node and finds nothing a battle
+resolution did.
+
 There are two kinds of frame, and the walk alternates between them. The live walk in
 `triggers._advance` holds mutable versions of both. A pause freezes them into
 {class}`~.EffectsFrame` and {class}`~.EventsFrame`.

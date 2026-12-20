@@ -681,9 +681,6 @@ def _resolve_battle(game: GameState, battlefield: int) -> None:
         for personality in units_at(game, battlefield, seat)
     )
     honor_before = _honor(game)
-    # Where this battle's events start. Every battle of an Attack Phase runs inside one action, so
-    # an outcome reading the action's events rather than its own would collect its predecessors'.
-    events_before = len(game.action_record.events)
     province = attack.battlefields[battlefield].province
     province_stood = province is not None and province in game.table.zones
 
@@ -697,10 +694,10 @@ def _resolve_battle(game: GameState, battlefield: int) -> None:
             forces=forces,
             present=present,
             honor_before=honor_before,
-            events_before=events_before,
             province_stood=province_stood,
         )
     )
+    triggers.begin_battle_resolution(game, battlefield)
     triggers.resolve_effects(game, effects)
 
 
@@ -727,8 +724,6 @@ class AnnounceResolution:
         Each seat and the Personality it had at the battlefield as resolution began.
     honor_before : dict mapping PlayerId to int
         Each seat's Family Honor as resolution began.
-    events_before : int
-        Where the resolution's events start in the action's events.
     province_stood : bool
         Whether the battlefield's Province stood as resolution began, so a Province destroyed
         earlier is not credited to it.
@@ -740,12 +735,15 @@ class AnnounceResolution:
     forces: ArmyForces
     present: frozenset[tuple[PlayerId, str]]
     honor_before: dict[PlayerId, int]
-    events_before: int
     province_stood: bool
 
     def resume(self, game: GameState) -> None:
         attack = _declared_attack(game)
-        destructions = _resolution_destructions(game, self.events_before)
+        destructions = [
+            destroyed
+            for destroyed in triggers.end_battle_resolution(game).did(Destroyed)
+            if destroyed.cause is Rulebook.BATTLE_RESOLUTION
+        ]
         outcome = _outcome(
             game,
             self.battlefield,
@@ -846,15 +844,6 @@ def _winner(attack: AttackPhase, forces: ArmyForces) -> PlayerId | None:
 def _honor(game: GameState) -> dict[PlayerId, int]:
     """Each seat's Family Honor as it stands."""
     return {seat: info.honor for seat, info in game.table.seats.items()}
-
-
-def _resolution_destructions(game: GameState, events_before: int) -> list[Destroyed]:
-    """The destructions the resolution announced, in the order they went."""
-    return [
-        event
-        for event in game.action_record.events[events_before:]
-        if isinstance(event, Destroyed) and event.cause is Rulebook.BATTLE_RESOLUTION
-    ]
 
 
 def _outcome(
