@@ -2636,12 +2636,14 @@ def test_an_action_held_beneath_a_step_is_not_ended_from_inside_the_step():
     assert game.resolving == [held]
 
 
-def test_an_action_that_ends_under_no_other_is_kept_by_nothing():
+def test_an_action_that_has_ended_keeps_what_resolved_beneath_it_on_its_record():
     game = two_seat_game()
     taken = begin_action(game, ActivateAbility("taken"), PlayerId.P1)
     resolve_effects(game, [GainHonor(PlayerId.P1, 1)])
-    assert taken.beneath
 
     end_action(game)
 
-    assert (game.resolving, taken.beneath) == ([], [])
+    (walk,) = taken.beneath
+    (effects,) = walk.nodes
+    assert game.resolving == []
+    assert [node.effect for node in effects.children] == [GainHonor(PlayerId.P1, 1)]

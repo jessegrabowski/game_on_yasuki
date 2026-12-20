@@ -254,8 +254,9 @@ player's doing.
 resolution has resolved. A declared attack ends as its battle opens, and an action that creates an
 attack ends before that attack opens, so no battle is part of the action that led to it. A
 declared attack's resolution is announced inside its battle, after the action has ended, so that
-one announcement stands under no action. Nothing keeps the node of an action taken under no
-other: its record stays for a Response to read and the tree beneath it is emptied. A walk begun
+one announcement stands under no action. An action taken under no other has no node to hang
+from. Its record stays for a Response to read, with everything that resolved beneath it, until the
+next action replaces the record or a turn or phase boundary forgets it. A walk begun
 outside any action stands beneath none, even where it finishes while one is resolving.
 
 There are two kinds of frame, and the walk alternates between them. The live walk in

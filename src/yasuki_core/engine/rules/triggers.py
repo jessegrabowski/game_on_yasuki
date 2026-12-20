@@ -1026,14 +1026,13 @@ def _taken_in_this_round(game: GameState) -> bool:
 
 def end_action(game: GameState) -> None:
     """End the action taken in the round now open, where one is resolving. Its node hangs from the
-    action it was taken under, and is kept by nothing where there is none."""
+    action it was taken under. Its record keeps what resolved beneath it, for as long as anything
+    keeps the record."""
     if not _taken_in_this_round(game):
         return
     ended = game.resolving.pop()
     if game.resolving:
         game.resolving[-1].beneath.append(_action_node(ended, walking=None))
-    # The record outlives the action for a Response to read. The tree beneath it does not.
-    ended.beneath.clear()
 
 
 def abandon_action(game: GameState) -> None:

@@ -289,8 +289,8 @@ class ActionRecord:
         decision it raises may be backed out of. Default False.
     beneath : list of Walk or ActionNode, optional
         Each walk begun beneath the action, and each action taken while it resolved, once ended,
-        in the order they began. Its :class:`~.ActionNode` is built from them. Emptied as the
-        action ends. Default none.
+        in the order they began. Its :class:`~.ActionNode` is built from them, and they stay once
+        the action has ended. Default none.
     """
 
     action: Action | None = None
