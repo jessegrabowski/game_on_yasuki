@@ -15,6 +15,7 @@ yasuki_core.engine.rules.vocabulary.work
     OccurrenceNode
     Provenance
     Targeting
+    Walk
     WorkItem
 
 .. automodule:: yasuki_core.engine.rules.vocabulary.work

@@ -244,6 +244,7 @@ numpydoc_xref_aliases = {
     "VictoryRule": "yasuki_core.engine.rules.vocabulary.victory.VictoryRule",
     "ViewSnapshot": "yasuki_core.engine.redaction.ViewSnapshot",
     "Vocabulary": "yasuki_core.search.vocabulary.Vocabulary",
+    "Walk": "yasuki_core.engine.rules.vocabulary.work.Walk",
     "Zone": "yasuki_core.engine.zones.Zone",
     "ZoneKey": "yasuki_core.engine.table.ZoneKey",
     "effective_gold_production": "yasuki_core.engine.rules.gold.production.effective_gold_production",

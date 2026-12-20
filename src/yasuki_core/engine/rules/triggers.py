@@ -1,5 +1,5 @@
 import collections
-from typing import NamedTuple, overload
+from typing import NamedTuple, cast, overload
 from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass, field, replace
 
@@ -64,6 +64,7 @@ from yasuki_core.engine.rules.vocabulary.work import (
     OccurrenceNode,
     Provenance,
     Targeting,
+    Walk,
 )
 from yasuki_core.ruleset import in_force
 from yasuki_core.engine.table import ZoneKey, ZoneRole
@@ -99,20 +100,22 @@ class TriggerContext:
     @property
     def path(self) -> tuple[ActionNode | EffectsNode | OccurrenceNode, ...]:
         """The open path of the resolution tree down to the occurrence the event belongs to,
-        outermost first, each node holding what has resolved beneath it so far. The actions still
-        resolving come first, then the frames of the walk. Effects handed to the work stack to
-        resolve apart begin a walk of their own, so they show the action and not the walk that
-        handed them over. Empty for a trigger asked outside a walk and outside an action."""
-        actions = (_action_node(action) for action in self.game.resolving)
+        outermost first. The actions still resolving come first, then the frames of the walk.
+        Each node holds what has resolved beneath it apart from the node that follows it on the
+        path, so the walk stands once, as its frames, and not again within its action. Effects
+        handed to the work stack to resolve apart begin a walk of their own, so they show the
+        action and not the walk that handed them over. Empty for a trigger asked outside a walk
+        and outside an action."""
+        actions = (_action_node(record, walking=self._frames) for record in self.game.resolving)
         return (*actions, *(_node(frame) for frame in self._frames))
 
     @property
     def action(self) -> ActionNode | None:
-        """The action the event happened under: the last :class:`~.ActionNode` of the path, which
-        inside an Interrupt step or a Response Step is the action taken there and not the one it
-        answers. None once the action has ended, or outside any."""
+        """The action now resolving, which the event happened under, with everything that has
+        resolved beneath it so far. Inside an Interrupt step or a Response Step it is the action
+        taken there and not the one it answers. None once the action has ended, or outside any."""
         resolving = self.game.resolving
-        return _action_node(resolving[-1]) if resolving else None
+        return _action_node(resolving[-1], walking=None) if resolving else None
 
 
 Trigger = Callable[[TriggerContext], list[Effect]]
@@ -695,12 +698,23 @@ def _begin(
     effects: Sequence[Effect] = (),
     queue: Sequence[GameEvent] = (),
     provenance: Provenance = Provenance(),
+    following: Sequence[GameEvent] = (),
 ) -> None:
-    """Walk a cascade from ``effects`` to apply and ``queue`` to react to."""
-    _advance(game, [_Events(list(queue)), _Effects(list(effects), provenance)])
+    """Walk a cascade from ``effects`` to apply and ``queue`` to react to, announcing
+    ``following`` once that has resolved. Under an action, the walk stands beneath that action
+    from here on."""
+    frames: list[_Frame] = [
+        _Events(list(queue), following=list(following)),
+        _Effects(list(effects), provenance),
+    ]
+    standing = None
+    if game.resolving:
+        standing = Walk(frames)
+        game.resolving[-1].beneath.append(standing)
+    _advance(game, frames, standing)
 
 
-def _advance(game: GameState, frames: list[_Frame]) -> None:
+def _advance(game: GameState, frames: list[_Frame], standing: Walk | None) -> None:
     """Run the effect-and-trigger cascade to a fixpoint over ``frames``, the stack of work it still
     holds, bottom first.
 
@@ -752,7 +766,7 @@ def _advance(game: GameState, frames: list[_Frame]) -> None:
         top = frames[-1]
         if isinstance(top, _Effects):
             if not top.pending:
-                _close(game, frames)
+                _close(frames, standing)
                 continue
             popped = effect = top.pending.pop(0)
             provenance = top.provenance
@@ -782,7 +796,7 @@ def _advance(game: GameState, frames: list[_Frame]) -> None:
                 continue
             if isinstance(effect, Attributed):
                 # Stashed beneath it, so the effects around it keep their order.
-                _stash(game, frames)
+                _stash(game, frames, standing)
                 game.stack.append(ApplyEffects((effect.effect,), effect.provenance))
                 return
             stands = as_modified(game, effect) if _modifiable(game, effect, provenance) else effect
@@ -811,7 +825,7 @@ def _advance(game: GameState, frames: list[_Frame]) -> None:
                 # Stash before asking for the request: the work stack is LIFO, and an effect whose
                 # request queues its own work (a recruit queues its resolution) must have that work
                 # run before the remainder of this cascade resumes.
-                _stash(game, frames)
+                _stash(game, frames, standing)
                 request = effect.request(game)
                 if request is not None:
                     game.pending = (
@@ -859,7 +873,7 @@ def _advance(game: GameState, frames: list[_Frame]) -> None:
                     top.firing = [entry for entry in top.firing if entry not in idle]
                     continue
                 top.ordering = True
-                _stash(game, frames)
+                _stash(game, frames, standing)
                 game.pending = _trigger_window(game, public)
                 return
             card, trigger, event = top.firing.pop(0)
@@ -885,7 +899,7 @@ def _advance(game: GameState, frames: list[_Frame]) -> None:
             # nothing to commit the per-effect check never runs. Judge it before returning.
             _settle_state_based_actions(game, top.queue)
             if not top.queue:
-                _close(game, frames)
+                _close(frames, standing)
                 continue
             top.following_on = True
         top.ordering = False
@@ -904,19 +918,25 @@ def _advance(game: GameState, frames: list[_Frame]) -> None:
             top.firing = _triggered(game, top.firing, frames)
 
 
-def _close(game: GameState, frames: list[_Frame]) -> None:
-    """Drop the finished frame on top, hanging what resolved in it from the frame beneath. An
-    occurrence hangs after the effect that raised it, or before the effect it was announced ahead
-    of. A frame nothing happened in leaves no node, unless a triggered trait returned it. A frame
-    over one of its own kind, which a stash may hold and no walk builds, hands its nodes down. The
-    walk's last frame hangs from the action now resolving, and from nothing outside one."""
-    frame = frames.pop()
-    if not frames:
-        if game.resolving:
-            # A walk begun from effects opens on a frame with no events, which is no occurrence.
-            announced = frame.happened or frame.followed
-            game.resolving[-1].nodes.extend((_node(frame),) if announced else frame.nodes)
+def _close(frames: list[_Frame], standing: Walk | None) -> None:
+    """Drop the finished frame on top, hanging what resolved in it from the frame beneath. The
+    walk's last frame finishes ``standing``, the walk as it stands beneath its action, and leaves
+    nothing outside one."""
+    if len(frames) > 1:
+        _hang(frames)
         return
+    first = cast(_Events, frames.pop())
+    if standing is not None:
+        standing.nodes = tuple(_standing(first))
+        standing.frames = None
+
+
+def _hang(frames: list[_Frame]) -> None:
+    """Drop the frame on top, hanging what resolved in it from the frame beneath. An occurrence
+    hangs after the effect that raised it, or before the effect it was announced ahead of. A frame
+    nothing happened in leaves no node, unless a triggered trait returned it. A frame over one of
+    its own kind, which a stash may hold and no walk builds, hands its nodes down."""
+    frame = frames.pop()
     beneath = frames[-1]
     if isinstance(frame, _Effects):
         # An announcement whose effect never committed stays where it was made.
@@ -942,13 +962,56 @@ def _close(game: GameState, frames: list[_Frame]) -> None:
         beneath.nodes.append(occurrence)
 
 
-def _action_node(record: ActionRecord) -> ActionNode:
-    return ActionNode(action=record.action, seat=record.seat, children=tuple(record.nodes))
+def _action_node(record: ActionRecord, *, walking: "Sequence[_Frame] | None") -> ActionNode:
+    """``record``'s action as a node of the resolution tree: every walk begun beneath it and every
+    action taken while it resolved, in the order they began. A walk still unfinished stands as
+    what has resolved in it so far, except the one whose frames are ``walking``, which is left
+    out."""
+    children: list[EffectsNode | OccurrenceNode | ActionNode] = []
+    for begun in record.beneath:
+        if isinstance(begun, ActionNode):
+            children.append(begun)
+        elif begun.frames is None:
+            children.extend(begun.nodes)
+        elif begun.frames is not walking:
+            folding = [_bare(frame) for frame in begun.frames]
+            while len(folding) > 1:
+                _hang(folding)
+            children.extend(_standing(cast(_Events, folding[0])))
+    return ActionNode(action=record.action, seat=record.seat, children=tuple(children))
+
+
+def _bare(frame: "_Frame | EffectsFrame | EventsFrame") -> _Frame:
+    """A copy of ``frame`` holding only what builds its node."""
+    if isinstance(frame, _Effects | EffectsFrame):
+        return _Effects(
+            pending=[],
+            provenance=frame.provenance,
+            simultaneous=frame.simultaneous,
+            card_id=frame.card_id,
+            answering=frame.answering,
+            nodes=list(frame.nodes),
+            before=None if frame.before is None else list(frame.before),
+        )
+    return _Events(
+        queue=[],
+        happened=list(frame.happened),
+        followed=list(frame.followed),
+        nodes=list(frame.nodes),
+    )
+
+
+def _standing(first: _Events) -> Sequence[EffectsNode | OccurrenceNode]:
+    """A walk as it stands beneath its action, given its first frame: the occurrence it announced,
+    or the effects it began with where it announced none."""
+    if first.happened or first.followed:
+        return (_node(first),)
+    return first.nodes
 
 
 def begin_action(game: GameState, action: Action, seat: PlayerId) -> ActionRecord:
-    """Begin the record of ``action``, announced by ``seat``, and return it. Every walk that
-    finishes before :func:`~.end_action` hangs beneath its node of the resolution tree."""
+    """Begin the record of ``action``, announced by ``seat``, and return it. Every walk begun
+    before :func:`~.end_action` hangs beneath its node of the resolution tree."""
     record = ActionRecord(action=action, seat=seat, rounds_beneath=len(game.round_stack))
     game.resolving.append(record)
     return record
@@ -968,9 +1031,9 @@ def end_action(game: GameState) -> None:
         return
     ended = game.resolving.pop()
     if game.resolving:
-        game.resolving[-1].nodes.append(_action_node(ended))
+        game.resolving[-1].beneath.append(_action_node(ended, walking=None))
     # The record outlives the action for a Response to read. The tree beneath it does not.
-    ended.nodes.clear()
+    ended.beneath.clear()
 
 
 def abandon_action(game: GameState) -> None:
@@ -1247,7 +1310,7 @@ def reach_moment(game: GameState, moment: Moment, *announcing: GameEvent) -> Non
     held = _take_held(game, moment)
     settled: list[GameEvent] = []
     _settle_state_based_actions(game, settled)
-    _advance(game, [_Events(settled, following=list(announcing)), _Effects(held, Provenance())])
+    _begin(game, held, settled, following=announcing)
 
 
 def _lapse(game: GameState, moment: Moment) -> bool:
@@ -1526,9 +1589,13 @@ class ResumeCascade:
     ----------
     frames : tuple of EffectsFrame or EventsFrame
         The paused cascade's frames, bottom first.
+    standing : Walk, optional
+        The walk as it stands beneath its action, for a walk begun under one. No part of what the
+        stash is compared by. Default none.
     """
 
     frames: tuple[EffectsFrame | EventsFrame, ...]
+    standing: Walk | None = field(default=None, compare=False, repr=False)
 
     def resume(self, game: GameState) -> None:
         # An interrupting effect whose answer produces no effects of its own, a payment, say, leaves
@@ -1545,8 +1612,11 @@ def _stop_action(frames: list[_Frame], provenance: Provenance) -> None:
             frame.pending.clear()
 
 
-def _stash(game: GameState, frames: list[_Frame]) -> None:
-    game.stack.append(ResumeCascade(tuple(_frozen(frame) for frame in frames)))
+def _stash(game: GameState, frames: list[_Frame], standing: Walk | None) -> None:
+    paused = ResumeCascade(tuple(_frozen(frame) for frame in frames), standing)
+    game.stack.append(paused)
+    if standing is not None:
+        standing.frames = paused.frames
 
 
 def _frozen(frame: _Frame) -> EffectsFrame | EventsFrame:
@@ -1619,15 +1689,18 @@ def resume_cascade(game: GameState, item: ResumeCascade, produced: list[Effect])
     if not isinstance(top, _Effects):
         raise RuntimeError("a paused cascade resumed with no effects frame on top")
     top.pending[:0] = produced
-    _advance(game, frames)
+    _advance(game, frames, item.standing)
 
 
 def _resumed_frames(game: GameState, item: ResumeCascade) -> list[_Frame]:
-    """``item``'s frames for the walk to resume. Raise ``RuntimeError`` if there is no events frame
-    at the bottom, which every stash has."""
+    """``item``'s frames for the walk to resume, which the walk as it stands beneath its action
+    holds from here on. Raise ``RuntimeError`` if there is no events frame at the bottom, which
+    every stash has."""
     frames = [_thawed(game, frame) for frame in item.frames]
     if not isinstance(frames[0], _Events):
         raise RuntimeError("a paused cascade resumed with no events frame at the bottom")
+    if item.standing is not None:
+        item.standing.frames = frames
     return frames
 
 
@@ -1713,7 +1786,8 @@ def resume_in_place(game: GameState, choices: tuple[str, ...]) -> None:
     Raise ``RuntimeError`` if the stash does not hold such a question at the head of its top frame,
     where its pause leaves it.
     """
-    frames = _resumed_frames(game, _popped_stash(game))
+    item = _popped_stash(game)
+    frames = _resumed_frames(game, item)
     top = frames[-1]
     held = top.pending.pop(0) if isinstance(top, _Effects) and top.pending else None
     asked = held.first if isinstance(held, To) else held
@@ -1721,7 +1795,7 @@ def resume_in_place(game: GameState, choices: tuple[str, ...]) -> None:
         raise RuntimeError("an answer came back with no question paused to take it")
     answer = asked.answered(choices)
     top.pending.insert(0, To(answer, held.contingent) if isinstance(held, To) else answer)
-    _advance(game, frames)
+    _advance(game, frames, item.standing)
 
 
 def resume_trigger_order(game: GameState, chosen: str) -> None:
@@ -1731,7 +1805,8 @@ def resume_trigger_order(game: GameState, chosen: str) -> None:
     Raise ``RuntimeError`` if the stash is not the top of the stack, holds no events frame on top,
     which that pause always leaves, or holds no trigger keyed ``chosen``.
     """
-    frames = _resumed_frames(game, _popped_stash(game))
+    item = _popped_stash(game)
+    frames = _resumed_frames(game, item)
     top = frames[-1]
     if not isinstance(top, _Events):
         raise RuntimeError("a trigger order resumed with no events frame on top")
@@ -1741,7 +1816,7 @@ def resume_trigger_order(game: GameState, chosen: str) -> None:
     top.firing.remove(entry)
     top.firing.insert(0, entry)
     top.chosen = chosen
-    _advance(game, frames)
+    _advance(game, frames, item.standing)
 
 
 def fire(game: GameState, event: GameEvent) -> None:

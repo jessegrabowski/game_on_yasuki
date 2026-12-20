@@ -47,7 +47,7 @@ from yasuki_core.engine.rules.vocabulary.game_events import (
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility
 from yasuki_core.engine.rules.vocabulary.segments import Boundary
 from yasuki_core.engine.rules.vocabulary.locations import CardLocation
-from yasuki_core.engine.rules.vocabulary.work import Provenance
+from yasuki_core.engine.rules.vocabulary.work import ActionNode, EffectsNode, Provenance
 from yasuki_core.engine.rules.projection import project
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.effects import (
@@ -2418,10 +2418,181 @@ def test_a_trigger_reads_the_action_its_event_happened_under(reacting):
     resolve_effects(game, [Bow("bowing")])
 
     under, (outermost, innermost, *_) = seen[-1]
-    (earlier,) = under.children
+    earlier, walking = under.children
     assert (under.action, under.seat) == (taken, PlayerId.P1)
     assert [type(node.effect) for node in earlier.children] == [GainHonor]
-    assert (outermost.action, innermost) == (held, under)
+    assert [type(node.effect) for node in walking.children] == [Bow]
+    assert (outermost.action, innermost.action, innermost.children) == (held, taken, (earlier,))
+    assert [event.amount for event in under.did(HonorChanged)] == [1]
+    assert under.did(Bowed) == (Bowed("bowing"),)
+
+
+def test_an_action_did_what_resolved_earlier_in_the_walk_now_resolving(reacting):
+    seen: list = []
+
+    def _read_the_honor_gained(ctx):
+        seen.append([event.amount for event in ctx.action.did(HonorChanged)])
+        return []
+
+    game = _watched_game(reacting, Bowed, _read_the_honor_gained)
+    put_in_play(game, personality("bowing"))
+    begin_action(game, ActivateAbility("watcher"), PlayerId.P1)
+
+    resolve_effects(game, [GainHonor(PlayerId.P1, 1), Bow("bowing")])
+
+    assert seen == [[1]]
+
+
+def test_an_action_did_what_a_trait_did_in_answer_where_it_happened(reacting):
+    game = _watched_game(reacting, Bowed, _gain_one_honor)
+    put_in_play(game, personality("bowing"))
+    begin_action(game, ActivateAbility("watcher"), PlayerId.P1)
+
+    resolve_effects(game, [Bow("bowing"), GainHonor(PlayerId.P1, 3)])
+
+    assert [event.amount for event in _action_resolving(game, 0).did(HonorChanged)] == [1, 3]
+
+
+def _action_resolving(game, at):
+    return TriggerContext(game, game.table.cards_by_id["watcher"], Bowed("watcher")).path[at]
+
+
+def _leave_the_question_open(game):
+    # Stands in for a round opened over the paused walk, in which the next action is taken.
+    game.pending = None
+
+
+def test_a_paused_walk_stands_ahead_of_an_action_taken_over_it():
+    game = two_seat_game()
+    put_in_play(game, holding("watcher"))
+    asked = Choose(PlayerId.P1, (), 0, 0, "test_sandwich", "watcher")
+    begin_action(game, ActivateAbility("held"), PlayerId.P2)
+    resolve_effects(game, [GainHonor(PlayerId.P2, 1), asked, GainHonor(PlayerId.P2, 4)])
+    _leave_the_question_open(game)
+    begin_action(game, ActivateAbility("watcher"), PlayerId.P1)
+
+    resolve_effects(game, [GainHonor(PlayerId.P1, 2)])
+
+    assert (
+        [event.amount for event in _action_resolving(game, 0).did(HonorChanged)],
+        [event.amount for event in _action_resolving(game, 1).did(HonorChanged)],
+    ) == ([1], [2])
+
+    end_action(game)
+
+    held = _action_resolving(game, 0)
+    assert [type(child) for child in held.children] == [EffectsNode, ActionNode]
+    assert [event.amount for event in held.did(HonorChanged)] == [1]
+
+    resume_paused_cascade(game, [])
+
+    held = _action_resolving(game, 0)
+    assert [type(child) for child in held.children] == [EffectsNode, ActionNode]
+    assert [event.amount for event in held.did(HonorChanged)] == [1, 4]
+
+
+def test_a_path_shows_a_walk_paused_beneath_an_outer_action_within_that_action(reacting):
+    seen: list = []
+
+    def _read_the_honor_the_outer_action_gained(ctx):
+        seen.append([event.amount for event in ctx.path[0].did(HonorChanged)])
+        return []
+
+    game = _watched_game(reacting, Bowed, _read_the_honor_the_outer_action_gained)
+    put_in_play(game, personality("bowing"))
+    asked = Choose(PlayerId.P1, (), 0, 0, "test_sandwich", "watcher")
+    begin_action(game, ActivateAbility("held"), PlayerId.P2)
+    resolve_effects(game, [GainHonor(PlayerId.P2, 1), asked])
+    _leave_the_question_open(game)
+    begin_action(game, ActivateAbility("watcher"), PlayerId.P1)
+
+    resolve_effects(game, [Bow("bowing")])
+
+    assert seen == [[1]]
+
+
+def test_a_walk_dropped_unfinished_stays_on_its_action_as_far_as_it_got():
+    game = two_seat_game()
+    put_in_play(game, holding("watcher"))
+    asked = Choose(PlayerId.P1, (), 0, 0, "test_sandwich", "watcher")
+    begin_action(game, ActivateAbility("held"), PlayerId.P2)
+    begin_action(game, ActivateAbility("watcher"), PlayerId.P1)
+    resolve_effects(game, [GainHonor(PlayerId.P1, 1), asked, GainHonor(PlayerId.P1, 4)])
+    _leave_the_question_open(game)
+    game.stack.pop()
+
+    end_action(game)
+
+    (ended,) = _action_resolving(game, 0).children
+    assert [event.amount for event in ended.did(HonorChanged)] == [1]
+
+
+def test_an_action_did_what_a_group_and_an_announcement_ahead_of_an_effect_raised(reacting):
+    game = _watched_game(reacting, Destroying, _gain_one_honor)
+    for card_id in ("first", "second", "doomed"):
+        put_in_play(game, personality(card_id))
+    begin_action(game, ActivateAbility("watcher"), PlayerId.P1)
+    together = Simultaneously((Bow("first"), Bow("second")))
+
+    resolve_effects(game, [together, Destroy("doomed", PlayerId.P2), GainHonor(PlayerId.P1, 3)])
+
+    under = _action_resolving(game, 0)
+    assert under.did(Bowed) == (Bowed("first"), Bowed("second"))
+    assert [event.amount for event in under.did(HonorChanged)] == [1, 3]
+
+
+def test_an_action_did_what_the_rules_demanded_next():
+    game = two_seat_game()
+    put_in_play(game, holding("watcher"))
+    doomed = put_in_play(game, personality("doomed", chi=1))
+    begin_action(game, ActivateAbility("watcher"), PlayerId.P1)
+
+    resolve_effects(game, [AdjustCounter(doomed.id, counter_from_key("blood"), 1)])
+
+    assert [event.card_id for event in _action_resolving(game, 0).did(Destroyed)] == ["doomed"]
+
+
+def test_a_walk_begun_outside_any_action_stands_beneath_none():
+    game = two_seat_game()
+    put_in_play(game, holding("watcher"))
+    asked = Choose(PlayerId.P1, (), 0, 0, "test_sandwich", "watcher")
+    resolve_effects(game, [GainHonor(PlayerId.P1, 1), asked])
+    _leave_the_question_open(game)
+    begin_action(game, ActivateAbility("watcher"), PlayerId.P1)
+
+    resume_paused_cascade(game, [])
+
+    assert _action_resolving(game, 0).children == ()
+
+
+def test_an_action_did_what_resolved_before_an_announcement_ahead_of_an_effect(reacting):
+    seen: list = []
+
+    def _read_what_the_action_did(ctx):
+        did = ctx.action.did
+        seen.append(([event.amount for event in did(HonorChanged)], len(did(Destroying))))
+        return []
+
+    game = _watched_game(reacting, Destroying, _read_what_the_action_did)
+    put_in_play(game, personality("doomed"))
+    begin_action(game, ActivateAbility("watcher"), PlayerId.P1)
+
+    resolve_effects(game, [GainHonor(PlayerId.P1, 1), Destroy("doomed", PlayerId.P2)])
+
+    assert seen == [([1], 1)]
+
+
+def test_an_action_did_what_it_announced_before_its_triggers_were_put_in_order(reacting):
+    game = _watched_game(reacting, Bowed, _gain_one_honor)
+    put_in_play(game, holding("second", printed_id="tree_probe"))
+    put_in_play(game, personality("bowing"))
+    begin_action(game, ActivateAbility("watcher"), PlayerId.P1)
+
+    resolve_effects(game, [GainHonor(PlayerId.P1, 3), Bow("bowing")])
+
+    assert isinstance(game.pending, ChooseNextTrigger)
+    assert [event.amount for event in _action_resolving(game, 0).did(HonorChanged)] == [3]
+    assert _action_resolving(game, 0).did(Bowed) == (Bowed("bowing"),)
 
 
 def test_a_trigger_asked_outside_any_action_reads_none(reacting):
@@ -2450,7 +2621,7 @@ def test_an_action_that_ends_hangs_from_the_action_it_was_taken_under():
     end_action(game)
 
     (resolving,) = game.resolving
-    (ended,) = resolving.nodes
+    (ended,) = resolving.beneath
     assert (ended.action, ended.seat) == (answer, PlayerId.P2)
     assert [node.effect for walk in ended.children for node in walk.children] == [Bow("bowing")]
 
@@ -2469,8 +2640,8 @@ def test_an_action_that_ends_under_no_other_is_kept_by_nothing():
     game = two_seat_game()
     taken = begin_action(game, ActivateAbility("taken"), PlayerId.P1)
     resolve_effects(game, [GainHonor(PlayerId.P1, 1)])
-    assert taken.nodes
+    assert taken.beneath
 
     end_action(game)
 
-    assert (game.resolving, taken.nodes) == ([], [])
+    assert (game.resolving, taken.beneath) == ([], [])
