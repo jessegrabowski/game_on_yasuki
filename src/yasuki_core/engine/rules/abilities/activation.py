@@ -276,36 +276,25 @@ def _advance(
     if ability is not None and len(picked) < len(ability.phrases):
         game.stack.append(SelectAbilityTarget(card_id, None, ability_key, picked))
         return
-    if ability is not None and len(picked) == 1 and len(picked[0]) == 1:
-        # One card targeted by one phrase, however that phrase was declared: held at the Interrupt
-        # step as the action's targeting, so an Interrupt may read it and substitute for it (CR,
-        # Substitution and Targets).
-        held = ResolveAbility(card_id, picked, ability_key)
-        targeting = Targeting(card_id, ability_key, picked)
-        _resolve(game, source, ability, [held.built(game)], targeting)
-        return
-    _hit_every_target(game, card_id, picked, ability_key)
+    _resolve_against(game, card_id, picked, ability_key)
 
 
-def _hit_every_target(
+def _resolve_against(
     game: GameState,
     card_id: str,
     picked: PickedTargets,
     ability_key: str | None,
 ) -> None:
-    """Record every phrase's targets as the action's and resolve the ability's effects against all
-    of them."""
+    """Resolve the ability against what every phrase took, behind the :class:`~.ResolveAbility`
+    that names it all: held at the Interrupt step as the action's targeting, so an Interrupt may
+    read it and substitute for it (CR, Substitution and Targets)."""
     source = game.table.cards_by_id[card_id]
     ability = ability_for(game, source, ability_key)
-    _record_targets(game, tuple(card_id for group in picked for card_id in group))
-    effects = []
-    if ability is not None:
-        effects = ability.effects_against(game, source, ability.targets_named(game, picked))
-    # An ability that hits every card it names takes no target, so it has no targeting to check.
-    targeting = None
-    if ability is not None and not ability.hits_every_target:
-        targeting = Targeting(card_id, ability_key, picked)
-    _resolve(game, source, ability, effects, targeting)
+    if ability is None:
+        _resolve(game, source, ability, [])
+        return
+    held = ResolveAbility(card_id, picked, ability_key).built(game)
+    _resolve(game, source, ability, [held], Targeting(card_id, ability_key, picked))
 
 
 def _resolve(

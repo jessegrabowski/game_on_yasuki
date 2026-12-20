@@ -10,6 +10,7 @@ from yasuki_core.engine.rules import interrupts, legality
 from yasuki_core.engine.rules.abilities.activation import (
     ApplyAbilityEffects,
     ResolveAbility,
+    apply_ability_target,
     defer_ability,
 )
 from yasuki_core.engine.rules.abilities.model import (
@@ -69,6 +70,7 @@ from yasuki_core.engine.rules.vocabulary.actions import (
     PlayStrategy,
 )
 from yasuki_core.engine.rules.vocabulary.decisions import (
+    ChooseAbilityTarget,
     ChooseBattlefield,
     ChooseCards,
     ChooseInterruptEffect,
@@ -1174,6 +1176,18 @@ def test_a_targeting_of_two_cards_offers_no_substitute_and_resolves_against_both
     assert game.pending is None
     assert _on_the_table(game) & {"P1-victim", "P1-stand-in"} == set()
     assert game.action_record.targets == ("P1-victim", "P1-stand-in")
+
+
+def test_an_ability_targeting_two_cards_holds_one_targeting_naming_both_at_the_step():
+    game = _substitution_game()
+    _strategy(game.table, "P1-bow", "bow_interrupt_probe", P1)
+    request = ChooseAbilityTarget(P2, ("P1-victim", "P1-stand-in"), "P2-src")
+
+    apply_ability_target(game, request, DecisionResponse(("P1-victim", "P1-stand-in")))
+
+    assert interrupts.foreseen_now(game)[0].describe() == "P2-src targets P1-victim, P1-stand-in"
+    assert interrupts.held_action_targets(game) == ("P1-victim", "P1-stand-in")
+    assert game.action_record.targets == ()
 
 
 def test_a_targeting_waiting_at_the_step_counts_among_the_held_actions_targets():
