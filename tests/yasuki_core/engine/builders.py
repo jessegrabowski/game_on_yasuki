@@ -431,7 +431,10 @@ def datasheet_favor_ability(key: str, seat: PlayerId = PlayerId.P1) -> ActivateA
 
 
 def record_as_done(game: GameState, *events: GameEvent) -> None:
-    """Stand ``events`` on the tree of the action last taken, as everything it did."""
+    """Stand ``events`` on the tree of the action last taken, as everything it did, naming an
+    action on the record where none has been taken."""
+    if game.action_record.action is None:
+        game.action_record.action = ActivateAbility("taken")
     game.action_record.beneath[:] = [Walk(None, (OccurrenceNode(events),))]
 
 

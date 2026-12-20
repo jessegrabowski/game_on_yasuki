@@ -2652,13 +2652,29 @@ def test_ending_an_action_leaves_a_battle_resolution_resolving():
     assert [type(record) for record in game.resolving] == [BattleResolutionRecord]
 
 
-def test_ending_a_battle_resolution_while_an_action_is_the_last_thing_resolving_raises():
+def test_ending_a_battle_resolution_under_an_action_raises_and_leaves_the_action_resolving():
     game = two_seat_game()
     begin_battle_resolution(game, 0)
-    begin_action(game, ActivateAbility("taken"), PlayerId.P1)
+    taken = begin_action(game, ActivateAbility("taken"), PlayerId.P1)
 
     with pytest.raises(RuntimeError, match="no battle resolution"):
         end_battle_resolution(game)
+
+    assert game.resolving[-1] is taken
+
+
+def test_ending_a_battle_resolution_while_nothing_is_resolving_raises():
+    with pytest.raises(RuntimeError, match="no battle resolution"):
+        end_battle_resolution(two_seat_game())
+
+
+def test_no_action_taken_did_nothing():
+    game = two_seat_game()
+    put_in_play(game, personality("mine"))
+
+    resolve_effects(game, [Destroy("mine", Rulebook.BATTLE_RESOLUTION)])
+
+    assert action_did(game, Destroyed) == ()
 
 
 def test_what_resolves_under_no_action_is_not_what_the_last_action_did():

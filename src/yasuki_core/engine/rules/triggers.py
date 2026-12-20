@@ -105,7 +105,7 @@ class TriggerContext:
         that follows it on the path, so the walk stands once, as its frames, and not again within
         its action. Effects handed to the work stack to resolve apart begin a walk of their own,
         so they show the action and not the walk that handed them over. Empty for a trigger asked
-        outside a walk and outside an action."""
+        outside a walk, an action and a battle resolution."""
         resolving = (_standing_node(record, walking=self._frames) for record in self.game.resolving)
         return (*resolving, *(_node(frame) for frame in self._frames))
 
@@ -1068,9 +1068,10 @@ def begin_battle_resolution(game: GameState, battlefield: int) -> None:
 def end_battle_resolution(game: GameState) -> BattleResolutionNode:
     """End the battle resolution now resolving and return its node, with everything that resolved
     beneath it."""
-    record = game.resolving.pop()
+    record = game.resolving[-1] if game.resolving else None
     if not isinstance(record, BattleResolutionRecord):
         raise RuntimeError("no battle resolution is the last thing resolving")
+    game.resolving.pop()
     return BattleResolutionNode(record.battlefield, _standing_beneath(record, walking=None))
 
 
@@ -1941,17 +1942,23 @@ def resolve_action_effects(
 
 
 def action_did[E: GameEvent](game: GameState, kind: type[E]) -> tuple[E, ...]:
-    """Every event of ``kind`` the action now resolving has produced, in the order it happened.
+    """Every event of ``kind`` the action last taken outside a step has announced, walk by walk
+    in the order the walks began. Empty where no action has been taken.
 
     What a Response reads to know what it is answering: "discarded a Fate card" and "Recruits this
     Holding" are facts about the action rather than about the board it leaves behind.
     """
+    if game.action_record.action is None:
+        return ()
     return _action_node(game.action_record, walking=None).did(kind)
 
 
 def action_performed[E: Effect](game: GameState, kind: type[E]) -> tuple[E, ...]:
-    """Every effect of ``kind`` the action now resolving has performed, in the order they
-    committed. What an Interrupt or a Response performs is left out, as its own doing."""
+    """Every effect of ``kind`` the action last taken outside a step has performed, in the order
+    they committed. What an Interrupt or a Response performs is left out, as its own doing. Empty
+    where no action has been taken."""
+    if game.action_record.action is None:
+        return ()
     return _action_node(game.action_record, walking=None).performed(kind)
 
 

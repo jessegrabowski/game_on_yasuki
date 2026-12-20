@@ -80,7 +80,7 @@ beginning or the end.
 `action_record` is the {class}`~.ActionRecord` of the action now resolving, which is the one an
 Interrupt or a Response answers. Everything known of one action is on it, so a card reads
 `game.action_record.amount_declared` and never a field of the state itself. `resolving` lists the
-records of the actions still resolving, outermost first, and
+records of the actions and the battle resolution still resolving, outermost first, and
 [The stack and the tree](../stack-and-tree.md) covers what hangs from them.
 
 Whether the action paid a Favor cost is read from its resolution tree, where
