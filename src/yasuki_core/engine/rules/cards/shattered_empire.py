@@ -52,6 +52,7 @@ from yasuki_core.engine.rules.effects import (
     GrantPriority,
     GrantStatChangeNegation,
     NegateAction,
+    PayFavorCost,
     PayGold,
     PlaceOnDeck,
     PutIntoPlay,
@@ -262,6 +263,7 @@ from yasuki_core.engine.rules.legality import permitted_timings_in
 from yasuki_core.engine.rules.triggers import (
     TriggerContext,
     action_did,
+    action_performed,
     action_recruited,
     choice_resolver,
     given_by_effect,
@@ -5440,7 +5442,7 @@ register_ability(
 
 def _the_palatial_estate_of_the_crane_targets(game: GameState, source: L5RCard) -> list[str]:
     """Itself, once the action just resolved was its controller's and paid the Favor."""
-    paid = game.action_record.is_favor and game.action_record.seat is source.owner
+    paid = action_performed(game, PayFavorCost) and game.action_record.seat is source.owner
     return [source.id] if paid else []
 
 

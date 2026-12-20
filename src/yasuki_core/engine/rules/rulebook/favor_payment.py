@@ -13,7 +13,7 @@ from yasuki_core.engine.rules.effects import (
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
 from yasuki_core.engine.registrar import HandlerRegistry
 from yasuki_core.engine.rules.state import GameState
-from yasuki_core.engine.rules.triggers import choice_resolver
+from yasuki_core.engine.rules.triggers import action_performed, choice_resolver
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.game_pieces.cards import L5RCard
 
@@ -90,7 +90,7 @@ def is_favor_action(game: GameState) -> bool:
     takes it counts. An ability designated Favor settles it either way (ShE datasheet, The Favor
     Icon). The designator belongs to the ability, so it is read only off an action taken from one.
     """
-    if game.action_record.is_favor:
+    if action_performed(game, PayFavorCost):
         return True
     # The keyword designates an ability, so it is read only off the actions taken from the card's
     # own. A card carrying it is not turned into a Favor action by being recruited, equipped, or

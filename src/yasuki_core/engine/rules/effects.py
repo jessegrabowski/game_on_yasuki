@@ -92,7 +92,6 @@ from yasuki_core.engine.rules.turn.structure import (
     END_OF_ACTION_PHASE,
     END_OF_TURN,
     Moment,
-    STEP_ROUNDS,
     flow_resolves,
 )
 from yasuki_core.engine.table import (
@@ -1481,20 +1480,19 @@ class SpendSeatOncePerGame(Effect):
 
 @dataclass(frozen=True, slots=True)
 class PayFavorCost(Effect):
-    """Record that the action now resolving is paying a Favor cost.
+    """The action now resolving pays a Favor cost. It changes nothing: it stands on the action's
+    resolution tree, where :func:`~.is_favor_action` finds it.
 
     Carried by the cost itself rather than set when the action is announced, so an action offering
     the Favor as one of two ways to pay counts as a Favor action only on the branch that takes it
-    (ShE datasheet, The Favor Icon). An Interrupt or a Response paying one records nothing, because
-    the action record describes the action they answer, and a Favor payment is its payer's own.
+    (ShE datasheet, The Favor Icon). One an Interrupt or a Response pays stands beneath that
+    action's own node, since a Favor payment is its payer's own.
     """
 
     def describe(self) -> str:
         return "the action pays a Favor cost"
 
     def perform(self, game: GameState) -> list[GameEvent]:
-        if game.round.kind not in STEP_ROUNDS:
-            game.action_record.is_favor = True
         return []
 
 

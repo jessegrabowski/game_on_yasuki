@@ -51,8 +51,9 @@ from yasuki_core.engine.rules.effects import (
 from yasuki_core.engine.rules.vocabulary.decisions import Confirm
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Stat
 from yasuki_core.engine.rules.vocabulary.locations import CardLocation
-from yasuki_core.engine.rules.triggers import apply_effect, resolve_effects
+from yasuki_core.engine.rules.triggers import action_did, apply_effect, resolve_effects
 from yasuki_core.engine.rules.vocabulary.game_events import (
+    ActionResolved,
     BattleEnded,
     BattleResolved,
     BattleSegmentStarted,
@@ -1741,7 +1742,7 @@ def test_a_created_battle_suspends_the_action_phase_round_and_hands_it_back():
 
         attack = session.game.attack
         assert attack is not None and attack.current == 0
-        assert session.game.action_record.resolved
+        assert action_did(session.game, ActionResolved)
         assert session.game.resolving == []
         assert session.game.round.kind is RoundKind.BATTLE_SEGMENT
         assert session.game.round_stack == [phase_round]

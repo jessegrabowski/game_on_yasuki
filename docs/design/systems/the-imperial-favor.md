@@ -74,8 +74,9 @@ A card that can pay for somebody registers `@favor_payer`, keyed by printed id. 
 could pay is offered together, the way the Pay Costs step offers every Gold producer. With one payer
 there is nothing to ask, and with none the cost is unpayable and the ability is never offered.
 
-{attr}`ActionRecord.is_favor <yasuki_core.engine.rules.vocabulary.work.ActionRecord.is_favor>` marks
-the action in progress as a Favor action, which is what {class}`~.PayFavorCost` sets.
+{class}`~.PayFavorCost` changes nothing on the board. It stands on the action's resolution tree,
+and {func}`~yasuki_core.engine.rules.rulebook.favor_payment.is_favor_action` reads the action in
+progress as a Favor action where it finds one there.
 
 ## Lobby is beside the Favor, not inside it
 

@@ -196,6 +196,16 @@ class ActionNode:
         Interrupt played to an action is its own player's doing and not the action's."""
         return tuple(event for event in _resolved_beneath(self) if isinstance(event, kind))
 
+    def performed[E: Effect](self, kind: type[E]) -> tuple[E, ...]:
+        """Every effect of ``kind`` that has committed beneath the action so far, in the order
+        they committed. What an action taken while this one was resolving performed is left
+        out."""
+        return tuple(
+            entry.effect
+            for entry in _resolved_beneath(self)
+            if isinstance(entry, EffectNode) and isinstance(entry.effect, kind)
+        )
+
 
 type _Node = EffectNode | OccurrenceNode | EffectsNode | ActionNode
 
@@ -268,15 +278,11 @@ class ActionRecord:
         The options the action's player declared for it (CR, Action Sequence step B). Set by
         :class:`~.DeclareOptions`, so an option question asked by anything else leaves it alone.
         Default none.
-    is_favor : bool, optional
-        Whether discarding the Imperial Favor was part of the action's cost. Default False.
     events : list of GameEvent, optional
         What has been announced since the action was taken, in the order it happened, battle
         resolution's events included. What an Interrupt or a Response does inside its own round
         is left out. Battle resolution reads its own destructions from it. What the action did
         is read from its :class:`~.ActionNode`. Default none.
-    resolved : bool, optional
-        Whether the action's :class:`~.ActionResolved` has been announced. Default False.
     interrupts_taken : set of (str, PlayerId), optional
         The once-per-action rulebook Interrupts taken against the action, as the Interrupt's key
         and the seat that took it. Default none.
@@ -302,9 +308,7 @@ class ActionRecord:
     targets: tuple[str, ...] = ()
     amount_declared: int | None = None
     options_declared: tuple[str, ...] = ()
-    is_favor: bool = False
     events: list["GameEvent"] = field(default_factory=list)
-    resolved: bool = False
     interrupts_taken: set[tuple[str, PlayerId]] = field(default_factory=set)
     interrupts_offered: bool = False
     modifications: list[Modification] = field(default_factory=list)

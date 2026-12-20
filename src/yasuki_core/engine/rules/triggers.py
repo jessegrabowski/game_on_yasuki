@@ -1919,6 +1919,12 @@ def action_did[E: GameEvent](game: GameState, kind: type[E]) -> tuple[E, ...]:
     return _action_node(game.action_record, walking=None).did(kind)
 
 
+def action_performed[E: Effect](game: GameState, kind: type[E]) -> tuple[E, ...]:
+    """Every effect of ``kind`` the action now resolving has performed, in the order they
+    committed. What an Interrupt or a Response performs is left out, as its own doing."""
+    return _action_node(game.action_record, walking=None).performed(kind)
+
+
 def action_recruited(game: GameState, card_id: str) -> bool:
     """Whether the action now resolving Recruited ``card_id``, as "after the action Recruits X"
     reads, rather than putting it into play some other way."""

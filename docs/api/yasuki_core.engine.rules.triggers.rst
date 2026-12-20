@@ -24,6 +24,7 @@ yasuki_core.engine.rules.triggers
     abandon_action
     action_destroyed_personality
     action_did
+    action_performed
     action_recruited
     apply_effect
     as_modified
