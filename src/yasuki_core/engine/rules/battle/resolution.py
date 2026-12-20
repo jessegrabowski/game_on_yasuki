@@ -227,6 +227,35 @@ class OpenCreatedAttack:
         fight_battle(game, 0)
 
 
+@dataclass(frozen=True, slots=True)
+class OpenDeclaredAttack:
+    """Open the attack a seat declared, once the declaration has been announced as resolved.
+
+    The declaration is the whole action. Its resolution is announced while it is still the action
+    resolving, and it ends before the first segment opens, so no battle is part of it.
+
+    Attributes
+    ----------
+    announced : bool, optional
+        Whether the declaration's resolution has been announced. Default False.
+    """
+
+    announced: bool = False
+
+    def resume(self, game: GameState) -> None:
+        # The announcement is the turn machine's, which imports this module.
+        from yasuki_core.engine.rules.turn.sequence import announce_action_resolution
+
+        if not self.announced:
+            # Queued first, so a trait that pauses on the announcement stashes its cascade above
+            # the attack and is answered before it opens.
+            game.stack.append(replace(self, announced=True))
+            announce_action_resolution(game)
+            return
+        triggers.end_action(game)
+        open_next_segment(game)
+
+
 def assignable_units(game: GameState, seat: PlayerId) -> list[L5RCard]:
     """The Personalities ``seat`` may assign from home to a battlefield, in play order.
 

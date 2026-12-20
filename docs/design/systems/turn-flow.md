@@ -71,8 +71,9 @@ Each action has an {class}`~.ActionRecord` from the moment it is dispatched.
 {func}`~yasuki_core.engine.rules.triggers.begin_action` puts it on `game.resolving`, and an
 Interrupt or a Response taken in a step gets one above the action it answers. An action ends,
 and its record leaves the list, in one of four places: {func}`~.yield_after_action` ends it once
-its resolution is announced and before the Response Step opens, a declared attack ends as its
-battle opens, an action that creates an attack ends before that attack opens, and an action
+its resolution is announced and before the Response Step opens, a declared attack ends once its
+resolution is announced and before its first segment opens, an action that creates an attack ends
+before that attack opens, and an action
 backed out of at its payment is dropped. `game.action_record` is the record of the action last
 taken outside a step, which stays for the Response Step to read after the action has ended.
 

@@ -19,6 +19,7 @@ from yasuki_core.game_pieces.prints import (
 from yasuki_core.engine.rules.vocabulary.actions import (
     ActionTiming,
     ActivateAbility,
+    DeclareAttack,
     Pass,
 )
 from yasuki_core.engine.rules.state import GameState
@@ -95,6 +96,7 @@ from tests.yasuki_core.engine.builders import (
     end_turn,
     fate_card,
     holding,
+    personality,
     province_card,
     put_in_play,
     record_as_done,
@@ -1121,6 +1123,24 @@ def test_an_action_announces_its_resolution_once():
     assert _resolutions(session.game) == [
         ActionResolved(PlayerId.P1, "probe", favor=False, printed=True)
     ]
+
+
+def test_a_declared_attack_announces_its_resolution_as_it_is_declared_and_only_once():
+    state = TableState.empty_two_seat()
+    province_card(state, "p1-prov", seat=PlayerId.P1, index=0)
+    province_card(state, "p2-prov", seat=PlayerId.P2, index=0)
+    put_in_play(state, personality("raider"))
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
+    end_phase(session)
+    declared = [ActionResolved(PlayerId.P1, None, favor=False, printed=False)]
+
+    session.act(PlayerId.P1, DeclareAttack())
+    assert _resolutions(session.game) == declared
+    assert list(triggers.action_did(session.game, ActionResolved)) == declared
+    session.submit(PlayerId.P1, DecisionResponse(("raider@0",)))
+    session.submit(PlayerId.P2, DecisionResponse(()))
+
+    assert _resolutions(session.game) == declared
 
 
 def test_a_pass_announces_no_resolution():
