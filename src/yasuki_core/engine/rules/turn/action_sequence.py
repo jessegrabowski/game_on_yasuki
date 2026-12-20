@@ -125,9 +125,7 @@ def perform(game: GameState, action: Action) -> None:
             play_strategy(game, card_id, ability_key, disciplined=disciplined)
         case DeclareAttack():
             resolution.declare_attack(game)
-            # The attack is declared, and the battle it leads to is no part of the action.
-            triggers.end_action(game)
-            resolution.open_next_segment(game)
+            game.stack.append(resolution.OpenDeclaredAttack())
         case PlayInterrupt():
             play_interrupt(game, acted_in.priority, action)
         case _:

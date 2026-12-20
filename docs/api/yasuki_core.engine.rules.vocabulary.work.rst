@@ -9,6 +9,8 @@ yasuki_core.engine.rules.vocabulary.work
 
     ActionNode
     ActionRecord
+    BattleResolutionNode
+    BattleResolutionRecord
     EffectNode
     EffectsNode
     Modification

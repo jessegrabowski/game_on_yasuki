@@ -80,24 +80,25 @@ beginning or the end.
 `action_record` is the {class}`~.ActionRecord` of the action now resolving, which is the one an
 Interrupt or a Response answers. Everything known of one action is on it, so a card reads
 `game.action_record.amount_declared` and never a field of the state itself. `resolving` lists the
-records of the actions still resolving, outermost first, and
+records of the actions and the battle resolution still resolving, outermost first, and
 [The stack and the tree](../stack-and-tree.md) covers what hangs from them.
 
-Its `is_favor` says the action paid a Favor cost. It is settled during payment and not at
-announcement, since an action with an alternate cost is a Favor action only when the Favor is the
-half actually paid.
+Whether the action paid a Favor cost is read from its resolution tree, where
+{class}`~.PayFavorCost` stands once paid. It is settled during payment and not at announcement,
+since an action with an alternate cost is a Favor action only when the Favor is the half actually
+paid.
 
-Its `seat` is the seat that announced the action, and `targets` the cards its abilities were
-pointed at, in order. Both are what a Response reads when its card says "if the action was yours"
-or "if it targeted this Personality". `events` is what the action did, in order, for a Response
-that asks "if it discarded a Fate card". What an Interrupt or a Response does
-inside its own round is left out of it, since a Strategy played as an Interrupt to your opponent's
-action is your doing and not the action's. `turn_events` is the same record for the whole turn,
-steps included, and `ActionResolved` is on it once per action, so a card that counts what happened
-this turn folds over it rather than asking the state to keep a count for it:
-{func}`~.favor_actions_this_turn` is the one such fold. The action's keywords, such as Political, are not
-stored: {func}`~.action_keywords` reads them off the ability's registration or off the ruleset for
-a rulebook action.
+Its `seat` is the seat that announced the action, and `targets` the cards its abilities were pointed
+at, in order. Both are what a Response reads when its card says "if the action was yours" or "if it
+targeted this Personality". What the action did is read from its resolution tree with
+{func}`~yasuki_core.engine.rules.triggers.action_did`, for a Response that asks "if it discarded a
+Fate card". What an Interrupt or a Response does is left out of it, since a Strategy played as an
+Interrupt to your opponent's action is your doing and not the action's. `turn_events` is the same
+record for the whole turn, steps included, and `ActionResolved` is on it once per action, so a card
+that counts what happened this turn folds over it rather than asking the state to keep a count for
+it: {func}`~.favor_actions_this_turn` is the one such fold. The action's keywords, such as
+Political, are not stored: {func}`~.action_keywords` reads them off the ability's registration or
+off the ruleset for a rulebook action.
 
 ## Where a card plugs in
 

@@ -13,8 +13,7 @@ from yasuki_core.engine.rules.rulebook.favor_payment import (
 from yasuki_core.engine.rules.rulebook.favor_payment import is_favor_action
 from yasuki_core.engine.rules.abilities.costs import can_pay
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility
-from yasuki_core.engine.rules.turn.sequence import forget_action
-from yasuki_core.engine.rules.triggers import resolve_effects
+from yasuki_core.engine.rules.triggers import begin_action, end_action, resolve_effects
 from yasuki_core.engine.rules.effects import (
     AskOption,
     Bow,
@@ -131,10 +130,10 @@ def test_a_favor_cost_nobody_can_pay_is_unpayable(game):
 
 
 def _resolve(game: GameState, action, effects) -> None:
-    """Announce ``action`` and pay ``effects``, the way perform does before an ability resolves."""
-    game.action_record.action = action
-    game.action_record.is_favor = False
+    """Take ``action`` and pay ``effects``, the way perform does, and end it."""
+    game.action_record = begin_action(game, action, PlayerId.P1)
     resolve_effects(game, effects)
+    end_action(game)
 
 
 def test_an_action_that_pays_a_favor_cost_is_a_favor_action(game):
@@ -170,13 +169,11 @@ def test_a_favor_designated_ability_is_a_favor_action_whatever_it_paid(game):
 
 
 def test_the_next_action_is_not_a_favor_action_by_inheritance(game):
-    """The flag is about the action now resolving. Left standing, every later action in the turn
-    would read as a Favor action and every card that watches for one would misfire."""
     TakeFavor(PlayerId.P1).perform(game)
     _resolve(game, ActivateAbility("actor"), favor_cost(game, _source(game)))
     assert is_favor_action(game)
 
-    forget_action(game)
+    _resolve(game, ActivateAbility("actor"), [])
 
     assert not is_favor_action(game)
 

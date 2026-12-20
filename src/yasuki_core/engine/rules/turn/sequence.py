@@ -484,11 +484,10 @@ def announce_action_resolution(game: GameState) -> None:
     action record names the action it answers. A created battle announces here too, since the
     action that created it has resolved before the battle is fought (CR, Timing)."""
     record = game.action_record
-    if record.resolved or record.action is None or record.seat is None:
+    if record.action is None or record.seat is None or game.round.kind in STEP_ROUNDS:
         return
-    if game.round.kind in STEP_ROUNDS:
+    if triggers.action_did(game, ActionResolved):
         return
-    record.resolved = True
     # A resolved action is past unwinding, so what it showed cannot bar a Response's own cancel.
     record.hidden_card_shown = False
     game.ongoing = [

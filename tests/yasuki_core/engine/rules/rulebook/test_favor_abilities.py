@@ -22,6 +22,7 @@ from yasuki_core.engine.rules.rulebook.favor_abilities import is_favor_ability
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.turn import action_sequence
 from yasuki_core.engine.rules.turn.action_sequence import submit
+from yasuki_core.engine.rules.rulebook.favor_payment import is_favor_action
 from yasuki_core.engine.rules.triggers import resolve_action_effects
 from yasuki_core.engine.rules.turn.sequence import run_stack
 from yasuki_core.engine.rules.turn.structure import RoundKind
@@ -472,7 +473,7 @@ def test_the_imperial_favor_prevents_another_players_honor_loss(game):
 
     assert game.table.seats[P2].honor == honor
     assert game.favor_holder is None
-    assert not game.action_record.is_favor, "the Interrupt's Favor payment is not the attack's"
+    assert not is_favor_action(game), "the Interrupt's Favor payment is not the attack's"
 
 
 @pre_gold_arc

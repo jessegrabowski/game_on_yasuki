@@ -23,7 +23,7 @@ def test_destroying_a_dishonorable_personality_costs_his_printed_personal_honor(
     resolve_effects(game, [Destroy(hero.id, PlayerId.P2)])
 
     assert game.table.seats[P1].honor == -2
-    assert HonorChanged(P1, -2) in game.action_record.events
+    assert HonorChanged(P1, -2) in game.turn_events
 
 
 def test_an_honorable_personality_dies_for_free():
@@ -59,7 +59,7 @@ def test_a_printed_personal_honor_of_zero_raises_no_change():
     resolve_effects(game, [Destroy(hero.id, PlayerId.P2)])
 
     assert game.table.seats[P1].honor == 0
-    assert not any(isinstance(event, HonorChanged) for event in game.action_record.events)
+    assert not any(isinstance(event, HonorChanged) for event in game.turn_events)
 
 
 def test_the_loss_is_the_rulebooks_and_opens_no_honor_interrupt():

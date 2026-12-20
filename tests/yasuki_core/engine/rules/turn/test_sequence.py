@@ -19,6 +19,7 @@ from yasuki_core.game_pieces.prints import (
 from yasuki_core.engine.rules.vocabulary.actions import (
     ActionTiming,
     ActivateAbility,
+    DeclareAttack,
     Pass,
 )
 from yasuki_core.engine.rules.state import GameState
@@ -95,8 +96,10 @@ from tests.yasuki_core.engine.builders import (
     end_turn,
     fate_card,
     holding,
+    personality,
     province_card,
     put_in_play,
+    record_as_done,
     register,
     sensei,
     stronghold,
@@ -463,7 +466,7 @@ def test_a_pause_on_the_turn_starting_leaves_a_clean_record_for_the_first_action
     assert game.pending is not None
     _answer(game)
 
-    assert game.action_record.events == [] and game.action_record.taken == ""
+    assert game.action_record.beneath == [] and game.action_record.taken == ""
     assert not game.stack and game.round.priority is game.active
 
 
@@ -572,17 +575,20 @@ def _responder_game(*holders: PlayerId) -> GameState:
             ),
         )
     game = GameState.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
-    game.action_record.events[:] = [
-        CardDiscarded(f"some-fate-{seat.name}", Side.FATE, seat, CardLocation.HAND)
-        for seat in holders
-    ]
+    record_as_done(
+        game,
+        *(
+            CardDiscarded(f"some-fate-{seat.name}", Side.FATE, seat, CardLocation.HAND)
+            for seat in holders
+        ),
+    )
     return game
 
 
 def test_a_response_step_opens_only_when_a_seat_holds_a_response():
     """A Step nobody could act in is a pass nobody needs to be asked for."""
     game = _responder_game()
-    game.action_record.events.clear()  # the discard the Caravansary answers never happened
+    record_as_done(game)  # the discard the Caravansary answers never happened
 
     assert sequence.open_response_window(game) is False
     assert game.round_stack == []
@@ -833,19 +839,18 @@ def test_a_turn_boundary_forgets_the_action_a_response_would_answer():
 
     sequence.begin_game(game)
 
-    assert game.action_record.events == []
     assert game.action_record.action is None
     assert game.resolving == []
     assert sequence.open_response_window(game) is False
 
 
-def test_opening_a_turn_records_none_of_its_own_events_as_an_action():
+def test_opening_a_turn_stands_nothing_beneath_an_action():
     """Straightening and revealing are steps of the turn, not something a seat may respond to."""
     game = _responder_game()
 
     sequence.begin_game(game)
 
-    assert game.action_record.events == []
+    assert game.action_record.beneath == []
 
 
 def test_a_straighten_delay_lifts_after_its_own_controller_s_action_phase():
@@ -1118,6 +1123,24 @@ def test_an_action_announces_its_resolution_once():
     assert _resolutions(session.game) == [
         ActionResolved(PlayerId.P1, "probe", favor=False, printed=True)
     ]
+
+
+def test_a_declared_attack_announces_its_resolution_as_it_is_declared_and_only_once():
+    state = TableState.empty_two_seat()
+    province_card(state, "p1-prov", seat=PlayerId.P1, index=0)
+    province_card(state, "p2-prov", seat=PlayerId.P2, index=0)
+    put_in_play(state, personality("raider"))
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
+    end_phase(session)
+    declared = [ActionResolved(PlayerId.P1, None, favor=False, printed=False)]
+
+    session.act(PlayerId.P1, DeclareAttack())
+    assert _resolutions(session.game) == declared
+    assert list(triggers.action_did(session.game, ActionResolved)) == declared
+    session.submit(PlayerId.P1, DecisionResponse(("raider@0",)))
+    session.submit(PlayerId.P2, DecisionResponse(()))
+
+    assert _resolutions(session.game) == declared
 
 
 def test_a_pass_announces_no_resolution():

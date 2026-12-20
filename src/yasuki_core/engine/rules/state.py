@@ -21,7 +21,11 @@ from yasuki_core.engine.rules.turn.structure import (
     Phase,
 )
 from yasuki_core.engine.rules.vocabulary.victory import VictoryRule
-from yasuki_core.engine.rules.vocabulary.work import ActionRecord, WorkItem
+from yasuki_core.engine.rules.vocabulary.work import (
+    ActionRecord,
+    BattleResolutionRecord,
+    WorkItem,
+)
 
 # The ruleset module builds on engine modules that import this one.
 if TYPE_CHECKING:
@@ -186,10 +190,10 @@ class GameState:
         outside a step, kept after it ends for its Response Step to read. Replaced as the next
         action begins, and by an empty record at a turn or phase boundary. Ephemeral and rebuilt
         by replay.
-    resolving : list of ActionRecord
-        The actions still resolving, outermost first: the action taken, and above it each action
-        taken while it was held, as an Interrupt is. An action leaves as it ends, so the list is
-        empty between actions. Ephemeral and rebuilt by replay. Default empty.
+    resolving : list of ActionRecord or BattleResolutionRecord
+        What is still resolving, outermost first: the action taken, and above it each action
+        taken while it was held, as an Interrupt is, or a battle's resolution. Each leaves as it
+        ends, so the list is empty between them. Ephemeral and rebuilt by replay. Default empty.
     turn_events : tuple of GameEvent
         Every event of the turn so far, in the order it happened, including what Interrupt and
         Response steps did. What a card folds over to count what happened this turn, as "after
@@ -258,7 +262,7 @@ class GameState:
     round_stack: list[ActionRound] = field(default_factory=list)
     responded: set[str] = field(default_factory=set)
     action_record: ActionRecord = field(default_factory=ActionRecord)
-    resolving: list[ActionRecord] = field(default_factory=list)
+    resolving: list[ActionRecord | BattleResolutionRecord] = field(default_factory=list)
     turn_events: tuple[GameEvent, ...] = ()
     previous_turn_events: tuple[GameEvent, ...] = ()
     conditions_holding: frozenset[tuple[str, str]] = frozenset()

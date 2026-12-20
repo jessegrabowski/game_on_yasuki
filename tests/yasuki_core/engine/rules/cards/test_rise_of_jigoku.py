@@ -39,7 +39,7 @@ from yasuki_core.engine.rules.stats.card_values import (
     effective_province_strength,
 )
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords as keywords_of
-from yasuki_core.engine.rules.triggers import begin_action, resolve_effects
+from yasuki_core.engine.rules.triggers import action_did, begin_action, resolve_effects
 from yasuki_core.engine.rules.turn.structure import (
     ActionRound,
     BATTLE_SEGMENT_TIMINGS,
@@ -47,6 +47,7 @@ from yasuki_core.engine.rules.turn.structure import (
     RoundKind,
 )
 from yasuki_core.engine.rules.units.membership import attached_to, attachments_of
+from yasuki_core.engine.rules.vocabulary.game_events import Destroyed
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.vocabulary.actions import (
     ActionTiming,
@@ -2099,6 +2100,20 @@ def test_chuda_kuri_answers_only_the_action_that_destroyed_him():
 
     with probe_ability(KURI_KILLER, _kuri_killer()):
         assert ActivateAbility("kuri", "response") not in session.legal_actions(P1)
+
+
+def test_chuda_kuri_does_not_answer_his_destruction_in_battle_resolution():
+    cards = [
+        personality("kuri", printed_id="chuda_kuri", force=0, chi=3, gold_cost=3),
+        personality("guard", owner=P2, force=3),
+    ]
+    session = combat_segment(cards, {"kuri": 0}, {"guard": 0})
+
+    session.act(P1, Pass())
+
+    lost = [event.card_id for event in session.game.turn_events if isinstance(event, Destroyed)]
+    assert lost == ["kuri"]
+    assert action_did(session.game, Destroyed) == ()
 
 
 def test_chuda_kuri_taints_every_personality_when_fewer_stand_than_his_chi():

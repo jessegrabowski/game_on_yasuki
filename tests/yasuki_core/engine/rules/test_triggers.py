@@ -7,8 +7,6 @@ from yasuki_core.engine.rules.turn import action_sequence, sequence
 from yasuki_core.engine.rules.turn.structure import (
     END_OF_BATTLE,
     END_OF_TURN,
-    ActionRound,
-    RoundKind,
 )
 from yasuki_core.engine.rules.vocabulary.modifiers import (
     Condition,
@@ -47,7 +45,13 @@ from yasuki_core.engine.rules.vocabulary.game_events import (
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility
 from yasuki_core.engine.rules.vocabulary.segments import Boundary
 from yasuki_core.engine.rules.vocabulary.locations import CardLocation
-from yasuki_core.engine.rules.vocabulary.work import ActionNode, EffectsNode, Provenance
+from yasuki_core.engine.rules.vocabulary.work import (
+    ActionNode,
+    BattleResolutionNode,
+    BattleResolutionRecord,
+    EffectsNode,
+    Provenance,
+)
 from yasuki_core.engine.rules.projection import project
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.effects import (
@@ -76,6 +80,9 @@ from yasuki_core.engine.rules.effects import (
 )
 from yasuki_core.engine.rules.triggers import (
     TriggerContext,
+    action_did,
+    begin_battle_resolution,
+    end_battle_resolution,
     CHOICE_RESOLVERS,
     EffectsFrame,
     EventsFrame,
@@ -1483,17 +1490,6 @@ def test_a_card_reacts_to_an_honor_gain(reacting):
     assert seen == [HonorChanged(PlayerId.P2, 3), HonorChanged(PlayerId.P1, -1)]
 
 
-@pytest.mark.parametrize("kind", [RoundKind.INTERRUPT, RoundKind.RESPONSE])
-def test_an_event_inside_an_interrupt_or_response_round_is_not_the_actions(kind):
-    game = two_seat_game()
-    game.round = ActionRound(timings=game.round.timings, priority=PlayerId.P1, kind=kind)
-
-    resolve_effects(game, [GainHonor(PlayerId.P1, 1)])
-
-    assert game.table.seats[PlayerId.P1].honor == 1
-    assert game.action_record.events == []
-
-
 @choice_resolver("hand_probe_answer")
 def _resolve_hand_probe_answer(game, source_id, chosen, seat):
     return []
@@ -2107,17 +2103,6 @@ def test_a_question_asked_before_a_destruction_is_the_traits_own_and_the_card_di
     assert [e.card_id for e in game.turn_events if isinstance(e, Destroyed)] == [dying.id]
 
 
-def test_an_announced_destruction_is_not_among_what_the_action_did(reacting):
-    game = two_seat_game()
-    dying = put_in_play(game, personality("dying", printed_id="before_probe"))
-    reacting(Destroying, "before_probe", lambda ctx: [GainHonor(PlayerId.P1, 1)])
-
-    resolve_action_effects(game, [Destroy(dying.id, PlayerId.P2)])
-
-    assert any(isinstance(event, Destroying) for event in game.turn_events)
-    assert not any(isinstance(event, Destroying) for event in game.action_record.events)
-
-
 @pytest.mark.parametrize(
     ("victim", "answered"),
     [("mine", True), ("theirs", False), ("my_holding", False)],
@@ -2130,6 +2115,7 @@ def test_the_action_destroyed_a_personality_only_for_the_seat_whose_personality_
     put_in_play(game, personality("mine"))
     put_in_play(game, personality("theirs", owner=PlayerId.P2))
     put_in_play(game, holding("my_holding"))
+    game.action_record = begin_action(game, ActivateAbility("taken"), PlayerId.P1)
 
     resolve_action_effects(game, [Destroy(victim, PlayerId.P2)])
 
@@ -2636,12 +2622,82 @@ def test_an_action_held_beneath_a_step_is_not_ended_from_inside_the_step():
     assert game.resolving == [held]
 
 
-def test_an_action_that_ends_under_no_other_is_kept_by_nothing():
+def test_a_battle_resolution_stands_on_the_path_as_no_action_and_keeps_what_it_did(reacting):
     game = two_seat_game()
-    taken = begin_action(game, ActivateAbility("taken"), PlayerId.P1)
-    resolve_effects(game, [GainHonor(PlayerId.P1, 1)])
-    assert taken.beneath
+    put_in_play(game, holding("watcher", printed_id="resolution_watcher"))
+    put_in_play(game, personality("fallen"))
+    seen = []
+
+    def record_where_it_stands(ctx) -> list:
+        seen.append((ctx.path[0], ctx.action))
+        return []
+
+    reacting(Destroyed, "resolution_watcher", record_where_it_stands)
+    begin_battle_resolution(game, 0)
+
+    resolve_effects(game, [Destroy("fallen", Rulebook.BATTLE_RESOLUTION)])
+    resolution = end_battle_resolution(game)
+
+    assert seen == [(BattleResolutionNode(0), None)]
+    assert [event.card_id for event in resolution.did(Destroyed)] == ["fallen"]
+    assert game.resolving == []
+
+
+def test_ending_an_action_leaves_a_battle_resolution_resolving():
+    game = two_seat_game()
+    begin_battle_resolution(game, 0)
 
     end_action(game)
 
-    assert (game.resolving, taken.beneath) == ([], [])
+    assert [type(record) for record in game.resolving] == [BattleResolutionRecord]
+
+
+def test_ending_a_battle_resolution_under_an_action_raises_and_leaves_the_action_resolving():
+    game = two_seat_game()
+    begin_battle_resolution(game, 0)
+    taken = begin_action(game, ActivateAbility("taken"), PlayerId.P1)
+
+    with pytest.raises(RuntimeError, match="no battle resolution"):
+        end_battle_resolution(game)
+
+    assert game.resolving[-1] is taken
+
+
+def test_ending_a_battle_resolution_while_nothing_is_resolving_raises():
+    with pytest.raises(RuntimeError, match="no battle resolution"):
+        end_battle_resolution(two_seat_game())
+
+
+def test_no_action_taken_did_nothing():
+    game = two_seat_game()
+    put_in_play(game, personality("mine"))
+
+    resolve_effects(game, [Destroy("mine", Rulebook.BATTLE_RESOLUTION)])
+
+    assert action_did(game, Destroyed) == ()
+
+
+def test_what_resolves_under_no_action_is_not_what_the_last_action_did():
+    game = two_seat_game()
+    put_in_play(game, personality("mine"))
+    put_in_play(game, personality("theirs", owner=PlayerId.P2))
+    game.action_record = begin_action(game, ActivateAbility("taken"), PlayerId.P1)
+    resolve_action_effects(game, [Destroy("theirs", PlayerId.P1)])
+    end_action(game)
+
+    resolve_effects(game, [Destroy("mine", Rulebook.BATTLE_RESOLUTION)])
+
+    assert [event.card_id for event in action_did(game, Destroyed)] == ["theirs"]
+
+
+def test_an_action_that_has_ended_keeps_what_resolved_beneath_it_on_its_record():
+    game = two_seat_game()
+    taken = begin_action(game, ActivateAbility("taken"), PlayerId.P1)
+    resolve_effects(game, [GainHonor(PlayerId.P1, 1)])
+
+    end_action(game)
+
+    (walk,) = taken.beneath
+    (effects,) = walk.nodes
+    assert game.resolving == []
+    assert [node.effect for node in effects.children] == [GainHonor(PlayerId.P1, 1)]

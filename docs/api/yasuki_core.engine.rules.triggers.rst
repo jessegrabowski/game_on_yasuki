@@ -24,15 +24,18 @@ yasuki_core.engine.rules.triggers
     abandon_action
     action_destroyed_personality
     action_did
+    action_performed
     action_recruited
     apply_effect
     as_modified
     at_cap
     begin_action
+    begin_battle_resolution
     caused_by
     choice_resolver
     discard_delayed
     end_action
+    end_battle_resolution
     enforce_state_based_actions
     fire
     fire_all

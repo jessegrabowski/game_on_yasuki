@@ -14,6 +14,7 @@ yasuki_core.engine.rules.battle.resolution
     FightNextBattle
     LeaveBattle
     OpenCreatedAttack
+    OpenDeclaredAttack
     ResolveBattle
 
 .. rubric:: Functions
