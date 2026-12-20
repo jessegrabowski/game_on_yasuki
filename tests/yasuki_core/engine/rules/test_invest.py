@@ -15,7 +15,8 @@ from yasuki_core.engine.rules.abilities.idioms import one_wealth
 from yasuki_core.engine.rules.abilities.registry import _INVEST, register_invest
 from yasuki_core.engine.rules.effects import Invest
 from yasuki_core.engine.rules.gold.discounts import RECRUIT_DISCOUNTS, recruit_discount
-from yasuki_core.engine.rules.triggers import resolve_effects
+from yasuki_core.engine.rules.triggers import begin_action, fire, resolve_effects
+from yasuki_core.engine.rules.vocabulary.game_events import EnteredPlay
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility
 from yasuki_core.engine.rules.vocabulary.decisions import (
     ChooseAmount,
@@ -172,6 +173,27 @@ def test_cancelling_the_invest_amount_leaves_the_holding_in_its_province():
 
     restored = game_log_from_dict(json.loads(json.dumps(game_log_to_dict(session.log))))
     assert restored.replay() == session.game  # the cancelled Invest choice replays
+
+
+def test_a_card_entering_play_under_no_action_resolves_no_invest():
+    session = _invest_game("qm", "questionable_market", gold_cost=1)
+    session.act(PlayerId.P1, ActivateAbility("qm", RECRUIT_WITH_INVEST))
+    pay(session, PlayerId.P1)
+
+    fire(session.game, EnteredPlay("qm"))
+
+    assert session.game.table.cards_by_id["qm"].counters == {"wealth": 2}
+
+
+def test_a_card_entering_play_under_another_action_resolves_no_invest():
+    session = _invest_game("qm", "questionable_market", gold_cost=1)
+    session.act(PlayerId.P1, ActivateAbility("qm", RECRUIT_WITH_INVEST))
+    pay(session, PlayerId.P1)
+    begin_action(session.game, ActivateAbility("other"), PlayerId.P2)
+
+    fire(session.game, EnteredPlay("qm"))
+
+    assert session.game.table.cards_by_id["qm"].counters == {"wealth": 2}
 
 
 def test_training_court_invests_for_one_token():
