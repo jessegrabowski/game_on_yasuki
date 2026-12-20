@@ -7,7 +7,11 @@ from yasuki_core.engine.rules.rulebook.recruit import RECRUIT_AND_PROCLAIM, is_r
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.replay.game_log import replay
 from yasuki_core.engine.rules import interrupts, legality
-from yasuki_core.engine.rules.abilities.activation import ResolveAbility, defer_ability
+from yasuki_core.engine.rules.abilities.activation import (
+    ApplyAbilityEffects,
+    ResolveAbility,
+    defer_ability,
+)
 from yasuki_core.engine.rules.abilities.model import (
     Ability,
     CardLocation,
@@ -90,6 +94,7 @@ from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import Side
 from yasuki_core.game_pieces.prints import ActionPrint, FatePrint, HoldingPrint, PersonalityPrint
 
+from tests.yasuki_core.engine.rules.conftest import probe_ability
 from tests.yasuki_core.engine.builders import (
     dealt_table,
     end_phase,
@@ -1178,6 +1183,29 @@ def test_a_targeting_waiting_at_the_step_counts_among_the_held_actions_targets()
 
     assert game.action_record.targets == ()
     assert interrupts.held_action_targets(game) == ("P1-victim",)
+
+
+def test_an_ability_that_takes_no_target_targets_nothing_at_the_step_or_once_resolved():
+    """CR X.2: the word "target" must appear for the procedure to be considered targeting."""
+    game = _substitution_game()
+    targeted = ability_for(game, game.table.cards_by_id["P2-src"])
+    put_in_play(game, holding("P2-all", owner=P2, printed_id="takes_no_target_probe"))
+    _strategy(game.table, "P1-bow", "bow_interrupt_probe", P1)
+    game.action_record.action = ActivateAbility("P2-all")
+
+    with probe_ability("takes_no_target_probe", replace(targeted, hits_every_target=True)):
+        ApplyAbilityEffects("P2-all", ("P1-victim",)).resume(game)
+
+        assert [effect.describe() for effect in interrupts.foreseen_now(game)] == [
+            "bow P1-victim",
+            "destroy P1-victim",
+        ]
+        assert legality.legal_actions(game, P1) == [Pass(), PlayInterrupt("P1-bow")]
+        assert interrupts.held_action_targets(game) == ()
+        action_sequence.perform(game, Pass())
+
+    assert "P1-victim" not in _on_the_table(game)
+    assert game.action_record.targets == ()
 
 
 def test_the_held_actions_designators_outlast_an_interrupt_announced_against_it():

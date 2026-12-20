@@ -142,7 +142,13 @@ class ApplyAbilityEffects:
     ability_key: str | None = None
 
     def resume(self, game: GameState) -> None:
-        _hit_every_target(game, self.card_id, (self.target_ids,), self.ability_key)
+        source = game.table.cards_by_id[self.card_id]
+        ability = ability_for(game, source, self.ability_key)
+        effects = []
+        if ability is not None:
+            hit = ability.targets_named(game, (self.target_ids,))
+            effects = ability.effects_against(game, source, hit)
+        _resolve(game, source, ability, effects)
 
 
 def defer_ability(game: GameState, card: L5RCard, ability: Ability, *, plays_card: bool) -> None:

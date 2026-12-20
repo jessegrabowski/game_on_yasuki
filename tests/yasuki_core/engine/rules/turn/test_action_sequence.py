@@ -148,14 +148,15 @@ def test_an_action_backed_out_of_at_its_payment_is_no_longer_resolving():
     assert game.resolving == []
 
 
-def test_every_card_an_untargeted_ability_hits_is_recorded_on_the_action():
+def test_a_card_an_untargeted_ability_hits_is_not_recorded_as_the_actions_target():
+    """CR X.2: the word "target" must appear for the procedure to be considered targeting."""
     state = TableState.empty_two_seat()
     put_in_play(state, holding("traders", printed_id="moto_traders"))
     session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(P1, ActivateAbility("traders"))
 
-    assert session.game.action_record.targets == ("traders",)
+    assert session.game.action_record.targets == ()
 
 
 RESPONSE_PROBE = "probe_response_targets_a_personality"
@@ -192,6 +193,6 @@ def test_a_responses_own_target_is_not_recorded_on_the_action_it_answers():
         session.submit(P1, DecisionResponse(("bystander",)))
 
         assert isinstance(session.game.action_record.action, ActivateAbility)
-        assert session.game.action_record.targets == ("traders",)
+        assert session.game.action_record.targets == ()
     finally:
         _ABILITIES.pop(RESPONSE_PROBE)

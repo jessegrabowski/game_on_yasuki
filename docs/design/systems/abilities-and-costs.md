@@ -260,4 +260,6 @@ follow-on. That is where "the action targets him instead of another card, if leg
 {card}`Final Sacrifice` answers `ResolveAbility` and replaces it with one naming the Yojimbo, so the
 ability is built against him and nothing has to be redirected. "If legal" is
 {func}`~yasuki_core.engine.rules.interrupts.legal_substitutes`: of the cards the Interrupt names,
-those the ability could target other than the one chosen.
+those the ability could target other than the one chosen. An ability that hits every card it
+names takes no target (CR X.2), so it resolves with no `ResolveAbility` and records no target: its
+effects alone are in the window.
