@@ -15,6 +15,7 @@ from yasuki_core.engine.rules.legality import seat_cards
 from yasuki_core.engine.rules.rulebook.recruit import meets_honor_requirement
 from yasuki_core.engine.rules.triggers import (
     action_destroyed_personality,
+    begin_action,
     resolve_action_effects,
     resolve_effects,
 )
@@ -378,6 +379,7 @@ def test_what_the_action_destroyed_is_read_against_the_controller_who_lost_it():
     game = two_seat_game()
     put_in_play(game, personality("mine"))
     _give_control(game, "mine", P2)
+    game.action_record = begin_action(game, ActivateAbility("taken"), P1)
 
     resolve_action_effects(game, [Destroy("mine", P2)])
 

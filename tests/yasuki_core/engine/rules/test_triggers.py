@@ -76,6 +76,7 @@ from yasuki_core.engine.rules.effects import (
 )
 from yasuki_core.engine.rules.triggers import (
     TriggerContext,
+    action_did,
     CHOICE_RESOLVERS,
     EffectsFrame,
     EventsFrame,
@@ -2130,6 +2131,7 @@ def test_the_action_destroyed_a_personality_only_for_the_seat_whose_personality_
     put_in_play(game, personality("mine"))
     put_in_play(game, personality("theirs", owner=PlayerId.P2))
     put_in_play(game, holding("my_holding"))
+    game.action_record = begin_action(game, ActivateAbility("taken"), PlayerId.P1)
 
     resolve_action_effects(game, [Destroy(victim, PlayerId.P2)])
 
@@ -2634,6 +2636,19 @@ def test_an_action_held_beneath_a_step_is_not_ended_from_inside_the_step():
     end_action(game)
 
     assert game.resolving == [held]
+
+
+def test_what_resolves_under_no_action_is_not_what_the_last_action_did():
+    game = two_seat_game()
+    put_in_play(game, personality("mine"))
+    put_in_play(game, personality("theirs", owner=PlayerId.P2))
+    game.action_record = begin_action(game, ActivateAbility("taken"), PlayerId.P1)
+    resolve_action_effects(game, [Destroy("theirs", PlayerId.P1)])
+    end_action(game)
+
+    resolve_effects(game, [Destroy("mine", Rulebook.BATTLE_RESOLUTION)])
+
+    assert [event.card_id for event in action_did(game, Destroyed)] == ["theirs"]
 
 
 def test_an_action_that_has_ended_keeps_what_resolved_beneath_it_on_its_record():

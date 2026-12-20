@@ -271,8 +271,10 @@ class ActionRecord:
     is_favor : bool, optional
         Whether discarding the Imperial Favor was part of the action's cost. Default False.
     events : list of GameEvent, optional
-        What the action has done so far, in the order it happened. What an Interrupt or a
-        Response does inside its own round is left out. Default none.
+        What has been announced since the action was taken, in the order it happened, battle
+        resolution's events included. What an Interrupt or a Response does inside its own round
+        is left out. Battle resolution reads its own destructions from it. What the action did
+        is read from its :class:`~.ActionNode`. Default none.
     resolved : bool, optional
         Whether the action's :class:`~.ActionResolved` has been announced. Default False.
     interrupts_taken : set of (str, PlayerId), optional

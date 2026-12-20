@@ -1136,11 +1136,12 @@ def _group_events(frames: list[_Frame]) -> _Events:
 
 
 def _announce(game: GameState, event: GameEvent) -> None:
-    """Record ``event`` as having happened this turn, and as the action's doing where it is."""
+    """Record ``event`` as having happened this turn, and in the journal battle resolution reads
+    its own destructions from."""
     game.turn_events += (event,)
-    # Kept for the Response Step, which asks what the action it follows actually did. What an
-    # Interrupt or a Response does inside its own round is its doing, not the action's, and the
-    # announcement that the action resolved is about it rather than by it.
+    # What an Interrupt or a Response does inside its own round is no part of what the round it
+    # answers did, and an announcement that something is about to happen or has resolved is not a
+    # thing done.
     inside_a_step = game.round.kind in STEP_ROUNDS
     if not inside_a_step and not isinstance(
         event, ActionResolved | ConditionFulfilled | Destroying | ProvinceDestroying
@@ -1915,7 +1916,7 @@ def action_did[E: GameEvent](game: GameState, kind: type[E]) -> tuple[E, ...]:
     What a Response reads to know what it is answering: "discarded a Fate card" and "Recruits this
     Holding" are facts about the action rather than about the board it leaves behind.
     """
-    return tuple(event for event in game.action_record.events if isinstance(event, kind))
+    return _action_node(game.action_record, walking=None).did(kind)
 
 
 def action_recruited(game: GameState, card_id: str) -> bool:

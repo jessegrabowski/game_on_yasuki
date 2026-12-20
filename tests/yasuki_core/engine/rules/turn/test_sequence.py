@@ -97,6 +97,7 @@ from tests.yasuki_core.engine.builders import (
     holding,
     province_card,
     put_in_play,
+    record_as_done,
     register,
     sensei,
     stronghold,
@@ -572,17 +573,20 @@ def _responder_game(*holders: PlayerId) -> GameState:
             ),
         )
     game = GameState.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
-    game.action_record.events[:] = [
-        CardDiscarded(f"some-fate-{seat.name}", Side.FATE, seat, CardLocation.HAND)
-        for seat in holders
-    ]
+    record_as_done(
+        game,
+        *(
+            CardDiscarded(f"some-fate-{seat.name}", Side.FATE, seat, CardLocation.HAND)
+            for seat in holders
+        ),
+    )
     return game
 
 
 def test_a_response_step_opens_only_when_a_seat_holds_a_response():
     """A Step nobody could act in is a pass nobody needs to be asked for."""
     game = _responder_game()
-    game.action_record.events.clear()  # the discard the Caravansary answers never happened
+    record_as_done(game)  # the discard the Caravansary answers never happened
 
     assert sequence.open_response_window(game) is False
     assert game.round_stack == []

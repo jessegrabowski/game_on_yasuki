@@ -224,6 +224,7 @@ from tests.yasuki_core.engine.builders import (
     personality,
     province_card,
     put_in_play,
+    record_as_done,
     register,
     sensei,
     stronghold,
@@ -507,7 +508,7 @@ def _crane_edict_in_play(
     state.decks[DeckKey(P1, Side.FATE)].cards = [register(state, fate_card(c, P1)) for c in deck]
     game = GameState.start(state, P1, seed=0, ruleset=ruleset.SHATTERED_EMPIRE)
     game.action_record.seat = P1
-    game.action_record.events[:] = [FavorDiscarded(P1)]
+    record_as_done(game, FavorDiscarded(P1))
     return game
 
 
@@ -592,7 +593,7 @@ def test_way_of_the_crane_draws_once_per_turn():
     sequence.open_response_window(game)
     action_sequence.perform(game, CRANE_DRAW)
     submit(game, DecisionResponse(("held",)))
-    game.action_record.events[:] = [FavorDiscarded(P1)]
+    record_as_done(game, FavorDiscarded(P1))
 
     assert sequence.open_response_window(game) is False
 
@@ -603,7 +604,7 @@ def test_passing_on_way_of_the_crane_keeps_it_for_later_in_the_turn():
     while game.round.kind is RoundKind.RESPONSE:
         action_sequence.perform(game, Pass())
     assert _hand_ids(game) == ["held"]
-    game.action_record.events[:] = [FavorDiscarded(P1)]
+    record_as_done(game, FavorDiscarded(P1))
 
     assert sequence.open_response_window(game) is True
 
@@ -612,7 +613,7 @@ def test_way_of_the_crane_counts_your_action_discarding_the_other_seats_favor():
     """Lies, Lies, Lies... (Experienced): "The player with :favor: discards it." Your action, so
     the trait answers it."""
     game = _crane_edict_in_play()
-    game.action_record.events[:] = [FavorDiscarded(PlayerId.P2)]
+    record_as_done(game, FavorDiscarded(PlayerId.P2))
 
     assert sequence.open_response_window(game) is True
 
@@ -10207,7 +10208,7 @@ def test_plain_library_is_not_offered_for_an_arrival_no_recruit_brought():
     session.act(P1, ActivateAbility("library", RECRUIT))
     pay(session, P1)
 
-    session.game.action_record.events[:] = [EnteredPlay("library")]
+    record_as_done(session.game, EnteredPlay("library"))
 
     assert ActivateAbility("library") not in session.legal_actions(P1)
 

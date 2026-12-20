@@ -10,6 +10,8 @@ from yasuki_core.bots.agents import PayingAgent
 from yasuki_core.engine.rules.gold.self_grants import is_production_window
 from yasuki_core.engine.rules.vocabulary.decisions import ChoosePayment, Confirm
 from yasuki_core.engine.rules.state import GameState
+from yasuki_core.engine.rules.vocabulary.game_events import GameEvent
+from yasuki_core.engine.rules.vocabulary.work import OccurrenceNode, Walk
 from yasuki_core.engine.session import EngineSession
 from yasuki_core.engine.table import (
     AttachTarget,
@@ -426,6 +428,11 @@ def datasheet_favor_ability(key: str, seat: PlayerId = PlayerId.P1) -> ActivateA
     """Take the Onyx/ShE datasheet Favor ability ``key`` on the proxy ``seat`` is dealt as a
     session starts."""
     return ActivateAbility(rulebook_proxy_id(seat, ONYX_FAVOR_PROXY_ID), key)
+
+
+def record_as_done(game: GameState, *events: GameEvent) -> None:
+    """Stand ``events`` on the tree of the action last taken, as everything it did."""
+    game.action_record.beneath[:] = [Walk(None, (OccurrenceNode(events),))]
 
 
 def two_seat_game(

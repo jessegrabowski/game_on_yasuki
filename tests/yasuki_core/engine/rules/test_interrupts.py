@@ -38,6 +38,7 @@ from yasuki_core.engine.rules.effects import (
 )
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.triggers import (
+    action_did,
     as_modified,
     choice_resolver,
     begin_action,
@@ -76,6 +77,7 @@ from yasuki_core.engine.rules.vocabulary.game_events import (
     Bowed,
     CardDiscarded,
     Destroyed,
+    HonorChanged,
     Straightened,
 )
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Negation, SeatAbilityGrant
@@ -877,7 +879,11 @@ def test_a_negated_attack_leaves_its_outcome_unreached():
 
 
 def _event_names(session: EngineSession) -> list[str]:
-    return [type(event).__name__ for event in session.game.action_record.events]
+    return [type(event).__name__ for event in _done(session)]
+
+
+def _done(session: EngineSession) -> tuple[Bowed | CardDiscarded | Destroyed | HonorChanged, ...]:
+    return action_did(session.game, Bowed | CardDiscarded | Destroyed | HonorChanged)
 
 
 def test_a_rulebook_discard_rejoins_the_cascade_where_the_fear_stood():
@@ -922,10 +928,10 @@ def test_a_played_interrupts_own_effects_resolve_inside_the_step_and_are_not_the
     assert _honor(session, DEFENDER) == 1 and _honor(session, ATTACKER) == 1
     discard = session.game.table.zones[ZoneKey(DEFENDER, ZoneRole.FATE_DISCARD)].cards
     assert [card.id for card in discard] == ["probe"]
-    assert [
-        (type(event).__name__, getattr(event, "seat", None))
-        for event in session.game.action_record.events
-    ] == [("Bowed", None), ("HonorChanged", ATTACKER)]
+    assert [(type(event).__name__, getattr(event, "seat", None)) for event in _done(session)] == [
+        ("Bowed", None),
+        ("HonorChanged", ATTACKER),
+    ]
 
 
 # --- when the step does not open ---
