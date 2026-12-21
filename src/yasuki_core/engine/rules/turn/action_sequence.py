@@ -46,14 +46,13 @@ from yasuki_core.engine.rules.vocabulary.decisions import (
 )
 from yasuki_core.engine.rules.rulebook.equip import apply_equip_target, equip
 from yasuki_core.engine.rules.gold.production import produce_gold
-from yasuki_core.engine.rules.rulebook.recruit import is_recruit
 from yasuki_core.engine.rules.interrupts import (
     apply_interrupt_effect,
     apply_interrupt_target,
     play_interrupt,
 )
 from yasuki_core.engine.rules.board.seats import cards_in_hand
-from yasuki_core.engine.rules.effects import DiscardFromHand
+from yasuki_core.engine.rules.effects import DeclareAmount, DiscardFromHand
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.turn.sequence import (
     open_turn,
@@ -76,26 +75,6 @@ from yasuki_core.engine.rules.rulebook import (  # noqa: F401
 )
 
 
-# How each action reads when a Response Step names the thing it answers. A Response is taken against
-# an action, so the wording is the action's rather than any one effect it had.
-_ACTION_WORDING: dict[type, str] = {
-    Equip: "the Equip of",
-    ActivateAbility: "the ability on",
-    PlayStrategy: "the Strategy",
-    DeclareAttack: "the attack",
-}
-
-
-def describe_action(game: GameState, action: Action) -> str:
-    """``action`` worded for a player: "the Recruit of Courts of Otosan Uchi"."""
-    if is_recruit(action):
-        wording = "the Recruit of"
-    else:
-        wording = _ACTION_WORDING.get(type(action), type(action).__name__)
-    card = game.table.cards_by_id.get(getattr(action, "card_id", ""))
-    return f"{wording} {card.name}" if card is not None else wording
-
-
 def perform(game: GameState, action: Action) -> None:
     """Apply a chosen action, dispatching to its handler. The single action-apply dispatch,
     mirroring :func:`~.submit` for decisions. Raise ``ValueError`` for an action with no handler."""
@@ -106,7 +85,6 @@ def perform(game: GameState, action: Action) -> None:
         record = triggers.begin_action(game, action, acted_in.priority)
         # An Interrupt or a Response answers "the action", which stays the one it answers.
         if game.round.kind not in STEP_ROUNDS:
-            record.taken = describe_action(game, action)
             game.action_record = record
     # "Resolved no printed actions" during a battle counts Interrupts and Responses too, so the
     # record is kept here, where every action a seat takes passes.
@@ -269,9 +247,17 @@ def _apply_payment(game: GameState, request: ChoosePayment, response: DecisionRe
 def _apply_amount_choice(
     game: GameState, request: ChooseAmount, response: DecisionResponse
 ) -> None:
-    """Record the named amount as the action's ``amount_declared``, then hand it to the resolver."""
-    game.action_record.amount_declared = int(response.choices[0])
-    _apply_card_choice(game, request, response)
+    """Declare the named amount for the action, then resolve what its resolver makes of it."""
+    produced = triggers.resolve_choice(
+        game,
+        request.resolver,
+        request.source_id,
+        response.choices,
+        request.seat,
+        request.resolver_context,
+    )
+    triggers.resume_paused_cascade(game, [DeclareAmount(int(response.choices[0])), *produced])
+    run_stack(game)
 
 
 def _apply_discard_choice(
@@ -295,19 +281,10 @@ def _apply_discard_choice(
 
 def _apply_card_choice(
     game: GameState,
-    request: ChooseCards
-    | ChooseAmount
-    | ChooseOption
-    | ChooseDistribution
-    | ArrangeCards
-    | Confirm,
+    request: ChooseCards | ChooseOption | ChooseDistribution | ArrangeCards | Confirm,
     response: DecisionResponse,
 ) -> None:
-    carried = (
-        request.resolver_context
-        if isinstance(request, ChooseOption | ChooseCards | ChooseAmount)
-        else ()
-    )
+    carried = request.resolver_context if isinstance(request, ChooseOption | ChooseCards) else ()
     produced = triggers.resolve_choice(
         game, request.resolver, request.source_id, response.choices, request.seat, carried
     )

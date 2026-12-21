@@ -4,12 +4,13 @@ from yasuki_core.engine.rules.abilities.costs import (
     BOW_WAIVERS,
     bow_cost,
     declare_amount,
+    declared_amount,
     ignoring_bow_costs,
     register_bow_waiver,
 )
 from yasuki_core.engine.rules.abilities.model import Ability
 from yasuki_core.engine.rules.abilities.registry import register_ability
-from yasuki_core.engine.rules.vocabulary.actions import ActionTiming, ActivateAbility
+from yasuki_core.engine.rules.vocabulary.actions import ActionTiming, ActivateAbility, PlayInterrupt
 from yasuki_core.engine.rules.vocabulary.decisions import (
     ChooseAbilityTarget,
     ChooseCards,
@@ -19,7 +20,12 @@ from yasuki_core.engine.rules.vocabulary.decisions import (
 from yasuki_core.engine.rules.effects import AdjustCounter, AskAmount, Bow, Choose, PayGold
 from yasuki_core.engine.replay.game_log import replay
 from yasuki_core.engine.rules.state import GameState
-from yasuki_core.engine.rules.triggers import choice_resolver, resolve_effects
+from yasuki_core.engine.rules.triggers import (
+    begin_action,
+    choice_resolver,
+    end_action,
+    resolve_effects,
+)
 from yasuki_core.engine.rules.turn.action_sequence import submit
 from yasuki_core.engine.session import EngineSession
 from yasuki_core.engine.table import TableState
@@ -93,6 +99,7 @@ def _amount_probe(game, source_id, chosen, seat):
 def _answer_two(ask) -> GameState:
     game = two_seat_game()
     source = put_in_play(game, holding("source", owner=PlayerId.P1))
+    game.action_record = begin_action(game, ActivateAbility(source.id), PlayerId.P1)
     resolve_effects(game, [ask(game, source)])
     submit(game, DecisionResponse(("2",)))
     return game
@@ -103,14 +110,38 @@ def test_naming_an_amount_charges_nothing_its_resolver_does_not():
         lambda game, source: AskAmount(PlayerId.P1, (1, 2), "How many?", "amount_probe", source.id)
     )
 
-    assert game.action_record.amount_declared == 2
+    assert declared_amount(game) == 2
     assert game.pending is None
+
+
+def test_one_amount_on_offer_is_declared_without_asking():
+    game = two_seat_game()
+    source = put_in_play(game, holding("source", owner=PlayerId.P1))
+    game.action_record = begin_action(game, ActivateAbility(source.id), PlayerId.P1)
+
+    resolve_effects(game, [AskAmount(PlayerId.P1, (3,), "How many?", "amount_probe", source.id)])
+
+    assert declared_amount(game) == 3
+    assert game.pending is None
+
+
+def test_an_amount_declared_by_an_action_taken_under_another_is_not_the_outer_actions():
+    game = two_seat_game()
+    source = put_in_play(game, holding("source", owner=PlayerId.P1))
+    game.action_record = begin_action(game, ActivateAbility(source.id), PlayerId.P1)
+    resolve_effects(game, [AskAmount(PlayerId.P1, (8,), "How many?", "amount_probe", source.id)])
+
+    begin_action(game, PlayInterrupt("answer"), PlayerId.P2)
+    resolve_effects(game, [AskAmount(PlayerId.P2, (3,), "How many?", "amount_probe", source.id)])
+    end_action(game)
+
+    assert declared_amount(game) == 8
 
 
 def test_a_declared_amount_of_gold_is_charged():
     game = _answer_two(lambda game, source: declare_amount(game, source, (1, 2), "How much?"))
 
-    assert game.action_record.amount_declared == 2
+    assert declared_amount(game) == 2
     assert isinstance(game.pending, ChoosePayment) and game.pending.amount == 2
 
 

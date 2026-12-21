@@ -328,7 +328,7 @@ class Ability:
     targets_after_cost : bool, optional
         Whether ``targets`` is read once the cost is paid instead of when the ability is announced,
         for an ability whose targets depend on the amount its cost declares, which ``targets``
-        reads from ``game.action_record.amount_declared`` (CR, Action Sequence steps B and C). The
+        reads through :func:`~.declared_amount` (CR, Action Sequence steps B and C). The
         ability is offered whenever its cost is payable, and an amount that reaches no target
         targets nothing. Default False.
     target_groups : tuple of :class:`~.TargetGroup`, optional

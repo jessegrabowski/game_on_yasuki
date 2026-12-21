@@ -18,6 +18,14 @@ from yasuki_core.engine.rules.stats.stat_grants import (
 from yasuki_core.engine.rules.vocabulary.modifiers import Stat
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.battle.records import AttackPhase, BattleOutcome, BattlefieldInfo
+from yasuki_core.engine.rules.rulebook.recruit import is_recruit
+from yasuki_core.engine.rules.vocabulary.actions import (
+    Action,
+    ActivateAbility,
+    DeclareAttack,
+    Equip,
+    PlayStrategy,
+)
 from yasuki_core.engine.rules.turn.structure import Phase, RoundKind
 from yasuki_core.engine.rules.vocabulary.segments import BattleSegment, DuelStep, Segment
 from yasuki_core.engine.rules.vocabulary.decisions import DecisionRequest, FocusOrStrike
@@ -341,6 +349,32 @@ def _identifiable_ids(table: ViewSnapshot) -> set[str]:
     return ids
 
 
+# How each action reads when a Response Step names the thing it answers. A Response is taken against
+# an action, so the wording is the action's rather than any one effect it had.
+_ACTION_WORDING: dict[type, str] = {
+    Equip: "the Equip of",
+    ActivateAbility: "the ability on",
+    PlayStrategy: "the Strategy",
+    DeclareAttack: "the attack",
+}
+
+
+def describe_action(game: GameState, action: Action) -> str:
+    """``action`` worded for a player: "the Recruit of Courts of Otosan Uchi"."""
+    if is_recruit(action):
+        wording = "the Recruit of"
+    else:
+        wording = _ACTION_WORDING.get(type(action), type(action).__name__)
+    card = game.table.cards_by_id.get(getattr(action, "card_id", ""))
+    return f"{wording} {card.name}" if card is not None else wording
+
+
+def _action_taken(game: GameState) -> str:
+    """The action last taken outside a step, worded for a player, or empty where none has been."""
+    action = game.action_record.action
+    return "" if action is None else describe_action(game, action)
+
+
 def _responding_to(game: GameState) -> str | None:
     """What the open window for Responses answers: the duel in a duel window, the battle's
     Resolution Segment when its resolution opened a Response Step, the action taken otherwise, or
@@ -353,7 +387,7 @@ def _responding_to(game: GameState) -> str | None:
     if attack is not None and attack.battle_segment is BattleSegment.RESOLUTION:
         segment = game.ruleset.battle_segment_name(BattleSegment.RESOLUTION)
         return f"the battle's {segment}"
-    return game.action_record.taken
+    return _action_taken(game)
 
 
 def _effective_stats(
@@ -397,7 +431,7 @@ def project(game: GameState, viewer: PlayerId) -> GameView:
         favor_holder=game.favor_holder,
         pending=pending,
         responding_to=_responding_to(game),
-        interrupting=(game.action_record.taken if game.round.kind is RoundKind.INTERRUPT else None),
+        interrupting=_action_taken(game) if game.round.kind is RoundKind.INTERRUPT else None,
         legacy_pool=tuple(sorted(legacy_candidates(game, viewer), key=lambda card: card.id)),
         dynasty_deck=tuple(
             sorted(game.table.decks[DeckKey(viewer, Side.DYNASTY)].cards, key=lambda card: card.id)

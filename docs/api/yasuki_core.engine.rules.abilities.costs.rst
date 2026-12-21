@@ -11,7 +11,9 @@ yasuki_core.engine.rules.abilities.costs
     bow_parent_cost
     can_pay
     declare_amount
+    declared_amount
     declared_gold_discount
+    declared_options
     gold_charged
     ignoring_bow_costs
     is_declared_gold
