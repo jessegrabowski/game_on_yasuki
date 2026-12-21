@@ -3,7 +3,11 @@ from enum import Enum
 from typing import Protocol
 
 from yasuki_core.engine.registrar import RulesetNames, reads
-from yasuki_core.engine.rules.duel.focusing import TWENTY_FESTIVALS_FOCUSING, FocusProcedure
+from yasuki_core.engine.rules.duel.focusing import (
+    IMPERIAL_FOCUSING,
+    TWENTY_FESTIVALS_FOCUSING,
+    FocusProcedure,
+)
 from yasuki_core.engine.rules.vocabulary.modifiers import Stat
 from yasuki_core.engine.rules.vocabulary.segments import BattleSegment, Segment
 from yasuki_core.formats import Format
@@ -313,6 +317,7 @@ IMPERIAL = Ruleset(
     clan_alignments=SHATTERED_EMPIRE.clan_alignments,
     attack_segments=_IMPERIAL_SEGMENTS,
     abilities_once_per_turn=False,
+    focus_procedure=IMPERIAL_FOCUSING,
     rulebook_proxies=(PRE_GOLD_FAVOR_PROXY_ID, IMPERIAL_LOBBY_PROXY_ID),
 )
 

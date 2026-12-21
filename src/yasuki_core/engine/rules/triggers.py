@@ -63,7 +63,6 @@ from yasuki_core.engine.rules.vocabulary.work import (
     EffectsNode,
     OccurrenceNode,
     Provenance,
-    Targeting,
     Walk,
 )
 from yasuki_core.ruleset import in_force
@@ -1774,9 +1773,6 @@ class HeldAction:
         The action's effects, in the order they will resolve.
     provenance : Provenance
         Where the action's effects come from.
-    targeting : :class:`~.Targeting`, optional
-        The targets the action chose, checked as its resolution begins. Default None, for an
-        action that targets nothing.
     action : Action, optional
         The action whose effects these are, so an Interrupt can read what kind of action it
         answers. Default None, for effects held without one.
@@ -1784,7 +1780,6 @@ class HeldAction:
 
     effects: tuple[Effect, ...]
     provenance: Provenance
-    targeting: Targeting | None = None
     action: Action | None = None
 
     def resume(self, game: GameState) -> None:
@@ -1794,10 +1789,7 @@ class HeldAction:
         # which imports this module.
         from yasuki_core.engine.rules.abilities.activation import lapsed_targets
 
-        provenance = self.provenance
-        if self.targeting is not None:
-            lapsed = lapsed_targets(game, self.targeting, self.effects)
-            provenance = replace(provenance, lapsed=lapsed)
+        provenance = replace(self.provenance, lapsed=lapsed_targets(game, self.effects))
         _begin(game, self.effects, provenance=provenance)
 
 
@@ -1909,7 +1901,6 @@ def resolve_action_effects(
     effects: list[Effect],
     *,
     provenance: Provenance = Provenance(),
-    targeting: Targeting | None = None,
 ) -> None:
     """Apply ``effects`` as an action's own, which is what step E of the Action Sequence hands
     over. The first effects an action hands over are held beneath an Interrupt round first (CR,
@@ -1917,9 +1908,9 @@ def resolve_action_effects(
     as the Interrupts taken there make of it. What the action hands over after that round, such as
     an effect a delay held, opens no second one. The derived-event cascade runs as in
     :func:`~.resolve_effects`. ``provenance`` says whose action this is, as
-    :func:`~.action_provenance` builds it, and an action from no card by default. ``targeting`` is
-    what the action targeted, which is checked again as its resolution begins after an Interrupt
-    round.
+    :func:`~.action_provenance` builds it, and an action from no card by default. What a
+    :class:`~yasuki_core.engine.rules.abilities.activation.ResolveAbility` among them targets is
+    checked again as the action's resolution begins after an Interrupt round.
 
     Raise ``RuntimeError`` if a decision is pending.
     """
@@ -1933,7 +1924,7 @@ def resolve_action_effects(
         _begin(game, effects, provenance=provenance)
         return
     game.action_record.interrupts_offered = True
-    held = HeldAction(tuple(effects), provenance, targeting, game.action_record.action)
+    held = HeldAction(tuple(effects), provenance, game.action_record.action)
     game.stack.append(held)
     if not open_interrupt_window(game):
         # Nothing was played between targeting and resolution, so no target can have lapsed.

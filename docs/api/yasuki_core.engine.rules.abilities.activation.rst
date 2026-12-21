@@ -15,6 +15,7 @@ yasuki_core.engine.rules.abilities.activation
 
 .. autosummary::
 
+    action_targets
     activate
     apply_ability_target
     defer_ability

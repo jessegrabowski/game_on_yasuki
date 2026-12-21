@@ -1,3 +1,4 @@
+from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import Protocol
 
@@ -8,6 +9,8 @@ from yasuki_core.engine.rules.duel.records import DuelRecord
 from yasuki_core.engine.rules.effects import Effect
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.stats.calculation import effective_stat
+from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
+from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.vocabulary.decisions import DECK_TOP, focus_source, focus_token
 from yasuki_core.engine.rules.vocabulary.modifiers import Stat
 from yasuki_core.engine.table import DeckKey, ZoneKey, ZoneRole
@@ -65,9 +68,13 @@ class FocusProcedure(Protocol):
         """Focus the card ``token`` names for ``seat``, and return the effects that follow."""
         ...
 
-    def focus_total(self, game: GameState, duel: DuelRecord, seat: PlayerId) -> int:
-        """What ``seat``'s focused cards add to its duel stat at the reveal. Zero for a procedure
-        that applied each Focus Value as its card was focused rather than totaling at the end."""
+    def focus_added(
+        self, game: GameState, duel: DuelRecord, seat: PlayerId, focused: Iterable[L5RCard]
+    ) -> int:
+        """What ``focused``, cards focused for ``seat``, add to its duel stat at the reveal: all of
+        them for the duel's total, or the ones a viewer may read for the total it is shown. Zero
+        for a procedure that applied each Focus Value as its card was focused rather than totaling
+        at the end."""
         ...
 
     def cleanup(self, game: GameState, duel: DuelRecord) -> list[Effect]:
@@ -106,8 +113,10 @@ class TwentyFestivalsFocusing:
         card.add_peeker(seat)
         return []
 
-    def focus_total(self, game: GameState, duel: DuelRecord, seat: PlayerId) -> int:
-        return sum(effective_stat(game, card, Stat.FOCUS) for card in focused_cards(game, seat))
+    def focus_added(
+        self, game: GameState, duel: DuelRecord, seat: PlayerId, focused: Iterable[L5RCard]
+    ) -> int:
+        return sum(effective_stat(game, card, Stat.FOCUS) for card in focused)
 
     def cleanup(self, game: GameState, duel: DuelRecord) -> list[Effect]:
         return []
@@ -127,3 +136,20 @@ class TwentyFestivalsFocusing:
 
 
 TWENTY_FESTIVALS_FOCUSING = TwentyFestivalsFocusing()
+
+
+@dataclass(frozen=True, slots=True)
+class ImperialFocusing(TwentyFestivalsFocusing):
+    """The Twenty Festivals procedure with the Double Chi trait of the Jade Edition rulebook, which
+    "doubles the value of any focus card played" for a Personality carrying it. Nothing else of
+    that rulebook's focusing is stated here."""
+
+    def focus_added(
+        self, game: GameState, duel: DuelRecord, seat: PlayerId, focused: Iterable[L5RCard]
+    ) -> int:
+        duelist = game.table.cards_by_id[duel.duelist_of(seat)]
+        added = super().focus_added(game, duel, seat, focused)
+        return 2 * added if keywords.DOUBLE_CHI in effective_keywords(game, duelist) else added
+
+
+IMPERIAL_FOCUSING = ImperialFocusing()

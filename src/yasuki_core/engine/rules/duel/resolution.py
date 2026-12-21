@@ -168,7 +168,10 @@ def duel_total(game: GameState, duel: DuelRecord, seat: PlayerId) -> int:
     Duel). How much they add belongs to the focus procedure, since an arc may have applied each
     Focus Value as its card was focused."""
     duelist = game.table.cards_by_id[duel.duelist_of(seat)]
-    return duel_stat(game, duelist) + game.ruleset.focus_procedure.focus_total(game, duel, seat)
+    focused = focused_cards(game, seat)
+    return duel_stat(game, duelist) + game.ruleset.focus_procedure.focus_added(
+        game, duel, seat, focused
+    )
 
 
 def duel_cleanup(game: GameState) -> list[Effect]:

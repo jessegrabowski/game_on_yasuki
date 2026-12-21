@@ -1,6 +1,7 @@
 from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.rulebook.favor_payment import DISCARD_THE_FAVOR, favor_payer
+from yasuki_core.engine.rules.abilities.activation import action_targets
 from yasuki_core.engine.rules.abilities.costs import no_cost
 from yasuki_core.engine.rules.abilities.idioms import register_entry
 from yasuki_core.engine.rules.abilities.model import Ability, CardLocation, Interrupt
@@ -278,7 +279,7 @@ def _latest_fashions_targets(game: GameState, source: L5RCard) -> list[str]:
         return []
     record = game.action_record
     from_wearer = isinstance(record.action, ActivateAbility) and record.action.card_id == wearer.id
-    return [source.id] if from_wearer or wearer.id in record.targets else []
+    return [source.id] if from_wearer or wearer.id in action_targets(game) else []
 
 
 def _latest_fashions_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:

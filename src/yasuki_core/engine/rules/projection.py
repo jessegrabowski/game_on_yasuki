@@ -558,7 +558,9 @@ def _duel_total(
     if duelist is None:
         return None
     read = (card for card in seen if isinstance(card, L5RCard))
-    return duel_stat(game, duelist) + sum(effective_stat(game, card, Stat.FOCUS) for card in read)
+    return duel_stat(game, duelist) + game.ruleset.focus_procedure.focus_added(
+        game, duel, seat, read
+    )
 
 
 def _focused_as_seen(

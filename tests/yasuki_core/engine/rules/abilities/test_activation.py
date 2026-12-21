@@ -37,7 +37,6 @@ from yasuki_core.engine.rules.vocabulary.decisions import (
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Stat
 from yasuki_core.engine.session import EngineSession
 from yasuki_core.engine import ops
-from yasuki_core.engine.rules.vocabulary.work import Targeting
 from yasuki_core.engine.table import Location, ZoneKey, ZoneRole, location_of
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import Side
@@ -338,13 +337,27 @@ def test_each_phrase_names_its_targets_as_provinces_or_as_cards():
     assert named == ((province,), (victim,))
 
 
+def test_a_targeting_over_two_phrases_names_and_narrates_every_target():
+    game = two_seat_game()
+    source = put_in_play(game, holding("P2-src", owner=P2, printed_id=PROVINCE_PROBE))
+    victim = put_in_play(game, personality("P1-victim"))
+    province = ZoneKey(P2, ZoneRole.PROVINCE, 0)
+    targeting = ResolveAbility(source.id, ((province.token,), (victim.id,)))
+
+    with probe_ability(PROVINCE_PROBE, _province_then_enemy_ability()):
+        narrated = targeting.narrate(game)
+
+    assert targeting.target_ids == (province.token, victim.id)
+    assert narrated == f"{source.name} targets P2's province 0, {victim.name}"
+
+
 def test_an_ability_targeting_a_province_narrates_the_province():
     game = two_seat_game()
     source = put_in_play(game, holding("P2-src", owner=P2, printed_id=PROVINCE_PROBE))
     province = ZoneKey(P2, ZoneRole.PROVINCE, 0)
 
     with probe_ability(PROVINCE_PROBE, _province_ability()):
-        narrated = ResolveAbility(source.id, province.token).narrate(game)
+        narrated = ResolveAbility(source.id, ((province.token,),)).narrate(game)
 
     assert narrated == f"{source.name} targets P2's province 0"
 
@@ -354,10 +367,10 @@ def test_a_destroyed_province_is_a_lapsed_target():
     source = put_in_play(game, holding("P2-src", owner=P2, printed_id=PROVINCE_PROBE))
     province = ZoneKey(P2, ZoneRole.PROVINCE, 0)
     province_card(game.table, "P2-pv0", seat=P2, index=0)
-    targeting = Targeting(source.id, None, ((province.token,),))
+    targeting = ResolveAbility(source.id, ((province.token,),))
 
     with probe_ability(PROVINCE_PROBE, _province_ability()):
-        assert lapsed_targets(game, targeting, ()) == frozenset()
+        assert lapsed_targets(game, (targeting,)) == frozenset()
         ops.destroy_province(game.table, P2, province)
 
-        assert lapsed_targets(game, targeting, ()) == frozenset({province.token})
+        assert lapsed_targets(game, (targeting,)) == frozenset({province.token})

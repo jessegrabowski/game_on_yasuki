@@ -4,6 +4,7 @@ from typing import NamedTuple
 from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.replay.game_log import replay
+from yasuki_core.engine.rules.abilities.activation import action_targets
 from yasuki_core.engine.rules.abilities.costs import no_cost
 from yasuki_core.engine.rules.abilities.model import Ability, itself
 from yasuki_core.engine.rules.abilities.registry import ability_for
@@ -1456,7 +1457,7 @@ def test_desperate_melee_records_both_phrases_as_the_actions_targets():
     session.submit(P1, DecisionResponse(("mine",)))
     session.submit(P1, DecisionResponse(("cheap",)))
 
-    assert set(session.game.action_record.targets) == {"mine", "cheap"}
+    assert set(action_targets(session.game)) == {"mine", "cheap"}
 
 
 def test_desperate_melee_is_not_played_with_no_enemy_follower_to_target():

@@ -41,26 +41,6 @@ class Modification(Protocol):
 
 
 @dataclass(frozen=True, slots=True)
-class Targeting:
-    """The targets an action chose in step C, which step E checks are still legal before carrying
-    out the effects that require them (CR, Action Sequence).
-
-    Attributes
-    ----------
-    card_id : str
-        The card whose ability the action is.
-    ability_key : str or None
-        Names the ability among the several the card prints, or None for its only one.
-    picked : tuple of tuple of str
-        The cards each "target" phrase took, in print order.
-    """
-
-    card_id: str
-    ability_key: str | None
-    picked: tuple[tuple[str, ...], ...]
-
-
-@dataclass(frozen=True, slots=True)
 class Provenance:
     """Where the effects a cascade holds came from, which decides what may reach them. The cascade
     carries it across every pause and deferral, so an effect a question or a delay holds back
@@ -312,9 +292,6 @@ class ActionRecord:
         Default 0.
     taken : str, optional
         The action worded for a player, as "the Recruit of Courts of Otosan Uchi". Default empty.
-    targets : tuple of str, optional
-        Every card the action has targeted or, where it hits every target, affected. A card
-        picked inside a later question is not among them. Default none.
     amount_declared : int or None, optional
         The amount the action's player declared for it (CR, Action Sequence step B). Default
         None.
@@ -344,7 +321,6 @@ class ActionRecord:
     seat: PlayerId | None = None
     rounds_beneath: int = 0
     taken: str = ""
-    targets: tuple[str, ...] = ()
     amount_declared: int | None = None
     options_declared: tuple[str, ...] = ()
     interrupts_taken: set[tuple[str, PlayerId]] = field(default_factory=set)

@@ -8,6 +8,7 @@ yasuki_core.engine.rules.duel.focusing
 .. autosummary::
 
     FocusProcedure
+    ImperialFocusing
     TwentyFestivalsFocusing
 
 .. rubric:: Functions

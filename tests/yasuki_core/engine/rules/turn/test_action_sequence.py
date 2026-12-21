@@ -2,6 +2,7 @@ import pytest
 
 from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
+from yasuki_core.engine.rules.abilities.activation import action_targets
 from yasuki_core.engine.rules.abilities.costs import no_cost
 from yasuki_core.engine.rules.abilities.model import Ability
 from yasuki_core.engine.rules.abilities.registry import _ABILITIES, register_ability
@@ -52,7 +53,7 @@ def test_the_announcing_seat_is_recorded_until_the_action_is_forgotten():
     assert game.action_record.seat is P1
     sequence.forget_action(game)
     assert game.action_record.seat is None
-    assert game.action_record.targets == ()
+    assert action_targets(game) == ()
 
 
 def test_an_amount_declared_is_cleared_by_the_next_action_and_by_forgetting_it():
@@ -115,7 +116,7 @@ def test_a_chosen_target_is_recorded_on_the_action():
     session.act(P1, ActivateAbility("tanto"))
     session.submit(P1, DecisionResponse(("bystander",)))
 
-    assert session.game.action_record.targets == ("bystander",)
+    assert action_targets(session.game) == ("bystander",)
 
 
 def test_an_action_is_resolving_until_it_ends():
@@ -148,14 +149,15 @@ def test_an_action_backed_out_of_at_its_payment_is_no_longer_resolving():
     assert game.resolving == []
 
 
-def test_every_card_an_untargeted_ability_hits_is_recorded_on_the_action():
+def test_a_card_an_untargeted_ability_hits_is_not_recorded_as_the_actions_target():
+    """CR X.2: the word "target" must appear for the procedure to be considered targeting."""
     state = TableState.empty_two_seat()
     put_in_play(state, holding("traders", printed_id="moto_traders"))
     session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(P1, ActivateAbility("traders"))
 
-    assert session.game.action_record.targets == ("traders",)
+    assert action_targets(session.game) == ()
 
 
 RESPONSE_PROBE = "probe_response_targets_a_personality"
@@ -192,6 +194,6 @@ def test_a_responses_own_target_is_not_recorded_on_the_action_it_answers():
         session.submit(P1, DecisionResponse(("bystander",)))
 
         assert isinstance(session.game.action_record.action, ActivateAbility)
-        assert session.game.action_record.targets == ("traders",)
+        assert action_targets(session.game) == ()
     finally:
         _ABILITIES.pop(RESPONSE_PROBE)

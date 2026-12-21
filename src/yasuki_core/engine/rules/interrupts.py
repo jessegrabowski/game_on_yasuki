@@ -5,7 +5,7 @@ from typing import NamedTuple
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules import triggers
 from yasuki_core.engine.rules.abilities.costs import can_pay, priced_cost
-from yasuki_core.engine.rules.abilities.activation import ResolveAbility
+from yasuki_core.engine.rules.abilities.activation import ResolveAbility, action_targets
 from yasuki_core.engine.rules.abilities.model import CardLocation, Interrupt, InterruptLimit
 from yasuki_core.engine.rules.abilities.registry import (
     ability_for,
@@ -255,16 +255,17 @@ def legal_substitutes(
 ) -> tuple[str, ...]:
     """Those of ``candidate_ids`` the ability about to resolve could target in place of its chosen
     target: legal targets of the ability that are not the one already chosen (CR, Substitution and
-    Targets). What an Interrupt reading "the action targets X instead, if legal" offers."""
+    Targets). What an Interrupt reading "the action targets X instead, if legal" offers. Empty for
+    an ability that targets more or fewer than one card, which has no one target to stand in for."""
     source = game.table.cards_by_id[targeting.card_id]
     ability = ability_for(game, source, targeting.ability_key)
-    if ability is None:
+    if ability is None or len(targeting.target_ids) != 1:
         return ()
     legal = set(legal_targets(game, source, ability))
     return tuple(
         candidate
         for candidate in candidate_ids
-        if candidate in legal and candidate != targeting.target_id
+        if candidate in legal and candidate not in targeting.target_ids
     )
 
 
@@ -290,12 +291,15 @@ def foreseen_now(game: GameState) -> tuple[Effect, ...]:
 
 
 def held_action_targets(game: GameState) -> tuple[str, ...]:
-    """The cards the action held at the Interrupt step targets: those already recorded, and the
-    target of a targeting still waiting there to resolve, as an Interrupt substituting it leaves it
-    (CR, Action Sequence step D)."""
+    """The cards the action held at the Interrupt step targets: those of every targeting already
+    resolved, and the targets of a targeting still waiting there to resolve, as an Interrupt
+    substituting it leaves it (CR, Action Sequence step D)."""
     waiting = (triggers.as_modified(game, effect) for effect in foreseen_now(game))
-    return game.action_record.targets + tuple(
-        targeting.target_id for targeting in waiting if isinstance(targeting, ResolveAbility)
+    return action_targets(game) + tuple(
+        target_id
+        for targeting in waiting
+        if isinstance(targeting, ResolveAbility)
+        for target_id in targeting.target_ids
     )
 
 

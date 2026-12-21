@@ -1,3 +1,4 @@
+from collections.abc import Iterable
 from dataclasses import dataclass, replace
 
 from yasuki_core import ruleset
@@ -60,7 +61,9 @@ class PreGoldFocusing:
             )
         ]
 
-    def focus_total(self, game: GameState, duel: DuelRecord, seat: PlayerId) -> int:
+    def focus_added(
+        self, game: GameState, duel: DuelRecord, seat: PlayerId, focused: Iterable[L5RCard]
+    ) -> int:
         return 0
 
     def cleanup(self, game: GameState, duel: DuelRecord) -> list[Effect]:
