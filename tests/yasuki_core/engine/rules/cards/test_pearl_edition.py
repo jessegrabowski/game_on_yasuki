@@ -2,10 +2,13 @@ from yasuki_core import ruleset
 from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.replay.game_log import replay
+from yasuki_core.engine.rules.abilities.activation import action_targets
+from yasuki_core.engine.rules.board.queries import has_keyword
 from yasuki_core.engine.rules.duel.records import DuelOutcome
 from yasuki_core.engine.rules.stats.card_values import effective_chi
 from yasuki_core.engine.rules.stats.ongoing_grants import named_duel_stat
 from yasuki_core.engine.rules.turn.structure import RoundKind
+from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.vocabulary.actions import (
     ActivateAbility,
     DeclareAttack,
@@ -17,6 +20,7 @@ from yasuki_core.engine.rules.vocabulary.decisions import (
     DecisionResponse,
     STRIKE,
     assignment_token,
+    focus_token,
 )
 from yasuki_core.engine.session import EngineSession
 from yasuki_core.engine.table import TableState, ZoneKey, ZoneRole, location_of
@@ -28,6 +32,7 @@ from tests.yasuki_core.engine.builders import (
     combat_segment,
     end_phase,
     end_turn,
+    focus_card,
     holding,
     personality,
     province_card,
@@ -41,6 +46,112 @@ from tests.yasuki_core.engine.rules.duel.conftest import CHALLENGE_ABILITY, CHAL
 
 
 P1, P2 = PlayerId.P1, PlayerId.P2
+
+
+# --- Double Chi ---
+
+
+def _double_chi_duel(*, performers: tuple[str, ...] = ("priest",)) -> EngineSession:
+    """P1's challenger about to duel P2's rival, both with 3 Chi. P1 holds Double Chi and a card
+    of Focus Value 2 and controls a Shugenja per id in ``performers``. P2 holds a card of Focus
+    Value 1."""
+    state = TableState.empty_two_seat()
+    put_in_play(state, register(state, stronghold(P1)))
+    put_in_play(state, personality("mine", owner=P1, printed_id=CHALLENGE_PROBE, chi=3))
+    for performer in performers:
+        put_in_play(state, personality(performer, owner=P1, keywords=(keywords.SHUGENJA,)))
+    put_in_play(state, personality("theirs", owner=P2, chi=3))
+    kiho = L5RCard.of(
+        ActionPrint,
+        id="kiho",
+        printed_id="double_chi",
+        name="Double Chi",
+        side=Side.FATE,
+        owner=P1,
+        gold_cost=0,
+        keywords=(keywords.KIHO,),
+    )
+    for card in (kiho, focus_card("P1-two", P1, 2), focus_card("P2-one", P2, 1)):
+        _in_hand(state, card)
+    return EngineSession.start(state, P1, ruleset=ruleset.IMPERIAL)
+
+
+def _challenge_with_mine(session: EngineSession) -> None:
+    session.act(P1, ActivateAbility("mine"))
+    session.submit(P1, DecisionResponse(("theirs",)))
+
+
+def test_double_chi_doubles_the_focus_values_played_for_its_target():
+    with probe_ability(CHALLENGE_PROBE, CHALLENGE_ABILITY):
+        session = _double_chi_duel()
+        _challenge_with_mine(session)
+
+        session.act(P1, PlayStrategy("kiho"))
+        session.submit(P1, DecisionResponse(("mine",)))
+
+        mine = session.game.table.cards_by_id["mine"]
+        assert session.game.table.cards_by_id["priest"].bowed
+        assert has_keyword(session.game, mine, keywords.DOUBLE_CHI)
+
+        session.submit(P2, DecisionResponse((focus_token("P2-one"),)))
+        # P2 has nothing left to focus once P1 has, so the duel strikes for it.
+        session.submit(P1, DecisionResponse((focus_token("P1-two"),)))
+
+        assert session.game.duel.outcome.totals == {P1: 3 + 2 * 2, P2: 3 + 1}
+        assert not has_keyword(session.game, mine, keywords.DOUBLE_CHI)
+        assert replay(session.log).table == session.game.table
+
+
+def test_double_chis_target_is_not_among_the_targets_of_the_action_that_created_the_duel():
+    with probe_ability(CHALLENGE_PROBE, CHALLENGE_ABILITY):
+        session = _double_chi_duel()
+        _challenge_with_mine(session)
+        assert session.game.round.kind is RoundKind.DUEL_WINDOW
+        assert action_targets(session.game) == ("theirs",)
+
+        session.act(P1, PlayStrategy("kiho"))
+        session.submit(P1, DecisionResponse(("mine",)))
+
+        assert action_targets(session.game) == ("theirs",)
+
+
+def test_double_chi_is_offered_only_as_the_personality_enters_the_duel():
+    with probe_ability(CHALLENGE_PROBE, CHALLENGE_ABILITY):
+        session = _double_chi_duel()
+        assert PlayStrategy("kiho") not in session.legal_actions(P1)
+
+        _challenge_with_mine(session)
+        assert PlayStrategy("kiho") in session.legal_actions(P1)
+
+        session.act(P1, Pass())
+        session.submit(P2, DecisionResponse((focus_token("P2-one"),)))
+
+        assert PlayStrategy("kiho") not in session.legal_actions(P1)
+
+
+def test_double_chi_asks_which_monk_or_shugenja_performs_it_when_there_are_several():
+    with probe_ability(CHALLENGE_PROBE, CHALLENGE_ABILITY):
+        session = _double_chi_duel(performers=("priest", "acolyte"))
+        _challenge_with_mine(session)
+
+        session.act(P1, PlayStrategy("kiho"))
+        assert session.game.pending.candidates == ("priest", "acolyte")
+        session.submit(P1, DecisionResponse(("acolyte",)))
+        session.submit(P1, DecisionResponse(("mine",)))
+
+        cards = session.game.table.cards_by_id
+        assert (cards["acolyte"].bowed, cards["priest"].bowed) == (True, False)
+        assert has_keyword(session.game, cards["mine"], keywords.DOUBLE_CHI)
+        assert replay(session.log).table == session.game.table
+
+
+def test_double_chi_is_not_offered_with_no_unbowed_monk_or_shugenja_to_perform_it():
+    with probe_ability(CHALLENGE_PROBE, CHALLENGE_ABILITY):
+        session = _double_chi_duel()
+        session.game.table.cards_by_id["priest"].bow()
+        _challenge_with_mine(session)
+
+        assert PlayStrategy("kiho") not in session.legal_actions(P1)
 
 
 # --- Fantastic Gardens ---

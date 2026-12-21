@@ -81,7 +81,8 @@ Every method that acts returns effects for the duel to resolve, so an arc that a
 Value as its card is focused is expressible without the duel knowing. `focus_added` is the other half
 of that seam: it returns zero for such an arc, and the sum of the focused cards' `Stat.FOCUS` for
 this one. The duel's total and the total a viewer is shown both ask it, the second over only the
-cards that viewer may read.
+cards that viewer may read. The Imperial ruleset's procedure is this one with the Double Chi trait
+of the Jade Edition rulebook, which doubles what is focused for a Personality carrying it.
 
 ## The strike, the reveal, and the Focus Effects
 

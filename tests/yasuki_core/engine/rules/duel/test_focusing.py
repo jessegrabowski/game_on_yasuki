@@ -8,7 +8,9 @@ from yasuki_core.engine.rules.abilities.model import Ability
 from yasuki_core.engine.rules.board.queries import personalities_in_play
 from yasuki_core.engine.rules.duel import focusing as focusing_rules
 from yasuki_core.engine.rules.duel import resolution
-from yasuki_core.engine.rules.duel.focusing import TWENTY_FESTIVALS_FOCUSING
+from yasuki_core.engine.rules.duel.focusing import IMPERIAL_FOCUSING, TWENTY_FESTIVALS_FOCUSING
+from yasuki_core.engine.rules.projection import project
+from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.vocabulary.segments import DuelStep
 from yasuki_core.engine.rules.effects import StartDuel
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming, ActivateAbility
@@ -231,3 +233,33 @@ def test_the_focus_value_lands_on_the_duel_stat_only_where_the_arc_says_so():
         procedure = session.game.ruleset.focus_procedure
         assert procedure.focus_added(session.game, duel, P2, focused) == 0
         assert resolution.duel_total(session.game, duel, P2) == 4
+
+
+@pytest.mark.parametrize(
+    ("procedure", "focus_added"),
+    [(TWENTY_FESTIVALS_FOCUSING, 1), (IMPERIAL_FOCUSING, 2)],
+    ids=["twenty_festivals", "imperial"],
+)
+def test_a_double_chi_personality_doubles_its_focus_values_only_under_the_imperial_procedure(
+    procedure, focus_added
+):
+    state = TableState.empty_two_seat()
+    put_in_play(state, personality("challenger", owner=P1, printed_id=FOCUS_PROBE))
+    put_in_play(state, personality("rival", owner=P2, keywords=(keywords.DOUBLE_CHI,)))
+    for seat in PlayerId:
+        state.zones[ZoneKey(seat, ZoneRole.HAND)].add(
+            register(state, focus_card(f"{seat.name}-h0", seat, 1))
+        )
+    with probe_ability(FOCUS_PROBE, DUEL_ABILITY):
+        session = EngineSession.start(state, P1, ruleset=focused_by(procedure))
+        _challenge(session)
+        session.submit(P2, DecisionResponse((focus_token("P2-h0"),)))
+
+        # P2 reads its own focused card, and P1 sees only its back.
+        assert project(session.game, P2).duel.challenged.total == 3 + focus_added
+        assert project(session.game, P1).duel.challenged.total == 3
+
+        # P2 has nothing left to focus once P1 has, so the duel strikes for it.
+        session.submit(P1, DecisionResponse((focus_token("P1-h0"),)))
+
+        assert session.game.duel.outcome.totals == {P1: 3 + 1, P2: 3 + focus_added}

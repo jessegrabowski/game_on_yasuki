@@ -7,6 +7,7 @@ from yasuki_core.engine.rules.board.clans import is_clan
 from yasuki_core.engine.rules.board.queries import (
     opposed_units_in_battle,
     opposing_units_in_battle,
+    owned_carrying,
     units_at,
 )
 from yasuki_core.engine.rules.duel.procedure import (
@@ -24,21 +25,87 @@ from yasuki_core.engine.rules.effects import (
     ExemptFromResolutionBow,
     GainHonor,
     GrantDuelStat,
+    GrantKeyword,
     GrantModifier,
     StartDuel,
+    Unpayable,
 )
 from yasuki_core.engine.rules.gold.discounts import recruit_discount
 from yasuki_core.engine.rules.rulebook.lobby import register_may_not_lobby
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.triggers import choice_resolver
 from yasuki_core.engine.rules.turn.structure import DUEL_CONSEQUENCES
+from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming
 from yasuki_core.engine.rules.vocabulary.game_events import (
+    DuelDeclared,
     FocusEffectsResolved,
 )
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Stat
 from yasuki_core.engine.rules.vocabulary.segments import BattleSegment
 from yasuki_core.game_pieces.cards import L5RCard
+
+
+# --- Double Chi ---
+
+
+def _double_chi_performers(game: GameState, seat: PlayerId) -> tuple[str, ...]:
+    """Your unbowed Monks and Shugenja, any of which may perform the Kiho."""
+    return tuple(
+        card.id
+        for card in owned_carrying(game, seat, keywords.MONK, keywords.SHUGENJA)
+        if not card.bowed
+    )
+
+
+def _double_chi_cost(game: GameState, source: L5RCard) -> list[Effect]:
+    """ "Bow your performing Monk or Shugenja", the seat picking among several."""
+    performers = _double_chi_performers(game, source.owner)
+    if not performers:
+        return [Unpayable(f"{source.owner.name} has no unbowed Monk or Shugenja")]
+    if len(performers) == 1:
+        return [Bow(performers[0])]
+    return [Choose(source.owner, performers, 1, 1, "double_chi_performer", source.id)]
+
+
+@choice_resolver(
+    "double_chi_performer", prompt="Double Chi: choose your performing Monk or Shugenja to bow"
+)
+def _resolve_double_chi_performer(
+    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+) -> list[Effect]:
+    return [Bow(chosen[0])]
+
+
+def _double_chi_targets(game: GameState, source: L5RCard) -> list[str]:
+    """Your Personality in the duel, once it has entered and before anything else in the duel has
+    happened."""
+    duel = game.duel_being_fought
+    if duel is None or not isinstance(duel_step_announced(game), DuelDeclared):
+        return []
+    if source.owner not in (duel.challenger, duel.challenged):
+        return []
+    return [duel.duelist_of(source.owner)]
+
+
+def _double_chi_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+    """ "Give him Double Chi until the duel ends." """
+    return [GrantKeyword(source.id, target.id, keywords.DOUBLE_CHI, DUEL_CONSEQUENCES)]
+
+
+register_ability(
+    "double_chi",
+    Ability(
+        timings=(ActionTiming.RESPONSE,),
+        keywords=frozenset({keywords.KIHO}),
+        cost=_double_chi_cost,
+        targets=_double_chi_targets,
+        targeting_message="your Personality in the duel",
+        effects=_double_chi_effects,
+        located_at=(CardLocation.HAND,),
+        ruleset=ruleset.IMPERIAL.name,
+    ),
+)
 
 
 # --- Fantastic Gardens ---
