@@ -96,6 +96,7 @@ the order they are written" (CR, Order of Effects).
    LookAtHand
    LookAtTop
    EndLook
+   ShowTo
    LoseGame
    WinGame
    MeleeAttack
@@ -175,6 +176,7 @@ left play reads it as it was (CR, References to Other Points in Time).
    Dishonored
    EnteredPlay
    FavorDiscarded
+   HiddenCardsShown
    HonorChanged
    LastKnownState
    NextTime

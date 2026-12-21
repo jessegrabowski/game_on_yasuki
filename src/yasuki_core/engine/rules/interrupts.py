@@ -196,15 +196,22 @@ def _within_limit(game: GameState, seat: PlayerId, card: L5RCard, interrupt: Int
             once = game.ruleset.abilities_once_per_turn
             return not (once and used_this_turn(game, card, INTERRUPT_TAG))
         case InterruptLimit.ONCE_PER_ACTION:
-            return (_action_tag(card, interrupt), seat) not in game.action_record.interrupts_taken
+            use = interrupt.key or card.id
+            return not any(
+                taken.seat is seat and _use_taken(taken.action) == use
+                for taken in triggers.taken_under_the_action(game)
+            )
         case InterruptLimit.UNLIMITED:
             return True
 
 
-def _action_tag(card: L5RCard, interrupt: Interrupt) -> str:
-    """What a once-per-action Interrupt is recorded under in ``interrupts_taken``: its key, so a
-    seat's second card carrying the same keyword is held to the same limit."""
-    return interrupt.key or card.id
+def _use_taken(action: Action) -> str | None:
+    """The once-per-action use ``action`` spent, where it took an Interrupt: the Interrupt's key,
+    so a seat's second card carrying the same keyword is held to the same limit, and otherwise
+    its card."""
+    if not isinstance(action, PlayInterrupt):
+        return None
+    return action.interrupt_key or action.card_id
 
 
 def _affordable(game: GameState, seat: PlayerId, offer: InterruptOffer) -> bool:
@@ -500,22 +507,19 @@ def _play(
         return
     purchase = interrupt.purchase(game, card, plays_card=False)
     paid = priced_cost(game, purchase, interrupt.cost(game, card))
-    claimed = _claim(game, seat, card, interrupt)
+    claimed = _claim(card, interrupt)
     # Queued beneath the payment, so the cost is paid, and what reacts to it resolves, first.
     game.stack.append(ApplyEffects(interruption.effects, provenance))
     triggers.pay_costs(game, [*claimed, *paid])
 
 
-def _claim(game: GameState, seat: PlayerId, card: L5RCard, interrupt: Interrupt) -> list[Effect]:
-    """Spend the use of ``interrupt`` its limit counts. A once-per-action use is recorded now, and a
-    once-per-turn use is returned as the effect that claims it, to resolve with the cost."""
+def _claim(card: L5RCard, interrupt: Interrupt) -> list[Effect]:
+    """The effects that spend the use of ``interrupt`` its limit counts, to resolve with the cost.
+    A once-per-action use needs none: it is read from the Interrupts taken under the action."""
     match interrupt.limit:
         case InterruptLimit.ONCE_PER_TURN:
             return [SpendOncePerTurn(card.id, INTERRUPT_TAG)]
-        case InterruptLimit.ONCE_PER_ACTION:
-            game.action_record.interrupts_taken.add((_action_tag(card, interrupt), seat))
-            return []
-        case InterruptLimit.UNLIMITED:
+        case InterruptLimit.ONCE_PER_ACTION | InterruptLimit.UNLIMITED:
             return []
 
 

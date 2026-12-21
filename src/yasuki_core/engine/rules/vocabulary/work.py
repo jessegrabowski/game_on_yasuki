@@ -290,18 +290,12 @@ class ActionRecord:
         How many rounds stood suspended beneath the round the action was taken in. An action
         taken in a step opened over another is one deeper than the action the step answers.
         Default 0.
-    interrupts_taken : set of (str, PlayerId), optional
-        The once-per-action rulebook Interrupts taken against the action, as the Interrupt's key
-        and the seat that took it. Default none.
     interrupts_offered : bool, optional
         Whether the action has opened its Interrupt step (CR, Action Sequence step D). Default
         False.
     modifications : list of Modification, optional
         What the Interrupts taken against the action make of its effects, each bound to the
         effect it answers and applied as that effect comes up to resolve. Default none.
-    hidden_card_shown : bool, optional
-        Whether the action has shown a seat a hidden card, as a search does, after which no
-        decision it raises may be backed out of. Default False.
     beneath : list of Walk or ActionNode, optional
         Each walk begun beneath the action, and each action taken while it resolved, once ended,
         in the order they began. Its :class:`~.ActionNode` is built from them, and they stay once
@@ -311,8 +305,6 @@ class ActionRecord:
     action: Action | None = None
     seat: PlayerId | None = None
     rounds_beneath: int = 0
-    interrupts_taken: set[tuple[str, PlayerId]] = field(default_factory=set)
     interrupts_offered: bool = False
     modifications: list[Modification] = field(default_factory=list)
-    hidden_card_shown: bool = False
     beneath: list[Walk | ActionNode] = field(default_factory=list)

@@ -44,6 +44,11 @@ that has read the top of its deck holds information it cannot give back, so the 
 offered at the cost and at the target is gone from the moment the look opens. This is the same
 ruling the rulebook Legacy search has always had, applied to every card of the class at once.
 
+A look that has closed still bars the Cancel. Every effect that shows a seat a card it had not seen
+announces {class}`~.HiddenCardsShown`, and {func}`~.shown_hidden_cards` reads it from the
+resolution tree: what is still resolving, and each action taken under it, until the action
+announces its resolution.
+
 ## An order
 
 {class}`~.ArrangeCards` is the one decision the class needed that nothing else asked. Its answer
