@@ -10,6 +10,7 @@ from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId, Rulebook, Trait
 from yasuki_core.engine.replay.game_log import replay
 from yasuki_core.engine.rules import legality
+from yasuki_core.engine.rules.abilities.activation import action_targets
 from yasuki_core.engine.rules.abilities.costs import bow_cost, can_pay, no_cost
 from yasuki_core.engine.rules.abilities.idioms import PITCH, ask_who_loses_honor
 from yasuki_core.engine.rules.abilities.model import (
@@ -5749,7 +5750,7 @@ def test_the_personality_chosen_is_the_actions_target():
     session.act(PLAYER, PlayStrategy(card.id))
     _answer_everything(session, amount=8)
 
-    assert session.game.action_record.targets == ("dear",)
+    assert action_targets(session.game) == ("dear",)
     assert session.game.action_record.amount_declared == 8
 
 
@@ -10537,7 +10538,7 @@ def test_final_sacrifice_targets_a_yojimbo_and_the_action_goes_for_him_instead()
     on_the_table = {card.id for card in session.game.table.battlefield.cards}
     assert "courtier" in on_the_table and not session.game.table.cards_by_id["courtier"].bowed
     assert "yojimbo" not in on_the_table
-    assert session.game.action_record.targets == ("yojimbo",)
+    assert action_targets(session.game) == ("yojimbo",)
 
 
 def test_final_sacrifice_is_not_offered_when_no_yojimbo_is_a_legal_target():
@@ -10556,7 +10557,6 @@ def test_final_sacrifice_answers_the_targeting_and_not_what_the_action_then_does
     put_in_play(game, personality("yojimbo", keywords=("Yojimbo",)))
     _strategy(game.table, "sacrifice", "final_sacrifice", P1)
     game.action_record.action = ActivateAbility("P2-src")
-    game.action_record.targets = ("courtier",)
 
     resolve_action_effects(game, [Bow("courtier")])
 

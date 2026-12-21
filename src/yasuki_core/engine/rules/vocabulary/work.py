@@ -292,9 +292,6 @@ class ActionRecord:
         Default 0.
     taken : str, optional
         The action worded for a player, as "the Recruit of Courts of Otosan Uchi". Default empty.
-    targets : tuple of str, optional
-        Every card the action has targeted or, where it hits every target, affected. A card
-        picked inside a later question is not among them. Default none.
     amount_declared : int or None, optional
         The amount the action's player declared for it (CR, Action Sequence step B). Default
         None.
@@ -324,7 +321,6 @@ class ActionRecord:
     seat: PlayerId | None = None
     rounds_beneath: int = 0
     taken: str = ""
-    targets: tuple[str, ...] = ()
     amount_declared: int | None = None
     options_declared: tuple[str, ...] = ()
     interrupts_taken: set[tuple[str, PlayerId]] = field(default_factory=set)

@@ -5,7 +5,7 @@ from typing import NamedTuple
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules import triggers
 from yasuki_core.engine.rules.abilities.costs import can_pay, priced_cost
-from yasuki_core.engine.rules.abilities.activation import ResolveAbility
+from yasuki_core.engine.rules.abilities.activation import ResolveAbility, action_targets
 from yasuki_core.engine.rules.abilities.model import CardLocation, Interrupt, InterruptLimit
 from yasuki_core.engine.rules.abilities.registry import (
     ability_for,
@@ -291,11 +291,11 @@ def foreseen_now(game: GameState) -> tuple[Effect, ...]:
 
 
 def held_action_targets(game: GameState) -> tuple[str, ...]:
-    """The cards the action held at the Interrupt step targets: those already recorded, and the
-    targets of a targeting still waiting there to resolve, as an Interrupt substituting it leaves
-    it (CR, Action Sequence step D)."""
+    """The cards the action held at the Interrupt step targets: those of every targeting already
+    resolved, and the targets of a targeting still waiting there to resolve, as an Interrupt
+    substituting it leaves it (CR, Action Sequence step D)."""
     waiting = (triggers.as_modified(game, effect) for effect in foreseen_now(game))
-    return game.action_record.targets + tuple(
+    return action_targets(game) + tuple(
         target_id
         for targeting in waiting
         if isinstance(targeting, ResolveAbility)

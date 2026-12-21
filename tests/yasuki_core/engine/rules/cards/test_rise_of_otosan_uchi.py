@@ -6,6 +6,7 @@ from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId, Rulebook
 from yasuki_core.engine.replay.game_log import replay
 from yasuki_core.engine.rules import legality
+from yasuki_core.engine.rules.abilities.activation import action_targets
 from yasuki_core.engine.rules.abilities.costs import no_cost
 from yasuki_core.engine.rules.abilities.idioms import PITCH
 from yasuki_core.engine.rules.abilities.model import Ability, itself
@@ -557,7 +558,7 @@ def test_every_personality_bound_is_a_target_of_the_action():
     pay(session, P1)
     session.submit(P1, DecisionResponse(("acolyte", "novice")))
 
-    assert session.game.action_record.targets == ("acolyte", "novice")
+    assert action_targets(session.game) == ("acolyte", "novice")
 
 
 def test_a_negation_of_the_spells_actions_binds_no_one():

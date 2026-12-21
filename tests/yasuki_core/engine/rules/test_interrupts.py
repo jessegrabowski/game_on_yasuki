@@ -10,6 +10,7 @@ from yasuki_core.engine.rules import interrupts, legality
 from yasuki_core.engine.rules.abilities.activation import (
     ApplyAbilityEffects,
     ResolveAbility,
+    action_targets,
     apply_ability_target,
     defer_ability,
 )
@@ -360,6 +361,21 @@ register_interrupt(
         targets=lambda game, source, targeting: interrupts.legal_substitutes(
             game, targeting, [card.id for card in owned_personalities(game, source.owner)]
         ),
+    ),
+)
+
+
+register_interrupt(
+    "bow_another_probe",
+    Interrupt(
+        label="Interrupt: bow your target Personality as the action bows a card",
+        answers=Bow,
+        interrupt=lambda game, source, effect, target: Interruption(
+            effect, effects=(Bow(target.id),)
+        ),
+        targets=lambda game, source, effect: [
+            card.id for card in owned_personalities(game, source.owner) if not card.bowed
+        ],
     ),
 )
 
@@ -1123,8 +1139,7 @@ def _substitution_game(*, stand_in_bowed: bool = False, probe_cost: int = 0) -> 
     if stand_in_bowed:
         stand_in.bow()
     _strategy(game.table, "P1-sub", "substitute_probe", P1, gold_cost=probe_cost)
-    game.action_record.action = ActivateAbility(source.id)
-    game.action_record.seat = P2
+    game.action_record = begin_action(game, ActivateAbility(source.id), P2)
     return game
 
 
@@ -1144,7 +1159,7 @@ def test_a_negation_of_the_actions_effects_leaves_what_it_targeted():
         game, [TARGETING.built(game)], provenance=action_provenance(game, "P2-src")
     )
 
-    assert game.action_record.targets == ("P1-victim",)
+    assert action_targets(game) == ("P1-victim",)
     assert not game.table.cards_by_id["P1-victim"].bowed
     assert "P1-victim" in _on_the_table(game)
 
@@ -1162,7 +1177,7 @@ def test_the_actions_targeting_is_held_at_the_step_ahead_of_what_it_does():
         "destroy P1-victim",
     ]
     assert not game.table.cards_by_id["P1-victim"].bowed
-    assert game.action_record.targets == ()
+    assert action_targets(game) == ()
 
 
 def test_a_targeting_of_two_cards_offers_no_substitute_and_resolves_against_both():
@@ -1175,7 +1190,7 @@ def test_a_targeting_of_two_cards_offers_no_substitute_and_resolves_against_both
 
     assert game.pending is None
     assert _on_the_table(game) & {"P1-victim", "P1-stand-in"} == set()
-    assert game.action_record.targets == ("P1-victim", "P1-stand-in")
+    assert action_targets(game) == ("P1-victim", "P1-stand-in")
 
 
 def test_an_ability_targeting_two_cards_holds_one_targeting_naming_both_at_the_step():
@@ -1187,7 +1202,7 @@ def test_an_ability_targeting_two_cards_holds_one_targeting_naming_both_at_the_s
 
     assert interrupts.foreseen_now(game)[0].describe() == "P2-src targets P1-victim, P1-stand-in"
     assert interrupts.held_action_targets(game) == ("P1-victim", "P1-stand-in")
-    assert game.action_record.targets == ()
+    assert action_targets(game) == ()
 
 
 def test_a_targeting_waiting_at_the_step_counts_among_the_held_actions_targets():
@@ -1195,7 +1210,7 @@ def test_a_targeting_waiting_at_the_step_counts_among_the_held_actions_targets()
 
     resolve_action_effects(game, [TARGETING])
 
-    assert game.action_record.targets == ()
+    assert action_targets(game) == ()
     assert interrupts.held_action_targets(game) == ("P1-victim",)
 
 
@@ -1219,7 +1234,20 @@ def test_an_ability_that_takes_no_target_targets_nothing_at_the_step_or_once_res
         action_sequence.perform(game, Pass())
 
     assert "P1-victim" not in _on_the_table(game)
-    assert game.action_record.targets == ()
+    assert action_targets(game) == ()
+
+
+def test_an_interrupts_own_target_is_not_among_the_targets_of_the_action_it_answers():
+    game = _substitution_game()
+    _strategy(game.table, "P1-bow", "bow_another_probe", P1)
+    resolve_action_effects(game, [TARGETING])
+
+    action_sequence.perform(game, PlayInterrupt("P1-bow"))
+    action_sequence.submit(game, DecisionResponse(("P1-stand-in",)))
+    sequence.run_stack(game)
+
+    assert game.table.cards_by_id["P1-stand-in"].bowed
+    assert action_targets(game) == ("P1-victim",)
 
 
 def test_the_held_actions_designators_outlast_an_interrupt_announced_against_it():
@@ -1256,7 +1284,7 @@ def test_substituting_the_target_resolves_the_whole_ability_against_the_stand_in
     assert game.pending is None
     assert "P1-victim" in _on_the_table(game) and not game.table.cards_by_id["P1-victim"].bowed
     assert "P1-stand-in" not in _on_the_table(game)
-    assert game.action_record.targets == ("P1-stand-in",)
+    assert action_targets(game) == ("P1-stand-in",)
 
 
 def test_a_stand_in_the_action_could_not_target_is_not_offered():

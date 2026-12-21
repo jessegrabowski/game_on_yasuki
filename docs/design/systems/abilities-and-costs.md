@@ -255,9 +255,10 @@ a fourth argument. A card whose `targets` finds nothing is not offered.
 The action's targeting is itself the first effect in the window. Once a seat has chosen an ability's
 targets, {func}`~.apply_ability_target` resolves a single
 {class}`~yasuki_core.engine.rules.abilities.activation.ResolveAbility` effect carrying what every
-"target" phrase took: performing it records the targets as the action's and produces the ability's
-effects against them as its follow-on. That is where "the action targets him instead of another
-card, if legal" lives. {card}`Final Sacrifice` answers `ResolveAbility` and replaces it with one
+"target" phrase took: performing it produces the ability's effects against them as its follow-on,
+and once it has resolved {func}`~yasuki_core.engine.rules.abilities.activation.action_targets` reads
+the action's targets from it on the resolution tree. That effect is where "the action targets him
+instead of another card, if legal" lives. {card}`Final Sacrifice` answers `ResolveAbility` and replaces it with one
 naming the Yojimbo, so the ability is built against him and nothing has to be redirected. "If legal"
 is {func}`~yasuki_core.engine.rules.interrupts.legal_substitutes`: of the cards the Interrupt names,
 those the ability could target other than the one chosen, and none where the ability targets more or

@@ -6,6 +6,7 @@ from yasuki_core.game_pieces.constants import Side
 from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.board.seats import cards_in_play, cards_named
+from yasuki_core.engine.rules.abilities.activation import action_targets
 from yasuki_core.engine.rules.abilities.costs import bow_cost, declare_amount, no_cost
 from yasuki_core.engine.rules.abilities.idioms import (
     declarable_gold,
@@ -1470,10 +1471,7 @@ def _worn_jingasa_action_resolved(ctx: TriggerContext) -> list[Effect]:
     wearer = attached_to(ctx.game, ctx.card)
     if wearer is None or ctx.event.seat is not ctx.card.owner:
         return []
-    if (
-        keywords.KIHO not in action_keywords(ctx.game)
-        or wearer.id not in ctx.game.action_record.targets
-    ):
+    if keywords.KIHO not in action_keywords(ctx.game) or wearer.id not in action_targets(ctx.game):
         return []
     bonus = GrantModifier(
         ctx.card.id, wearer.id, Stat.FORCE, JINGASA_KIHO_FORCE, Duration.UNTIL_END_OF_TURN

@@ -3,6 +3,7 @@ import pytest
 from yasuki_core import ruleset
 from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId
+from yasuki_core.engine.rules.abilities.activation import action_targets
 from yasuki_core.engine.rules.abilities.costs import no_cost
 from yasuki_core.engine.rules.abilities.idioms import register_event_entry
 from yasuki_core.engine.rules.abilities.model import Ability
@@ -454,7 +455,7 @@ def test_the_daimyos_gift_turns_a_card_in_the_target_province_face_up_while_bowe
     session.submit(P2, DecisionResponse((province.token,)))
 
     assert session.game.table.cards_by_id["hidden"].face_up
-    assert session.game.action_record.targets == (province.token,)
+    assert action_targets(session.game) == (province.token,)
 
 
 def test_the_daimyos_gift_may_target_a_province_with_no_card_to_turn():

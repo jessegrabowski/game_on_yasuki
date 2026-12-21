@@ -17,7 +17,6 @@ from yasuki_core.engine.rules.vocabulary.decisions import (
 )
 from yasuki_core.engine.rules.legality import choosable_targets, group_targets
 from yasuki_core.engine.rules.state import GameState, claim_once_per_turn, used_this_turn
-from yasuki_core.engine.rules.turn.structure import RoundKind
 from yasuki_core.game_pieces.cards import L5RCard
 
 
@@ -175,11 +174,13 @@ class ResolveAbility(Effect):
     """An ability about to resolve against the targets its seat chose: the action's targeting, held
     at the Interrupt step ahead of everything the ability does (CR, Action Sequence step D).
 
-    Performing it records the targets as the action's and hands the ability's effects against
-    them on as its follow-on. The effects are built once, as the targets are chosen, so what
-    the Interrupt window forecasts is what resolves and an Interrupt bound to one of them finds
-    it. An Interrupt that substitutes targeting replaces this effect with one naming the new
-    target and no built effects, so the ability is built afresh against that target.
+    Performing it changes nothing on the board and hands the ability's effects against the
+    targets on as its follow-on. Once it has resolved it stands on the resolution tree, which is
+    where :func:`~.action_targets` reads what the action targeted. The effects are built once, as
+    the targets are chosen, so what the Interrupt window forecasts is what resolves and an
+    Interrupt bound to one of them finds it. An Interrupt that substitutes targeting replaces this
+    effect with one naming the new target and no built effects, so the ability is built afresh
+    against that target.
 
     Attributes
     ----------
@@ -219,7 +220,6 @@ class ResolveAbility(Effect):
         return f"{source.name} targets {named}"
 
     def perform(self, game: GameState) -> list[GameEvent]:
-        _record_targets(game, self.target_ids)
         return []
 
     def is_negatable(self, game: GameState) -> bool:
@@ -333,8 +333,14 @@ def lapsed_targets(game: GameState, effects: tuple[Effect, ...]) -> frozenset[st
     return frozenset(lapsed)
 
 
-def _record_targets(game: GameState, target_ids: tuple[str, ...]) -> None:
-    """Add ``target_ids`` to the resolving action's record, unless the ability is a Response: the
-    record then belongs to the action being responded to, which every responder reads."""
-    if game.round.kind is not RoundKind.RESPONSE:
-        game.action_record.targets += target_ids
+def action_targets(game: GameState) -> tuple[str, ...]:
+    """Everything the action last taken outside a step has targeted, in the order its targetings
+    resolved and as an Interrupt substituting one left it. What an Interrupt or a Response
+    targets is left out, as its own action's. A card picked inside a later question is not among
+    them, and neither is anything an ability that takes no target affects (CR X.2). Empty where
+    no action has been taken."""
+    return tuple(
+        target_id
+        for targeting in triggers.action_performed(game, ResolveAbility)
+        for target_id in targeting.target_ids
+    )
