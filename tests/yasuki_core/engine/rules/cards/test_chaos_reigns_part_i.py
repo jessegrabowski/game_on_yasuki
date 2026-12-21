@@ -537,6 +537,15 @@ def test_latest_fashions_gains_honor_after_a_political_action_targeting_its_wear
         assert ActivateAbility("kimono") in session.legal_actions(P1)
 
 
+def test_latest_fashions_is_not_offered_after_a_political_action_targeting_another():
+    with probe_ability(POLITICAL_PROBE, _bow_a_personality(frozenset({keywords.POLITICAL}))):
+        session = _fashions_on_doji()
+        session.act(P1, ActivateAbility("envoy"))
+        session.submit(P1, DecisionResponse(("envoy",)))
+
+        assert ActivateAbility("kimono") not in session.legal_actions(P1)
+
+
 def test_latest_fashions_is_not_offered_after_a_plain_action():
     with (
         probe_ability(POLITICAL_PROBE, _bow_a_personality(frozenset({keywords.POLITICAL}))),

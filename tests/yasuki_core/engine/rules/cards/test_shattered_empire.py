@@ -4713,6 +4713,8 @@ def test_ancient_tome_draws_a_card_for_its_gold_and_its_bow():
     session.act(P1, ActivateAbility("tome"))
     pay(session, P1)
 
+    assert session.game.pending is None
+    assert action_targets(session.game) == ()
     assert _hand(session) == ["P1-fd0"]
     assert session.game.table.cards_by_id["tome"].bowed
     assert session.game.gold[P1] == 0  # 3 produced, 3 spent
