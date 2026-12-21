@@ -290,8 +290,6 @@ class ActionRecord:
         How many rounds stood suspended beneath the round the action was taken in. An action
         taken in a step opened over another is one deeper than the action the step answers.
         Default 0.
-    taken : str, optional
-        The action worded for a player, as "the Recruit of Courts of Otosan Uchi". Default empty.
     amount_declared : int or None, optional
         The amount the action's player declared for it (CR, Action Sequence step B). Default
         None.
@@ -320,7 +318,6 @@ class ActionRecord:
     action: Action | None = None
     seat: PlayerId | None = None
     rounds_beneath: int = 0
-    taken: str = ""
     amount_declared: int | None = None
     options_declared: tuple[str, ...] = ()
     interrupts_taken: set[tuple[str, PlayerId]] = field(default_factory=set)

@@ -19,6 +19,7 @@ yasuki_core.engine.rules.projection
 
 .. autosummary::
 
+    describe_action
     project
     unit_view
 

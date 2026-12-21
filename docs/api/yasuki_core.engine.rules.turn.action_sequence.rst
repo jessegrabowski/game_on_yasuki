@@ -8,7 +8,6 @@ yasuki_core.engine.rules.turn.action_sequence
 .. autosummary::
 
     cancel
-    describe_action
     perform
     submit
 

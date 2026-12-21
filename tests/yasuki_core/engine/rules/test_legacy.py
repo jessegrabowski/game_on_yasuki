@@ -19,6 +19,7 @@ from yasuki_core.engine.rules.abilities.registry import register_interrupt
 from yasuki_core.engine.rules.board.queries import rulebook_proxy
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility, Pass, PlayInterrupt
 from yasuki_core.engine.rules.vocabulary.decisions import ChooseCards, DecisionResponse
+from yasuki_core.engine.rules.projection import project
 from yasuki_core.engine.rules.triggers import action_did
 from yasuki_core.engine.rules.vocabulary.game_events import ActionResolved, CardDiscarded
 from yasuki_core.engine.rules.effects import Effect, Negated, TakeFavor
@@ -585,9 +586,7 @@ def test_the_search_waits_for_the_interrupt_step_after_the_banish():
     session.submit(PlayerId.P1, DecisionResponse(("P1-h0",)))
 
     assert session.game.round.kind is RoundKind.INTERRUPT
-    assert (
-        session.game.action_record.taken == "the ability on Legacy"
-    )  # the banner the opponent reads
+    assert project(session.game, PlayerId.P2).interrupting == "the ability on Legacy"
     assert buried.peekers == frozenset()
     assert not session.game.action_record.hidden_card_shown
 

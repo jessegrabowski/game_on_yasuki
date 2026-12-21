@@ -17,6 +17,7 @@ from yasuki_core.engine import ops
 from yasuki_core.engine.rules import triggers
 from yasuki_core.engine.rules.battle import resolution
 from yasuki_core.engine.rules.effects import Discard
+from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility
 from yasuki_core.engine.rules.stats.stat_limits import NO_LIMITS, Limits
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Minimum, Modifier, Stat
 from yasuki_core.engine.rules.duel.procedure import declare_duel
@@ -814,7 +815,7 @@ def test_a_response_step_over_a_battles_resolution_names_the_segment():
     # The last action recorded is whatever preceded the battle, and naming it would tell the seat
     # it is responding to the wrong thing.
     game = two_seat_game()
-    game.action_record.taken = "the attack"
+    game.action_record.action = ActivateAbility("taken")
     game.attack = AttackPhase(
         attacker=PlayerId.P1,
         defender=PlayerId.P2,

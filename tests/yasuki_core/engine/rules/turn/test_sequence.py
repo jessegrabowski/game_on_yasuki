@@ -64,7 +64,7 @@ from yasuki_core.engine.rules.effects import (
 from yasuki_core.engine.rules import legality
 from yasuki_core.engine.rules.turn import action_sequence, sequence
 from yasuki_core.engine.rules.turn import structure
-from yasuki_core.engine.rules.projection import project
+from yasuki_core.engine.rules.projection import describe_action, project
 from yasuki_core.engine.rules.vocabulary.game_events import (
     CardDiscarded,
     EnteredPlay,
@@ -460,13 +460,13 @@ def test_a_pause_on_the_turn_starting_leaves_a_clean_record_for_the_first_action
         boundary=Boundary.BEGINNING,
     )
     game = GameState.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
-    game.action_record.taken = "the Recruit of something"
+    game.action_record.action = ActivateAbility("taken")
 
     sequence.begin_game(game)
     assert game.pending is not None
     _answer(game)
 
-    assert game.action_record.beneath == [] and game.action_record.taken == ""
+    assert game.action_record.beneath == [] and game.action_record.action is None
     assert not game.stack and game.round.priority is game.active
 
 
@@ -783,18 +783,15 @@ def test_an_action_is_worded_for_the_seat_that_must_answer_it():
     game = _responder_game()
 
     assert (
-        action_sequence.describe_action(game, ActivateAbility("caravansary-P1", RECRUIT))
+        describe_action(game, ActivateAbility("caravansary-P1", RECRUIT))
         == "the Recruit of Caravansary"
     )
-    assert (
-        action_sequence.describe_action(game, ActivateAbility("caravansary-P1"))
-        == "the ability on Caravansary"
-    )
+    assert describe_action(game, ActivateAbility("caravansary-P1")) == "the ability on Caravansary"
     proxies.spawn_rulebook_proxies(game)
     lobby = ActivateAbility(rulebook_proxy(game, PlayerId.P1, ONYX_LOBBY_PROXY_ID).id, LOBBY)
-    assert action_sequence.describe_action(game, lobby) == "the ability on Lobby"
+    assert describe_action(game, lobby) == "the ability on Lobby"
     assert (
-        action_sequence.describe_action(game, datasheet_favor_ability("discard_to_draw"))
+        describe_action(game, datasheet_favor_ability("discard_to_draw"))
         == "the ability on Imperial Favor"
     )
 
@@ -810,7 +807,7 @@ def test_a_suspended_round_that_is_not_a_response_step_names_nothing_either():
     suspends the phase round without being a Response Step, and a view that went by stack depth
     would have the prompt claim the seat was answering the last action taken."""
     game = _responder_game()
-    game.action_record.taken = "the Recruit of Caravansary"
+    game.action_record.action = ActivateAbility("taken")
     game.round_stack.append(game.round)
     game.round = ActionRound(timings=game.round.timings, priority=game.active)
 

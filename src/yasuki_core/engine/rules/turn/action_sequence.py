@@ -46,7 +46,6 @@ from yasuki_core.engine.rules.vocabulary.decisions import (
 )
 from yasuki_core.engine.rules.rulebook.equip import apply_equip_target, equip
 from yasuki_core.engine.rules.gold.production import produce_gold
-from yasuki_core.engine.rules.rulebook.recruit import is_recruit
 from yasuki_core.engine.rules.interrupts import (
     apply_interrupt_effect,
     apply_interrupt_target,
@@ -76,26 +75,6 @@ from yasuki_core.engine.rules.rulebook import (  # noqa: F401
 )
 
 
-# How each action reads when a Response Step names the thing it answers. A Response is taken against
-# an action, so the wording is the action's rather than any one effect it had.
-_ACTION_WORDING: dict[type, str] = {
-    Equip: "the Equip of",
-    ActivateAbility: "the ability on",
-    PlayStrategy: "the Strategy",
-    DeclareAttack: "the attack",
-}
-
-
-def describe_action(game: GameState, action: Action) -> str:
-    """``action`` worded for a player: "the Recruit of Courts of Otosan Uchi"."""
-    if is_recruit(action):
-        wording = "the Recruit of"
-    else:
-        wording = _ACTION_WORDING.get(type(action), type(action).__name__)
-    card = game.table.cards_by_id.get(getattr(action, "card_id", ""))
-    return f"{wording} {card.name}" if card is not None else wording
-
-
 def perform(game: GameState, action: Action) -> None:
     """Apply a chosen action, dispatching to its handler. The single action-apply dispatch,
     mirroring :func:`~.submit` for decisions. Raise ``ValueError`` for an action with no handler."""
@@ -106,7 +85,6 @@ def perform(game: GameState, action: Action) -> None:
         record = triggers.begin_action(game, action, acted_in.priority)
         # An Interrupt or a Response answers "the action", which stays the one it answers.
         if game.round.kind not in STEP_ROUNDS:
-            record.taken = describe_action(game, action)
             game.action_record = record
     # "Resolved no printed actions" during a battle counts Interrupts and Responses too, so the
     # record is kept here, where every action a seat takes passes.
