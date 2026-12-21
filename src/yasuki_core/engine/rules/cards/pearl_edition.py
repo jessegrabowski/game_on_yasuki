@@ -13,6 +13,7 @@ from yasuki_core.engine.rules.duel.procedure import (
     challenge_can_be_made,
     challenge_costs,
     duel_decided_by,
+    duel_step_announced,
 )
 from yasuki_core.engine.rules.effects import (
     Bow,
@@ -33,13 +34,7 @@ from yasuki_core.engine.rules.triggers import choice_resolver
 from yasuki_core.engine.rules.turn.structure import DUEL_CONSEQUENCES
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming
 from yasuki_core.engine.rules.vocabulary.game_events import (
-    CardFocused,
-    DuelDeclared,
-    DuelEnded,
-    DuelResolved,
     FocusEffectsResolved,
-    FocusedCardsRevealed,
-    StrikeDeclared,
 )
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Stat
 from yasuki_core.engine.rules.vocabulary.segments import BattleSegment
@@ -88,29 +83,11 @@ POISONED_WEAPON_CHI = -3
 POISONED_WEAPON_HONOR = -4
 
 
-def _poisoned_weapon_after_focus_effects(game: GameState) -> bool:
-    """Whether the duel has announced its Focus Effects resolved and has not yet been decided.
-
-    The duel's steps announce themselves in order, so the latest one still standing in the turn's
-    history is which step the duel is on. A window carries no identity of its own.
-    """
-    steps = (
-        DuelDeclared,
-        CardFocused,
-        StrikeDeclared,
-        FocusedCardsRevealed,
-        FocusEffectsResolved,
-        DuelResolved,
-        DuelEnded,
-    )
-    latest = next((event for event in reversed(game.turn_events) if isinstance(event, steps)), None)
-    return isinstance(latest, FocusEffectsResolved)
-
-
 def _poisoned_weapon_targets(game: GameState, source: L5RCard) -> list[str]:
-    """The Personality facing yours in the duel, which the card names as "the other Personality"."""
+    """The Personality facing yours in the duel, which the card names as "the other Personality",
+    once the duel has announced its Focus Effects resolved and has not yet been decided."""
     duel = game.duel_being_fought
-    if duel is None or not _poisoned_weapon_after_focus_effects(game):
+    if duel is None or not isinstance(duel_step_announced(game), FocusEffectsResolved):
         return []
     mine = next((seat for seat in (duel.challenger, duel.challenged) if seat is source.owner), None)
     return [] if mine is None else [duel.duelist_of(duel.opponent_of(mine))]

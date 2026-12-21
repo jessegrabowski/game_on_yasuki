@@ -17,6 +17,10 @@ from yasuki_core.engine.rules.stats.ongoing_grants import named_duel_stat
 from yasuki_core.engine.rules.vocabulary.game_events import (
     CardFocused,
     DuelDeclared,
+    DuelEnded,
+    DuelResolved,
+    FocusedCardsRevealed,
+    FocusEffectsResolved,
     GameEvent,
     StrikeDeclared,
 )
@@ -50,6 +54,31 @@ def decided_outcome(game: GameState) -> DuelOutcome | None:
     a card reading winners or losers wants, with no record to narrow."""
     duel = decided_duel(game)
     return None if duel is None else duel.outcome
+
+
+_DUEL_STEPS = (
+    DuelDeclared,
+    CardFocused,
+    StrikeDeclared,
+    FocusedCardsRevealed,
+    FocusEffectsResolved,
+    DuelResolved,
+    DuelEnded,
+)
+
+
+def duel_step_announced(game: GameState) -> GameEvent | None:
+    """The announcement of the latest step any duel has reached this turn, or None where no duel
+    has been declared in it.
+
+    A duel's steps announce themselves in order, so the latest one in the turn's history is the
+    step the duel being fought is on. A duel window carries no identity of its own, and this is
+    what a card naming "after a Personality enters a duel" or "after Focus Effects resolve" reads
+    to know which window is open.
+    """
+    return next(
+        (event for event in reversed(game.turn_events) if isinstance(event, _DUEL_STEPS)), None
+    )
 
 
 def duel_decided_by(game: GameState, source_id: str) -> DuelRecord | None:

@@ -24,6 +24,7 @@ yasuki_core.engine.rules.duel.procedure
     duel_decided_by
     duel_in_progress
     duel_stat
+    duel_step_announced
     focus
     offer_focus_or_strike
     queue_duel_steps
