@@ -41,26 +41,6 @@ class Modification(Protocol):
 
 
 @dataclass(frozen=True, slots=True)
-class Targeting:
-    """The targets an action chose in step C, which step E checks are still legal before carrying
-    out the effects that require them (CR, Action Sequence).
-
-    Attributes
-    ----------
-    card_id : str
-        The card whose ability the action is.
-    ability_key : str or None
-        Names the ability among the several the card prints, or None for its only one.
-    picked : tuple of tuple of str
-        The cards each "target" phrase took, in print order.
-    """
-
-    card_id: str
-    ability_key: str | None
-    picked: tuple[tuple[str, ...], ...]
-
-
-@dataclass(frozen=True, slots=True)
 class Provenance:
     """Where the effects a cascade holds came from, which decides what may reach them. The cascade
     carries it across every pause and deferral, so an effect a question or a delay holds back

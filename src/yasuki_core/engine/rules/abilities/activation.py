@@ -18,7 +18,6 @@ from yasuki_core.engine.rules.vocabulary.decisions import (
 from yasuki_core.engine.rules.legality import choosable_targets, group_targets
 from yasuki_core.engine.rules.state import GameState, claim_once_per_turn, used_this_turn
 from yasuki_core.engine.rules.turn.structure import RoundKind
-from yasuki_core.engine.rules.vocabulary.work import Targeting
 from yasuki_core.game_pieces.cards import L5RCard
 
 
@@ -294,7 +293,7 @@ def _resolve_against(
         _resolve(game, source, ability, [])
         return
     held = ResolveAbility(card_id, picked, ability_key).built(game)
-    _resolve(game, source, ability, [held], Targeting(card_id, ability_key, picked))
+    _resolve(game, source, ability, [held])
 
 
 def _resolve(
@@ -302,33 +301,31 @@ def _resolve(
     source: L5RCard,
     ability: Ability | None,
     effects: list[Effect],
-    targeting: Targeting | None = None,
 ) -> None:
     """Hand ``effects`` over as the action's own, or as a trait's when ``ability`` is one. The
-    action is from ``source`` unless the ability is the rulebook's. ``targeting`` is what the action
-    targeted, if anything."""
+    action is from ``source`` unless the ability is the rulebook's."""
     if ability is not None and ability.trait:
         triggers.resolve_effects(game, effects)
         return
     acting = source.id if ability is not None and ability.acts_from_its_card else None
     provenance = action_provenance(game, acting)
-    triggers.resolve_action_effects(game, effects, provenance=provenance, targeting=targeting)
+    triggers.resolve_action_effects(game, effects, provenance=provenance)
 
 
-def lapsed_targets(
-    game: GameState, targeting: Targeting, effects: tuple[Effect, ...]
-) -> frozenset[str]:
-    """The cards ``targeting`` names that are no longer legal targets for their phrase as the
-    action's resolution begins (CR, Action Sequence step E). A targeting an Interrupt substituted
-    is read as it now stands among ``effects``, the action's held effects."""
+def lapsed_targets(game: GameState, effects: tuple[Effect, ...]) -> frozenset[str]:
+    """The targets of the :class:`~.ResolveAbility` among ``effects``, an action's held effects,
+    that are no longer legal for their phrase as the action's resolution begins (CR, Action
+    Sequence step E). The targeting is read as an Interrupt substituting it leaves it. Empty for an
+    action that targets nothing."""
+    held = next((effect for effect in effects if isinstance(effect, ResolveAbility)), None)
+    if held is None:
+        return frozenset()
+    targeting = triggers.as_modified(game, held)
     source = game.table.cards_by_id.get(targeting.card_id)
     ability = None if source is None else ability_for(game, source, targeting.ability_key)
     if source is None or ability is None:
         return frozenset()
-    picked = targeting.picked
-    held = next((effect for effect in effects if isinstance(effect, ResolveAbility)), None)
-    if held is not None:
-        picked = triggers.as_modified(game, held).targets
+    picked = targeting.targets
     lapsed: set[str] = set()
     for index, group in enumerate(picked):
         offered = set(group_targets(game, source, ability, ability.phrases[index], picked[:index]))

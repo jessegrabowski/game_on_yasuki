@@ -16,7 +16,6 @@ yasuki_core.engine.rules.vocabulary.work
     Modification
     OccurrenceNode
     Provenance
-    Targeting
     Walk
     WorkItem
 
