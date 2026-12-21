@@ -11,6 +11,8 @@ from yasuki_core.engine.rules.effects import (
     Ask,
     AskAmount,
     Bow,
+    DeclareAmount,
+    DeclareOptions,
     Effect,
     PayGold,
     Unpayable,
@@ -18,7 +20,7 @@ from yasuki_core.engine.rules.effects import (
 from yasuki_core.engine.rules.gold.discounts import Purchase, card_purchase, unspent_action_discount
 from yasuki_core.engine.rules.gold.producers import reachable_gold
 from yasuki_core.engine.rules.state import GameState, claim_once_per_turn, used_this_turn
-from yasuki_core.engine.rules.triggers import choice_resolver
+from yasuki_core.engine.rules.triggers import action_performed, choice_resolver
 from yasuki_core.game_pieces.cards import L5RCard
 
 
@@ -165,11 +167,28 @@ def declare_amount(
     game: GameState, source: L5RCard, amounts: tuple[int, ...], question: str
 ) -> AskAmount:
     """The :X: in ``source``'s cost block: ask its controller which of ``amounts`` of Gold to
-    spend, and charge it. The answer is the action's ``amount_declared``, which the ability's
-    targets and effects read (CR, Action Sequence step B). Its resolver context holds the action's
-    discount on it, which :func:`priced_cost` sets."""
+    spend, and charge it. The answer is the amount the action declares, which the ability's
+    targets and effects read through :func:`declared_amount` (CR, Action Sequence step B). Its
+    resolver context holds the action's discount on it, which :func:`priced_cost` sets."""
     return AskAmount(
         controller_of(game.table, source), amounts, question, DECLARED_AMOUNT, source.id
+    )
+
+
+def declared_amount(game: GameState) -> int | None:
+    """The amount the action last taken outside a step has declared, or None where it has declared
+    none (CR, Action Sequence step B). Read from the :class:`~.DeclareAmount` on the action's
+    resolution tree, the latest where it declared more than one."""
+    declared = action_performed(game, DeclareAmount)
+    return declared[-1].amount if declared else None
+
+
+def declared_options(game: GameState) -> tuple[str, ...]:
+    """The options the action last taken outside a step has declared, in the order it declared
+    them (CR, Action Sequence step B). Read from the :class:`~.DeclareOptions` on the action's
+    resolution tree. Empty where it has declared none."""
+    return tuple(
+        option for declared in action_performed(game, DeclareOptions) for option in declared.options
     )
 
 

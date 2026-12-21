@@ -52,7 +52,7 @@ from yasuki_core.engine.rules.interrupts import (
     play_interrupt,
 )
 from yasuki_core.engine.rules.board.seats import cards_in_hand
-from yasuki_core.engine.rules.effects import DiscardFromHand
+from yasuki_core.engine.rules.effects import DeclareAmount, DiscardFromHand
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.turn.sequence import (
     open_turn,
@@ -247,9 +247,17 @@ def _apply_payment(game: GameState, request: ChoosePayment, response: DecisionRe
 def _apply_amount_choice(
     game: GameState, request: ChooseAmount, response: DecisionResponse
 ) -> None:
-    """Record the named amount as the action's ``amount_declared``, then hand it to the resolver."""
-    game.action_record.amount_declared = int(response.choices[0])
-    _apply_card_choice(game, request, response)
+    """Declare the named amount for the action, then resolve what its resolver makes of it."""
+    produced = triggers.resolve_choice(
+        game,
+        request.resolver,
+        request.source_id,
+        response.choices,
+        request.seat,
+        request.resolver_context,
+    )
+    triggers.resume_paused_cascade(game, [DeclareAmount(int(response.choices[0])), *produced])
+    run_stack(game)
 
 
 def _apply_discard_choice(
@@ -273,19 +281,10 @@ def _apply_discard_choice(
 
 def _apply_card_choice(
     game: GameState,
-    request: ChooseCards
-    | ChooseAmount
-    | ChooseOption
-    | ChooseDistribution
-    | ArrangeCards
-    | Confirm,
+    request: ChooseCards | ChooseOption | ChooseDistribution | ArrangeCards | Confirm,
     response: DecisionResponse,
 ) -> None:
-    carried = (
-        request.resolver_context
-        if isinstance(request, ChooseOption | ChooseCards | ChooseAmount)
-        else ()
-    )
+    carried = request.resolver_context if isinstance(request, ChooseOption | ChooseCards) else ()
     produced = triggers.resolve_choice(
         game, request.resolver, request.source_id, response.choices, request.seat, carried
     )

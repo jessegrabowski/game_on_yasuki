@@ -7,7 +7,12 @@ from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.board.seats import cards_in_play, cards_named
 from yasuki_core.engine.rules.abilities.activation import action_targets
-from yasuki_core.engine.rules.abilities.costs import bow_cost, declare_amount, no_cost
+from yasuki_core.engine.rules.abilities.costs import (
+    bow_cost,
+    declare_amount,
+    declared_amount,
+    no_cost,
+)
 from yasuki_core.engine.rules.abilities.idioms import (
     declarable_gold,
     plus_one_gp_this_turn,
@@ -580,33 +585,37 @@ def _forgotten_mine_discarded(game: GameState, source: L5RCard) -> list[L5RCard]
 def _forgotten_mine_equipped(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
     """ "A target attachment from your discard pile" one of your Personalities could be Equipped
     with for the amount paid (CR, Equip)."""
+    paid = declared_amount(game)
     return [
         card.id
         for card in _forgotten_mine_discarded(game, source)
         if may_join(game, source.owner, card)
         and any(
-            _forgotten_mine_bears(game, bearer, card)
+            _forgotten_mine_bears(game, bearer, card, paid)
             for bearer in owned_personalities(game, source.owner)
         )
     ]
 
 
-def _forgotten_mine_bears(game: GameState, bearer: L5RCard, card: L5RCard) -> bool:
-    """Whether ``bearer`` may be Equipped with ``card`` for the amount paid: its Gold Cost, 2 less
-    for an Item and less the Equip discounts the two cards give, checked against the amount (CR,
-    Equip)."""
+def _forgotten_mine_bears(
+    game: GameState, bearer: L5RCard, card: L5RCard, paid: int | None
+) -> bool:
+    """Whether ``bearer`` may be Equipped with ``card`` for ``paid``, the amount declared: its Gold
+    Cost, 2 less for an Item and less the Equip discounts the two cards give, checked against the
+    amount (CR, Equip)."""
     discount = FORGOTTEN_MINE_ITEM_DISCOUNT if card.attachment_type is AttachmentType.ITEM else 0
     discount += equip_discount_onto(game, bearer, card)
     price = max(0, effective_gold_cost(game, card) - discount)
-    return price == game.action_record.amount_declared and may_attach(game, bearer, card)
+    return price == paid and may_attach(game, bearer, card)
 
 
 def _forgotten_mine_bearers(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
     attachment = game.table.cards_by_id[picked[0][0]]
+    paid = declared_amount(game)
     return [
         bearer.id
         for bearer in owned_personalities(game, source.owner)
-        if _forgotten_mine_bears(game, bearer, attachment)
+        if _forgotten_mine_bears(game, bearer, attachment, paid)
     ]
 
 

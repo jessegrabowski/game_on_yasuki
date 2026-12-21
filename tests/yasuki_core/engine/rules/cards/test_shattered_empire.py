@@ -11,7 +11,7 @@ from yasuki_core.engine.players import PlayerId, Rulebook, Trait
 from yasuki_core.engine.replay.game_log import replay
 from yasuki_core.engine.rules import legality
 from yasuki_core.engine.rules.abilities.activation import action_targets
-from yasuki_core.engine.rules.abilities.costs import bow_cost, can_pay, no_cost
+from yasuki_core.engine.rules.abilities.costs import bow_cost, can_pay, declared_amount, no_cost
 from yasuki_core.engine.rules.abilities.idioms import PITCH, ask_who_loses_honor
 from yasuki_core.engine.rules.abilities.model import (
     Ability,
@@ -5753,7 +5753,7 @@ def test_the_personality_chosen_is_the_actions_target():
     _answer_everything(session, amount=8)
 
     assert action_targets(session.game) == ("dear",)
-    assert session.game.action_record.amount_declared == 8
+    assert declared_amount(session.game) == 8
 
 
 ANCIENT_CASTLE = "the_ancient_castle_of_the_lion"

@@ -11,7 +11,8 @@ from yasuki_core.engine.rules.gold.self_grants import is_production_window
 from yasuki_core.engine.rules.vocabulary.decisions import ChoosePayment, Confirm
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.vocabulary.game_events import GameEvent
-from yasuki_core.engine.rules.vocabulary.work import OccurrenceNode, Walk
+from yasuki_core.engine.rules.effects import Effect
+from yasuki_core.engine.rules.vocabulary.work import EffectNode, OccurrenceNode, Walk
 from yasuki_core.engine.session import EngineSession
 from yasuki_core.engine.table import (
     AttachTarget,
@@ -436,6 +437,14 @@ def record_as_done(game: GameState, *events: GameEvent) -> None:
     if game.action_record.action is None:
         game.action_record.action = ActivateAbility("taken")
     game.action_record.beneath[:] = [Walk(None, (OccurrenceNode(events),))]
+
+
+def record_as_performed(game: GameState, *effects: Effect) -> None:
+    """Stand ``effects`` on the tree of the action last taken, as everything it performed, naming
+    an action on the record where none has been taken."""
+    if game.action_record.action is None:
+        game.action_record.action = ActivateAbility("taken")
+    game.action_record.beneath[:] = [Walk(None, tuple(EffectNode(effect) for effect in effects))]
 
 
 def two_seat_game(

@@ -2,7 +2,7 @@ from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.rulebook.favor_payment import favor_payer
 from yasuki_core.engine.rules.abilities.costs import bow_cost, no_cost
-from yasuki_core.engine.rules.abilities.costs import declare_amount
+from yasuki_core.engine.rules.abilities.costs import declare_amount, declared_amount
 from yasuki_core.engine.rules.abilities.idioms import (
     ask_whose_honor_moves,
     declarable_gold,
@@ -372,7 +372,7 @@ def _bound_in_blood_target_count(
     """The bodies the amount bought: half the Gold spent, rounded down, to a most of four. The card
     names one number, so it is both the fewest and the most, and a seat with fewer Personalities on
     offer than the Gold bought binds all of them."""
-    bought = min(MOST_SACRIFICES, (game.action_record.amount_declared or 0) // GOLD_PER_SACRIFICE)
+    bought = min(MOST_SACRIFICES, (declared_amount(game) or 0) // GOLD_PER_SACRIFICE)
     bodies = min(bought, len(offered))
     return bodies, bodies
 

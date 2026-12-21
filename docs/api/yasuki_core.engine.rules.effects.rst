@@ -30,6 +30,7 @@ yasuki_core.engine.rules.effects
     CreateBattle
     CreateRaidAttack
     CreateToken
+    DeclareAmount
     DeclareOptions
     DelayStraighten
     DelayedEffect

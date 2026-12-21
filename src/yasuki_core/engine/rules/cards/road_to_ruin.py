@@ -10,7 +10,13 @@ from yasuki_core.engine.rules.board.seats import (
     cards_named,
     has_compassion,
 )
-from yasuki_core.engine.rules.abilities.costs import bow_cost, declare_amount, no_cost
+from yasuki_core.engine.rules.abilities.costs import (
+    bow_cost,
+    declare_amount,
+    declared_amount,
+    declared_options,
+    no_cost,
+)
 from yasuki_core.engine.rules.abilities.idioms import declarable_gold, register_event_entry
 from yasuki_core.engine.rules.abilities.model import (
     Ability,
@@ -931,7 +937,7 @@ def _the_hida_ryokans_followers(
     game: GameState, source: L5RCard, picked: PickedTargets
 ) -> list[str]:
     """ "A target Follower from your hand" that some opposed Personality takes for the amount."""
-    paid = game.action_record.amount_declared
+    paid = declared_amount(game)
     return list(
         dict.fromkeys(
             follower.id
@@ -946,7 +952,7 @@ def _the_hida_ryokans_personalities(
 ) -> list[str]:
     """ "Your target opposed Personality" who takes the chosen Follower for the amount."""
     (follower_id,) = picked[0]
-    paid = game.action_record.amount_declared
+    paid = declared_amount(game)
     return [
         personality.id
         for follower, personality, price in _the_hida_ryokans_pairings(game, source)
@@ -960,7 +966,7 @@ def _the_hida_ryokans_effects(
     """Equip the Follower to the Personality, its Gold Cost checked against the amount paid
     (CR, Equip)."""
     (follower,), (personality,) = groups
-    if _the_hida_ryokans_price(game, follower, personality) != game.action_record.amount_declared:
+    if _the_hida_ryokans_price(game, follower, personality) != declared_amount(game):
         return []
     return [AttachCard(follower.id, personality.id, equip=True)]
 
@@ -1020,7 +1026,7 @@ def _the_unicorn_expedition_effects(
     of the same occurrence as the move."""
     if not opposing_units_in_battle(game, source.owner):
         return []
-    invested = game.action_record.options_declared
+    invested = declared_options(game)
     straighten = UNICORN_EXPEDITION_STRAIGHTEN in invested
     unit = unit_of(game, target)
     move = Move(target.id, Location.at_battlefield(game.attack.current))

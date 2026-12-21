@@ -2186,20 +2186,23 @@ class AskAmount(InterruptingEffect):
         return len(self.amounts) != 1
 
     def perform(self, game: GameState) -> list[GameEvent]:
-        game.action_record.amount_declared = self.amounts[0]
         return []
 
     def follow_on(self, game: GameState) -> tuple[Effect, ...]:
         return tuple(self.answered(game, self.amounts[0]))
 
     def answered(self, game: GameState, amount: int) -> list[Effect]:
-        """What naming ``amount`` resolves, as the resolver makes it of the board as it stands."""
+        """What naming ``amount`` resolves: its declaration, then what the resolver makes of it
+        on the board as it stands."""
         from yasuki_core.engine.rules.triggers import resolve_choice
 
         chosen = (str(amount),)
-        return resolve_choice(
-            game, self.resolver, self.source_id, chosen, self.seat, self.resolver_context
-        )
+        return [
+            DeclareAmount(amount),
+            *resolve_choice(
+                game, self.resolver, self.source_id, chosen, self.seat, self.resolver_context
+            ),
+        ]
 
     def request(self, game: GameState) -> DecisionRequest:
         return ChooseAmount(
@@ -2327,11 +2330,28 @@ class AskOption(InterruptingEffect):
 
 
 @dataclass(frozen=True, slots=True)
+class DeclareAmount(Effect):
+    """Declare ``amount`` for the action now resolving, the number its player named for it, which
+    its targets and effects read through :func:`~.declared_amount` (CR, Action Sequence step B).
+    It changes nothing on the board: it stands on the action's resolution tree as what was
+    declared."""
+
+    amount: int
+
+    def describe(self) -> str:
+        return f"declare {self.amount}"
+
+    def perform(self, game: GameState) -> list[GameEvent]:
+        return []
+
+
+@dataclass(frozen=True, slots=True)
 class DeclareOptions(Effect):
     """Declare ``options`` for the action now resolving, the outcomes its cost was paid for, which
-    its effects read as ``game.action_record.options_declared`` (CR, Action Sequence step B). Part
-    of the cost a resolver turns an answer into, so only the action's own question declares
-    anything."""
+    its effects read through :func:`~.declared_options` (CR, Action Sequence step B). Part of the
+    cost a resolver turns an answer into, so only the action's own question declares anything. It
+    changes nothing on the board: it stands on the action's resolution tree as what was
+    declared."""
 
     options: tuple[str, ...]
 
@@ -2339,7 +2359,6 @@ class DeclareOptions(Effect):
         return f"declare {', '.join(self.options)}"
 
     def perform(self, game: GameState) -> list[GameEvent]:
-        game.action_record.options_declared = self.options
         return []
 
 

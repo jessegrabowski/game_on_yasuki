@@ -290,13 +290,6 @@ class ActionRecord:
         How many rounds stood suspended beneath the round the action was taken in. An action
         taken in a step opened over another is one deeper than the action the step answers.
         Default 0.
-    amount_declared : int or None, optional
-        The amount the action's player declared for it (CR, Action Sequence step B). Default
-        None.
-    options_declared : tuple of str, optional
-        The options the action's player declared for it (CR, Action Sequence step B). Set by
-        :class:`~.DeclareOptions`, so an option question asked by anything else leaves it alone.
-        Default none.
     interrupts_taken : set of (str, PlayerId), optional
         The once-per-action rulebook Interrupts taken against the action, as the Interrupt's key
         and the seat that took it. Default none.
@@ -318,8 +311,6 @@ class ActionRecord:
     action: Action | None = None
     seat: PlayerId | None = None
     rounds_beneath: int = 0
-    amount_declared: int | None = None
-    options_declared: tuple[str, ...] = ()
     interrupts_taken: set[tuple[str, PlayerId]] = field(default_factory=set)
     interrupts_offered: bool = False
     modifications: list[Modification] = field(default_factory=list)

@@ -39,6 +39,7 @@ from yasuki_core.engine.rules.effects import (
     Unpayable,
     Choose,
     CreateToken,
+    DeclareAmount,
     DeclareOptions,
     DelayStraighten,
     Dishonor,
@@ -339,6 +340,7 @@ EFFECTS = [
         CreateToken("yojimbo", PlayerId.P1, "tsushima", recruit=True),
         "P1 creates and Recruits yojimbo",
     ),
+    (DeclareAmount(8), "declare 8"),
     (DeclareOptions(("Invest 2", "Invest 3")), "declare Invest 2, Invest 3"),
     (Banish("oni"), "banish oni"),
     (

@@ -1,7 +1,7 @@
 from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId, Trait
 from yasuki_core.engine.rules.abilities.costs import bow_cost, no_cost
-from yasuki_core.engine.rules.abilities.costs import declare_amount
+from yasuki_core.engine.rules.abilities.costs import declare_amount, declared_amount
 from yasuki_core.engine.rules.abilities.idioms import (
     declarable_gold,
     register_event_entry,
@@ -774,13 +774,10 @@ def _the_bad_death_of_hida_daizu_cost(game: GameState, source: L5RCard) -> list[
 def _the_bad_death_of_hida_daizu_targets(game: GameState, source: L5RCard) -> list[str]:
     """The Personalities whose unit costs no more than the amount paid. An amount below every unit
     reaches none, and the card does nothing more (CR, Action Sequence step E)."""
-    if game.action_record.amount_declared is None:
+    paid = declared_amount(game)
+    if paid is None:
         return []
-    return [
-        card.id
-        for card in personalities_in_play(game)
-        if unit_gold_cost(game, card) <= game.action_record.amount_declared
-    ]
+    return [card.id for card in personalities_in_play(game) if unit_gold_cost(game, card) <= paid]
 
 
 def _the_bad_death_of_hida_daizu_effects(

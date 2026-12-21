@@ -3,7 +3,7 @@ import pytest
 from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.abilities.activation import action_targets
-from yasuki_core.engine.rules.abilities.costs import no_cost
+from yasuki_core.engine.rules.abilities.costs import declared_amount, declared_options, no_cost
 from yasuki_core.engine.rules.abilities.model import Ability
 from yasuki_core.engine.rules.abilities.registry import _ABILITIES, register_ability
 from yasuki_core.engine.rules.board.queries import personalities_in_play, rulebook_proxy
@@ -11,8 +11,8 @@ from yasuki_core.engine.rules.rulebook import proxies
 from yasuki_core.engine.rules.rulebook.lobby import LOBBY
 from yasuki_core.engine.rules.turn import action_sequence, sequence
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming, ActivateAbility, Equip
-from yasuki_core.engine.rules.effects import AskOption
-from yasuki_core.engine.rules.triggers import choice_resolver, resolve_effects
+from yasuki_core.engine.rules.effects import AskOption, DeclareAmount, DeclareOptions
+from yasuki_core.engine.rules.triggers import begin_action, choice_resolver, resolve_effects
 from yasuki_core.engine.rules.vocabulary.decisions import DecisionResponse
 from yasuki_core.engine.session import EngineSession
 from yasuki_core.engine.table import TableState, ZoneKey, ZoneRole
@@ -24,6 +24,7 @@ from tests.yasuki_core.engine.builders import (
     holding,
     personality,
     put_in_play,
+    record_as_performed,
     register,
     two_seat_game,
 )
@@ -56,36 +57,38 @@ def test_the_announcing_seat_is_recorded_until_the_action_is_forgotten():
     assert action_targets(game) == ()
 
 
-def test_an_amount_declared_is_cleared_by_the_next_action_and_by_forgetting_it():
+def test_a_declared_amount_is_cleared_by_the_next_action_and_by_forgetting_it():
     game = two_seat_game()
     game.table.seats[P1].honor = 10
     put_in_play(game, personality("courtier", personal_honor=2))
     proxies.spawn_rulebook_proxies(game)
     lobby = ActivateAbility(rulebook_proxy(game, P1, ONYX_LOBBY_PROXY_ID).id, LOBBY)
-    game.action_record.amount_declared = 8
+    record_as_performed(game, DeclareAmount(8))
+    assert declared_amount(game) == 8
 
     action_sequence.perform(game, lobby)
-    assert game.action_record.amount_declared is None
+    assert declared_amount(game) is None
 
-    game.action_record.amount_declared = 8
+    record_as_performed(game, DeclareAmount(8))
     sequence.forget_action(game)
-    assert game.action_record.amount_declared is None
+    assert declared_amount(game) is None
 
 
-def test_options_declared_are_cleared_by_the_next_action_and_by_forgetting_it():
+def test_declared_options_are_cleared_by_the_next_action_and_by_forgetting_it():
     game = two_seat_game()
     game.table.seats[P1].honor = 10
     put_in_play(game, personality("courtier", personal_honor=2))
     proxies.spawn_rulebook_proxies(game)
     lobby = ActivateAbility(rulebook_proxy(game, P1, ONYX_LOBBY_PROXY_ID).id, LOBBY)
-    game.action_record.options_declared = ("Invest 2",)
+    record_as_performed(game, DeclareOptions(("Invest 2",)))
+    assert declared_options(game) == ("Invest 2",)
 
     action_sequence.perform(game, lobby)
-    assert game.action_record.options_declared == ()
+    assert declared_options(game) == ()
 
-    game.action_record.options_declared = ("Invest 2",)
+    record_as_performed(game, DeclareOptions(("Invest 2",)))
     sequence.forget_action(game)
-    assert game.action_record.options_declared == ()
+    assert declared_options(game) == ()
 
 
 @choice_resolver("unrelated_option_probe")
@@ -95,15 +98,16 @@ def _resolve_unrelated_option_probe(game, source_id, chosen, seat):
 
 def test_answering_another_option_question_leaves_the_declared_options_alone():
     session = EngineSession.start(TableState.empty_two_seat(), P1, ruleset=ruleset.SHATTERED_EMPIRE)
-    session.game.action_record.options_declared = ("Invest 2",)
+    game = session.game
+    game.action_record = begin_action(game, ActivateAbility("probe"), P1)
     asked = AskOption(
         P1, ("Gain 1 Honor", "Lose 1 Honor"), "Gain or lose?", "unrelated_option_probe", "probe"
     )
-    resolve_effects(session.game, [asked])
+    resolve_effects(game, [DeclareOptions(("Invest 2",)), asked])
 
     session.submit(P1, DecisionResponse(("Gain 1 Honor",)))
 
-    assert session.game.action_record.options_declared == ("Invest 2",)
+    assert declared_options(session.game) == ("Invest 2",)
 
 
 def test_a_chosen_target_is_recorded_on_the_action():
