@@ -227,5 +227,7 @@ def test_the_focus_value_lands_on_the_duel_stat_only_where_the_arc_says_so():
         rival = session.game.table.cards_by_id["rival"]
         assert focusing_rules.focus_value(session.game.table.cards_by_id["P2-h0"]) == 1
         assert resolution.duel_stat(session.game, rival) == 4
-        assert session.game.ruleset.focus_procedure.focus_total(session.game, duel, P2) == 0
+        focused = focusing_rules.focused_cards(session.game, P2)
+        procedure = session.game.ruleset.focus_procedure
+        assert procedure.focus_added(session.game, duel, P2, focused) == 0
         assert resolution.duel_total(session.game, duel, P2) == 4

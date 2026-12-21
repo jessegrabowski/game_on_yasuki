@@ -78,9 +78,10 @@ back to its own controller, because a player may read every card in its own focu
 read another player's. One taken off the deck is chosen before the seat learns what it is.
 
 Every method that acts returns effects for the duel to resolve, so an arc that applies each Focus
-Value as its card is focused is expressible without the duel knowing. `focus_total` is the other half
+Value as its card is focused is expressible without the duel knowing. `focus_added` is the other half
 of that seam: it returns zero for such an arc, and the sum of the focused cards' `Stat.FOCUS` for
-this one.
+this one. The duel's total and the total a viewer is shown both ask it, the second over only the
+cards that viewer may read.
 
 ## The strike, the reveal, and the Focus Effects
 

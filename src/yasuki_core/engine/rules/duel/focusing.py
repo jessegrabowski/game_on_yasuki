@@ -1,3 +1,4 @@
+from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import Protocol
 
@@ -65,9 +66,13 @@ class FocusProcedure(Protocol):
         """Focus the card ``token`` names for ``seat``, and return the effects that follow."""
         ...
 
-    def focus_total(self, game: GameState, duel: DuelRecord, seat: PlayerId) -> int:
-        """What ``seat``'s focused cards add to its duel stat at the reveal. Zero for a procedure
-        that applied each Focus Value as its card was focused rather than totaling at the end."""
+    def focus_added(
+        self, game: GameState, duel: DuelRecord, seat: PlayerId, focused: Iterable[L5RCard]
+    ) -> int:
+        """What ``focused``, cards focused for ``seat``, add to its duel stat at the reveal: all of
+        them for the duel's total, or the ones a viewer may read for the total it is shown. Zero
+        for a procedure that applied each Focus Value as its card was focused rather than totaling
+        at the end."""
         ...
 
     def cleanup(self, game: GameState, duel: DuelRecord) -> list[Effect]:
@@ -106,8 +111,10 @@ class TwentyFestivalsFocusing:
         card.add_peeker(seat)
         return []
 
-    def focus_total(self, game: GameState, duel: DuelRecord, seat: PlayerId) -> int:
-        return sum(effective_stat(game, card, Stat.FOCUS) for card in focused_cards(game, seat))
+    def focus_added(
+        self, game: GameState, duel: DuelRecord, seat: PlayerId, focused: Iterable[L5RCard]
+    ) -> int:
+        return sum(effective_stat(game, card, Stat.FOCUS) for card in focused)
 
     def cleanup(self, game: GameState, duel: DuelRecord) -> list[Effect]:
         return []
