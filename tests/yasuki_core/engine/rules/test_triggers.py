@@ -56,6 +56,7 @@ from yasuki_core.engine.rules.projection import project
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.effects import (
     Effect,
+    LookAtHand,
     DestroyProvince,
     Ask,
     AttachCard,
@@ -79,6 +80,7 @@ from yasuki_core.engine.rules.effects import (
     To,
 )
 from yasuki_core.engine.rules.triggers import (
+    shown_hidden_cards,
     taken_under_the_action,
     TriggerContext,
     action_did,
@@ -2611,6 +2613,59 @@ def test_an_action_that_ends_hangs_from_the_action_it_was_taken_under():
     (ended,) = resolving.beneath
     assert (ended.action, ended.seat) == (answer, PlayerId.P2)
     assert [node.effect for walk in ended.children for node in walk.children] == [Bow("bowing")]
+
+
+def _p2_holds_a_card(game: GameState) -> None:
+    game.table.zones[ZoneKey(PlayerId.P2, ZoneRole.HAND)].add(
+        register(game.table, fate_card("held-card", PlayerId.P2))
+    )
+
+
+def test_a_hidden_card_an_action_shows_counts_until_the_action_ends():
+    game = two_seat_game()
+    _p2_holds_a_card(game)
+    begin_action(game, ActivateAbility("looking"), PlayerId.P1)
+
+    resolve_effects(game, [LookAtHand(PlayerId.P1, PlayerId.P2)])
+    assert shown_hidden_cards(game)
+
+    end_action(game)
+    assert not shown_hidden_cards(game)
+
+
+def test_a_card_the_seat_had_already_seen_is_not_a_hidden_card_shown():
+    game = two_seat_game()
+    _p2_holds_a_card(game)
+    game.table.cards_by_id["held-card"].add_peeker(PlayerId.P1)
+    begin_action(game, ActivateAbility("looking"), PlayerId.P1)
+
+    resolve_effects(game, [LookAtHand(PlayerId.P1, PlayerId.P2)])
+
+    assert not shown_hidden_cards(game)
+
+
+def test_a_hidden_card_shown_by_an_action_taken_under_another_counts_for_the_outer_action():
+    game = two_seat_game()
+    _p2_holds_a_card(game)
+    begin_action(game, ActivateAbility("held"), PlayerId.P2)
+    begin_action(game, PlayInterrupt("answer"), PlayerId.P1)
+    resolve_effects(game, [LookAtHand(PlayerId.P1, PlayerId.P2)])
+
+    end_action(game)
+
+    assert shown_hidden_cards(game)
+
+
+def test_a_hidden_card_shown_stops_counting_once_the_action_announces_its_resolution():
+    game = two_seat_game()
+    _p2_holds_a_card(game)
+    game.action_record = begin_action(game, ActivateAbility("looking"), PlayerId.P1)
+    resolve_effects(game, [LookAtHand(PlayerId.P1, PlayerId.P2)])
+
+    sequence.announce_action_resolution(game)
+
+    assert game.resolving == [game.action_record]
+    assert not shown_hidden_cards(game)
 
 
 def test_only_an_action_that_has_ended_is_read_as_taken_under_the_action():

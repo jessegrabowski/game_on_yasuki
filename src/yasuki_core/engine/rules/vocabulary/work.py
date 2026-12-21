@@ -296,9 +296,6 @@ class ActionRecord:
     modifications : list of Modification, optional
         What the Interrupts taken against the action make of its effects, each bound to the
         effect it answers and applied as that effect comes up to resolve. Default none.
-    hidden_card_shown : bool, optional
-        Whether the action has shown a seat a hidden card, as a search does, after which no
-        decision it raises may be backed out of. Default False.
     beneath : list of Walk or ActionNode, optional
         Each walk begun beneath the action, and each action taken while it resolved, once ended,
         in the order they began. Its :class:`~.ActionNode` is built from them, and they stay once
@@ -310,5 +307,4 @@ class ActionRecord:
     rounds_beneath: int = 0
     interrupts_offered: bool = False
     modifications: list[Modification] = field(default_factory=list)
-    hidden_card_shown: bool = False
     beneath: list[Walk | ActionNode] = field(default_factory=list)

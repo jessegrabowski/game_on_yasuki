@@ -57,6 +57,7 @@ yasuki_core.engine.rules.triggers
     resume_paused_cascade
     resume_trigger_order
     rulebook_trigger
+    shown_hidden_cards
     taken_under_the_action
     trait_opening
     trigger_label

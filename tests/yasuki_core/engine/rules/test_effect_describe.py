@@ -32,6 +32,7 @@ from yasuki_core.engine.rules.effects import (
     EndLook,
     LookAtHand,
     LookAtTop,
+    ShowTo,
     Bow,
     ExemptFromResolutionBow,
     Ask,
@@ -153,6 +154,7 @@ EFFECTS = [
     ),
     (EndLook(), "the look ends"),
     (LookAtHand(PlayerId.P1, PlayerId.P2), "P1 looks at P2's hand"),
+    (ShowTo(PlayerId.P1, ("a", "b")), "show P1 2 cards"),
     (
         PlaceOnDeck(("a", "b"), DeckKey(PlayerId.P1, Side.FATE), to_bottom=True),
         "put 2 on the bottom of P1's fate deck",

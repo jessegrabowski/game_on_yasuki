@@ -347,6 +347,23 @@ class Revealed:
 
 
 @dataclass(frozen=True, slots=True)
+class HiddenCardsShown:
+    """A seat was shown cards it could not identify, as a look or a search shows them. Cards the
+    seat had already seen raise nothing.
+
+    Attributes
+    ----------
+    seat : PlayerId
+        The seat that saw them.
+    card_ids : tuple of str
+        The cards it had not seen before.
+    """
+
+    seat: PlayerId
+    card_ids: tuple[str, ...]
+
+
+@dataclass(frozen=True, slots=True)
 class ProducingGold:
     """A card is about to bow and produce Gold, before its yield is read.
 
@@ -713,6 +730,7 @@ GameEvent = (
     | FocusEffectsResolved
     | StrikeDeclared
     | FavorDiscarded
+    | HiddenCardsShown
     | HonorChanged
     | Invested
     | PhaseStarted

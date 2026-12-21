@@ -10,7 +10,7 @@ from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.turn.structure import RoundKind
 from yasuki_core.engine.rules.vocabulary.actions import Action, Pass, PlayInterrupt
 from yasuki_core.engine.rules.vocabulary.decisions import DecisionRequest, DecisionResponse
-from yasuki_core.engine.rules import legality, projection
+from yasuki_core.engine.rules import legality, projection, triggers
 from yasuki_core.engine.rules.rulebook.dynasty_discard import is_dynasty_discard
 from yasuki_core.engine.rules.projection import GameView
 from yasuki_core.engine.replay.game_log import (
@@ -31,9 +31,9 @@ def _backs_out(pending: DecisionRequest) -> bool:
 
 
 def _has_shown_cards(game: GameState) -> bool:
-    """Whether a seat is looking at cards or the action has already shown one a hidden card.
-    Unwinding would not make it forget either."""
-    return game.look is not None or game.action_record.hidden_card_shown
+    """Whether a seat is looking at cards or what is resolving has already shown one a hidden
+    card. Unwinding would not make it forget either."""
+    return game.look is not None or triggers.shown_hidden_cards(game)
 
 
 def _inside_the_interrupt_step(entry: object) -> bool:

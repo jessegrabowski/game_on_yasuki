@@ -27,6 +27,7 @@ yasuki_core.engine.rules.vocabulary.game_events
     FavorDiscarded
     FocusEffectsResolved
     FocusedCardsRevealed
+    HiddenCardsShown
     HonorChanged
     Invested
     LastKnownState
