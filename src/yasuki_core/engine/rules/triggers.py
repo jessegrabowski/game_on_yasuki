@@ -1953,6 +1953,12 @@ def action_performed[E: Effect](game: GameState, kind: type[E]) -> tuple[E, ...]
     return _action_node(game.action_record, walking=None).performed(kind)
 
 
+def taken_under_the_action(game: GameState) -> tuple[ActionNode, ...]:
+    """The actions taken under the action last taken outside a step that have ended, as an
+    Interrupt has once it resolves, in the order they began. One still resolving is left out."""
+    return tuple(begun for begun in game.action_record.beneath if isinstance(begun, ActionNode))
+
+
 def action_recruited(game: GameState, card_id: str) -> bool:
     """Whether the action now resolving Recruited ``card_id``, as "after the action Recruits X"
     reads, rather than putting it into play some other way."""

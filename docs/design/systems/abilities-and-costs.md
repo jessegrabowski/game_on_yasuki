@@ -215,9 +215,9 @@ step: the action record is not reset by an Interrupt, and backing out of any que
 asks unwinds the Interrupt alone. During an action whose ability sets `unstoppable`, the modifier
 printed ahead of its designator, no other seat is entitled in the step (ShE datasheet,
 Unstoppable). An Interrupt's `limit` says how often a seat may take it: once per turn for one taken
-from play (CR, Using Abilities 0.3), once per action for a Repeatable rulebook Interrupt, recorded
-in `ActionRecord.interrupts_taken` and cleared with the action, or without limit for one that prints
-"any number of times per action".
+from play (CR, Using Abilities 0.3), once per action for a Repeatable Interrupt (CR, Repeatable),
+read from the Interrupts that stand under the action on the resolution tree, or without limit for
+one that prints "any number of times per action".
 
 A keyword confers an Interrupt on every card carrying it through `register_keyword_interrupt`,
 keyed and marked `from_keyword` and `from_rulebook`, the way a keyword confers an ability.

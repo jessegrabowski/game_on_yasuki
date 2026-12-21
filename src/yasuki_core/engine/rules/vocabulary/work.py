@@ -290,9 +290,6 @@ class ActionRecord:
         How many rounds stood suspended beneath the round the action was taken in. An action
         taken in a step opened over another is one deeper than the action the step answers.
         Default 0.
-    interrupts_taken : set of (str, PlayerId), optional
-        The once-per-action rulebook Interrupts taken against the action, as the Interrupt's key
-        and the seat that took it. Default none.
     interrupts_offered : bool, optional
         Whether the action has opened its Interrupt step (CR, Action Sequence step D). Default
         False.
@@ -311,7 +308,6 @@ class ActionRecord:
     action: Action | None = None
     seat: PlayerId | None = None
     rounds_beneath: int = 0
-    interrupts_taken: set[tuple[str, PlayerId]] = field(default_factory=set)
     interrupts_offered: bool = False
     modifications: list[Modification] = field(default_factory=list)
     hidden_card_shown: bool = False

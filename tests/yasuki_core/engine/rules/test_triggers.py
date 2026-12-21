@@ -42,7 +42,7 @@ from yasuki_core.engine.rules.vocabulary.game_events import (
     ProducingGold,
     TurnBoundary,
 )
-from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility
+from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility, PlayInterrupt
 from yasuki_core.engine.rules.vocabulary.segments import Boundary
 from yasuki_core.engine.rules.vocabulary.locations import CardLocation
 from yasuki_core.engine.rules.vocabulary.work import (
@@ -79,6 +79,7 @@ from yasuki_core.engine.rules.effects import (
     To,
 )
 from yasuki_core.engine.rules.triggers import (
+    taken_under_the_action,
     TriggerContext,
     action_did,
     begin_battle_resolution,
@@ -2610,6 +2611,19 @@ def test_an_action_that_ends_hangs_from_the_action_it_was_taken_under():
     (ended,) = resolving.beneath
     assert (ended.action, ended.seat) == (answer, PlayerId.P2)
     assert [node.effect for walk in ended.children for node in walk.children] == [Bow("bowing")]
+
+
+def test_only_an_action_that_has_ended_is_read_as_taken_under_the_action():
+    game = two_seat_game()
+    game.action_record = begin_action(game, ActivateAbility("held"), PlayerId.P2)
+    answer = PlayInterrupt("answer")
+    begin_action(game, answer, PlayerId.P1)
+    assert taken_under_the_action(game) == ()
+
+    end_action(game)
+
+    (taken,) = taken_under_the_action(game)
+    assert (taken.action, taken.seat) == (answer, PlayerId.P1)
 
 
 def test_an_action_held_beneath_a_step_is_not_ended_from_inside_the_step():

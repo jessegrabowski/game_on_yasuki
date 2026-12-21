@@ -963,7 +963,7 @@ def test_a_played_interrupts_own_effects_resolve_inside_the_step_and_are_not_the
 def _inside_an_action() -> GameState:
     game = two_seat_game()
     _honor_card(game.table, "P2-honor0", P2)
-    game.action_record.action = DeclareAttack()
+    game.action_record = begin_action(game, DeclareAttack(), P1)
     return game
 
 
@@ -1852,7 +1852,6 @@ def test_an_interrupt_resolves_above_the_action_it_answers_and_ends_beneath_it(r
         return []
 
     reacting(Bowed, "path_probe", _record_the_path)
-    game.action_record = begin_action(game, DeclareAttack(), P1)
     key, wording = HONOR_DOWN
 
     resolve_action_effects(game, [GainHonor(P1, 2), Bow("bowing")])
