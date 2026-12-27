@@ -4,9 +4,11 @@ from yasuki_core.engine.rules import triggers
 from yasuki_core.engine.rules.effects import DestroyProvince, Discard, RefillProvince
 from yasuki_core.engine.rules.vocabulary.game_events import CardDiscarded, EnteredPlay
 from yasuki_core.engine.rules.turn.action_sequence import run_stack
+from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility
 from yasuki_core.engine.rules.abilities.activation import activate
 from yasuki_core.engine.rules.rulebook.dynasty_discard import DYNASTY_DISCARD
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT
+from yasuki_core.engine.rules.triggers import begin_action
 from yasuki_core.engine.table import DeckKey, ZoneKey, ZoneRole
 from yasuki_core.game_pieces.constants import Side
 from yasuki_core.game_pieces.cards import L5RCard
@@ -41,6 +43,7 @@ def _game(spares: int = 1):
 
 
 def _dynasty_discard(game, card_id: str) -> None:
+    game.action_record = begin_action(game, ActivateAbility(card_id, DYNASTY_DISCARD), P1)
     activate(game, card_id, DYNASTY_DISCARD)
     run_stack(game)
 
@@ -78,8 +81,6 @@ def test_a_reaction_to_a_discard_sees_the_province_still_empty(reacting):
 
 
 def test_a_reaction_to_entering_play_sees_the_province_still_empty(reacting):
-    """The same ordering on the recruit path, which announces entering play rather than a
-    discard."""
     seen = []
 
     def record(ctx):
@@ -90,6 +91,7 @@ def test_a_reaction_to_entering_play_sees_the_province_still_empty(reacting):
     game = two_seat_game()  # not _game(): its watcher would react to this card entering too
     province_card(game, "P1-bought", seat=P1, printed_id="entering_probe", gold_cost=0)
 
+    game.action_record = begin_action(game, ActivateAbility("P1-bought", RECRUIT), P1)
     activate(game, "P1-bought", RECRUIT)
     run_stack(game)
 

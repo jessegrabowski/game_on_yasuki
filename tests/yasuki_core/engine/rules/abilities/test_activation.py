@@ -21,6 +21,7 @@ from yasuki_core.engine.rules.board.queries import (
 from yasuki_core.engine.rules.effects import Bow, Effect, GainHonor, GrantModifier, Move
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.stats.card_values import effective_force
+from yasuki_core.engine.rules.triggers import begin_action
 from yasuki_core.engine.rules.turn.action_sequence import submit
 from yasuki_core.engine.rules.turn.sequence import run_stack
 from yasuki_core.engine.rules.vocabulary.actions import (
@@ -98,8 +99,7 @@ def test_one_card_targeted_by_a_declared_group_is_held_as_the_actions_targeting(
     put_in_play(game, personality("P1-victim"))
     put_in_play(game, personality("P1-stand-in"))
     _strategy(game.table, "P1-sub", "substitute_probe", P1, gold_cost=0)
-    game.action_record.action = ActivateAbility(source.id)
-    game.action_record.seat = P2
+    game.action_record = begin_action(game, ActivateAbility(source.id), P2)
 
     with probe_ability(GROUPED_PROBE, _grouped_ability()):
         defer_ability(game, source, ability_for(game, source), plays_card=False)
