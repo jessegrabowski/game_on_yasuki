@@ -66,6 +66,7 @@ from yasuki_core.engine.rules.vocabulary.work import (
     OccurrenceNode,
     Provenance,
     Walk,
+    ResolvingNode,
 )
 from yasuki_core.ruleset import in_force
 from yasuki_core.engine.table import ZoneKey, ZoneRole
@@ -450,6 +451,21 @@ def choice_resolver(
     return register
 
 
+def resolving_node(game: GameState) -> ResolvingNode | None:
+    """The action or the battle resolution now resolving, as its node of the resolution tree with
+    everything that has resolved beneath it so far. Inside an Interrupt step or a Response Step it
+    is the action taken there and not the one it answers. None where neither is resolving, as at a
+    turn's end or in a duel, which the tree does not hold.
+
+    A walk that is stepping belongs to this node, since an action taken under another finishes
+    before the outer one's walk goes on.
+    """
+    resolving = game.resolving
+    if not resolving:
+        return None
+    return _standing_node(resolving[-1], walking=None)
+
+
 def resolve_choice(
     game: GameState,
     resolver: str,
@@ -458,11 +474,12 @@ def resolve_choice(
     seat: PlayerId,
     resolver_context: tuple[str, ...] = (),
 ) -> list[Effect]:
-    """The effects the choice resolver ``resolver`` makes of ``chosen``. The context is passed only
-    when the choice carries one, so a resolver whose card asks a single question never declares a
-    parameter it would not read."""
+    """The effects the choice resolver ``resolver`` makes of ``chosen``, handed the node
+    :func:`resolving_node` gives. The context is passed only when the choice carries one, so a
+    resolver whose card asks a single question never declares a parameter it would not read."""
     context = {"resolver_context": resolver_context} if resolver_context else {}
-    return CHOICE_RESOLVERS[resolver](game, source_id, chosen, seat, **context)
+    node = resolving_node(game)
+    return CHOICE_RESOLVERS[resolver](game, node, source_id, chosen, seat, **context)
 
 
 def at_cap(card: L5RCard, counter: Counter, cap: int) -> bool:

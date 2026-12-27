@@ -98,6 +98,9 @@ an Interrupt to your opponent's action is your doing and not the action's.
 {func}`~.declared_amount` and {func}`~.declared_options` read the action answered too, since the
 Interrupt step builds the held action's effects to forecast them while an Interrupt is resolving.
 
+A choice resolver is handed the node now resolving, which {func}`~.resolving_node` builds from the
+record on top of `resolving`, and reads its own action there.
+
 `turn_events` is the same
 record for the whole turn, steps included, and `ActionResolved` is on it once per action, so a card
 that counts what happened this turn folds over it rather than asking the state to keep a count for

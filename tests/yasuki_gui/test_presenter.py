@@ -1646,7 +1646,7 @@ def test_the_adjustment_discards_the_card_and_resolves_the_fear(a_fear_to_interr
     prompt="You may put one at the bottom of your deck",
     pick="Put on the bottom of your deck",
 )
-def _bottom_and_arrange(game, source_id, chosen, seat):
+def _bottom_and_arrange(game, node, source_id, chosen, seat):
     fate = DeckKey(P1, Side.FATE)
     rest = tuple(card_id for card_id in remaining_look(game) if card_id not in chosen)
     bottomed = [MoveToDeck(card_id, fate, from_bottom=0) for card_id in chosen]
@@ -1955,7 +1955,7 @@ RING_PICK = "Put this Ring into play"
 
 
 @choice_resolver("presenter_named_answer", prompt="Pick a Ring to put into play", pick=RING_PICK)
-def _named_answer(game, source_id, chosen, seat):
+def _named_answer(game, node, source_id, chosen, seat):
     return []
 
 

@@ -821,11 +821,9 @@ class Evaluate(Effect):
         return []
 
     def follow_on(self, game: GameState) -> tuple[Effect, ...]:
-        from yasuki_core.engine.rules.triggers import CHOICE_RESOLVERS
+        from yasuki_core.engine.rules.triggers import resolve_choice
 
-        return tuple(
-            CHOICE_RESOLVERS[self.resolver](game, self.source_id, self.subjects, self.seat)
-        )
+        return tuple(resolve_choice(game, self.resolver, self.source_id, self.subjects, self.seat))
 
 
 @dataclass(frozen=True, slots=True)

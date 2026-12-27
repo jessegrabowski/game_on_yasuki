@@ -589,7 +589,7 @@ def test_a_trigger_that_pauses_on_assignment_is_answered_before_the_defender_ass
     )
 
     @choice_resolver("assignment_probe")
-    def _resolve(game, source_id, chosen, seat):
+    def _resolve(game, node, source_id, chosen, seat):
         return [Bow(chosen[0])] if chosen else []
 
     try:

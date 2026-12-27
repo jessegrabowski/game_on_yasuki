@@ -42,7 +42,7 @@ from tests.yasuki_core.engine.builders import (
 
 
 @choice_resolver("test_cost_pauses")
-def _test_cost_grant(game, source_id, chosen, seat):
+def _test_cost_grant(game, node, source_id, chosen, seat):
     return [AdjustCounter(card_id, WEALTH, 1) for card_id in chosen]
 
 
@@ -92,7 +92,7 @@ def test_a_cost_that_pauses_resolves_before_the_ability_target():
 
 
 @choice_resolver("amount_probe")
-def _amount_probe(game, source_id, chosen, seat):
+def _amount_probe(game, node, source_id, chosen, seat):
     return []
 
 

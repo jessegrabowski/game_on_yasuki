@@ -34,7 +34,7 @@ from yasuki_core.engine.rules.rulebook.joining import may_join
 from yasuki_core.engine.rules.rulebook.recruit_restrictions import may_recruit
 from yasuki_core.engine.rules.vocabulary.actions import Action, ActionTiming, ActivateAbility
 from yasuki_core.engine.rules.state import GameState
-from yasuki_core.engine.rules.vocabulary.work import Provenance
+from yasuki_core.engine.rules.vocabulary.work import Provenance, ResolvingNode
 from yasuki_core.engine.rules.stats.card_values import effective_personal_honor
 from yasuki_core.engine.table import controller_of
 from yasuki_core.engine.rules.vocabulary import keywords
@@ -167,7 +167,11 @@ def proclaim_gain_effects(game: GameState, card: L5RCard) -> list[Effect]:
 
 @triggers.choice_resolver(PROCLAIM_GAIN_CHOICE)
 def _resolve_proclaim_gain(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Yes takes the alternative, no the Personal Honor. Both are read now, in play."""
     card = game.table.cards_by_id[source_id]
@@ -309,7 +313,11 @@ INVEST_CHOICE = "invest"
 
 @triggers.choice_resolver(INVEST_CHOICE)
 def _resolve_invest(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Invest the named amount in the card, then pay its Gold Cost so raised, priced as any
     Recruit's is."""

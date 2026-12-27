@@ -101,6 +101,7 @@ from yasuki_core.engine.rules.vocabulary.game_events import (
     EnteredPlay,
 )
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Stat
+from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.board.queries import (
     has_keyword,
@@ -143,7 +144,11 @@ def _a_good_day_to_die_2_focus_effect(game: GameState, card: L5RCard) -> list[Ef
 
 @choice_resolver(GOOD_DAY_WINNER)
 def _a_good_day_to_die_2_winner(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     duel = decided_duel(game)
     if duel is None:
@@ -220,7 +225,11 @@ register_yu("bayushi_purimu", _bayushi_purimu_yu, ruleset=ruleset.SHATTERED_EMPI
 
 @choice_resolver("bayushi_purimu", prompt="Bayushi Purimu's Yu: choose a Personality to dishonor")
 def _resolve_bayushi_purimu(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Dishonor the target, then "Their controller loses 3 Honor"."""
     target = game.table.cards_by_id[chosen[0]]
@@ -320,7 +329,11 @@ def _comprehensive_education_take(
     prompt="You may show one that is an Edict or Kata and put it in your hand",
 )
 def _resolve_comprehensive_education_take(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     taken: list[Effect] = [Show(chosen[0]), MoveToHand(chosen[0], seat)] if chosen else []
     rest = tuple(card_id for card_id in remaining_look(game) if card_id not in chosen)
@@ -338,7 +351,11 @@ def _resolve_comprehensive_education_take(
     "comprehensive_education_discard", prompt="You may discard any that are Edicts or Kata"
 )
 def _resolve_comprehensive_education_discard(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     discarded = Simultaneously(tuple(Discard(card_id, seat) for card_id in chosen))
     rest = tuple(card_id for card_id in remaining_look(game) if card_id not in chosen)
@@ -421,7 +438,11 @@ def _doji_maya_experienced_invest(game: GameState, source: L5RCard, amount: int)
     prompt="Search your Dynasty deck for a Courtier or Tanuki Clan Personality",
 )
 def _resolve_doji_maya_experienced(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Put the card Maya found into the Province she vacated, face-up, and shuffle the deck."""
     # Her Province is the one still short: a vacated Province's refill is deferred behind the
@@ -470,7 +491,11 @@ def _doji_teru_effects(game: GameState, source: L5RCard, target: L5RCard) -> lis
 
 @choice_resolver("doji_teru")
 def _resolve_doji_teru(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     teru = game.table.cards_by_id[source_id]
     if chosen:
@@ -698,7 +723,11 @@ register_yu("matsu_hanshiro", _matsu_hanshiro_yu, ruleset=ruleset.SHATTERED_EMPI
 
 @choice_resolver("matsu_hanshiro")
 def _resolve_matsu_hanshiro(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """The Province at Hanshiro's battlefield, which he still stands at: his Yu resolves before he
     is destroyed. The change lasts the turn, the default for an effect that states no duration (CR,
@@ -803,7 +832,11 @@ def _matters_of_succession_response_effects(
     pick="Recruit",
 )
 def _resolve_matters_of_succession_recruit(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Recruit the Personality named, from nowhere, which is "into your home", and leaving Proclaim
     unasked. The look closes before the Recruit moves a card it still names."""
@@ -987,7 +1020,11 @@ def _tanuki_band_effects(game: GameState, source: L5RCard, target: L5RCard) -> l
 
 @choice_resolver("tanuki_band")
 def _resolve_tanuki_band(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """The named player must discard a card, which they choose."""
     named = seat_named(game, chosen[0])
@@ -1072,7 +1109,11 @@ def _tsudaos_grave_effects(game: GameState, source: L5RCard, target: L5RCard) ->
 
 @choice_resolver("tsudaos_grave_event", prompt="Choose an Event to refill a Province with")
 def _resolve_tsudaos_grave_event(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Name the Province the Event refills, which the seat may decline to do. A Province is a slot
     rather than the card standing in it, so an empty one is as fillable as a full one."""
@@ -1094,6 +1135,7 @@ def _resolve_tsudaos_grave_event(
 @choice_resolver("tsudaos_grave_province", prompt="Choose the Province to refill")
 def _resolve_tsudaos_grave_province(
     game: GameState,
+    node: ResolvingNode | None,
     source_id: str,
     chosen: tuple[str, ...],
     seat: PlayerId,

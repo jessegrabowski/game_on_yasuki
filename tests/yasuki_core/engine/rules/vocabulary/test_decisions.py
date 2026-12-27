@@ -362,7 +362,7 @@ def test_choose_cards_asks_for_an_exact_count_as_one():
 
 
 @choice_resolver("test_prompted", prompt="Put a card on the bottom of your deck")
-def _prompted(game, source_id, chosen, seat):
+def _prompted(game, node, source_id, chosen, seat):
     return []
 
 
@@ -521,7 +521,7 @@ def test_a_distribution_rejects_a_candidate_it_never_offered():
 
 
 @choice_resolver("test_split", prompt="Attach them to one or more of your Personalities")
-def _split(game, source_id, chosen, seat):
+def _split(game, node, source_id, chosen, seat):
     return []
 
 

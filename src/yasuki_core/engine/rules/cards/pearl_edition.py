@@ -43,6 +43,7 @@ from yasuki_core.engine.rules.vocabulary.game_events import (
 )
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Stat
 from yasuki_core.engine.rules.vocabulary.segments import BattleSegment
+from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
 from yasuki_core.game_pieces.cards import L5RCard
 
 
@@ -72,7 +73,11 @@ def _double_chi_cost(game: GameState, source: L5RCard) -> list[Effect]:
     "double_chi_performer", prompt="Double Chi: choose your performing Monk or Shugenja to bow"
 )
 def _resolve_double_chi_performer(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [Bow(chosen[0])]
 
@@ -274,6 +279,7 @@ def _test_of_might_effects(game: GameState, source: L5RCard, target: L5RCard) ->
 @choice_resolver("test_of_might_duel", prompt="Choose the enemy Personality to duel")
 def _resolve_test_of_might_duel(
     game: GameState,
+    node: ResolvingNode | None,
     source_id: str,
     chosen: tuple[str, ...],
     seat: PlayerId,
@@ -301,7 +307,11 @@ def _resolve_test_of_might_duel(
 
 @choice_resolver("test_of_might_outcome")
 def _resolve_test_of_might_outcome(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Honor the winner's controller and bow the loser, both read once the duel is decided. A tie is
     lost by both Personalities and won by neither, so it bows both and honors nobody."""

@@ -92,7 +92,7 @@ def test_choosing_a_payer_leaves_the_favor_where_it_is(game):
     TakeFavor(PlayerId.P1).perform(game)
     put_in_play(game, personality("helper", name="Helper", printed_id=FREE_PAYER))
 
-    charged = _resolve_favor_payment(game, "actor", ("Helper",), PlayerId.P1)
+    charged = _resolve_favor_payment(game, None, "actor", ("Helper",), PlayerId.P1)
 
     assert charged == []
     assert game.favor_holder is PlayerId.P1
@@ -102,7 +102,9 @@ def test_choosing_the_favor_discards_it(game):
     TakeFavor(PlayerId.P1).perform(game)
     put_in_play(game, personality("helper", name="Helper", printed_id=FREE_PAYER))
 
-    charged = _resolve_favor_payment(game, "actor", ("Discard the Imperial Favor",), PlayerId.P1)
+    charged = _resolve_favor_payment(
+        game, None, "actor", ("Discard the Imperial Favor",), PlayerId.P1
+    )
 
     assert charged == [DiscardFavor(PlayerId.P1)]
 

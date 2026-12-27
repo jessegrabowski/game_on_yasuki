@@ -7,6 +7,7 @@ from typing import TypeGuard
 
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.units.membership import attached_to, attachments_of
+from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
 from yasuki_core.engine.rules.effects import (
     Ask,
     AskAmount,
@@ -80,6 +81,7 @@ def bow_cost(game: GameState, source: L5RCard) -> list[Effect]:
 @choice_resolver(WAIVER_TAG)
 def _resolve_bow_waiver(
     game: GameState,
+    node: ResolvingNode | None,
     source_id: str,
     chosen: tuple[str, ...],
     seat: PlayerId,
@@ -217,6 +219,7 @@ def _discount_in(resolver_context: tuple[str, ...]) -> int:
 @choice_resolver(DECLARED_AMOUNT)
 def _charge_declared_amount(
     game: GameState,
+    node: ResolvingNode | None,
     source_id: str,
     chosen: tuple[str, ...],
     seat: PlayerId,

@@ -17,6 +17,7 @@ from yasuki_core.engine.rules.effects import (
 )
 from yasuki_core.engine.rules.state import GameState, seat_once_key
 from yasuki_core.engine.rules.vocabulary.actions import Action, ActionTiming, ActivateAbility
+from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
 from yasuki_core.engine.table import DeckKey
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import CYCLE_PROXY_ID, Side
@@ -124,7 +125,11 @@ register_ability(
     prompt="Put face-up Province cards on the bottom of your deck (your last pick ends up lowest)",
 )
 def _cycle_put_on_bottom(
-    game: GameState, source_id: str | None, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str | None,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Put each chosen card on the bottom in pick order, then refill the Provinces they left and
     reveal them all.

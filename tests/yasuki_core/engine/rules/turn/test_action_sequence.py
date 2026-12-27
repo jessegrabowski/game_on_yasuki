@@ -92,7 +92,7 @@ def test_declared_options_are_cleared_by_the_next_action_and_by_forgetting_it():
 
 
 @choice_resolver("unrelated_option_probe")
-def _resolve_unrelated_option_probe(game, source_id, chosen, seat):
+def _resolve_unrelated_option_probe(game, node, source_id, chosen, seat):
     return []
 
 

@@ -109,9 +109,10 @@ from yasuki_core.engine.rules.vocabulary.decisions import (
     TotalAtMost,
 )
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Stat
+from yasuki_core.engine.rules.vocabulary.work import ActionNode, ResolvingNode
 from yasuki_core.engine.rules.gold.payment import offer_self_grant
 from yasuki_core.engine.rules.state import GameState, claim_once_per_turn, used_this_turn
-from yasuki_core.engine.rules.triggers import TriggerContext, action_did, choice_resolver, on
+from yasuki_core.engine.rules.triggers import TriggerContext, choice_resolver, on
 from yasuki_core.engine.rules.duel.focus_effects import focus_effect
 from yasuki_core.engine.rules.duel.procedure import duel_in_progress, decided_duel
 from yasuki_core.engine.rules.turn.structure import DUEL_CONSEQUENCES
@@ -307,7 +308,11 @@ def _grim_reality_effects(game: GameState, source: L5RCard, target: L5RCard) -> 
 
 @choice_resolver("grim_reality")
 def _resolve_grim_reality(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """ "If its Force is 0, bow it; otherwise, give it -3F", read as the effect resolves."""
     (target_id,) = chosen
@@ -376,7 +381,11 @@ def _houhou_experienced_effects(game: GameState, source: L5RCard, target: L5RCar
 
 @choice_resolver("houhou_experienced_shot")
 def _resolve_houhou_experienced_shot(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Offer the Ranged 3 she arrives with, which her controller may decline ("which may target").
     Nothing to shoot is no question, and neither is a Houhou who never arrived: the shot is what
@@ -392,7 +401,11 @@ def _resolve_houhou_experienced_shot(
 
 @choice_resolver("houhou_experienced_target", prompt="Choose what Houhou's Ranged 3 attacks")
 def _resolve_houhou_experienced_target(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """The shot, and after it the Honor it may earn. The target rides along, so the Honor answers
     for what this attack killed rather than for anything else the action destroyed."""
@@ -406,12 +419,16 @@ def _resolve_houhou_experienced_target(
 
 @choice_resolver("houhou_experienced_honor")
 def _resolve_houhou_experienced_honor(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ActionNode,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Two Honor if the shot killed its target, read once it has resolved. A Personality takes his
     unit with him, so the one target answers "any cards"."""
     (target_id,) = chosen
-    if not any(event.card_id == target_id for event in action_did(game, Destroyed)):
+    if not any(event.card_id == target_id for event in node.did(Destroyed)):
         return []
     return [GainHonor(seat, HOUHOU_HONOR, source_id=source_id)]
 
@@ -607,7 +624,11 @@ def _like_a_twig_focus_effect(game: GameState, card: L5RCard) -> list[Effect]:
 
 @choice_resolver("like_a_twig_loser")
 def _resolve_like_a_twig_loser(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """A tie is lost by both duelists, so both are destroyed then."""
     duel = decided_duel(game)
@@ -649,13 +670,17 @@ def _like_a_twig_effects(
 
 @choice_resolver("like_a_twig_bowed")
 def _resolve_like_a_twig_bowed(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ActionNode,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Destroy the enemy unit once every card of yours has bowed. Whether it carries an attachment
     of 1 or higher Gold Cost is read before it is destroyed, and your unit straightens only if the
     destruction happened."""
     theirs, *yours = chosen
-    bowed = {event.card_id for event in action_did(game, Bowed)}
+    bowed = {event.card_id for event in node.did(Bowed)}
     if not bowed.issuperset(yours):
         return []
     personality, *attachments = unit_of(game, game.table.cards_by_id[theirs])
@@ -669,12 +694,16 @@ def _resolve_like_a_twig_bowed(
 
 @choice_resolver("like_a_twig_destroyed")
 def _resolve_like_a_twig_destroyed(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ActionNode,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """ "If the destroyed unit had no attachments in it with 1 or higher Gold Cost, straighten
     your unit." """
     theirs, *yours = chosen
-    if not any(event.card_id == theirs for event in action_did(game, Destroyed)):
+    if not any(event.card_id == theirs for event in node.did(Destroyed)):
         return []
     return [Straighten(card_id) for card_id in yours]
 
@@ -723,7 +752,11 @@ def _outlying_farms_producing_gold(ctx: TriggerContext) -> list[Effect]:
 
 @choice_resolver("outlying_farms_grant")
 def _resolve_outlying_farms_grant(
-    game: GameState, source_id: str | None, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str | None,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     if not chosen:
         return []
@@ -880,7 +913,11 @@ on(Destroyed, "the_forgotten", ruleset=(ruleset.ONYX.name, ruleset.SHATTERED_EMP
 
 @choice_resolver("the_forgotten", prompt="Attach the Undead Follower to your target Personality")
 def _resolve_the_forgotten(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [CreateToken(FORGOTTEN_DEAD, seat, source_id, attach_to=chosen[0])]
 
@@ -1066,7 +1103,11 @@ def _the_unicorn_expedition_invest_cost(game: GameState, source: L5RCard) -> lis
 
 @choice_resolver(UNICORN_EXPEDITION_INVEST)
 def _the_unicorn_expedition_invest_paid(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Declare the Invests ticked, and pay them as one payment."""
     invested = sum(price for line, price in UNICORN_EXPEDITION_INVESTS if line in chosen)
@@ -1129,6 +1170,7 @@ def _unity_of_spirit_effects(game: GameState, source: L5RCard, target: L5RCard) 
 @choice_resolver("unity_of_spirit_bonus")
 def _resolve_unity_of_spirit_bonus(
     game: GameState,
+    node: ResolvingNode | None,
     source_id: str,
     chosen: tuple[str, ...],
     seat: PlayerId,

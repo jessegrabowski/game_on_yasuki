@@ -81,6 +81,7 @@ from yasuki_core.engine.rules.rulebook.equip import attach_restriction, creation
 from yasuki_core.engine.rules.units.composition import followers_of, is_follower
 from yasuki_core.engine.rules.units.membership import attached_to, attachments_of
 from yasuki_core.engine.rules.vocabulary.segments import Boundary
+from yasuki_core.engine.rules.vocabulary.work import ActionNode, ResolvingNode
 from yasuki_core.engine.rules.vocabulary.game_events import (
     Assigned,
     BattleResolved,
@@ -148,7 +149,11 @@ register_invest(
     "akodo_iori_invest", prompt="Akodo Iori's Invest: choose a Bushido Virtue or Tactical Strategy"
 )
 def _resolve_akodo_iori_invest(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [Show(chosen[0]), MoveToHand(chosen[0], seat), ShuffleDeck(DeckKey(seat, Side.FATE))]
 
@@ -171,7 +176,11 @@ register_yu("akodo_iori", _akodo_iori_yu, ruleset=ruleset.SHATTERED_EMPIRE.name)
     "akodo_iori_yu", prompt="Akodo Iori's Yu: choose your Personality to give Tactician"
 )
 def _resolve_akodo_iori_yu(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [GrantKeyword(source_id, chosen[0], keywords.TACTICIAN, Duration.PERMANENT)]
 
@@ -216,7 +225,11 @@ def _burnt_offering_effects(game: GameState, source: L5RCard, target: L5RCard) -
 
 @choice_resolver("burnt_offering", prompt="Destroy a target enemy attachment")
 def _resolve_burnt_offering(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Destroy the attachment, then read its Personality once the destruction has resolved."""
     destroyed = Destroy(chosen[0], seat)
@@ -229,7 +242,11 @@ def _resolve_burnt_offering(
 
 @choice_resolver("burnt_offering_followers")
 def _resolve_burnt_offering_followers(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """ "If its Personality now has no Followers, give your targeted Monk +2F." """
     personality = game.table.cards_by_id[chosen[0]]
@@ -370,7 +387,11 @@ register_granted_yu(
     "desperate_ground", prompt="Desperate Ground's Yu: choose an enemy card without attachments"
 )
 def _resolve_desperate_ground(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [Destroy(chosen[0], Trait(source_id))]
 
@@ -523,7 +544,11 @@ register_yu("matsu_kurutta", _matsu_kurutta_yu, ruleset=ruleset.SHATTERED_EMPIRE
     "matsu_kurutta", prompt="Matsu Kurutta's Yu: choose your Deathseeker to get a +1F token"
 )
 def _resolve_matsu_kurutta(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [AdjustCounter(chosen[0], KURUTTA_TOKEN, 1)]
 
@@ -605,7 +630,11 @@ def _tarkasha_fallen_naga_followers(game: GameState, seat: PlayerId) -> tuple[st
 
 @choice_resolver("tarkasha", prompt="Reshuffle a Naga Follower into your Fate deck")
 def _resolve_tarkasha(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     deck = DeckKey(seat, Side.FATE)
     return [MoveToDeck(chosen[0], deck, from_top=0), ShuffleDeck(deck)]
@@ -766,7 +795,11 @@ register_granted_yu(
     prompt="The First Kengun's Yu: choose an Obsidian Legion Follower for a +1F Recruit token",
 )
 def _resolve_the_first_kengun(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [AdjustCounter(chosen[0], KENGUN_RECRUIT, 1)]
 
@@ -968,16 +1001,16 @@ def _togashi_chiyo_effects(game: GameState, source: L5RCard, target: L5RCard) ->
 
 @choice_resolver("togashi_chiyo_destroyed")
 def _resolve_togashi_chiyo_destroyed(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ActionNode,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """ "If this destroyed any cards, you may bow Chiyo to make a Melee 2." Chiyo is asked only
     when he is unbowed and the second Melee has something to reach."""
     chiyo = game.table.cards_by_id[source_id]
-    if (
-        not action_did(game, Destroyed)
-        or chiyo.bowed
-        or not attack_targets(game, chiyo, MeleeAttack)
-    ):
+    if not node.did(Destroyed) or chiyo.bowed or not attack_targets(game, chiyo, MeleeAttack):
         return []
     question = f"Bow {chiyo.name} to make a Melee {CHIYO_MELEE}?"
     return [Ask(seat, question, "togashi_chiyo_bow", subjects=(source_id,), source_id=source_id)]
@@ -985,7 +1018,11 @@ def _resolve_togashi_chiyo_destroyed(
 
 @choice_resolver("togashi_chiyo_bow")
 def _resolve_togashi_chiyo_bow(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     if not chosen:
         return []
@@ -995,7 +1032,11 @@ def _resolve_togashi_chiyo_bow(
 
 @choice_resolver("togashi_chiyo_second_melee", prompt=f"Melee {CHIYO_MELEE} Attack")
 def _resolve_togashi_chiyo_second_melee(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [MeleeAttack(CHIYO_MELEE, chosen[0], seat)]
 
@@ -1034,7 +1075,11 @@ def _wheat_farm_entered_play(ctx: TriggerContext) -> list[Effect]:
 
 @choice_resolver("wheat_farm", prompt="Give a Wealth token to other Farms you control")
 def _resolve_wheat_farm(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [Simultaneously(tuple(AdjustCounter(card_id, WEALTH, 1) for card_id in chosen))]
 
@@ -1086,7 +1131,11 @@ def _wrath_of_the_shattered_star_effects(
 
 @choice_resolver("wrath_of_the_shattered_star")
 def _resolve_wrath_of_the_shattered_star(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     if chosen[0] == WRATH_MELEE_MODE:
         reachable = tuple(attack_targets(game, game.table.cards_by_id[source_id], MeleeAttack))
@@ -1098,7 +1147,11 @@ def _resolve_wrath_of_the_shattered_star(
 
 @choice_resolver("wrath_of_the_shattered_star_melee", prompt="Target of the Melee 3")
 def _resolve_wrath_of_the_shattered_star_melee(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [MeleeAttack(WRATH_MELEE, chosen[0], seat)]
 
@@ -1108,7 +1161,11 @@ def _resolve_wrath_of_the_shattered_star_melee(
     prompt="Give one or two of your opposed Personalities Fire and +2F",
 )
 def _resolve_wrath_of_the_shattered_star_fire(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """The text gives no duration, so both last until the end of the turn (CR, Ongoing)."""
     return [

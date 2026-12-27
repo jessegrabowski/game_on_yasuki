@@ -76,7 +76,7 @@ def _hand(game, seat, count):
 
 
 @choice_resolver("test_negation_cost_bow")
-def _bow_the_source(game, source_id, chosen, seat):
+def _bow_the_source(game, node, source_id, chosen, seat):
     return [Bow(source_id)]
 
 

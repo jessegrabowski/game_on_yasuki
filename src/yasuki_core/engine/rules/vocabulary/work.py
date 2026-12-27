@@ -211,6 +211,7 @@ class BattleResolutionNode:
 
 
 type _Node = EffectNode | OccurrenceNode | EffectsNode | ActionNode
+type ResolvingNode = ActionNode | BattleResolutionNode
 
 
 def _resolved_beneath(

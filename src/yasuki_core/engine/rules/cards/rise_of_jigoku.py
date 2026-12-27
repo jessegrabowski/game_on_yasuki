@@ -110,6 +110,7 @@ from yasuki_core.engine.rules.vocabulary.decisions import (
     TotalAtMost,
 )
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Stat
+from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
 from yasuki_core.engine.rules.rulebook.kharmic import is_kharmic_action
 from yasuki_core.engine.rules.board.counts_as import Asking
 from yasuki_core.engine.rules.duel.focus_effects import focus_effect
@@ -160,7 +161,11 @@ def _a_terrible_glory_effects(game: GameState, source: L5RCard, target: L5RCard)
 
 @choice_resolver("a_terrible_glory_shadowlands")
 def _resolve_a_terrible_glory_shadowlands(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """ "If they are Shadowlands, Fear 3", read as the Fear would resolve. The Fear targets among
     what stands at the battle then, as any Fear does, and is not raised when nothing there can be
@@ -175,7 +180,11 @@ def _resolve_a_terrible_glory_shadowlands(
 
 @choice_resolver("a_terrible_glory_fear", prompt="Fear 3: choose its target")
 def _resolve_a_terrible_glory_fear(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [Fear(TERRIBLE_GLORY_FEAR, chosen[0], seat)]
 
@@ -220,7 +229,11 @@ def _blood_of_fu_leng_card_discarded(ctx: TriggerContext) -> list[Effect]:
 
 @choice_resolver("blood_of_fu_leng", prompt="Choose a Personality to give -1C")
 def _resolve_blood_of_fu_leng(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [
         GrantModifier(
@@ -278,6 +291,7 @@ def _blood_of_fu_leng_effects(game: GameState, source: L5RCard, target: L5RCard)
 @choice_resolver("blood_of_fu_leng_enemy", prompt="Target an enemy Personality with lower Chi")
 def _resolve_blood_of_fu_leng_enemy(
     game: GameState,
+    node: ResolvingNode | None,
     source_id: str,
     chosen: tuple[str, ...],
     seat: PlayerId,
@@ -295,6 +309,7 @@ def _resolve_blood_of_fu_leng_enemy(
 @choice_resolver("blood_of_fu_leng_bow", prompt="Bow a card in their unit")
 def _resolve_blood_of_fu_leng_bow(
     game: GameState,
+    node: ResolvingNode | None,
     source_id: str,
     chosen: tuple[str, ...],
     seat: PlayerId,
@@ -362,7 +377,11 @@ def _chuda_kuri_response_effects(game: GameState, source: L5RCard, target: L5RCa
 
 @choice_resolver("chuda_kuri_taint", prompt="Choose the Personalities Kuri taints")
 def _resolve_chuda_kuri_taint(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """One phrase gives them all Shadowlands, so they take it at once. The card prints no duration,
     so the grant lasts until the end of the turn (CR, Duration of Effects)."""
@@ -403,6 +422,7 @@ def _chuda_kuri_battle_effects(game: GameState, source: L5RCard, target: L5RCard
 @choice_resolver("chuda_kuri_battle")
 def _resolve_chuda_kuri_battle(
     game: GameState,
+    node: ResolvingNode | None,
     source_id: str,
     chosen: tuple[str, ...],
     seat: PlayerId,
@@ -471,7 +491,11 @@ def _draw_strength_from_your_oaths_effects(
 
 @choice_resolver("draw_strength_from_your_oaths", prompt="Target the Melee Attack")
 def _resolve_draw_strength_from_your_oaths(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Strength is the bowed Personality's Chi, plus one per Courtier and Shugenja you control when
     they are a Yojimbo."""
@@ -938,7 +962,11 @@ def _mishime_sensei_of(game: GameState, seat: PlayerId) -> L5RCard:
 
 @choice_resolver("mishime_sensei")
 def _resolve_mishime_sensei(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Destroy the bowed Personality if the seat said yes, then make the Oni either way.
 
@@ -1005,7 +1033,11 @@ register_ability(
     "modest_farm_straighten", prompt="Destroy Modest Farm to straighten the card it recruited"
 )
 def _resolve_modest_farm_straighten(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     # source_id is the recruited target; chosen holds Modest Farm's id when its controller
     # sacrifices it to straighten the target.
@@ -1230,7 +1262,11 @@ def _seven_heavens_strike_focus_effect(game: GameState, card: L5RCard) -> list[E
 
 @choice_resolver("seven_heavens_strike_won")
 def _resolve_seven_heavens_strike_won(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """ "Give them +1F", to your Personality when it won."""
     duel = decided_duel(game)
@@ -1278,7 +1314,11 @@ def _seven_heavens_strike_effects(
 
 @choice_resolver("seven_heavens_strike_ranged", prompt="Target of the Ranged attack")
 def _resolve_seven_heavens_strike_ranged(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """ "Ranged equal to twice the number of Rings you control. If you control a Fire Ring, give
     your target opposed Personality a +1F Fire token." """
@@ -1296,7 +1336,11 @@ def _resolve_seven_heavens_strike_ranged(
     "seven_heavens_strike_token", prompt="Give your target opposed Personality a +1F Fire token"
 )
 def _resolve_seven_heavens_strike_token(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [AdjustCounter(chosen[0], FIRE, 1)]
 
@@ -1345,7 +1389,11 @@ def _shinjo_fields_effects(game: GameState, source: L5RCard, target: L5RCard) ->
 
 @choice_resolver("shinjo_fields")
 def _resolve_shinjo_fields(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """The Holding is what the Follower costs, so it goes before the rider arrives."""
     if not chosen:
@@ -1408,7 +1456,11 @@ def _temples_of_gisei_toshi_of_type(
 
 @choice_resolver("temples_of_gisei_toshi_name")
 def _resolve_temples_of_gisei_toshi_name(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Look at the top four and offer the ones of the named type. When none is, the look is still
     shown, with nothing to pick and only the way out, because the seat has read the cards."""
@@ -1427,7 +1479,11 @@ def _resolve_temples_of_gisei_toshi_name(
     pick="Show it and put it in your hand",
 )
 def _resolve_temples_of_gisei_toshi_take(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """The rest stay where they are."""
     if not chosen:
@@ -1439,7 +1495,11 @@ def _resolve_temples_of_gisei_toshi_take(
     "temples_of_gisei_toshi_none", prompt="None of those cards is of the type you named"
 )
 def _resolve_temples_of_gisei_toshi_none(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [EndLook()]
 

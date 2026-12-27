@@ -22,6 +22,7 @@ from yasuki_core.engine.rules.interrupts import foreseen_now
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.triggers import Resolver, as_modified, choice_resolver
 from yasuki_core.engine.rules.vocabulary import keywords
+from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
 from yasuki_core.game_pieces.cards import L5RCard
 
 COURAGE_INTERRUPT = "courage"
@@ -69,6 +70,7 @@ def _adjusts(adjustments: dict[str, int]) -> Resolver:
 
     def resolve(
         game: GameState,
+        node: ResolvingNode | None,
         source_id: str,
         choices: tuple[str, ...],
         seat: PlayerId,

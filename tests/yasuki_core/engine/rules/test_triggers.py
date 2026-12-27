@@ -78,6 +78,7 @@ from yasuki_core.engine.rules.effects import (
     PutIntoPlay,
     Simultaneously,
     To,
+    Evaluate,
 )
 from yasuki_core.engine.rules.triggers import (
     shown_hidden_cards,
@@ -107,6 +108,7 @@ from yasuki_core.engine.rules.triggers import (
     resolve_action_effects,
     resolve_effects,
     resume_paused_cascade,
+    resolve_choice,
 )
 from yasuki_core.engine.rules.interrupts import Replacement, forecast
 from yasuki_core.engine.table import DeckKey, Location, ZoneKey, ZoneRole
@@ -131,6 +133,7 @@ from tests.yasuki_core.engine.builders import (
     register,
     two_seat_game,
 )
+from tests.yasuki_core.engine.rules.conftest import probe_resolver
 
 
 # A test-only trigger: any card printed as "test_probe" gives itself a Wealth token when a card
@@ -171,7 +174,7 @@ def _sandwich_around_a_choice(ctx):
 
 
 @choice_resolver("test_sandwich")
-def _sandwich_grant(game, source_id, chosen, seat):
+def _sandwich_grant(game, node, source_id, chosen, seat):
     return [AdjustCounter(source_id, WEALTH, 1)]
 
 
@@ -1354,14 +1357,14 @@ def test_a_second_resolver_for_one_choice_kind_is_refused():
     # A pending decision names its resolver by string; a silent overwrite would change what an
     # already-paused choice resolves to.
     @choice_resolver("guard_probe")
-    def _first(game, source_id, chosen, seat):
+    def _first(game, node, source_id, chosen, seat):
         return []
 
     try:
         with pytest.raises(ValueError, match="guard_probe already has a choice resolver"):
 
             @choice_resolver("guard_probe")
-            def _second(game, source_id, chosen, seat):
+            def _second(game, node, source_id, chosen, seat):
                 return []
     finally:
         CHOICE_RESOLVERS.pop("guard_probe", None)
@@ -1494,7 +1497,7 @@ def test_a_card_reacts_to_an_honor_gain(reacting):
 
 
 @choice_resolver("hand_probe_answer")
-def _resolve_hand_probe_answer(game, source_id, chosen, seat):
+def _resolve_hand_probe_answer(game, node, source_id, chosen, seat):
     return []
 
 
@@ -2679,6 +2682,49 @@ def test_only_an_action_that_has_ended_is_read_as_taken_under_the_action():
 
     (taken,) = taken_under_the_action(game)
     assert (taken.action, taken.seat) == (answer, PlayerId.P1)
+
+
+def _handed_to(handed):
+    def note(game, node, source_id, chosen, seat):
+        handed.append(node)
+        return []
+
+    return note
+
+
+def test_a_choice_resolver_evaluated_under_an_interrupt_is_handed_the_interrupts_node():
+    game = two_seat_game()
+    handed = []
+    game.action_record = begin_action(game, ActivateAbility("held"), PlayerId.P2)
+    resolve_effects(game, [Bow("held-bows")])
+    answer = begin_action(game, PlayInterrupt("answer"), PlayerId.P1)
+
+    with probe_resolver("node_probe", _handed_to(handed)):
+        resolve_effects(game, [Bow("answer-bows"), Evaluate("node_probe", "answer", PlayerId.P1)])
+
+    (node,) = handed
+    assert (node.action, node.seat) == (answer.action, PlayerId.P1)
+    assert node.performed(Bow) == (Bow("answer-bows"),)
+
+
+def test_a_choice_resolver_in_a_battle_resolution_is_handed_the_battles_node():
+    game = two_seat_game()
+    handed = []
+    begin_battle_resolution(game, 0)
+
+    with probe_resolver("node_probe", _handed_to(handed)):
+        resolve_choice(game, "node_probe", None, (), PlayerId.P1)
+
+    assert handed == [BattleResolutionNode(0)]
+
+
+def test_a_choice_resolver_is_handed_no_node_where_nothing_is_resolving():
+    handed = []
+
+    with probe_resolver("node_probe", _handed_to(handed)):
+        resolve_choice(two_seat_game(), "node_probe", None, (), PlayerId.P1)
+
+    assert handed == [None]
 
 
 def test_an_action_held_beneath_a_step_is_not_ended_from_inside_the_step():

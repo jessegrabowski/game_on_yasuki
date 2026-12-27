@@ -121,7 +121,7 @@ def test_the_remaining_look_is_empty_outside_a_look():
 
 
 @choice_resolver("test_look_take", prompt="Choose a card to put in your hand")
-def _take(game, source_id, chosen, seat):
+def _take(game, node, source_id, chosen, seat):
     return [MoveToHand(card_id, seat) for card_id in chosen] + [EndLook()]
 
 
@@ -165,12 +165,12 @@ def test_a_look_cannot_be_backed_out_of_once_the_cards_are_seen():
 
 
 @choice_resolver("test_look_close_then_ask", prompt="Choose a card to keep looking at")
-def _close_then_ask(game, source_id, chosen, seat):
+def _close_then_ask(game, node, source_id, chosen, seat):
     return [EndLook(), Choose(P1, top_of_deck(game, FATE, 1), 1, 1, "test_after_look", source_id)]
 
 
 @choice_resolver("test_after_look", prompt="Choose a card")
-def _after_look(game, source_id, chosen, seat):
+def _after_look(game, node, source_id, chosen, seat):
     return []
 
 
@@ -274,7 +274,7 @@ def test_a_second_look_over_an_open_one_raises():
 
 
 @choice_resolver("test_look_forgets_to_end")
-def _take_without_ending(game, source_id, chosen, seat):
+def _take_without_ending(game, node, source_id, chosen, seat):
     return [MoveToHand(card_id, seat) for card_id in chosen]
 
 
@@ -309,4 +309,4 @@ def test_a_look_left_open_when_its_action_ends_raises():
 
 def test_the_put_back_resolvers_raise_outside_a_look():
     with pytest.raises(ValueError, match="no look"):
-        CHOICE_RESOLVERS[PUT_BACK_ON_TOP](two_seat_game(), None, ("a",), P1)
+        CHOICE_RESOLVERS[PUT_BACK_ON_TOP](two_seat_game(), None, None, ("a",), P1)

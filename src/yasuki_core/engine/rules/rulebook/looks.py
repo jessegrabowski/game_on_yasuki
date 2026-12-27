@@ -3,6 +3,7 @@ from yasuki_core.engine.rules.effects import Effect, EndLook, MoveToHand, PlaceO
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.triggers import choice_resolver
 from yasuki_core.engine.rules.vocabulary.looks import Look
+from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
 
 # The endings a look has often enough to register once, so a card names one rather than writing
 # its own. Each closes the look.
@@ -20,21 +21,33 @@ def _open_look(game: GameState) -> Look:
 
 @choice_resolver(PUT_BACK_ON_TOP, prompt="Put the rest back in any order")
 def _put_back_on_top(
-    game: GameState, source_id: str | None, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str | None,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [PlaceOnDeck(chosen, _open_look(game).deck), EndLook()]
 
 
 @choice_resolver(PUT_ON_BOTTOM, prompt="Put them on the bottom of your deck in any order")
 def _put_on_bottom(
-    game: GameState, source_id: str | None, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str | None,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [PlaceOnDeck(chosen, _open_look(game).deck, to_bottom=True), EndLook()]
 
 
 @choice_resolver(TAKE_ONE_AND_SHUFFLE, prompt="Put one in your hand", pick="Put in your hand")
 def _take_one_and_shuffle(
-    game: GameState, source_id: str | None, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str | None,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """ "Put one in your hand. Shuffle the deck." The look closes before the shuffle, which would
     otherwise leave it naming cards that have moved."""

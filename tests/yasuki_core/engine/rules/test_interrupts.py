@@ -1611,7 +1611,7 @@ def test_an_interrupt_leaves_the_action_record_as_the_interrupted_action():
 
 
 @choice_resolver("interrupt_probe_choice", prompt="Pick one")
-def _resolve_interrupt_probe_choice(game, source_id, chosen, seat):
+def _resolve_interrupt_probe_choice(game, node, source_id, chosen, seat):
     return [GainHonor(seat, 1)]
 
 

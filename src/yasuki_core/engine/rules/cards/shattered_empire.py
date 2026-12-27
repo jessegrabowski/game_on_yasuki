@@ -284,6 +284,7 @@ from yasuki_core.engine.rules.units.membership import attached_to, attachments_o
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Negation, Stat
 from yasuki_core.engine.rules.vocabulary.segments import BattleSegment, Boundary
+from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
 from yasuki_core.engine.rules.vocabulary.game_events import (
     ActionResolved,
     BattleResolved,
@@ -415,7 +416,11 @@ def _aligned_with_the_elements_bow_effects(
     "aligned_with_the_elements_bow", prompt="Bow a target enemy card without attachments"
 )
 def _resolve_aligned_with_the_elements_bow(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [Bow(chosen[0])]
 
@@ -438,7 +443,11 @@ def _aligned_with_the_elements_straighten_effects(
 
 @choice_resolver("aligned_with_the_elements_straighten", prompt="Target an attachment")
 def _resolve_aligned_with_the_elements_straighten(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """ "Straighten them": the Ring, which stands as the choice's source, and the attachment."""
     return [Straighten(source_id), Straighten(chosen[0])]
@@ -583,7 +592,11 @@ def _ashigaru_spearmen_entered_play(ctx: TriggerContext) -> list[Effect]:
 
 @choice_resolver("ashigaru_spearmen")
 def _resolve_ashigaru_spearmen(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """The draw waits for the end of the turn rather than happening now. A Spearmen that leaves
     play in between still draws because the card ties the draw to the turn ending, not to itself."""
@@ -629,7 +642,11 @@ def _banish_all_doubt_effects(game: GameState, source: L5RCard, target: L5RCard)
 
 @choice_resolver("banish_all_doubt", prompt="Put one of them in your hand", pick="Put in your hand")
 def _resolve_banish_all_doubt(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """The other three go on the bottom in the order the seat gives."""
     rest = tuple(card_id for card_id in remaining_look(game) if card_id not in chosen)
@@ -742,7 +759,11 @@ def _beset_from_all_sides_effects(
     pick="Put on the bottom of your deck",
 )
 def _resolve_beset_from_all_sides(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """The chosen card goes to the bottom of the deck and the rest go back on top in the order the
     seat gives, then the draw waiting behind the choice takes whatever ended on top."""
@@ -803,7 +824,11 @@ register_granted_yu(
 
 @choice_resolver(BINASA_PEARL)
 def _binasa_experienced_pearl(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [CreateToken(PEARL_STRATEGY, seat, source_id)] if chosen else []
 
@@ -824,7 +849,11 @@ def _binasa_experienced_effects(game: GameState, source: L5RCard, target: L5RCar
 
 @choice_resolver(BINASA_STRAIGHTEN_OFFER)
 def _binasa_experienced_straighten_offer(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """The bowed :pearl: cards at Binasa's battlefield once the Ranged Attack has resolved."""
     binasa = game.table.cards_by_id.get(source_id)
@@ -844,7 +873,11 @@ def _binasa_experienced_straighten_offer(
 
 @choice_resolver(BINASA_STRAIGHTEN, prompt="Binasa: choose a Pearl card to straighten, or decline")
 def _binasa_experienced_straighten(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [Straighten(card_id) for card_id in chosen]
 
@@ -932,7 +965,11 @@ def _brothers_in_arms_copies(game: GameState, seat: PlayerId) -> tuple[str, ...]
 
 @choice_resolver("brothers_in_arms", prompt="Take another Brothers in Arms")
 def _resolve_brothers_in_arms(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Show the copy and take it. A copy pulled out of the deck costs a shuffle. One lifted off the
     discard pile does not, since the discard pile is public and its order carries no information."""
@@ -1052,7 +1089,11 @@ def _chasing_osano_wo_effects(game: GameState, source: L5RCard, target: L5RCard)
 
 @choice_resolver("chasing_osano_wo", prompt="Give a target Personality the Force bonus")
 def _resolve_chasing_osano_wo(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """ "A Force bonus equal to their Personal Honor plus the Force of the first target." """
     first = game.table.cards_by_id[source_id]
@@ -1093,7 +1134,11 @@ def _collapsing_bridge_effects(game: GameState, source: L5RCard, target: L5RCard
 
 @choice_resolver("collapsing_bridge", prompt="Collapsing Bridge: choose a Province for +3PS")
 def _resolve_collapsing_bridge(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """The bonus runs to the end of the turn, as one with no printed duration does (CR, Duration
     of Effects), and the Holding is destroyed after it."""
@@ -1255,7 +1300,11 @@ def _cowed_by_wisdom_effects(game: GameState, source: L5RCard, target: L5RCard) 
 
 @choice_resolver("cowed_by_wisdom", prompt="Bow a target enemy card")
 def _resolve_cowed_by_wisdom(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [Bow(chosen[0])]
 
@@ -1306,7 +1355,11 @@ def _daidoji_tashiko_effects(game: GameState, source: L5RCard, target: L5RCard) 
 
 @choice_resolver("daidoji_tashiko")
 def _resolve_daidoji_tashiko(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """After the battle resolves, gain 2 Honor if it was at a Province and the Province was not
     destroyed. A battle a card effect creates is at no Province, and pays nothing."""
@@ -1395,7 +1448,11 @@ register_granted_yu(
     prompt="Daigotsu Arakan's Yu: choose your Personality to take an Undead Follower",
 )
 def _resolve_daigotsu_arakan_experienced_2(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [CreateToken(UNDEAD_FOLLOWER, seat, source_id, attach_to=chosen[0])]
 
@@ -1540,7 +1597,11 @@ def _daigotsu_rin_effects(game: GameState, source: L5RCard, target: L5RCard) -> 
 
 @choice_resolver("daigotsu_rin", prompt="You may put an Undead Follower into your discard pile")
 def _resolve_daigotsu_rin(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """The searched deck is shuffled whatever the search found (CR, Search)."""
     found = [Discard(card_id, seat) for card_id in chosen]
@@ -1607,7 +1668,11 @@ def _daigotsu_shinobu_effects(game: GameState, source: L5RCard, target: L5RCard)
 
 @choice_resolver("daigotsu_shinobu_bowed")
 def _resolve_daigotsu_shinobu_bowed(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """ "Destroy it and give Shinobu a +1F token." """
     (bowed_id,) = chosen
@@ -2084,7 +2149,11 @@ def _flashy_technique_focus_effect(game: GameState, card: L5RCard) -> list[Effec
 
 @choice_resolver("flashy_technique_winner")
 def _resolve_flashy_technique_winner(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """A duel both Personalities lost has no winner, and gives no Honor to anyone."""
     outcome = decided_outcome(game)
@@ -2223,6 +2292,7 @@ def _heedless_assault_effects(
 @choice_resolver("heedless_assault")
 def _resolve_heedless_assault(
     game: GameState,
+    node: ResolvingNode | None,
     source_id: str,
     chosen: tuple[str, ...],
     seat: PlayerId,
@@ -2241,7 +2311,11 @@ def _resolve_heedless_assault(
 
 @choice_resolver("heedless_assault_destroy")
 def _resolve_heedless_assault_destroy(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """ "Destroy either target if it now has 0 Force and no attachments." """
     spent = (
@@ -2307,7 +2381,11 @@ def _hida_haikeru_effects(game: GameState, source: L5RCard, target: L5RCard) -> 
 
 @choice_resolver("hida_haikeru_loser")
 def _resolve_hida_haikeru_loser(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Bow the challenged Personality if it lost. A tie is lost by both, so it is bowed then too,
     and nothing happens to Haikeru on any outcome."""
@@ -2472,7 +2550,11 @@ def _hida_toranosuke_clan_champion_experienced_3_card_discarded(
     "hida_toranosuke_clan_champion_experienced_3_penalty", prompt="Give a target card -2F"
 )
 def _resolve_hida_toranosuke_clan_champion_experienced_3_penalty(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [
         GrantModifier(
@@ -2766,7 +2848,11 @@ def _ichiro_yojimbo_entered_play(ctx: TriggerContext) -> list[Effect]:
     "ichiro_yojimbo", prompt="Attach the created Follower to one of your Personalities"
 )
 def _resolve_ichiro_yojimbo(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [CreateToken(MEDIUM_FOLLOWER, seat, source_id, attach_to=chosen[0])]
 
@@ -2788,7 +2874,11 @@ def _imperial_gift_fate_deck_items(game: GameState, seat: PlayerId) -> tuple[str
 
 @choice_resolver("imperial_gift_item", prompt="Search your Fate deck for an Item")
 def _resolve_imperial_gift_item(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Show the Item and put it in hand, or nothing for a search the seat let fail. The disclosure
     outlives the move: once the opponent has seen which Item was taken, hiding the card again does
@@ -2913,7 +3003,11 @@ def _inexplicable_challenge_effects(
 
 @choice_resolver("inexplicable_challenge_bow", prompt="Bow a target enemy card without attachments")
 def _resolve_inexplicable_challenge_bow(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [Bow(chosen[0]), ask_whose_honor_moves(game, seat, CHALLENGE_HONOR, source_id)]
 
@@ -2962,7 +3056,11 @@ def _inheriting_an_heirloom_turn_boundary(ctx: TriggerContext) -> list[Effect]:
 
 @choice_resolver("inheriting_an_heirloom")
 def _resolve_inheriting_an_heirloom(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [DrawCard(seat)] if chosen else []
 
@@ -3047,7 +3145,11 @@ def _kaiu_denkaru_effects(
 
 @choice_resolver("kaiu_denkaru")
 def _resolve_kaiu_denkaru(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [_kaiu_denkaru_bonus(game.table.cards_by_id[source_id])] if chosen else []
 
@@ -3235,7 +3337,11 @@ def _mahatsu_sensei_search_fate_deck(
 
 @choice_resolver("mahatsu_sensei_ring", prompt="Search your Fate deck for a Ring")
 def _resolve_mahatsu_sensei_ring(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     if not chosen:
         return []
@@ -3244,7 +3350,11 @@ def _resolve_mahatsu_sensei_ring(
 
 @choice_resolver("mahatsu_sensei_discard_ring", prompt="Search your discard pile for a Ring")
 def _resolve_mahatsu_sensei_discard_ring(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """A Ring found in the discard pile ends the search with the Fate deck unsearched, so it is not
     shuffled. Finding none there moves on to the deck (CR, Search)."""
@@ -3255,7 +3365,11 @@ def _resolve_mahatsu_sensei_discard_ring(
 
 @choice_resolver("mahatsu_sensei_search")
 def _resolve_mahatsu_sensei_search(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """ "Search your discard pile, then Fate deck, for a non-attachment, non-:shadowlands: Ring,
     show it, and put it in your hand." The areas are searched in the order printed, and the seat
@@ -3381,7 +3495,11 @@ def _militia_training_ground_cost(game: GameState, source: L5RCard) -> list[Effe
 
 @choice_resolver("militia_training_ground")
 def _resolve_militia_training_ground(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     if not chosen:
         return [Bow(source_id)]
@@ -3556,7 +3674,11 @@ def _palm_strike_effects(game: GameState, source: L5RCard, target: L5RCard) -> l
 
 @choice_resolver("palm_strike", prompt="Bow a target enemy Personality without a Weapon")
 def _resolve_palm_strike(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [Bow(chosen[0])]
 
@@ -3613,7 +3735,11 @@ def _plain_library_effects(game: GameState, source: L5RCard, target: L5RCard) ->
     pick="Put on the bottom of your deck",
 )
 def _resolve_plain_library(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """The cards go under the deck in the order picked, and the rest stay where they are."""
     return [PlaceOnDeck(chosen, DeckKey(seat, Side.FATE), to_bottom=True), EndLook()]
@@ -3726,7 +3852,11 @@ def _refugees_effects(game: GameState, source: L5RCard, target: L5RCard) -> list
 
 @choice_resolver("refugees")
 def _resolve_refugees(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Declining costs nothing and buys nothing. The Follower is the controller's own."""
     if not chosen:
@@ -3812,6 +3942,7 @@ def _relentless_effects(
 @choice_resolver("relentless_force_direction")
 def _resolve_relentless_force_direction(
     game: GameState,
+    node: ResolvingNode | None,
     source_id: str,
     chosen: tuple[str, ...],
     seat: PlayerId,
@@ -3877,7 +4008,11 @@ def _remote_temple_effects(game: GameState, source: L5RCard, target: L5RCard) ->
 
 @choice_resolver("remote_temple", prompt="Take a Ring into your hand")
 def _resolve_remote_temple(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [
         Show(chosen[0]),
@@ -4234,6 +4369,7 @@ def _sanctioned_duel_effects(game: GameState, source: L5RCard, target: L5RCard) 
 @choice_resolver("sanctioned_duel_challenge", prompt="Choose the Personality to challenge")
 def _resolve_sanctioned_duel_challenge(
     game: GameState,
+    node: ResolvingNode | None,
     source_id: str,
     chosen: tuple[str, ...],
     seat: PlayerId,
@@ -4260,6 +4396,7 @@ def _resolve_sanctioned_duel_challenge(
 @choice_resolver("sanctioned_duel_refusal")
 def _resolve_sanctioned_duel_refusal(
     game: GameState,
+    node: ResolvingNode | None,
     source_id: str,
     chosen: tuple[str, ...],
     seat: PlayerId,
@@ -4286,7 +4423,11 @@ def _resolve_sanctioned_duel_refusal(
 
 @choice_resolver("sanctioned_duel_loser")
 def _resolve_sanctioned_duel_loser(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """The loser is only known once the duel is decided, so the destruction is delayed to the
     duel's end and reads the outcome there. A duel both Personalities lost destroys both, and a
@@ -4322,7 +4463,11 @@ def _seppun_blade_effects(game: GameState, source: L5RCard, target: L5RCard) -> 
 
 @choice_resolver("seppun_blade_discard")
 def _resolve_seppun_blade_discard(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """The discard, unless the bearer is opposed as it would resolve."""
     bearer = attached_to(game, game.table.cards_by_id[source_id])
@@ -4425,7 +4570,11 @@ def _shinjo_mayuko_soul_of_shinjo_wei_effects(
 
 @choice_resolver("shinjo_mayuko_second_melee", prompt=f"Melee {MAYUKO_SECOND_MELEE} Attack")
 def _resolve_shinjo_mayuko_second_melee(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [MeleeAttack(MAYUKO_SECOND_MELEE, chosen[0], seat)] if chosen else []
 
@@ -4584,7 +4733,11 @@ def _spearmen_of_the_akasha_card_discarded(ctx: TriggerContext) -> list[Effect]:
 
 @choice_resolver("spearmen_of_the_akasha", prompt="Banish the Spearmen to Equip a Naga Follower")
 def _resolve_spearmen_of_the_akasha(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Banishing is what buys the Follower, so declining
     leaves the Spearmen lying in the discard."""
@@ -4598,7 +4751,11 @@ def _resolve_spearmen_of_the_akasha(
 
 @choice_resolver("stockpiled_weapon", prompt="Search your Fate deck for a Stockpiled Weapon")
 def _resolve_stockpiled_weapon(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [
         Show(chosen[0]),
@@ -4666,7 +4823,11 @@ def _suiteiru_no_oni_effects(game: GameState, source: L5RCard, target: L5RCard) 
     "suiteiru_no_oni", prompt="Attach the Oni Followers to one or more of your Personalities"
 )
 def _resolve_suiteiru_no_oni(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Create one Podling per name in ``chosen``, so a Personality named twice carries two, and pay
     for the lot in Honor."""
@@ -4746,7 +4907,11 @@ def _tamori_tsushima_rings(game: GameState, source_id: str) -> tuple[str, ...]:
     pick="Put this Ring into play, it does not count towards an Enlightenment Victory",
 )
 def _resolve_tamori_tsushima(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """If the Ring enters play, while it remains in play it does not count towards an
     Enlightenment Victory. It enters under the exclusion, so the victory never sees it without."""
@@ -4801,6 +4966,7 @@ def _temple_to_the_elements_effects(
 @choice_resolver("temple_to_the_elements")
 def _resolve_temple_to_the_elements(
     game: GameState,
+    node: ResolvingNode | None,
     source_id: str,
     chosen: tuple[str, ...],
     seat: PlayerId,
@@ -4862,7 +5028,11 @@ def _the_ancient_castle_of_the_lion_effects(
     "Stronghold and gain 1 Honor",
 )
 def _resolve_the_ancient_castle_of_the_lion(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     if not chosen:
         return []
@@ -5289,7 +5459,11 @@ def _the_indomitable_fortress_of_the_crab_cost(game: GameState, source: L5RCard)
     "the_indomitable_fortress_of_the_crab", prompt="Bow your Fortification for Tireless"
 )
 def _resolve_the_indomitable_fortress_of_the_crab(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [Bow(chosen[0])]
 
@@ -5398,7 +5572,11 @@ def _the_ivory_courtroom_effects(game: GameState, source: L5RCard, target: L5RCa
 
 @choice_resolver("the_ivory_courtroom", prompt="You may rehonor your target Personality")
 def _resolve_the_ivory_courtroom(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [Rehonor(chosen[0])] if chosen else []
 
@@ -5604,7 +5782,11 @@ def _togashi_higaru_clan_champion_experienced_3_turn_boundary(
 
 @choice_resolver("togashi_higaru_look")
 def _resolve_togashi_higaru_look(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     if not chosen:
         return []
@@ -5624,7 +5806,11 @@ def _resolve_togashi_higaru_look(
     pick="Put on the bottom of your deck",
 )
 def _resolve_togashi_higaru_bottom(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Then put any of them at the bottom of the deck in any order: the order they were picked in,
     the last one picked at the very bottom. The rest stay on top as they were."""
@@ -5669,6 +5855,7 @@ def _togashi_higaru_clan_champion_experienced_3_effects(
 @choice_resolver("togashi_higaru_open")
 def _resolve_togashi_higaru_open(
     game: GameState,
+    node: ResolvingNode | None,
     source_id: str,
     chosen: tuple[str, ...],
     seat: PlayerId,
@@ -5749,7 +5936,11 @@ def _togashi_hiyoku_effects(game: GameState, source: L5RCard, target: L5RCard) -
 
 @choice_resolver("togashi_hiyoku_winner")
 def _resolve_togashi_hiyoku_winner(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Give whoever won, which may be the challenged seat, the additional action. The "may" is the
     seat's to exercise by taking the action or declining it. A tie neither won grants nothing."""
@@ -6150,7 +6341,11 @@ def _way_of_the_crane_experienced_focus_effect(game: GameState, card: L5RCard) -
 
 @choice_resolver("way_of_the_crane_experienced_won")
 def _resolve_way_of_the_crane_experienced_won(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Nothing for a duel the seat did not win, which includes one both Personalities lost. The
     Province bonus has no printed duration, so it runs to the end of the turn (CR, Ongoing)."""
@@ -6291,7 +6486,11 @@ def _way_of_the_dragon_experienced_turn_boundary(ctx: TriggerContext) -> list[Ef
     pick="Put on the bottom of your deck",
 )
 def _resolve_way_of_the_dragon_experienced_bottom(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     fate = DeckKey(seat, Side.FATE)
     return [*(MoveToDeck(card_id, fate, from_bottom=0) for card_id in chosen), EndLook()]
@@ -6347,7 +6546,11 @@ def _way_of_the_scorpion_experienced_focus_effect(game: GameState, card: L5RCard
 
 @choice_resolver("way_of_the_scorpion_experienced_winner")
 def _resolve_way_of_the_scorpion_experienced_winner(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """The challenger is the seat whose card created the duel, so a card focused by that seat does
     nothing. A duel both Personalities lost has no winner to dishonor."""
@@ -6508,7 +6711,11 @@ def _wisdom_gained_seats_behind(
 
 @choice_resolver("wisdom_gained_search")
 def _resolve_wisdom_gained_search(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Open the search for a seat that accepted, or pass the offer on. The offer comes before the
     search rather than after it because searching is what costs the shuffle. A seat that would
@@ -6523,7 +6730,11 @@ def _resolve_wisdom_gained_search(
 
 @choice_resolver("wisdom_gained_ring", prompt="Take a Ring into your hand")
 def _resolve_wisdom_gained_ring(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Take the Ring, shuffle the deck the search read, then offer it to the seats behind."""
     return [
