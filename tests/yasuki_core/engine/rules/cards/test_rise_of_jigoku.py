@@ -40,7 +40,6 @@ from yasuki_core.engine.rules.stats.card_values import (
 )
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords as keywords_of
 from yasuki_core.engine.rules.triggers import (
-    action_did,
     answered_action,
     begin_action,
     resolve_effects,
@@ -2120,7 +2119,7 @@ def test_chuda_kuri_does_not_answer_his_destruction_in_battle_resolution():
 
     lost = [event.card_id for event in session.game.turn_events if isinstance(event, Destroyed)]
     assert lost == ["kuri"]
-    assert action_did(session.game, Destroyed) == ()
+    assert answered_action(session.game).did(Destroyed) == ()
 
 
 def test_chuda_kuri_taints_every_personality_when_fewer_stand_than_his_chi():

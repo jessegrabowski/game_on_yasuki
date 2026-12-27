@@ -84,7 +84,6 @@ from yasuki_core.engine.rules.triggers import (
     shown_hidden_cards,
     taken_under_the_action,
     TriggerContext,
-    action_did,
     begin_battle_resolution,
     end_battle_resolution,
     CHOICE_RESOLVERS,
@@ -2803,7 +2802,7 @@ def test_no_action_taken_did_nothing():
 
     resolve_effects(game, [Destroy("mine", Rulebook.BATTLE_RESOLUTION)])
 
-    assert action_did(game, Destroyed) == ()
+    assert answered_action(game).did(Destroyed) == ()
 
 
 def test_what_resolves_under_no_action_is_not_what_the_last_action_did():
@@ -2816,7 +2815,7 @@ def test_what_resolves_under_no_action_is_not_what_the_last_action_did():
 
     resolve_effects(game, [Destroy("mine", Rulebook.BATTLE_RESOLUTION)])
 
-    assert [event.card_id for event in action_did(game, Destroyed)] == ["theirs"]
+    assert [event.card_id for event in answered_action(game).did(Destroyed)] == ["theirs"]
 
 
 def test_an_action_that_has_ended_keeps_what_resolved_beneath_it_on_its_record():

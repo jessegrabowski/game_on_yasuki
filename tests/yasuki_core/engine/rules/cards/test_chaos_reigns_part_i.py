@@ -258,7 +258,7 @@ def test_a_caravansary_is_not_offered_for_the_discard_of_your_own_interrupt():
     session.act(DEFENDER, PlayInterrupt("okura"))
 
     assert session.game.round.kind is not RoundKind.RESPONSE
-    assert triggers.action_did(session.game, CardDiscarded) == ()
+    assert triggers.answered_action(session.game).did(CardDiscarded) == ()
 
 
 def test_a_caravansary_already_at_three_is_not_offered():

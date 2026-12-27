@@ -1133,7 +1133,7 @@ def test_a_declared_attack_announces_its_resolution_as_it_is_declared_and_only_o
 
     session.act(PlayerId.P1, DeclareAttack())
     assert _resolutions(session.game) == declared
-    assert list(triggers.action_did(session.game, ActionResolved)) == declared
+    assert list(triggers.answered_action(session.game).did(ActionResolved)) == declared
     session.submit(PlayerId.P1, DecisionResponse(("raider@0",)))
     session.submit(PlayerId.P2, DecisionResponse(()))
 
