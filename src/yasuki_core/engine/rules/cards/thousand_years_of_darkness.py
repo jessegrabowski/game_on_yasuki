@@ -10,6 +10,7 @@ from yasuki_core.engine.rules.board.queries import (
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming
 from yasuki_core.engine.rules.effects import Choose, Destroy, Effect, Fear, GainHonor
 from yasuki_core.engine.rules.vocabulary.game_events import Destroyed, EnteredPlay
+from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.triggers import TriggerContext, choice_resolver, on
 from yasuki_core.game_pieces.cards import L5RCard
@@ -50,7 +51,11 @@ def _ashura_destroyed(ctx: TriggerContext) -> list[Effect]:
     "ashura", prompt="Destroy a Follower, or Personality without Followers, at that battlefield"
 )
 def _resolve_ashura(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [Destroy(chosen[0], Trait(source_id))]
 

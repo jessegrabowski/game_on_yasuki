@@ -3,6 +3,7 @@ from collections.abc import Callable
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.action_record import resolving_ability
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility, PlayStrategy
+from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
 from yasuki_core.engine.rules.effects import (
     AskOption,
     DiscardFavor,
@@ -76,7 +77,11 @@ def favor_cost(game: GameState, source: L5RCard) -> list[Effect]:
 
 @choice_resolver(FAVOR_PAYMENT)
 def _resolve_favor_payment(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Charge whichever payer the seat named."""
     return favor_payment_options(game, seat).get(chosen[0], [])

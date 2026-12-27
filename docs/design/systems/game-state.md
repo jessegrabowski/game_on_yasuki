@@ -77,10 +77,10 @@ once-per-game key, {func}`~.seat_game_key`, carries none.
 the turn the delay began and the edge of its controller's next Action Phase that lifts it, the
 beginning or the end.
 
-`action_record` is the {class}`~.ActionRecord` of the action now resolving, which is the one an
-Interrupt or a Response answers. What the action did hangs from it as its resolution tree, so a
-card reads {func}`~.declared_amount` and never a field of the state itself. `resolving` lists the
-records of the actions and the battle resolution still resolving, outermost first, and
+`action_record` is the {class}`~.ActionRecord` of the action last taken outside a step, which is
+the one an Interrupt or a Response answers. What the action did hangs from it as its resolution
+tree, so a card reads {func}`~.declared_amount` and never a field of the state itself. `resolving`
+lists the records of the actions and the battle resolution still resolving, outermost first, and
 [The stack and the tree](../stack-and-tree.md) covers what hangs from them.
 
 Whether the action paid a Favor cost is read from its resolution tree, where
@@ -88,12 +88,20 @@ Whether the action paid a Favor cost is read from its resolution tree, where
 since an action with an alternate cost is a Favor action only when the Favor is the half actually
 paid.
 
-Its `seat` is the seat that announced the action, and `targets` the cards its abilities were pointed
-at, in order. Both are what a Response reads when its card says "if the action was yours" or "if it
-targeted this Personality". What the action did is read from its resolution tree with
+Its `seat` is the seat that announced the action, which a Response reads when its card says "if
+the action was yours". What the action did is read from its resolution tree with
 {func}`~yasuki_core.engine.rules.triggers.action_did`, for a Response that asks "if it discarded a
-Fate card". What an Interrupt or a Response does is left out of it, since a Strategy played as an
-Interrupt to your opponent's action is your doing and not the action's. `turn_events` is the same
+Fate card", and the cards it was pointed at with {func}`~.action_targets`, for "if it targeted this
+Personality". What an Interrupt or a Response does is left out of both, since a Strategy played as
+an Interrupt to your opponent's action is your doing and not the action's.
+
+{func}`~.declared_amount` and {func}`~.declared_options` read the action answered too, since the
+Interrupt step builds the held action's effects to forecast them while an Interrupt is resolving.
+
+A choice resolver is handed the node now resolving, which {func}`~.resolving_node` builds from the
+record on top of `resolving`, and reads its own action there.
+
+`turn_events` is the same
 record for the whole turn, steps included, and `ActionResolved` is on it once per action, so a card
 that counts what happened this turn folds over it rather than asking the state to keep a count for
 it: {func}`~.favor_actions_this_turn` is the one such fold. The action's keywords, such as

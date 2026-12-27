@@ -41,6 +41,7 @@ from yasuki_core.engine.rules.vocabulary.actions import (
     ActivateAbility,
     BattleDesignator,
 )
+from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
 from yasuki_core.engine.table import Location, controller_of
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import (
@@ -162,7 +163,11 @@ def _discard_a_fate_card(game: GameState, seat: PlayerId) -> list[Effect]:
 
 @choice_resolver(_DISCARD_RESOLVER, prompt="Discard a Fate card to draw a card")
 def _resolve_discard_to_draw(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [Discard(card_id=chosen[0], cause=seat)] if chosen else []
 
@@ -187,7 +192,11 @@ def _choose_attacker(game: GameState, seat: PlayerId) -> list[Effect]:
 
 @choice_resolver(_SEND_HOME_RESOLVER, prompt="Move a target attacking enemy Personality home")
 def _resolve_send_home(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     if not chosen:
         return []
@@ -210,7 +219,11 @@ def _choose_unit(game: GameState, seat: PlayerId) -> list[Effect]:
 
 @choice_resolver(_SEND_HOME_BOWED_RESOLVER, prompt="Send a unit home from the battle, bowed")
 def _resolve_send_home_bowed(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """The pre-Gold ability bows what it sends back, which the unit does not do by traveling."""
     if not chosen:
@@ -233,7 +246,11 @@ def _choose_dishonorable(game: GameState, seat: PlayerId) -> list[Effect]:
 
 @choice_resolver(_RESTORE_HONOR_RESOLVER, prompt="Restore a Dishonored Personality to Honorable")
 def _resolve_restore_honor(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [Rehonor(card_id=chosen[0])] if chosen else []
 

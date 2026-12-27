@@ -1192,7 +1192,7 @@ def test_a_question_before_battle_resolution_is_answered_before_the_forces_are_r
         ),
     )
 
-    def _rally(game, source_id, chosen, seat):
+    def _rally(game, node, source_id, chosen, seat):
         return [GrantModifier("d", "d", Stat.FORCE, 3, Duration.UNTIL_END_OF_TURN)]
 
     with probe_resolver("rally_probe", _rally):

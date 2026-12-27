@@ -27,6 +27,7 @@ from yasuki_core.engine.rules.units.membership import attachments_of
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Stat
+from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
 from yasuki_core.game_pieces.cards import L5RCard
 
 
@@ -51,7 +52,11 @@ def _jade_mine_producing_gold(ctx: TriggerContext) -> list[Effect]:
 
 @choice_resolver("jade_mine_grant")
 def _resolve_jade_mine_grant(
-    game: GameState, source_id: str | None, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str | None,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     if not chosen:
         return []
@@ -91,7 +96,11 @@ def _slave_pits_producing_gold(ctx: TriggerContext) -> list[Effect]:
 
 @choice_resolver("slave_pits_grant")
 def _resolve_slave_pits_grant(
-    game: GameState, source_id: str | None, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str | None,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     if not chosen:
         return []

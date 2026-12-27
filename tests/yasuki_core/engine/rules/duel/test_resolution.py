@@ -463,7 +463,7 @@ def test_a_question_asked_on_the_duels_resolution_is_answered_before_the_duel_en
         lambda ctx: [Ask(P1, "Note the outcome?", "probe_note_outcome", source_id=ctx.card.id)],
     )
     with (
-        probe_resolver("probe_note_outcome", lambda game, source_id, chosen, seat: []),
+        probe_resolver("probe_note_outcome", lambda game, node, source_id, chosen, seat: []),
         probe_ability(DUEL_PROBE, DUEL_ABILITY),
     ):
         session = _duel_game()
@@ -542,7 +542,7 @@ def test_a_duel_that_ended_early_drops_its_own_steps_and_nothing_else():
         assert not [item for item in session.game.stack if isinstance(item, DuelWork)]
 
 
-def _accept_the_challenge(game, source_id, chosen, seat):
+def _accept_the_challenge(game, node, source_id, chosen, seat):
     """The refusable challenge's resolver: a yes starts the duel, a no does nothing."""
     return [StartDuel(source_id, chosen[0], source_id)] if chosen else []
 

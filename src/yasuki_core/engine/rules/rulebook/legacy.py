@@ -34,6 +34,7 @@ from yasuki_core.engine.rules.legality import (
 )
 from yasuki_core.engine.rules.state import GameState, seat_once_key, seat_used_this_game
 from yasuki_core.engine.rules.vocabulary.actions import Action, ActionTiming, ActivateAbility
+from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
 from yasuki_core.engine.table import DeckKey, ZoneKey, ZoneRole
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import LEGACY_PROXY_ID, Side
@@ -131,14 +132,22 @@ register_ability(
     BANISH_RESOLVER, prompt="Banish a card from hand to search for a Legacy card"
 )
 def _banish(
-    game: GameState, source_id: str | None, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str | None,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [Banish(card_id=chosen[0])]
 
 
 @triggers.choice_resolver(SEARCH_RESOLVER)
 def _search(
-    game: GameState, source_id: str | None, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str | None,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Look through the search pool, then ask which Legacy card to take. Finding nothing loses the
     game.
@@ -165,7 +174,11 @@ def _show_the_search_pool(game: GameState, seat: PlayerId) -> ShowTo:
 
 @triggers.choice_resolver(FIND_RESOLVER, prompt="Search your deck for a Legacy card")
 def _choose_province(
-    game: GameState, source_id: str | None, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str | None,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Ask which Province the found card displaces, naming the found card as that pick's
     ``source_id``."""
@@ -192,7 +205,11 @@ def _choose_province(
     prompt="Choose a province to place the Legacy card, discarding the card there",
 )
 def _place_found_card(
-    game: GameState, source_id: str | None, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str | None,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Discard the chosen province card, then put the found card (``source_id``) in its place."""
     assert source_id is not None
@@ -282,14 +299,22 @@ register_ability(
 
 @triggers.choice_resolver(DISCARD_RESOLVER, prompt="Discard a card in your Province")
 def _discard_from_province(
-    game: GameState, source_id: str | None, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str | None,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [Discard(card_id=chosen[0], cause=seat)]
 
 
 @triggers.choice_resolver(DECK_SEARCH_RESOLVER)
 def _search_deck(
-    game: GameState, source_id: str | None, province: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str | None,
+    province: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Look through the deck, then ask which Legacy card to take. The seat may let the search
     fail (CR, Search). Finding none shuffles the deck and leaves the Province to refill as any
@@ -314,6 +339,7 @@ def _search_deck(
 @triggers.choice_resolver(REFILL_RESOLVER, prompt="Search your deck for a Legacy card")
 def _refill_with_found_card(
     game: GameState,
+    node: ResolvingNode | None,
     source_id: str | None,
     chosen: tuple[str, ...],
     seat: PlayerId,

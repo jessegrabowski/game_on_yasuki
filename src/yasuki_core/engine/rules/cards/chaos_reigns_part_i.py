@@ -16,6 +16,7 @@ from yasuki_core.engine.rules.board.queries import has_keyword, owned_personalit
 from yasuki_core.engine.rules.duel.procedure import challenge_cost
 from yasuki_core.engine.rules.stats.stat_grants import card_stat_grant
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Stat
+from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming, ActivateAbility
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
 from yasuki_core.engine.rules.effects import (
@@ -225,7 +226,11 @@ def _honor_your_oaths_reward(seat: PlayerId) -> list[Effect]:
     pick="Bow this Yojimbo",
 )
 def _resolve_honor_your_oaths_second_clause(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Resolve whichever half the seat named. Neither makes this a Favor action: the Favor icon is
     a cost only in an action's cost block, and here it is in the effect text (ShE datasheet, The

@@ -52,6 +52,7 @@ yasuki_core.engine.rules.triggers
     resolve_choice
     resolve_delayed
     resolve_effects
+    resolving_node
     resume_cascade
     resume_in_place
     resume_paused_cascade

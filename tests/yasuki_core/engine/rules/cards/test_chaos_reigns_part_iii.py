@@ -59,6 +59,7 @@ from yasuki_core.engine.rules.vocabulary.decisions import (
 from yasuki_core.engine.rules.vocabulary.game_events import EnteredPlay
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Stat
 from yasuki_core.engine.rules.vocabulary.segments import BattleSegment
+from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
 from yasuki_core.engine.session import EngineSession
 from yasuki_core.engine.table import DeckKey, Location, TableState, ZoneKey, ZoneRole, location_of
 from yasuki_core.engine.zones import ProvinceZone
@@ -1248,7 +1249,11 @@ GOOD_DAY_PROBE = "probe_battle_duel"
 
 @choice_resolver("probe_destroy_duel_loser")
 def _resolve_probe_destroy_duel_loser(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     duel = game.duel
     return [Destroy(duel.duelist_of(loser), seat) for loser in duel.outcome.losers]

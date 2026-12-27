@@ -208,7 +208,7 @@ def test_a_seats_producers_are_straight_at_the_start_of_its_own_turn():
 
 
 @choice_resolver("driver_pause")
-def _driver_pause_resolves_to_nothing(game, source_id, chosen, seat):
+def _driver_pause_resolves_to_nothing(game, node, source_id, chosen, seat):
     return []
 
 

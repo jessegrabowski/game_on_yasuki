@@ -73,6 +73,7 @@ from yasuki_core.engine.rules.vocabulary.game_events import (
     TurnBoundary,
 )
 from yasuki_core.engine.rules.vocabulary.segments import BattleSegment, Boundary
+from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Negation, Stat
 from yasuki_core.engine.table import DeckKey, ZoneKey, ZoneRole, controller_of, location_of
 from yasuki_core.engine.rules.turn.structure import BEGINNING_OF_TURN
@@ -287,7 +288,11 @@ def _ide_igo_caravan_master_experienced_entered_play(ctx: TriggerContext) -> lis
     prompt="Search your Dynasty deck for a Holding with lower Gold Cost",
 )
 def _resolve_ide_igo_caravan_master_experienced(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [PutIntoPlay(chosen[0]), ShuffleDeck(DeckKey(seat, Side.DYNASTY))]
 
@@ -400,7 +405,11 @@ def _lakeside_retreat_battle_segment_started(ctx: TriggerContext) -> list[Effect
 
 @choice_resolver("lakeside_retreat_straighten", prompt="Straighten a Follower or Personality")
 def _resolve_lakeside_retreat_straighten(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [Straighten(chosen[0])]
 
@@ -497,7 +506,11 @@ def _shinseis_shrine_experienced_cost(game: GameState, source: L5RCard) -> list[
     "shinseis_shrine_experienced_ring", prompt="Search your discard pile and Fate deck for a Ring"
 )
 def _resolve_shinseis_shrine_experienced_ring(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     if not chosen:
         return []
@@ -506,7 +519,11 @@ def _resolve_shinseis_shrine_experienced_ring(
 
 @choice_resolver("shinseis_shrine_experienced_search")
 def _resolve_shinseis_shrine_experienced_search(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """ "Search your discard pile and Fate deck for a Ring, show it, and put it in your hand." The
     seat may let the search fail, and the deck it searched is shuffled whatever it found (CR,
@@ -553,7 +570,11 @@ def _shrine_to_amaterasu_targets(game: GameState, source: L5RCard) -> list[str]:
 
 @choice_resolver("shrine_to_amaterasu_refill")
 def _resolve_shrine_to_amaterasu_refill(
-    game: GameState, source_id: str, province: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    province: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Ask which discarded Event refills the Province, read once the Province's card has reached
     the discard pile. With no Event there, the Province refills as any empty one does."""
@@ -570,6 +591,7 @@ def _resolve_shrine_to_amaterasu_refill(
 )
 def _resolve_shrine_to_amaterasu_event(
     game: GameState,
+    node: ResolvingNode | None,
     source_id: str,
     chosen: tuple[str, ...],
     seat: PlayerId,

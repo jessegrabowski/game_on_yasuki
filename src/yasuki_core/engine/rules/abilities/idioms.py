@@ -51,7 +51,7 @@ from yasuki_core.engine.rules.vocabulary.game_events import (
     BattleResolved,
     Destroying,
 )
-from yasuki_core.engine.rules.vocabulary.work import Provenance
+from yasuki_core.engine.rules.vocabulary.work import Provenance, ResolvingNode
 from yasuki_core.ruleset import RingEntry
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.counters import WEALTH
@@ -220,7 +220,11 @@ CONDITION_ENTRY = "condition_entry"
 
 @choice_resolver(TRAIT_ENTRY)
 def _resolve_trait_entry(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [PutIntoPlay(card_id) for card_id in chosen]
 
@@ -524,7 +528,11 @@ def _yu(
 
     @choice_resolver(resolver)
     def resolve_chosen(
-        game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+        game: GameState,
+        node: ResolvingNode | None,
+        source_id: str,
+        chosen: tuple[str, ...],
+        seat: PlayerId,
     ) -> list[Effect]:
         if not chosen:
             return []
@@ -605,7 +613,11 @@ def _terrain_enters(game: GameState, source_id: str, destroyed: tuple[str, ...])
 
 @choice_resolver(TERRAIN_ENTRY, prompt="Choose a Terrain to destroy")
 def _resolve_terrain_entry(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return _terrain_enters(game, source_id, destroyed=chosen)
 
@@ -756,6 +768,7 @@ def ask_who_loses_honor(game: GameState, seat: PlayerId, amount: int, source_id:
 @choice_resolver("honor_loss_player")
 def _resolve_honor_loss_player(
     game: GameState,
+    node: ResolvingNode | None,
     source_id: str,
     chosen: tuple[str, ...],
     seat: PlayerId,
@@ -795,6 +808,7 @@ def ask_whose_honor_moves(
 @choice_resolver("honor_swing_player")
 def _resolve_honor_swing_player(
     game: GameState,
+    node: ResolvingNode | None,
     source_id: str,
     chosen: tuple[str, ...],
     seat: PlayerId,
@@ -818,6 +832,7 @@ def _resolve_honor_swing_player(
 @choice_resolver("honor_swing")
 def _resolve_honor_swing(
     game: GameState,
+    node: ResolvingNode | None,
     source_id: str,
     chosen: tuple[str, ...],
     seat: PlayerId,

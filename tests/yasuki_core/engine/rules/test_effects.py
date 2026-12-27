@@ -562,7 +562,7 @@ class _AskToDiscard(InterruptingEffect):
 
 
 @choice_resolver("test_ask_to_discard")
-def _ask_to_discard_resolved(game, source_id, chosen, seat):
+def _ask_to_discard_resolved(game, node, source_id, chosen, seat):
     return []
 
 
@@ -596,7 +596,7 @@ _SOURCES_SEEN: list[str | None] = []
 
 
 @choice_resolver("test_sourceless")
-def _record_the_source(game, source_id, chosen, seat):
+def _record_the_source(game, node, source_id, chosen, seat):
     _SOURCES_SEEN.append(source_id)
     return []
 
@@ -619,7 +619,7 @@ _SEATS_SEEN: list[PlayerId] = []
 
 
 @choice_resolver("test_answering_seat")
-def _record_the_seat(game, source_id, chosen, seat):
+def _record_the_seat(game, node, source_id, chosen, seat):
     _SEATS_SEEN.append(seat)
     return []
 
@@ -765,7 +765,7 @@ def test_an_attack_performs_every_effect_in_its_outcome():
 
 
 @choice_resolver("test_evaluate_on_the_board")
-def _honor_for_each_card_in_play(game, source_id, chosen, seat):
+def _honor_for_each_card_in_play(game, node, source_id, chosen, seat):
     return [GainHonor(seat, len(game.table.battlefield.cards))]
 
 

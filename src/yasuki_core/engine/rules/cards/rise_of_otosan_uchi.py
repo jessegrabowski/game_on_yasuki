@@ -107,6 +107,7 @@ from yasuki_core.engine.rules.stats.card_values import (
 from yasuki_core.engine.rules.gold.cost import effective_gold_cost
 from yasuki_core.engine.rules.board.clans import seat_alignment_name
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Negation, Stat
+from yasuki_core.engine.rules.vocabulary.work import ActionNode, ResolvingNode
 from yasuki_core.engine.rules.turn.structure import (
     BEGINNING_OF_ACTION_PHASE,
     DUEL_CONSEQUENCES,
@@ -272,7 +273,11 @@ register_ability(
 
 @choice_resolver("red_panda_spirit_keep")
 def _resolve_red_panda_spirit_keep(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Reshuffle the Event into its owner's Dynasty deck, or discard it. Declining is not doing
     nothing. The Event leaves its Province either way, and only where it goes is the seat's."""
@@ -823,7 +828,11 @@ def _dark_ring_of_the_void_experienced_cost(game: GameState, source: L5RCard) ->
 
 @choice_resolver("dark_ring_of_the_void_experienced_banish", prompt="Banish two cards")
 def _resolve_dark_ring_of_the_void_experienced_banish(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [Simultaneously(tuple(Banish(card_id) for card_id in chosen))]
 
@@ -846,7 +855,11 @@ def _dark_ring_of_the_void_experienced_effects(
 
 @choice_resolver("dark_ring_of_the_void_experienced")
 def _resolve_dark_ring_of_the_void_experienced(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     named = seat_named(game, chosen[0])
     return [DiscardFromHand(named, 1, seat, None)]
@@ -1015,7 +1028,11 @@ def _jade_no_dachi_effects(game: GameState, source: L5RCard, target: L5RCard) ->
 
 @choice_resolver("jade_no_dachi_discard")
 def _resolve_jade_no_dachi_discard(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """The discard, unless the bearer faces a Shadowlands card as it would resolve."""
     bearer = attached_to(game, game.table.cards_by_id[source_id])
@@ -1170,6 +1187,7 @@ def _kokujin_sato_experienced_effects(
 @choice_resolver("kokujin_sato_experienced_ring")
 def _resolve_kokujin_sato_experienced_ring(
     game: GameState,
+    node: ResolvingNode | None,
     source_id: str,
     chosen: tuple[str, ...],
     seat: PlayerId,
@@ -1263,7 +1281,11 @@ def _legacy_of_fudo_effects(game: GameState, source: L5RCard, target: L5RCard) -
 
 @choice_resolver("legacy_of_fudo")
 def _resolve_legacy_of_fudo(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     named = seat_named(game, chosen[0])
     return [
@@ -1441,7 +1463,11 @@ def _shidare_no_oni_effects(game: GameState, source: L5RCard, target: L5RCard) -
 
 @choice_resolver("shidare_no_oni_penalized")
 def _resolve_shidare_no_oni_penalized(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """ "Bow them if their Force is now 0." """
     (target_id,) = chosen
@@ -1478,9 +1504,13 @@ def _shidare_no_oni_open_effects(game: GameState, source: L5RCard, target: L5RCa
 
 @choice_resolver("shidare_no_oni_create")
 def _resolve_shidare_no_oni_create(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ActionNode,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
-    if not any(event.card_id == source_id for event in action_did(game, Destroyed)):
+    if not any(event.card_id == source_id for event in node.did(Destroyed)):
         return []
     created = CreateToken(SHIDARE_NO_ONI_ONI, seat, source_id)
     return [To(created, (Evaluate("shidare_no_oni_created", source_id, seat),))]
@@ -1488,7 +1518,11 @@ def _resolve_shidare_no_oni_create(
 
 @choice_resolver("shidare_no_oni_created")
 def _resolve_shidare_no_oni_created(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """ "With this Holding's Battle ability": the Oni it just created keeps it for as long as it
     is in play."""
@@ -1552,7 +1586,11 @@ def _shinseis_heart_effects(game: GameState, source: L5RCard, target: L5RCard) -
 
 @choice_resolver("shinseis_heart")
 def _resolve_shinseis_heart(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [GrantKeyword(source_id, source_id, chosen[0], Duration.UNTIL_END_OF_TURN)]
 

@@ -200,7 +200,7 @@ def test_a_question_asked_at_the_turns_end_is_answered_before_its_draw(reacting)
         return [Ask(PlayerId.P1, "Before you draw?", "end_of_turn_probe", subjects=("witness",))]
 
     reacting(TurnBoundary, "end_of_turn_witness", _ask, boundary=Boundary.END)
-    with probe_resolver("end_of_turn_probe", lambda game, source_id, chosen, seat: []):
+    with probe_resolver("end_of_turn_probe", lambda game, node, source_id, chosen, seat: []):
         _advance_to_end_of_turn(game)
         hand = game.table.zones[ZoneKey(PlayerId.P1, ZoneRole.HAND)].cards
         assert isinstance(game.pending, Confirm)
@@ -335,7 +335,7 @@ def _facedown_in_province(state: TableState, seat: PlayerId, card_id: str):
 
 
 @choice_resolver("pause_probe")
-def _pause_probe_resolves_to_nothing(game, source_id, chosen, seat):
+def _pause_probe_resolves_to_nothing(game, node, source_id, chosen, seat):
     return []
 
 

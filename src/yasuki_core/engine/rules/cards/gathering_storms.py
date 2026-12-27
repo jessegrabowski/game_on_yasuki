@@ -28,6 +28,7 @@ from yasuki_core.engine.rules.units.composition import is_follower
 from yasuki_core.engine.rules.units.membership import attachments_of
 from yasuki_core.engine.rules.vocabulary.game_events import EnteredPlay, TurnBoundary
 from yasuki_core.engine.rules.vocabulary.segments import Boundary
+from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
 from yasuki_core.engine.table import Location, controller_of, location_of
 from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
@@ -104,14 +105,22 @@ def _defeat_the_reserves_effects(game: GameState, source: L5RCard, target: L5RCa
 
 @choice_resolver("defeat_the_reserves_player")
 def _resolve_defeat_the_reserves_player(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [Evaluate("defeat_the_reserves_move", source_id, seat_named(game, chosen[0]))]
 
 
 @choice_resolver("defeat_the_reserves_move")
 def _resolve_defeat_the_reserves_move(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """While ``seat`` has more units at the current battlefield than the highest Chi among its
     Personalities there, it targets one of those units to move home."""
@@ -129,7 +138,11 @@ def _resolve_defeat_the_reserves_move(
     "defeat_the_reserves_home", prompt="Defeat the Reserves: move one of your units home"
 )
 def _resolve_defeat_the_reserves_home(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Move the unit home, and ask again only if it moved: a unit that cannot move ends the
     repetition."""
@@ -183,7 +196,11 @@ def _enlistment_turn_boundary(ctx: TriggerContext) -> list[Effect]:
 
 @choice_resolver("enlistment")
 def _resolve_enlistment(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [DrawCard(seat)] if chosen else []
 
@@ -337,7 +354,11 @@ def _mantis_kama_effects(game: GameState, source: L5RCard, target: L5RCard) -> l
 
 @choice_resolver("mantis_kama", prompt="Give a second target Follower -2F")
 def _resolve_mantis_kama(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [_mantis_kama_penalty(source_id, follower_id) for follower_id in chosen]
 
@@ -420,7 +441,11 @@ def _overwhelmed_cost(game: GameState, source: L5RCard) -> list[Effect]:
     "overwhelmed_performer", prompt="Overwhelmed: choose your performing Personality to destroy"
 )
 def _resolve_overwhelmed_performer(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [Destroy(chosen[0], seat)]
 
@@ -451,7 +476,11 @@ def _overwhelmed_effects(game: GameState, source: L5RCard, target: L5RCard) -> l
     "overwhelmed_units", prompt="Overwhelmed: choose two units to move home, or decline"
 )
 def _resolve_overwhelmed_units(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Move both home, then read whether both actually went: "If he did not" follows what
     happened, so a move something prevents leaves the destruction to come."""
@@ -466,7 +495,11 @@ def _resolve_overwhelmed_units(
 
 @choice_resolver("overwhelmed_moved")
 def _resolve_overwhelmed_moved(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     home = Location.home(seat)
     if all(_overwhelmed_is_at(game, card_id, home) for card_id in chosen):
@@ -500,7 +533,11 @@ def _overwhelmed_destroys(game: GameState, strategy_id: str, leader: PlayerId) -
     prompt="Overwhelmed: choose a Personality in your army with the highest Force to destroy",
 )
 def _resolve_overwhelmed_destroy(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [Destroy(chosen[0], game.table.cards_by_id[source_id].owner)]
 
@@ -595,7 +632,11 @@ def _rout_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Eff
 
 @choice_resolver("rout", prompt="Destroy one of the unit's attachments")
 def _resolve_rout(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [Destroy(chosen[0], seat)]
 
@@ -642,7 +683,11 @@ def _the_shattered_stormfront_of_the_mantis_effects(
 
 @choice_resolver("the_shattered_stormfront_of_the_mantis")
 def _resolve_the_shattered_stormfront_of_the_mantis(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """ "After the battle ends, if you won it": the winner is read once there is an outcome, and
     a tie or a loss gives the Holding nothing."""
@@ -714,7 +759,11 @@ def _weigh_the_cost_focus_effect(game: GameState, card: L5RCard) -> list[Effect]
 
 @choice_resolver("weigh_the_cost_other", prompt="Add 1 to another focused card's Focus Value")
 def _resolve_weigh_the_cost_other(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [_weigh_the_cost_bonus(source_id, chosen[0])]
 
@@ -748,7 +797,11 @@ def _yoritomo_bunrakuken_cost(game: GameState, source: L5RCard) -> list[Effect]:
 
 @choice_resolver("yoritomo_bunrakuken_follower", prompt="Destroy Bunrakuken's target Follower")
 def _resolve_yoritomo_bunrakuken_follower(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [Destroy(chosen[0], seat)]
 

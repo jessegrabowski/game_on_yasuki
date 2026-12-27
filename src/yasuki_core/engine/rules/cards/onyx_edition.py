@@ -38,6 +38,7 @@ from yasuki_core.engine.rules.vocabulary.game_events import (
     ActionResolved,
     BattleResolved,
 )
+from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.interrupts import held_action_timings
 from yasuki_core.engine.rules.turn.structure import END_OF_BATTLE
@@ -181,7 +182,11 @@ def _ring_of_fire_effects(game: GameState, source: L5RCard, target: L5RCard) -> 
 
 @choice_resolver("ring_of_fire")
 def _resolve_ring_of_fire(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """After the battle resolves, destroy the target if ``seat`` lost. A tie is not a loss."""
     outcome = game.attack.battlefields[game.attack.current].outcome
@@ -237,7 +242,11 @@ def _ring_of_the_void_effects(game: GameState, source: L5RCard, target: L5RCard)
 
 @choice_resolver("ring_of_the_void")
 def _resolve_ring_of_the_void(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """After the draw, discard a card if the hand is now larger than every other player's."""
     hands = {

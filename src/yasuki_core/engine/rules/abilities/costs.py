@@ -7,6 +7,7 @@ from typing import TypeGuard
 
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.units.membership import attached_to, attachments_of
+from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
 from yasuki_core.engine.rules.effects import (
     Ask,
     AskAmount,
@@ -79,7 +80,11 @@ def bow_cost(game: GameState, source: L5RCard) -> list[Effect]:
 
 @choice_resolver(WAIVER_TAG)
 def _resolve_bow_waiver(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Taking the waiver spends it and nothing bows. Declining pays the cost as printed."""
     if not chosen:
@@ -178,7 +183,11 @@ def declare_amount(
 def declared_amount(game: GameState) -> int | None:
     """The amount the action last taken outside a step has declared, or None where it has declared
     none (CR, Action Sequence step B). Read from the :class:`~.DeclareAmount` on the action's
-    resolution tree, the latest where it declared more than one."""
+    resolution tree, the latest where it declared more than one.
+
+    The Interrupt step builds the held action's effects to forecast them while an Interrupt is
+    resolving, so this reads the action answered and not the one on top of ``game.resolving``.
+    """
     declared = action_performed(game, DeclareAmount)
     return declared[-1].amount if declared else None
 
@@ -186,7 +195,8 @@ def declared_amount(game: GameState) -> int | None:
 def declared_options(game: GameState) -> tuple[str, ...]:
     """The options the action last taken outside a step has declared, in the order it declared
     them (CR, Action Sequence step B). Read from the :class:`~.DeclareOptions` on the action's
-    resolution tree. Empty where it has declared none."""
+    resolution tree, as :func:`declared_amount` reads the amount. Empty where it has declared
+    none."""
     return tuple(
         option for declared in action_performed(game, DeclareOptions) for option in declared.options
     )
@@ -209,6 +219,7 @@ def _discount_in(resolver_context: tuple[str, ...]) -> int:
 @choice_resolver(DECLARED_AMOUNT)
 def _charge_declared_amount(
     game: GameState,
+    node: ResolvingNode | None,
     source_id: str,
     chosen: tuple[str, ...],
     seat: PlayerId,

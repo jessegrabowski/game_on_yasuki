@@ -18,6 +18,7 @@ from yasuki_core.engine.rules.effects import (
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.vocabulary.actions import Action, ActionTiming, ActivateAbility
 from yasuki_core.engine.rules.vocabulary.modifiers import LobbyModifier
+from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
 from yasuki_core.engine.rules.stats.ongoing_grants import grant_applies
 from yasuki_core.engine.registrar import FlagRegistry, HandlerRegistry, RulesetNames
 from yasuki_core.engine.rules.state import GameState, seat_once_key
@@ -190,7 +191,11 @@ def _lobby_cost(game: GameState, source: L5RCard) -> list[Effect]:
 
 @triggers.choice_resolver(LOBBY, prompt="Bow a Personality to Lobby")
 def _lobby_bow(
-    game: GameState, source_id: str | None, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str | None,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Bow the chosen Personality, marking it as having Lobbied for the cards that ask who did."""
     return [SpendOncePerTurn(card_id=chosen[0], tag=LOBBIED_TAG), Bow(chosen[0])]

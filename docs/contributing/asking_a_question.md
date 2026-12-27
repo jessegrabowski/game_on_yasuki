@@ -82,6 +82,12 @@ effects:
 
 `@choice_resolver` on that function binds the two.
 
+A resolver is called as `(game, node, source_id, chosen, seat)`. `node` is the action or the battle
+resolution now resolving, as its node of the resolution tree, so a resolver that asks what its own
+action did reads it there, as `node.did(Destroyed)` answers "if this destroyed any cards". It is
+None where the tree holds nothing, as at a turn's end or in a duel. `source_id` is the card that
+asked, which is not the card of the action when a trait asks during another player's action.
+
 A minimum of zero makes the choice a "may". Where the cards are shown in a window of their own,
 as a look at the top of a deck is, the client offers what picking a card does on the card itself,
 and Done answers with whatever has been picked, nothing included. `@choice_resolver` takes that

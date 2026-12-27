@@ -134,7 +134,7 @@ def test_every_declared_self_grant_matches_what_its_trigger_grants(printed_id, r
     for effect in _window_effects(game, producer):
         if isinstance(effect, Ask):
             effects = CHOICE_RESOLVERS[effect.resolver](
-                game, effect.source_id, effect.subjects, effect.seat
+                game, None, effect.source_id, effect.subjects, effect.seat
             )
         else:
             effects = [effect]

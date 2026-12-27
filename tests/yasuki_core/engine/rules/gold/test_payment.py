@@ -185,7 +185,7 @@ def test_a_payment_stranded_by_its_own_answer_raises():
 
 
 @choice_resolver("test_grant_price_question")
-def _grant_price_question(game, source_id, chosen, seat):
+def _grant_price_question(game, node, source_id, chosen, seat):
     return []
 
 
@@ -507,7 +507,7 @@ def test_a_trigger_fired_by_the_first_producer_changes_the_second_yield():
 
 
 @choice_resolver("test_window_grant")
-def _window_grant(game, source_id, chosen, seat):
+def _window_grant(game, node, source_id, chosen, seat):
     if not chosen:
         return []
     return [

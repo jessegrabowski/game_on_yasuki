@@ -112,7 +112,7 @@ def test_a_focus_effect_that_asks_a_question_resumes_into_the_next_card():
     with probe_ability(CHALLENGE_PROBE, CHALLENGE_ABILITY):
         with probe_resolver(
             "probe_focus_gain",
-            lambda game, source_id, chosen, seat: [GainHonor(seat, 3)] if chosen else [],
+            lambda game, node, source_id, chosen, seat: [GainHonor(seat, 3)] if chosen else [],
         ):
             with (
                 probe_focus_effect(ASKING_FOCUS, _asking),

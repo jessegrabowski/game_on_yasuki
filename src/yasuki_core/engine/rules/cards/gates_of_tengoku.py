@@ -90,6 +90,7 @@ from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.board.clans import card_alignments
 from yasuki_core.engine.rules.rulebook.equip import equip_discount
 from yasuki_core.engine.rules.vocabulary.modifiers import CompassionGrant, Duration, Negation
+from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
 from yasuki_core.engine.table import DeckKey, Location, controller_of, location_of
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import Side
@@ -130,7 +131,11 @@ def _decree_of_the_hantei_province_destroyed(ctx: TriggerContext) -> list[Effect
 
 @choice_resolver("decree_of_the_hantei")
 def _resolve_decree_of_the_hantei(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Banish the Event to destroy the chosen player's rightmost Province, then, under The Kanpeki
     Dynasty, offer the Imperial Favor for a Province."""
@@ -146,7 +151,11 @@ def _resolve_decree_of_the_hantei(
 
 @choice_resolver("decree_of_the_hantei_favor")
 def _resolve_decree_of_the_hantei_favor(
-    game: GameState, source_id: str | None, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str | None,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """You may discard the Imperial Favor to gain a Province."""
     if not chosen:
@@ -293,7 +302,11 @@ def _hida_yamadera_dark_human_experienced_2_budget(
     prompt="Hida Yamadera's Yu: destroy a Personality, or any number of attachments",
 )
 def _resolve_hida_yamadera_dark_human_experienced_2(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """One phrase destroys them, so they go at once."""
     return [Simultaneously(tuple(Destroy(card_id, Trait(source_id)) for card_id in chosen))]
@@ -301,7 +314,11 @@ def _resolve_hida_yamadera_dark_human_experienced_2(
 
 @choice_resolver("hida_yamadera_dark_human_experienced_2_after")
 def _resolve_hida_yamadera_dark_human_experienced_2_after(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [
         PlaceOnDeck((source_id,), DeckKey(seat, Side.DYNASTY)),
@@ -353,7 +370,11 @@ register_granted_yu(
     prompt="Matsu Chizuki's Yu: choose an enemy Personality to destroy",
 )
 def _resolve_matsu_chizuki_experienced(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [Destroy(chosen[0], Trait(source_id))]
 
@@ -477,7 +498,11 @@ def _ruby_of_iuchiban_experienced_2_turn_boundary(ctx: TriggerContext) -> list[E
     prompt="Choose which of your Personalities the Ruby takes",
 )
 def _resolve_ruby_of_iuchiban_experienced_2_tie(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [Destroy(chosen[0], Trait(source_id))]
 
@@ -517,7 +542,11 @@ register_yu(
 
 @choice_resolver("shiba_kintaro_the_remembered_experienced_after")
 def _resolve_shiba_kintaro_the_remembered_experienced_after(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Ask which card in the seat's Provinces makes room for Kintaro, or only gain the Honor when
     they hold none."""
@@ -532,7 +561,11 @@ def _resolve_shiba_kintaro_the_remembered_experienced_after(
     prompt="Shiba Kintaro's Yu: choose a card in your Provinces to discard",
 )
 def _resolve_shiba_kintaro_the_remembered_experienced_discard(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     province = next(
         key
@@ -728,7 +761,11 @@ register_granted_yu(
     "struggle_on", prompt="Struggle On's Yu: choose your Personality to take the Follower"
 )
 def _resolve_struggle_on(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [AttachCard(source_id, chosen[0])]
 
@@ -848,7 +885,11 @@ def _togashi_noritada_defender_of_the_high_house_experienced_cost(
 
 @choice_resolver("togashi_noritada_cost")
 def _resolve_togashi_noritada_cost(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     noritada = game.table.cards_by_id[source_id]
     if chosen[0] == NORITADA_MOVE_HOME:
@@ -939,7 +980,11 @@ register_yu(
     prompt="Yoritomo Robusuta's Yu: choose an enemy Personality with an Explosive token",
 )
 def _resolve_yoritomo_robusuta_master_of_gaijin_pepper_yu(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     """Destroy a Follower in the target's unit, asking which when there are several, or the target
     when it has none."""
@@ -961,7 +1006,11 @@ def _resolve_yoritomo_robusuta_master_of_gaijin_pepper_yu(
     prompt="Yoritomo Robusuta's Yu: choose a Follower to destroy",
 )
 def _resolve_yoritomo_robusuta_master_of_gaijin_pepper_follower(
-    game: GameState, source_id: str, chosen: tuple[str, ...], seat: PlayerId
+    game: GameState,
+    node: ResolvingNode | None,
+    source_id: str,
+    chosen: tuple[str, ...],
+    seat: PlayerId,
 ) -> list[Effect]:
     return [Destroy(chosen[0], Trait(source_id))]
 
