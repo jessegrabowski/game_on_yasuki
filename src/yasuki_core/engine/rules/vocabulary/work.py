@@ -274,9 +274,9 @@ class BattleResolutionRecord:
 class ActionRecord:
     """What is known of one action, from its announcement on. The record of no action is empty.
 
-    An Interrupt or a Response has a record of its own while it resolves, which carries only its
-    ``action``, ``seat``, ``rounds_beneath`` and ``beneath``. Everything else it declares is
-    written to the record of the action it answers.
+    An Interrupt or a Response has a record of its own while it resolves, which carries its
+    ``action``, ``seat``, ``rounds_beneath`` and ``beneath``. The Interrupt step and the
+    modifications are those of the action it answers, and are written to that action's record.
 
     Attributes
     ----------

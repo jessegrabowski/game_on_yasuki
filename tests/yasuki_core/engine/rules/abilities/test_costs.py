@@ -125,7 +125,7 @@ def test_one_amount_on_offer_is_declared_without_asking():
     assert game.pending is None
 
 
-def test_an_amount_declared_by_an_action_taken_under_another_is_not_the_outer_actions():
+def test_the_held_actions_amount_is_read_while_an_action_taken_under_it_resolves():
     game = two_seat_game()
     source = put_in_play(game, holding("source", owner=PlayerId.P1))
     game.action_record = begin_action(game, ActivateAbility(source.id), PlayerId.P1)
@@ -133,8 +133,9 @@ def test_an_amount_declared_by_an_action_taken_under_another_is_not_the_outer_ac
 
     begin_action(game, PlayInterrupt("answer"), PlayerId.P2)
     resolve_effects(game, [AskAmount(PlayerId.P2, (3,), "How many?", "amount_probe", source.id)])
-    end_action(game)
+    assert declared_amount(game) == 8
 
+    end_action(game)
     assert declared_amount(game) == 8
 
 
