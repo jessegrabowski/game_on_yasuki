@@ -486,7 +486,8 @@ def announce_action_resolution(game: GameState) -> None:
     record = game.action_record
     if record.action is None or record.seat is None or game.round.kind in STEP_ROUNDS:
         return
-    if triggers.action_did(game, ActionResolved):
+    node = triggers.answered_action(game)
+    if node.did(ActionResolved):
         return
     game.ongoing = [
         recorded
@@ -496,7 +497,7 @@ def announce_action_resolution(game: GameState) -> None:
     resolved = ActionResolved(
         seat=record.seat,
         card_id=getattr(record.action, "card_id", None),
-        favor=is_favor_action(game),
+        favor=is_favor_action(game, node),
         printed=is_printed_action(game, record.action),
     )
     triggers.fire(game, resolved)

@@ -20,7 +20,7 @@ from yasuki_core.engine.rules.board.queries import rulebook_proxy
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility, Pass, PlayInterrupt
 from yasuki_core.engine.rules.vocabulary.decisions import ChooseCards, DecisionResponse
 from yasuki_core.engine.rules.projection import project
-from yasuki_core.engine.rules.triggers import action_did, shown_hidden_cards
+from yasuki_core.engine.rules.triggers import answered_action, shown_hidden_cards
 from yasuki_core.engine.rules.vocabulary.game_events import ActionResolved, CardDiscarded
 from yasuki_core.engine.rules.effects import Effect, Negated, TakeFavor
 from yasuki_core.engine.rules.state import GameState
@@ -472,7 +472,7 @@ def test_a_resolved_legacy_no_longer_bars_backing_out():
     session.submit(PlayerId.P1, DecisionResponse(("P1-leg",)))
     session.submit(PlayerId.P1, DecisionResponse(("P1-pv1",)))
 
-    assert action_did(session.game, ActionResolved)
+    assert answered_action(session.game).did(ActionResolved)
     assert not shown_hidden_cards(session.game)
 
 

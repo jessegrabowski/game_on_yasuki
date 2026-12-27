@@ -120,7 +120,6 @@ from yasuki_core.engine.rules.turn.structure import DUEL_CONSEQUENCES, END_OF_TU
 from yasuki_core.game_pieces.counters import FIRE
 from yasuki_core.engine.rules.triggers import (
     TriggerContext,
-    answered_action,
     choice_resolver,
     on,
     raised_by,
@@ -1580,7 +1579,7 @@ def _worn_jingasa_action_resolved(ctx: TriggerContext) -> list[Effect]:
     wearer = attached_to(ctx.game, ctx.card)
     if wearer is None or ctx.event.seat is not ctx.card.owner:
         return []
-    resolved = answered_action(ctx.game)
+    resolved = ctx.action
     if keywords.KIHO not in action_keywords(ctx.game, resolved):
         return []
     if wearer.id not in action_targets(resolved):

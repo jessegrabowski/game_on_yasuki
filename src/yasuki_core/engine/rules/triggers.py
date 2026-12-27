@@ -1976,27 +1976,6 @@ def resolve_action_effects(
         _begin(game, effects, provenance=provenance)
 
 
-def action_did[E: GameEvent](game: GameState, kind: type[E]) -> tuple[E, ...]:
-    """Every event of ``kind`` the action last taken outside a step has announced, walk by walk
-    in the order the walks began. Empty where no action has been taken.
-
-    What a Response reads to know what it is answering: "discarded a Fate card" and "Recruits this
-    Holding" are facts about the action rather than about the board it leaves behind.
-    """
-    if game.action_record.action is None:
-        return ()
-    return _action_node(game.action_record, walking=None).did(kind)
-
-
-def action_performed[E: Effect](game: GameState, kind: type[E]) -> tuple[E, ...]:
-    """Every effect of ``kind`` the action last taken outside a step has performed, in the order
-    they committed. What an Interrupt or a Response performs is left out, as its own doing. Empty
-    where no action has been taken."""
-    if game.action_record.action is None:
-        return ()
-    return _action_node(game.action_record, walking=None).performed(kind)
-
-
 def taken_under_the_action(game: GameState) -> tuple[ActionNode, ...]:
     """The actions taken under the action last taken outside a step that have ended, as an
     Interrupt has once it resolves, in the order they began. One still resolving is left out."""

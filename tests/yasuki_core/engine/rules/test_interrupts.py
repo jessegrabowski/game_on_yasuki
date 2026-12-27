@@ -44,7 +44,6 @@ from yasuki_core.engine.rules.effects import (
 )
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.triggers import (
-    action_did,
     as_modified,
     choice_resolver,
     begin_action,
@@ -927,7 +926,7 @@ def _event_names(session: EngineSession) -> list[str]:
 
 
 def _done(session: EngineSession) -> tuple[Bowed | CardDiscarded | Destroyed | HonorChanged, ...]:
-    return action_did(session.game, Bowed | CardDiscarded | Destroyed | HonorChanged)
+    return answered_action(session.game).did(Bowed | CardDiscarded | Destroyed | HonorChanged)
 
 
 def test_a_rulebook_discard_rejoins_the_cascade_where_the_fear_stood():

@@ -4282,7 +4282,7 @@ def test_discarding_the_favor_for_the_second_clause_is_not_a_favor_cost():
 
     assert game.table.seats[PlayerId.P1].honor == 1
     assert game.favor_holder is None
-    assert not is_favor_action(game)
+    assert not is_favor_action(game, answered_action(game))
     assert ability_for(game, estate, None).targets(game, answered_action(game), estate) == []
 
 

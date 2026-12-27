@@ -258,7 +258,7 @@ def test_a_caravansary_is_not_offered_for_the_discard_of_your_own_interrupt():
     session.act(DEFENDER, PlayInterrupt("okura"))
 
     assert session.game.round.kind is not RoundKind.RESPONSE
-    assert triggers.action_did(session.game, CardDiscarded) == ()
+    assert triggers.answered_action(session.game).did(CardDiscarded) == ()
 
 
 def test_a_caravansary_already_at_three_is_not_offered():
@@ -364,7 +364,7 @@ def test_bowing_the_yojimbo_instead_leaves_the_favor_untouched():
     assert game.table.cards_by_id["kakita"].bowed
     assert game.table.seats[PlayerId.P1].honor == 1
     assert game.favor_holder is PlayerId.P1, "the Yojimbo paid, so the Favor stayed"
-    assert not is_favor_action(game)
+    assert not is_favor_action(game, answered_action(game))
 
 
 def test_the_second_clause_can_be_declined():
