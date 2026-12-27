@@ -364,7 +364,7 @@ def test_bowing_the_yojimbo_instead_leaves_the_favor_untouched():
     assert game.table.cards_by_id["kakita"].bowed
     assert game.table.seats[PlayerId.P1].honor == 1
     assert game.favor_holder is PlayerId.P1, "the Yojimbo paid, so the Favor stayed"
-    assert not is_favor_action(game)
+    assert not is_favor_action(game, answered_action(game))
 
 
 def test_the_second_clause_can_be_declined():

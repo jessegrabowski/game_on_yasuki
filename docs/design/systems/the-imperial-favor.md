@@ -75,8 +75,8 @@ could pay is offered together, the way the Pay Costs step offers every Gold prod
 there is nothing to ask, and with none the cost is unpayable and the ability is never offered.
 
 {class}`~.PayFavorCost` changes nothing on the board. It stands on the action's resolution tree,
-and {func}`~yasuki_core.engine.rules.rulebook.favor_payment.is_favor_action` reads the action in
-progress as a Favor action where it finds one there.
+and {func}`~yasuki_core.engine.rules.rulebook.favor_payment.is_favor_action` reads the action it
+is handed as a Favor action where it finds one there.
 
 ## Lobby is beside the Favor, not inside it
 

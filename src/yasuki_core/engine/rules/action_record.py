@@ -24,13 +24,6 @@ def action_round(game: GameState) -> ActionRound:
     return game.round
 
 
-def resolving_ability(game: GameState) -> Ability | None:
-    """The ability the action of ``game.action_record`` was taken from, which inside an Interrupt
-    step or a Response Step is the action answered. None for an action taken from none: a rulebook
-    action, or no action at all."""
-    return ability_of(game, game.action_record.action)
-
-
 def ability_of(game: GameState, action: Action | None) -> Ability | None:
     """The ability ``action`` was taken from, or None for an action taken from none: a rulebook
     action, an Interrupt, or no action at all."""
@@ -69,9 +62,9 @@ def is_printed_action(game: GameState, action: Action) -> bool:
 
 
 def action_is_unstoppable(game: GameState) -> bool:
-    """Whether the action now resolving is Unstoppable: from an ability printing the modifier
-    (ShE datasheet, Unstoppable). A rulebook action never is."""
-    ability = resolving_ability(game)
+    """Whether the action last taken outside a step is Unstoppable: from an ability printing the
+    modifier (ShE datasheet, Unstoppable). A rulebook action never is."""
+    ability = ability_of(game, game.action_record.action)
     return ability is not None and ability.unstoppable
 
 

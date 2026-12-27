@@ -1,7 +1,7 @@
 from collections.abc import Callable
 
 from yasuki_core.engine.players import PlayerId
-from yasuki_core.engine.rules.action_record import resolving_ability
+from yasuki_core.engine.rules.action_record import ability_of
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility, PlayStrategy
 from yasuki_core.engine.rules.vocabulary.work import ActionNode, ResolvingNode
 from yasuki_core.engine.rules.effects import (
@@ -14,7 +14,7 @@ from yasuki_core.engine.rules.effects import (
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
 from yasuki_core.engine.registrar import HandlerRegistry
 from yasuki_core.engine.rules.state import GameState
-from yasuki_core.engine.rules.triggers import action_performed, choice_resolver
+from yasuki_core.engine.rules.triggers import choice_resolver
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.game_pieces.cards import L5RCard
 
@@ -87,23 +87,23 @@ def _resolve_favor_payment(
     return favor_payment_options(game, seat).get(chosen[0], [])
 
 
-def is_favor_action(game: GameState) -> bool:
-    """Whether the action now resolving is a Favor action.
+def is_favor_action(game: GameState, action: ActionNode) -> bool:
+    """Whether ``action`` is a Favor action.
 
     True when the action pays a Favor cost. When it offers the Favor as one of two ways to pay, the
     answer is read after payment resolves, not off the announcement, since only the branch that
     takes it counts. An ability designated Favor settles it either way (ShE datasheet, The Favor
     Icon). The designator belongs to the ability, so it is read only off an action taken from one.
     """
-    if action_performed(game, PayFavorCost):
+    if action.performed(PayFavorCost):
         return True
     # The keyword designates an ability, so it is read only off the actions taken from the card's
     # own. A card carrying it is not turned into a Favor action by being recruited, equipped, or
     # spent, all of which are the rulebook's abilities.
-    if not isinstance(game.action_record.action, ActivateAbility | PlayStrategy):
+    if not isinstance(action.action, ActivateAbility | PlayStrategy):
         return False
-    ability = resolving_ability(game)
+    ability = ability_of(game, action.action)
     if ability is not None and ability.from_rulebook:
         return False
-    card = game.table.cards_by_id.get(game.action_record.action.card_id)
+    card = game.table.cards_by_id.get(action.action.card_id)
     return card is not None and keywords.FAVOR in effective_keywords(game, card)

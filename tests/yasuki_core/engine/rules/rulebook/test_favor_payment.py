@@ -151,45 +151,44 @@ def test_an_action_that_pays_a_favor_cost_is_a_favor_action(game):
 
     _resolve(game, ActivateAbility("actor"), favor_cost(game, answered_action(game), source))
 
-    assert is_favor_action(game)
+    assert is_favor_action(game, answered_action(game))
 
 
 def test_an_alternate_cost_paid_the_other_way_is_not_a_favor_action(game):
-    """ "Bow your Yojimbo or discard the Favor" is a Favor action only on the branch that
-    discards it."""
+    """ "Bow your Yojimbo or discard the Favor" is a Favor action only when the Favor pays."""
     TakeFavor(PlayerId.P1).perform(game)
     yojimbo = put_in_play(game, personality("yojimbo"))
 
     _resolve(game, ActivateAbility("actor"), [Bow(yojimbo.id)])
 
-    assert not is_favor_action(game)
+    assert not is_favor_action(game, answered_action(game))
 
 
 def test_a_favor_designated_ability_is_a_favor_action_whatever_it_paid(game):
-    """The designator settles it, so a card printed Favor is not reclassified by which half of an
-    alternate cost its controller reached for."""
+    """The Favor designator settles it, whichever half of an alternate cost was paid."""
     source = put_in_play(game, personality("actor", keywords=(keywords.FAVOR,)))
 
     _resolve(game, ActivateAbility(source.id), [])
 
-    assert is_favor_action(game)
+    assert is_favor_action(game, answered_action(game))
 
 
 def test_the_next_action_is_not_a_favor_action_by_inheritance(game):
     TakeFavor(PlayerId.P1).perform(game)
     _resolve(game, ActivateAbility("actor"), favor_cost(game, answered_action(game), _source(game)))
-    assert is_favor_action(game)
+    paid = answered_action(game)
+    assert is_favor_action(game, paid)
 
     _resolve(game, ActivateAbility("actor"), [])
 
-    assert not is_favor_action(game)
+    assert not is_favor_action(game, answered_action(game))
+    assert is_favor_action(game, paid)
 
 
 def test_recruiting_a_favor_designated_card_is_not_a_favor_action(game):
-    """The designator is on the ability, not on the card carrying it. Read off any action naming a
-    card, buying that card would announce a Favor action and fire every trigger watching for one."""
+    """The designator is on the ability, and Recruit is the rulebook's, not the card's."""
     source = province_card(game, "actor", seat=PlayerId.P1, keywords=(keywords.FAVOR,))
 
     _resolve(game, ActivateAbility(source.id, RECRUIT), [])
 
-    assert not is_favor_action(game)
+    assert not is_favor_action(game, answered_action(game))
