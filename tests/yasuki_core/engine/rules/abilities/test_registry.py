@@ -28,6 +28,7 @@ from yasuki_core.engine.rules.abilities.registry import (
 # Without this the registries are empty and a lookup for a real card raises instead of testing.
 from yasuki_core.engine.rules.abilities.costs import no_cost
 from yasuki_core.engine.rules.rulebook.cycle import CYCLE
+from yasuki_core.engine.rules.triggers import answered_action
 from yasuki_core.engine.rules.abilities.model import (
     Ability,
     CardLocation,
@@ -207,7 +208,7 @@ def _labelless(**fields) -> Ability:
         timings=(ActionTiming.OPEN,),
         cost=no_cost,
         targets=lambda game, source: [],
-        effects=lambda game, source, target: [],
+        effects=lambda game, node, source, target: [],
         **fields,
     )
 
@@ -444,7 +445,7 @@ def test_a_rulebook_ability_may_not_take_a_key_a_printed_card_holds():
 def test_an_ability_builds_its_effects_one_way():
     plain = _ABILITIES["millet_farm"][0]
 
-    def over_the_set(game, source, groups):
+    def over_the_set(game, node, source, groups):
         return []
 
     with pytest.raises(ValueError, match="per target or over the set"):
@@ -504,14 +505,17 @@ def test_a_declared_group_is_read_as_it_stands():
 def test_an_ability_against_several_targets_takes_each_step_on_all_of_them_at_once():
     ability = replace(
         _ABILITIES["millet_farm"][0],
-        effects=lambda game, source, target: [Bow(target.id), Destroy(target.id, source.owner)],
+        effects=lambda game, node, source, target: [
+            Bow(target.id),
+            Destroy(target.id, source.owner),
+        ],
     )
     game = two_seat_game()
     source, first, second = (
         put_in_play(game, personality(card_id)) for card_id in ("source", "first", "second")
     )
 
-    effects = ability.effects_against(game, source, ((first, second),))
+    effects = ability.effects_against(game, answered_action(game), source, ((first, second),))
 
     assert effects == [
         Simultaneously((Bow("first"), Bow("second"))),

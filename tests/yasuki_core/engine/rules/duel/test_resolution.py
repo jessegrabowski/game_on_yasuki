@@ -63,7 +63,7 @@ DUEL_ABILITY = Ability(
     label="Open: challenge a target enemy Personality to a duel",
     cost=no_cost,
     targets=_enemy_personalities,
-    effects=lambda game, source, target: [StartDuel(source.id, target.id, source.id)],
+    effects=lambda game, node, source, target: [StartDuel(source.id, target.id, source.id)],
 )
 
 REFUSABLE_ABILITY = Ability(
@@ -71,7 +71,7 @@ REFUSABLE_ABILITY = Ability(
     label="Open: challenge a target enemy Personality, who may refuse",
     cost=no_cost,
     targets=_enemy_personalities,
-    effects=lambda game, source, target: [
+    effects=lambda game, node, source, target: [
         Ask(
             seat=target.owner,
             question=f"Accept {source.name}'s challenge?",

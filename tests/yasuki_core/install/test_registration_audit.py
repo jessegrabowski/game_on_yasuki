@@ -296,7 +296,7 @@ def _unlabeled(
         timings=timings,
         cost=no_cost,
         targets=lambda game, source: [],
-        effects=lambda game, source, target: [],
+        effects=lambda game, node, source, target: [],
         printed_index=printed_index,
         ruleset=ruleset_name,
     )
@@ -469,7 +469,7 @@ def test_a_labeled_registration_names_no_printed_ability_and_is_not_judged(print
         label="Open: Put this Event into play",
         cost=no_cost,
         targets=lambda game, source: [],
-        effects=lambda game, source, target: [],
+        effects=lambda game, node, source, target: [],
         printed_index=7,
     )
 

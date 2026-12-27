@@ -132,7 +132,7 @@ register_ability(
         label="look",
         cost=lambda game, source: [],
         targets=itself,
-        effects=lambda game, source, target: [
+        effects=lambda game, node, source, target: [
             LookAtTop(P1, FATE, 2),
             Choose(P1, top_of_deck(game, FATE, 2), 0, 1, "test_look_take", source.id),
         ],
@@ -181,7 +181,7 @@ register_ability(
         label="look, then ask",
         cost=lambda game, source: [],
         targets=itself,
-        effects=lambda game, source, target: [
+        effects=lambda game, node, source, target: [
             LookAtTop(P1, FATE, 2),
             Choose(P1, top_of_deck(game, FATE, 2), 0, 1, "test_look_close_then_ask", source.id),
         ],
@@ -285,7 +285,7 @@ register_ability(
         label="look and forget",
         cost=lambda game, source: [],
         targets=itself,
-        effects=lambda game, source, target: [
+        effects=lambda game, node, source, target: [
             LookAtTop(P1, FATE, 1),
             Choose(P1, top_of_deck(game, FATE, 1), 1, 1, "test_look_forgets_to_end", source.id),
         ],

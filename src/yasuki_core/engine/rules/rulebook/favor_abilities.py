@@ -41,7 +41,7 @@ from yasuki_core.engine.rules.vocabulary.actions import (
     ActivateAbility,
     BattleDesignator,
 )
-from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
+from yasuki_core.engine.rules.vocabulary.work import ActionNode, ResolvingNode
 from yasuki_core.engine.table import Location, controller_of
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import (
@@ -115,11 +115,11 @@ def _favor_cost(extra: SeatCost | None) -> Callable[[GameState, L5RCard], list[E
     return cost
 
 
-def _draw(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _draw(game: GameState, node: ActionNode, source: L5RCard, target: L5RCard) -> list[Effect]:
     return [DrawCard(seat=source.owner)]
 
 
-def _nothing(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _nothing(game: GameState, node: ActionNode, source: L5RCard, target: L5RCard) -> list[Effect]:
     """The effects of an ability whose cost names its target: the choice in the cost does the
     work."""
     return []
@@ -130,7 +130,7 @@ def _favor_ability(
     key: str,
     timing: ActionTiming,
     label: str,
-    effects: Callable[[GameState, L5RCard, L5RCard], list[Effect]],
+    effects: Callable[[GameState, ActionNode, L5RCard, L5RCard], list[Effect]],
     extra_cost: SeatCost | None = None,
     targets: Callable[[GameState, L5RCard], list[str]] = itself,
     battle_designators: frozenset[BattleDesignator] = frozenset(),

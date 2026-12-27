@@ -8,6 +8,7 @@ from yasuki_core.engine.rules.vocabulary.decisions import ChooseBattlefield, Dec
 from yasuki_core.engine.rules.abilities.registry import ability_for
 from yasuki_core.engine.rules.attack_effects import effective_strength
 from yasuki_core.engine.rules.effects import Destroy, Fear, MeleeAttack, RangedAttack
+from yasuki_core.engine.rules.triggers import answered_action
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Modifier, Stat
 from yasuki_core.engine.rules.board.queries import attack_targets
 from yasuki_core.engine.rules import triggers
@@ -440,7 +441,9 @@ def test_a_melee_card_emits_a_melee_attack_and_not_a_ranged_one(printed_id):
     source = session.game.table.cards_by_id["hero"]
     ability = ability_for(session.game, source)
 
-    effects = ability.effects(session.game, source, session.game.table.cards_by_id["guard"])
+    effects = ability.effects(
+        session.game, answered_action(session.game), source, session.game.table.cards_by_id["guard"]
+    )
 
     assert [type(effect) for effect in effects] == [MeleeAttack]
 

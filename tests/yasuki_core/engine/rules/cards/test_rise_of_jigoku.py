@@ -39,7 +39,12 @@ from yasuki_core.engine.rules.stats.card_values import (
     effective_province_strength,
 )
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords as keywords_of
-from yasuki_core.engine.rules.triggers import action_did, begin_action, resolve_effects
+from yasuki_core.engine.rules.triggers import (
+    action_did,
+    answered_action,
+    begin_action,
+    resolve_effects,
+)
 from yasuki_core.engine.rules.turn.structure import (
     ActionRound,
     BATTLE_SEGMENT_TIMINGS,
@@ -725,7 +730,7 @@ def test_mishime_takes_his_discount_once_from_a_strategy_that_charges_gold_twice
         timings=(ActionTiming.OPEN,),
         cost=lambda game, source: [PayGold(source.owner, 3, "probe")],
         targets=itself,
-        effects=lambda game, source, target: [],
+        effects=lambda game, node, source, target: [],
         hits_every_target=True,
         located_at=(CardLocation.HAND,),
     )
@@ -758,7 +763,7 @@ def test_a_strategy_is_offered_only_when_its_gold_cost_and_its_abilitys_gold_are
         timings=(ActionTiming.OPEN,),
         cost=lambda game, source: [PayGold(source.owner, 3, "probe")],
         targets=itself,
-        effects=lambda game, source, target: [],
+        effects=lambda game, node, source, target: [],
         hits_every_target=True,
         located_at=(CardLocation.HAND,),
     )
@@ -1478,7 +1483,7 @@ def test_heart_of_honor_pays_the_battle_half_to_an_honorable_target():
     source, ability = _heart_of_honor(game)
     bushi = game.table.cards_by_id["bushi"]
 
-    resolve_effects(game, ability.effects(game, source, bushi))
+    resolve_effects(game, ability.effects(game, answered_action(game), source, bushi))
 
     assert not bushi.bowed
     assert effective_force(game, bushi) == 5  # 3 printed, +2F
@@ -1490,7 +1495,7 @@ def test_heart_of_honor_pays_nothing_extra_to_a_target_below_three_personal_hono
     source, ability = _heart_of_honor(game)
     bushi = game.table.cards_by_id["bushi"]
 
-    resolve_effects(game, ability.effects(game, source, bushi))
+    resolve_effects(game, ability.effects(game, answered_action(game), source, bushi))
 
     assert not bushi.bowed
     assert effective_force(game, bushi) == 3
@@ -1505,7 +1510,7 @@ def test_heart_of_honor_pays_the_battle_half_under_an_open_interrupt_step():
     game.round_stack.append(game.round)
     game.round = ActionRound(timings=INTERRUPT_TIMINGS, priority=P1, kind=RoundKind.INTERRUPT)
 
-    resolve_effects(game, ability.effects(game, source, bushi))
+    resolve_effects(game, ability.effects(game, answered_action(game), source, bushi))
 
     assert not bushi.bowed
     assert effective_force(game, bushi) == 5  # 3 printed, +2F
@@ -1518,7 +1523,7 @@ def test_heart_of_honor_only_straightens_as_an_open_action():
     bushi.bow()
     source, ability = _heart_of_honor(game)
 
-    resolve_effects(game, ability.effects(game, source, bushi))
+    resolve_effects(game, ability.effects(game, answered_action(game), source, bushi))
 
     assert not bushi.bowed
     assert effective_force(game, bushi) == 3
@@ -1866,7 +1871,7 @@ TARGETING_ABILITY = Ability(
     label="Open: target a Personality",
     cost=no_cost,
     targets=lambda game, source: [card.id for card in personalities_in_play(game)],
-    effects=lambda game, source, target: [],
+    effects=lambda game, node, source, target: [],
 )
 
 
@@ -1880,7 +1885,7 @@ RANGED_ABILITY = Ability(
     targets=lambda game, source: [
         card.id for card in personalities_in_play(game) if card.owner is not source.owner
     ],
-    effects=lambda game, source, target: [RangedAttack(3, target.id, source.owner)],
+    effects=lambda game, node, source, target: [RangedAttack(3, target.id, source.owner)],
 )
 
 
@@ -2029,7 +2034,7 @@ def test_a_terrible_glory_reads_shadowlands_as_its_fear_would_resolve():
     session = _terrible_glory_battle((keywords.SAMURAI,))
     game = session.game
     glory, samurai = game.table.cards_by_id["glory"], game.table.cards_by_id["samurai"]
-    effects = ability_for(game, glory).effects(game, glory, samurai)
+    effects = ability_for(game, glory).effects(game, answered_action(game), glory, samurai)
     shadowlands = GrantKeyword("glory", "samurai", keywords.SHADOWLANDS, Duration.UNTIL_END_OF_TURN)
 
     resolve_effects(game, [shadowlands, *effects])
@@ -2050,7 +2055,7 @@ def _kuri_killer() -> Ability:
         timings=(ActionTiming.OPEN,),
         cost=no_cost,
         targets=lambda game, source: ["kuri"],
-        effects=lambda game, source, target: [Destroy(target.id, source.owner)],
+        effects=lambda game, node, source, target: [Destroy(target.id, source.owner)],
         hits_every_target=True,
     )
 

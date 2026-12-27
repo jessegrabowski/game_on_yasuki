@@ -12,7 +12,12 @@ from yasuki_core.engine.rules.rulebook.lobby import LOBBY
 from yasuki_core.engine.rules.turn import action_sequence, sequence
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming, ActivateAbility, Equip
 from yasuki_core.engine.rules.effects import AskOption, DeclareAmount, DeclareOptions
-from yasuki_core.engine.rules.triggers import begin_action, choice_resolver, resolve_effects
+from yasuki_core.engine.rules.triggers import (
+    answered_action,
+    begin_action,
+    choice_resolver,
+    resolve_effects,
+)
 from yasuki_core.engine.rules.vocabulary.decisions import DecisionResponse
 from yasuki_core.engine.session import EngineSession
 from yasuki_core.engine.table import TableState, ZoneKey, ZoneRole
@@ -64,14 +69,14 @@ def test_a_declared_amount_is_cleared_by_the_next_action_and_by_forgetting_it():
     proxies.spawn_rulebook_proxies(game)
     lobby = ActivateAbility(rulebook_proxy(game, P1, ONYX_LOBBY_PROXY_ID).id, LOBBY)
     record_as_performed(game, DeclareAmount(8))
-    assert declared_amount(game) == 8
+    assert declared_amount(answered_action(game)) == 8
 
     action_sequence.perform(game, lobby)
-    assert declared_amount(game) is None
+    assert declared_amount(answered_action(game)) is None
 
     record_as_performed(game, DeclareAmount(8))
     sequence.forget_action(game)
-    assert declared_amount(game) is None
+    assert declared_amount(answered_action(game)) is None
 
 
 def test_declared_options_are_cleared_by_the_next_action_and_by_forgetting_it():
@@ -81,14 +86,14 @@ def test_declared_options_are_cleared_by_the_next_action_and_by_forgetting_it():
     proxies.spawn_rulebook_proxies(game)
     lobby = ActivateAbility(rulebook_proxy(game, P1, ONYX_LOBBY_PROXY_ID).id, LOBBY)
     record_as_performed(game, DeclareOptions(("Invest 2",)))
-    assert declared_options(game) == ("Invest 2",)
+    assert declared_options(answered_action(game)) == ("Invest 2",)
 
     action_sequence.perform(game, lobby)
-    assert declared_options(game) == ()
+    assert declared_options(answered_action(game)) == ()
 
     record_as_performed(game, DeclareOptions(("Invest 2",)))
     sequence.forget_action(game)
-    assert declared_options(game) == ()
+    assert declared_options(answered_action(game)) == ()
 
 
 @choice_resolver("unrelated_option_probe")
@@ -107,7 +112,7 @@ def test_answering_another_option_question_leaves_the_declared_options_alone():
 
     session.submit(P1, DecisionResponse(("Gain 1 Honor",)))
 
-    assert declared_options(session.game) == ("Invest 2",)
+    assert declared_options(answered_action(session.game)) == ("Invest 2",)
 
 
 def test_a_chosen_target_is_recorded_on_the_action():
@@ -177,7 +182,7 @@ def _response_probe_registered() -> None:
             targets=lambda game, source: [
                 card.id for card in personalities_in_play(game) if card.id != source.id
             ],
-            effects=lambda game, source, target: [],
+            effects=lambda game, node, source, target: [],
         ),
     )
 

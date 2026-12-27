@@ -14,6 +14,7 @@ from yasuki_core.engine.rules.effects import (
 from yasuki_core.engine.rules.state import GameState, seat_used_this_game
 from yasuki_core.engine.rules.vocabulary.actions import Action, ActionTiming, ActivateAbility
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Stat
+from yasuki_core.engine.rules.vocabulary.work import ActionNode
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import INHERITANCE_PROXY_ID, Side
 from yasuki_core.game_pieces.prints import RulebookPrint
@@ -54,7 +55,9 @@ def _inheritance_targets(game: GameState, source: L5RCard) -> list[str]:
     return [card.id for card in owned_holdings(game, seat)]
 
 
-def _inheritance_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _inheritance_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     return [
         GrantModifier(
             source_id=source.id,

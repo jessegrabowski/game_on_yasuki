@@ -7,6 +7,7 @@ from yasuki_core.engine.rules.abilities.registry import ability_for, use_tags
 from yasuki_core.engine.rules.effects import Effect
 from yasuki_core.engine.rules.negation import action_provenance
 from yasuki_core.engine.rules.vocabulary.game_events import GameEvent
+from yasuki_core.engine.rules.vocabulary.work import ActionNode
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming
 from yasuki_core.engine.rules.vocabulary.decisions import (
     ChooseAbilityTarget,
@@ -118,6 +119,15 @@ class SelectAbilityTarget:
         )
 
 
+def _own_action(game: GameState) -> ActionNode:
+    """The action now resolving, whose ability is being resolved. Raise ``RuntimeError`` where no
+    action is, since an ability resolves only under the action that took it."""
+    node = triggers.resolving_node(game)
+    if not isinstance(node, ActionNode):
+        raise RuntimeError("an ability resolves only under the action that took it")
+    return node
+
+
 @dataclass(frozen=True, slots=True)
 class ApplyAbilityEffects:
     """Resolve an untargeted ability's effects against every card it hits, once its cost has been
@@ -145,7 +155,7 @@ class ApplyAbilityEffects:
         effects = []
         if ability is not None:
             hit = ability.targets_named(game, (self.target_ids,))
-            effects = ability.effects_against(game, source, hit)
+            effects = ability.effects_against(game, _own_action(game), source, hit)
         _resolve(game, source, ability, effects)
 
 
@@ -228,18 +238,21 @@ class ResolveAbility(Effect):
         return False
 
     def follow_on(self, game: GameState) -> tuple[Effect, ...]:
-        return self.effects if self.effects is not None else self._build(game)
+        if self.effects is not None:
+            return self.effects
+        # Only a targeting an Interrupt substituted comes up unbuilt, and it is the held action's.
+        return self._build(game, triggers.answered_action(game))
 
-    def built(self, game: GameState) -> "ResolveAbility":
+    def built(self, game: GameState, node: ActionNode) -> "ResolveAbility":
         """This targeting with the ability's effects built against its targets on the board as it
-        stands."""
-        return replace(self, effects=self._build(game))
+        stands, for the action ``node`` whose ability it is."""
+        return replace(self, effects=self._build(game, node))
 
-    def _build(self, game: GameState) -> tuple[Effect, ...]:
+    def _build(self, game: GameState, node: ActionNode) -> tuple[Effect, ...]:
         source = game.table.cards_by_id[self.card_id]
         ability = ability_for(game, source, self.ability_key)
         groups = ability.targets_named(game, self.targets)
-        return tuple(ability.effects_against(game, source, groups))
+        return tuple(ability.effects_against(game, node, source, groups))
 
 
 def _province_named(province: ZoneKey) -> str:
@@ -292,7 +305,7 @@ def _resolve_against(
     if ability is None:
         _resolve(game, source, ability, [])
         return
-    held = ResolveAbility(card_id, picked, ability_key).built(game)
+    held = ResolveAbility(card_id, picked, ability_key).built(game, _own_action(game))
     _resolve(game, source, ability, [held])
 
 

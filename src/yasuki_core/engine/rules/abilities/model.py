@@ -11,6 +11,7 @@ from yasuki_core.engine.rules.vocabulary.actions import ActionTiming, BattleDesi
 from yasuki_core.engine.rules.effects import Effect, Simultaneously
 from yasuki_core.engine.rules.vocabulary.decisions import PickedTargets, PickLimit
 from yasuki_core.engine.rules.vocabulary.locations import CardLocation
+from yasuki_core.engine.rules.vocabulary.work import ActionNode
 from yasuki_core.engine.rules.gold.discounts import Purchase
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
@@ -258,8 +259,10 @@ class Ability:
         The target prompt reads "Target your Courtier at any location for Inexplicable Challenge".
         Default None, which prompts for a card by the card's name alone.
     effects : callable, optional
-        Maps ``(game, source_card, target)`` to the effects the ability emits against a target: a
-        card, or a Province's :class:`~.ZoneKey` for an ability that sets ``targets_provinces``.
+        Maps ``(game, node, source_card, target)`` to the effects the ability emits against a
+        target: a card, or a Province's :class:`~.ZoneKey` for an ability that sets
+        ``targets_provinces``. ``node`` is the action whose ability this is, as its node of the
+        resolution tree, where the amount it declared and what it has done are read.
         Default None, for an ability that sets ``effects_for_groups`` instead.
     hits_every_target : bool
         Whether the ability hits every card ``targets`` returns rather than one chosen among them,
@@ -336,11 +339,11 @@ class Ability:
         a condition on the set, or prints a second phrase whose targets depend on the first.
         Set it or ``targets``, never both. Default empty.
     effects_for_groups : callable, optional
-        Maps ``(game, source_card, groups)`` to the effects the ability emits against all of its
-        targets together, where ``groups`` is one tuple of cards per phrase, in print order. For an
-        ability whose effects read the whole set, or read one phrase against another. Required with
-        more than one group, since effects built per target could not tell the phrases apart. Set
-        it or ``effects``, never both. Default None.
+        Maps ``(game, node, source_card, groups)`` to the effects the ability emits against all of
+        its targets together, where ``groups`` is one tuple of cards per phrase, in print order.
+        For an ability whose effects read the whole set, or read one phrase against another.
+        Required with more than one group, since effects built per target could not tell the
+        phrases apart. Set it or ``effects``, never both. Default None.
     challenges_target : bool, optional
         Whether the ability's card challenges the Personality it targets. A cost a card in play
         adds to challenging one of its targets splits it into a version that pays the cost and
@@ -353,7 +356,7 @@ class Ability:
     timings: tuple[ActionTiming, ...]
     cost: Cost
     targets: Callable[[GameState, L5RCard], list[str]] | None = None
-    effects: Callable[[GameState, L5RCard, Any], list[Effect]] | None = None
+    effects: Callable[[GameState, ActionNode, L5RCard, Any], list[Effect]] | None = None
     label: Label | None = None
     printed_index: int = 0
     hits_every_target: bool = False
@@ -377,7 +380,7 @@ class Ability:
     target_groups: tuple[TargetGroup, ...] = ()
     _phrases: tuple[TargetGroup, ...] = field(init=False, default=(), compare=False, repr=False)
     effects_for_groups: (
-        Callable[[GameState, L5RCard, tuple[tuple[Any, ...], ...]], list[Effect]] | None
+        Callable[[GameState, ActionNode, L5RCard, tuple[tuple[Any, ...], ...]], list[Effect]] | None
     ) = None
     challenges_target: bool = False
     derived_from: "Ability | None" = field(default=None, compare=False, repr=False)
@@ -426,7 +429,11 @@ class Ability:
         )
 
     def effects_against(
-        self, game: GameState, source: L5RCard, groups: tuple[tuple[Any, ...], ...]
+        self,
+        game: GameState,
+        node: ActionNode,
+        source: L5RCard,
+        groups: tuple[tuple[Any, ...], ...],
     ) -> list[Effect]:
         """The effects the ability emits against what each of its phrases targeted: built over
         the whole set where it sets ``effects_for_groups``, otherwise against each target of its one
@@ -434,11 +441,11 @@ class Ability:
         target together before the next (CR, Timing Conflicts: "each step of each procedure takes
         place simultaneously, in parallel")."""
         if self.effects_for_groups is not None:
-            return self.effects_for_groups(game, source, groups)
+            return self.effects_for_groups(game, node, source, groups)
         if self.effects is None:
             raise ValueError("an ability builds its effects per target or over the set")
         targets = tuple(card for group in groups for card in group)
-        per_target = [self.effects(game, source, target) for target in targets]
+        per_target = [self.effects(game, node, source, target) for target in targets]
         if len(per_target) == 1:
             return per_target[0]
         steps = zip_longest(*per_target)

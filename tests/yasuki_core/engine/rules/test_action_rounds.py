@@ -159,11 +159,11 @@ def _open_probe(effects) -> Ability:
     )
 
 
-def _granting(game, source, target):
+def _granting(game, node, source, target):
     return [AdditionalAction(PlayerId.P1, source.id, frozenset({FOLLOW_UP}))]
 
 
-def _doing_nothing(game, source, target):
+def _doing_nothing(game, node, source, target):
     return []
 
 
@@ -217,7 +217,7 @@ def test_what_was_granted_for_the_additional_action_lapses_once_it_is_spent(
     assert granted not in follow_up_session.game.ongoing
 
 
-def _granting_with_a_delayed_bow(game, source, target):
+def _granting_with_a_delayed_bow(game, node, source, target):
     return [
         DelayedEffect(Bow("other"), ADDITIONAL_ACTION_SPENT),
         AdditionalAction(PlayerId.P1, source.id, frozenset({FOLLOW_UP})),
@@ -247,7 +247,7 @@ def test_what_waits_on_the_additional_action_resolves_once_it_is_spent(spend):
 NEXT_FOLLOW_UP = ActivateAbility("other", "probe")
 
 
-def _granting_a_second_follow_up(game, source, target):
+def _granting_a_second_follow_up(game, node, source, target):
     return [
         GrantKeyword(source.id, source.id, "Probe", ADDITIONAL_ACTION_SPENT),
         AdditionalAction(PlayerId.P1, source.id, frozenset({NEXT_FOLLOW_UP})),

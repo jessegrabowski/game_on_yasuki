@@ -47,7 +47,12 @@ from yasuki_core.engine.rules.stats.card_values import (
     effective_province_strength,
 )
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
-from yasuki_core.engine.rules.triggers import enforce_state_based_actions, fire, resolve_effects
+from yasuki_core.engine.rules.triggers import (
+    answered_action,
+    enforce_state_based_actions,
+    fire,
+    resolve_effects,
+)
 from yasuki_core.engine.rules.turn.structure import Boundary, END_OF_TURN, Moment, Phase, RoundKind
 from yasuki_core.engine.rules.units.composition import followers_of
 from yasuki_core.engine.rules.vocabulary import keywords
@@ -154,7 +159,9 @@ def test_every_seat_gains_at_once_then_every_seat_draws_at_once():
     game = _panda_game().game
     panda = game.table.cards_by_id["panda"]
 
-    gains, draws, _ = ability_for(game, panda, None).effects(game, panda, panda)
+    gains, draws, _ = ability_for(game, panda, None).effects(
+        game, answered_action(game), panda, panda
+    )
 
     assert gains == Simultaneously((GainHonor(P1, 1), GainHonor(P2, 1)))
     assert draws == Simultaneously((DrawCard(P1), DrawCard(P2)))
@@ -1010,7 +1017,10 @@ def test_a_second_servant_is_only_at_risk_of_its_own_bargain():
     ability = ability_for(session.game, grounds, None)
     resolve_effects(
         session.game,
-        [*ability.cost(session.game, grounds), *ability.effects(session.game, grounds, grounds)],
+        [
+            *ability.cost(session.game, grounds),
+            *ability.effects(session.game, answered_action(session.game), grounds, grounds),
+        ],
     )
     second = _servant_of(session)
 
@@ -1455,7 +1465,7 @@ BOW_ABILITY = Ability(
     label="Repeatable Battle: bow a target enemy Personality",
     cost=no_cost,
     targets=_enemy_personalities,
-    effects=lambda game, source, target: [Bow(target.id)],
+    effects=lambda game, node, source, target: [Bow(target.id)],
     repeatable=True,
 )
 
@@ -1465,7 +1475,7 @@ FEAR_ABILITY = Ability(
     label="Battle: Fear 9",
     cost=no_cost,
     targets=_enemy_personalities,
-    effects=lambda game, source, target: [Fear(9, target.id, source.owner)],
+    effects=lambda game, node, source, target: [Fear(9, target.id, source.owner)],
 )
 
 
@@ -1534,7 +1544,7 @@ MOVE_ABILITY = Ability(
         if card.owner is not source.owner
         for follower in followers_of(game, card)
     ],
-    effects=lambda game, source, target: [Move(target.id, Location.home(target.owner))],
+    effects=lambda game, node, source, target: [Move(target.id, Location.home(target.owner))],
 )
 
 
@@ -2191,7 +2201,7 @@ RAIDER_ABILITY = Ability(
     label="Repeatable Battle or Response: do nothing",
     cost=no_cost,
     targets=itself,
-    effects=lambda game, source, target: [],
+    effects=lambda game, node, source, target: [],
     repeatable=True,
 )
 

@@ -18,7 +18,7 @@ from yasuki_core.engine.rules.effects import (
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.vocabulary.actions import Action, ActionTiming, ActivateAbility
 from yasuki_core.engine.rules.vocabulary.modifiers import LobbyModifier
-from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
+from yasuki_core.engine.rules.vocabulary.work import ActionNode, ResolvingNode
 from yasuki_core.engine.rules.stats.ongoing_grants import grant_applies
 from yasuki_core.engine.registrar import FlagRegistry, HandlerRegistry, RulesetNames
 from yasuki_core.engine.rules.state import GameState, seat_once_key
@@ -209,7 +209,9 @@ def _onyx_lobby_targets(game: GameState, source: L5RCard) -> list[str]:
     return itself(game, source)
 
 
-def _onyx_lobby_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _onyx_lobby_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     return [TakeFavor(source.owner)]
 
 
@@ -269,7 +271,9 @@ def _imperial_lobby_targets(game: GameState, source: L5RCard) -> list[str]:
     return itself(game, source)
 
 
-def _imperial_lobby_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _imperial_lobby_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Take the Favor with Family Honor higher than each other player's, and otherwise leave it
     where it is.
 

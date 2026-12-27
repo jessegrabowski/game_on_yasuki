@@ -1431,7 +1431,7 @@ register_ability(
         timings=(ActionTiming.RESPONSE,),
         cost=no_cost,
         targets=itself,
-        effects=lambda game, source, target: [],
+        effects=lambda game, node, source, target: [],
         hits_every_target=True,
     ),
 )
@@ -1728,7 +1728,7 @@ def test_a_created_battle_suspends_the_action_phase_round_and_hands_it_back():
         timings=(ActionTiming.LIMITED,),
         cost=no_cost,
         targets=itself,
-        effects=lambda game, source, target: [
+        effects=lambda game, node, source, target: [
             CreateBattle(attacker=source.owner, attacking=("a",), defending=("d",))
         ],
         hits_every_target=True,
@@ -1785,7 +1785,7 @@ def test_the_response_step_to_the_creating_action_opens_before_the_battle():
         timings=(ActionTiming.LIMITED,),
         cost=no_cost,
         targets=itself,
-        effects=lambda game, source, target: [
+        effects=lambda game, node, source, target: [
             CreateBattle(attacker=source.owner, attacking=("a",), defending=("d",))
         ],
         hits_every_target=True,
@@ -1872,7 +1872,7 @@ def test_a_raid_attack_runs_maneuvers_then_its_battle_then_ceases_to_exist():
         timings=(ActionTiming.LIMITED,),
         cost=no_cost,
         targets=itself,
-        effects=lambda game, source, target: [CreateRaidAttack(source.owner)],
+        effects=lambda game, node, source, target: [CreateRaidAttack(source.owner)],
         hits_every_target=True,
         located_at=(CardLocation.HAND,),
     )
@@ -1998,7 +1998,7 @@ def test_a_raid_ability_is_offered_only_during_a_raid_battle():
         keywords=frozenset({keywords.RAID}),
         cost=no_cost,
         targets=itself,
-        effects=lambda game, source, target: [],
+        effects=lambda game, node, source, target: [],
         hits_every_target=True,
     )
     with probe_ability("probe_raid_ability", ability):

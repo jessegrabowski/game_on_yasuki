@@ -27,7 +27,7 @@ from yasuki_core.engine.rules.units.membership import attachments_of
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Stat
-from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
+from yasuki_core.engine.rules.vocabulary.work import ActionNode, ResolvingNode
 from yasuki_core.game_pieces.cards import L5RCard
 
 
@@ -130,7 +130,7 @@ def _the_grand_halls_of_the_lion_targets(game: GameState, source: L5RCard) -> li
 
 
 def _the_grand_halls_of_the_lion_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     return [
         GrantModifier(
@@ -181,7 +181,7 @@ def _the_unassailable_fortress_of_the_crab_targets(game: GameState, source: L5RC
 
 
 def _the_unassailable_fortress_of_the_crab_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     """ "Straighten your target opposed Personality. Straighten his attachments if your army has
     fewer units than the opposing army." """

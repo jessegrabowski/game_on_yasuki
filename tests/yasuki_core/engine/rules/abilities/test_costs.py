@@ -21,6 +21,7 @@ from yasuki_core.engine.rules.effects import AdjustCounter, AskAmount, Bow, Choo
 from yasuki_core.engine.replay.game_log import replay
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.triggers import (
+    answered_action,
     begin_action,
     choice_resolver,
     end_action,
@@ -62,7 +63,7 @@ register_ability(
             for c in game.table.battlefield.cards
             if c.owner is card.owner and c is not card and "Farm" in c.keywords
         ],
-        effects=lambda game, source, target: [AdjustCounter(target.id, WEALTH, 1)],
+        effects=lambda game, node, source, target: [AdjustCounter(target.id, WEALTH, 1)],
     ),
 )
 
@@ -110,7 +111,7 @@ def test_naming_an_amount_charges_nothing_its_resolver_does_not():
         lambda game, source: AskAmount(PlayerId.P1, (1, 2), "How many?", "amount_probe", source.id)
     )
 
-    assert declared_amount(game) == 2
+    assert declared_amount(answered_action(game)) == 2
     assert game.pending is None
 
 
@@ -121,7 +122,7 @@ def test_one_amount_on_offer_is_declared_without_asking():
 
     resolve_effects(game, [AskAmount(PlayerId.P1, (3,), "How many?", "amount_probe", source.id)])
 
-    assert declared_amount(game) == 3
+    assert declared_amount(answered_action(game)) == 3
     assert game.pending is None
 
 
@@ -133,16 +134,16 @@ def test_the_held_actions_amount_is_read_while_an_action_taken_under_it_resolves
 
     begin_action(game, PlayInterrupt("answer"), PlayerId.P2)
     resolve_effects(game, [AskAmount(PlayerId.P2, (3,), "How many?", "amount_probe", source.id)])
-    assert declared_amount(game) == 8
+    assert declared_amount(answered_action(game)) == 8
 
     end_action(game)
-    assert declared_amount(game) == 8
+    assert declared_amount(answered_action(game)) == 8
 
 
 def test_a_declared_amount_of_gold_is_charged():
     game = _answer_two(lambda game, source: declare_amount(game, source, (1, 2), "How much?"))
 
-    assert declared_amount(game) == 2
+    assert declared_amount(answered_action(game)) == 2
     assert isinstance(game.pending, ChoosePayment) and game.pending.amount == 2
 
 

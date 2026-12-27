@@ -1137,7 +1137,7 @@ register_ability(
         label="Battle: bow him",
         cost=lambda game, source: [],
         targets=itself,
-        effects=lambda game, source, target: [Bow(target.id)],
+        effects=lambda game, node, source, target: [Bow(target.id)],
         hits_every_target=True,
     ),
 )
@@ -1662,7 +1662,7 @@ register_ability(
         label="look at three",
         cost=lambda game, source: [],
         targets=itself,
-        effects=lambda game, source, target: [
+        effects=lambda game, node, source, target: [
             LookAtTop(P1, DeckKey(P1, Side.FATE), 3),
             Choose(
                 P1,

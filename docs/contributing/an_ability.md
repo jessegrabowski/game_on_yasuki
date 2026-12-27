@@ -68,8 +68,9 @@ narrowing is central.
 
 ## Effects
 
-`effects` maps the game, the source and one chosen target to what happens. It returns effects and
-mutates nothing.
+`effects` maps the game, the ability's own action, the source and one chosen target to what
+happens. It returns effects and mutates nothing. The action arrives as `node`, its node of the
+resolution tree, where an ability reads the amount it declared and what it has done so far.
 
 Dull Tanto's second docstring is a modeling decision worth copying: two separate -1F tokens rather
 than one worth -2F, so that an effect removing a single token removes only 1 Force. The printed

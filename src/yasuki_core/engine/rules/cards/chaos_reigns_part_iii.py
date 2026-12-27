@@ -101,7 +101,7 @@ from yasuki_core.engine.rules.vocabulary.game_events import (
     EnteredPlay,
 )
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Stat
-from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
+from yasuki_core.engine.rules.vocabulary.work import ActionNode, ResolvingNode
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.board.queries import (
     has_keyword,
@@ -264,7 +264,9 @@ def _chuda_jomei_targets(game: GameState, source: L5RCard) -> list[str]:
     ]
 
 
-def _chuda_jomei_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _chuda_jomei_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Give the target Shadowlands. The card prints no duration, so the grant lasts until the end
     of the turn (CR, Duration of Effects)."""
     return [GrantKeyword(source.id, target.id, keywords.SHADOWLANDS, Duration.UNTIL_END_OF_TURN)]
@@ -300,7 +302,7 @@ def _comprehensive_education_edicts_and_kata(
 
 
 def _comprehensive_education_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     """Look at five, then the first of the two "may" questions, each skipped when it has no
     candidates. With no Edict or Kata among them the rest go straight to the bottom."""
@@ -394,7 +396,7 @@ MAYA_SOUGHT = (keywords.COURTIER, keywords.TANUKI_CLAN)
 
 
 def _doji_maya_experienced_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     return [MeleeAttack(MAYA_MELEE, target.id, source.owner)]
 
@@ -474,7 +476,9 @@ def _doji_teru_targets(game: GameState, source: L5RCard) -> list[str]:
     ]
 
 
-def _doji_teru_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _doji_teru_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Their controller may rehonor them. If this rehonored them, gain 2 Honor; otherwise, give
     Teru +2F. The gain names no Personality: rehonoring is one of the action's own effects, so the
     CR does not substitute it for the gain (CR, Rehonoring 0.1)."""
@@ -526,7 +530,7 @@ def _hungry_moon_dishonor_targets(game: GameState, source: L5RCard) -> list[str]
 
 
 def _hungry_moon_dishonor_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     return [Dishonor(target.id, source.owner)]
 
@@ -535,7 +539,9 @@ def _hungry_moon_wealth_targets(game: GameState, source: L5RCard) -> list[str]:
     return [card.id for seat in game.table.seats for card in owned_holdings(game, seat)]
 
 
-def _hungry_moon_wealth_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _hungry_moon_wealth_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Destroy all Wealth tokens on a target Holding. If this destroyed any Wealth tokens, choose a
     player, who loses 3 Honor. A Holding with none is a legal target the ability does nothing to."""
     held = target.counters.get(WEALTH.key, 0)
@@ -595,7 +601,9 @@ def _ijathilu_zealots_yu(ctx: TriggerContext) -> list[Effect]:
 register_yu("ijathilu_zealots", _ijathilu_zealots_yu, ruleset=ruleset.SHATTERED_EMPIRE.name)
 
 
-def _ijathilu_zealots_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _ijathilu_zealots_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     return [Fear(IJATHILU_FEAR, target.id, source.owner)]
 
 
@@ -635,7 +643,9 @@ def _kayo_no_oni_targets(game: GameState, source: L5RCard) -> list[str]:
     return [card.id for card in personalities_in_play(game) if effective_chi(game, card) < reach]
 
 
-def _kayo_no_oni_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _kayo_no_oni_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     return [Bow(target.id)]
 
 
@@ -673,7 +683,9 @@ def _kengun_grounds_targets(game: GameState, source: L5RCard) -> list[str]:
     return [target.id for target in creation_targets(game, source.owner, zombie)]
 
 
-def _kengun_grounds_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _kengun_grounds_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """The dead serve anyone. A Personality untouched by the Shadowlands pays for the company."""
     effects: list[Effect] = [
         CreateToken(ZOMBIE_FOLLOWER, source.owner, source.id, attach_to=target.id)
@@ -746,7 +758,9 @@ def _resolve_matsu_hanshiro(
     ]
 
 
-def _matsu_hanshiro_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _matsu_hanshiro_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     return [MeleeAttack(HANSHIRO_MELEE, target.id, source.owner)]
 
 
@@ -812,7 +826,7 @@ def _matters_of_succession_recruitable(
 
 
 def _matters_of_succession_response_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     """ "Search the top 5 cards of your Dynasty deck for a Personality." The rest of the five stay
     on top in the order they were in, which is what a search leaves behind."""
@@ -851,7 +865,7 @@ def _matters_of_succession_open_targets(game: GameState, source: L5RCard) -> lis
 
 
 def _matters_of_succession_open_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     """ "Bow or straighten a target Personality." Only one of the two can change the target, since
     a bowed card cannot bow and a standing one cannot straighten."""
@@ -936,7 +950,7 @@ IKARICHI_MELEE = 4
 
 
 def _moto_ikarichi_bloodseeker_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     return [MeleeAttack(IKARICHI_MELEE, target.id, source.owner)]
 
@@ -963,7 +977,9 @@ def _moto_traders_recruit_discount(card: L5RCard, game: GameState, seat: PlayerI
     return 1 if seat_controls_printed(game, seat, keywords.MERCHANT_CARAVAN, other_than=card) else 0
 
 
-def _moto_traders_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _moto_traders_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Draw a card."""
     return [DrawCard(source.owner)]
 
@@ -1006,7 +1022,9 @@ def _tanuki_band_targets(game: GameState, source: L5RCard) -> list[str]:
     return [source.id] if _tanuki_band_players(game, source.owner) else []
 
 
-def _tanuki_band_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _tanuki_band_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Name the target player, a player with more cards in their hand than you. Nothing happens
     when no player still qualifies, since the hands can change between announcement and
     resolution."""
@@ -1050,7 +1068,9 @@ register_ability(
 TAISEN_SORROW_MAX_GOLD_COST = 4
 
 
-def _the_taisen_sorrow_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _the_taisen_sorrow_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Every cheap Personality and Follower that is not Shadowlands goes at once, the Event after
     them. A Personality takes his unit with him, so a Follower that left with its Personality is
     gone by the time its own destruction resolves."""
@@ -1096,7 +1116,9 @@ def _tsudaos_grave_events(game: GameState, seat: PlayerId) -> tuple[str, ...]:
     return tuple(card.id for card in searched if isinstance(card.printed, EventPrint))
 
 
-def _tsudaos_grave_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _tsudaos_grave_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Search for an Event. Both it and the Province it fills are named after the search, so the
     action announces neither. The search itself is not optional, since the printed "may" governs
     the refill. Nothing to find is the whole action, since the Grave is spent by then either
@@ -1174,7 +1196,9 @@ register_ability(
 FUSHICHO = "fushicho"
 
 
-def _walk_with_tengoku_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _walk_with_tengoku_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """A Fushicho for the turn: it burns out before the turn ends however the turn goes. The
     Ranged 3 Attack a battle lets the Shugenja bow for is not modeled."""
     return [CreateToken(FUSHICHO, source.owner, source.id, banish_at_turn_end=True)]
@@ -1235,7 +1259,7 @@ def _with_regards_victims(game: GameState, source: L5RCard, picked: PickedTarget
 
 
 def _with_regards_effects(
-    game: GameState, source: L5RCard, groups: tuple[tuple[L5RCard, ...], ...]
+    game: GameState, node: ActionNode, source: L5RCard, groups: tuple[tuple[L5RCard, ...], ...]
 ) -> list[Effect]:
     """Bow the Merchants for an Open, destroy the Personality, take the Favor."""
     targeted, victims = groups
@@ -1314,7 +1338,7 @@ def _yasuki_soden_captain_of_the_i_horokabe_i_experienced_targets(
 
 
 def _yasuki_soden_captain_of_the_i_horokabe_i_experienced_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     """Give the target -3F, then open an additional action to the Battle abilities of your
     Followers in this army, when there is one to take."""

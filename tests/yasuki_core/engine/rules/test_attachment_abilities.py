@@ -31,7 +31,7 @@ register_ability(
         label="test",
         cost=bow_parent_cost,
         targets=lambda game, card: [card.id],
-        effects=lambda game, source, target: [
+        effects=lambda game, node, source, target: [
             AdjustCounter(source.id, WEALTH, effective_force(game, attached_to(game, source)))
         ],
         # It acts on itself, so there is nothing to choose and activation settles in one step.

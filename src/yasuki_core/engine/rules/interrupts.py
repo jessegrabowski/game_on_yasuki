@@ -528,5 +528,5 @@ def _settled(game: GameState, replacement: Effect) -> Effect | None:
     what resolves; None for any other replacement, which the card is asked for as the effect comes
     up."""
     if isinstance(replacement, ResolveAbility) and replacement.effects is None:
-        return replacement.built(game)
+        return replacement.built(game, triggers.answered_action(game))
     return None

@@ -8,6 +8,7 @@ from yasuki_core.engine.rules.rulebook.looks import TAKE_ONE_AND_SHUFFLE
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming
+from yasuki_core.engine.rules.vocabulary.work import ActionNode
 from yasuki_core.engine.table import DeckKey
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import Side
@@ -27,7 +28,9 @@ def _banish_all_shadows_targets(game: GameState, source: L5RCard) -> list[str]:
     ]
 
 
-def _banish_all_shadows_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _banish_all_shadows_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Bow the target and look at the top four. An empty deck leaves only the bow."""
     seat = source.owner
     fate = DeckKey(seat, Side.FATE)

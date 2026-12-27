@@ -209,7 +209,9 @@ def _burnt_offering_targets(game: GameState, source: L5RCard) -> list[str]:
     return [card.id for card in owned_carrying(game, source.owner, keywords.MONK) if not card.bowed]
 
 
-def _burnt_offering_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _burnt_offering_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """ "If you control a Ring, give them +2C" reads nothing the destruction changes, so it is
     settled here. The targeted Monk stands as the choice's source so the later steps can name
     him."""
@@ -301,7 +303,7 @@ def _daidoji_kaede_opposition_targets(game: GameState, source: L5RCard) -> list[
 
 
 def _daidoji_kaede_opposition_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     return [GrantAbility(source.id, source.id, (target.id,), Duration.UNTIL_END_OF_TURN)]
 
@@ -333,7 +335,9 @@ def _daidoji_kaede_granted_ability(
         opposes = opposing_id in opposing_units_in_battle(game, source.owner)
         return attack_targets(game, source, RangedAttack) if opposed and opposes else []
 
-    def effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+    def effects(
+        game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+    ) -> list[Effect]:
         return [RangedAttack(KAEDE_RANGED, target.id, source.owner)]
 
     return Ability(
@@ -560,7 +564,9 @@ def _millet_farm_targets(game: GameState, card: L5RCard) -> list[str]:
     return [farm.id for farm in owned_holdings(game, card.owner, keywords.FARM)]
 
 
-def _millet_farm_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _millet_farm_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     return [
         GrantModifier(source.id, target.id, Stat.GOLD_PRODUCTION, 2, Duration.UNTIL_END_OF_TURN)
     ]
@@ -646,7 +652,9 @@ def _tarkasha_targets(game: GameState, source: L5RCard) -> list[str]:
     return [commander.id for commander in commanders]
 
 
-def _tarkasha_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _tarkasha_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Reshuffle one of the fallen, then raise a new one onto the Commander.
 
     The reshuffle is written into the card's text rather than printed in its cost block, so it is an
@@ -708,7 +716,7 @@ def _tetsubo_of_seven_battles_targets(game: GameState, source: L5RCard) -> list[
 
 
 def _tetsubo_of_seven_battles_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     seat = controller_of(game.table, source)
     return [To(Destroy(target.id, seat), (AdjustCounter(source.id, PLUS_1F, 1),))]
@@ -818,7 +826,9 @@ def _the_first_kengun_targets(game: GameState, source: L5RCard) -> list[str]:
     return [*attack_targets(game, source, Fear), *attachments]
 
 
-def _the_first_kengun_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _the_first_kengun_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Fear 0 with +1 strength per Recruit token, which destroys a Follower, Spell or Item it bows."""
     strength = source.counters.get(KENGUN_RECRUIT.key, 0)
     bowed = Bow(target.id)
@@ -866,7 +876,7 @@ def _the_head_of_my_enemy_experienced_yours(
 
 
 def _the_head_of_my_enemy_experienced_banish_effects(
-    game: GameState, source: L5RCard, groups: tuple[tuple[L5RCard, ...], ...]
+    game: GameState, node: ActionNode, source: L5RCard, groups: tuple[tuple[L5RCard, ...], ...]
 ) -> list[Effect]:
     """ "Banish another player's target dead or discarded Personality to give your target
     Personality a +1F/+1C token." """
@@ -902,7 +912,7 @@ def _the_head_of_my_enemy_experienced_yu_targets(game: GameState, source: L5RCar
 
 
 def _the_head_of_my_enemy_experienced_yu_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     """ "Give a target Personality, 'Yu: ...'" until the turn ends."""
     return [GrantAbility(source.id, target.id, (), Duration.UNTIL_END_OF_TURN)]
@@ -967,7 +977,9 @@ def _togashi_bairei_targets(game: GameState, source: L5RCard) -> list[str]:
     return [card.id for card in owned_carrying(game, source.owner, keywords.MONK)]
 
 
-def _togashi_bairei_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _togashi_bairei_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     return [Straighten(target.id)]
 
 
@@ -990,7 +1002,9 @@ register_ability(
 CHIYO_MELEE = 2
 
 
-def _togashi_chiyo_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _togashi_chiyo_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """The Melee 2, then a reading of whether it destroyed anything, once the Melee and the
     destruction it causes have resolved."""
     return [
@@ -1110,7 +1124,7 @@ def _wrath_of_the_shattered_star_targets(game: GameState, source: L5RCard) -> li
 
 
 def _wrath_of_the_shattered_star_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     """The bow is what does either ("bow ... to make ... or to give"), so a Monk already bowed does
     nothing (CR, To)."""

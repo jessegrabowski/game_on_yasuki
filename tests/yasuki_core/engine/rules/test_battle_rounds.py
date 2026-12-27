@@ -278,7 +278,7 @@ register_ability(
         targets=lambda game, source: [
             card.id for card in game.table.battlefield.cards if card.id.startswith("mark")
         ],
-        effects=lambda game, source, target: [],
+        effects=lambda game, node, source, target: [],
     ),
 )
 register_ability(
@@ -367,7 +367,7 @@ register_ability(
         label="test",
         cost=lambda game, source: [],
         targets=itself,
-        effects=lambda game, source, target: [],
+        effects=lambda game, node, source, target: [],
         hits_every_target=True,
         battle_designators=frozenset({BattleDesignator.ABSENT}),
         located_at=(CardLocation.HAND,),

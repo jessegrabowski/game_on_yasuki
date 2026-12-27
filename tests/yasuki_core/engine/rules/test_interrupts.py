@@ -50,6 +50,7 @@ from yasuki_core.engine.rules.triggers import (
     begin_action,
     resolve_action_effects,
     resolve_effects,
+    answered_action,
 )
 from yasuki_core.engine.rules.turn import action_sequence, sequence
 from yasuki_core.engine.rules.turn.structure import (
@@ -122,7 +123,7 @@ register_ability(
         label="Battle: Fear",
         cost=lambda game, source: [],
         targets=lambda game, source: attack_targets(game, source, Fear),
-        effects=lambda game, source, target: [Fear(FEAR, target.id, source.owner)],
+        effects=lambda game, node, source, target: [Fear(FEAR, target.id, source.owner)],
     ),
 )
 
@@ -134,7 +135,7 @@ register_ability(
         label="Battle: Fear, then gain Honor",
         cost=lambda game, source: [],
         targets=lambda game, source: attack_targets(game, source, Fear),
-        effects=lambda game, source, target: [
+        effects=lambda game, node, source, target: [
             Fear(FEAR, target.id, source.owner),
             GainHonor(source.owner, 1),
         ],
@@ -149,7 +150,7 @@ register_ability(
         label="Open: lose 1 Honor to gain 2 Honor",
         cost=lambda game, source: [GainHonor(source.owner, -1)],
         targets=itself,
-        effects=lambda game, source, target: [GainHonor(source.owner, 2)],
+        effects=lambda game, node, source, target: [GainHonor(source.owner, 2)],
         hits_every_target=True,
     ),
 )
@@ -162,7 +163,7 @@ register_ability(
         label="Open: gain 2 Honor, then 3 Honor",
         cost=lambda game, source: [],
         targets=itself,
-        effects=lambda game, source, target: [
+        effects=lambda game, node, source, target: [
             GainHonor(source.owner, 2),
             GainHonor(source.owner, 3),
         ],
@@ -178,7 +179,7 @@ register_ability(
         label="Open: gain 1 Honor, then 1 more, or 5 once above zero",
         cost=lambda game, source: [],
         targets=itself,
-        effects=lambda game, source, target: [
+        effects=lambda game, node, source, target: [
             GainHonor(source.owner, 1),
             GainHonor(source.owner, 1 if game.table.seats[source.owner].honor == 0 else 5),
         ],
@@ -193,7 +194,7 @@ register_ability(
         label="Unstoppable Open: gain 2 Honor",
         cost=lambda game, source: [],
         targets=itself,
-        effects=lambda game, source, target: [GainHonor(source.owner, 2)],
+        effects=lambda game, node, source, target: [GainHonor(source.owner, 2)],
         hits_every_target=True,
         unstoppable=True,
     ),
@@ -232,7 +233,7 @@ register_ability(
         label="Battle: gain 1 Honor",
         cost=lambda game, source: [],
         targets=itself,
-        effects=lambda game, source, target: [GainHonor(source.owner, 1)],
+        effects=lambda game, node, source, target: [GainHonor(source.owner, 1)],
         hits_every_target=True,
     ),
 )
@@ -250,7 +251,7 @@ register_ability(
             if seat is not source.owner
             for card in owned_personalities(game, seat)
         ],
-        effects=lambda game, source, target: [
+        effects=lambda game, node, source, target: [
             GainHonor(source.owner, 1 if game.table.seats[source.owner].honor == 0 else 5)
         ],
     ),
@@ -276,7 +277,7 @@ register_ability(
         label="Open: gain 1 Honor, then choose",
         cost=lambda game, source: [],
         targets=itself,
-        effects=lambda game, source, target: [
+        effects=lambda game, node, source, target: [
             GainHonor(source.owner, 1),
             Choose(source.owner, ("either", "or"), 1, 1, "interrupt_probe_choice", None),
         ],
@@ -342,7 +343,7 @@ register_ability(
             for card in owned_personalities(game, seat)
             if not card.bowed
         ],
-        effects=lambda game, source, target: [
+        effects=lambda game, node, source, target: [
             Bow(target.id),
             Destroy(target.id, source.owner),
         ],
@@ -1156,7 +1157,9 @@ def test_a_negation_of_the_actions_effects_leaves_what_it_targeted():
     game.action_record.interrupts_offered = True
 
     resolve_action_effects(
-        game, [TARGETING.built(game)], provenance=action_provenance(game, "P2-src")
+        game,
+        [TARGETING.built(game, answered_action(game))],
+        provenance=action_provenance(game, "P2-src"),
     )
 
     assert action_targets(game) == ("P1-victim",)
@@ -1703,7 +1706,9 @@ def test_a_substituted_ability_resolves_with_the_values_the_step_forecast():
     _honor_card(game.table, "P1-honor0", P1)
     game.action_record.action = ActivateAbility("P2-src")
     game.action_record.seat = P2
-    resolve_action_effects(game, [ResolveAbility("P2-src", (("P1-victim",),)).built(game)])
+    resolve_action_effects(
+        game, [ResolveAbility("P2-src", (("P1-victim",),)).built(game, answered_action(game))]
+    )
     action_sequence.perform(game, PlayInterrupt("P1-sub"))
     action_sequence.submit(game, DecisionResponse(("P1-stand-in",)))
     action_sequence.perform(game, PlayInterrupt("P1-honor0", "honor"))

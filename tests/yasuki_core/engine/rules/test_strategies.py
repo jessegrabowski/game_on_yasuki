@@ -39,7 +39,7 @@ register_ability(
         targets=lambda game, card: [
             held.id for held in game.table.battlefield.cards if held.owner is card.owner
         ],
-        effects=lambda game, source, target: [AdjustCounter(target.id, WEALTH, 1)],
+        effects=lambda game, node, source, target: [AdjustCounter(target.id, WEALTH, 1)],
         located_at=(CardLocation.HAND,),
     ),
 )
@@ -66,7 +66,7 @@ register_ability(
         label="test",
         cost=lambda game, source: [],
         targets=itself,
-        effects=lambda game, source, target: [_PutItIntoPlay(source.id)],
+        effects=lambda game, node, source, target: [_PutItIntoPlay(source.id)],
         hits_every_target=True,
         located_at=(CardLocation.HAND,),
     ),
@@ -229,7 +229,7 @@ def test_an_untargeted_strategy_still_resolves_before_it_is_discarded():
             targets=lambda game, card: [
                 held.id for held in game.table.battlefield.cards if held.owner is card.owner
             ],
-            effects=lambda game, source, target: [AdjustCounter(target.id, WEALTH, 1)],
+            effects=lambda game, node, source, target: [AdjustCounter(target.id, WEALTH, 1)],
             hits_every_target=True,
             located_at=(CardLocation.HAND,),
         ),
@@ -292,7 +292,7 @@ def test_backing_out_of_a_free_strategys_target_leaves_the_card_in_hand():
 _RESOLVED_FROM: list[ZoneRole | None] = []
 
 
-def _note_where_the_source_sits(game, source, target):
+def _note_where_the_source_sits(game, node, source, target):
     """Record the played card's zone as the ability resolves, then do the ability's actual work."""
     _RESOLVED_FROM.append(
         next(
@@ -393,7 +393,7 @@ for _key, _amount in (("small", 1), ("large", 3)):
                 held.id for held in game.table.battlefield.cards if held.owner is card.owner
             ],
             effects=(
-                lambda amount: lambda game, source, target: [
+                lambda amount: lambda game, node, source, target: [
                     AdjustCounter(target.id, WEALTH, amount)
                 ]
             )(_amount),

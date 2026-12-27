@@ -134,6 +134,7 @@ from yasuki_core.engine.rules.triggers import (
     TriggerContext,
     action_did,
     action_recruited,
+    answered_action,
     choice_resolver,
     on,
 )
@@ -193,7 +194,7 @@ def _against_the_darkness_shadowlands(game: GameState) -> list[L5RCard]:
 
 
 def _against_the_darkness_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     """ "Give all Shadowlands Followers and Personalities at this battlefield -1F. If you are the
     Defender, return this Strategy to your hand after this battle's resolution."
@@ -251,7 +252,9 @@ def _aseths_legion_attack_strength(
     return ASETHS_LEGION_FEAR_PENALTY
 
 
-def _aseths_legion_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _aseths_legion_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     return [MeleeAttack(ASETHS_LEGION_MELEE, target.id, source.owner)]
 
 
@@ -295,7 +298,7 @@ def _blessings_of_the_red_panda_spirit_targets(game: GameState, card: L5RCard) -
 
 
 def _blessings_of_the_red_panda_spirit_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     """A gift to the table, then a question. Every seat gains at once, then every seat draws at once
     ("each step of each procedure takes place simultaneously", CR, Timing Conflicts). The question
@@ -377,13 +380,15 @@ def _bound_in_blood_target_count(
     """The bodies the amount bought: half the Gold spent, rounded down, to a most of four. The card
     names one number, so it is both the fewest and the most, and a seat with fewer Personalities on
     offer than the Gold bought binds all of them."""
-    bought = min(MOST_SACRIFICES, (declared_amount(game) or 0) // GOLD_PER_SACRIFICE)
+    bought = min(
+        MOST_SACRIFICES, (declared_amount(answered_action(game)) or 0) // GOLD_PER_SACRIFICE
+    )
     bodies = min(bought, len(offered))
     return bodies, bodies
 
 
 def _bound_in_blood_effects(
-    game: GameState, source: L5RCard, groups: tuple[tuple[L5RCard, ...], ...]
+    game: GameState, node: ActionNode, source: L5RCard, groups: tuple[tuple[L5RCard, ...], ...]
 ) -> list[Effect]:
     """The Horror is measured against the bound before they are banished, since it is made of what
     they were."""
@@ -463,7 +468,7 @@ def _courts_of_otosan_uchi_targets(game: GameState, source: L5RCard) -> list[str
 
 
 def _courts_of_otosan_uchi_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     """Bow the named Courtier, then ask whose Honor moves. A target player is named first, then the
     direction, as the card is written."""
@@ -513,7 +518,9 @@ def _culling_grounds_straightened(ctx: TriggerContext) -> list[Effect]:
     return [Banish(created) for created in ctx.game.creations_of(ctx.card.id)]
 
 
-def _culling_grounds_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _culling_grounds_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Create and Recruit the servant, ignoring Gold Cost. Nothing is paid for it, so there is no
     payment to raise. The Honor is the price."""
     return [
@@ -576,7 +583,7 @@ def _dark_ring_of_air_experienced_targets(game: GameState, source: L5RCard) -> l
 
 
 def _dark_ring_of_air_experienced_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     """Bow the target, who will not straighten until their controller's next Action Phase
     begins."""
@@ -665,7 +672,7 @@ def _dark_ring_of_earth_experienced_targets(game: GameState, source: L5RCard) ->
 
 
 def _dark_ring_of_earth_experienced_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     """Move home every unit in the attacking army, bowing every card in it as it moves (CR,
     Unit)."""
@@ -754,7 +761,7 @@ def _dark_ring_of_fire_experienced_targets(game: GameState, source: L5RCard) -> 
 
 
 def _dark_ring_of_fire_experienced_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     return [Destroy(target.id, source.owner)]
 
@@ -838,7 +845,7 @@ def _resolve_dark_ring_of_the_void_experienced_banish(
 
 
 def _dark_ring_of_the_void_experienced_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     """Name the target player."""
     names = tuple(info.name for info in game.table.seats.values())
@@ -916,7 +923,7 @@ register_no_enlightenment(
 
 
 def _dark_ring_of_water_experienced_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     """Negate the effects of actions from Strategies, which are Action cards, until the end of the
     current phase."""
@@ -1020,7 +1027,9 @@ def _jade_no_dachi_keyword_loss(
     return (keywords.TWO_HANDED,)
 
 
-def _jade_no_dachi_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _jade_no_dachi_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """ "Draw a card, then discard a card unless this Personality is opposing any Shadowlands
     cards." """
     return [DrawCard(source.owner), Evaluate("jade_no_dachi_discard", source.id, source.owner)]
@@ -1085,7 +1094,7 @@ def _kitsu_watanabe_experienced_targets(game: GameState, source: L5RCard) -> lis
 
 
 def _kitsu_watanabe_experienced_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     """The Holding is spent on the summons, so it goes before the Ancestor answers. The additional
     action a Battle-taken summons earns for destroying a Fortification has no effect to name it."""
@@ -1162,7 +1171,7 @@ def _kokujin_sato_experienced_reshuffle(seat: PlayerId, card_id: str) -> list[Ef
 
 
 def _kokujin_sato_experienced_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     """Reshuffle the target, unless it is a Shadowlands Ring, which Sato may instead buy into your
     hand with 2 Chi he never gets back."""
@@ -1267,7 +1276,9 @@ def _legacy_of_fudo_targets(game: GameState, source: L5RCard) -> list[str]:
     return [source.id] if _legacy_of_fudo_players(game) else []
 
 
-def _legacy_of_fudo_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _legacy_of_fudo_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Name the target player, one with at least one card in their hand."""
     names = tuple(game.table.seats[seat].name for seat in _legacy_of_fudo_players(game))
     if not names:
@@ -1328,7 +1339,9 @@ def _man_the_walls_targets(game: GameState, source: L5RCard) -> list[str]:
     return offered
 
 
-def _man_the_walls_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _man_the_walls_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Bow the target, and give the Province the battle is at a bonus equal to its Force.
 
     The Force is read as the bonus is laid down, so bowing the target, or anything that happens to
@@ -1376,7 +1389,7 @@ def _master_your_thoughts_targets(game: GameState, source: L5RCard) -> list[str]
 
 
 def _master_your_thoughts_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     """The bow is what lets the seat look ("bow ... to look"), so a target already bowed bows
     nothing and looks at nothing (CR, To)."""
@@ -1448,7 +1461,9 @@ def _shidare_no_oni_targets(game: GameState, source: L5RCard) -> list[str]:
     return [card.id for card in (*personalities_in_play(game), *followers_in_play(game))]
 
 
-def _shidare_no_oni_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _shidare_no_oni_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """The text gives the penalty no duration, so it runs to the end of the turn (CR, Ongoing).
     Whether the target's Force is now 0 is read once the penalty is given."""
     penalty = GrantModifier(
@@ -1490,7 +1505,9 @@ def _shidare_no_oni_open_cost(game: GameState, source: L5RCard) -> list[Effect]:
     return [PayGold(source.owner, SHIDARE_NO_ONI_GOLD, source.name)]
 
 
-def _shidare_no_oni_open_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _shidare_no_oni_open_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """ "Destroy this Holding and lose 2 Honor to create": the creation depends on the Holding's
     destruction actually happening (CR, Independence of Effects), read off what the action did. A
     card reducing the Honor its controller loses from their own cards does not stop it."""
@@ -1572,7 +1589,9 @@ SHINSEIS_HEART_ELEMENTS = (
 )
 
 
-def _shinseis_heart_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _shinseis_heart_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     return [
         AskOption(
             source.owner,

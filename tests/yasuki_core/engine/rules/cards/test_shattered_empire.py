@@ -127,6 +127,7 @@ from yasuki_core.engine.rules.stats.card_values import (
 )
 from yasuki_core.engine.rules.stats.ongoing_grants import named_duel_stat
 from yasuki_core.engine.rules.triggers import (
+    answered_action,
     fire,
     pay_costs,
     resolve_action_effects,
@@ -850,7 +851,7 @@ DARK_VIRTUE_ABILITY = Ability(
     timings=(ActionTiming.BATTLE,),
     cost=no_cost,
     targets=lambda game, source: ["raider"],
-    effects=lambda game, source, target: [GainHonor(source.owner, 1)],
+    effects=lambda game, node, source, target: [GainHonor(source.owner, 1)],
     located_at=(CardLocation.HAND,),
 )
 
@@ -867,7 +868,7 @@ BOW_ABILITY = Ability(
     timings=(ActionTiming.BATTLE,),
     cost=no_cost,
     targets=lambda game, source: ["guard"],
-    effects=lambda game, source, target: [Bow(target.id)],
+    effects=lambda game, node, source, target: [Bow(target.id)],
 )
 
 
@@ -1004,7 +1005,7 @@ def _honorable_strategy_registered():
             label="Open: gain 1 Honor",
             cost=no_cost,
             targets=itself,
-            effects=lambda game, source, target: [GainHonor(source.owner, 1)],
+            effects=lambda game, node, source, target: [GainHonor(source.owner, 1)],
             hits_every_target=True,
             located_at=(CardLocation.HAND,),
         ),
@@ -1615,7 +1616,7 @@ MOVE_ABILITY = Ability(
     label="Battle: move a target enemy Personality home",
     cost=no_cost,
     targets=_enemy_personalities,
-    effects=lambda game, source, target: [Move(target.id, Location.home(target.owner))],
+    effects=lambda game, node, source, target: [Move(target.id, Location.home(target.owner))],
 )
 
 
@@ -1672,7 +1673,7 @@ DUEL_ABILITY = Ability(
     label="Open or Battle: challenge a target enemy Personality to a duel",
     cost=no_cost,
     targets=_enemy_personalities,
-    effects=lambda game, source, target: [StartDuel(source.id, target.id, source.id)],
+    effects=lambda game, node, source, target: [StartDuel(source.id, target.id, source.id)],
 )
 
 
@@ -2078,7 +2079,7 @@ register_ability(
         label="Favor Open: nothing",
         cost=no_cost,
         targets=itself,
-        effects=lambda game, source, target: [],
+        effects=lambda game, node, source, target: [],
         hits_every_target=True,
         repeatable=True,
     ),
@@ -2358,7 +2359,7 @@ _GAIN_HONOR = Ability(
     label="Open: gain 1 Honor",
     cost=no_cost,
     targets=itself,
-    effects=lambda game, source, target: [GainHonor(source.owner, 1)],
+    effects=lambda game, node, source, target: [GainHonor(source.owner, 1)],
     hits_every_target=True,
     located_at=(CardLocation.HAND,),
 )
@@ -2870,7 +2871,7 @@ def test_seppun_blade_reads_whether_its_personality_is_opposed_as_it_resolves():
     game = session.game
     blade = attached(game, attachment("blade", printed_id="seppun_blade"), "hero")
     game.table.decks[DeckKey(P1, Side.FATE)].cards = [register(game.table, fate_card("top", P1))]
-    effects = ability_for(game, blade).effects(game, blade, blade)
+    effects = ability_for(game, blade).effects(game, answered_action(game), blade, blade)
 
     resolve_effects(game, [Move("guard", Location.home(P2)), *effects])
 
@@ -4274,7 +4275,9 @@ def test_discarding_the_favor_for_the_second_clause_is_not_a_favor_cost():
         ),
     )
 
-    resolve_effects(game, ability.effects(game, source, game.table.cards_by_id["guard"]))
+    resolve_effects(
+        game, ability.effects(game, answered_action(game), source, game.table.cards_by_id["guard"])
+    )
     submit(game, DecisionResponse(choices=(DISCARD_THE_FAVOR,)))
 
     assert game.table.seats[PlayerId.P1].honor == 1
@@ -4940,7 +4943,7 @@ DISHONOR_ABILITY = Ability(
     targets=lambda game, source: [
         card.id for card in personalities_in_play(game) if card.owner is not source.owner
     ],
-    effects=lambda game, source, target: [Dishonor(target.id, source.owner)],
+    effects=lambda game, node, source, target: [Dishonor(target.id, source.owner)],
 )
 
 
@@ -5120,7 +5123,7 @@ def test_okura_destroys_what_every_fear_of_the_action_bows():
         timings=(ActionTiming.BATTLE,),
         cost=no_cost,
         targets=attack_targeting(Fear),
-        effects=lambda game, source, target: [Fear(2, target.id, source.owner)],
+        effects=lambda game, node, source, target: [Fear(2, target.id, source.owner)],
         hits_every_target=True,
     )
     with probe_ability("double_fear_probe", fear_each):
@@ -5753,7 +5756,7 @@ def test_the_personality_chosen_is_the_actions_target():
     _answer_everything(session, amount=8)
 
     assert action_targets(session.game) == ("dear",)
-    assert declared_amount(session.game) == 8
+    assert declared_amount(answered_action(session.game)) == 8
 
 
 ANCIENT_CASTLE = "the_ancient_castle_of_the_lion"
@@ -6808,7 +6811,8 @@ def test_the_license_is_consumed_after_the_action_and_not_among_its_effects():
     licensed = ability_for(game, plain, KHARMIC_DRAW)
 
     assert not any(
-        isinstance(effect, RevokeGrants) for effect in licensed.effects(game, plain, plain)
+        isinstance(effect, RevokeGrants)
+        for effect in licensed.effects(game, answered_action(game), plain, plain)
     )
     assert not RevokeGrants("ground").is_interruptible(game)
 
@@ -7279,7 +7283,9 @@ def test_a_denkaru_sent_home_before_resolution_does_nothing():
     denkaru = game.table.cards_by_id["denkaru"]
     resolve_effects(game, [Move("denkaru", Location.home(P1))])
 
-    effects = ability_for(game, denkaru).effects_for_groups(game, denkaru, ((denkaru,), ()))
+    effects = ability_for(game, denkaru).effects_for_groups(
+        game, answered_action(game), denkaru, ((denkaru,), ())
+    )
 
     assert effects == []
 
@@ -7681,7 +7687,7 @@ ENEMY_ACTION = Ability(
     timings=(ActionTiming.BATTLE,),
     cost=no_cost,
     targets=lambda game, source: ["churo", "ashigaru"],
-    effects=lambda game, source, target: [Bow(target.id), GainHonor(source.owner, 1)],
+    effects=lambda game, node, source, target: [Bow(target.id), GainHonor(source.owner, 1)],
 )
 
 
@@ -8573,7 +8579,7 @@ RANGED_ABILITY = Ability(
     targets=lambda game, source: [
         card.id for card in personalities_in_play(game) if card.owner is not source.owner
     ],
-    effects=lambda game, source, target: [RangedAttack(3, target.id, source.owner)],
+    effects=lambda game, node, source, target: [RangedAttack(3, target.id, source.owner)],
 )
 
 
@@ -9289,7 +9295,13 @@ def test_doji_natsuyo_discards_the_favor_to_gain_an_honor():
     game = _natsuyo_game()
     natsuyo, ability = _natsuyo_ability(game)
 
-    resolve_effects(game, [*ability.cost(game, natsuyo), *ability.effects(game, natsuyo, natsuyo)])
+    resolve_effects(
+        game,
+        [
+            *ability.cost(game, natsuyo),
+            *ability.effects(game, answered_action(game), natsuyo, natsuyo),
+        ],
+    )
 
     assert game.table.seats[P1].honor == 1
     assert natsuyo.bowed
@@ -9631,7 +9643,7 @@ MOVE_HOME = Ability(
     label="Battle: move a target Personality home",
     cost=no_cost,
     targets=lambda game, source: [card.id for card in personalities_in_play(game)],
-    effects=lambda game, source, target: [Move(target.id, Location.home(target.owner))],
+    effects=lambda game, node, source, target: [Move(target.id, Location.home(target.owner))],
 )
 
 

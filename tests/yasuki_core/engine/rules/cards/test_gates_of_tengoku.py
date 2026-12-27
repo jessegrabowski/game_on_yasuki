@@ -503,7 +503,7 @@ DESTROY_ABILITY = Ability(
     label="Battle: destroy a target enemy Personality",
     cost=no_cost,
     targets=_enemy_personalities,
-    effects=lambda game, source, target: [Destroy(target.id, source.owner)],
+    effects=lambda game, node, source, target: [Destroy(target.id, source.owner)],
 )
 
 
@@ -512,7 +512,7 @@ RANGED_ABILITY = Ability(
     label="Battle: Ranged 9 Attack",
     cost=no_cost,
     targets=_enemy_personalities,
-    effects=lambda game, source, target: [RangedAttack(9, target.id, source.owner)],
+    effects=lambda game, node, source, target: [RangedAttack(9, target.id, source.owner)],
 )
 
 
@@ -571,7 +571,7 @@ WEAK_RANGED_ABILITY = Ability(
     label="Battle: Ranged 1 Attack",
     cost=no_cost,
     targets=_enemy_personalities,
-    effects=lambda game, source, target: [RangedAttack(1, target.id, source.owner)],
+    effects=lambda game, node, source, target: [RangedAttack(1, target.id, source.owner)],
 )
 
 
@@ -835,7 +835,7 @@ def test_shrine_of_compassion_gives_compassion_while_the_action_resolves(reactin
         targets=lambda game, source: [
             card.id for card in personalities_in_play(game) if card.owner is not source.owner
         ],
-        effects=lambda game, source, target: [Bow(target.id)],
+        effects=lambda game, node, source, target: [Bow(target.id)],
     )
     with probe_ability(BOW_PROBE, bow_ability):
         state = _shrine_table(p1_provinces=1, p2_provinces=1)
@@ -858,7 +858,7 @@ def test_shrine_of_compassions_interrupt_lapses_with_an_action_that_destroys_the
         label="Open: destroy a target enemy Holding",
         cost=no_cost,
         targets=lambda game, source: ["shrine"],
-        effects=lambda game, source, target: [Destroy(target.id, source.owner)],
+        effects=lambda game, node, source, target: [Destroy(target.id, source.owner)],
     )
     with probe_ability(BOW_PROBE, destroy_ability):
         state = _shrine_table(p1_provinces=1, p2_provinces=1)
@@ -887,7 +887,7 @@ def test_shrine_of_compassions_interrupt_lasts_until_the_cards_the_action_brings
         label="Open: put a card into play",
         cost=no_cost,
         targets=lambda game, source: [source.id],
-        effects=lambda game, source, target: [PutIntoPlay("arrival")],
+        effects=lambda game, node, source, target: [PutIntoPlay("arrival")],
     )
     with probe_ability(BOW_PROBE, arrive_ability):
         state = _shrine_table(p1_provinces=1, p2_provinces=1)

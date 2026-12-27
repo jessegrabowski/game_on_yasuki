@@ -34,7 +34,7 @@ from yasuki_core.engine.rules.legality import (
 )
 from yasuki_core.engine.rules.state import GameState, seat_once_key, seat_used_this_game
 from yasuki_core.engine.rules.vocabulary.actions import Action, ActionTiming, ActivateAbility
-from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
+from yasuki_core.engine.rules.vocabulary.work import ActionNode, ResolvingNode
 from yasuki_core.engine.table import DeckKey, ZoneKey, ZoneRole
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import LEGACY_PROXY_ID, Side
@@ -101,7 +101,9 @@ def _legacy_targets(game: GameState, source: L5RCard) -> list[str]:
     return itself(game, source)
 
 
-def _legacy_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _legacy_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """The search, evaluated as it resolves, so it looks through the deck only after the Interrupt
     step closes."""
     return [Evaluate(resolver=SEARCH_RESOLVER, source_id=source.id, seat=source.owner)]
@@ -261,7 +263,9 @@ def _unspent_this_game(game: GameState, source: L5RCard) -> list[str]:
     return itself(game, source)
 
 
-def _deck_search_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _deck_search_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """The search, evaluated as it resolves, naming the Province the cost emptied. The cost has
     been paid by the time this is built and nothing has answered it yet, so that Province is the
     seat's short one."""

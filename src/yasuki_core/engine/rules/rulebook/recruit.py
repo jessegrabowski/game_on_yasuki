@@ -34,7 +34,7 @@ from yasuki_core.engine.rules.rulebook.joining import may_join
 from yasuki_core.engine.rules.rulebook.recruit_restrictions import may_recruit
 from yasuki_core.engine.rules.vocabulary.actions import Action, ActionTiming, ActivateAbility
 from yasuki_core.engine.rules.state import GameState
-from yasuki_core.engine.rules.vocabulary.work import Provenance, ResolvingNode
+from yasuki_core.engine.rules.vocabulary.work import ActionNode, Provenance, ResolvingNode
 from yasuki_core.engine.rules.stats.card_values import effective_personal_honor
 from yasuki_core.engine.table import controller_of
 from yasuki_core.engine.rules.vocabulary import keywords
@@ -277,7 +277,9 @@ def recruit_gold(
     return [PayGold(source.owner, amount, source.name, target_id=source.id)]
 
 
-def recruit_from_its_province(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def recruit_from_its_province(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Recruit ``source`` from the Province it stands in."""
     return recruit_effects(game, _arrival(game, source))
 
@@ -292,7 +294,9 @@ def _proclaimable(game: GameState, source: L5RCard) -> list[str]:
     return recruitable(game, source) if can_proclaim(game, source) else []
 
 
-def _recruit_and_proclaim(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _recruit_and_proclaim(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     return recruit_effects(game, _arrival(game, source, proclaim=True))
 
 
@@ -336,7 +340,7 @@ def _register_recruit(
     label: str,
     targets: Callable[[GameState, L5RCard], list[str]],
     cost: Callable[[GameState, L5RCard], list[Effect]],
-    effects: Callable[[GameState, L5RCard, L5RCard], list[Effect]],
+    effects: Callable[[GameState, ActionNode, L5RCard, L5RCard], list[Effect]],
 ) -> None:
     register_location_ability(
         Ability(

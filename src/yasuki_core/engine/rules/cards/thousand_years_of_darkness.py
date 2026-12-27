@@ -10,7 +10,7 @@ from yasuki_core.engine.rules.board.queries import (
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming
 from yasuki_core.engine.rules.effects import Choose, Destroy, Effect, Fear, GainHonor
 from yasuki_core.engine.rules.vocabulary.game_events import Destroyed, EnteredPlay
-from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
+from yasuki_core.engine.rules.vocabulary.work import ActionNode, ResolvingNode
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.triggers import TriggerContext, choice_resolver, on
 from yasuki_core.game_pieces.cards import L5RCard
@@ -60,7 +60,9 @@ def _resolve_ashura(
     return [Destroy(chosen[0], Trait(source_id))]
 
 
-def _ashura_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _ashura_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     return [Fear(ASHURA_FEAR, target.id, source.owner)]
 
 
