@@ -27,7 +27,7 @@ from yasuki_core.engine.rules.gold.producers import reachable_gold
 from yasuki_core.engine.rules.rulebook.terrain import TERRAIN_KEYWORD_ENTRY
 from yasuki_core.engine.rules.stats.calculation import effective_stat
 from yasuki_core.engine.rules.stats.card_values import effective_province_strength
-from yasuki_core.engine.rules.triggers import pay_costs, resolve_effects
+from yasuki_core.engine.rules.triggers import answered_action, pay_costs, resolve_effects
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.vocabulary.actions import (
     ActionTiming,
@@ -325,7 +325,7 @@ RANGED_ABILITY = Ability(
     timings=(ActionTiming.OPEN,),
     label="Open: Ranged 3 Attack a target enemy Personality",
     cost=no_cost,
-    targets=lambda game, source: [
+    targets=lambda game, node, source: [
         card.id for card in personalities_in_play(game) if card.owner is not source.owner
     ],
     effects=lambda game, node, source, target: [RangedAttack(3, target.id, source.owner)],
@@ -455,7 +455,7 @@ def test_the_daimyos_gift_turns_a_card_in_the_target_province_face_up_while_bowe
     session.submit(P2, DecisionResponse((province.token,)))
 
     assert session.game.table.cards_by_id["hidden"].face_up
-    assert action_targets(session.game) == (province.token,)
+    assert action_targets(answered_action(session.game)) == (province.token,)
 
 
 def test_the_daimyos_gift_may_target_a_province_with_no_card_to_turn():

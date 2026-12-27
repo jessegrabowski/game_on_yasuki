@@ -121,7 +121,9 @@ GRAND_HALLS_LABEL = (
 )
 
 
-def _the_grand_halls_of_the_lion_targets(game: GameState, source: L5RCard) -> list[str]:
+def _the_grand_halls_of_the_lion_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     return [
         card_id
         for card_id in opposed_units_in_battle(game, source.owner)
@@ -176,7 +178,9 @@ UNASSAILABLE_FORTRESS_LABEL = (
 )
 
 
-def _the_unassailable_fortress_of_the_crab_targets(game: GameState, source: L5RCard) -> list[str]:
+def _the_unassailable_fortress_of_the_crab_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     return list(opposed_units_in_battle(game, source.owner))
 
 

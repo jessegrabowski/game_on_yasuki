@@ -494,7 +494,7 @@ RANGED_PROBE = "probe_battle_ranged_attack"
 AITSO = "ninube_aitso_doji_yeiko_experienced"
 
 
-def _enemy_personalities(game, source):
+def _enemy_personalities(game, node, source):
     return [card.id for card in personalities_in_play(game) if card.owner is not source.owner]
 
 
@@ -832,7 +832,7 @@ def test_shrine_of_compassion_gives_compassion_while_the_action_resolves(reactin
         timings=(ActionTiming.OPEN,),
         label="Open: bow a target enemy Personality",
         cost=no_cost,
-        targets=lambda game, source: [
+        targets=lambda game, node, source: [
             card.id for card in personalities_in_play(game) if card.owner is not source.owner
         ],
         effects=lambda game, node, source, target: [Bow(target.id)],
@@ -857,7 +857,7 @@ def test_shrine_of_compassions_interrupt_lapses_with_an_action_that_destroys_the
         timings=(ActionTiming.OPEN,),
         label="Open: destroy a target enemy Holding",
         cost=no_cost,
-        targets=lambda game, source: ["shrine"],
+        targets=lambda game, node, source: ["shrine"],
         effects=lambda game, node, source, target: [Destroy(target.id, source.owner)],
     )
     with probe_ability(BOW_PROBE, destroy_ability):
@@ -886,7 +886,7 @@ def test_shrine_of_compassions_interrupt_lasts_until_the_cards_the_action_brings
         timings=(ActionTiming.OPEN,),
         label="Open: put a card into play",
         cost=no_cost,
-        targets=lambda game, source: [source.id],
+        targets=lambda game, node, source: [source.id],
         effects=lambda game, node, source, target: [PutIntoPlay("arrival")],
     )
     with probe_ability(BOW_PROBE, arrive_ability):

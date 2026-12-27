@@ -733,7 +733,7 @@ register_ability(
         timings=(ActionTiming.RESPONSE,),
         label="Response: nothing, once any wealth is banked",
         cost=no_cost,
-        targets=lambda game, source: [source.id]
+        targets=lambda game, node, source: [source.id]
         if any(card.counters.get("wealth") for card in game.table.cards_by_id.values())
         else [],
         effects=lambda game, node, source, target: [],

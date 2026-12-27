@@ -37,7 +37,7 @@ from yasuki_core.engine.session import EngineSession
 from yasuki_core.engine.table import TableState, ZoneKey, ZoneRole, location_of
 
 from yasuki_core.engine.rules.vocabulary.game_events import Assigned, CardDiscarded
-from yasuki_core.engine.rules.triggers import CHOICE_RESOLVERS, choice_resolver
+from yasuki_core.engine.rules.triggers import CHOICE_RESOLVERS, answered_action, choice_resolver
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import Side
 from yasuki_core.game_pieces.prints import ActionPrint
@@ -275,7 +275,7 @@ register_ability(
         timings=(ActionTiming.ENGAGE,),
         label="test",
         cost=lambda game, source: [],
-        targets=lambda game, source: [
+        targets=lambda game, node, source: [
             card.id for card in game.table.battlefield.cards if card.id.startswith("mark")
         ],
         effects=lambda game, node, source, target: [],
@@ -442,14 +442,14 @@ def test_an_absent_card_does_not_carry_the_seats_other_cards_into_the_battle():
 
 
 def test_a_target_left_at_home_is_filtered_out_centrally():
-    """CR, Rules of Location: a card in a unit may only be targeted at the current battlefield. The
-    probe offers both marks and the engine narrows them, so no card handler has to remember to."""
+    # CR, Rules of Location: a card in a unit may only be targeted at the current battlefield.
     session = _probe_in_a_battle("battle_probe", at_home=False)
     probe = session.game.table.cards_by_id["probe"]
     ability = _ABILITIES["battle_probe"][0]
 
-    assert set(ability.targets(session.game, probe)) == {"mark-front", "mark-home"}
-    assert legality.legal_targets(session.game, probe, ability) == ["mark-front"]
+    node = answered_action(session.game)
+    assert set(ability.targets(session.game, node, probe)) == {"mark-front", "mark-home"}
+    assert legality.legal_targets(session.game, node, probe, ability) == ["mark-front"]
 
 
 register_ability(

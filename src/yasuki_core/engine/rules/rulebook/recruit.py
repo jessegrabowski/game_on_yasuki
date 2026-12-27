@@ -198,20 +198,25 @@ def is_recruit(action: Action) -> TypeGuard[ActivateAbility]:
     )
 
 
-def recruitable(game: GameState, source: L5RCard) -> list[str]:
-    """Itself, when its controller may Recruit it (CR, Recruit): a Holding or a Personality that
-    the limits on copies and its own "May only be Recruited by" text let into play, and a
-    Personality whose Honor Requirement its controller's Family Honor meets. A dash never withholds,
-    and neither does a requirement the seat may ignore, whether for its lost Honor or for a card it
-    controls that waives every requirement."""
-    seat = source.owner
-    if not isinstance(source.printed, HoldingPrint | PersonalityPrint):
-        return []
-    if not may_join(game, seat, source) or not may_recruit(game, seat, source):
-        return []
-    if not meets_honor_requirement(game, source):
-        return []
-    return [source.id]
+def recruitable(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
+    """The targets of an ability that Recruits its own card: itself, when
+    :func:`may_be_recruited`."""
+    return [source.id] if may_be_recruited(game, source) else []
+
+
+def may_be_recruited(game: GameState, card: L5RCard) -> bool:
+    """Whether ``card``'s owner may Recruit it (CR, Recruit): a Holding or a Personality that the
+    limits on copies and its own "May only be Recruited by" text let into play, and a Personality
+    whose Honor Requirement its owner's Family Honor meets. A dash never withholds, and neither
+    does a requirement the seat may ignore, whether for its lost Honor or for a card it controls
+    that waives every requirement."""
+    seat = card.owner
+    return (
+        isinstance(card.printed, HoldingPrint | PersonalityPrint)
+        and may_join(game, seat, card)
+        and may_recruit(game, seat, card)
+        and meets_honor_requirement(game, card)
+    )
 
 
 # Cards whose controller may ignore every Personality's Honor Requirement, keyed on printed id.
@@ -290,8 +295,8 @@ def _arrival(game: GameState, card: L5RCard, *, proclaim: bool = False) -> Recru
     )
 
 
-def _proclaimable(game: GameState, source: L5RCard) -> list[str]:
-    return recruitable(game, source) if can_proclaim(game, source) else []
+def _proclaimable(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
+    return recruitable(game, node, source) if can_proclaim(game, source) else []
 
 
 def _recruit_and_proclaim(
@@ -300,8 +305,8 @@ def _recruit_and_proclaim(
     return recruit_effects(game, _arrival(game, source, proclaim=True))
 
 
-def _investable(game: GameState, source: L5RCard) -> list[str]:
-    return recruitable(game, source) if invest_amounts(game, source) is not None else []
+def _investable(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
+    return recruitable(game, node, source) if invest_amounts(game, source) is not None else []
 
 
 def _recruit_with_invest_gold(game: GameState, source: L5RCard) -> list[Effect]:
@@ -338,7 +343,7 @@ def _resolve_invest(
 def _register_recruit(
     key: str,
     label: str,
-    targets: Callable[[GameState, L5RCard], list[str]],
+    targets: Callable[[GameState, ActionNode, L5RCard], list[str]],
     cost: Callable[[GameState, L5RCard], list[Effect]],
     effects: Callable[[GameState, ActionNode, L5RCard, L5RCard], list[Effect]],
 ) -> None:

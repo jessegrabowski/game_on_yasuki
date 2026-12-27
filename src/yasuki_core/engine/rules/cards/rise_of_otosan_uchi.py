@@ -132,9 +132,7 @@ from yasuki_core.engine.rules.vocabulary.game_events import (
 )
 from yasuki_core.engine.rules.triggers import (
     TriggerContext,
-    action_did,
     action_recruited,
-    answered_action,
     choice_resolver,
     on,
 )
@@ -290,7 +288,9 @@ def _resolve_red_panda_spirit_keep(
     return [MoveToDeck(source_id, deck, from_top=0), ShuffleDeck(deck)]
 
 
-def _blessings_of_the_red_panda_spirit_targets(game: GameState, card: L5RCard) -> list[str]:
+def _blessings_of_the_red_panda_spirit_targets(
+    game: GameState, node: ActionNode, card: L5RCard
+) -> list[str]:
     """The Event itself. The ability names no card at all, but an ability whose candidates are empty
     is never offered, so it stands as its own target, paired with ``hits_every_target`` so the seat
     is not asked to pick the only thing there is."""
@@ -369,20 +369,24 @@ def _bound_in_blood_cost(game: GameState, source: L5RCard) -> list[Effect]:
     ]
 
 
-def _bound_in_blood_targets(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
+def _bound_in_blood_targets(
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
+) -> list[str]:
     """The controller's Personalities, any of whom the bodies bought can be."""
     return [card.id for card in owned_personalities(game, source.owner)]
 
 
 def _bound_in_blood_target_count(
-    game: GameState, source: L5RCard, picked: PickedTargets, offered: tuple[str, ...]
+    game: GameState,
+    node: ActionNode,
+    source: L5RCard,
+    picked: PickedTargets,
+    offered: tuple[str, ...],
 ) -> tuple[int, int]:
     """The bodies the amount bought: half the Gold spent, rounded down, to a most of four. The card
     names one number, so it is both the fewest and the most, and a seat with fewer Personalities on
     offer than the Gold bought binds all of them."""
-    bought = min(
-        MOST_SACRIFICES, (declared_amount(answered_action(game)) or 0) // GOLD_PER_SACRIFICE
-    )
+    bought = min(MOST_SACRIFICES, (declared_amount(node) or 0) // GOLD_PER_SACRIFICE)
     bodies = min(bought, len(offered))
     return bodies, bodies
 
@@ -455,14 +459,14 @@ def _courts_of_otosan_uchi_courtiers(game: GameState, seat: PlayerId) -> tuple[s
     )
 
 
-def _courts_of_otosan_uchi_targets(game: GameState, source: L5RCard) -> list[str]:
+def _courts_of_otosan_uchi_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """The controller's unbowed Courtiers, once the action just resolved was the one that Recruited
     this Holding. Bowing one is what the Honor swing costs, so a bowed Courtier is no Courtier.
 
     The Courtier this Holding's own Invest buys is among them: a Response is taken after the action
     has finished resolving, and the Invest resolves inside it.
     """
-    if not action_recruited(game, source.id):
+    if not action_recruited(node.answers, source.id):
         return []
     return list(_courts_of_otosan_uchi_courtiers(game, source.owner))
 
@@ -577,7 +581,9 @@ register_no_enlightenment(
 )
 
 
-def _dark_ring_of_air_experienced_targets(game: GameState, source: L5RCard) -> list[str]:
+def _dark_ring_of_air_experienced_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """Every Personality in play. The card does not ask for an unbowed one."""
     return [card.id for card in personalities_in_play(game)]
 
@@ -663,7 +669,9 @@ def _dark_ring_of_earth_experienced_cost(game: GameState, source: L5RCard) -> li
     return [*bow_cost(game, source), lowered]
 
 
-def _dark_ring_of_earth_experienced_targets(game: GameState, source: L5RCard) -> list[str]:
+def _dark_ring_of_earth_experienced_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """The Ring itself, while you defend against an army of 9 or less total Chi."""
     army = _dark_ring_of_earth_experienced_army(game, source)
     if not army or sum(effective_chi(game, card) for card in army) > DARK_EARTH_CHI:
@@ -743,12 +751,17 @@ register_no_enlightenment(
 )
 
 
-def _dark_ring_of_fire_experienced_targets(game: GameState, source: L5RCard) -> list[str]:
+def _dark_ring_of_fire_experienced_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """Each card without attachments in the unit of a Personality the action bowed who stands at
     a battlefield. The action's bows include those paid as its cost, as "the action bowed" reads."""
+    answered = node.answers
+    if answered is None:
+        return []
     by_id = game.table.cards_by_id
     targets: list[str] = []
-    for event in action_did(game, Bowed):
+    for event in answered.did(Bowed):
         bowed = by_id.get(event.card_id)
         if bowed is None or not isinstance(bowed.printed, PersonalityPrint):
             continue
@@ -1089,7 +1102,9 @@ register_event_entry(
 LION_ANCESTOR = "lion_ancestor"
 
 
-def _kitsu_watanabe_experienced_targets(game: GameState, source: L5RCard) -> list[str]:
+def _kitsu_watanabe_experienced_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     return [holding.id for holding in owned_holdings(game, source.owner)]
 
 
@@ -1157,7 +1172,9 @@ def _kokujin_sato_experienced_stat_grant(
     )
 
 
-def _kokujin_sato_experienced_targets(game: GameState, source: L5RCard) -> list[str]:
+def _kokujin_sato_experienced_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """Every Fate card in your discard pile. Being a Shadowlands Ring opens a second branch rather
     than deciding which cards the action reaches."""
     discard = game.table.zones[ZoneKey(source.owner, ZoneRole.FATE_DISCARD)]
@@ -1272,7 +1289,7 @@ def _legacy_of_fudo_players(game: GameState) -> tuple[PlayerId, ...]:
     return tuple(seat for seat in game.table.seats if cards_in_hand(game, seat))
 
 
-def _legacy_of_fudo_targets(game: GameState, source: L5RCard) -> list[str]:
+def _legacy_of_fudo_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     return [source.id] if _legacy_of_fudo_players(game) else []
 
 
@@ -1323,7 +1340,7 @@ register_ring(
 # --- Man the Walls! ---
 
 
-def _man_the_walls_targets(game: GameState, source: L5RCard) -> list[str]:
+def _man_the_walls_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """The seat's own unbowed Followers and Personalities, wherever they stand.
 
     The card says "at any location," so targets are not limited to the current battle's
@@ -1379,7 +1396,7 @@ register_ability(
 # --- Master Your Thoughts ---
 
 
-def _master_your_thoughts_targets(game: GameState, source: L5RCard) -> list[str]:
+def _master_your_thoughts_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Your Monk and Shugenja Personalities, bowed or not: the text asks for no more."""
     return [
         card.id
@@ -1456,7 +1473,7 @@ SHIDARE_NO_ONI_HONOR_LOSS = 2
 SHIDARE_NO_ONI_ONI = "shidare_no_oni_uprooted"
 
 
-def _shidare_no_oni_targets(game: GameState, source: L5RCard) -> list[str]:
+def _shidare_no_oni_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """ "A target Follower or Personality", on either side."""
     return [card.id for card in (*personalities_in_play(game), *followers_in_play(game))]
 

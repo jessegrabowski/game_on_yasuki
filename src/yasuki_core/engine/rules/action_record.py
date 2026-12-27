@@ -12,6 +12,7 @@ from yasuki_core.engine.rules.vocabulary.actions import (
     PlayInterrupt,
     PlayStrategy,
 )
+from yasuki_core.engine.rules.vocabulary.work import ActionNode
 from yasuki_core.game_pieces.prints import RulebookPrint
 
 
@@ -74,15 +75,12 @@ def action_is_unstoppable(game: GameState) -> bool:
     return ability is not None and ability.unstoppable
 
 
-def action_keywords(game: GameState) -> frozenset[str]:
-    """The ability keywords of the action now resolving, such as Political, or none outside one.
+def action_keywords(game: GameState, action: ActionNode | None) -> frozenset[str]:
+    """The ability keywords of ``action``, such as Political, or none for no action and for one
+    taken from no ability.
 
     A card's ability carries the keywords its registration declares, and so does a rulebook ability,
     so Lobby is Political.
     """
-    match game.action_record.action:
-        case ActivateAbility() | PlayStrategy():
-            ability = resolving_ability(game)
-            return frozenset() if ability is None else ability.keywords
-        case _:
-            return frozenset()
+    ability = None if action is None else ability_of(game, action.action)
+    return frozenset() if ability is None else ability.keywords

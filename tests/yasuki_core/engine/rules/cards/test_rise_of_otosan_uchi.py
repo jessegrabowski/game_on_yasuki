@@ -565,7 +565,7 @@ def test_every_personality_bound_is_a_target_of_the_action():
     pay(session, P1)
     session.submit(P1, DecisionResponse(("acolyte", "novice")))
 
-    assert action_targets(session.game) == ("acolyte", "novice")
+    assert action_targets(answered_action(session.game)) == ("acolyte", "novice")
 
 
 def test_a_negation_of_the_spells_actions_binds_no_one():
@@ -1456,7 +1456,7 @@ BOW_PROBE = "probe_battle_bow_an_enemy"
 FEAR_PROBE = "probe_battle_fear_an_enemy"
 
 
-def _enemy_personalities(game, source):
+def _enemy_personalities(game, node, source):
     return [card.id for card in personalities_in_play(game) if card.owner is not source.owner]
 
 
@@ -1538,7 +1538,7 @@ MOVE_ABILITY = Ability(
     timings=(ActionTiming.BATTLE,),
     label="Battle: move a target enemy Follower's unit home",
     cost=no_cost,
-    targets=lambda game, source: [
+    targets=lambda game, node, source: [
         follower.id
         for card in personalities_in_play(game)
         if card.owner is not source.owner

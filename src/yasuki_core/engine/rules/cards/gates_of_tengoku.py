@@ -84,7 +84,7 @@ from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.units.composition import followers_of, is_follower, unit_force
 from yasuki_core.engine.rules.units.membership import attached_to, attachments_of
 from yasuki_core.engine.rules.turn.structure import END_OF_TURN, Boundary
-from yasuki_core.engine.rules.triggers import TriggerContext, answered_action, choice_resolver, on
+from yasuki_core.engine.rules.triggers import TriggerContext, choice_resolver, on
 from yasuki_core.engine.rules.board.queries import rightmost_province, sincerity_seed_targets
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.board.clans import card_alignments
@@ -379,7 +379,9 @@ def _resolve_matsu_chizuki_experienced(
     return [Destroy(chosen[0], Trait(source_id))]
 
 
-def _matsu_chizuki_experienced_targets(game: GameState, source: L5RCard) -> list[str]:
+def _matsu_chizuki_experienced_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """What a Melee Attack targets, while you are the Attacker."""
     attack = game.attack
     if attack is None or attack.attacker is not source.owner:
@@ -593,7 +595,9 @@ def _shrine_of_compassion_experienced_gold(
     return card.gold_production + bonus
 
 
-def _shrine_of_compassion_experienced_targets(game: GameState, source: L5RCard) -> list[str]:
+def _shrine_of_compassion_experienced_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """The non-Event cards you control."""
     return [
         card.id
@@ -686,7 +690,7 @@ def _shrine_of_sincerity_gold(
     return card.gold_production + bonus
 
 
-def _shrine_of_sincerity_targets(game: GameState, card: L5RCard) -> list[str]:
+def _shrine_of_sincerity_targets(game: GameState, node: ActionNode, card: L5RCard) -> list[str]:
     return sincerity_seed_targets(game, card.owner)
 
 
@@ -810,10 +814,12 @@ def _the_bad_death_of_hida_daizu_cost(game: GameState, source: L5RCard) -> list[
     ]
 
 
-def _the_bad_death_of_hida_daizu_targets(game: GameState, source: L5RCard) -> list[str]:
+def _the_bad_death_of_hida_daizu_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """The Personalities whose unit costs no more than the amount paid. An amount below every unit
     reaches none, and the card does nothing more (CR, Action Sequence step E)."""
-    paid = declared_amount(answered_action(game))
+    paid = declared_amount(node)
     if paid is None:
         return []
     return [card.id for card in personalities_in_play(game) if unit_gold_cost(game, card) <= paid]
@@ -901,7 +907,7 @@ def _resolve_togashi_noritada_cost(
 
 
 def _togashi_noritada_defender_of_the_high_house_experienced_targets(
-    game: GameState, source: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard
 ) -> list[str]:
     """Enemy Personalities with lower Chi than Noritada."""
     chi = effective_chi(game, source)
@@ -1024,7 +1030,7 @@ def _yoritomo_robusuta_master_of_gaijin_pepper_cost(
 
 
 def _yoritomo_robusuta_master_of_gaijin_pepper_targets(
-    game: GameState, source: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard
 ) -> list[str]:
     return [card.id for card in personalities_in_play(game) if card.owner is not source.owner]
 

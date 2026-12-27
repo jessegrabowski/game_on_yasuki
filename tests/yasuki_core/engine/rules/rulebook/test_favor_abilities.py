@@ -23,7 +23,7 @@ from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.turn import action_sequence
 from yasuki_core.engine.rules.turn.action_sequence import submit
 from yasuki_core.engine.rules.rulebook.favor_payment import is_favor_action
-from yasuki_core.engine.rules.triggers import resolve_action_effects
+from yasuki_core.engine.rules.triggers import answered_action, resolve_action_effects
 from yasuki_core.engine.rules.turn.sequence import run_stack
 from yasuki_core.engine.rules.turn.structure import RoundKind
 from yasuki_core.engine.rules.vocabulary import keywords
@@ -375,7 +375,7 @@ def test_the_imperial_draw_is_not_limited_to_the_active_seat(game):
     draw = ability_for(game, rivals, "draw")
 
     assert draw is not None
-    assert draw.targets(game, rivals) == [rivals.id]
+    assert draw.targets(game, answered_action(game), rivals) == [rivals.id]
 
 
 @pytest.mark.parametrize(

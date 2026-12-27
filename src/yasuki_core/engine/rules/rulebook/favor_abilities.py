@@ -132,7 +132,7 @@ def _favor_ability(
     label: str,
     effects: Callable[[GameState, ActionNode, L5RCard, L5RCard], list[Effect]],
     extra_cost: SeatCost | None = None,
-    targets: Callable[[GameState, L5RCard], list[str]] = itself,
+    targets: Callable[[GameState, ActionNode, L5RCard], list[str]] = itself,
     battle_designators: frozenset[BattleDesignator] = frozenset(),
     read_under: RulesetNames = None,
 ) -> Ability:

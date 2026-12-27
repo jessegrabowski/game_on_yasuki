@@ -109,6 +109,7 @@ from yasuki_core.engine.rules.triggers import (
     resolve_effects,
     resume_paused_cascade,
     resolve_choice,
+    answered_action,
 )
 from yasuki_core.engine.rules.interrupts import Replacement, forecast
 from yasuki_core.engine.table import DeckKey, Location, ZoneKey, ZoneRole
@@ -2125,7 +2126,7 @@ def test_the_action_destroyed_a_personality_only_for_the_seat_whose_personality_
 
     resolve_action_effects(game, [Destroy(victim, PlayerId.P2)])
 
-    assert action_destroyed_personality(game, PlayerId.P1) is answered
+    assert action_destroyed_personality(game, answered_action(game), PlayerId.P1) is answered
 
 
 def test_an_effect_delayed_to_a_cards_destruction_waits_for_that_card_and_resolves_once():
@@ -2705,6 +2706,19 @@ def test_a_choice_resolver_evaluated_under_an_interrupt_is_handed_the_interrupts
     (node,) = handed
     assert (node.action, node.seat) == (answer.action, PlayerId.P1)
     assert node.performed(Bow) == (Bow("answer-bows"),)
+    assert node.answers.performed(Bow) == (Bow("held-bows"),)
+
+
+def test_an_action_taken_outside_a_step_answers_nothing():
+    game = two_seat_game()
+    handed = []
+    game.action_record = begin_action(game, ActivateAbility("taken"), PlayerId.P2)
+
+    with probe_resolver("node_probe", _handed_to(handed)):
+        resolve_effects(game, [Evaluate("node_probe", "taken", PlayerId.P2)])
+
+    (node,) = handed
+    assert node.answers is None
 
 
 def test_a_choice_resolver_in_a_battle_resolution_is_handed_the_battles_node():

@@ -122,7 +122,7 @@ register_ability(
         timings=(ActionTiming.BATTLE,),
         label="Battle: Fear",
         cost=lambda game, source: [],
-        targets=lambda game, source: attack_targets(game, source, Fear),
+        targets=lambda game, node, source: attack_targets(game, source, Fear),
         effects=lambda game, node, source, target: [Fear(FEAR, target.id, source.owner)],
     ),
 )
@@ -134,7 +134,7 @@ register_ability(
         timings=(ActionTiming.BATTLE,),
         label="Battle: Fear, then gain Honor",
         cost=lambda game, source: [],
-        targets=lambda game, source: attack_targets(game, source, Fear),
+        targets=lambda game, node, source: attack_targets(game, source, Fear),
         effects=lambda game, node, source, target: [
             Fear(FEAR, target.id, source.owner),
             GainHonor(source.owner, 1),
@@ -245,7 +245,7 @@ register_ability(
         timings=(ActionTiming.OPEN,),
         label="Open: gain 1 Honor, or 5 once above zero",
         cost=lambda game, source: [],
-        targets=lambda game, source: [
+        targets=lambda game, node, source: [
             card.id
             for seat in game.table.seats
             if seat is not source.owner
@@ -336,7 +336,7 @@ register_ability(
         timings=(ActionTiming.OPEN,),
         label="Open: bow a target enemy unbowed Personality, then destroy it",
         cost=lambda game, source: [],
-        targets=lambda game, source: [
+        targets=lambda game, node, source: [
             card.id
             for seat in game.table.seats
             if seat is not source.owner
@@ -1162,7 +1162,7 @@ def test_a_negation_of_the_actions_effects_leaves_what_it_targeted():
         provenance=action_provenance(game, "P2-src"),
     )
 
-    assert action_targets(game) == ("P1-victim",)
+    assert action_targets(answered_action(game)) == ("P1-victim",)
     assert not game.table.cards_by_id["P1-victim"].bowed
     assert "P1-victim" in _on_the_table(game)
 
@@ -1180,7 +1180,7 @@ def test_the_actions_targeting_is_held_at_the_step_ahead_of_what_it_does():
         "destroy P1-victim",
     ]
     assert not game.table.cards_by_id["P1-victim"].bowed
-    assert action_targets(game) == ()
+    assert action_targets(answered_action(game)) == ()
 
 
 def test_a_targeting_of_two_cards_offers_no_substitute_and_resolves_against_both():
@@ -1193,7 +1193,7 @@ def test_a_targeting_of_two_cards_offers_no_substitute_and_resolves_against_both
 
     assert game.pending is None
     assert _on_the_table(game) & {"P1-victim", "P1-stand-in"} == set()
-    assert action_targets(game) == ("P1-victim", "P1-stand-in")
+    assert action_targets(answered_action(game)) == ("P1-victim", "P1-stand-in")
 
 
 def test_an_ability_targeting_two_cards_holds_one_targeting_naming_both_at_the_step():
@@ -1205,7 +1205,7 @@ def test_an_ability_targeting_two_cards_holds_one_targeting_naming_both_at_the_s
 
     assert interrupts.foreseen_now(game)[0].describe() == "P2-src targets P1-victim, P1-stand-in"
     assert interrupts.held_action_targets(game) == ("P1-victim", "P1-stand-in")
-    assert action_targets(game) == ()
+    assert action_targets(answered_action(game)) == ()
 
 
 def test_a_targeting_waiting_at_the_step_counts_among_the_held_actions_targets():
@@ -1213,12 +1213,12 @@ def test_a_targeting_waiting_at_the_step_counts_among_the_held_actions_targets()
 
     resolve_action_effects(game, [TARGETING])
 
-    assert action_targets(game) == ()
+    assert action_targets(answered_action(game)) == ()
     assert interrupts.held_action_targets(game) == ("P1-victim",)
 
 
 def test_an_ability_that_takes_no_target_targets_nothing_at_the_step_or_once_resolved():
-    """CR X.2: the word "target" must appear for the procedure to be considered targeting."""
+    # CR X.2: the word "target" must appear for the procedure to be considered targeting.
     game = _substitution_game()
     targeted = ability_for(game, game.table.cards_by_id["P2-src"])
     put_in_play(game, holding("P2-all", owner=P2, printed_id="takes_no_target_probe"))
@@ -1237,7 +1237,7 @@ def test_an_ability_that_takes_no_target_targets_nothing_at_the_step_or_once_res
         action_sequence.perform(game, Pass())
 
     assert "P1-victim" not in _on_the_table(game)
-    assert action_targets(game) == ()
+    assert action_targets(answered_action(game)) == ()
 
 
 def test_an_interrupts_own_target_is_not_among_the_targets_of_the_action_it_answers():
@@ -1250,7 +1250,7 @@ def test_an_interrupts_own_target_is_not_among_the_targets_of_the_action_it_answ
     sequence.run_stack(game)
 
     assert game.table.cards_by_id["P1-stand-in"].bowed
-    assert action_targets(game) == ("P1-victim",)
+    assert action_targets(answered_action(game)) == ("P1-victim",)
 
 
 def test_the_held_actions_designators_outlast_an_interrupt_announced_against_it():
@@ -1287,7 +1287,7 @@ def test_substituting_the_target_resolves_the_whole_ability_against_the_stand_in
     assert game.pending is None
     assert "P1-victim" in _on_the_table(game) and not game.table.cards_by_id["P1-victim"].bowed
     assert "P1-stand-in" not in _on_the_table(game)
-    assert action_targets(game) == ("P1-stand-in",)
+    assert action_targets(answered_action(game)) == ("P1-stand-in",)
 
 
 def test_a_stand_in_the_action_could_not_target_is_not_offered():

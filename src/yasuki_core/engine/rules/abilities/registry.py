@@ -21,12 +21,14 @@ from yasuki_core.engine.rules.gold.discounts import effective_invest_discount
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
 from yasuki_core.engine.rules.stats.ongoing_grants import grant_applies
+from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility
 from yasuki_core.engine.rules.vocabulary.modifiers import (
     AbilityGrant,
     AdditionalUse,
     Ongoing,
     SeatAbilityGrant,
 )
+from yasuki_core.engine.rules.vocabulary.work import ActionNode
 from yasuki_core.engine.rules.vocabulary.locations import location_holding
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.text_split import Ability as PrintedAbility
@@ -409,7 +411,10 @@ def _challenge_versions(game: GameState, card: L5RCard, ability: Ability) -> tup
     targets = ability.targets
     if not ability.challenges_target or targets is None:
         return (ability,)
-    costed = frozenset(t for t in targets(game, card) if challenge_costs(game, card.id, t))
+    announced = ActionNode(ActivateAbility(card.id, ability.key), controller_of(game.table, card))
+    costed = frozenset(
+        t for t in targets(game, announced, card) if challenge_costs(game, card.id, t)
+    )
     if not costed:
         return (ability,)
     uses_under = (ability.key if ability.limit_key is None else ability.limit_key) or ""
@@ -441,16 +446,16 @@ def _paying_to_challenge(ability: Ability, challenged: str) -> Cost:
 
 
 def _excluding(
-    targets: Callable[[GameState, L5RCard], list[str]], costed: frozenset[str]
-) -> Callable[[GameState, L5RCard], list[str]]:
-    def free(game: GameState, source: L5RCard) -> list[str]:
-        return [target for target in targets(game, source) if target not in costed]
+    targets: Callable[[GameState, ActionNode, L5RCard], list[str]], costed: frozenset[str]
+) -> Callable[[GameState, ActionNode, L5RCard], list[str]]:
+    def free(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
+        return [target for target in targets(game, node, source) if target not in costed]
 
     return free
 
 
-def _only(challenged: str) -> Callable[[GameState, L5RCard], list[str]]:
-    def targets(game: GameState, source: L5RCard) -> list[str]:
+def _only(challenged: str) -> Callable[[GameState, ActionNode, L5RCard], list[str]]:
+    def targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
         return [challenged]
 
     return targets

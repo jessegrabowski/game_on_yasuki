@@ -268,7 +268,7 @@ def legal_substitutes(
     ability = ability_for(game, source, targeting.ability_key)
     if ability is None or len(targeting.target_ids) != 1:
         return ()
-    legal = set(legal_targets(game, source, ability))
+    legal = set(legal_targets(game, triggers.answered_action(game), source, ability))
     return tuple(
         candidate
         for candidate in candidate_ids
@@ -302,7 +302,7 @@ def held_action_targets(game: GameState) -> tuple[str, ...]:
     resolved, and the targets of a targeting still waiting there to resolve, as an Interrupt
     substituting it leaves it (CR, Action Sequence step D)."""
     waiting = (triggers.as_modified(game, effect) for effect in foreseen_now(game))
-    return action_targets(game) + tuple(
+    return action_targets(triggers.answered_action(game)) + tuple(
         target_id
         for targeting in waiting
         if isinstance(targeting, ResolveAbility)

@@ -14,7 +14,10 @@ from yasuki_core.engine.rules.duel.procedure import (
 )
 from yasuki_core.engine.rules.duel.records import DuelWork
 from yasuki_core.engine.rules.turn.sequence import run_stack
-from yasuki_core.engine.rules.triggers import apply_effect, enforce_state_based_actions
+from yasuki_core.engine.rules.triggers import (
+    apply_effect,
+    enforce_state_based_actions,
+)
 from yasuki_core.engine.rules.effects import DelayedEffect, Destroy, Effect, GainHonor
 from yasuki_core.engine.rules.turn.structure import DUEL_CONSEQUENCES, RoundKind
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming, ActivateAbility, Pass
@@ -343,7 +346,7 @@ PARRY_ABILITY = Ability(
     timings=(ActionTiming.RESPONSE,),
     label="Response: gain 1 Honor while a duel is being fought",
     cost=no_cost,
-    targets=lambda game, source: [source.id] if game.duel_being_fought is not None else [],
+    targets=lambda game, node, source: [source.id] if game.duel_being_fought is not None else [],
     effects=lambda game, node, source, target: [GainHonor(source.owner, 1)],
     hits_every_target=True,
 )
@@ -352,7 +355,7 @@ ASKING_PARRY_ABILITY = Ability(
     timings=(ActionTiming.RESPONSE,),
     label="Response: a target duelist's controller gains 1 Honor",
     cost=no_cost,
-    targets=lambda game, source: [
+    targets=lambda game, node, source: [
         card.id for card in personalities_in_play(game) if game.duel_being_fought is not None
     ],
     effects=lambda game, node, source, target: [GainHonor(target.owner, 1)],

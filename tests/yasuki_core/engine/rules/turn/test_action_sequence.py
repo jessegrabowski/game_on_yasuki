@@ -59,7 +59,7 @@ def test_the_announcing_seat_is_recorded_until_the_action_is_forgotten():
     assert game.action_record.seat is P1
     sequence.forget_action(game)
     assert game.action_record.seat is None
-    assert action_targets(game) == ()
+    assert action_targets(answered_action(game)) == ()
 
 
 def test_a_declared_amount_is_cleared_by_the_next_action_and_by_forgetting_it():
@@ -125,7 +125,7 @@ def test_a_chosen_target_is_recorded_on_the_action():
     session.act(P1, ActivateAbility("tanto"))
     session.submit(P1, DecisionResponse(("bystander",)))
 
-    assert action_targets(session.game) == ("bystander",)
+    assert action_targets(answered_action(session.game)) == ("bystander",)
 
 
 def test_an_action_is_resolving_until_it_ends():
@@ -159,14 +159,14 @@ def test_an_action_backed_out_of_at_its_payment_is_no_longer_resolving():
 
 
 def test_a_card_an_untargeted_ability_hits_is_not_recorded_as_the_actions_target():
-    """CR X.2: the word "target" must appear for the procedure to be considered targeting."""
+    # CR X.2: the word "target" must appear for the procedure to be considered targeting.
     state = TableState.empty_two_seat()
     put_in_play(state, holding("traders", printed_id="moto_traders"))
     session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
     session.act(P1, ActivateAbility("traders"))
 
-    assert action_targets(session.game) == ()
+    assert action_targets(answered_action(session.game)) == ()
 
 
 RESPONSE_PROBE = "probe_response_targets_a_personality"
@@ -179,7 +179,7 @@ def _response_probe_registered() -> None:
             timings=(ActionTiming.RESPONSE,),
             label="Response: point at a Personality",
             cost=no_cost,
-            targets=lambda game, source: [
+            targets=lambda game, node, source: [
                 card.id for card in personalities_in_play(game) if card.id != source.id
             ],
             effects=lambda game, node, source, target: [],
@@ -203,6 +203,6 @@ def test_a_responses_own_target_is_not_recorded_on_the_action_it_answers():
         session.submit(P1, DecisionResponse(("bystander",)))
 
         assert isinstance(session.game.action_record.action, ActivateAbility)
-        assert action_targets(session.game) == ()
+        assert action_targets(answered_action(session.game)) == ()
     finally:
         _ABILITIES.pop(RESPONSE_PROBE)

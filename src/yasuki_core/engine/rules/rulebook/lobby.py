@@ -201,12 +201,12 @@ def _lobby_bow(
     return [SpendOncePerTurn(card_id=chosen[0], tag=LOBBIED_TAG), Bow(chosen[0])]
 
 
-def _onyx_lobby_targets(game: GameState, source: L5RCard) -> list[str]:
+def _onyx_lobby_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """The proxy itself when the seat's Family Honor is higher than each other player's."""
     seat = source.owner
     if not _may_take_lobby(game, seat) or not has_highest_lobby_honor(game, seat):
         return []
-    return itself(game, source)
+    return itself(game, node, source)
 
 
 def _onyx_lobby_effects(
@@ -261,14 +261,14 @@ register_ability(
 )
 
 
-def _imperial_lobby_targets(game: GameState, source: L5RCard) -> list[str]:
+def _imperial_lobby_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """The proxy itself unless the seat already holds the Favor. The pre-Gold rulebook sets no honor
     condition on lobbying, only on its outcome, and there is nothing to lobby for while holding the
     Favor (Official L5R FAQ 3.10)."""
     seat = source.owner
     if game.favor_holder is seat or not _may_take_lobby(game, seat):
         return []
-    return itself(game, source)
+    return itself(game, node, source)
 
 
 def _imperial_lobby_effects(

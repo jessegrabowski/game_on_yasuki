@@ -42,7 +42,7 @@ than the actions: {func}`~.legacy_search_pool` and {func}`~.legacy_candidates` f
 seat.
 
 The Honor Requirement gate sits with the Recruit instead, in `rulebook/recruit.py`.
-{func}`~.recruitable` withholds a Personality whose Honor Requirement its controller's Family Honor
+{func}`~.may_be_recruited` withholds a Personality whose Honor Requirement its controller's Family Honor
 does not reach, and ``_waives_honor_requirement`` answers whether anything lets the seat ignore it
 anyway. Two things do, and they differ in scope. A seat that has lost Honor to anything but its own
 cards ignores the requirement of its own Clan Alignment's Personalities for the rest of the game

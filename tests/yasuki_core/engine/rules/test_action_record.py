@@ -16,6 +16,7 @@ from yasuki_core.engine.rules.rulebook import proxies
 from yasuki_core.engine.rules.rulebook.courage_and_honor import COURAGE_INTERRUPT
 from yasuki_core.engine.rules.rulebook.lobby import LOBBY
 from yasuki_core.engine.rules.state import GameState
+from yasuki_core.engine.rules.triggers import answered_action
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.vocabulary.actions import (
     ActivateAbility,
@@ -41,7 +42,7 @@ P1 = PlayerId.P1
 
 
 def test_no_action_has_no_keywords():
-    assert action_keywords(two_seat_game()) == frozenset()
+    assert action_keywords(two_seat_game(), None) == frozenset()
 
 
 def test_an_ability_carries_the_keywords_its_registration_declares():
@@ -49,7 +50,7 @@ def test_an_ability_carries_the_keywords_its_registration_declares():
     put_in_play(game, holding("court", printed_id="training_court"))
     game.action_record.action = ActivateAbility("court")
 
-    assert action_keywords(game) == {keywords.POLITICAL}
+    assert action_keywords(game, answered_action(game)) == {keywords.POLITICAL}
 
 
 def test_lobby_is_political():
@@ -60,7 +61,7 @@ def test_lobby_is_political():
     game.action_record.action = ActivateAbility(
         rulebook_proxy(game, P1, ONYX_LOBBY_PROXY_ID).id, LOBBY
     )
-    assert action_keywords(game) == {keywords.POLITICAL}
+    assert action_keywords(game, answered_action(game)) == {keywords.POLITICAL}
 
 
 @pytest.mark.parametrize("arc", [ruleset.ONYX, ruleset.SHATTERED_EMPIRE])
@@ -71,14 +72,14 @@ def test_the_datasheet_favor_abilities_are_political(arc, key):
     proxies.spawn_rulebook_proxies(game)
     game.action_record.action = datasheet_favor_ability(key)
 
-    assert action_keywords(game) == {keywords.POLITICAL}
+    assert action_keywords(game, answered_action(game)) == {keywords.POLITICAL}
 
 
 def test_a_recruit_carries_no_keywords():
     game = two_seat_game()
     game.action_record.action = ActivateAbility("anything", RECRUIT)
 
-    assert action_keywords(game) == frozenset()
+    assert action_keywords(game, answered_action(game)) == frozenset()
 
 
 def _okura(game: GameState) -> L5RCard:

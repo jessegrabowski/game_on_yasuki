@@ -263,10 +263,7 @@ from yasuki_core.engine.rules.interrupts import held_action_timings, INTERRUPT_T
 from yasuki_core.engine.rules.legality import permitted_timings_in
 from yasuki_core.engine.rules.triggers import (
     TriggerContext,
-    action_did,
-    action_performed,
     action_recruited,
-    answered_action,
     choice_resolver,
     given_by_effect,
     on,
@@ -324,7 +321,7 @@ from yasuki_core.game_pieces.prints import (
 # --- Agasha Beiru ---
 
 
-def _agasha_beiru_targets(game: GameState, source: L5RCard) -> list[str]:
+def _agasha_beiru_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Fortifications in the seat's Dynasty discard pile."""
     discard = game.table.zones[ZoneKey(source.owner, ZoneRole.DYNASTY_DISCARD)].cards
     return [card.id for card in discard if keywords.FORTIFICATION in effective_keywords(game, card)]
@@ -394,7 +391,9 @@ def _aligned_with_the_elements_attachments(game: GameState) -> tuple[str, ...]:
     )
 
 
-def _aligned_with_the_elements_bow_targets(game: GameState, source: L5RCard) -> list[str]:
+def _aligned_with_the_elements_bow_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """Your unbowed Rings, once there is an enemy card without attachments to bow."""
     if not _aligned_with_the_elements_bare_enemies(game, source.owner):
         return []
@@ -428,7 +427,9 @@ def _resolve_aligned_with_the_elements_bow(
     return [Bow(chosen[0])]
 
 
-def _aligned_with_the_elements_straighten_targets(game: GameState, source: L5RCard) -> list[str]:
+def _aligned_with_the_elements_straighten_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """Your bowed Rings, once there is an attachment to target with one."""
     if not _aligned_with_the_elements_attachments(game):
         return []
@@ -489,12 +490,16 @@ register_ability(
 AMBUSH_HONOR_LOSS = 5
 
 
-def _ambush_yours(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
+def _ambush_yours(
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
+) -> list[str]:
     """ "Target your unbowed Personality"."""
     return [card.id for card in owned_personalities(game, source.owner) if not card.bowed]
 
 
-def _ambush_theirs(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
+def _ambush_theirs(
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
+) -> list[str]:
     """ "and another player's Personality", bowed or not: he is assigned "even if he is bowed"."""
     return [card.id for card in personalities_in_play(game) if card.owner is not source.owner]
 
@@ -686,7 +691,7 @@ BERSERKER_RAGE_MULTIPLE = 2
 BERSERKER_RAGE_TURNS = 2
 
 
-def _berserker_rage_targets(game: GameState, source: L5RCard) -> list[str]:
+def _berserker_rage_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """ "Your target opposed Berserker Personality"."""
     return [
         card_id
@@ -737,7 +742,7 @@ def _beset_from_all_sides_cost(game: GameState, source: L5RCard) -> list[Effect]
     return [PayGold(source.owner, BESET_GOLD, source.name)]
 
 
-def _beset_from_all_sides_targets(game: GameState, source: L5RCard) -> list[str]:
+def _beset_from_all_sides_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Your unbowed Courtiers."""
     return [
         card.id
@@ -1018,7 +1023,7 @@ BRUTE_FORCE_PRINTED_FORCE = 5
 
 
 def _brute_force_personalities(
-    game: GameState, source: L5RCard, picked: PickedTargets
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
 ) -> list[str]:
     """ "Your unbowed Personality with 5 or higher printed Force"."""
     return [
@@ -1028,7 +1033,9 @@ def _brute_force_personalities(
     ]
 
 
-def _brute_force_enemies(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
+def _brute_force_enemies(
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
+) -> list[str]:
     """ "A target enemy Personality with lower current Force than your target's current Force"."""
     yours = effective_force(game, game.table.cards_by_id[picked[0][0]])
     return [
@@ -1081,7 +1088,7 @@ def _chasing_osano_wo_recipients(game: GameState) -> tuple[str, ...]:
     return tuple(card.id for card in personalities_in_play(game) if location_permits(game, card))
 
 
-def _chasing_osano_wo_targets(game: GameState, source: L5RCard) -> list[str]:
+def _chasing_osano_wo_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Your unbowed Monks and Shugenja, Followers among them, at any location, once there is a
     Personality to give the bonus to."""
     if not _chasing_osano_wo_recipients(game):
@@ -1201,7 +1208,7 @@ def _colonial_farm_cost(game: GameState, source: L5RCard) -> list[Effect]:
     return [PayGold(source.owner, ASHIGARU_COST, source.name)]
 
 
-def _colonial_farm_targets(game: GameState, source: L5RCard) -> list[str]:
+def _colonial_farm_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     ashigaru = game.table.creatable_tokens[ASHIGARU]
     return [target.id for target in creation_targets(game, source.owner, ashigaru)]
 
@@ -1300,7 +1307,7 @@ def _cowed_by_wisdom_enemies(game: GameState, seat: PlayerId) -> tuple[str, ...]
     )
 
 
-def _cowed_by_wisdom_targets(game: GameState, source: L5RCard) -> list[str]:
+def _cowed_by_wisdom_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Your unbowed Personalities, once there is an enemy card to bow."""
     if not _cowed_by_wisdom_enemies(game, source.owner):
         return []
@@ -1521,12 +1528,14 @@ register_interrupt(
 
 
 def _daigotsu_hiromu_followers(
-    game: GameState, source: L5RCard, picked: PickedTargets
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
 ) -> list[str]:
     return [card.id for card in followers_in_play(game) if card.owner is source.owner]
 
 
-def _daigotsu_hiromu_attacked(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
+def _daigotsu_hiromu_attacked(
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
+) -> list[str]:
     return attack_targets(game, source, MeleeAttack)
 
 
@@ -1568,7 +1577,7 @@ register_ability(
 KONISHI_FORCE_PENALTY = 2
 
 
-def _daigotsu_konishi_targets(game: GameState, source: L5RCard) -> list[str]:
+def _daigotsu_konishi_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Any Follower or Personality, since the card names no side. The Rules of Location keep a
     Battle ability's targets to the battle being fought."""
     return [card.id for card in (*personalities_in_play(game), *followers_in_play(game))]
@@ -1601,9 +1610,9 @@ register_ability(
 # --- Daigotsu Rin ---
 
 
-def _daigotsu_rin_targets(game: GameState, source: L5RCard) -> list[str]:
+def _daigotsu_rin_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Himself, once the action just resolved Recruited him."""
-    return [source.id] if action_recruited(game, source.id) else []
+    return [source.id] if action_recruited(node.answers, source.id) else []
 
 
 def _daigotsu_rin_effects(
@@ -1682,7 +1691,7 @@ register_threshold_shift(
 )
 
 
-def _daigotsu_shinobu_targets(game: GameState, source: L5RCard) -> list[str]:
+def _daigotsu_shinobu_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     return attack_targets(game, source, Fear)
 
 
@@ -1747,9 +1756,11 @@ def _defensive_memorial_stat_grant(
 DEVELOPED_QUARRY_TOKENS = 3
 
 
-def _developed_quarry_masterwork_tokens_targets(game: GameState, source: L5RCard) -> list[str]:
+def _developed_quarry_masterwork_tokens_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """Itself, once the action just resolved was the one that Recruited this Holding."""
-    return [source.id] if action_recruited(game, source.id) else []
+    return [source.id] if action_recruited(node.answers, source.id) else []
 
 
 def _developed_quarry_masterwork_tokens_effects(
@@ -1773,7 +1784,9 @@ register_ability(
 )
 
 
-def _developed_quarry_transfer_masterwork_targets(game: GameState, source: L5RCard) -> list[str]:
+def _developed_quarry_transfer_masterwork_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """Every Armor or Weapon in play without a Masterwork token, while this Holding has one to
     give."""
     if not source.counters.get(MASTERWORK.key):
@@ -1828,7 +1841,7 @@ def _discretionary_valor_focus_effect(game: GameState, card: L5RCard) -> list[Ef
     return [Bow(duel.duelist_of(duel.opponent_of(card.owner)))]
 
 
-def _discretionary_valor_targets(game: GameState, source: L5RCard) -> list[str]:
+def _discretionary_valor_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Your Personalities opposed at the battle. The Focus Effect, bowing the other Personality,
     only applies inside a duel and none is fought yet."""
     return list(opposed_units_in_battle(game, source.owner))
@@ -1910,9 +1923,11 @@ register_ability(
 # --- Doji Aoi, Soul of Doji Chitose ---
 
 
-def _doji_aoi_soul_of_doji_chitose_targets(game: GameState, source: L5RCard) -> list[str]:
+def _doji_aoi_soul_of_doji_chitose_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """The controller's other Personalities, once the action just resolved was Political."""
-    if keywords.POLITICAL not in action_keywords(game):
+    if keywords.POLITICAL not in action_keywords(game, node.answers):
         return []
     return [card.id for card in owned_personalities(game, source.owner) if card.id != source.id]
 
@@ -2027,11 +2042,14 @@ def _doji_yasuko_soul_of_doji_takeji_recruit_discount(
     return 0
 
 
-def _doji_yasuko_soul_of_doji_takeji_targets(game: GameState, source: L5RCard) -> list[str]:
+def _doji_yasuko_soul_of_doji_takeji_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """Itself, once the action just resolved was a Strategy from which a player gained Honor."""
-    if not isinstance(game.action_record.action, PlayStrategy):
+    answered = node.answers
+    if answered is None or not isinstance(answered.action, PlayStrategy):
         return []
-    gained = any(event.amount > 0 for event in action_did(game, HonorChanged))
+    gained = any(event.amount > 0 for event in answered.did(HonorChanged))
     return [source.id] if gained else []
 
 
@@ -2291,7 +2309,7 @@ register_ability(
 
 
 def _heedless_assault_berserkers(
-    game: GameState, source: L5RCard, picked: PickedTargets
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
 ) -> list[str]:
     """ "Your target unbowed Berserker Personality"."""
     return [
@@ -2301,7 +2319,9 @@ def _heedless_assault_berserkers(
     ]
 
 
-def _heedless_assault_enemies(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
+def _heedless_assault_enemies(
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
+) -> list[str]:
     """ "A target enemy Follower or Personality". The Rules of Location keep it to the battle."""
     return [
         card.id
@@ -2392,7 +2412,7 @@ register_ability(
 # --- Hida Haikeru ---
 
 
-def _hida_haikeru_targets(game: GameState, source: L5RCard) -> list[str]:
+def _hida_haikeru_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """The enemy Personalities Haikeru faces at the battle and may challenge."""
     return [
         card_id
@@ -2468,7 +2488,7 @@ register_invest(
 )
 
 
-def _hida_sanjiro_targets(game: GameState, source: L5RCard) -> list[str]:
+def _hida_sanjiro_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """ "If Sanjiro has any Items" starts the effects, so without one the action cannot be
     announced (CR, Good Faith Rule 0.3)."""
     has_items = any(
@@ -2607,7 +2627,7 @@ def _resolve_hida_toranosuke_clan_champion_experienced_3_penalty(
 
 
 def _hida_toranosuke_clan_champion_experienced_3_courage(
-    game: GameState, source: L5RCard, picked: PickedTargets
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
 ) -> list[str]:
     """ "A Courage card in your discard pile". It is chosen as the action is announced, since what
     the Melee may target depends on it (CR, Targeting Paradoxes)."""
@@ -2621,7 +2641,7 @@ def _hida_toranosuke_clan_champion_experienced_3_courage(
 
 
 def _hida_toranosuke_clan_champion_experienced_3_melee_targets(
-    game: GameState, source: L5RCard, picked: PickedTargets
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
 ) -> list[str]:
     """The Melee's targets, which take a Personality with Followers if the banished card was a
     Follower."""
@@ -2668,7 +2688,9 @@ register_recruit_restriction(
 )
 
 
-def _hida_war_college_experienced_targets(game: GameState, source: L5RCard) -> list[str]:
+def _hida_war_college_experienced_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     return [card.id for card in owned_personalities(game, source.owner)]
 
 
@@ -2714,7 +2736,9 @@ register_ability(
 # --- Hida Yurike, Soul of Hida Rikyu ---
 
 
-def _hida_yurike_soul_of_hida_rikyu_bow_targets(game: GameState, source: L5RCard) -> list[str]:
+def _hida_yurike_soul_of_hida_rikyu_bow_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """Enemy Personalities at the battle whose unit totals no more Force than Yurike's."""
     reach = unit_force(game, source)
     return [
@@ -2746,7 +2770,7 @@ register_ability(
 
 
 def _hida_yurike_soul_of_hida_rikyu_straighten_targets(
-    game: GameState, source: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard
 ) -> list[str]:
     """ "Yurike's target Follower", bowed or not: the text asks for no more, and a bowed one cannot
     bow, so Yurike does not straighten."""
@@ -2813,12 +2837,12 @@ def _hired_killer_cost(game: GameState, source: L5RCard) -> list[Effect]:
     ]
 
 
-def _hired_killer_targets(game: GameState, source: L5RCard) -> list[str]:
+def _hired_killer_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """The Personalities whose unit's Gold Cost is the amount paid minus two. More than one unit
     can cost the same, so a choice remains once the amount is settled. An amount that reaches none
     targets nothing, and the card does nothing more, the Honor loss included (CR, Action Sequence
     step E)."""
-    paid = declared_amount(answered_action(game))
+    paid = declared_amount(node)
     if paid is None:
         return []
     return [
@@ -2933,7 +2957,7 @@ def _resolve_imperial_gift_item(
     return [Show(chosen[0]), MoveToHand(chosen[0], seat)]
 
 
-def _imperial_gift_targets(game: GameState, card: L5RCard) -> list[str]:
+def _imperial_gift_targets(game: GameState, node: ActionNode, card: L5RCard) -> list[str]:
     """The Event itself. The honor is unconditional, so the ability is offered whether or not the
     Fate deck holds an Item. The search is a choice raised after it, not the ability's target."""
     return [card.id]
@@ -3016,7 +3040,9 @@ def _inexplicable_challenge_bowable(game: GameState, seat: PlayerId) -> tuple[st
     )
 
 
-def _inexplicable_challenge_targets(game: GameState, source: L5RCard) -> list[str]:
+def _inexplicable_challenge_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """The controller's Courtiers, wherever they stand, once there is an enemy card to bow.
 
     The challenge names three targets and none of them is optional, so a board holding no card the
@@ -3129,14 +3155,18 @@ def _jade_works_gold(
 DENKARU_FORCE = 2
 
 
-def _kaiu_denkaru_itself(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
+def _kaiu_denkaru_itself(
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
+) -> list[str]:
     """Denkaru himself, while he is opposed: "If Denkaru is opposed" starts the effects (CR, Good
     Faith Rule 0.3)."""
     yours = controller_of(game.table, source)
     return [source.id] if source.id in opposed_units_in_battle(game, yours) else []
 
 
-def _kaiu_denkaru_enemies(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
+def _kaiu_denkaru_enemies(
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
+) -> list[str]:
     """ "A target enemy Follower or Personality". It is targeted as the action is announced, and
     taking none is choosing the +2F (CR, Choice Paradoxes)."""
     attack = game.attack
@@ -3151,7 +3181,11 @@ def _kaiu_denkaru_enemies(game: GameState, source: L5RCard, picked: PickedTarget
 
 
 def _kaiu_denkaru_enemy_count(
-    game: GameState, source: L5RCard, picked: PickedTargets, offered: tuple[str, ...]
+    game: GameState,
+    node: ActionNode,
+    source: L5RCard,
+    picked: PickedTargets,
+    offered: tuple[str, ...],
 ) -> tuple[int, int]:
     return 0, 1
 
@@ -3471,7 +3505,9 @@ def _matsu_gonshiro_soul_of_matsu_shimei_unit_gold_cost(
     return sum(card.gold_cost or 0 for card in (personality, *attachments_of(game, personality)))
 
 
-def _matsu_gonshiro_soul_of_matsu_shimei_targets(game: GameState, source: L5RCard) -> list[str]:
+def _matsu_gonshiro_soul_of_matsu_shimei_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """The enemy Personalities at this battle whose unit's total Gold Cost is 9 or less."""
     return [
         card_id
@@ -3557,7 +3593,9 @@ def _resolve_militia_training_ground(
     return [PayGold(seat, GOLD_INSTEAD_OF_BOWING, game.table.cards_by_id[source_id].name)]
 
 
-def _militia_training_ground_targets(game: GameState, source: L5RCard) -> list[str]:
+def _militia_training_ground_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     recruit = game.table.creatable_tokens[MILITIA_RECRUIT]
     return [target.id for target in creation_targets(game, source.owner, recruit)]
 
@@ -3706,7 +3744,7 @@ def _palm_strike_enemies(game: GameState, seat: PlayerId) -> tuple[str, ...]:
     )
 
 
-def _palm_strike_targets(game: GameState, source: L5RCard) -> list[str]:
+def _palm_strike_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Your unbowed Monks without a Weapon, once there is an enemy Personality to bow."""
     if not _palm_strike_enemies(game, source.owner):
         return []
@@ -3761,11 +3799,11 @@ PLAIN_LIBRARY_PLACE = 2
 # bowed and its bow for 3 Gold, which the CR and its printed production now carry.
 
 
-def _plain_library_targets(game: GameState, source: L5RCard) -> list[str]:
+def _plain_library_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Itself, once the action just resolved was the one that Recruited it: the Response is offered
     in the Step that Recruit opens, and the seat takes it or declines, as with Courts of Otosan
     Uchi."""
-    if not action_recruited(game, source.id):
+    if not action_recruited(node.answers, source.id):
         return []
     return [source.id]
 
@@ -3879,7 +3917,7 @@ register_ability(
 ASHIGARU_GOLD = 1
 
 
-def _refugees_targets(game: GameState, source: L5RCard) -> list[str]:
+def _refugees_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Every Personality with no Follower attached, either side's. The card names no side."""
     return [card.id for card in personalities_in_play(game) if not followers_of(game, card)]
 
@@ -3962,7 +4000,9 @@ RELENTLESS_STRONGER = "Give it +1F"
 RELENTLESS_WEAKER = "Give it -1F"
 
 
-def _relentless_straightened(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
+def _relentless_straightened(
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
+) -> list[str]:
     """ "Your target opposed card": any card in your army at the battle being fought while an
     enemy unit is there (CR, Opposed). Empty outside a battle, which is what withholds the
     action."""
@@ -3972,7 +4012,9 @@ def _relentless_straightened(game: GameState, source: L5RCard, picked: PickedTar
     return [card.id for card in army_at(game, attack.current, source.owner)]
 
 
-def _relentless_changed(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
+def _relentless_changed(
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
+) -> list[str]:
     """ "A target Follower or Personality", either seat's. The Rules of Location keep it to the
     battle being fought."""
     return [card.id for card in (*personalities_in_play(game), *followers_in_play(game))]
@@ -4116,18 +4158,24 @@ def _ring_of_air_units(game: GameState, source: L5RCard) -> tuple[tuple[str, ...
     return tuple(tuple(unit) for unit in units.values())
 
 
-def _ring_of_air_targets(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
+def _ring_of_air_targets(
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
+) -> list[str]:
     return [card_id for unit in _ring_of_air_units(game, source) for card_id in unit]
 
 
 def _ring_of_air_count(
-    game: GameState, source: L5RCard, picked: PickedTargets, offered: tuple[str, ...]
+    game: GameState,
+    node: ActionNode,
+    source: L5RCard,
+    picked: PickedTargets,
+    offered: tuple[str, ...],
 ) -> tuple[int, int]:
     return 1, RING_OF_AIR_MOST_STRAIGHTENED
 
 
 def _ring_of_air_limits(
-    game: GameState, source: L5RCard, picked: PickedTargets
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
 ) -> tuple[PickLimit, ...]:
     """ "in one unit": the first card targeted settles which unit the second may come from."""
     return (OneGroup(_ring_of_air_units(game, source)),)
@@ -4245,7 +4293,7 @@ register_trait_entry(
 )
 
 
-def _ring_of_fire_targets(game: GameState, source: L5RCard) -> list[str]:
+def _ring_of_fire_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     enemy = (*personalities_in_play(game), *followers_in_play(game))
     return [card.id for card in enemy if card.owner is not source.owner]
 
@@ -4337,7 +4385,7 @@ register_trait_entry(
 )
 
 
-def _ring_of_water_targets(game: GameState, source: L5RCard) -> list[str]:
+def _ring_of_water_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Your Personalities at the current battlefield, to move home, and, while an enemy unit is
     there to oppose them, your Personalities anywhere else, to move to it."""
     attack = game.attack
@@ -4390,7 +4438,7 @@ SANCTIONED_DUEL_REFUSE = "Refuse the challenge"
 SANCTIONED_DUEL_ACCEPT = "Accept the challenge"
 
 
-def _sanctioned_duel_targets(game: GameState, source: L5RCard) -> list[str]:
+def _sanctioned_duel_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Your unbowed Personalities that have a Personality they may challenge, which the card
     targets as the challenger.
 
@@ -4589,7 +4637,7 @@ def _shigekawas_court_lobby_bonus(game: GameState, card: L5RCard) -> int:
     return 5
 
 
-def _shigekawas_court_targets(game: GameState, source: L5RCard) -> list[str]:
+def _shigekawas_court_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """The Personalities who Lobbied this turn. Anyone's is legal, since the card says "a target
     Personality" rather than "your target Personality"."""
     return [
@@ -4724,7 +4772,7 @@ register_ability(
 # --- Slanderer ---
 
 
-def _slanderer_targets(game: GameState, source: L5RCard) -> list[str]:
+def _slanderer_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Every Personality, while the controller has a Courtier or Magistrate: "If you control a
     Courtier or Magistrate" is the whole condition, and an ability with nobody it may dishonor
     is not offered."""
@@ -4868,7 +4916,7 @@ register_invest(
 SUITEIRUS_PODLING = "suiteirus_podling"
 
 
-def _suiteiru_no_oni_targets(game: GameState, source: L5RCard) -> list[str]:
+def _suiteiru_no_oni_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """His own controller's unbowed Personalities, himself among them."""
     return [
         personality.id
@@ -4944,9 +4992,9 @@ def _tamori_tsushima_cost(game: GameState, source: L5RCard) -> list[Effect]:
     return [PayGold(source.owner, TAMORI_TSUSHIMA_GOLD, source.name)]
 
 
-def _tamori_tsushima_targets(game: GameState, source: L5RCard) -> list[str]:
+def _tamori_tsushima_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Himself, once the action just resolved Recruited him."""
-    return [source.id] if action_recruited(game, source.id) else []
+    return [source.id] if action_recruited(node.answers, source.id) else []
 
 
 def _tamori_tsushima_effects(
@@ -5026,7 +5074,9 @@ register_ability(
 TEMPLE_TO_THE_ELEMENTS_ELEMENTS = (keywords.AIR, keywords.EARTH, keywords.FIRE, keywords.WATER)
 
 
-def _temple_to_the_elements_targets(game: GameState, source: L5RCard) -> list[str]:
+def _temple_to_the_elements_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """Your Monks and Shugenja, Followers among them, bowed or not."""
     return [
         card.id for card in owned_carrying(game, source.owner, keywords.MONK, keywords.SHUGENJA)
@@ -5079,7 +5129,9 @@ register_ability(
 ANCIENT_CASTLE_HONOR = 1
 
 
-def _the_ancient_castle_of_the_lion_targets(game: GameState, source: L5RCard) -> list[str]:
+def _the_ancient_castle_of_the_lion_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """The enemy's defending Personalities: none while the Stronghold's controller defends."""
     attack = game.attack
     if attack is None or attack.attacker is not source.owner:
@@ -5184,20 +5236,24 @@ register_honor_loss_reduction(
 
 
 def _the_dark_capital_of_the_spider_targets(
-    game: GameState, source: L5RCard, picked: PickedTargets
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
 ) -> list[str]:
     return [card.id for card in personalities_in_play(game)]
 
 
 def _the_dark_capital_of_the_spider_feared(
-    game: GameState, source: L5RCard, picked: PickedTargets
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
 ) -> list[str]:
     """The Fear's target, chosen with the action's other targets (CR, Good Faith Rule)."""
     return attack_targets(game, source, Fear)
 
 
 def _the_dark_capital_of_the_spider_fear_count(
-    game: GameState, source: L5RCard, picked: PickedTargets, offered: tuple[str, ...]
+    game: GameState,
+    node: ActionNode,
+    source: L5RCard,
+    picked: PickedTargets,
+    offered: tuple[str, ...],
 ) -> tuple[int, int]:
     """One Fear target when the Personality targeted first is yours, and none otherwise, since
     there is then no Fear."""
@@ -5254,12 +5310,16 @@ def _the_dark_capital_of_the_spider__back_in_battle(game: GameState, source: L5R
 
 
 def _the_dark_capital_of_the_spider__back_fear_count(
-    game: GameState, source: L5RCard, picked: PickedTargets, offered: tuple[str, ...]
+    game: GameState,
+    node: ActionNode,
+    source: L5RCard,
+    picked: PickedTargets,
+    offered: tuple[str, ...],
 ) -> tuple[int, int]:
     """As the front's, and only when "this is a Battle"."""
     if not _the_dark_capital_of_the_spider__back_in_battle(game, source):
         return (0, 0)
-    return _the_dark_capital_of_the_spider_fear_count(game, source, picked, offered)
+    return _the_dark_capital_of_the_spider_fear_count(game, node, source, picked, offered)
 
 
 def _the_dark_capital_of_the_spider__back_effects(
@@ -5378,7 +5438,9 @@ def _the_enlightened_path_of_the_dragon_cost(game: GameState, source: L5RCard) -
     return [SpendOncePerTurn(source.id, INTERRUPT_TAG)]
 
 
-def _the_enlightened_path_of_the_dragon_targets(game: GameState, source: L5RCard) -> list[str]:
+def _the_enlightened_path_of_the_dragon_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     taken_as = _the_enlightened_path_of_the_dragon_taken_as(game, source)
     return [
         ring.id
@@ -5504,7 +5566,9 @@ granted_interrupt(
 # --- The Indomitable Fortress of the Crab ---
 
 
-def _the_indomitable_fortress_of_the_crab_targets(game: GameState, source: L5RCard) -> list[str]:
+def _the_indomitable_fortress_of_the_crab_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     return list(opposed_units_in_battle(game, source.owner))
 
 
@@ -5640,10 +5704,10 @@ register_ability(
 # --- The Ivory Courtroom ---
 
 
-def _the_ivory_courtroom_targets(game: GameState, source: L5RCard) -> list[str]:
+def _the_ivory_courtroom_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Itself, once the action just resolved was the one that Recruited this Holding. The
     Personality to rehonor is optional targeting, chosen as the ability resolves."""
-    return [source.id] if action_recruited(game, source.id) else []
+    return [source.id] if action_recruited(node.answers, source.id) else []
 
 
 def _the_ivory_courtroom_effects(
@@ -5707,10 +5771,14 @@ register_ability(
 # --- The Palatial Estate of the Crane ---
 
 
-def _the_palatial_estate_of_the_crane_targets(game: GameState, source: L5RCard) -> list[str]:
+def _the_palatial_estate_of_the_crane_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """Itself, once the action just resolved was its controller's and paid the Favor."""
-    paid = action_performed(game, PayFavorCost) and game.action_record.seat is source.owner
-    return [source.id] if paid else []
+    answered = node.answers
+    if answered is None or answered.seat is not source.owner:
+        return []
+    return [source.id] if answered.performed(PayFavorCost) else []
 
 
 def _the_palatial_estate_of_the_crane_effects(
@@ -5912,7 +5980,7 @@ def _togashi_higaru_clan_champion_experienced_3_bonus(game: GameState, higaru: L
 
 
 def _togashi_higaru_clan_champion_experienced_3_targets(
-    game: GameState, source: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard
 ) -> list[str]:
     return [card.id for card in game.table.battlefield.cards]
 
@@ -5998,7 +6066,7 @@ def _togashi_hiyoku_duel_resolved(ctx: TriggerContext) -> list[Effect]:
     return [AdjustCounter(ctx.card.id, PLUS_1F_PLUS_1C, 1)]
 
 
-def _togashi_hiyoku_targets(game: GameState, source: L5RCard) -> list[str]:
+def _togashi_hiyoku_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """The enemy Personalities Hiyoku faces at the battle and may challenge."""
     return [
         card_id
@@ -6072,9 +6140,12 @@ def _togashi_korimi_stat_grant(
     return (TOGASHI_KORIMI_DEFENDING_FORCE,)
 
 
-def _togashi_korimi_targets(game: GameState, source: L5RCard) -> list[str]:
+def _togashi_korimi_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Herself, once the action just resolved was her controller's and Recruited her."""
-    if game.action_record.seat is not source.owner or not action_recruited(game, source.id):
+    answered = node.answers
+    if answered is None or answered.seat is not source.owner:
+        return []
+    if not action_recruited(answered, source.id):
         return []
     return [source.id]
 
@@ -6101,7 +6172,9 @@ register_ability(
 # --- Togashi Toyonobu, Soul of Togashi Binya ---
 
 
-def _togashi_toyonobu_soul_of_togashi_binya_targets(game: GameState, source: L5RCard) -> list[str]:
+def _togashi_toyonobu_soul_of_togashi_binya_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     return [card.id for card in personalities_in_play(game)]
 
 
@@ -6141,7 +6214,7 @@ register_recruit_restriction(
 )
 
 
-def _togashis_library_targets(game: GameState, source: L5RCard) -> list[str]:
+def _togashis_library_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     return [card.id for card in owned_personalities(game, source.owner) if not card.bowed]
 
 
@@ -6210,7 +6283,7 @@ register_ability(
 # --- Touch of Death ---
 
 
-def _touch_of_death_targets(game: GameState, source: L5RCard) -> list[str]:
+def _touch_of_death_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Bowed Personalities whose Chi does not exceed the Shugenja carrying this Spell.
 
     "Equal or lower" names no referent. The comparison is against the caster. The caster is never
@@ -6249,10 +6322,10 @@ register_ability(
 # --- Training Court ---
 
 
-def _training_court_targets(game: GameState, source: L5RCard) -> list[str]:
+def _training_court_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """The controller's token-less Sincerity cards still in a Province, once the action just
     resolved was the one that Recruited this Holding."""
-    if not action_recruited(game, source.id):
+    if not action_recruited(node.answers, source.id):
         return []
     return sincerity_seed_targets(game, source.owner)
 
@@ -6293,7 +6366,7 @@ MINIMUM_CHI = 1
 PENALTY = -2
 
 
-def _uncertainty_targets(game: GameState, source: L5RCard) -> list[str]:
+def _uncertainty_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Every Personality in play: the card says "a target Personality" with no side."""
     return [card.id for card in personalities_in_play(game)]
 
@@ -6331,7 +6404,9 @@ register_ability(
 # --- Utaku Gorou, Stablemaster ---
 
 
-def _utaku_gorou_stablemaster_targets(game: GameState, source: L5RCard) -> list[str]:
+def _utaku_gorou_stablemaster_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     cavalry = game.table.creatable_tokens[CAVALRY_FOLLOWER]
     riders = creation_targets(game, source.owner, cavalry, keyword=keywords.SAMURAI)
     return [rider.id for rider in riders]
@@ -6483,16 +6558,19 @@ def _way_of_the_crane_experienced_lobby_bonus(game: GameState, card: L5RCard) ->
     return sum(1 for _ in province_zones(game, card.owner))
 
 
-def _way_of_the_crane_experienced_targets(game: GameState, source: L5RCard) -> list[str]:
+def _way_of_the_crane_experienced_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """Itself, once the action just resolved was its controller's and discarded the Favor.
 
     Whose Favor it was does not matter: the text names the action, so an action of yours that makes
     the holder discard it counts, and a discard of your own Favor that was not your action does
     not.
     """
-    if game.action_record.seat is not source.owner:
+    answered = node.answers
+    if answered is None or answered.seat is not source.owner:
         return []
-    return [source.id] if action_did(game, FavorDiscarded) else []
+    return [source.id] if answered.did(FavorDiscarded) else []
 
 
 def _way_of_the_crane_experienced_effects(
@@ -6704,7 +6782,7 @@ register_entry(
 FINE_SWORD = "quality_steel"
 
 
-def _weapon_artist_targets(game: GameState, source: L5RCard) -> list[str]:
+def _weapon_artist_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """The Personalities with room for the sword. It is a One-Handed Weapon, so a Personality
     already carrying a Weapon has nowhere to put it."""
     sword = game.table.creatable_tokens[FINE_SWORD]
@@ -6733,7 +6811,7 @@ register_ability(
 # --- Well Prepared ---
 
 
-def _well_prepared_targets(game: GameState, source: L5RCard) -> list[str]:
+def _well_prepared_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """ "If you control a Terrain, target a card in a unit": any card in one, at any battlefield."""
     attack = game.attack
     if attack is None:
@@ -6852,7 +6930,7 @@ def _resolve_wisdom_gained_ring(
     ]
 
 
-def _wisdom_gained_targets(game: GameState, card: L5RCard) -> list[str]:
+def _wisdom_gained_targets(game: GameState, node: ActionNode, card: L5RCard) -> list[str]:
     """The Event itself. Every seat searches, so the ability names no card to act on."""
     return [card.id]
 

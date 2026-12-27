@@ -479,7 +479,7 @@ def _bow_a_personality() -> Ability:
         timings=(ActionTiming.BATTLE,),
         label="Battle: bow a target Personality",
         cost=no_cost,
-        targets=lambda game, source: [card.id for card in personalities_in_play(game)],
+        targets=lambda game, node, source: [card.id for card in personalities_in_play(game)],
         effects=lambda game, node, source, target: [Bow(target.id)],
         targets_any_location=True,
     )

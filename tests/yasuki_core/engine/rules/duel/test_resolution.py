@@ -54,7 +54,7 @@ DUEL_PROBE = "probe_challenge_to_a_duel_resolution"
 REFUSABLE_PROBE = "probe_challenge_that_may_be_refused"
 
 
-def _enemy_personalities(game, source):
+def _enemy_personalities(game, node, source):
     return [card.id for card in personalities_in_play(game) if card.owner is not source.owner]
 
 

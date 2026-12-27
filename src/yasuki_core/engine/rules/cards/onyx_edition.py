@@ -80,7 +80,7 @@ register_trait_entry(
 )
 
 
-def _ring_of_air_targets(game: GameState, source: L5RCard) -> list[str]:
+def _ring_of_air_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     return [
         card.id
         for card in cards_in_play(game, source.owner)
@@ -167,7 +167,7 @@ register_interrupt(
 # Personalities entered on, and a card can make that stat something other than Chi.
 
 
-def _ring_of_fire_targets(game: GameState, source: L5RCard) -> list[str]:
+def _ring_of_fire_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     return [
         card.id
         for card in game.table.battlefield.cards
@@ -308,7 +308,7 @@ register_trait_entry(
 )
 
 
-def _ring_of_water_targets(game: GameState, source: L5RCard) -> list[str]:
+def _ring_of_water_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Your Personalities at the current battlefield, to move home, and, while an enemy unit is
     there to oppose him, your Personalities anywhere else, to move to it."""
     attack = game.attack

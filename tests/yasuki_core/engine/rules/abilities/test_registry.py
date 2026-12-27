@@ -207,7 +207,7 @@ def _labelless(**fields) -> Ability:
     return Ability(
         timings=(ActionTiming.OPEN,),
         cost=no_cost,
-        targets=lambda game, source: [],
+        targets=lambda game, node, source: [],
         effects=lambda game, node, source, target: [],
         **fields,
     )
@@ -456,7 +456,7 @@ def test_an_ability_builds_its_effects_one_way():
 
 def test_an_ability_declares_its_targets_one_way():
     plain = _ABILITIES["millet_farm"][0]
-    group = TargetGroup(candidates=lambda game, source, picked: [])
+    group = TargetGroup(candidates=lambda game, node, source, picked: [])
 
     with pytest.raises(ValueError, match="one phrase or in groups"):
         replace(plain, target_groups=(group,))
@@ -466,7 +466,7 @@ def test_an_ability_declares_its_targets_one_way():
 
 def test_an_ability_targeting_several_phrases_builds_its_effects_over_the_set():
     plain = _ABILITIES["millet_farm"][0]
-    group = TargetGroup(candidates=lambda game, source, picked: [])
+    group = TargetGroup(candidates=lambda game, node, source, picked: [])
 
     with pytest.raises(ValueError, match="several phrases"):
         replace(plain, targets=None, target_groups=(group, group))
@@ -481,16 +481,17 @@ def test_a_one_phrase_ability_reads_as_a_single_target_group():
 
     assert ability.phrases is ability.phrases  # built once: legality reads it per sweep
     assert phrase.targeting_message == ability.targeting_message
-    assert phrase.candidates(game, source, ()) == ability.targets(game, source)
-    assert phrase.wanted(game, source, (), ("source",)) == (1, 1)
-    assert phrase.conditions(game, source, ()) == ()
+    node = answered_action(game)
+    assert phrase.candidates(game, node, source, ()) == ability.targets(game, node, source)
+    assert phrase.wanted(game, node, source, (), ("source",)) == (1, 1)
+    assert phrase.conditions(game, node, source, ()) == ()
 
 
 def test_a_declared_group_is_read_as_it_stands():
     group = TargetGroup(
-        candidates=lambda game, source, picked: ["a"],
-        count=lambda game, source, picked, offered: (1, 2),
-        limits=lambda game, source, picked: (OneGroup((("a",),)),),
+        candidates=lambda game, node, source, picked: ["a"],
+        count=lambda game, node, source, picked, offered: (1, 2),
+        limits=lambda game, node, source, picked: (OneGroup((("a",),)),),
         targeting_message="your bowed cards in one unit",
     )
     ability = replace(_ABILITIES["millet_farm"][0], targets=None, target_groups=(group,))
@@ -498,8 +499,9 @@ def test_a_declared_group_is_read_as_it_stands():
     source = put_in_play(game, personality("source"))
 
     assert ability.phrases == (group,)
-    assert group.wanted(game, source, (), ("a",)) == (1, 2)
-    assert group.conditions(game, source, ()) == (OneGroup((("a",),)),)
+    node = answered_action(game)
+    assert group.wanted(game, node, source, (), ("a",)) == (1, 2)
+    assert group.conditions(game, node, source, ()) == (OneGroup((("a",),)),)
 
 
 def test_an_ability_against_several_targets_takes_each_step_on_all_of_them_at_once():

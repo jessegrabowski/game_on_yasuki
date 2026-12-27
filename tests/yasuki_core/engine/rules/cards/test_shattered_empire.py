@@ -850,7 +850,7 @@ DARK_VIRTUE_PROBE = "dark_virtue_probe"
 DARK_VIRTUE_ABILITY = Ability(
     timings=(ActionTiming.BATTLE,),
     cost=no_cost,
-    targets=lambda game, source: ["raider"],
+    targets=lambda game, node, source: ["raider"],
     effects=lambda game, node, source, target: [GainHonor(source.owner, 1)],
     located_at=(CardLocation.HAND,),
 )
@@ -867,7 +867,7 @@ BOW_PROBE = "bow_the_guard_probe"
 BOW_ABILITY = Ability(
     timings=(ActionTiming.BATTLE,),
     cost=no_cost,
-    targets=lambda game, source: ["guard"],
+    targets=lambda game, node, source: ["guard"],
     effects=lambda game, node, source, target: [Bow(target.id)],
 )
 
@@ -1607,7 +1607,7 @@ def test_ring_of_the_void_has_no_action_entry_and_draws_as_an_open_action():
     assert isinstance(session.game.pending, ChooseDiscard)
 
 
-def _enemy_personalities(game, source):
+def _enemy_personalities(game, node, source):
     return [card.id for card in personalities_in_play(game) if card.owner is not source.owner]
 
 
@@ -3598,7 +3598,7 @@ def test_the_courtroom_may_be_recruited_in_the_action_phase_as_a_political_actio
 
     assert ActivateAbility("courtroom", THE_IVORY_COURTROOM_RECRUIT) in session.legal_actions(P1)
     session.act(P1, ActivateAbility("courtroom", THE_IVORY_COURTROOM_RECRUIT))
-    assert action_keywords(session.game) == {keywords.POLITICAL}
+    assert action_keywords(session.game, answered_action(session.game)) == {keywords.POLITICAL}
     pay(session, P1)
     session.act(P1, ActivateAbility("courtroom", THE_IVORY_COURTROOM_FAVOR))
 
@@ -3612,7 +3612,7 @@ def test_the_courtroom_recruited_in_the_dynasty_phase_is_not_a_political_action(
 
     session.act(P1, ActivateAbility("courtroom", RECRUIT))
 
-    assert action_keywords(session.game) == frozenset()
+    assert action_keywords(session.game, answered_action(session.game)) == frozenset()
 
 
 # --- Beset from All Sides ---
@@ -4257,8 +4257,8 @@ def _oaths(game: GameState):
 
 
 def test_discarding_the_favor_for_the_second_clause_is_not_a_favor_cost():
-    """The Favor icon is a cost only in the cost block (ShE datasheet, The Favor Icon). Here it is
-    in the effect text, so a card watching for a Favor action sees none."""
+    # ShE datasheet, The Favor Icon: the icon is a cost only in the cost block, and here it is in the
+    # effect text.
     game = _oaths_game(yojimbo=True)
     source, ability = _oaths(game)
     game.action_record.action = ActivateAbility(source.id)
@@ -4283,7 +4283,7 @@ def test_discarding_the_favor_for_the_second_clause_is_not_a_favor_cost():
     assert game.table.seats[PlayerId.P1].honor == 1
     assert game.favor_holder is None
     assert not is_favor_action(game)
-    assert ability_for(game, estate, None).targets(game, estate) == []
+    assert ability_for(game, estate, None).targets(game, answered_action(game), estate) == []
 
 
 # --- Ichiro Yojimbo ---
@@ -4717,7 +4717,7 @@ def test_ancient_tome_draws_a_card_for_its_gold_and_its_bow():
     pay(session, P1)
 
     assert session.game.pending is None
-    assert action_targets(session.game) == ()
+    assert action_targets(answered_action(session.game)) == ()
     assert _hand(session) == ["P1-fd0"]
     assert session.game.table.cards_by_id["tome"].bowed
     assert session.game.gold[P1] == 0  # 3 produced, 3 spent
@@ -4940,7 +4940,7 @@ DISHONOR_ABILITY = Ability(
     timings=(ActionTiming.OPEN,),
     label="Open: dishonor a target enemy Personality",
     cost=no_cost,
-    targets=lambda game, source: [
+    targets=lambda game, node, source: [
         card.id for card in personalities_in_play(game) if card.owner is not source.owner
     ],
     effects=lambda game, node, source, target: [Dishonor(target.id, source.owner)],
@@ -5755,7 +5755,7 @@ def test_the_personality_chosen_is_the_actions_target():
     session.act(PLAYER, PlayStrategy(card.id))
     _answer_everything(session, amount=8)
 
-    assert action_targets(session.game) == ("dear",)
+    assert action_targets(answered_action(session.game)) == ("dear",)
     assert declared_amount(answered_action(session.game)) == 8
 
 
@@ -7013,8 +7013,8 @@ def test_haikerus_two_versions_split_the_rivals_and_share_one_use():
 
         free, paying = abilities_for(game, haikeru)
 
-        assert free.targets(game, haikeru) == ["other"]
-        assert paying.targets(game, haikeru) == ["rival"]
+        assert free.targets(game, answered_action(game), haikeru) == ["other"]
+        assert paying.targets(game, answered_action(game), haikeru) == ["rival"]
         assert use_tags(game, haikeru, paying) == use_tags(game, haikeru, free)
 
 
@@ -7686,7 +7686,7 @@ ENEMY_ACTION_PROBE = "churo_enemy_action_probe"
 ENEMY_ACTION = Ability(
     timings=(ActionTiming.BATTLE,),
     cost=no_cost,
-    targets=lambda game, source: ["churo", "ashigaru"],
+    targets=lambda game, node, source: ["churo", "ashigaru"],
     effects=lambda game, node, source, target: [Bow(target.id), GainHonor(source.owner, 1)],
 )
 
@@ -8576,7 +8576,7 @@ RANGED_ABILITY = Ability(
     timings=(ActionTiming.OPEN,),
     label="Open: Ranged 3 Attack a target enemy Personality",
     cost=no_cost,
-    targets=lambda game, source: [
+    targets=lambda game, node, source: [
         card.id for card in personalities_in_play(game) if card.owner is not source.owner
     ],
     effects=lambda game, node, source, target: [RangedAttack(3, target.id, source.owner)],
@@ -9642,7 +9642,7 @@ MOVE_HOME = Ability(
     timings=(ActionTiming.BATTLE,),
     label="Battle: move a target Personality home",
     cost=no_cost,
-    targets=lambda game, source: [card.id for card in personalities_in_play(game)],
+    targets=lambda game, node, source: [card.id for card in personalities_in_play(game)],
     effects=lambda game, node, source, target: [Move(target.id, Location.home(target.owner))],
 )
 
@@ -10552,7 +10552,7 @@ def test_final_sacrifice_targets_a_yojimbo_and_the_action_goes_for_him_instead()
     on_the_table = {card.id for card in session.game.table.battlefield.cards}
     assert "courtier" in on_the_table and not session.game.table.cards_by_id["courtier"].bowed
     assert "yojimbo" not in on_the_table
-    assert action_targets(session.game) == ("yojimbo",)
+    assert action_targets(answered_action(session.game)) == ("yojimbo",)
 
 
 def test_final_sacrifice_is_not_offered_when_no_yojimbo_is_a_legal_target():

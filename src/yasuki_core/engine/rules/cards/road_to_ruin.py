@@ -112,7 +112,7 @@ from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Stat
 from yasuki_core.engine.rules.vocabulary.work import ActionNode, ResolvingNode
 from yasuki_core.engine.rules.gold.payment import offer_self_grant
 from yasuki_core.engine.rules.state import GameState, claim_once_per_turn, used_this_turn
-from yasuki_core.engine.rules.triggers import TriggerContext, answered_action, choice_resolver, on
+from yasuki_core.engine.rules.triggers import TriggerContext, choice_resolver, on
 from yasuki_core.engine.rules.duel.focus_effects import focus_effect
 from yasuki_core.engine.rules.duel.procedure import duel_in_progress, decided_duel
 from yasuki_core.engine.rules.turn.structure import DUEL_CONSEQUENCES
@@ -170,13 +170,15 @@ DESPERATE_MELEE_MOST_FOLLOWERS = 2
 DESPERATE_MELEE_MOST_FOR_A_BERSERKER = 5
 
 
-def _desperate_melee_targets(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
+def _desperate_melee_targets(
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
+) -> list[str]:
     """ "Target your Personality": the one whose Gold Cost bounds what the melee reaches."""
     return [card.id for card in owned_personalities(game, source.owner)]
 
 
 def _desperate_melee_followers(
-    game: GameState, source: L5RCard, picked: PickedTargets
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
 ) -> list[str]:
     """ "Target and destroy ... enemy Followers": the Followers carried by the units facing you."""
     by_id = game.table.cards_by_id
@@ -194,7 +196,11 @@ def _desperate_melee_personality(game: GameState, picked: PickedTargets) -> L5RC
 
 
 def _desperate_melee_count(
-    game: GameState, source: L5RCard, picked: PickedTargets, offered: tuple[str, ...]
+    game: GameState,
+    node: ActionNode,
+    source: L5RCard,
+    picked: PickedTargets,
+    offered: tuple[str, ...],
 ) -> tuple[int, int]:
     """ "one to two enemy Followers, or one to five enemy Followers if your Personality is a
     Berserker"."""
@@ -204,13 +210,13 @@ def _desperate_melee_count(
 
 
 def _desperate_melee_limits(
-    game: GameState, source: L5RCard, picked: PickedTargets
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
 ) -> tuple[PickLimit, ...]:
     """ "with total Gold Cost less than your Personality's"."""
     bound = effective_gold_cost(game, _desperate_melee_personality(game, picked)) - 1
     weights = tuple(
         (follower_id, effective_gold_cost(game, game.table.cards_by_id[follower_id]))
-        for follower_id in _desperate_melee_followers(game, source, picked)
+        for follower_id in _desperate_melee_followers(game, node, source, picked)
     )
     return (TotalAtMost(weights, bound, unit="GC"),)
 
@@ -257,7 +263,7 @@ register_ability(
 # --- Dull Tanto ---
 
 
-def _dull_tanto_targets(game: GameState, source: L5RCard) -> list[str]:
+def _dull_tanto_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Every Personality on the board. The card says "a target Personality" and narrows it no
     further, so the controller's own are legal targets."""
     return [card.id for card in personalities_in_play(game)]
@@ -296,7 +302,7 @@ register_discipline(
 )
 
 
-def _grim_reality_targets(game: GameState, source: L5RCard) -> list[str]:
+def _grim_reality_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     return [
         card.id
         for card in (*personalities_in_play(game), *followers_in_play(game))
@@ -353,7 +359,7 @@ def _houhou_experienced_cost(game: GameState, source: L5RCard) -> list[Effect]:
     return recruit_gold(game, source)
 
 
-def _houhou_experienced_targets(game: GameState, source: L5RCard) -> list[str]:
+def _houhou_experienced_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Herself, and only while she lies honorably dead and her Honor Requirement would let her
     back. A Houhou discarded out of a Province never died, and one who fell in disgrace died the
     wrong way."""
@@ -456,11 +462,15 @@ register_ability(
 # --- "Is That All?" ---
 
 
-def _is_that_all_yours(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
+def _is_that_all_yours(
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
+) -> list[str]:
     return [card.id for card in owned_personalities(game, source.owner) if card.bowed]
 
 
-def _is_that_all_feared(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
+def _is_that_all_feared(
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
+) -> list[str]:
     return attack_targets(game, source, Fear)
 
 
@@ -476,10 +486,10 @@ def _is_that_all_fear_effects(
     return [Fear(0, feared.id, source.owner, outcome=outcome, force_of=yours.id)]
 
 
-def _is_that_all_destroy_targets(game: GameState, source: L5RCard) -> list[str]:
+def _is_that_all_destroy_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """The attachment the action was from, while it is in play with 0 Gold Cost."""
-    match game.action_record.action:
-        case ActivateAbility(card_id=card_id):
+    match node.answers:
+        case ActionNode(action=ActivateAbility(card_id=card_id)):
             card = game.table.cards_by_id.get(card_id)
         case _:
             return []
@@ -532,7 +542,9 @@ register_ability(
 HARUDEI_USES_WITH_COMPASSION = 2
 
 
-def _kakita_harudei_drunkard_targets(game: GameState, source: L5RCard) -> list[str]:
+def _kakita_harudei_drunkard_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """Enemy Personalities opposing Harudei with lower Chi than his."""
     own_chi = effective_chi(game, source)
     return [
@@ -647,11 +659,15 @@ def _resolve_like_a_twig_loser(
     return [Destroy(duel.duelist_of(loser), seat) for loser in duel.outcome.losers]
 
 
-def _like_a_twig_yours(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
+def _like_a_twig_yours(
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
+) -> list[str]:
     return [card.id for card in owned_personalities(game, source.owner)]
 
 
-def _like_a_twig_theirs(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
+def _like_a_twig_theirs(
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
+) -> list[str]:
     """Enemy Personalities whose unit costs less in all than your targeted Personality's."""
     yours = unit_gold_cost(game, game.table.cards_by_id[picked[0][0]])
     return [
@@ -795,7 +811,7 @@ def _outlying_farms_produced_gold(ctx: TriggerContext) -> list[Effect]:
 # --- Repairing the Ruins ---
 
 
-def _repairing_the_ruins_targets(game: GameState, source: L5RCard) -> list[str]:
+def _repairing_the_ruins_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Non-Unique Holdings in the seat's Dynasty deck or discard pile that they control no copy
     of."""
     seat = source.owner
@@ -862,7 +878,7 @@ def _tao_defenders_equips_from_discard(game: GameState, card: L5RCard) -> bool:
     return has_compassion(game, card.owner, card)
 
 
-def _tao_defenders_targets(game: GameState, source: L5RCard) -> list[str]:
+def _tao_defenders_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """The non-Shadowlands Rings in your discard pile, as the Follower's action counts them."""
     asking = Asking.action(source)
     return [
@@ -985,10 +1001,10 @@ def _the_hida_ryokans_cost(game: GameState, source: L5RCard) -> list[Effect]:
 
 
 def _the_hida_ryokans_followers(
-    game: GameState, source: L5RCard, picked: PickedTargets
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
 ) -> list[str]:
     """ "A target Follower from your hand" that some opposed Personality takes for the amount."""
-    paid = declared_amount(answered_action(game))
+    paid = declared_amount(node)
     return list(
         dict.fromkeys(
             follower.id
@@ -999,11 +1015,11 @@ def _the_hida_ryokans_followers(
 
 
 def _the_hida_ryokans_personalities(
-    game: GameState, source: L5RCard, picked: PickedTargets
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
 ) -> list[str]:
     """ "Your target opposed Personality" who takes the chosen Follower for the amount."""
     (follower_id,) = picked[0]
-    paid = declared_amount(answered_action(game))
+    paid = declared_amount(node)
     return [
         personality.id
         for follower, personality, price in _the_hida_ryokans_pairings(game, source)
@@ -1056,7 +1072,9 @@ UNICORN_EXPEDITION_INVESTS = ((UNICORN_EXPEDITION_FOLLOW_UP, 2), (UNICORN_EXPEDI
 UNICORN_EXPEDITION_INVEST = "the_unicorn_expedition_invest"
 
 
-def _the_unicorn_expedition_targets(game: GameState, source: L5RCard) -> list[str]:
+def _the_unicorn_expedition_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """Your Personalities away from the current battlefield, while an enemy unit there would
     oppose them."""
     attack = game.attack
@@ -1161,7 +1179,7 @@ UNITY_FORCE = f"+{UNITY_BONUS}F"
 UNITY_CHI = f"+{UNITY_BONUS}C"
 
 
-def _unity_of_spirit_targets(game: GameState, source: L5RCard) -> list[str]:
+def _unity_of_spirit_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     return list(opposed_units_in_battle(game, source.owner))
 
 
@@ -1248,7 +1266,7 @@ register_interrupt(
 # --- Verdant Wilds ---
 
 
-def _verdant_wilds_targets(game: GameState, source: L5RCard) -> list[str]:
+def _verdant_wilds_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """The controller's own bowed cards in play: "your target card" is one this seat owns.
 
     Narrowed to the bowed because straightening presupposes one, and no further. A card another card

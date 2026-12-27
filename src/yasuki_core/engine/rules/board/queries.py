@@ -26,6 +26,7 @@ from yasuki_core.engine.table import (
 )
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.vocabulary.segments import BattleSegment
+from yasuki_core.engine.rules.vocabulary.work import ActionNode
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import Element, Side
 from yasuki_core.game_pieces.counters import SINCERITY
@@ -155,11 +156,11 @@ def attack_targets(
     )
 
 
-def attack_targeting(kind: type) -> Callable[[GameState, L5RCard], list[str]]:
+def attack_targeting(kind: type) -> Callable[[GameState, ActionNode, L5RCard], list[str]]:
     """The targets of an ability whose effect is an attack effect of ``kind``, as
     :func:`attack_targets` reads them."""
 
-    def targets(game: GameState, source: L5RCard) -> list[str]:
+    def targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
         return attack_targets(game, source, kind)
 
     return targets

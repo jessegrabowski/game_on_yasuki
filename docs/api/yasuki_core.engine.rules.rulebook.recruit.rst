@@ -9,6 +9,7 @@ yasuki_core.engine.rules.rulebook.recruit
 
     effects_after_entering_play
     is_recruit
+    may_be_recruited
     meets_honor_requirement
     proclaim_gain_effects
     proclamation_effects

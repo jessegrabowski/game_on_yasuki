@@ -164,11 +164,17 @@ class ActionNode:
         began. An action taken while this one was still resolving, as an Interrupt is, stands as
         its own node once it has ended. A walk still unfinished holds what has resolved in it so
         far. Default none.
+    answers : ActionNode or None, optional
+        The action this one answers: the one an Interrupt was taken against, or the one a Response
+        follows. Set on the node of an action being announced or still resolving, and not on one
+        that has ended and stands among another's children. Default None, for an action taken
+        outside an Interrupt step or a Response Step.
     """
 
     action: Action
     seat: PlayerId
     children: tuple["EffectsNode | OccurrenceNode | ActionNode", ...] = ()
+    answers: "ActionNode | None" = None
 
     def did[E: GameEvent](self, kind: type[E]) -> tuple[E, ...]:
         """Every event of ``kind`` the action has announced so far, walk by walk in the order the

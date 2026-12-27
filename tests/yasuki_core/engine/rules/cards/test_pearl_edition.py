@@ -7,6 +7,7 @@ from yasuki_core.engine.rules.board.queries import has_keyword
 from yasuki_core.engine.rules.duel.records import DuelOutcome
 from yasuki_core.engine.rules.stats.card_values import effective_chi
 from yasuki_core.engine.rules.stats.ongoing_grants import named_duel_stat
+from yasuki_core.engine.rules.triggers import answered_action
 from yasuki_core.engine.rules.turn.structure import RoundKind
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.vocabulary.actions import (
@@ -107,12 +108,12 @@ def test_double_chis_target_is_not_among_the_targets_of_the_action_that_created_
         session = _double_chi_duel()
         _challenge_with_mine(session)
         assert session.game.round.kind is RoundKind.DUEL_WINDOW
-        assert action_targets(session.game) == ("theirs",)
+        assert action_targets(answered_action(session.game)) == ("theirs",)
 
         session.act(P1, PlayStrategy("kiho"))
         session.submit(P1, DecisionResponse(("mine",)))
 
-        assert action_targets(session.game) == ("theirs",)
+        assert action_targets(answered_action(session.game)) == ("theirs",)
 
 
 def test_double_chi_is_offered_only_as_the_personality_enters_the_duel():

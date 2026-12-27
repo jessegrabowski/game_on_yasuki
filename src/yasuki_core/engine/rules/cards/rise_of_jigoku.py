@@ -120,7 +120,6 @@ from yasuki_core.engine.rules.turn.structure import DUEL_CONSEQUENCES, END_OF_TU
 from yasuki_core.game_pieces.counters import FIRE
 from yasuki_core.engine.rules.triggers import (
     TriggerContext,
-    action_did,
     answered_action,
     choice_resolver,
     on,
@@ -140,7 +139,7 @@ TERRIBLE_GLORY_FORCE = 3
 TERRIBLE_GLORY_FEAR = 3
 
 
-def _a_terrible_glory_targets(game: GameState, source: L5RCard) -> list[str]:
+def _a_terrible_glory_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Your opposed Samurai at the battle being fought."""
     return [
         card_id
@@ -264,7 +263,7 @@ def _blood_of_fu_leng_lower(
     )
 
 
-def _blood_of_fu_leng_targets(game: GameState, source: L5RCard) -> list[str]:
+def _blood_of_fu_leng_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Your unbowed Monks and Shugenja, Followers among them, with an enemy Personality of lower Chi
     to target."""
     return [
@@ -359,12 +358,14 @@ KURI_HOME = "Move them home"
 KURI_BURN = f"Melee {KURI_MELEE} targeting them"
 
 
-def _chuda_kuri_response_targets(game: GameState, source: L5RCard) -> list[str]:
+def _chuda_kuri_response_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Kuri himself, and only when the action being answered is the one that destroyed him. He
     answers from the discard pile, which is where that action put him."""
-    if not any(event.card_id == source.id for event in action_did(game, Destroyed)):
+    answered = node.answers
+    if answered is None:
         return []
-    return [source.id]
+    destroyed = any(event.card_id == source.id for event in answered.did(Destroyed))
+    return [source.id] if destroyed else []
 
 
 def _chuda_kuri_response_effects(
@@ -402,7 +403,7 @@ def _resolve_chuda_kuri_taint(
     ]
 
 
-def _chuda_kuri_battle_targets(game: GameState, source: L5RCard) -> list[str]:
+def _chuda_kuri_battle_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     return [card.id for card in personalities_in_play(game)]
 
 
@@ -480,7 +481,9 @@ register_ability(
 # --- Draw Strength from Your Oaths ---
 
 
-def _draw_strength_from_your_oaths_targets(game: GameState, source: L5RCard) -> list[str]:
+def _draw_strength_from_your_oaths_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """Your unbowed Personalities. The Honesty rider, Melee equal to their Force instead, has no
     model for Bushido Virtues to read and is not written."""
     return [card.id for card in owned_personalities(game, source.owner) if not card.bowed]
@@ -539,7 +542,7 @@ FORGOTTEN_MINE_ITEM_DISCOUNT = 2
 
 
 def _forgotten_mine_attachments(
-    game: GameState, source: L5RCard, picked: PickedTargets
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
 ) -> list[str]:
     """ "Your target attachment": one attached to one of your Personalities."""
     return [
@@ -550,13 +553,17 @@ def _forgotten_mine_attachments(
     ]
 
 
-def _forgotten_mine_holder(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
+def _forgotten_mine_holder(
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
+) -> list[str]:
     """ "From your target Personality": the one the attachment is attached to."""
     holder = attached_to(game, game.table.cards_by_id[picked[0][0]])
     return [] if holder is None else [holder.id]
 
 
-def _forgotten_mine_receiver(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
+def _forgotten_mine_receiver(
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
+) -> list[str]:
     """ "To your other target Personality", which has to meet the restrictions on attaching it
     (CR, Transfer)."""
     attachment = game.table.cards_by_id[picked[0][0]]
@@ -615,10 +622,12 @@ def _forgotten_mine_discarded(game: GameState, source: L5RCard) -> list[L5RCard]
     return [card for card in pile.cards if isinstance(card.printed, AttachmentPrint)]
 
 
-def _forgotten_mine_equipped(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
+def _forgotten_mine_equipped(
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
+) -> list[str]:
     """ "A target attachment from your discard pile" one of your Personalities could be Equipped
     with for the amount paid (CR, Equip)."""
-    paid = declared_amount(answered_action(game))
+    paid = declared_amount(node)
     return [
         card.id
         for card in _forgotten_mine_discarded(game, source)
@@ -642,9 +651,11 @@ def _forgotten_mine_bears(
     return price == paid and may_attach(game, bearer, card)
 
 
-def _forgotten_mine_bearers(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
+def _forgotten_mine_bearers(
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
+) -> list[str]:
     attachment = game.table.cards_by_id[picked[0][0]]
-    paid = declared_amount(answered_action(game))
+    paid = declared_amount(node)
     return [
         bearer.id
         for bearer in owned_personalities(game, source.owner)
@@ -689,7 +700,7 @@ def _harvested_land_cost(game: GameState, source: L5RCard) -> list[Effect]:
     return [Bow(source.id), Destroy(source.id, source.owner)]
 
 
-def _harvested_land_targets(game: GameState, card: L5RCard) -> list[str]:
+def _harvested_land_targets(game: GameState, node: ActionNode, card: L5RCard) -> list[str]:
     return [farm.id for farm in owned_holdings(game, card.owner, keywords.FARM) if farm is not card]
 
 
@@ -713,7 +724,7 @@ HEART_OF_HONOR_FORCE_BONUS = 2
 HEART_OF_HONOR_HONOR_GAIN = 1
 
 
-def _heart_of_honor_targets(game: GameState, source: L5RCard) -> list[str]:
+def _heart_of_honor_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     return [card.id for card in owned_personalities(game, source.owner)]
 
 
@@ -780,7 +791,7 @@ def _hida_zaiberu_experienced_bound(game: GameState, source: L5RCard) -> int:
 
 
 def _hida_zaiberu_experienced_targets(
-    game: GameState, source: L5RCard, picked: PickedTargets
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
 ) -> list[str]:
     """Every Personality in play. One whose own Force already breaks the total is dropped from the
     offer by the limit, Zaiberu himself among them."""
@@ -788,13 +799,17 @@ def _hida_zaiberu_experienced_targets(
 
 
 def _hida_zaiberu_experienced_count(
-    game: GameState, source: L5RCard, picked: PickedTargets, offered: tuple[str, ...]
+    game: GameState,
+    node: ActionNode,
+    source: L5RCard,
+    picked: PickedTargets,
+    offered: tuple[str, ...],
 ) -> tuple[int, int]:
     return 1, ZAIBERU_EXPERIENCED_MOST_BOWED
 
 
 def _hida_zaiberu_experienced_limits(
-    game: GameState, source: L5RCard, picked: PickedTargets
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
 ) -> tuple[PickLimit, ...]:
     weights = tuple((card.id, effective_force(game, card)) for card in personalities_in_play(game))
     return (TotalAtMost(weights, _hida_zaiberu_experienced_bound(game, source), unit="F"),)
@@ -835,7 +850,7 @@ register_ability(
 # --- I Do Not Forget ---
 
 
-def _i_do_not_forget_targets(game: GameState, source: L5RCard) -> list[str]:
+def _i_do_not_forget_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     return [card.id for card in personalities_in_play(game) if card.dishonorable]
 
 
@@ -1009,7 +1024,7 @@ def _mishime_sensei_cost(game: GameState, source: L5RCard) -> list[Effect]:
     return [Bow(source.id), PayGold(source.owner, ONI_COST, source.name)]
 
 
-def _mishime_sensei_targets(game: GameState, source: L5RCard) -> list[str]:
+def _mishime_sensei_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     return [card.id for card in owned_personalities(game, source.owner) if not card.bowed]
 
 
@@ -1063,7 +1078,7 @@ def _resolve_modest_farm_straighten(
     return [Destroy(chosen[0], seat), Straighten(source_id)]
 
 
-def _modest_farm_targets(game: GameState, card: L5RCard) -> list[str]:
+def _modest_farm_targets(game: GameState, node: ActionNode, card: L5RCard) -> list[str]:
     """The face-up Province Holdings ``card``'s controller can afford to bring into play. The seat
     pays each target's recruit cost from its pool and unbowed producers, minus ``card``'s own yield:
     the ability bows or destroys ``card`` as its cost, so it can no longer produce toward the
@@ -1118,7 +1133,7 @@ def _ninube_kaede_attach_restriction(game: GameState, personality: L5RCard, card
     return card.attachment_type is not AttachmentType.ITEM
 
 
-def _ninube_kaede_targets(game: GameState, source: L5RCard) -> list[str]:
+def _ninube_kaede_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """ "Another player's target Personality with lower Chi and whose unit's total Gold Cost is
     less than or equal to Kaede's unit's."""
     seat = controller_of(game.table, source)
@@ -1195,7 +1210,7 @@ def _rural_market_cost(game: GameState, source: L5RCard) -> list[Effect]:
     return [AdjustCounter(source.id, WEALTH, -1)]
 
 
-def _rural_market_targets(game: GameState, card: L5RCard) -> list[str]:
+def _rural_market_targets(game: GameState, node: ActionNode, card: L5RCard) -> list[str]:
     # "Not produced Gold this turn" is satisfied for any bowed Farm: production only happens in the
     # Dynasty phase, after this Open ability's Action-phase window.
     return [farm.id for farm in owned_holdings(game, card.owner, keywords.FARM) if farm.bowed]
@@ -1311,7 +1326,7 @@ def _seven_heavens_strike_fire_rings(game: GameState, source: L5RCard) -> list[L
     ]
 
 
-def _seven_heavens_strike_targets(game: GameState, source: L5RCard) -> list[str]:
+def _seven_heavens_strike_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Your unbowed Fire Personalities and Fire Rings."""
     fire_personalities = [
         card
@@ -1389,7 +1404,7 @@ register_ability(
 CAVALRY_FOLLOWER = "cavalry"
 
 
-def _shinjo_fields_targets(game: GameState, source: L5RCard) -> list[str]:
+def _shinjo_fields_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     return [personality.id for personality in owned_personalities(game, source.owner)]
 
 
@@ -1565,7 +1580,10 @@ def _worn_jingasa_action_resolved(ctx: TriggerContext) -> list[Effect]:
     wearer = attached_to(ctx.game, ctx.card)
     if wearer is None or ctx.event.seat is not ctx.card.owner:
         return []
-    if keywords.KIHO not in action_keywords(ctx.game) or wearer.id not in action_targets(ctx.game):
+    resolved = answered_action(ctx.game)
+    if keywords.KIHO not in action_keywords(ctx.game, resolved):
+        return []
+    if wearer.id not in action_targets(resolved):
         return []
     bonus = GrantModifier(
         ctx.card.id, wearer.id, Stat.FORCE, JINGASA_KIHO_FORCE, Duration.UNTIL_END_OF_TURN

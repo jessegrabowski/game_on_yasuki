@@ -21,6 +21,7 @@ from yasuki_core.engine.rules.rulebook.lobby import (
     lobby_key,
 )
 from yasuki_core.engine.rules.state import GameState
+from yasuki_core.engine.rules.triggers import answered_action
 from yasuki_core.engine.rules.turn import action_sequence
 from yasuki_core.engine.rules.turn.action_sequence import submit
 from yasuki_core.engine.rules.vocabulary import keywords
@@ -240,7 +241,7 @@ def test_the_lobby_is_political_while_it_resolves(arc):
 
     action_sequence.perform(game, _lobby(game))
 
-    assert action_keywords(game) == frozenset({keywords.POLITICAL})
+    assert action_keywords(game, answered_action(game)) == frozenset({keywords.POLITICAL})
 
 
 @pytest.mark.parametrize(
@@ -393,7 +394,9 @@ def test_a_lobby_bonus_adjusts_whatever_amount_is_checked():
 
 
 def _court_targets(game: GameState, court: L5RCard) -> list[str]:
-    return legality.legal_targets(game, court, ability_for(game, court, None))
+    return legality.legal_targets(
+        game, answered_action(game), court, ability_for(game, court, None)
+    )
 
 
 def test_shigekawas_court_straightens_the_personality_that_lobbied():

@@ -82,7 +82,7 @@ def _resolve_double_chi_performer(
     return [Bow(chosen[0])]
 
 
-def _double_chi_targets(game: GameState, source: L5RCard) -> list[str]:
+def _double_chi_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Your Personality in the duel, once it has entered and before anything else in the duel has
     happened."""
     duel = game.duel_being_fought
@@ -159,7 +159,7 @@ POISONED_WEAPON_CHI = -3
 POISONED_WEAPON_HONOR = -4
 
 
-def _poisoned_weapon_targets(game: GameState, source: L5RCard) -> list[str]:
+def _poisoned_weapon_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """The Personality facing yours in the duel, which the card names as "the other Personality",
     once the duel has announced its Focus Effects resolved and has not yet been decided."""
     duel = game.duel_being_fought
@@ -208,7 +208,7 @@ register_ability(
 # --- Rallying Cry ---
 
 
-def _rallying_cry_targets(game: GameState, source: L5RCard) -> list[str]:
+def _rallying_cry_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Itself, in the Response Step after a battle's Resolution Segment, while its player has a
     unit at the current battlefield for the resolution to bow."""
     attack = game.attack
@@ -246,7 +246,7 @@ register_ability(
 TEST_OF_MIGHT_HONOR = 3
 
 
-def _test_of_might_targets(game: GameState, source: L5RCard) -> list[str]:
+def _test_of_might_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Your unbowed Personalities at the battle being fought, which the card has duel the target.
 
     A Personality opposed at the battlefield is one performing there. Each one offered has an enemy
