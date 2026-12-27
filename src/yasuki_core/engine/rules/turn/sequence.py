@@ -488,8 +488,6 @@ def announce_action_resolution(game: GameState) -> None:
         return
     if triggers.action_did(game, ActionResolved):
         return
-    # A resolved action is past unwinding, so what it showed cannot bar a Response's own cancel.
-    record.hidden_card_shown = False
     game.ongoing = [
         recorded
         for recorded in game.ongoing

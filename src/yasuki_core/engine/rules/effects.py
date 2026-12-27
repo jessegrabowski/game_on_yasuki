@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field, replace
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from typing import ClassVar, Self
 
 from yasuki_core.engine import ops
@@ -47,6 +47,7 @@ from yasuki_core.engine.rules.vocabulary.game_events import (
     EnteredPlay,
     LastKnownState,
     FavorDiscarded,
+    HiddenCardsShown,
     ProvinceDestroyed,
     ProvinceDestroying,
     GameEvent,
@@ -2634,10 +2635,9 @@ class LookAtTop(Effect):
         if game.look is not None:
             raise RuntimeError("a look is already open")
         seen = list(reversed(game.table.decks[self.deck].peek(self.count)))
-        for card in seen:
-            game.show_to(card, self.seat)
+        shown = _shown_to(game, self.seat, seen)
         game.look = Look(self.seat, self.deck, tuple(card.id for card in seen))
-        return []
+        return shown
 
 
 @dataclass(frozen=True, slots=True)
@@ -2662,9 +2662,43 @@ class LookAtHand(Effect):
         return f"{self.seat.name} looks at {self.holder.name}'s hand"
 
     def perform(self, game: GameState) -> list[GameEvent]:
-        for card in game.table.zones[ZoneKey(self.holder, ZoneRole.HAND)].cards:
-            game.show_to(card, self.seat)
-        return []
+        return _shown_to(
+            game, self.seat, game.table.zones[ZoneKey(self.holder, ZoneRole.HAND)].cards
+        )
+
+
+@dataclass(frozen=True, slots=True)
+class ShowTo(Effect):
+    """Let ``seat`` identify each of ``card_ids`` where it lies, as a search of a deck shows its
+    searcher every card in it. A card that no longer exists is skipped.
+
+    Attributes
+    ----------
+    seat : PlayerId
+        The seat shown the cards.
+    card_ids : tuple of str
+        The cards shown.
+    """
+
+    seat: PlayerId
+    card_ids: tuple[str, ...]
+
+    def describe(self) -> str:
+        return f"show {self.seat.name} {len(self.card_ids)} cards"
+
+    def perform(self, game: GameState) -> list[GameEvent]:
+        cards_by_id = game.table.cards_by_id
+        return _shown_to(
+            game,
+            self.seat,
+            [cards_by_id[card_id] for card_id in self.card_ids if card_id in cards_by_id],
+        )
+
+
+def _shown_to(game: GameState, seat: PlayerId, cards: Iterable[L5RCard]) -> list[GameEvent]:
+    """Let ``seat`` identify ``cards``, and announce the ones it had not yet seen."""
+    unseen = tuple(card.id for card in cards if game.show_to(card, seat))
+    return [HiddenCardsShown(seat, unseen)] if unseen else []
 
 
 @dataclass(frozen=True, slots=True)

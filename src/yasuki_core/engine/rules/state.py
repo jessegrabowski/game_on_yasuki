@@ -416,13 +416,12 @@ class GameState:
         """Return whether the one-time use named ``key`` has already been claimed."""
         return key in self.once_per
 
-    def show_to(self, card: L5RCard, seat: PlayerId) -> None:
-        """Let ``seat`` identify ``card``. Showing it a card it had not yet seen sets
-        ``hidden_card_shown``."""
+    def show_to(self, card: L5RCard, seat: PlayerId) -> bool:
+        """Let ``seat`` identify ``card``. Return whether it had not yet seen it."""
         if seat in card.peekers:
-            return
+            return False
         card.add_peeker(seat)
-        self.action_record.hidden_card_shown = True
+        return True
 
 
 def once_key(card: L5RCard, tag: str, turn: int) -> str:

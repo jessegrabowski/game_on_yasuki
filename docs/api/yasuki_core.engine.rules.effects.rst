@@ -87,6 +87,7 @@ yasuki_core.engine.rules.effects
     RevealProvinces
     RevokeGrants
     Show
+    ShowTo
     ShuffleDeck
     Simultaneously
     SpendOncePerTurn

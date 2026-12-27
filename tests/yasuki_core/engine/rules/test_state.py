@@ -108,24 +108,13 @@ def test_use_once_is_claimed_exactly_once():
     assert game.use_once("proclaim") is True
 
 
-def test_showing_a_seat_an_unseen_card_marks_the_action():
+def test_showing_a_seat_a_card_says_whether_it_had_not_seen_it():
     game = _game()
     card = province_card(game, "hidden", face_up=False)
 
-    game.show_to(card, PlayerId.P1)
-
+    assert game.show_to(card, PlayerId.P1)
     assert PlayerId.P1 in card.peekers
-    assert game.action_record.hidden_card_shown
-
-
-def test_showing_a_seat_a_card_it_has_seen_marks_nothing():
-    game = _game()
-    card = province_card(game, "hidden", face_up=False)
-    card.add_peeker(PlayerId.P1)
-
-    game.show_to(card, PlayerId.P1)
-
-    assert not game.action_record.hidden_card_shown
+    assert not game.show_to(card, PlayerId.P1)
 
 
 def test_a_seat_dealt_provinces_can_lose_them_all():

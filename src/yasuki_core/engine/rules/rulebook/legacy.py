@@ -21,6 +21,7 @@ from yasuki_core.engine.rules.effects import (
     LoseGame,
     PlaceInProvince,
     RefillProvince,
+    ShowTo,
     ShuffleDeck,
     SpendSeatOncePerGame,
     SpendSeatOncePerTurn,
@@ -145,12 +146,21 @@ def _search(
     A face-down Province card is searched, so the seat has seen it by the time it chooses which
     Province to displace.
     """
-    for card in legacy_search_pool(game, seat):
-        game.show_to(card, seat)
+    searched = _show_the_search_pool(game, seat)
     found = tuple(card.id for card in legacy_candidates(game, seat))
     if not found:
-        return [LoseGame(seat=seat, reason="failed Legacy", victory="opponent failed Legacy")]
-    return [Choose(seat=seat, candidates=found, minimum=1, maximum=1, resolver=FIND_RESOLVER)]
+        return [
+            searched,
+            LoseGame(seat=seat, reason="failed Legacy", victory="opponent failed Legacy"),
+        ]
+    return [
+        searched,
+        Choose(seat=seat, candidates=found, minimum=1, maximum=1, resolver=FIND_RESOLVER),
+    ]
+
+
+def _show_the_search_pool(game: GameState, seat: PlayerId) -> ShowTo:
+    return ShowTo(seat, tuple(card.id for card in legacy_search_pool(game, seat)))
 
 
 @triggers.choice_resolver(FIND_RESOLVER, prompt="Search your deck for a Legacy card")
@@ -284,12 +294,12 @@ def _search_deck(
     """Look through the deck, then ask which Legacy card to take. The seat may let the search
     fail (CR, Search). Finding none shuffles the deck and leaves the Province to refill as any
     empty one does."""
-    for card in legacy_search_pool(game, seat):
-        game.show_to(card, seat)
+    searched = _show_the_search_pool(game, seat)
     found = tuple(card.id for card in legacy_candidates(game, seat))
     if not found:
-        return [ShuffleDeck(deck=DeckKey(seat, Side.DYNASTY))]
+        return [searched, ShuffleDeck(deck=DeckKey(seat, Side.DYNASTY))]
     return [
+        searched,
         Choose(
             seat=seat,
             candidates=found,
@@ -297,7 +307,7 @@ def _search_deck(
             maximum=1,
             resolver=REFILL_RESOLVER,
             resolver_context=province,
-        )
+        ),
     ]
 
 
