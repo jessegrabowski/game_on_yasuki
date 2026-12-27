@@ -786,7 +786,7 @@ def test_is_that_all_destroys_the_zero_cost_attachment_an_action_was_from():
         timings=(ActionTiming.BATTLE,),
         cost=no_cost,
         targets=itself,
-        effects=lambda game, source, target: [],
+        effects=lambda game, node, source, target: [],
         hits_every_target=True,
     )
     cards = [personality("raider", force=3), personality("guard", owner=P2, force=3)]
@@ -808,7 +808,7 @@ def test_is_that_all_does_not_answer_an_attachment_costing_gold():
         timings=(ActionTiming.BATTLE,),
         cost=no_cost,
         targets=itself,
-        effects=lambda game, source, target: [],
+        effects=lambda game, node, source, target: [],
         hits_every_target=True,
     )
     cards = [personality("raider", force=3), personality("guard", owner=P2, force=3)]
@@ -986,7 +986,7 @@ MELEE_ABILITY = Ability(
     label="Battle: Melee 5 Attack",
     cost=no_cost,
     targets=attack_targeting(MeleeAttack),
-    effects=lambda game, source, target: [MeleeAttack(5, target.id, source.owner)],
+    effects=lambda game, node, source, target: [MeleeAttack(5, target.id, source.owner)],
 )
 
 
@@ -1192,7 +1192,7 @@ def test_tao_defenders_may_be_equipped_from_the_discard_pile_with_compassion(p1_
 # --- The Unicorn Expedition ---
 
 
-def _horse_ability(game, source, target):
+def _horse_ability(game, node, source, target):
     return []
 
 
@@ -1322,7 +1322,7 @@ RESPONSE_PROBE = Ability(
     timings=(ActionTiming.RESPONSE,),
     cost=no_cost,
     targets=itself,
-    effects=lambda game, source, target: [],
+    effects=lambda game, node, source, target: [],
     hits_every_target=True,
 )
 

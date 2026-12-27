@@ -28,7 +28,7 @@ from yasuki_core.engine.rules.units.composition import is_follower
 from yasuki_core.engine.rules.units.membership import attachments_of
 from yasuki_core.engine.rules.vocabulary.game_events import EnteredPlay, TurnBoundary
 from yasuki_core.engine.rules.vocabulary.segments import Boundary
-from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
+from yasuki_core.engine.rules.vocabulary.work import ActionNode, ResolvingNode
 from yasuki_core.engine.table import Location, controller_of, location_of
 from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
@@ -97,7 +97,9 @@ def _ancestral_estate_gold(
 # --- Defeat the Reserves ---
 
 
-def _defeat_the_reserves_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _defeat_the_reserves_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     names = tuple(info.name for info in game.table.seats.values())
     question = "Defeat the Reserves: target a player"
     return [AskOption(source.owner, names, question, "defeat_the_reserves_player", source.id)]
@@ -213,7 +215,9 @@ def _harsh_choices_targets(game: GameState, card: L5RCard) -> list[str]:
     return [card.id]
 
 
-def _harsh_choices_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _harsh_choices_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Destroy the Province the Event sits in, then draw three. Destroying it discards the
     Province's contents face-up, so the Event spends itself in the same stroke and needs no
     discard of its own.
@@ -273,13 +277,13 @@ INCENDIARY_ARCHERS_FEAR = 2
 
 
 def _incendiary_archers_ranged_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     return [RangedAttack(INCENDIARY_ARCHERS_RANGED, target.id, source.owner)]
 
 
 def _incendiary_archers_fear_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     return [Fear(INCENDIARY_ARCHERS_FEAR, target.id, source.owner)]
 
@@ -332,7 +336,9 @@ def _mantis_kama_targets(game: GameState, source: L5RCard) -> list[str]:
     ]
 
 
-def _mantis_kama_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _mantis_kama_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """-2F to the chosen target. Only a Follower target may bring in a second, since the card reads
     "a target Personality or ... one or two target Followers".
 
@@ -387,7 +393,9 @@ def _otokoshi_district_targets(game: GameState, card: L5RCard) -> list[str]:
     return [market.id for market in owned_holdings(game, card.owner, keywords.MARKET)]
 
 
-def _otokoshi_district_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _otokoshi_district_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     return [DrawCard(source.owner), AdjustCounter(target.id, WEALTH, 1)]
 
 
@@ -458,7 +466,9 @@ def _overwhelmed_targets(game: GameState, source: L5RCard) -> list[str]:
     return itself(game, source)
 
 
-def _overwhelmed_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _overwhelmed_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """The enemy leader may move home exactly two units, or decline. An army too small for that
     leaves him nothing to choose."""
     army = opposing_units_in_battle(game, source.owner)
@@ -589,7 +599,9 @@ def _questionable_vassal_cost(game: GameState, source: L5RCard) -> list[Effect]:
     return [PayGold(source.owner, VASSAL_GOLD, "Questionable Vassal")]
 
 
-def _questionable_vassal_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _questionable_vassal_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     return [RangedAttack(VASSAL_RANGED, target.id, source.owner)]
 
 
@@ -615,7 +627,9 @@ def _rout_targets(game: GameState, source: L5RCard) -> list[str]:
     return [card.id for card in personalities_in_play(game)]
 
 
-def _rout_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _rout_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Send the unit home, then destroy one of its attachments.
 
     Moving home keeps the unit together, so the attachments read here are still attached when the
@@ -664,7 +678,7 @@ def _the_shattered_stormfront_of_the_mantis_targets(game: GameState, source: L5R
 
 
 def _the_shattered_stormfront_of_the_mantis_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     return [
         CreateRaidAttack(source.owner),
@@ -806,7 +820,9 @@ def _resolve_yoritomo_bunrakuken_follower(
     return [Destroy(chosen[0], seat)]
 
 
-def _yoritomo_bunrakuken_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _yoritomo_bunrakuken_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     return [RangedAttack(BUNRAKUKEN_RANGED, target.id, source.owner)]
 
 

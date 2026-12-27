@@ -50,7 +50,7 @@ DUEL_ABILITY = Ability(
     label="Open: challenge a target enemy Personality to a duel",
     cost=no_cost,
     targets=_enemy_personalities,
-    effects=lambda game, source, target: [StartDuel(source.id, target.id, source.id)],
+    effects=lambda game, node, source, target: [StartDuel(source.id, target.id, source.id)],
 )
 
 

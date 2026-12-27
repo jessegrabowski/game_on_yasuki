@@ -73,7 +73,7 @@ from yasuki_core.engine.rules.vocabulary.game_events import (
     TurnBoundary,
 )
 from yasuki_core.engine.rules.vocabulary.segments import BattleSegment, Boundary
-from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
+from yasuki_core.engine.rules.vocabulary.work import ActionNode, ResolvingNode
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Negation, Stat
 from yasuki_core.engine.table import DeckKey, ZoneKey, ZoneRole, controller_of, location_of
 from yasuki_core.engine.rules.turn.structure import BEGINNING_OF_TURN
@@ -169,7 +169,9 @@ def _banish_all_shadows_targets(game: GameState, source: L5RCard) -> list[str]:
     ]
 
 
-def _banish_all_shadows_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _banish_all_shadows_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """ "Bow your target Monk or Shugenja: Look at the top four cards": a target bowed by the time
     this resolves bows nothing, so nothing else happens (CR, To). An empty deck leaves only the
     bow."""
@@ -298,7 +300,7 @@ def _resolve_ide_igo_caravan_master_experienced(
 
 
 def _ide_igo_caravan_master_experienced_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     """ "Draw a card, then discard a card." """
     seat = source.owner
@@ -442,7 +444,9 @@ OUTER_WALLS_STRENGTH = 3
 OUTER_WALLS_RANGED_PENALTY = -2
 
 
-def _outer_walls_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _outer_walls_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Strengthen the Province the battle is being fought at."""
     province = game.attack.current_province
     if province is None:
@@ -537,7 +541,7 @@ def _resolve_shinseis_shrine_experienced_search(
 
 
 def _shinseis_shrine_experienced_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     """The search, evaluated as it resolves, so it looks through the deck only after the Interrupt
     step closes."""
@@ -606,7 +610,7 @@ def _resolve_shrine_to_amaterasu_event(
 
 
 def _shrine_to_amaterasu_effects(
-    game: GameState, source: L5RCard, province: ZoneKey
+    game: GameState, node: ActionNode, source: L5RCard, province: ZoneKey
 ) -> list[Effect]:
     """ "Discard a card from your target Province and refill it with your discarded Event,
     face-up." """
@@ -645,7 +649,7 @@ def _the_daimyos_gift_experienced_2_courtesy_targets(game: GameState, source: L5
 
 
 def _the_daimyos_gift_experienced_2_courtesy_effects(
-    game: GameState, source: L5RCard, province: ZoneKey
+    game: GameState, node: ActionNode, source: L5RCard, province: ZoneKey
 ) -> list[Effect]:
     """ "Turn a card in your target Province face-up." A Province holding no face-down card turns
     nothing."""
@@ -653,7 +657,7 @@ def _the_daimyos_gift_experienced_2_courtesy_effects(
 
 
 def _the_daimyos_gift_experienced_2_honor_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     return [GainHonor(source.owner, DAIMYOS_GIFT_HONOR)]
 
@@ -699,7 +703,9 @@ def _traveling_peddler_cost(game: GameState, source: L5RCard) -> list[Effect]:
     ]
 
 
-def _traveling_peddler_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _traveling_peddler_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     return [DrawCard(source.owner)]
 
 

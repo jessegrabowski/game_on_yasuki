@@ -43,7 +43,7 @@ from yasuki_core.engine.rules.vocabulary.game_events import (
 )
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Stat
 from yasuki_core.engine.rules.vocabulary.segments import BattleSegment
-from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
+from yasuki_core.engine.rules.vocabulary.work import ActionNode, ResolvingNode
 from yasuki_core.game_pieces.cards import L5RCard
 
 
@@ -93,7 +93,9 @@ def _double_chi_targets(game: GameState, source: L5RCard) -> list[str]:
     return [duel.duelist_of(source.owner)]
 
 
-def _double_chi_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _double_chi_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """ "Give him Double Chi until the duel ends." """
     return [GrantKeyword(source.id, target.id, keywords.DOUBLE_CHI, DUEL_CONSEQUENCES)]
 
@@ -124,7 +126,9 @@ def _fantastic_gardens_recruit_discount(card: L5RCard, game: GameState, seat: Pl
     return 2 if is_clan(game, seat, ruleset.CRANE) else 0
 
 
-def _fantastic_gardens_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _fantastic_gardens_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Gain 2 Honor."""
     return [GainHonor(source.owner, GARDENS_HONOR)]
 
@@ -165,7 +169,9 @@ def _poisoned_weapon_targets(game: GameState, source: L5RCard) -> list[str]:
     return [] if mine is None else [duel.duelist_of(duel.opponent_of(mine))]
 
 
-def _poisoned_weapon_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _poisoned_weapon_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """The text gives the Chi loss no duration, so it lasts until the end of the turn (CR, Ongoing).
 
     Nothing here ends the duel. A Personality the Chi loss destroys leaves play, and the duel ends
@@ -212,7 +218,9 @@ def _rallying_cry_targets(game: GameState, source: L5RCard) -> list[str]:
     return [source.id] if resolving and units_at(game, attack.current, source.owner) else []
 
 
-def _rallying_cry_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _rallying_cry_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """ "This battle's resolution does not bow your units at the current battlefield." """
     attack = game.attack
     assert attack is not None and attack.current is not None
@@ -253,7 +261,9 @@ def _test_of_might_targets(game: GameState, source: L5RCard) -> list[str]:
     ]
 
 
-def _test_of_might_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _test_of_might_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Having targeted your own duelist, pick the enemy it duels. One ability takes one target, so
     the enemy Personality is a pick of its own, and the Strategy is carried to it."""
     enemies = tuple(

@@ -344,7 +344,7 @@ PARRY_ABILITY = Ability(
     label="Response: gain 1 Honor while a duel is being fought",
     cost=no_cost,
     targets=lambda game, source: [source.id] if game.duel_being_fought is not None else [],
-    effects=lambda game, source, target: [GainHonor(source.owner, 1)],
+    effects=lambda game, node, source, target: [GainHonor(source.owner, 1)],
     hits_every_target=True,
 )
 
@@ -355,7 +355,7 @@ ASKING_PARRY_ABILITY = Ability(
     targets=lambda game, source: [
         card.id for card in personalities_in_play(game) if game.duel_being_fought is not None
     ],
-    effects=lambda game, source, target: [GainHonor(target.owner, 1)],
+    effects=lambda game, node, source, target: [GainHonor(target.owner, 1)],
 )
 
 
@@ -484,7 +484,7 @@ KILL_ABILITY = Ability(
     label="Response: destroy a target enemy Personality",
     cost=no_cost,
     targets=enemy_personalities,
-    effects=lambda game, source, target: [Destroy(target.id, Rulebook.DUEL_RESOLUTION)],
+    effects=lambda game, node, source, target: [Destroy(target.id, Rulebook.DUEL_RESOLUTION)],
     hits_every_target=True,
 )
 

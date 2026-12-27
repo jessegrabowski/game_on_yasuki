@@ -5,11 +5,12 @@ import pytest
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules import interrupts, legality
 from yasuki_core.engine.rules.abilities.activation import (
+    ApplyAbilityEffects,
     ResolveAbility,
     defer_ability,
     lapsed_targets,
 )
-from yasuki_core.engine.rules.abilities.costs import no_cost
+from yasuki_core.engine.rules.abilities.costs import declared_amount, no_cost
 from yasuki_core.engine.rules.abilities.model import Ability, Interrupt, Interruption, TargetGroup
 from yasuki_core.engine.rules.abilities.registry import ability_for
 from yasuki_core.engine.rules.board.queries import (
@@ -18,10 +19,17 @@ from yasuki_core.engine.rules.board.queries import (
     personalities_in_play,
     province_zones,
 )
-from yasuki_core.engine.rules.effects import Bow, Effect, GainHonor, GrantModifier, Move
+from yasuki_core.engine.rules.effects import (
+    Bow,
+    DeclareAmount,
+    Effect,
+    GainHonor,
+    GrantModifier,
+    Move,
+)
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.stats.card_values import effective_force
-from yasuki_core.engine.rules.triggers import begin_action
+from yasuki_core.engine.rules.triggers import begin_action, resolve_effects
 from yasuki_core.engine.rules.turn.action_sequence import submit
 from yasuki_core.engine.rules.turn.sequence import run_stack
 from yasuki_core.engine.rules.vocabulary.actions import (
@@ -89,7 +97,7 @@ def _grouped_ability() -> Ability:
                 count=lambda game, source, picked, offered: (1, 2),
             ),
         ),
-        effects=lambda game, source, target: [Bow(target.id)],
+        effects=lambda game, node, source, target: [Bow(target.id)],
     )
 
 
@@ -139,7 +147,7 @@ def _stale_bound_ability() -> Ability:
                 ),
             ),
         ),
-        effects=lambda game, source, target: [Bow(target.id)],
+        effects=lambda game, node, source, target: [Bow(target.id)],
     )
 
 
@@ -186,7 +194,7 @@ def _heavy_pair_ability() -> Ability:
                 ),
             ),
         ),
-        effects=lambda game, source, target: [Bow(target.id)],
+        effects=lambda game, node, source, target: [Bow(target.id)],
     )
 
 
@@ -241,7 +249,7 @@ def _bow_an_enemy(*effects_before_the_bow: Callable[[L5RCard], Effect]) -> Abili
         timings=(ActionTiming.BATTLE,),
         cost=no_cost,
         targets=lambda game, source: list(opposing_units_in_battle(game, source.owner)),
-        effects=lambda game, source, target: [
+        effects=lambda game, node, source, target: [
             *(make(target) for make in effects_before_the_bow),
             Bow(target.id),
         ],
@@ -313,7 +321,7 @@ def _province_then_enemy_ability() -> Ability:
                 count=lambda game, source, picked, offered: (1, 1),
             ),
         ),
-        effects_for_groups=lambda game, source, groups: [],
+        effects_for_groups=lambda game, node, source, groups: [],
     )
 
 
@@ -323,7 +331,7 @@ def _province_ability() -> Ability:
         cost=no_cost,
         targets=lambda game, source: _own_provinces(game, source, ()),
         targets_provinces=True,
-        effects=lambda game, source, province: [],
+        effects=lambda game, node, source, province: [],
     )
 
 
@@ -374,3 +382,78 @@ def test_a_destroyed_province_is_a_lapsed_target():
         ops.destroy_province(game.table, P2, province)
 
         assert lapsed_targets(game, (targeting,)) == frozenset({province.token})
+
+
+NODE_PROBE = "node_probe_ability"
+
+
+def _noting_its_node(handed: list) -> Ability:
+    def note(game, node, source, target):
+        handed.append(node)
+        return []
+
+    return Ability(
+        timings=(ActionTiming.OPEN,),
+        cost=no_cost,
+        targets=lambda game, source: [source.id],
+        effects=note,
+        hits_every_target=True,
+    )
+
+
+def test_an_ability_taken_under_another_action_reads_the_amount_it_declared_itself():
+    game = two_seat_game()
+    source = put_in_play(game, holding("P2-src", owner=P2, printed_id=NODE_PROBE))
+    handed = []
+    game.action_record = begin_action(game, ActivateAbility("held"), P1)
+    resolve_effects(game, [DeclareAmount(8)])
+    begin_action(game, ActivateAbility(source.id), P2)
+    resolve_effects(game, [DeclareAmount(3)])
+
+    with probe_ability(NODE_PROBE, _noting_its_node(handed)):
+        ApplyAbilityEffects(source.id, (source.id,)).resume(game)
+
+    (node,) = handed
+    assert declared_amount(node) == 3
+
+
+def _held_with_an_interrupt_resolving(game: GameState, source: L5RCard) -> None:
+    game.action_record = begin_action(game, ActivateAbility(source.id), P2)
+    resolve_effects(game, [DeclareAmount(8)])
+    begin_action(game, PlayInterrupt("answer"), P1)
+    resolve_effects(game, [DeclareAmount(3)])
+
+
+def test_a_targeting_that_comes_up_unbuilt_reads_the_amount_of_the_action_answered():
+    game = two_seat_game()
+    source = put_in_play(game, holding("P2-src", owner=P2, printed_id=NODE_PROBE))
+    handed = []
+    _held_with_an_interrupt_resolving(game, source)
+
+    with probe_ability(NODE_PROBE, _noting_its_node(handed)):
+        ResolveAbility(source.id, ((source.id,),)).follow_on(game)
+
+    (node,) = handed
+    assert declared_amount(node) == 8
+
+
+def test_a_targeting_an_interrupt_substitutes_reads_the_amount_of_the_action_answered():
+    game = two_seat_game()
+    source = put_in_play(game, holding("P2-src", owner=P2, printed_id=NODE_PROBE))
+    handed = []
+    _held_with_an_interrupt_resolving(game, source)
+
+    with probe_ability(NODE_PROBE, _noting_its_node(handed)):
+        interrupts._settled(game, ResolveAbility(source.id, ((source.id,),)))
+
+    (node,) = handed
+    assert declared_amount(node) == 8
+
+
+def test_an_ability_resolved_outside_any_action_raises():
+    game = two_seat_game()
+    source = put_in_play(game, holding("P2-src", owner=P2, printed_id=NODE_PROBE))
+
+    with probe_ability(NODE_PROBE, _noting_its_node([])):
+        with pytest.raises(RuntimeError, match="only under the action that took it"):
+            ApplyAbilityEffects(source.id, (source.id,)).resume(game)

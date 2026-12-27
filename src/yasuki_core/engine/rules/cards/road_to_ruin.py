@@ -112,7 +112,7 @@ from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Stat
 from yasuki_core.engine.rules.vocabulary.work import ActionNode, ResolvingNode
 from yasuki_core.engine.rules.gold.payment import offer_self_grant
 from yasuki_core.engine.rules.state import GameState, claim_once_per_turn, used_this_turn
-from yasuki_core.engine.rules.triggers import TriggerContext, choice_resolver, on
+from yasuki_core.engine.rules.triggers import TriggerContext, answered_action, choice_resolver, on
 from yasuki_core.engine.rules.duel.focus_effects import focus_effect
 from yasuki_core.engine.rules.duel.procedure import duel_in_progress, decided_duel
 from yasuki_core.engine.rules.turn.structure import DUEL_CONSEQUENCES
@@ -216,7 +216,7 @@ def _desperate_melee_limits(
 
 
 def _desperate_melee_effects(
-    game: GameState, source: L5RCard, groups: tuple[tuple[L5RCard, ...], ...]
+    game: GameState, node: ActionNode, source: L5RCard, groups: tuple[tuple[L5RCard, ...], ...]
 ) -> list[Effect]:
     """The enemy Followers die together, and then your Personality's own, which the card destroys
     whether or not the melee reached anything."""
@@ -263,7 +263,9 @@ def _dull_tanto_targets(game: GameState, source: L5RCard) -> list[str]:
     return [card.id for card in personalities_in_play(game)]
 
 
-def _dull_tanto_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _dull_tanto_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Two -1F tokens on the target, then destroy this Item. Two separate tokens rather than one
     worth -2F, so an effect that removes a single token removes only 1 Force."""
     return [
@@ -302,7 +304,9 @@ def _grim_reality_targets(game: GameState, source: L5RCard) -> list[str]:
     ]
 
 
-def _grim_reality_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _grim_reality_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     return [Evaluate("grim_reality", source.id, source.owner, (target.id,))]
 
 
@@ -369,7 +373,9 @@ def _houhou_experienced_shots(game: GameState, seat: PlayerId) -> tuple[str, ...
     )
 
 
-def _houhou_experienced_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _houhou_experienced_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Recruit her out of the discard, then shoot. The shot is evaluated rather than built here,
     because it reads the homes as they stand once she has arrived."""
     arrival = Recruit(source.id, from_province=None)
@@ -459,7 +465,7 @@ def _is_that_all_feared(game: GameState, source: L5RCard, picked: PickedTargets)
 
 
 def _is_that_all_fear_effects(
-    game: GameState, source: L5RCard, groups: tuple[tuple[L5RCard, ...], ...]
+    game: GameState, node: ActionNode, source: L5RCard, groups: tuple[tuple[L5RCard, ...], ...]
 ) -> list[Effect]:
     """ "If this bowed an enemy Personality, straighten your Personality": the straightening
     follows the Fear's bow only if that bow happened."""
@@ -484,7 +490,9 @@ def _is_that_all_destroy_targets(game: GameState, source: L5RCard) -> list[str]:
     return [card.id]
 
 
-def _is_that_all_destroy_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _is_that_all_destroy_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     return [Destroy(target.id, source.owner)]
 
 
@@ -535,7 +543,7 @@ def _kakita_harudei_drunkard_targets(game: GameState, source: L5RCard) -> list[s
 
 
 def _kakita_harudei_drunkard_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     return [Bow(target.id)]
 
@@ -581,7 +589,9 @@ def _kitsune_rumiko_cost(game: GameState, source: L5RCard) -> list[Effect]:
     return [] if has_compassion(game, source.owner, source) else bow_cost(game, source)
 
 
-def _kitsune_rumiko_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _kitsune_rumiko_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Gain 1 Honor, or 2 Honor if your Sensei is Beiko Sensei."""
     amount = (
         RUMIKO_HONOR_WITH_BEIKO if cards_named(game, source.owner, BEIKO_SENSEI) else RUMIKO_HONOR
@@ -653,7 +663,7 @@ def _like_a_twig_theirs(game: GameState, source: L5RCard, picked: PickedTargets)
 
 
 def _like_a_twig_effects(
-    game: GameState, source: L5RCard, groups: tuple[tuple[L5RCard, ...], ...]
+    game: GameState, node: ActionNode, source: L5RCard, groups: tuple[tuple[L5RCard, ...], ...]
 ) -> list[Effect]:
     """ "Bow your target Personality's unit to destroy ...": the destruction depends on every card
     of the unit actually bowing (CR, Independence of Effects), read once the bows have resolved.
@@ -803,7 +813,9 @@ def _repairing_the_ruins_targets(game: GameState, source: L5RCard) -> list[str]:
     ]
 
 
-def _repairing_the_ruins_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _repairing_the_ruins_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Discard the Event and put the found Holding in the Province it vacated, permanently +1 Gold
     Cost unless it came from the discard pile."""
     province = province_key_holding(game, source.owner, source.id)
@@ -861,7 +873,9 @@ def _tao_defenders_targets(game: GameState, source: L5RCard) -> list[str]:
     ]
 
 
-def _tao_defenders_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _tao_defenders_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     return [MoveToHand(target.id, source.owner), Destroy(source.id, source.owner)]
 
 
@@ -974,7 +988,7 @@ def _the_hida_ryokans_followers(
     game: GameState, source: L5RCard, picked: PickedTargets
 ) -> list[str]:
     """ "A target Follower from your hand" that some opposed Personality takes for the amount."""
-    paid = declared_amount(game)
+    paid = declared_amount(answered_action(game))
     return list(
         dict.fromkeys(
             follower.id
@@ -989,7 +1003,7 @@ def _the_hida_ryokans_personalities(
 ) -> list[str]:
     """ "Your target opposed Personality" who takes the chosen Follower for the amount."""
     (follower_id,) = picked[0]
-    paid = declared_amount(game)
+    paid = declared_amount(answered_action(game))
     return [
         personality.id
         for follower, personality, price in _the_hida_ryokans_pairings(game, source)
@@ -998,12 +1012,12 @@ def _the_hida_ryokans_personalities(
 
 
 def _the_hida_ryokans_effects(
-    game: GameState, source: L5RCard, groups: tuple[tuple[L5RCard, ...], ...]
+    game: GameState, node: ActionNode, source: L5RCard, groups: tuple[tuple[L5RCard, ...], ...]
 ) -> list[Effect]:
     """Equip the Follower to the Personality, its Gold Cost checked against the amount paid
     (CR, Equip)."""
     (follower,), (personality,) = groups
-    if _the_hida_ryokans_price(game, follower, personality) != declared_amount(game):
+    if _the_hida_ryokans_price(game, follower, personality) != declared_amount(node):
         return []
     return [AttachCard(follower.id, personality.id, equip=True)]
 
@@ -1056,14 +1070,14 @@ def _the_unicorn_expedition_targets(game: GameState, source: L5RCard) -> list[st
 
 
 def _the_unicorn_expedition_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     """If they would be opposed, move the target to the current battlefield, with what each Invest
     the action was paid with adds. Both depend on the move happening, and the straightening is part
     of the same occurrence as the move."""
     if not opposing_units_in_battle(game, source.owner):
         return []
-    invested = declared_options(game)
+    invested = declared_options(node)
     straighten = UNICORN_EXPEDITION_STRAIGHTEN in invested
     unit = unit_of(game, target)
     move = Move(target.id, Location.at_battlefield(game.attack.current))
@@ -1151,7 +1165,9 @@ def _unity_of_spirit_targets(game: GameState, source: L5RCard) -> list[str]:
     return list(opposed_units_in_battle(game, source.owner))
 
 
-def _unity_of_spirit_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _unity_of_spirit_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Straighten the target, and offer a Yojimbo +2F or +2C."""
     straightened: list[Effect] = [Straighten(target.id)]
     if keywords.YOJIMBO not in effective_keywords(game, target):
@@ -1242,7 +1258,9 @@ def _verdant_wilds_targets(game: GameState, source: L5RCard) -> list[str]:
     return [card.id for card in cards_in_play(game, source.owner) if card.bowed]
 
 
-def _verdant_wilds_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _verdant_wilds_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     return [Straighten(target.id)]
 
 

@@ -280,7 +280,7 @@ register_ability(
         label="test",
         cost=lambda game, source: [],
         targets=lambda game, card: [card.id],
-        effects=lambda game, source, target: [AdjustCounter(target.id, WEALTH, 1)],
+        effects=lambda game, node, source, target: [AdjustCounter(target.id, WEALTH, 1)],
         located_at=(CardLocation.PROVINCE,),
     ),
 )
@@ -295,7 +295,7 @@ register_ability(
         label="test",
         cost=lambda game, source: [],
         targets=lambda game, card: [card.id],
-        effects=lambda game, source, target: [AdjustCounter(target.id, WEALTH, 1)],
+        effects=lambda game, node, source, target: [AdjustCounter(target.id, WEALTH, 1)],
         located_at=(CardLocation.HAND,),
     ),
 )
@@ -307,7 +307,7 @@ register_ability(
         label="test",
         cost=lambda game, source: [],
         targets=lambda game, card: [card.id],
-        effects=lambda game, source, target: [AdjustCounter(target.id, WEALTH, 1)],
+        effects=lambda game, node, source, target: [AdjustCounter(target.id, WEALTH, 1)],
     ),
 )
 
@@ -319,7 +319,7 @@ register_ability(
         label="test",
         cost=lambda game, source: [],
         targets=lambda game, card: [card.id],
-        effects=lambda game, source, target: [AdjustCounter(target.id, WEALTH, 1)],
+        effects=lambda game, node, source, target: [AdjustCounter(target.id, WEALTH, 1)],
         repeatable=True,
     ),
 )
@@ -333,7 +333,7 @@ for _key in ("first", "second"):
             label=_key,
             cost=lambda game, source: [],
             targets=lambda game, card: [card.id],
-            effects=lambda game, source, target: [AdjustCounter(target.id, WEALTH, 1)],
+            effects=lambda game, node, source, target: [AdjustCounter(target.id, WEALTH, 1)],
             key=_key,
         ),
     )
@@ -450,7 +450,7 @@ register_ability(
         label="test",
         cost=lambda game, source: [],
         targets=lambda game, card: [card.id],
-        effects=lambda game, source, target: [AdjustCounter(target.id, WEALTH, 1)],
+        effects=lambda game, node, source, target: [AdjustCounter(target.id, WEALTH, 1)],
         located_at=(CardLocation.BATTLEFIELD, CardLocation.PROVINCE),
     ),
 )
@@ -482,7 +482,7 @@ for _key, _amount in (("small", 1), ("large", 3)):
                 held.id for held in game.table.battlefield.cards if held is not card
             ],
             effects=(
-                lambda amount: lambda game, source, target: [
+                lambda amount: lambda game, node, source, target: [
                     AdjustCounter(target.id, WEALTH, amount)
                 ]
             )(_amount),
@@ -616,7 +616,7 @@ for _probe, _tireless in (("test_bows_to_act", False), ("test_acts_while_bowed",
             label="Open: probe",
             cost=no_cost,
             targets=itself,
-            effects=lambda game, source, target: [],
+            effects=lambda game, node, source, target: [],
             hits_every_target=True,
             tireless=_tireless,
         ),
@@ -655,7 +655,7 @@ for _probe, _tireless in (("test_absent_probe", False), ("test_absent_tireless_p
             label="Open: absent probe",
             cost=no_cost,
             targets=itself,
-            effects=lambda game, source, target: [],
+            effects=lambda game, node, source, target: [],
             hits_every_target=True,
             battle_designators=frozenset({BattleDesignator.ABSENT}),
             tireless=_tireless,
@@ -1089,7 +1089,7 @@ register_ability(
         label="test",
         cost=lambda game, source: [],
         targets=lambda game, card: [card.id],
-        effects=lambda game, source, target: [],
+        effects=lambda game, node, source, target: [],
         located_at=(CardLocation.DISCARD,),
     ),
 )
@@ -1132,7 +1132,7 @@ for _key, _limit_key in (("printed", None), ("copy", "printed")):
             label=_key,
             cost=lambda game, source: [],
             targets=lambda game, card: [card.id],
-            effects=lambda game, source, target: [],
+            effects=lambda game, node, source, target: [],
             key=_key,
             limit_key=_limit_key,
         ),

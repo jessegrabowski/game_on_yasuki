@@ -33,7 +33,7 @@ from yasuki_core.engine.rules.rulebook.favor_payment import (
 )
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.stats.card_values import effective_force
-from yasuki_core.engine.rules.triggers import resolve_effects
+from yasuki_core.engine.rules.triggers import answered_action, resolve_effects
 from yasuki_core.engine.rules.turn.action_sequence import submit
 from yasuki_core.engine.rules.turn.structure import ActionRound, BATTLE_SEGMENT_TIMINGS, RoundKind
 from yasuki_core.engine.rules.vocabulary import keywords
@@ -87,7 +87,7 @@ def _clear_probe_registration():
     _ABILITIES.pop(PROBE, None)
 
 
-def _discard_from_hand(game, source, target):
+def _discard_from_hand(game, node, source, target):
     """Discard the first Fate card its controller holds."""
     hand = game.table.zones[ZoneKey(source.owner, ZoneRole.HAND)]
     return [Discard(hand.cards[0].id, source.owner)] if hand.cards else []
@@ -319,7 +319,9 @@ def test_honor_your_oaths_reads_the_favor_without_spending_it():
     game = _oaths_game()
     source, ability = _oaths(game)
 
-    resolve_effects(game, ability.effects(game, source, game.table.cards_by_id["guard"]))
+    resolve_effects(
+        game, ability.effects(game, answered_action(game), source, game.table.cards_by_id["guard"])
+    )
 
     assert location_of(game.table, game.table.cards_by_id["guard"]).is_home
     assert game.favor_holder is PlayerId.P1, "checking the Favor does not spend it"
@@ -340,7 +342,9 @@ def test_nothing_may_discard_the_favor_in_the_seats_place():
     source, ability = _oaths(game)
     put_in_play(game, personality("manjodh", printed_id="manjodh"))
 
-    resolve_effects(game, ability.effects(game, source, game.table.cards_by_id["guard"]))
+    resolve_effects(
+        game, ability.effects(game, answered_action(game), source, game.table.cards_by_id["guard"])
+    )
 
     pending = game.pending
     assert pending is not None
@@ -353,7 +357,9 @@ def test_bowing_the_yojimbo_instead_leaves_the_favor_untouched():
     source, ability = _oaths(game)
     game.action_record.action = ActivateAbility(source.id)
 
-    resolve_effects(game, ability.effects(game, source, game.table.cards_by_id["guard"]))
+    resolve_effects(
+        game, ability.effects(game, answered_action(game), source, game.table.cards_by_id["guard"])
+    )
     submit(game, DecisionResponse(choices=("kakita",)))
 
     assert game.table.cards_by_id["kakita"].bowed
@@ -367,7 +373,9 @@ def test_the_second_clause_can_be_declined():
     game = _oaths_game(yojimbo=True)
     source, ability = _oaths(game)
 
-    resolve_effects(game, ability.effects(game, source, game.table.cards_by_id["guard"]))
+    resolve_effects(
+        game, ability.effects(game, answered_action(game), source, game.table.cards_by_id["guard"])
+    )
     submit(game, DecisionResponse(choices=("Take neither",)))
 
     assert game.table.seats[PlayerId.P1].honor == 0
@@ -379,7 +387,9 @@ def test_the_clause_offers_the_yojimbo_and_the_favor_as_one_question():
     game = _oaths_game(yojimbo=True)
     source, ability = _oaths(game)
 
-    resolve_effects(game, ability.effects(game, source, game.table.cards_by_id["guard"]))
+    resolve_effects(
+        game, ability.effects(game, answered_action(game), source, game.table.cards_by_id["guard"])
+    )
 
     pending = game.pending
     assert pending.candidates == ("kakita",)
@@ -391,7 +401,9 @@ def test_the_clause_offers_the_yojimbo_and_the_favor_as_one_question():
 def test_the_favor_can_be_discarded_with_no_yojimbo_to_bow():
     game = _oaths_game()
     source, ability = _oaths(game)
-    resolve_effects(game, ability.effects(game, source, game.table.cards_by_id["guard"]))
+    resolve_effects(
+        game, ability.effects(game, answered_action(game), source, game.table.cards_by_id["guard"])
+    )
     assert game.pending.candidates == (), "no Yojimbo, so nothing on the board answers the clause"
 
     submit(game, DecisionResponse(choices=(DISCARD_THE_FAVOR,)))
@@ -421,7 +433,9 @@ def test_a_bowed_yojimbo_cannot_pay_for_the_second_clause():
     source, ability = _oaths(game)
     game.table.cards_by_id["kakita"].bow()
 
-    resolve_effects(game, ability.effects(game, source, game.table.cards_by_id["guard"]))
+    resolve_effects(
+        game, ability.effects(game, answered_action(game), source, game.table.cards_by_id["guard"])
+    )
 
     assert game.pending is not None
     assert "Bow your target Yojimbo" not in game.pending.candidates
@@ -436,7 +450,7 @@ def test_the_second_clause_is_not_offered_when_neither_half_can_be_paid():
     target = game.table.cards_by_id["guard"]
     DiscardFavor(PlayerId.P1).perform(game)
 
-    resolve_effects(game, ability.effects(game, source, target))
+    resolve_effects(game, ability.effects(game, answered_action(game), source, target))
 
     assert location_of(game.table, target).is_home
     assert game.pending is None, "nothing to ask"
@@ -499,7 +513,7 @@ def _bow_a_personality(keywords_printed: frozenset[str]) -> Ability:
         label="Open: bow a target Personality",
         cost=no_cost,
         targets=lambda game, source: [card.id for card in owned_personalities(game, source.owner)],
-        effects=lambda game, source, target: [Bow(target.id)],
+        effects=lambda game, node, source, target: [Bow(target.id)],
     )
 
 
@@ -679,7 +693,7 @@ WEAPON_BATTLE = Ability(
     label="Battle, bow: nothing",
     cost=bow_cost,
     targets=itself,
-    effects=lambda game, source, target: [],
+    effects=lambda game, node, source, target: [],
 )
 
 

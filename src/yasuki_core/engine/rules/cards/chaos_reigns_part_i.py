@@ -16,7 +16,7 @@ from yasuki_core.engine.rules.board.queries import has_keyword, owned_personalit
 from yasuki_core.engine.rules.duel.procedure import challenge_cost
 from yasuki_core.engine.rules.stats.stat_grants import card_stat_grant
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Stat
-from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
+from yasuki_core.engine.rules.vocabulary.work import ActionNode, ResolvingNode
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming, ActivateAbility
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
 from yasuki_core.engine.rules.effects import (
@@ -79,7 +79,9 @@ def _caravansary_targets(game: GameState, source: L5RCard) -> list[str]:
     return [source.id] if mine else []
 
 
-def _caravansary_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _caravansary_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     return [AdjustCounter(source.id, WEALTH, 1)]
 
 
@@ -140,7 +142,7 @@ def _hida_gojiro_tetsubo_master_experienced_targets(game: GameState, source: L5R
 
 
 def _hida_gojiro_tetsubo_master_experienced_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     """ "You may use its printed abilities one additional time. If the target is a Tetsubo,
     straighten it." """
@@ -188,7 +190,9 @@ def _honor_your_oaths_bowable_yojimbo(game: GameState, seat: PlayerId) -> tuple[
     )
 
 
-def _honor_your_oaths_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _honor_your_oaths_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Move the target home, then offer the clause that buys an honor and a card.
 
     The two ways to buy it are offered together and only when each can actually be met, so a seat
@@ -287,7 +291,9 @@ def _latest_fashions_targets(game: GameState, source: L5RCard) -> list[str]:
     return [source.id] if from_wearer or wearer.id in action_targets(game) else []
 
 
-def _latest_fashions_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _latest_fashions_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     return [GainHonor(source.owner, FASHIONS_HONOR)]
 
 

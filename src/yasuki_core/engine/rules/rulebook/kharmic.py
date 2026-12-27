@@ -13,6 +13,7 @@ from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.triggers import TriggerContext
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming
+from yasuki_core.engine.rules.vocabulary.work import ActionNode
 from yasuki_core.game_pieces.cards import L5RCard
 
 # What the Kharmic rulebook abilities cost to use.
@@ -73,11 +74,15 @@ def _kharmic_cost(game: GameState, source: L5RCard) -> list[Effect]:
     return [PayGold(source.owner, KHARMIC_COST, keywords.KHARMIC)]
 
 
-def _kharmic_draw_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _kharmic_draw_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     return [Discard(source.id, source.owner), DrawCard(source.owner)]
 
 
-def _kharmic_refill_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _kharmic_refill_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     vacated = province_key_of(game, source.owner, source.id)
     return [Discard(source.id, source.owner), RefillProvince(vacated, face_up=True)]
 

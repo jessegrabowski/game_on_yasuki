@@ -95,11 +95,11 @@ Fate card", and the cards it was pointed at with {func}`~.action_targets`, for "
 Personality". What an Interrupt or a Response does is left out of both, since a Strategy played as
 an Interrupt to your opponent's action is your doing and not the action's.
 
-{func}`~.declared_amount` and {func}`~.declared_options` read the action answered too, since the
-Interrupt step builds the held action's effects to forecast them while an Interrupt is resolving.
-
-A choice resolver is handed the node now resolving, which {func}`~.resolving_node` builds from the
-record on top of `resolving`, and reads its own action there.
+An ability's `effects` and a choice resolver are handed the node of their own action and read it
+there, and {func}`~.declared_amount` and {func}`~.declared_options` take that node. The node is
+built from the record on top of `resolving`, which {func}`~.resolving_node` reads. A targeting
+that an Interrupt substitutes is built while the Interrupt is on top, so its effects are handed
+{func}`~.answered_action`, the node of `action_record`.
 
 `turn_events` is the same
 record for the whole turn, steps included, and `ActionResolved` is on it once per action, so a card

@@ -328,7 +328,7 @@ RANGED_ABILITY = Ability(
     targets=lambda game, source: [
         card.id for card in personalities_in_play(game) if card.owner is not source.owner
     ],
-    effects=lambda game, source, target: [RangedAttack(3, target.id, source.owner)],
+    effects=lambda game, node, source, target: [RangedAttack(3, target.id, source.owner)],
 )
 
 

@@ -74,7 +74,7 @@ RING_ABILITY = Ability(
     label="Open: bow: gain 1 Honor",
     cost=bow_cost,
     targets=itself,
-    effects=lambda game, source, target: [GainHonor(source.owner, 1)],
+    effects=lambda game, node, source, target: [GainHonor(source.owner, 1)],
     hits_every_target=True,
     key="gain",
 )
@@ -283,7 +283,7 @@ def _variable_cost_game(ability_keywords, fixed_gold):
             ),
         ],
         targets=itself,
-        effects=lambda game, source, target: [],
+        effects=lambda game, node, source, target: [],
         keywords=ability_keywords,
     )
     return game, source, ability

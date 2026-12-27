@@ -38,7 +38,7 @@ from yasuki_core.engine.rules.vocabulary.game_events import (
     ActionResolved,
     BattleResolved,
 )
-from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
+from yasuki_core.engine.rules.vocabulary.work import ActionNode, ResolvingNode
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.interrupts import held_action_timings
 from yasuki_core.engine.rules.turn.structure import END_OF_BATTLE
@@ -88,7 +88,9 @@ def _ring_of_air_targets(game: GameState, source: L5RCard) -> list[str]:
     ]
 
 
-def _ring_of_air_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _ring_of_air_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     return [Straighten(target.id)]
 
 
@@ -175,7 +177,9 @@ def _ring_of_fire_targets(game: GameState, source: L5RCard) -> list[str]:
     ]
 
 
-def _ring_of_fire_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _ring_of_fire_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     evaluation = Evaluate("ring_of_fire", source.id, source.owner, (target.id,))
     return [DelayedEffect(evaluation, END_OF_BATTLE)]
 
@@ -236,7 +240,9 @@ register_entry(
 )
 
 
-def _ring_of_the_void_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _ring_of_the_void_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     return [DrawCard(source.owner), Evaluate("ring_of_the_void", source.id, source.owner)]
 
 
@@ -317,7 +323,9 @@ def _ring_of_water_targets(game: GameState, source: L5RCard) -> list[str]:
     return here + elsewhere
 
 
-def _ring_of_water_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _ring_of_water_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     current = game.attack.current
     if location_of(game.table, target).battlefield == current:
         return [Move(target.id, Location.home(controller_of(game.table, target)))]

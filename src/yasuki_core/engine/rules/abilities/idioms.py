@@ -51,7 +51,7 @@ from yasuki_core.engine.rules.vocabulary.game_events import (
     BattleResolved,
     Destroying,
 )
-from yasuki_core.engine.rules.vocabulary.work import Provenance, ResolvingNode
+from yasuki_core.engine.rules.vocabulary.work import ActionNode, Provenance, ResolvingNode
 from yasuki_core.ruleset import RingEntry
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.counters import WEALTH
@@ -145,7 +145,9 @@ def register_entry(
             and clears in effective_keywords(game, card)
         ]
 
-    def effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+    def effects(
+        game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+    ) -> list[Effect]:
         return [
             PutIntoPlay(source.id),
             Simultaneously(
@@ -362,7 +364,9 @@ def register_event_entry(
     def targets(game: GameState, source: L5RCard) -> list[str]:
         return [source.id] if may_join(game, source.owner, source) else []
 
-    def effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+    def effects(
+        game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+    ) -> list[Effect]:
         return [PutIntoPlay(source.id)]
 
     register_ability(
@@ -629,7 +633,9 @@ def _terrain_entry_targets(game: GameState, source: L5RCard) -> list[str]:
     return [source.id] if may_join(game, source.owner, source) else []
 
 
-def _terrain_entry_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _terrain_entry_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     attack = game.attack
     assert attack is not None and attack.current is not None
     standing = tuple(card.id for card in terrains_at(game, attack.current))
@@ -709,7 +715,9 @@ def register_terrain(
     )
 
 
-def plus_one_gp_this_turn(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def plus_one_gp_this_turn(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     return [
         GrantModifier(source.id, target.id, Stat.GOLD_PRODUCTION, 1, Duration.UNTIL_END_OF_TURN)
     ]

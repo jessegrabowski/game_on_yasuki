@@ -17,7 +17,7 @@ from yasuki_core.engine.rules.effects import (
 )
 from yasuki_core.engine.rules.state import GameState, seat_once_key
 from yasuki_core.engine.rules.vocabulary.actions import Action, ActionTiming, ActivateAbility
-from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
+from yasuki_core.engine.rules.vocabulary.work import ActionNode, ResolvingNode
 from yasuki_core.engine.table import DeckKey
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import CYCLE_PROXY_ID, Side
@@ -62,7 +62,9 @@ def _cycle_targets(game: GameState, source: L5RCard) -> list[str]:
     return itself(game, source) if cycle_candidates(game, seat) else []
 
 
-def _cycle_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _cycle_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     seat = source.owner
     candidates = tuple(card.id for card in cycle_candidates(game, seat))
     return [

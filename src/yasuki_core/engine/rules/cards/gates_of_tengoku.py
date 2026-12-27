@@ -84,13 +84,13 @@ from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.units.composition import followers_of, is_follower, unit_force
 from yasuki_core.engine.rules.units.membership import attached_to, attachments_of
 from yasuki_core.engine.rules.turn.structure import END_OF_TURN, Boundary
-from yasuki_core.engine.rules.triggers import TriggerContext, choice_resolver, on
+from yasuki_core.engine.rules.triggers import TriggerContext, answered_action, choice_resolver, on
 from yasuki_core.engine.rules.board.queries import rightmost_province, sincerity_seed_targets
 from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.engine.rules.board.clans import card_alignments
 from yasuki_core.engine.rules.rulebook.equip import equip_discount
 from yasuki_core.engine.rules.vocabulary.modifiers import CompassionGrant, Duration, Negation
-from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
+from yasuki_core.engine.rules.vocabulary.work import ActionNode, ResolvingNode
 from yasuki_core.engine.table import DeckKey, Location, controller_of, location_of
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.constants import Side
@@ -178,7 +178,7 @@ def _hida_o_win_experienced_equip_discount(
 
 
 def _hida_o_win_experienced_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     """ "Melee 3, with +1 strength if the target is a non-Spider Clan Shadowlands card", read off
     the target as the ability resolves."""
@@ -388,7 +388,7 @@ def _matsu_chizuki_experienced_targets(game: GameState, source: L5RCard) -> list
 
 
 def _matsu_chizuki_experienced_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     return [MeleeAttack(CHIZUKI_MELEE, target.id, source.owner)]
 
@@ -603,7 +603,7 @@ def _shrine_of_compassion_experienced_targets(game: GameState, source: L5RCard) 
 
 
 def _shrine_of_compassion_experienced_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     """Effects from or upon the target are treated as if you have Compassion."""
     grant = CompassionGrant(source.id, source.owner, Duration.UNTIL_END_OF_TURN, target.id)
@@ -690,7 +690,9 @@ def _shrine_of_sincerity_targets(game: GameState, card: L5RCard) -> list[str]:
     return sincerity_seed_targets(game, card.owner)
 
 
-def _shrine_of_sincerity_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _shrine_of_sincerity_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     return [AdjustCounter(target.id, SINCERITY, 1)]
 
 
@@ -811,14 +813,14 @@ def _the_bad_death_of_hida_daizu_cost(game: GameState, source: L5RCard) -> list[
 def _the_bad_death_of_hida_daizu_targets(game: GameState, source: L5RCard) -> list[str]:
     """The Personalities whose unit costs no more than the amount paid. An amount below every unit
     reaches none, and the card does nothing more (CR, Action Sequence step E)."""
-    paid = declared_amount(game)
+    paid = declared_amount(answered_action(game))
     if paid is None:
         return []
     return [card.id for card in personalities_in_play(game) if unit_gold_cost(game, card) <= paid]
 
 
 def _the_bad_death_of_hida_daizu_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     """The target stays in play until the turn ends, and the card banishes itself rather than
     reaching the discard through step F."""
@@ -911,7 +913,7 @@ def _togashi_noritada_defender_of_the_high_house_experienced_targets(
 
 
 def _togashi_noritada_defender_of_the_high_house_experienced_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     return [Bow(target.id)]
 
@@ -1028,7 +1030,7 @@ def _yoritomo_robusuta_master_of_gaijin_pepper_targets(
 
 
 def _yoritomo_robusuta_master_of_gaijin_pepper_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     return [AdjustCounter(target.id, EXPLOSIVE, 1)]
 

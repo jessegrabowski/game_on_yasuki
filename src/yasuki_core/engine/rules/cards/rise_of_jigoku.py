@@ -110,7 +110,7 @@ from yasuki_core.engine.rules.vocabulary.decisions import (
     TotalAtMost,
 )
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Stat
-from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
+from yasuki_core.engine.rules.vocabulary.work import ActionNode, ResolvingNode
 from yasuki_core.engine.rules.rulebook.kharmic import is_kharmic_action
 from yasuki_core.engine.rules.board.counts_as import Asking
 from yasuki_core.engine.rules.duel.focus_effects import focus_effect
@@ -121,6 +121,7 @@ from yasuki_core.game_pieces.counters import FIRE
 from yasuki_core.engine.rules.triggers import (
     TriggerContext,
     action_did,
+    answered_action,
     choice_resolver,
     on,
     raised_by,
@@ -148,7 +149,9 @@ def _a_terrible_glory_targets(game: GameState, source: L5RCard) -> list[str]:
     ]
 
 
-def _a_terrible_glory_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _a_terrible_glory_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """The +3F runs to the end of the turn, as a change with no printed duration does (CR,
     Ongoing)."""
     return [
@@ -271,7 +274,9 @@ def _blood_of_fu_leng_targets(game: GameState, source: L5RCard) -> list[str]:
     ]
 
 
-def _blood_of_fu_leng_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _blood_of_fu_leng_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Bow the performer, then target an enemy Personality with lower Chi."""
     enemies = _blood_of_fu_leng_lower(game, source, target)
     return [
@@ -362,7 +367,9 @@ def _chuda_kuri_response_targets(game: GameState, source: L5RCard) -> list[str]:
     return [source.id]
 
 
-def _chuda_kuri_response_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _chuda_kuri_response_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Taint as many Personalities as Kuri had Chi when he left play. Fewer Personalities on the
     board than that taints all of them."""
     departure = game.last_known.get(source.id)
@@ -399,7 +406,9 @@ def _chuda_kuri_battle_targets(game: GameState, source: L5RCard) -> list[str]:
     return [card.id for card in personalities_in_play(game)]
 
 
-def _chuda_kuri_battle_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _chuda_kuri_battle_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Destroy Kuri, then put the three things he can do to the target. Burning is on offer only
     while the target is Shadowlands, read as the choice is put. He is destroyed first, so the
     Response his death opens is offered for this same action."""
@@ -478,7 +487,7 @@ def _draw_strength_from_your_oaths_targets(game: GameState, source: L5RCard) -> 
 
 
 def _draw_strength_from_your_oaths_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     """Bow the target, then aim the Melee Attack at a card in the enemy army, if there is one. The
     Choose carries the bowed Personality, whose Chi the resolver reads."""
@@ -560,7 +569,7 @@ def _forgotten_mine_receiver(game: GameState, source: L5RCard, picked: PickedTar
 
 
 def _forgotten_mine_transfer_effects(
-    game: GameState, source: L5RCard, groups: tuple[tuple[L5RCard, ...], ...]
+    game: GameState, node: ActionNode, source: L5RCard, groups: tuple[tuple[L5RCard, ...], ...]
 ) -> list[Effect]:
     """A transferred card is not paid for (CR, Transfer)."""
     (attachment,), _, (receiver,) = groups
@@ -609,7 +618,7 @@ def _forgotten_mine_discarded(game: GameState, source: L5RCard) -> list[L5RCard]
 def _forgotten_mine_equipped(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
     """ "A target attachment from your discard pile" one of your Personalities could be Equipped
     with for the amount paid (CR, Equip)."""
-    paid = declared_amount(game)
+    paid = declared_amount(answered_action(game))
     return [
         card.id
         for card in _forgotten_mine_discarded(game, source)
@@ -635,7 +644,7 @@ def _forgotten_mine_bears(
 
 def _forgotten_mine_bearers(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
     attachment = game.table.cards_by_id[picked[0][0]]
-    paid = declared_amount(game)
+    paid = declared_amount(answered_action(game))
     return [
         bearer.id
         for bearer in owned_personalities(game, source.owner)
@@ -644,7 +653,7 @@ def _forgotten_mine_bearers(game: GameState, source: L5RCard, picked: PickedTarg
 
 
 def _forgotten_mine_equip_effects(
-    game: GameState, source: L5RCard, groups: tuple[tuple[L5RCard, ...], ...]
+    game: GameState, node: ActionNode, source: L5RCard, groups: tuple[tuple[L5RCard, ...], ...]
 ) -> list[Effect]:
     """ "Destroy this Holding to Equip": the attachment comes only if the Holding is destroyed."""
     (attachment,), (bearer,) = groups
@@ -708,7 +717,9 @@ def _heart_of_honor_targets(game: GameState, source: L5RCard) -> list[str]:
     return [card.id for card in owned_personalities(game, source.owner)]
 
 
-def _heart_of_honor_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _heart_of_honor_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Straighten the target, and pay the honorable half only under the Battle designator.
 
     "If this was taken as a Battle action" is read off the Action Round the card was played in
@@ -790,7 +801,7 @@ def _hida_zaiberu_experienced_limits(
 
 
 def _hida_zaiberu_experienced_effects(
-    game: GameState, source: L5RCard, groups: tuple[tuple[L5RCard, ...], ...]
+    game: GameState, node: ActionNode, source: L5RCard, groups: tuple[tuple[L5RCard, ...], ...]
 ) -> list[Effect]:
     """One phrase bows them, so they bow at once, and Zaiberu straightens for a single target
     under half his Force."""
@@ -828,7 +839,9 @@ def _i_do_not_forget_targets(game: GameState, source: L5RCard) -> list[str]:
     return [card.id for card in personalities_in_play(game) if card.dishonorable]
 
 
-def _i_do_not_forget_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _i_do_not_forget_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Their controller loses Honor equal to their printed Personal Honor or 1, whichever is
     higher. The face-up hand discard and "you may not ally with them" are not modeled: nothing
     reveals a hand card to another player's action, and alliances do not exist."""
@@ -864,7 +877,9 @@ register_event_entry(
 JADE_LEGION_MELEE = 3
 
 
-def _jade_legion_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _jade_legion_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """The attack alone. Whether it destroyed anything is not known until it resolves, so the
     straighten rides on the destruction rather than being queued behind the attack."""
     return [MeleeAttack(JADE_LEGION_MELEE, target.id, source.owner)]
@@ -998,7 +1013,9 @@ def _mishime_sensei_targets(game: GameState, source: L5RCard) -> list[str]:
     return [card.id for card in owned_personalities(game, source.owner) if not card.bowed]
 
 
-def _mishime_sensei_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _mishime_sensei_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Bow the target, then ask whether to finish him. Both answers make the Oni, so the question
     settles how long it stays rather than whether it arrives."""
     return [
@@ -1061,7 +1078,9 @@ def _modest_farm_targets(game: GameState, card: L5RCard) -> list[str]:
     return affordable
 
 
-def _modest_farm_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _modest_farm_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Recruit the target out of sequence, then offer to destroy Modest Farm to straighten it. The
     offer follows the recruit and anything the recruited card's entry causes."""
     question = f"Destroy {source.name} to straighten {target.name}?"
@@ -1114,7 +1133,9 @@ def _ninube_kaede_targets(game: GameState, source: L5RCard) -> list[str]:
     ]
 
 
-def _ninube_kaede_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _ninube_kaede_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Take the target, hand Kaede to the seat that lost him, and give both back when the turn
     ends. Each previous controller is read before either card changes controller."""
     seat = controller_of(game.table, source)
@@ -1180,7 +1201,9 @@ def _rural_market_targets(game: GameState, card: L5RCard) -> list[str]:
     return [farm.id for farm in owned_holdings(game, card.owner, keywords.FARM) if farm.bowed]
 
 
-def _rural_market_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _rural_market_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     return [Straighten(target.id)]
 
 
@@ -1300,7 +1323,7 @@ def _seven_heavens_strike_targets(game: GameState, source: L5RCard) -> list[str]
 
 
 def _seven_heavens_strike_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     """Bow the target, then the Ranged attack. Its strength counts the Rings once it resolves."""
     reachable = tuple(attack_targets(game, source, RangedAttack))
@@ -1370,7 +1393,9 @@ def _shinjo_fields_targets(game: GameState, source: L5RCard) -> list[str]:
     return [personality.id for personality in owned_personalities(game, source.owner)]
 
 
-def _shinjo_fields_effects(game: GameState, source: L5RCard, target: L5RCard) -> list[Effect]:
+def _shinjo_fields_effects(
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
+) -> list[Effect]:
     """Cavalry for the rest of the turn, then the offer to spend the Holding on a rider to match.
 
     The keyword is given whatever the seat says next: only the Follower is optional.
@@ -1429,7 +1454,7 @@ TEMPLES_TYPES = (
 
 
 def _temples_of_gisei_toshi_effects(
-    game: GameState, source: L5RCard, target: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard, target: L5RCard
 ) -> list[Effect]:
     """Name the type first, so the look that follows knows which cards it offers."""
     return [

@@ -26,6 +26,7 @@ yasuki_core.engine.rules.triggers
     action_did
     action_performed
     action_recruited
+    answered_action
     apply_effect
     as_modified
     at_cap

@@ -466,6 +466,12 @@ def resolving_node(game: GameState) -> ResolvingNode | None:
     return _standing_node(resolving[-1], walking=None)
 
 
+def answered_action(game: GameState) -> ActionNode:
+    """The action last taken outside a step, which an Interrupt or a Response answers, as its node
+    of the resolution tree with everything that has resolved beneath it so far."""
+    return _action_node(game.action_record, walking=None)
+
+
 def resolve_choice(
     game: GameState,
     resolver: str,

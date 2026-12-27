@@ -34,7 +34,12 @@ from yasuki_core.engine.rules.rulebook.recruit import RECRUIT, RECRUIT_WITH_INVE
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.stats.card_values import effective_force, effective_province_strength
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
-from yasuki_core.engine.rules.triggers import choice_resolver, fire, resolve_effects
+from yasuki_core.engine.rules.triggers import (
+    answered_action,
+    choice_resolver,
+    fire,
+    resolve_effects,
+)
 from yasuki_core.engine.rules.turn.action_sequence import submit
 from yasuki_core.engine.rules.turn.structure import DUEL_CONSEQUENCES
 from yasuki_core.engine.rules.units.membership import attachments_of
@@ -462,7 +467,12 @@ def test_the_band_asks_nothing_once_no_player_still_holds_more_cards_than_you():
     session = _band_game(mine=3, theirs=3)
     band = session.game.table.cards_by_id["band"]
 
-    resolve_effects(session.game, ability_for(session.game, band).effects(session.game, band, band))
+    resolve_effects(
+        session.game,
+        ability_for(session.game, band).effects(
+            session.game, answered_action(session.game), band, band
+        ),
+    )
 
     assert session.game.pending is None
     assert len(_hand(session, P2)) == 3
@@ -702,7 +712,7 @@ GIHEI_ABILITY = Ability(
     targets=lambda game, source: [
         card.id for card in personalities_in_play(game) if card.owner is not source.owner
     ],
-    effects=lambda game, source, target: [Dishonor(target.id, source.owner)],
+    effects=lambda game, node, source, target: [Dishonor(target.id, source.owner)],
 )
 
 
@@ -1262,7 +1272,7 @@ def _resolve_probe_destroy_duel_loser(
 def _battle_duel(*, loser_destroyed: bool) -> Ability:
     """A Battle challenge of the guard whose consequence destroys the loser, or does nothing."""
 
-    def effects(game, source, target):
+    def effects(game, node, source, target):
         challenge = [StartDuel(source.id, target.id, source.id)]
         if not loser_destroyed:
             return challenge
@@ -1476,7 +1486,7 @@ def _probe_that_destroys(victim: str) -> Ability:
         timings=(ActionTiming.OPEN,),
         cost=no_cost,
         targets=lambda game, source: [victim],
-        effects=lambda game, source, target: [Destroy(target.id, source.owner)],
+        effects=lambda game, node, source, target: [Destroy(target.id, source.owner)],
         hits_every_target=True,
     )
 
@@ -1487,7 +1497,7 @@ def _probe_that_bows(victim: str) -> Ability:
         timings=(ActionTiming.OPEN,),
         cost=no_cost,
         targets=lambda game, source: [victim],
-        effects=lambda game, source, target: [Bow(target.id)],
+        effects=lambda game, node, source, target: [Bow(target.id)],
         hits_every_target=True,
     )
 

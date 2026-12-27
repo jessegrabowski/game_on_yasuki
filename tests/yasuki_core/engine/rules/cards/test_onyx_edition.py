@@ -245,7 +245,7 @@ MOVE_ABILITY = Ability(
     label="Battle: move a target enemy Personality home",
     cost=no_cost,
     targets=_enemy_personalities,
-    effects=lambda game, source, target: [Move(target.id, Location.home(target.owner))],
+    effects=lambda game, node, source, target: [Move(target.id, Location.home(target.owner))],
 )
 
 
@@ -381,7 +381,7 @@ register_ability(
         label="Favor Open: nothing",
         cost=no_cost,
         targets=itself,
-        effects=lambda game, source, target: [],
+        effects=lambda game, node, source, target: [],
         hits_every_target=True,
         repeatable=True,
     ),
