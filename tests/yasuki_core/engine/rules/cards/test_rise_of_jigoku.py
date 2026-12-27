@@ -31,7 +31,7 @@ from yasuki_core.engine.rules.effects import (
 from yasuki_core.engine.rules.gold.production import effective_gold_production
 from yasuki_core.engine.rules.rulebook.equip import may_attach
 from yasuki_core.engine.rules.rulebook.kharmic import KHARMIC_DRAW
-from yasuki_core.engine.rules.rulebook.recruit import RECRUIT, recruitable
+from yasuki_core.engine.rules.rulebook.recruit import RECRUIT, may_be_recruited
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.stats.card_values import (
     effective_chi,
@@ -794,12 +794,12 @@ def test_mishime_blocks_honor_loss_only_from_his_controllers_own_cards(
 
 
 @pytest.mark.parametrize(
-    ("with_mishime", "owner", "recruitable_ids"),
-    [(True, P1, ["proud"]), (False, P1, []), (True, P2, [])],
+    ("with_mishime", "owner", "recruited"),
+    [(True, P1, True), (False, P1, False), (True, P2, False)],
     ids=["his controller", "no waiver in play", "the opposing seat"],
 )
 def test_mishime_waives_an_honor_requirement_only_for_his_own_controller(
-    with_mishime, owner, recruitable_ids
+    with_mishime, owner, recruited
 ):
     # "...and may ignore Honor Requirements." Mishime is P1's, and the waiver is read off the
     # board, so it reaches the seat controlling him and nobody else.
@@ -807,7 +807,7 @@ def test_mishime_waives_an_honor_requirement_only_for_his_own_controller(
     game.table.seats[owner].honor = -2
     proud = register(game.table, personality("proud", owner=owner, honor_requirement=5))
 
-    assert recruitable(game, proud) == recruitable_ids
+    assert may_be_recruited(game, proud) is recruited
 
 
 def test_mishime_does_not_target_a_bowed_personality():

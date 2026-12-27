@@ -198,20 +198,25 @@ def is_recruit(action: Action) -> TypeGuard[ActivateAbility]:
     )
 
 
-def recruitable(game: GameState, source: L5RCard) -> list[str]:
-    """Itself, when its controller may Recruit it (CR, Recruit): a Holding or a Personality that
-    the limits on copies and its own "May only be Recruited by" text let into play, and a
-    Personality whose Honor Requirement its controller's Family Honor meets. A dash never withholds,
-    and neither does a requirement the seat may ignore, whether for its lost Honor or for a card it
-    controls that waives every requirement."""
-    seat = source.owner
-    if not isinstance(source.printed, HoldingPrint | PersonalityPrint):
-        return []
-    if not may_join(game, seat, source) or not may_recruit(game, seat, source):
-        return []
-    if not meets_honor_requirement(game, source):
-        return []
-    return [source.id]
+def recruitable(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
+    """The targets of an ability that Recruits its own card: itself, when
+    :func:`may_be_recruited`."""
+    return [source.id] if may_be_recruited(game, source) else []
+
+
+def may_be_recruited(game: GameState, card: L5RCard) -> bool:
+    """Whether ``card``'s owner may Recruit it (CR, Recruit): a Holding or a Personality that the
+    limits on copies and its own "May only be Recruited by" text let into play, and a Personality
+    whose Honor Requirement its owner's Family Honor meets. A dash never withholds, and neither
+    does a requirement the seat may ignore, whether for its lost Honor or for a card it controls
+    that waives every requirement."""
+    seat = card.owner
+    return (
+        isinstance(card.printed, HoldingPrint | PersonalityPrint)
+        and may_join(game, seat, card)
+        and may_recruit(game, seat, card)
+        and meets_honor_requirement(game, card)
+    )
 
 
 # Cards whose controller may ignore every Personality's Honor Requirement, keyed on printed id.
@@ -284,12 +289,6 @@ def recruit_from_its_province(
     return recruit_effects(game, _arrival(game, source))
 
 
-def recruit_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
-    """The targets of an ability that Recruits its own card: itself, where :func:`recruitable` lets
-    its controller Recruit it."""
-    return recruitable(game, source)
-
-
 def _arrival(game: GameState, card: L5RCard, *, proclaim: bool = False) -> Recruit:
     return Recruit(
         card.id, from_province=province_key_holding(game, card.owner, card.id), proclaim=proclaim
@@ -297,7 +296,7 @@ def _arrival(game: GameState, card: L5RCard, *, proclaim: bool = False) -> Recru
 
 
 def _proclaimable(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
-    return recruitable(game, source) if can_proclaim(game, source) else []
+    return recruitable(game, node, source) if can_proclaim(game, source) else []
 
 
 def _recruit_and_proclaim(
@@ -307,7 +306,7 @@ def _recruit_and_proclaim(
 
 
 def _investable(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
-    return recruitable(game, source) if invest_amounts(game, source) is not None else []
+    return recruitable(game, node, source) if invest_amounts(game, source) is not None else []
 
 
 def _recruit_with_invest_gold(game: GameState, source: L5RCard) -> list[Effect]:
@@ -367,7 +366,7 @@ def _register_recruit(
 # Repeatable Dynasty, (pay Gold): bring a target face-up Personality or Holding from your Province
 # into play (CR, Recruit). Proclaiming and Investing are chosen with the Recruit, so each is a way of
 # taking it.
-_register_recruit(RECRUIT, "Recruit", recruit_targets, recruit_gold, recruit_from_its_province)
+_register_recruit(RECRUIT, "Recruit", recruitable, recruit_gold, recruit_from_its_province)
 _register_recruit(
     RECRUIT_AND_PROCLAIM, "Recruit & Proclaim", _proclaimable, recruit_gold, _recruit_and_proclaim
 )

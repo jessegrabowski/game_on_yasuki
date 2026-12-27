@@ -89,7 +89,7 @@ from yasuki_core.engine.rules.rulebook.recruit import (
     recruit_card,
     recruit_from_its_province,
     recruit_gold,
-    recruit_targets,
+    recruitable,
     refill_face_up,
 )
 from yasuki_core.engine.rules.rulebook.recruit_restrictions import register_recruit_restriction
@@ -5744,7 +5744,7 @@ register_ability(
         timings=(ActionTiming.OPEN,),
         keywords=frozenset({keywords.POLITICAL}),
         cost=recruit_gold,
-        targets=recruit_targets,
+        targets=recruitable,
         effects=recruit_from_its_province,
         hits_every_target=True,
         located_at=(CardLocation.PROVINCE,),

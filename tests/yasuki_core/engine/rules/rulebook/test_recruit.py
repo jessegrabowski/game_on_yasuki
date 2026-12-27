@@ -107,18 +107,16 @@ def _facedown_in_province(state: TableState, seat: PlayerId, card_id: str):
 
 
 @pytest.mark.parametrize(
-    ("clans", "lost_honor", "recruitable_ids"),
+    ("clans", "lost_honor", "recruited"),
     [
-        (("Crab",), True, ["proud"]),
-        (("Crane",), True, []),
-        ((), True, []),
-        (("Crab",), False, []),
+        (("Crab",), True, True),
+        (("Crane",), True, False),
+        ((), True, False),
+        (("Crab",), False, False),
     ],
     ids=["own clan", "off clan", "unaligned", "no loss taken"],
 )
-def test_lost_honor_waives_the_requirement_of_the_seats_own_clan(
-    clans, lost_honor, recruitable_ids
-):
+def test_lost_honor_waives_the_requirement_of_the_seats_own_clan(clans, lost_honor, recruited):
     # CR, Honor Requirement: the waiver covers "Personalities with his or her Clan Alignment", so a
     # Crab seat that has lost Honor elsewhere still cannot reach a Crane at HR 5.
     game = two_seat_game()
@@ -127,7 +125,7 @@ def test_lost_honor_waives_the_requirement_of_the_seats_own_clan(
     game.table.seats[PlayerId.P1].lost_honor_from_elsewhere = lost_honor
     proud = register(game.table, personality("proud", clans=clans, honor_requirement=5))
 
-    assert recruit.recruitable(game, proud) == recruitable_ids
+    assert recruit.may_be_recruited(game, proud) is recruited
 
 
 def test_a_proclaimed_recruit_announces_its_honor_gain(reacting):

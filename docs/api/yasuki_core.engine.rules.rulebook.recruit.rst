@@ -9,6 +9,7 @@ yasuki_core.engine.rules.rulebook.recruit
 
     effects_after_entering_play
     is_recruit
+    may_be_recruited
     meets_honor_requirement
     proclaim_gain_effects
     proclamation_effects
@@ -16,7 +17,6 @@ yasuki_core.engine.rules.rulebook.recruit
     recruit_effects
     recruit_from_its_province
     recruit_gold
-    recruit_targets
     recruitable
 
 .. automodule:: yasuki_core.engine.rules.rulebook.recruit

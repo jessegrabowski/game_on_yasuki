@@ -93,7 +93,7 @@ from yasuki_core.engine.rules.effects import (
 from yasuki_core.engine.rules.rulebook.looks import PUT_ON_BOTTOM
 from yasuki_core.engine.rules.rulebook.equip import creation_targets
 from yasuki_core.engine.rules.rulebook.favor_payment import favor_cost
-from yasuki_core.engine.rules.rulebook.recruit import recruit_card, recruitable
+from yasuki_core.engine.rules.rulebook.recruit import may_be_recruited, recruit_card
 from yasuki_core.engine.rules.vocabulary.game_events import (
     Destroyed,
     Dishonored,
@@ -823,7 +823,7 @@ def _matters_of_succession_recruitable(
     return tuple(
         card.id
         for card in cards
-        if isinstance(card.printed, PersonalityPrint) and recruitable(game, card)
+        if isinstance(card.printed, PersonalityPrint) and may_be_recruited(game, card)
     )
 
 
