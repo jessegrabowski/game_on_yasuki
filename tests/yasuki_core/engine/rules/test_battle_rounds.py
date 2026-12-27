@@ -274,7 +274,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.ENGAGE,),
         label="test",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         targets=lambda game, node, source: [
             card.id for card in game.table.battlefield.cards if card.id.startswith("mark")
         ],
@@ -365,7 +365,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.BATTLE,),
         label="test",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         targets=itself,
         effects=lambda game, node, source, target: [],
         hits_every_target=True,

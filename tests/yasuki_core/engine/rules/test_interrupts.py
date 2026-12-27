@@ -121,7 +121,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.BATTLE,),
         label="Battle: Fear",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         targets=lambda game, node, source: attack_targets(game, source, Fear),
         effects=lambda game, node, source, target: [Fear(FEAR, target.id, source.owner)],
     ),
@@ -133,7 +133,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.BATTLE,),
         label="Battle: Fear, then gain Honor",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         targets=lambda game, node, source: attack_targets(game, source, Fear),
         effects=lambda game, node, source, target: [
             Fear(FEAR, target.id, source.owner),
@@ -148,7 +148,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.OPEN,),
         label="Open: lose 1 Honor to gain 2 Honor",
-        cost=lambda game, source: [GainHonor(source.owner, -1)],
+        cost=lambda game, node, source: [GainHonor(source.owner, -1)],
         targets=itself,
         effects=lambda game, node, source, target: [GainHonor(source.owner, 2)],
         hits_every_target=True,
@@ -161,7 +161,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.OPEN,),
         label="Open: gain 2 Honor, then 3 Honor",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         targets=itself,
         effects=lambda game, node, source, target: [
             GainHonor(source.owner, 2),
@@ -177,7 +177,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.OPEN,),
         label="Open: gain 1 Honor, then 1 more, or 5 once above zero",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         targets=itself,
         effects=lambda game, node, source, target: [
             GainHonor(source.owner, 1),
@@ -192,7 +192,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.OPEN,),
         label="Unstoppable Open: gain 2 Honor",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         targets=itself,
         effects=lambda game, node, source, target: [GainHonor(source.owner, 2)],
         hits_every_target=True,
@@ -221,7 +221,27 @@ register_interrupt(
             effect, effects=(GainHonor(source.owner, 1),)
         ),
         located_at=(CardLocation.PROVINCE,),
-        cost=lambda game, source: [Discard(source.id, source.owner)],
+        cost=lambda game, node, source: [Discard(source.id, source.owner)],
+    ),
+)
+
+
+COST_NODES: list = []
+
+
+def _noting_the_node_its_cost_is_handed(game, node, source):
+    COST_NODES.append(node)
+    return []
+
+
+register_interrupt(
+    "cost_node_probe",
+    Interrupt(
+        label="Interrupt: as the action bows a card",
+        answers=Bow,
+        interrupt=lambda game, source, effect: Interruption(effect),
+        located_at=(CardLocation.BATTLEFIELD,),
+        cost=_noting_the_node_its_cost_is_handed,
     ),
 )
 
@@ -231,7 +251,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.BATTLE,),
         label="Battle: gain 1 Honor",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         targets=itself,
         effects=lambda game, node, source, target: [GainHonor(source.owner, 1)],
         hits_every_target=True,
@@ -244,7 +264,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.OPEN,),
         label="Open: gain 1 Honor, or 5 once above zero",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         targets=lambda game, node, source: [
             card.id
             for seat in game.table.seats
@@ -275,7 +295,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.OPEN,),
         label="Open: gain 1 Honor, then choose",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         targets=itself,
         effects=lambda game, node, source, target: [
             GainHonor(source.owner, 1),
@@ -335,7 +355,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.OPEN,),
         label="Open: bow a target enemy unbowed Personality, then destroy it",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         targets=lambda game, node, source: [
             card.id
             for seat in game.table.seats
@@ -1590,6 +1610,24 @@ def test_an_interrupts_discard_cost_is_paid_under_a_negation_of_that_discard():
 
     discard = game.table.zones[ZoneKey(P2, ZoneRole.DYNASTY_DISCARD)].cards
     assert "P2-event" in {card.id for card in discard}
+
+
+def test_an_interrupts_cost_is_handed_its_own_action_answering_the_one_held():
+    game = _inside_an_action()
+    farm = put_in_play(game, holding("P1-farm"))
+    put_in_play(game, holding("P2-probe", owner=P2, printed_id="cost_node_probe"))
+    COST_NODES.clear()
+
+    resolve_action_effects(game, [Bow(farm.id)])
+    offered = list(COST_NODES)
+    action_sequence.perform(game, PlayInterrupt("P2-probe"))
+    sequence.run_stack(game)
+
+    assert offered
+    for node in COST_NODES:
+        assert (node.action, node.seat) == (PlayInterrupt("P2-probe"), P2)
+        assert node.answers.action == DeclareAttack()
+    assert len(COST_NODES) > len(offered)
 
 
 def test_the_step_is_a_round_over_the_round_the_action_was_taken_in():

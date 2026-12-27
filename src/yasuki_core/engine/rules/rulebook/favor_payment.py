@@ -3,7 +3,7 @@ from collections.abc import Callable
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.action_record import resolving_ability
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility, PlayStrategy
-from yasuki_core.engine.rules.vocabulary.work import ResolvingNode
+from yasuki_core.engine.rules.vocabulary.work import ActionNode, ResolvingNode
 from yasuki_core.engine.rules.effects import (
     AskOption,
     DiscardFavor,
@@ -70,7 +70,7 @@ def favor_cost_for_seat(game: GameState, seat: PlayerId, source_id: str) -> list
     ]
 
 
-def favor_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def favor_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     """The Favor cost on ``source``'s ability, in the shape a ``Cost`` takes."""
     return favor_cost_for_seat(game, source.owner, source.id)
 

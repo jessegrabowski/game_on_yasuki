@@ -35,7 +35,7 @@ from yasuki_core.engine.rules.legality import (
 from yasuki_core.engine.rules.negation import action_provenance, strips_interrupt, would_negate
 from yasuki_core.engine.rules.state import GameState, used_this_turn
 from yasuki_core.engine.rules.vocabulary.modifiers import Negation
-from yasuki_core.engine.rules.vocabulary.work import Provenance
+from yasuki_core.engine.rules.vocabulary.work import ActionNode, Provenance
 from yasuki_core.engine.rules.action_record import ability_of, action_is_unstoppable
 from yasuki_core.engine.rules.turn.structure import (
     INTERRUPT_TIMINGS,
@@ -224,7 +224,10 @@ def _affordable(game: GameState, seat: PlayerId, offer: InterruptOffer) -> bool:
             return False
         if card.bowed and not _tireless(game, card, interrupt):
             return False
-    return can_pay(game, card, interrupt.cost)
+    taken = ActionNode(
+        PlayInterrupt(card.id, interrupt.key), seat, answers=triggers.answered_action(game)
+    )
+    return can_pay(game, taken, card, interrupt.cost)
 
 
 def _tireless(game: GameState, card: L5RCard, interrupt: Interrupt) -> bool:
@@ -506,7 +509,7 @@ def _play(
         play_strategy_with(game, card, interruption.effects, provenance, disciplined=disciplined)
         return
     purchase = interrupt.purchase(game, card, plays_card=False)
-    paid = priced_cost(game, purchase, interrupt.cost(game, card))
+    paid = priced_cost(game, purchase, interrupt.cost(game, triggers.resolving_action(game), card))
     claimed = _claim(card, interrupt)
     # Queued beneath the payment, so the cost is paid, and what reacts to it resolves, first.
     game.stack.append(ApplyEffects(interruption.effects, provenance))

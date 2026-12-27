@@ -35,7 +35,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.OPEN,),
         label="test",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         targets=lambda game, node, card: [
             held.id for held in game.table.battlefield.cards if held.owner is card.owner
         ],
@@ -64,7 +64,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.OPEN,),
         label="test",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         targets=itself,
         effects=lambda game, node, source, target: [_PutItIntoPlay(source.id)],
         hits_every_target=True,
@@ -218,14 +218,13 @@ def test_the_target_is_the_one_the_seat_chose():
 
 
 def test_an_untargeted_strategy_still_resolves_before_it_is_discarded():
-    """A `hits_every_target` ability pauses for nothing, so the whole play drains in one pass and
-    the ordering rests entirely on the discard being stacked under the ability's own work."""
+    """The ordering rests on the discard being stacked under the ability's own work."""
     register_ability(
         "test_untargeted_strategy",
         Ability(
             timings=(ActionTiming.OPEN,),
             label="test",
-            cost=lambda game, source: [],
+            cost=lambda game, node, source: [],
             targets=lambda game, node, card: [
                 held.id for held in game.table.battlefield.cards if held.owner is card.owner
             ],
@@ -308,7 +307,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.OPEN,),
         label="test",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         targets=lambda game, node, card: [
             held.id for held in game.table.battlefield.cards if held.owner is card.owner
         ],
@@ -388,7 +387,7 @@ for _key, _amount in (("small", 1), ("large", 3)):
         Ability(
             timings=(ActionTiming.OPEN,),
             label=f"Open: Add {_amount} wealth",
-            cost=lambda game, source: [],
+            cost=lambda game, node, source: [],
             targets=lambda game, node, card: [
                 held.id for held in game.table.battlefield.cards if held.owner is card.owner
             ],

@@ -55,7 +55,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.OPEN,),
         label="test",
-        cost=lambda game, source: [
+        cost=lambda game, node, source: [
             Choose(source.owner, (source.id,), 0, 1, "test_cost_pauses", source.id)
         ],
         targets=lambda game, node, card: [
@@ -147,7 +147,7 @@ def test_a_declared_amount_of_gold_is_charged():
     assert isinstance(game.pending, ChoosePayment) and game.pending.amount == 2
 
 
-def _bow_and_pay(game, source):
+def _bow_and_pay(game, node, source):
     return [PayGold(source.owner, 2, source.name), Bow(source.id)]
 
 
@@ -155,7 +155,9 @@ def test_ignoring_bow_costs_drops_the_bow_and_keeps_the_rest():
     game = two_seat_game()
     farm = put_in_play(game, holding("farm"))
 
-    assert ignoring_bow_costs(_bow_and_pay)(game, farm) == [PayGold(PlayerId.P1, 2, "farm")]
+    assert ignoring_bow_costs(_bow_and_pay)(game, answered_action(game), farm) == [
+        PayGold(PlayerId.P1, 2, "farm")
+    ]
 
 
 def test_ignoring_bow_costs_drops_the_waiver_a_bow_would_ask_about():
@@ -164,7 +166,7 @@ def test_ignoring_bow_costs_drops_the_waiver_a_bow_would_ask_about():
     attached(game, attachment("waiver", printed_id="waiver_probe"), "monk")
     register_bow_waiver("waiver_probe")
     try:
-        assert len(bow_cost(game, monk)) == 1
-        assert ignoring_bow_costs(bow_cost)(game, monk) == []
+        assert len(bow_cost(game, answered_action(game), monk)) == 1
+        assert ignoring_bow_costs(bow_cost)(game, answered_action(game), monk) == []
     finally:
         BOW_WAIVERS.discard("waiver_probe")

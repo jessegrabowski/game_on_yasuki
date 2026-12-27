@@ -59,7 +59,7 @@ def _double_chi_performers(game: GameState, seat: PlayerId) -> tuple[str, ...]:
     )
 
 
-def _double_chi_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _double_chi_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     """ "Bow your performing Monk or Shugenja", the seat picking among several."""
     performers = _double_chi_performers(game, source.owner)
     if not performers:

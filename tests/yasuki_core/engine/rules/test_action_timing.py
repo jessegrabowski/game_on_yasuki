@@ -40,7 +40,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.BATTLE, ActionTiming.OPEN),
         label="test",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         targets=itself,
         effects=lambda game, node, source, target: [],
     ),
@@ -52,7 +52,7 @@ for probe, timing in (("sun_probe", ActionTiming.SUN_OPEN), ("moon_probe", Actio
         Ability(
             timings=(timing,),
             label="test",
-            cost=lambda game, source: [],
+            cost=lambda game, node, source: [],
             targets=itself,
             effects=lambda game, node, source, target: [],
             hits_every_target=True,

@@ -261,7 +261,7 @@ def test_a_controlled_card_offers_its_bow_waiver_to_its_controller():
     )
     _give_control(game, "theirs", P1)
 
-    [asked] = bow_cost(game, theirs)
+    [asked] = bow_cost(game, answered_action(game), theirs)
 
     assert isinstance(asked, Ask) and asked.seat is P1
 

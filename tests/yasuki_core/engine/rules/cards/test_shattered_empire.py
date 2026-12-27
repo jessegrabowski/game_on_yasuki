@@ -8997,8 +8997,7 @@ def test_declining_the_waiver_pays_the_cost_as_printed():
 
 
 def test_the_waiver_is_offered_once_a_turn():
-    """Spent on the first ability, a second bow cost the same turn is charged as printed with
-    nothing to ask about. Gorou's own ability is once per turn too, so the cost is built directly."""
+    """Gorou's own ability is once per turn too, so the cost is built directly."""
     session = _gorou_with_ambassador_game()
     session.act(P1, ActivateAbility("gorou"))
     session.submit(P1, DecisionResponse(("ambassador",)))
@@ -9006,7 +9005,7 @@ def test_the_waiver_is_offered_once_a_turn():
     gorou = session.game.table.cards_by_id["gorou"]
     gorou.unbow()
 
-    assert bow_cost(session.game, gorou) == [Bow("gorou")]
+    assert bow_cost(session.game, answered_action(session.game), gorou) == [Bow("gorou")]
 
 
 def test_merely_listing_the_action_does_not_spend_the_waiver():
@@ -9290,15 +9289,14 @@ def _natsuyo_ability(game: GameState):
 
 
 def test_doji_natsuyo_discards_the_favor_to_gain_an_honor():
-    """ShE: "Political Open, :bow:, :favor:: Gain 1 Honor." The Favor is half the cost, so it goes
-    when the ability is taken and does not pass to anyone."""
+    """ShE: "Political Open, :bow:, :favor:: Gain 1 Honor." The Favor is half the cost."""
     game = _natsuyo_game()
     natsuyo, ability = _natsuyo_ability(game)
 
     resolve_effects(
         game,
         [
-            *ability.cost(game, natsuyo),
+            *ability.cost(game, answered_action(game), natsuyo),
             *ability.effects(game, answered_action(game), natsuyo, natsuyo),
         ],
     )
@@ -9309,12 +9307,10 @@ def test_doji_natsuyo_discards_the_favor_to_gain_an_honor():
 
 
 def test_doji_natsuyo_cannot_pay_without_the_favor():
-    """Bowing alone does not buy it. Nothing else in play can pay a Favor cost here, so the whole
-    cost is unpayable and the ability is never offered."""
     game = _natsuyo_game(holds_favor=False)
     natsuyo, ability = _natsuyo_ability(game)
 
-    assert not can_pay(game, natsuyo, ability.cost)
+    assert not can_pay(game, answered_action(game), natsuyo, ability.cost)
 
 
 def test_doji_natsuyo_costs_a_gold_less_against_a_scorpion():

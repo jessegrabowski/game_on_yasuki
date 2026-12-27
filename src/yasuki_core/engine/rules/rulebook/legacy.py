@@ -81,7 +81,7 @@ def is_legacy(action: Action) -> TypeGuard[ActivateAbility]:
     return isinstance(action, ActivateAbility) and action.ability_key == LEGACY
 
 
-def _legacy_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _legacy_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     """Spend the seat's Legacy for the turn and banish a card from its hand. A hand holding no
     Fate card leaves the pick unpayable, so Legacy is not offered."""
     seat = source.owner
@@ -244,7 +244,7 @@ def _displaceable_provinces(game: GameState, seat: PlayerId, *, keep: str) -> tu
     return tuple(displaceable)
 
 
-def _province_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _province_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     """Spend the seat's Legacy for the game and discard a card in one of its Provinces. A seat with
     no Province card leaves the pick unpayable, so Legacy is not offered."""
     seat = source.owner

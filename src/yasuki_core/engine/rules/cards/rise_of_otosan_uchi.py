@@ -355,7 +355,7 @@ def _bound_in_blood_amounts(game: GameState, source: L5RCard) -> tuple[int, ...]
     return tuple(count * GOLD_PER_SACRIFICE for count in range(1, min(bodies, affordable) + 1))
 
 
-def _bound_in_blood_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _bound_in_blood_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     """Bow the Spell, then settle the :X:. Both are printed in the cost block, so both are paid
     before the Personalities are chosen (CR, Action Sequence)."""
     return [
@@ -650,7 +650,9 @@ def _dark_ring_of_earth_experienced_army(game: GameState, source: L5RCard) -> li
     return units_at(game, attack.current, attack.attacker)
 
 
-def _dark_ring_of_earth_experienced_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _dark_ring_of_earth_experienced_cost(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[Effect]:
     """Bow the Ring and lower the current Province's strength to 0 until the end of the turn, by a
     penalty of its present strength (CR, Setting Stats to Values). The lowering is written as "X to
     Y" after the colon, which this engine reads as part of the cost."""
@@ -666,7 +668,7 @@ def _dark_ring_of_earth_experienced_cost(game: GameState, source: L5RCard) -> li
     lowered = GrantModifier(
         source.id, province, Stat.PROVINCE_STRENGTH, -strength, Duration.UNTIL_END_OF_TURN
     )
-    return [*bow_cost(game, source), lowered]
+    return [*bow_cost(game, node, source), lowered]
 
 
 def _dark_ring_of_earth_experienced_targets(
@@ -825,7 +827,9 @@ register_no_enlightenment(
 )
 
 
-def _dark_ring_of_the_void_experienced_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _dark_ring_of_the_void_experienced_cost(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[Effect]:
     """Bow the Ring and banish two cards from either of your discard piles. The banish is written
     as "X to Y" after the colon, which this engine reads as part of the cost."""
     piles = tuple(
@@ -834,7 +838,7 @@ def _dark_ring_of_the_void_experienced_cost(game: GameState, source: L5RCard) ->
         for card in game.table.zones[ZoneKey(source.owner, role)].cards
     )
     return [
-        *bow_cost(game, source),
+        *bow_cost(game, node, source),
         Choose(
             source.owner,
             piles,
@@ -1518,7 +1522,7 @@ SHIDARE_NO_ONI_BATTLE = Ability(
 )
 
 
-def _shidare_no_oni_open_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _shidare_no_oni_open_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     return [PayGold(source.owner, SHIDARE_NO_ONI_GOLD, source.name)]
 
 

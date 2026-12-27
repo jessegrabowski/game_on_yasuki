@@ -33,10 +33,10 @@ from yasuki_core.game_pieces.cards import L5RCard
 # attachment's cost is usually paid by the Personality it hangs on, which only the graph can name.
 # A builder lives here only when more than one card uses it; a cost one card charges lives with that
 # card as ``_<card id>_cost``, beside its targets and effects.
-Cost = Callable[[GameState, L5RCard], list[Effect]]
+Cost = Callable[[GameState, ActionNode, L5RCard], list[Effect]]
 
 
-def no_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def no_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     """An ability that costs nothing to announce."""
     return []
 
@@ -58,7 +58,7 @@ def _waiver_on(game: GameState, card: L5RCard) -> L5RCard | None:
     return None
 
 
-def bow_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def bow_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     """Bow ``source`` to pay for its own ability, offering any waiver it carries first.
 
     The waiver is only worth asking about while ``source`` still stands: what it buys is a
@@ -97,8 +97,8 @@ def ignoring_bow_costs(cost: Cost) -> Cost:
     """``cost`` with every bow it charges ignored, as "ignoring bow costs" has it. What else it
     charges still has to be paid, and a waiver a bow cost would ask about goes with the bow."""
 
-    def ignoring(game: GameState, source: L5RCard) -> list[Effect]:
-        return [effect for effect in cost(game, source) if not _bows(effect)]
+    def ignoring(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
+        return [effect for effect in cost(game, node, source) if not _bows(effect)]
 
     return ignoring
 
@@ -107,7 +107,7 @@ def _bows(effect: Effect) -> bool:
     return isinstance(effect, Bow) or (isinstance(effect, Ask) and effect.resolver == WAIVER_TAG)
 
 
-def bow_parent_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def bow_parent_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     """Bow the Personality ``source`` is attached to. Unpayable while it is attached to none."""
     parent = attached_to(game, source)
     if parent is None:
@@ -226,11 +226,11 @@ def _charge_declared_amount(
     return [PayGold(seat, charged, source.name)] if charged else []
 
 
-def can_pay(game: GameState, card: L5RCard, cost: Cost) -> bool:
+def can_pay(game: GameState, node: ActionNode, card: L5RCard, cost: Cost) -> bool:
     """Whether ``card`` can pay ``cost`` for an action on it that no registered ability describes,
     as an Interrupt taken from play is."""
     purchase = card_purchase(game, card, plays_card=False)
-    return payable(game, priced_cost(game, purchase, cost(game, card)))
+    return payable(game, priced_cost(game, purchase, cost(game, node, card)))
 
 
 def payable(game: GameState, effects: list[Effect]) -> bool:

@@ -1107,7 +1107,7 @@ register_ability(
 # --- Tsudao's Grave ---
 
 
-def _tsudaos_grave_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _tsudaos_grave_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     return [Destroy(source.id, source.owner)]
 
 
@@ -1227,7 +1227,7 @@ WITH_REGARDS_GOLD = 4
 WITH_REGARDS_FEWEST_TARGETED = 2
 
 
-def _with_regards_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _with_regards_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     return [PayGold(source.owner, WITH_REGARDS_GOLD, source.name)]
 
 

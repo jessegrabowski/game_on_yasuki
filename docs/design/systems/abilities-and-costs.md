@@ -21,12 +21,13 @@ any one of them would leave the other three somewhere else on the page.
 Shattered Empire card can print two designators, and an ability carrying several may be used in any
 round that permits any of them.
 
-**Cost** is what the seat pays to announce it. It maps the game and the source card to the effects
-that paying produces, so a cost is itself a list of effects rather than a number.
+**Cost** is what the seat pays to announce it. It maps the game, the node of the ability's action
+and the source card to the effects that paying produces, so a cost is itself a list of effects
+rather than a number.
 
-**Targets** maps the game and the source to the ids the ability may be pointed at. Returning an
-empty list means the ability cannot be offered at all, which is how a card with no legal target
-stays off the menu.
+**Targets** maps the game, that node and the source to the ids the ability may be pointed at.
+Returning an empty list means the ability cannot be offered at all, which is how a card with no
+legal target stays off the menu.
 
 **Effects** maps the game, the source and one chosen target to what the ability does.
 

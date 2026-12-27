@@ -470,6 +470,15 @@ def resolving_node(game: GameState) -> ResolvingNode | None:
     return node
 
 
+def resolving_action(game: GameState) -> ActionNode:
+    """The action now resolving, as :func:`resolving_node` gives it. Raise ``RuntimeError`` where
+    no action is, since an ability or an Interrupt resolves only under the action that took it."""
+    node = resolving_node(game)
+    if not isinstance(node, ActionNode):
+        raise RuntimeError("an ability or an Interrupt resolves only under the action that took it")
+    return node
+
+
 def answered_action(game: GameState) -> ActionNode:
     """The action last taken outside a step, which an Interrupt or a Response answers, as its node
     of the resolution tree with everything that has resolved beneath it so far."""

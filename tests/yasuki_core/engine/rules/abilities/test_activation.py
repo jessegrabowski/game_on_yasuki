@@ -95,7 +95,7 @@ def _grouped_ability() -> Ability:
     return Ability(
         timings=(ActionTiming.OPEN,),
         label="Open: bow one or two target enemy Personalities",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         target_groups=(
             TargetGroup(
                 candidates=_enemy_personalities,
@@ -131,7 +131,7 @@ def _stale_bound_ability() -> Ability:
     return Ability(
         timings=(ActionTiming.OPEN,),
         label="Open: lower this card's Force to bow a Personality it still outweighs",
-        cost=lambda game, source: [
+        cost=lambda game, node, source: [
             GrantModifier(
                 source.id, source.id, Stat.FORCE, STALE_PENALTY, Duration.UNTIL_END_OF_TURN
             )
@@ -182,7 +182,7 @@ def _heavy_pair_ability() -> Ability:
     return Ability(
         timings=(ActionTiming.OPEN,),
         label="Open: bow two target Personalities with total Force less than 5",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         target_groups=(
             TargetGroup(
                 candidates=_enemy_personalities,

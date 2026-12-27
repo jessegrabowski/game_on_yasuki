@@ -26,7 +26,7 @@ from yasuki_core.engine.rules.effects import (
     Simultaneously,
 )
 from yasuki_core.engine.rules.projection import project
-from yasuki_core.engine.rules.triggers import fire, resolve_effects
+from yasuki_core.engine.rules.triggers import answered_action, fire, resolve_effects
 from yasuki_core.engine.rules.turn.action_sequence import submit
 from yasuki_core.engine.rules.turn.structure import END_OF_TURN
 from yasuki_core.engine.rules.vocabulary.decisions import ChooseNextTrigger, Confirm
@@ -276,7 +276,7 @@ def _variable_cost_game(ability_keywords, fixed_gold):
     source = put_in_play(game, holding("source", printed_id="variable_probe"))
     ability = Ability(
         timings=(ActionTiming.OPEN,),
-        cost=lambda game, source: [
+        cost=lambda game, node, source: [
             *([PayGold(source.owner, fixed_gold, "probe")] if fixed_gold else []),
             declare_amount(
                 game, source, tuple(range(declarable_gold(game, source) + 1)), "How much?"
@@ -300,7 +300,7 @@ def test_a_variable_cost_reads_the_keywords_printed_on_its_ability(
     game, source, ability = _variable_cost_game(ability_keywords, fixed_gold=0)
 
     with probe_ability("variable_probe", ability):
-        (asked,) = ability.discounted_cost(game, source, plays_card=False)
+        (asked,) = ability.discounted_cost(game, answered_action(game), source, plays_card=False)
 
     assert declared_gold_discount(asked) == discount
     assert max(asked.amounts) == most
@@ -310,7 +310,7 @@ def test_fixed_gold_spends_the_discount_before_a_variable_amount_in_the_same_cos
     game, source, ability = _variable_cost_game(frozenset({"Maho"}), fixed_gold=2)
 
     with probe_ability("variable_probe", ability):
-        (asked,) = ability.discounted_cost(game, source, plays_card=False)
+        (asked,) = ability.discounted_cost(game, answered_action(game), source, plays_card=False)
 
     assert declared_gold_discount(asked) == 0
     assert max(asked.amounts) == 5

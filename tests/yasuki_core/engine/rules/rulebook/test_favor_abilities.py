@@ -115,7 +115,7 @@ def _payable(game: GameState, key: str, seat: PlayerId = P1) -> bool:
     proxy = _proxy(game, seat)
     ability = ability_for(game, proxy, key)
     assert ability is not None
-    return payable(game, ability.cost(game, proxy))
+    return payable(game, ability.cost(game, answered_action(game), proxy))
 
 
 def _priority_back_to(game: GameState, seat: PlayerId) -> None:

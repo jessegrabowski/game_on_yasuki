@@ -49,7 +49,7 @@ def cycle_candidates(game: GameState, seat: PlayerId) -> list[L5RCard]:
     return [card for card in province_cards(game, seat) if card.face_up]
 
 
-def _cycle_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _cycle_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     return [SpendSeatOncePerTurn(seat=source.owner, tag=CYCLE)]
 
 

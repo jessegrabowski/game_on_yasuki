@@ -48,8 +48,8 @@ and [The turn machine](../design/systems/turn-flow.md) covers what opens it.
 
 ## Cost
 
-`cost` maps the game and the source card to the effects that paying produces, so bowing, destroying
-and spending a token are all written the same way.
+`cost` maps the game, the node of the ability's action and the source card to the effects that
+paying produces, so bowing, destroying and spending a token are all written the same way.
 
 Dull Tanto uses `no_cost`. The card destroys itself, but that is part of what the ability *does*,
 not what it costs, so it sits in `effects`.

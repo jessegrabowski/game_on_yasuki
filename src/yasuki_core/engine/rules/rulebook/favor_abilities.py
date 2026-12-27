@@ -4,6 +4,7 @@ from typing import TypeGuard
 from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.registrar import RulesetNames
+from yasuki_core.engine.rules.abilities.costs import Cost
 from yasuki_core.engine.rules.abilities.model import (
     Ability,
     CardLocation,
@@ -96,7 +97,7 @@ def is_favor_ability(action: Action) -> TypeGuard[ActivateAbility]:
 SeatCost = Callable[[GameState, PlayerId], list[Effect]]
 
 
-def _favor_cost(extra: SeatCost | None) -> Callable[[GameState, L5RCard], list[Effect]]:
+def _favor_cost(extra: SeatCost | None) -> Cost:
     """The cost of a rulebook Favor ability: the Favor, plus ``extra`` when the ability charges
     more.
 
@@ -106,11 +107,11 @@ def _favor_cost(extra: SeatCost | None) -> Callable[[GameState, L5RCard], list[E
     which cannot be overcome by card effects" (ShE datasheet, Winds), so no payer can answer it.
     """
 
-    def cost(game: GameState, source: L5RCard) -> list[Effect]:
+    def cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
         seat = source.owner
         if has_wind(game, seat):
             return [Unpayable(reason=f"{seat.name} has a Wind in play")]
-        return [*favor_cost(game, source), *(extra(game, seat) if extra is not None else [])]
+        return [*favor_cost(game, node, source), *(extra(game, seat) if extra is not None else [])]
 
     return cost
 

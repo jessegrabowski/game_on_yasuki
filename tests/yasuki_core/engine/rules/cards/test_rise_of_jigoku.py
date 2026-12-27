@@ -728,7 +728,7 @@ def test_mishime_takes_his_discount_once_from_a_strategy_that_charges_gold_twice
     )
     ability = Ability(
         timings=(ActionTiming.OPEN,),
-        cost=lambda game, source: [PayGold(source.owner, 3, "probe")],
+        cost=lambda game, node, source: [PayGold(source.owner, 3, "probe")],
         targets=itself,
         effects=lambda game, node, source, target: [],
         hits_every_target=True,
@@ -761,7 +761,7 @@ def test_a_strategy_is_offered_only_when_its_gold_cost_and_its_abilitys_gold_are
     )
     ability = Ability(
         timings=(ActionTiming.OPEN,),
-        cost=lambda game, source: [PayGold(source.owner, 3, "probe")],
+        cost=lambda game, node, source: [PayGold(source.owner, 3, "probe")],
         targets=itself,
         effects=lambda game, node, source, target: [],
         hits_every_target=True,
@@ -1263,7 +1263,9 @@ def test_mishime_takes_nothing_off_the_kharmic_draw_on_a_spell():
     session = _mishime_game(in_hand=(spell,))
     kharmic = ability_for(session.game, spell, KHARMIC_DRAW)
 
-    paid = kharmic.discounted_cost(session.game, spell, plays_card=False)
+    paid = kharmic.discounted_cost(
+        session.game, answered_action(session.game), spell, plays_card=False
+    )
 
     assert [effect.amount for effect in paid] == [2]
 

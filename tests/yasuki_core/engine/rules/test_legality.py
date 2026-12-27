@@ -279,7 +279,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.OPEN,),
         label="test",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         targets=lambda game, node, card: [card.id],
         effects=lambda game, node, source, target: [AdjustCounter(target.id, WEALTH, 1)],
         located_at=(CardLocation.PROVINCE,),
@@ -294,7 +294,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.OPEN,),
         label="test",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         targets=lambda game, node, card: [card.id],
         effects=lambda game, node, source, target: [AdjustCounter(target.id, WEALTH, 1)],
         located_at=(CardLocation.HAND,),
@@ -306,7 +306,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.OPEN,),
         label="test",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         targets=lambda game, node, card: [card.id],
         effects=lambda game, node, source, target: [AdjustCounter(target.id, WEALTH, 1)],
     ),
@@ -318,7 +318,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.OPEN,),
         label="test",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         targets=lambda game, node, card: [card.id],
         effects=lambda game, node, source, target: [AdjustCounter(target.id, WEALTH, 1)],
         repeatable=True,
@@ -332,7 +332,7 @@ for _key in ("first", "second"):
         Ability(
             timings=(ActionTiming.OPEN,),
             label=_key,
-            cost=lambda game, source: [],
+            cost=lambda game, node, source: [],
             targets=lambda game, node, card: [card.id],
             effects=lambda game, node, source, target: [AdjustCounter(target.id, WEALTH, 1)],
             key=_key,
@@ -449,7 +449,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.OPEN,),
         label="test",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         targets=lambda game, node, card: [card.id],
         effects=lambda game, node, source, target: [AdjustCounter(target.id, WEALTH, 1)],
         located_at=(CardLocation.BATTLEFIELD, CardLocation.PROVINCE),
@@ -478,7 +478,7 @@ for _key, _amount in (("small", 1), ("large", 3)):
         Ability(
             timings=(ActionTiming.OPEN,),
             label=f"Open: Add {_amount} wealth",
-            cost=lambda game, source: [],
+            cost=lambda game, node, source: [],
             targets=lambda game, node, card: [
                 held.id for held in game.table.battlefield.cards if held is not card
             ],
@@ -1088,7 +1088,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.OPEN,),
         label="test",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         targets=lambda game, node, card: [card.id],
         effects=lambda game, node, source, target: [],
         located_at=(CardLocation.DISCARD,),
@@ -1131,7 +1131,7 @@ for _key, _limit_key in (("printed", None), ("copy", "printed")):
         Ability(
             timings=(ActionTiming.OPEN,),
             label=_key,
-            cost=lambda game, source: [],
+            cost=lambda game, node, source: [],
             targets=lambda game, node, card: [card.id],
             effects=lambda game, node, source, target: [],
             key=_key,
@@ -1220,3 +1220,31 @@ def test_an_open_is_offered_by_targets_handed_a_node_answering_nothing():
         activatable(game, PlayerId.P1, frozenset({ActionTiming.OPEN}))
 
     assert handed[0].answers is None
+
+
+def test_an_abilitys_cost_is_handed_the_bare_node_its_targets_are():
+    game = two_seat_game()
+    put_in_play(game, holding("src", printed_id="announced_node_probe"))
+    priced, targeted = [], []
+    game.action_record = begin_action(game, ActivateAbility("held"), PlayerId.P2)
+
+    def cost(game, node, source):
+        priced.append(node)
+        return []
+
+    def targets(game, node, source):
+        targeted.append(node)
+        return [source.id]
+
+    probe = Ability(
+        timings=(ActionTiming.RESPONSE,),
+        cost=cost,
+        targets=targets,
+        effects=lambda game, node, source, target: [],
+        hits_every_target=True,
+    )
+    with probe_ability("announced_node_probe", probe):
+        activatable(game, PlayerId.P1, frozenset({ActionTiming.RESPONSE}))
+
+    assert priced == targeted
+    assert priced[0].answers.action == ActivateAbility("held")
