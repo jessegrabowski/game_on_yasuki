@@ -98,9 +98,10 @@ class Interrupt[T: Effect]:
         gates an activated ability in play answers to, and the card is not discarded for it.
         Default the hand alone.
     cost : callable, optional
-        Maps ``(game, source_card)`` to the effects paid to take an Interrupt from play, resolved
-        before the Interrupt's own. A Strategy from hand pays its Gold Cost instead. Default
-        ``no_cost``.
+        Maps ``(game, node, source_card)`` to the effects paid to take an Interrupt from play,
+        resolved before the Interrupt's own. ``node`` is the Interrupt's own action, whose
+        :attr:`~.ActionNode.answers` is the action it is taken against. A Strategy from hand pays
+        its Gold Cost instead. Default ``no_cost``.
     answers_every : bool, optional
         Whether the Interrupt answers every effect of the action it could, at once, as "negate
         the action's effects" does, instead of one the seat picks. ``interrupt`` is then asked of
@@ -256,8 +257,8 @@ class Ability:
         Which of the card's printed abilities this registration implements, counting from zero in
         the order the text box prints them. Default 0, the card's first or only ability.
     cost : callable
-        Maps ``(game, source_card)`` to the effects paid to activate, applied before the ability's
-        own.
+        Maps ``(game, node, source_card)`` to the effects paid to activate, applied before the
+        ability's own. ``node`` is the ability's action, as ``targets`` is handed it.
     targets : callable, optional
         Maps ``(game, node, source_card)`` to the ids of the cards the ability may target, empty
         when none are legal, which also means the ability can't be offered. ``node`` is the
@@ -486,10 +487,12 @@ class Ability:
             plays_card=plays_card,
         )
 
-    def discounted_cost(self, game: GameState, card: L5RCard, *, plays_card: bool) -> list[Effect]:
+    def discounted_cost(
+        self, game: GameState, node: ActionNode, card: L5RCard, *, plays_card: bool
+    ) -> list[Effect]:
         """The effects ``card`` spends to take this ability, less its seat's discount on it."""
         purchase = self.purchase(game, card, plays_card=plays_card)
-        return priced_cost(game, purchase, self.cost(game, card))
+        return priced_cost(game, purchase, self.cost(game, node, card))
 
 
 def _purchase(

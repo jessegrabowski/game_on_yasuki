@@ -426,7 +426,9 @@ def _ninube_aitso_doji_yeiko_experienced_applies(
     return target is not None and target in owned_personalities(game, source.owner)
 
 
-def _ninube_aitso_doji_yeiko_experienced_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _ninube_aitso_doji_yeiko_experienced_cost(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[Effect]:
     """Reshuffle Aitso into her owner's Dynasty deck."""
     deck = DeckKey(source.owner, Side.DYNASTY)
     return [MoveToDeck(source.id, deck, from_top=0), ShuffleDeck(deck)]
@@ -801,7 +803,9 @@ def _the_bad_death_of_hida_daizu_amounts(game: GameState, source: L5RCard) -> tu
     return tuple(range(declarable_gold(game, source) + 1))
 
 
-def _the_bad_death_of_hida_daizu_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _the_bad_death_of_hida_daizu_cost(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[Effect]:
     """The amount is the cost block, settled before the target is chosen, since the legal targets
     are shaped by it (CR, Action Sequence steps B and C)."""
     return [
@@ -879,7 +883,7 @@ def _togashi_noritada_defender_of_the_high_house_experienced_destroy_options(
 
 
 def _togashi_noritada_defender_of_the_high_house_experienced_cost(
-    game: GameState, source: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard
 ) -> list[Effect]:
     """Ask to move Noritada home or destroy one of his tokens, offering only what he can pay."""
     options = list(_togashi_noritada_defender_of_the_high_house_experienced_destroy_options(source))
@@ -1024,7 +1028,7 @@ def _resolve_yoritomo_robusuta_master_of_gaijin_pepper_follower(
 
 
 def _yoritomo_robusuta_master_of_gaijin_pepper_cost(
-    game: GameState, source: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard
 ) -> list[Effect]:
     return [PayGold(source.owner, ROBUSUTA_GOLD, source.name)]
 

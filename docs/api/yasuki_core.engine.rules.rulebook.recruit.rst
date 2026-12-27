@@ -17,6 +17,7 @@ yasuki_core.engine.rules.rulebook.recruit
     recruit_effects
     recruit_from_its_province
     recruit_gold
+    recruit_payment
     recruitable
 
 .. automodule:: yasuki_core.engine.rules.rulebook.recruit

@@ -84,7 +84,7 @@ class SelectAbilityTarget:
         if ability is None:
             return
         group = ability.phrases[len(self.picked)]
-        node = _own_action(game)
+        node = triggers.resolving_action(game)
         limits = group.conditions(game, node, source, self.picked)
         candidates = self.candidates
         if candidates is None:
@@ -120,15 +120,6 @@ class SelectAbilityTarget:
         )
 
 
-def _own_action(game: GameState) -> ActionNode:
-    """The action now resolving, whose ability is being resolved. Raise ``RuntimeError`` where no
-    action is, since an ability resolves only under the action that took it."""
-    node = triggers.resolving_node(game)
-    if not isinstance(node, ActionNode):
-        raise RuntimeError("an ability resolves only under the action that took it")
-    return node
-
-
 @dataclass(frozen=True, slots=True)
 class ApplyAbilityEffects:
     """Resolve an untargeted ability's effects against every card it hits, once its cost has been
@@ -156,7 +147,7 @@ class ApplyAbilityEffects:
         effects = []
         if ability is not None:
             hit = ability.targets_named(game, (self.target_ids,))
-            effects = ability.effects_against(game, _own_action(game), source, hit)
+            effects = ability.effects_against(game, triggers.resolving_action(game), source, hit)
         _resolve(game, source, ability, effects)
 
 
@@ -168,16 +159,17 @@ def defer_ability(game: GameState, card: L5RCard, ability: Ability, *, plays_car
     ``plays_card`` says whether taking the ability plays ``card``, as a Strategy from hand is
     played, whose Gold Cost has then already taken its share of the action's discount.
     """
+    node = triggers.resolving_action(game)
     if ability.targets_after_cost:
         game.stack.append(SelectAbilityTarget(card.id, None, ability.key))
     else:
-        targets = tuple(choosable_targets(game, _own_action(game), card, ability))
+        targets = tuple(choosable_targets(game, node, card, ability))
         game.stack.append(
             ApplyAbilityEffects(card.id, targets, ability.key)
             if ability.hits_every_target
             else SelectAbilityTarget(card.id, targets, ability.key)
         )
-    triggers.pay_costs(game, ability.discounted_cost(game, card, plays_card=plays_card))
+    triggers.pay_costs(game, ability.discounted_cost(game, node, card, plays_card=plays_card))
 
 
 @dataclass(frozen=True, slots=True)
@@ -306,7 +298,7 @@ def _resolve_against(
     if ability is None:
         _resolve(game, source, ability, [])
         return
-    held = ResolveAbility(card_id, picked, ability_key).built(game, _own_action(game))
+    held = ResolveAbility(card_id, picked, ability_key).built(game, triggers.resolving_action(game))
     _resolve(game, source, ability, [held])
 
 

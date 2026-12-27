@@ -439,8 +439,8 @@ def _challenge_versions(game: GameState, card: L5RCard, ability: Ability) -> tup
 
 
 def _paying_to_challenge(ability: Ability, challenged: str) -> Cost:
-    def cost(game: GameState, source: L5RCard) -> list[Effect]:
-        return [*ability.cost(game, source), *challenge_costs(game, source.id, challenged)]
+    def cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
+        return [*ability.cost(game, node, source), *challenge_costs(game, source.id, challenged)]
 
     return cost
 

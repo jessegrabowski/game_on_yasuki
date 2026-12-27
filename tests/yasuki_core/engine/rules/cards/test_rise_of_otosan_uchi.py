@@ -1007,8 +1007,7 @@ def test_straightening_the_holding_banishes_the_servant():
 
 
 def test_a_second_servant_is_only_at_risk_of_its_own_bargain():
-    """The banish reaches what the Holding still has out, not every servant it ever made. The
-    ability is once per turn, so the second servant is raised by resolving its effects directly."""
+    """The ability is once per turn, so the second servant is raised by resolving its effects."""
     session = _culling_game()
     session.act(P1, ActivateAbility("grounds"))
     first = _servant_of(session)
@@ -1018,7 +1017,7 @@ def test_a_second_servant_is_only_at_risk_of_its_own_bargain():
     resolve_effects(
         session.game,
         [
-            *ability.cost(session.game, grounds),
+            *ability.cost(session.game, answered_action(session.game), grounds),
             *ability.effects(session.game, answered_action(session.game), grounds, grounds),
         ],
     )

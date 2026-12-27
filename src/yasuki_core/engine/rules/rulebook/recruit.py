@@ -4,7 +4,7 @@ from typing import TypeGuard
 from yasuki_core.engine.registrar import FlagRegistry, HandlerRegistry
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules import triggers
-from yasuki_core.engine.rules.abilities.costs import priced_cost
+from yasuki_core.engine.rules.abilities.costs import Cost, priced_cost
 from yasuki_core.engine.rules.abilities.model import Ability, CardLocation
 from yasuki_core.engine.rules.abilities.registry import (
     effects_before_entering_play,
@@ -66,7 +66,7 @@ def recruit_card(
         return []
     if not meets_honor_requirement(game, card):
         return []
-    payment = recruit_gold(game, card, lowered_by=lowered_by)
+    payment = recruit_payment(game, card, lowered_by=lowered_by)
     arrival = Recruit(card.id, from_province=province_key_holding(game, seat, card.id), renew=renew)
     return [*payment, *recruit_effects(game, arrival)]
 
@@ -262,7 +262,12 @@ def _waives_honor_requirement(game: GameState, personality: L5RCard) -> bool:
     )
 
 
-def recruit_gold(
+def recruit_gold(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
+    """The cost of an ability that Recruits its own card: its :func:`recruit_payment`."""
+    return recruit_payment(game, source)
+
+
+def recruit_payment(
     game: GameState, source: L5RCard, *, raised_by: int = 0, lowered_by: int = 0
 ) -> list[Effect]:
     """The Gold Recruiting ``source`` costs, paid for the card, or nothing for a card that costs
@@ -309,7 +314,7 @@ def _investable(game: GameState, node: ActionNode, source: L5RCard) -> list[str]
     return recruitable(game, node, source) if invest_amounts(game, source) is not None else []
 
 
-def _recruit_with_invest_gold(game: GameState, source: L5RCard) -> list[Effect]:
+def _recruit_with_invest_gold(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     """Name the Invest, which raises the card's Gold Cost before it is paid for (CR, Invest).
     Pricing the cost keeps on offer only the Invests its controller can pay for."""
     question = f"Invest how much Gold in {source.name}?"
@@ -336,7 +341,7 @@ def _resolve_invest(
     if ability is None:
         raise ValueError(f"{card.id} carries no Recruit to Invest with")
     purchase = ability.purchase(game, card, plays_card=False)
-    payment = priced_cost(game, purchase, recruit_gold(game, card, raised_by=invested))
+    payment = priced_cost(game, purchase, recruit_payment(game, card, raised_by=invested))
     return [Invest(card.id, invested), *payment]
 
 
@@ -344,7 +349,7 @@ def _register_recruit(
     key: str,
     label: str,
     targets: Callable[[GameState, ActionNode, L5RCard], list[str]],
-    cost: Callable[[GameState, L5RCard], list[Effect]],
+    cost: Cost,
     effects: Callable[[GameState, ActionNode, L5RCard, L5RCard], list[Effect]],
 ) -> None:
     register_location_ability(

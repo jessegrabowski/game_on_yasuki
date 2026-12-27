@@ -6,6 +6,7 @@ from yasuki_core.engine.rules.abilities.registry import register_ability
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming, ActivateAbility
 from yasuki_core.engine.rules.units.membership import attached_to
 from yasuki_core.engine.rules.stats.card_values import effective_force
+from yasuki_core.engine.rules.triggers import answered_action
 from yasuki_core.engine.rules.effects import AdjustCounter, Unpayable
 from yasuki_core.engine.session import EngineSession
 from yasuki_core.game_pieces.counters import WEALTH
@@ -94,15 +95,16 @@ def test_the_ability_is_not_offered_when_the_personality_is_already_bowed():
 
 
 def test_an_unattached_attachment_cannot_pay_a_parent_cost():
-    """A cost naming a card the board does not hold has to answer "no". Returning no effects would
-    read as a free cost and offer the ability to a card with no Personality at all."""
+    """Returning no effects would read as a free cost and offer the ability."""
     game = two_seat_game()
     loose = put_in_play(game, attachment("item", printed_id="test_bows_its_personality"))
 
     # Typed rather than compared whole: the reason is trace text, not contract, and pinning its
     # wording here would break the test on a reword that changes nothing.
-    assert [type(effect) for effect in bow_parent_cost(game, loose)] == [Unpayable]
-    assert can_pay(game, loose, bow_parent_cost) is False
+    assert [type(effect) for effect in bow_parent_cost(game, answered_action(game), loose)] == [
+        Unpayable
+    ]
+    assert can_pay(game, answered_action(game), loose, bow_parent_cost) is False
 
 
 def test_the_ability_follows_the_attachment_to_a_new_personality():

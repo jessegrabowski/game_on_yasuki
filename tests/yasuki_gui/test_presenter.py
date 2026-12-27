@@ -1135,7 +1135,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.BATTLE,),
         label="Battle: bow him",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         targets=itself,
         effects=lambda game, node, source, target: [Bow(target.id)],
         hits_every_target=True,
@@ -1660,7 +1660,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.LIMITED,),
         label="look at three",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         targets=itself,
         effects=lambda game, node, source, target: [
             LookAtTop(P1, DeckKey(P1, Side.FATE), 3),

@@ -70,7 +70,7 @@ def kharmic_ability(form: str) -> Ability:
     )
 
 
-def _kharmic_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _kharmic_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     return [PayGold(source.owner, KHARMIC_COST, keywords.KHARMIC)]
 
 

@@ -1684,7 +1684,7 @@ def test_the_ryokans_charges_the_equip_less_2_with_courage(
     game = session.game
     ryokans = game.table.cards_by_id["ryokans"]
 
-    (asked,) = ability_for(game, ryokans, None).cost(game, ryokans)
+    (asked,) = ability_for(game, ryokans, None).cost(game, answered_action(game), ryokans)
 
     assert asked.amounts == (price,)
 
@@ -1707,7 +1707,7 @@ def test_the_ryokans_checks_the_gold_cost_not_a_discounted_equip_price(follower_
     put_in_play(game, holding("quartermaster", printed_id="follower_discount_probe"))
     ryokans = game.table.cards_by_id["ryokans"]
 
-    (asked,) = ability_for(game, ryokans, None).cost(game, ryokans)
+    (asked,) = ability_for(game, ryokans, None).cost(game, answered_action(game), ryokans)
 
     assert asked.amounts == (3,)
 

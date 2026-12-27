@@ -38,7 +38,7 @@ def is_inheritance(action: Action) -> TypeGuard[ActivateAbility]:
     return isinstance(action, ActivateAbility) and action.ability_key == INHERITANCE
 
 
-def _inheritance_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _inheritance_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     """The once-per-game use and the Stronghold's turn-over, which cannot be paid by a Stronghold
     with no back face."""
     stronghold = seat_stronghold(game, source.owner)

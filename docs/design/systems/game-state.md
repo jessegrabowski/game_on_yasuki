@@ -88,13 +88,13 @@ Whether the action paid a Favor cost is read from its resolution tree, where
 since an action with an alternate cost is a Favor action only when the Favor is the half actually
 paid.
 
-An ability's `targets`, its `effects` and a choice resolver are handed the node of their own
-action and read it there, and {func}`~.declared_amount` and {func}`~.declared_options` take that
-node. The node is built from the record on top of `resolving`, which {func}`~.resolving_node`
-reads. As the action is announced nothing is resolving yet, so legality hands `targets` a bare
-node, holding the action and its seat and nothing beneath them. A targeting that an Interrupt
-substitutes is built while the Interrupt is on top, so its functions are handed
-{func}`~.answered_action`, the node of `action_record`.
+An ability's `cost`, its `targets`, its `effects` and a choice resolver are handed the node of
+their own action and read it there, and {func}`~.declared_amount` and {func}`~.declared_options`
+take that node. The node is built from the record on top of `resolving`, which
+{func}`~.resolving_node` reads. As the action is announced nothing is resolving yet, so legality
+hands `cost` and `targets` a bare node, holding the action and its seat and nothing beneath them. A
+targeting that an Interrupt substitutes is built while the Interrupt is on top, so its functions
+are handed {func}`~.answered_action`, the node of `action_record`.
 
 A Response reads the action it answers from its own node, as {attr}`~.ActionNode.answers`. Its
 `seat` is the seat that announced the action, for a card that says "if the action was yours".

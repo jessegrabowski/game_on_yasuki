@@ -310,7 +310,8 @@ def action_gold(game: GameState, action: ActivateAbility | Equip | PlayStrategy)
         case Equip(invest=invest, discount=discount):
             return (equip_gold(game, card, invest=invest, discount=discount),)
         case ActivateAbility(ability_key=key):
-            return _ability_gold(game, card, _ability_named(game, card, key))
+            node = ActionNode(action, controller_of(game.table, card))
+            return _ability_gold(game, node, card, _ability_named(game, card, key))
         case PlayStrategy(ability_key=key, disciplined=disciplined):
             ability = _ability_named(game, card, key)
             return (strategy_gold(game, card, ability, disciplined=disciplined),)
@@ -323,8 +324,10 @@ def _ability_named(game: GameState, card: L5RCard, key: str | None) -> Ability:
     return ability
 
 
-def _ability_gold(game: GameState, card: L5RCard, ability: Ability) -> tuple[int, ...]:
-    costs = ability.discounted_cost(game, card, plays_card=False)
+def _ability_gold(
+    game: GameState, node: ActionNode, card: L5RCard, ability: Ability
+) -> tuple[int, ...]:
+    costs = ability.discounted_cost(game, node, card, plays_card=False)
     fixed = gold_charged(costs)
     asked = next((cost for cost in costs if isinstance(cost, AskAmount)), None)
     if asked is None:
@@ -341,7 +344,9 @@ def strategy_gold(
     purchase = ability.purchase(game, card, plays_card=True)
     if disciplined:
         purchase = under_discipline(game, purchase)
-    added = ability.discounted_cost(game, card, plays_card=True)
+    played = PlayStrategy(card.id, ability.key, disciplined=disciplined)
+    node = ActionNode(played, controller_of(game.table, card))
+    added = ability.discounted_cost(game, node, card, plays_card=True)
     return discounted_gold_cost(game, purchase) + gold_charged(added)
 
 
@@ -562,13 +567,13 @@ def _usable(
             ):
                 continue
             plays_card = reached is not Reach.ACTIVATED
-            costs = ability.discounted_cost(game, card, plays_card=plays_card)
+            announced = ActionNode(_taken(card, ability, reached), seat, answers=answers)
+            costs = ability.discounted_cost(game, announced, card, plays_card=plays_card)
             if not payable(game, costs):
                 continue
             if ability.targets_after_cost:
                 ready.append((card, ability))
                 continue
-            announced = ActionNode(_taken(card, ability, reached), seat, answers=answers)
             if phrases_reachable(game, announced, card, ability):
                 ready.append((card, ability))
     return ready

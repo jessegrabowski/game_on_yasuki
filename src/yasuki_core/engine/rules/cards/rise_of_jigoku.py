@@ -606,7 +606,7 @@ register_ability(
 )
 
 
-def _forgotten_mine_equip_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _forgotten_mine_equip_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     """The :X: is declared before the target, since the Equip checks the attachment's Gold Cost
     against it (CR, Equip). A discard pile with no attachment in it offers no amount (CR, Good
     Faith)."""
@@ -696,7 +696,7 @@ register_ability(
 # --- Harvested Land ---
 
 
-def _harvested_land_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _harvested_land_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     return [Bow(source.id), Destroy(source.id, source.owner)]
 
 
@@ -1020,7 +1020,7 @@ def _resolve_mishime_sensei(
     return effects
 
 
-def _mishime_sensei_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _mishime_sensei_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     return [Bow(source.id), PayGold(source.owner, ONI_COST, source.name)]
 
 
@@ -1206,7 +1206,7 @@ def _rural_market_destroyed(ctx: TriggerContext) -> list[Effect]:
     return [AdjustCounter(ctx.card.id, WEALTH, 1)]
 
 
-def _rural_market_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _rural_market_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     return [AdjustCounter(source.id, WEALTH, -1)]
 
 

@@ -501,9 +501,11 @@ register_interrupt(
 # --- Shinsei's Shrine (Experienced) ---
 
 
-def _shinseis_shrine_experienced_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _shinseis_shrine_experienced_cost(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[Effect]:
     seat = source.owner
-    return [*bow_cost(game, source), DiscardFromHand(seat, 1, seat, seat)]
+    return [*bow_cost(game, node, source), DiscardFromHand(seat, 1, seat, seat)]
 
 
 @choice_resolver(
@@ -564,8 +566,8 @@ register_ability(
 # --- Shrine to Amaterasu ---
 
 
-def _shrine_to_amaterasu_cost(game: GameState, source: L5RCard) -> list[Effect]:
-    return [*bow_cost(game, source), Banish(source.id)]
+def _shrine_to_amaterasu_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
+    return [*bow_cost(game, node, source), Banish(source.id)]
 
 
 def _shrine_to_amaterasu_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
@@ -698,9 +700,9 @@ register_ability(
 PEDDLER_DRAW_COST = 3
 
 
-def _traveling_peddler_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _traveling_peddler_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     return [
-        *bow_cost(game, source),
+        *bow_cost(game, node, source),
         PayGold(source.owner, PEDDLER_DRAW_COST, source.name),
     ]
 

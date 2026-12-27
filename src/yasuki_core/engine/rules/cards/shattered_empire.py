@@ -552,8 +552,8 @@ register_ability(
 ANCIENT_TOME_COST = 3
 
 
-def _ancient_tome_cost(game: GameState, source: L5RCard) -> list[Effect]:
-    return [PayGold(source.owner, ANCIENT_TOME_COST, source.name), *bow_cost(game, source)]
+def _ancient_tome_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
+    return [PayGold(source.owner, ANCIENT_TOME_COST, source.name), *bow_cost(game, node, source)]
 
 
 def _ancient_tome_effects(
@@ -738,7 +738,7 @@ register_ability(
 BESET_GOLD = 2
 
 
-def _beset_from_all_sides_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _beset_from_all_sides_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     return [PayGold(source.owner, BESET_GOLD, source.name)]
 
 
@@ -933,7 +933,7 @@ def _blessed_sword_applies(game: GameState, source: L5RCard, effect: Dishonor) -
     return bearer is not None and bearer.id == effect.card_id
 
 
-def _blessed_sword_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _blessed_sword_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     """Destroy this Item: what the card gives up to negate, so it is the cost of taking it."""
     return [Destroy(source.id, source.owner)]
 
@@ -1204,7 +1204,7 @@ def _colonial_farm_recruit_discount(card: L5RCard, game: GameState, seat: Player
     return 1 if is_clan(game, seat, ruleset.LION) else 0
 
 
-def _colonial_farm_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _colonial_farm_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     return [PayGold(source.owner, ASHIGARU_COST, source.name)]
 
 
@@ -1996,10 +1996,10 @@ def _doji_natsuyo_recruit_discount(card: L5RCard, game: GameState, seat: PlayerI
     return 1 if any(is_clan(game, other, ruleset.SCORPION) for other in rivals) else 0
 
 
-def _doji_natsuyo_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _doji_natsuyo_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     """Bow her and pay the Favor. Either half alone leaves the ability unpayable, so both are
     settled before it resolves (CR, Action Sequence step B)."""
-    return [*bow_cost(game, source), *favor_cost(game, source)]
+    return [*bow_cost(game, node, source), *favor_cost(game, node, source)]
 
 
 def _doji_natsuyo_effects(
@@ -2824,7 +2824,7 @@ def _hired_killer_amounts(game: GameState, source: L5RCard) -> tuple[int, ...]:
     return tuple(range(declarable_gold(game, source) + 1))
 
 
-def _hired_killer_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _hired_killer_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     """The amount is the cost block, settled before the target is chosen, since the legal targets
     are shaped by it (CR, Action Sequence steps B and C)."""
     return [
@@ -3384,13 +3384,13 @@ def _mahatsu_sensei_stat_limit(
     return Limits(minimum=MAHATSU_SENSEI_GOLD_PRODUCTION)
 
 
-def _mahatsu_sensei_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _mahatsu_sensei_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     """ ":bow:: Bow your Stronghold to ..." Both bow, and a seat with no Stronghold standing
     cannot pay."""
     stronghold = seat_stronghold(game, source.owner)
     if stronghold is None:
         return [Unpayable("no Stronghold to bow")]
-    return [*bow_cost(game, source), Bow(stronghold.id)]
+    return [*bow_cost(game, node, source), Bow(stronghold.id)]
 
 
 def _mahatsu_sensei_rings_in(
@@ -3519,7 +3519,9 @@ def _matsu_gonshiro_soul_of_matsu_shimei_targets(
     ]
 
 
-def _matsu_gonshiro_soul_of_matsu_shimei_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _matsu_gonshiro_soul_of_matsu_shimei_cost(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[Effect]:
     """Rehonor Gonshiro: unpayable, so the ability is withheld, while he is honorable."""
     return [Rehonor(source.id)]
 
@@ -3553,7 +3555,9 @@ MILITIA_RECRUIT = "militia_recruit"
 GOLD_INSTEAD_OF_BOWING = 2
 
 
-def _militia_training_ground_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _militia_training_ground_cost(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[Effect]:
     """Bow, or pay 2 Gold.
 
     The seat is asked only while both are open to it. With one way left the card charges that one
@@ -4670,7 +4674,9 @@ MAYUKO_FIRST_MELEE = 4
 MAYUKO_SECOND_MELEE = 3
 
 
-def _shinjo_mayuko_soul_of_shinjo_wei_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _shinjo_mayuko_soul_of_shinjo_wei_cost(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[Effect]:
     """Dishonor Mayuko: unpayable, so the ability is withheld, once she is dishonorable."""
     return [Dishonor(source.id, source.owner)]
 
@@ -4988,7 +4994,7 @@ DRAGON_YOJIMBO = "tsushimas_guard"
 TAMORI_TSUSHIMA_CREATE = "Create and Recruit a Samurai Yojimbo"
 
 
-def _tamori_tsushima_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _tamori_tsushima_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     return [PayGold(source.owner, TAMORI_TSUSHIMA_GOLD, source.name)]
 
 
@@ -5433,7 +5439,9 @@ def _the_enlightened_path_of_the_dragon_follow_up(
     return effects
 
 
-def _the_enlightened_path_of_the_dragon_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _the_enlightened_path_of_the_dragon_cost(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[Effect]:
     """Taken as a Battle or Open action, the one ability spends its use as an Interrupt too."""
     return [SpendOncePerTurn(source.id, INTERRUPT_TAG)]
 
@@ -5507,7 +5515,7 @@ def _the_enlightened_path_of_the_dragon_granted_interrupt(
 
 
 def _the_enlightened_path_of_the_dragon_interrupt_cost(
-    game: GameState, source: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard
 ) -> list[Effect]:
     """Taken as an Interrupt, the one ability spends its use as a Battle or Open action too."""
     return [SpendOncePerTurn(source.id, once_tag(ENLIGHTENED_PATH_ABILITY))]
@@ -5587,7 +5595,9 @@ def _the_indomitable_fortress_of_the_crab_effects(
     return effects
 
 
-def _the_indomitable_fortress_of_the_crab_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _the_indomitable_fortress_of_the_crab_cost(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[Effect]:
     """ "If you bow your Fortification when announcing it": one of your unbowed Fortifications,
     chosen and bowed as the ability is announced."""
     fortifications = tuple(

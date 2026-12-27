@@ -13,7 +13,12 @@ from yasuki_core.engine.rules.rulebook.favor_payment import (
 from yasuki_core.engine.rules.rulebook.favor_payment import is_favor_action
 from yasuki_core.engine.rules.abilities.costs import can_pay
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility
-from yasuki_core.engine.rules.triggers import begin_action, end_action, resolve_effects
+from yasuki_core.engine.rules.triggers import (
+    begin_action,
+    end_action,
+    resolve_effects,
+    answered_action,
+)
 from yasuki_core.engine.rules.effects import (
     AskOption,
     Bow,
@@ -62,10 +67,12 @@ def _source(game: GameState, owner: PlayerId = PlayerId.P1):
 
 
 def test_holding_the_favor_pays_by_discarding_it(game):
-    """With nothing else on offer there is nothing to ask, so the cost is simply the discard."""
     TakeFavor(PlayerId.P1).perform(game)
 
-    assert favor_cost(game, _source(game)) == [PayFavorCost(), DiscardFavor(PlayerId.P1)]
+    assert favor_cost(game, answered_action(game), _source(game)) == [
+        PayFavorCost(),
+        DiscardFavor(PlayerId.P1),
+    ]
 
 
 def test_a_payer_pays_without_the_favor(game):
@@ -73,14 +80,14 @@ def test_a_payer_pays_without_the_favor(game):
     waiver" instead of controlling the Favor."""
     put_in_play(game, personality("helper", printed_id=FREE_PAYER))
 
-    assert favor_cost(game, _source(game)) == [PayFavorCost()]
+    assert favor_cost(game, answered_action(game), _source(game)) == [PayFavorCost()]
 
 
 def test_the_seat_chooses_when_both_the_favor_and_a_payer_are_available(game):
     TakeFavor(PlayerId.P1).perform(game)
     put_in_play(game, personality("helper", name="Helper", printed_id=FREE_PAYER))
 
-    cost = favor_cost(game, _source(game))
+    cost = favor_cost(game, answered_action(game), _source(game))
 
     assert isinstance(cost[1], AskOption)
     assert set(cost[1].options) == {"Discard the Imperial Favor", "Helper"}
@@ -124,11 +131,10 @@ def test_another_seats_payer_does_not_pay_for_you(game):
 
 
 def test_a_favor_cost_nobody_can_pay_is_unpayable(game):
-    """Good Faith: an action whose Favor cost nobody can meet is never offered."""
-    cost = favor_cost(game, _source(game))
+    cost = favor_cost(game, answered_action(game), _source(game))
 
     assert isinstance(cost[0], Unpayable)
-    assert not can_pay(game, _source(game), favor_cost)
+    assert not can_pay(game, answered_action(game), _source(game), favor_cost)
 
 
 def _resolve(game: GameState, action, effects) -> None:
@@ -139,12 +145,11 @@ def _resolve(game: GameState, action, effects) -> None:
 
 
 def test_an_action_that_pays_a_favor_cost_is_a_favor_action(game):
-    """ShE datasheet: paying the Favor is what makes it one, and it stays one however the cost was
-    settled, here by a payer rather than by discarding the Favor."""
+    """ShE datasheet: paying the Favor is what makes it one, here by a payer."""
     put_in_play(game, personality("helper", printed_id=FREE_PAYER))
     source = _source(game)
 
-    _resolve(game, ActivateAbility("actor"), favor_cost(game, source))
+    _resolve(game, ActivateAbility("actor"), favor_cost(game, answered_action(game), source))
 
     assert is_favor_action(game)
 
@@ -172,7 +177,7 @@ def test_a_favor_designated_ability_is_a_favor_action_whatever_it_paid(game):
 
 def test_the_next_action_is_not_a_favor_action_by_inheritance(game):
     TakeFavor(PlayerId.P1).perform(game)
-    _resolve(game, ActivateAbility("actor"), favor_cost(game, _source(game)))
+    _resolve(game, ActivateAbility("actor"), favor_cost(game, answered_action(game), _source(game)))
     assert is_favor_action(game)
 
     _resolve(game, ActivateAbility("actor"), [])

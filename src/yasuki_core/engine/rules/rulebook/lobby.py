@@ -171,7 +171,7 @@ def _may_take_lobby(game: GameState, seat: PlayerId) -> bool:
     return may_lobby(game, seat) and not game.has_used(lobby_key(seat, game.turn))
 
 
-def _lobby_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _lobby_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     """Spend the seat's Lobby for the turn and bow one of its Personalities. The pick is the cost,
     so a seat with nobody to bow cannot pay and is not offered the action."""
     seat = source.owner

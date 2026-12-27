@@ -248,7 +248,7 @@ register_ability(
 # --- Ichiba District ---
 
 
-def _ichiba_district_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _ichiba_district_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     return [BanishTopFate(source.owner)]
 
 
@@ -385,7 +385,7 @@ register_ability(
 # --- Otokoshi District ---
 
 
-def _otokoshi_district_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _otokoshi_district_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     return [Destroy(source.id, source.owner)]
 
 
@@ -434,7 +434,7 @@ def _overwhelmed_performers(game: GameState, seat: PlayerId) -> tuple[str, ...]:
     return tuple(card_id for card_id in highest if not game.table.cards_by_id[card_id].bowed)
 
 
-def _overwhelmed_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _overwhelmed_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     """Destroy the performing Personality, the seat picking among ties. The seat destroys it, so
     a Yu it carries does not resolve (ShE datasheet, The Yu Trait)."""
     performers = _overwhelmed_performers(game, source.owner)
@@ -595,7 +595,7 @@ def _questionable_vassal_entered_play(ctx: TriggerContext) -> list[Effect]:
     return [GainHonor(ctx.card.owner, -VASSAL_HONOR_LOSS, source_id=ctx.card.id)]
 
 
-def _questionable_vassal_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _questionable_vassal_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     return [PayGold(source.owner, VASSAL_GOLD, "Questionable Vassal")]
 
 
@@ -789,7 +789,7 @@ def _resolve_weigh_the_cost_other(
 BUNRAKUKEN_RANGED = 2
 
 
-def _yoritomo_bunrakuken_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _yoritomo_bunrakuken_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     """Destroy Bunrakuken's target Follower. Unpayable with none attached, since the destruction
     is the whole cost rather than something else the ability could pay instead. With more than one
     attached, the seat picks which; with exactly one there is nothing to ask.

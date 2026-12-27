@@ -130,7 +130,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.LIMITED,),
         label="look",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         targets=itself,
         effects=lambda game, node, source, target: [
             LookAtTop(P1, FATE, 2),
@@ -179,7 +179,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.LIMITED,),
         label="look, then ask",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         targets=itself,
         effects=lambda game, node, source, target: [
             LookAtTop(P1, FATE, 2),
@@ -283,7 +283,7 @@ register_ability(
     Ability(
         timings=(ActionTiming.LIMITED,),
         label="look and forget",
-        cost=lambda game, source: [],
+        cost=lambda game, node, source: [],
         targets=itself,
         effects=lambda game, node, source, target: [
             LookAtTop(P1, FATE, 1),

@@ -353,10 +353,10 @@ HOUHOU_RANGED = 3
 HOUHOU_HONOR = 2
 
 
-def _houhou_experienced_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _houhou_experienced_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     """Her Recruit's Gold, paid up front as the cost block. The Recruit it funds adds no charge of
     its own."""
-    return recruit_gold(game, source)
+    return recruit_gold(game, node, source)
 
 
 def _houhou_experienced_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
@@ -596,9 +596,9 @@ def _kitsune_rumiko_dishonored(ctx: TriggerContext) -> list[Effect]:
     return seppuku(ctx.card.id, Trait(ctx.card.id))
 
 
-def _kitsune_rumiko_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _kitsune_rumiko_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     """Bow Rumiko, a cost Compassion has her ignore."""
-    return [] if has_compassion(game, source.owner, source) else bow_cost(game, source)
+    return [] if has_compassion(game, source.owner, source) else bow_cost(game, node, source)
 
 
 def _kitsune_rumiko_effects(
@@ -989,7 +989,7 @@ def _the_hida_ryokans_pairings(
     ]
 
 
-def _the_hida_ryokans_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _the_hida_ryokans_cost(game: GameState, node: ActionNode, source: L5RCard) -> list[Effect]:
     """The :X: is declared first, and the Equip it pays for is targeted against it (CR, Action
     Sequence steps B and C). Only an amount some Equip costs is offered (CR, Good Faith)."""
     reach = declarable_gold(game, source)
@@ -1115,7 +1115,9 @@ def _the_unicorn_expedition_effects(
     return [Simultaneously((moved,))] if straighten else [moved]
 
 
-def _the_unicorn_expedition_invest_cost(game: GameState, source: L5RCard) -> list[Effect]:
+def _the_unicorn_expedition_invest_cost(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[Effect]:
     """Ask which Invests to pay on top of the action, offering only what the seat can raise: each
     one it can afford, and both when it can afford the two together."""
     reach = reachable_gold(game, source.owner)
