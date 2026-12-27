@@ -40,7 +40,7 @@ P1, P2 = PlayerId.P1, PlayerId.P2
 DUEL_PROBE = "probe_challenge_to_a_duel"
 
 
-def _enemy_personalities(game, source):
+def _enemy_personalities(game, node, source):
     return [card.id for card in personalities_in_play(game) if card.owner is not source.owner]
 
 
@@ -364,7 +364,7 @@ TWO_DUEL_ABILITY = Ability(
     timings=(ActionTiming.OPEN,),
     label="Open: challenge two enemy Personalities to duels",
     cost=no_cost,
-    targets=lambda game, source: ["rival"],
+    targets=lambda game, node, source: ["rival"],
     effects=lambda game, node, source, target: [
         StartDuel("challenger", "rival", "challenger"),
         StartDuel("ally", "rival2", "ally"),

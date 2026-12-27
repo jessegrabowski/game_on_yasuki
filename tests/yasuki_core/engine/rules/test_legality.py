@@ -47,11 +47,12 @@ from tests.yasuki_core.engine.builders import (
 )
 
 
+from tests.yasuki_core.engine.rules.conftest import probe_ability
 import numpy as np
 
 from dataclasses import replace
 
-from yasuki_core.engine.rules.abilities.costs import no_cost
+from yasuki_core.engine.rules.abilities.costs import declared_amount, no_cost
 from yasuki_core.engine.rules.abilities.model import Ability, CardLocation, itself
 from yasuki_core.engine.rules.abilities.registry import (
     GRANTED_ABILITIES,
@@ -64,8 +65,8 @@ from yasuki_core.engine.rules.abilities.registry import (
 from yasuki_core.engine.rules.vocabulary.actions import (
     BattleDesignator,
 )
-from yasuki_core.engine.rules.effects import AdjustCounter, GrantAdditionalUse
-from yasuki_core.engine.rules.triggers import resolve_effects
+from yasuki_core.engine.rules.effects import AdjustCounter, DeclareAmount, GrantAdditionalUse
+from yasuki_core.engine.rules.triggers import begin_action, resolve_effects
 from yasuki_core.engine.replay.game_log import replay
 from yasuki_core.engine.rules.legality import activatable, has_absent_ability, playable
 from yasuki_core.game_pieces.constants import AttachmentType
@@ -279,7 +280,7 @@ register_ability(
         timings=(ActionTiming.OPEN,),
         label="test",
         cost=lambda game, source: [],
-        targets=lambda game, card: [card.id],
+        targets=lambda game, node, card: [card.id],
         effects=lambda game, node, source, target: [AdjustCounter(target.id, WEALTH, 1)],
         located_at=(CardLocation.PROVINCE,),
     ),
@@ -294,7 +295,7 @@ register_ability(
         timings=(ActionTiming.OPEN,),
         label="test",
         cost=lambda game, source: [],
-        targets=lambda game, card: [card.id],
+        targets=lambda game, node, card: [card.id],
         effects=lambda game, node, source, target: [AdjustCounter(target.id, WEALTH, 1)],
         located_at=(CardLocation.HAND,),
     ),
@@ -306,7 +307,7 @@ register_ability(
         timings=(ActionTiming.OPEN,),
         label="test",
         cost=lambda game, source: [],
-        targets=lambda game, card: [card.id],
+        targets=lambda game, node, card: [card.id],
         effects=lambda game, node, source, target: [AdjustCounter(target.id, WEALTH, 1)],
     ),
 )
@@ -318,7 +319,7 @@ register_ability(
         timings=(ActionTiming.OPEN,),
         label="test",
         cost=lambda game, source: [],
-        targets=lambda game, card: [card.id],
+        targets=lambda game, node, card: [card.id],
         effects=lambda game, node, source, target: [AdjustCounter(target.id, WEALTH, 1)],
         repeatable=True,
     ),
@@ -332,7 +333,7 @@ for _key in ("first", "second"):
             timings=(ActionTiming.OPEN,),
             label=_key,
             cost=lambda game, source: [],
-            targets=lambda game, card: [card.id],
+            targets=lambda game, node, card: [card.id],
             effects=lambda game, node, source, target: [AdjustCounter(target.id, WEALTH, 1)],
             key=_key,
         ),
@@ -449,7 +450,7 @@ register_ability(
         timings=(ActionTiming.OPEN,),
         label="test",
         cost=lambda game, source: [],
-        targets=lambda game, card: [card.id],
+        targets=lambda game, node, card: [card.id],
         effects=lambda game, node, source, target: [AdjustCounter(target.id, WEALTH, 1)],
         located_at=(CardLocation.BATTLEFIELD, CardLocation.PROVINCE),
     ),
@@ -478,7 +479,7 @@ for _key, _amount in (("small", 1), ("large", 3)):
             timings=(ActionTiming.OPEN,),
             label=f"Open: Add {_amount} wealth",
             cost=lambda game, source: [],
-            targets=lambda game, card: [
+            targets=lambda game, node, card: [
                 held.id for held in game.table.battlefield.cards if held is not card
             ],
             effects=(
@@ -1088,7 +1089,7 @@ register_ability(
         timings=(ActionTiming.OPEN,),
         label="test",
         cost=lambda game, source: [],
-        targets=lambda game, card: [card.id],
+        targets=lambda game, node, card: [card.id],
         effects=lambda game, node, source, target: [],
         located_at=(CardLocation.DISCARD,),
     ),
@@ -1131,7 +1132,7 @@ for _key, _limit_key in (("printed", None), ("copy", "printed")):
             timings=(ActionTiming.OPEN,),
             label=_key,
             cost=lambda game, source: [],
-            targets=lambda game, card: [card.id],
+            targets=lambda game, node, card: [card.id],
             effects=lambda game, node, source, target: [],
             key=_key,
             limit_key=_limit_key,
@@ -1175,3 +1176,47 @@ def test_a_seat_grant_offers_its_one_card_an_ability_from_the_discard_pile():
         assert not any(getattr(action, "card_id", None) == other.id for action in offered)
     finally:
         GRANTED_ABILITIES.pop("discard_grant_probe", None)
+
+
+def _noting_the_node_its_targets_are_handed(timing: ActionTiming, handed: list) -> Ability:
+    def targets(game, node, source):
+        handed.append(node)
+        return [source.id]
+
+    return Ability(
+        timings=(timing,),
+        cost=no_cost,
+        targets=targets,
+        effects=lambda game, node, source, target: [],
+        hits_every_target=True,
+    )
+
+
+def test_a_response_is_offered_by_targets_handed_a_bare_node_answering_the_action():
+    game = two_seat_game()
+    source = put_in_play(game, holding("src", printed_id="announced_node_probe"))
+    handed = []
+    game.action_record = begin_action(game, ActivateAbility("held"), PlayerId.P2)
+    resolve_effects(game, [DeclareAmount(8)])
+    probe = _noting_the_node_its_targets_are_handed(ActionTiming.RESPONSE, handed)
+
+    with probe_ability("announced_node_probe", probe):
+        offered = activatable(game, PlayerId.P1, frozenset({ActionTiming.RESPONSE}))
+
+    assert [card.id for card, _ in offered] == [source.id]
+    node = handed[0]
+    assert (node.action, node.seat, node.children) == (ActivateAbility(source.id), PlayerId.P1, ())
+    assert (node.answers.action, declared_amount(node.answers)) == (ActivateAbility("held"), 8)
+
+
+def test_an_open_is_offered_by_targets_handed_a_node_answering_nothing():
+    game = two_seat_game()
+    put_in_play(game, holding("src", printed_id="announced_node_probe"))
+    handed = []
+    game.action_record = begin_action(game, ActivateAbility("earlier"), PlayerId.P2)
+    probe = _noting_the_node_its_targets_are_handed(ActionTiming.OPEN, handed)
+
+    with probe_ability("announced_node_probe", probe):
+        activatable(game, PlayerId.P1, frozenset({ActionTiming.OPEN}))
+
+    assert handed[0].answers is None

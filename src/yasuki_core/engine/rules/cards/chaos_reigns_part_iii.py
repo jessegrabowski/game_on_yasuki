@@ -253,7 +253,7 @@ def _chuda_jomei_entered_play(ctx: TriggerContext) -> list[Effect]:
     return [GainHonor(ctx.card.owner, -JOMEI_HONOR_LOSS, source_id=ctx.card.id)]
 
 
-def _chuda_jomei_targets(game: GameState, source: L5RCard) -> list[str]:
+def _chuda_jomei_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Every Personality on the board without the Nonhuman keyword. Human is the absence of that
     keyword rather than one a card carries (CR, Human), and it is read off the board because
     Nonhuman can be granted."""
@@ -468,7 +468,7 @@ TERU_HONOR = 2
 TERU_FORCE = 2
 
 
-def _doji_teru_targets(game: GameState, source: L5RCard) -> list[str]:
+def _doji_teru_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     return [
         card.id
         for card in personalities_in_play(game)
@@ -525,7 +525,7 @@ register_ability(
 HUNGRY_MOON_HONOR = 3
 
 
-def _hungry_moon_dishonor_targets(game: GameState, source: L5RCard) -> list[str]:
+def _hungry_moon_dishonor_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     return [card.id for card in personalities_in_play(game) if card.bowed]
 
 
@@ -535,7 +535,7 @@ def _hungry_moon_dishonor_effects(
     return [Dishonor(target.id, source.owner)]
 
 
-def _hungry_moon_wealth_targets(game: GameState, source: L5RCard) -> list[str]:
+def _hungry_moon_wealth_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     return [card.id for seat in game.table.seats for card in owned_holdings(game, seat)]
 
 
@@ -634,10 +634,10 @@ def _kayo_no_oni_entered_play(ctx: TriggerContext) -> list[Effect]:
     return [GainHonor(ctx.card.owner, -KAYO_HONOR_LOSS, source_id=ctx.card.id)]
 
 
-def _kayo_no_oni_targets(game: GameState, source: L5RCard) -> list[str]:
+def _kayo_no_oni_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Personalities with less Chi than Kayo's Force, and only while the action being answered
     destroyed one of his controller's own."""
-    if not action_destroyed_personality(game, source.owner):
+    if not action_destroyed_personality(game, node.answers, source.owner):
         return []
     reach = effective_force(game, source)
     return [card.id for card in personalities_in_play(game) if effective_chi(game, card) < reach]
@@ -678,7 +678,7 @@ def _kengun_grounds_entered_play(ctx: TriggerContext) -> list[Effect]:
     return [GainHonor(ctx.card.owner, -KENGUN_HONOR_LOSS, source_id=ctx.card.id)]
 
 
-def _kengun_grounds_targets(game: GameState, source: L5RCard) -> list[str]:
+def _kengun_grounds_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     zombie = game.table.creatable_tokens[ZOMBIE_FOLLOWER]
     return [target.id for target in creation_targets(game, source.owner, zombie)]
 
@@ -806,10 +806,12 @@ SUCCESSION_LOOK = 5
 SUCCESSION_DISCOUNT = 2
 
 
-def _matters_of_succession_response_targets(game: GameState, source: L5RCard) -> list[str]:
+def _matters_of_succession_response_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """Itself, and only while the action being answered destroyed one of its controller's own
     Personalities."""
-    return [source.id] if action_destroyed_personality(game, source.owner) else []
+    return [source.id] if action_destroyed_personality(game, node.answers, source.owner) else []
 
 
 def _matters_of_succession_recruitable(
@@ -860,7 +862,9 @@ def _resolve_matters_of_succession_recruit(
     return [EndLook(), *recruit_card(game, recruited, lowered_by=SUCCESSION_DISCOUNT)]
 
 
-def _matters_of_succession_open_targets(game: GameState, source: L5RCard) -> list[str]:
+def _matters_of_succession_open_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     return [card.id for card in personalities_in_play(game)]
 
 
@@ -1016,7 +1020,7 @@ def _tanuki_band_players(game: GameState, seat: PlayerId) -> tuple[PlayerId, ...
     return tuple(player for player in game.table.seats if len(cards_in_hand(game, player)) > held)
 
 
-def _tanuki_band_targets(game: GameState, source: L5RCard) -> list[str]:
+def _tanuki_band_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """The Band itself, while some player could be its target: an action with no legal target
     cannot be announced."""
     return [source.id] if _tanuki_band_players(game, source.owner) else []
@@ -1227,7 +1231,9 @@ def _with_regards_cost(game: GameState, source: L5RCard) -> list[Effect]:
     return [PayGold(source.owner, WITH_REGARDS_GOLD, source.name)]
 
 
-def _with_regards_targets(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
+def _with_regards_targets(
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
+) -> list[str]:
     """ "your unbowed Merchant or Ninja Personalities"."""
     wanted = {keywords.MERCHANT, keywords.NINJA}
     return [
@@ -1238,14 +1244,20 @@ def _with_regards_targets(game: GameState, source: L5RCard, picked: PickedTarget
 
 
 def _with_regards_count(
-    game: GameState, source: L5RCard, picked: PickedTargets, offered: tuple[str, ...]
+    game: GameState,
+    node: ActionNode,
+    source: L5RCard,
+    picked: PickedTargets,
+    offered: tuple[str, ...],
 ) -> tuple[int, int]:
     """ "two or more": every one on offer, if the seat likes, since each adds its Chi to what the
     action can destroy."""
     return WITH_REGARDS_FEWEST_TARGETED, len(offered)
 
 
-def _with_regards_victims(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
+def _with_regards_victims(
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
+) -> list[str]:
     """ "a target Personality with a lower Gold Cost than the combined Chi of your Personalities
     this targeted": the first phrase settles the figure, so this one is read against it rather
     than limited as a set."""
@@ -1328,7 +1340,7 @@ register_granted_yu(
 
 
 def _yasuki_soden_captain_of_the_i_horokabe_i_experienced_targets(
-    game: GameState, source: L5RCard
+    game: GameState, node: ActionNode, source: L5RCard
 ) -> list[str]:
     """The enemy army's cards."""
     attack = game.attack

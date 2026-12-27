@@ -19,7 +19,7 @@ from yasuki_core.game_pieces.constants import Side
 BANISH_ALL_SHADOWS_LOOK = 4
 
 
-def _banish_all_shadows_targets(game: GameState, source: L5RCard) -> list[str]:
+def _banish_all_shadows_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Your unbowed Monks and Shugenja, Followers among them."""
     return [
         card.id

@@ -36,7 +36,7 @@ from yasuki_core.engine.rules.rulebook.favor_payment import (
 from yasuki_core.engine.rules.rulebook.recruit import RECRUIT
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.stats.card_values import effective_chi, effective_force
-from yasuki_core.engine.rules.triggers import resolve_effects
+from yasuki_core.engine.rules.triggers import answered_action, resolve_effects
 from yasuki_core.engine.rules.turn.action_sequence import submit
 from yasuki_core.engine.rules.turn.sequence import run_stack
 from yasuki_core.engine.rules.turn.structure import Phase, RoundKind
@@ -1457,7 +1457,7 @@ def test_desperate_melee_records_both_phrases_as_the_actions_targets():
     session.submit(P1, DecisionResponse(("mine",)))
     session.submit(P1, DecisionResponse(("cheap",)))
 
-    assert set(action_targets(session.game)) == {"mine", "cheap"}
+    assert set(action_targets(answered_action(session.game))) == {"mine", "cheap"}
 
 
 def test_desperate_melee_is_not_played_with_no_enemy_follower_to_target():

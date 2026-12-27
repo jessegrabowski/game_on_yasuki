@@ -162,7 +162,7 @@ def _bamboo_harvesters_stat_grant(
 BANISH_ALL_SHADOWS_LOOK = 4
 
 
-def _banish_all_shadows_targets(game: GameState, source: L5RCard) -> list[str]:
+def _banish_all_shadows_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Your Monks and Shugenja, Followers among them."""
     return [
         card.id for card in owned_carrying(game, source.owner, keywords.MONK, keywords.SHUGENJA)
@@ -568,7 +568,7 @@ def _shrine_to_amaterasu_cost(game: GameState, source: L5RCard) -> list[Effect]:
     return [*bow_cost(game, source), Banish(source.id)]
 
 
-def _shrine_to_amaterasu_targets(game: GameState, source: L5RCard) -> list[str]:
+def _shrine_to_amaterasu_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     return [key.token for key, _ in province_zones(game, source.owner)]
 
 
@@ -639,7 +639,9 @@ register_ability(
 DAIMYOS_GIFT_HONOR = 1
 
 
-def _the_daimyos_gift_experienced_2_courtesy_targets(game: GameState, source: L5RCard) -> list[str]:
+def _the_daimyos_gift_experienced_2_courtesy_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """Your Provinces, for a player who did not go first: "Courtesy traits do not take effect if
     you went first." """
     seat = source.owner

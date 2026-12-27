@@ -53,13 +53,13 @@ def _cycle_cost(game: GameState, source: L5RCard) -> list[Effect]:
     return [SpendSeatOncePerTurn(seat=source.owner, tag=CYCLE)]
 
 
-def _cycle_targets(game: GameState, source: L5RCard) -> list[str]:
+def _cycle_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """The proxy itself on the seat's first turn, while Cycle is unspent and a face-up Province
     card is there to put back. The rule is "one or more", so with none there is no Cycle to take."""
     seat = source.owner
     if not is_first_turn(game, seat) or game.has_used(seat_once_key(seat, CYCLE, game.turn)):
         return []
-    return itself(game, source) if cycle_candidates(game, seat) else []
+    return itself(game, node, source) if cycle_candidates(game, seat) else []
 
 
 def _cycle_effects(

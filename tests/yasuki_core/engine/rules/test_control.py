@@ -15,6 +15,7 @@ from yasuki_core.engine.rules.legality import seat_cards
 from yasuki_core.engine.rules.rulebook.recruit import meets_honor_requirement
 from yasuki_core.engine.rules.triggers import (
     action_destroyed_personality,
+    answered_action,
     begin_action,
     resolve_action_effects,
     resolve_effects,
@@ -374,8 +375,6 @@ def test_a_dishonorable_death_costs_the_controller_the_honor_rather_than_the_own
 
 
 def test_what_the_action_destroyed_is_read_against_the_controller_who_lost_it():
-    """A card destroyed while controlled by another seat is that seat's loss, which is what "if the
-    action destroyed your Personality" asks."""
     game = two_seat_game()
     put_in_play(game, personality("mine"))
     _give_control(game, "mine", P2)
@@ -383,8 +382,8 @@ def test_what_the_action_destroyed_is_read_against_the_controller_who_lost_it():
 
     resolve_action_effects(game, [Destroy("mine", P2)])
 
-    assert action_destroyed_personality(game, P2) is True
-    assert action_destroyed_personality(game, P1) is False
+    assert action_destroyed_personality(game, answered_action(game), P2) is True
+    assert action_destroyed_personality(game, answered_action(game), P1) is False
 
 
 def test_a_controlled_card_with_no_recorded_place_stands_in_its_controllers_home():

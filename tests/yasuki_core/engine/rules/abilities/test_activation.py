@@ -1,3 +1,4 @@
+from dataclasses import replace
 from collections.abc import Callable
 
 import pytest
@@ -7,6 +8,7 @@ from yasuki_core.engine.rules import interrupts, legality
 from yasuki_core.engine.rules.abilities.activation import (
     ApplyAbilityEffects,
     ResolveAbility,
+    SelectAbilityTarget,
     defer_ability,
     lapsed_targets,
 )
@@ -29,7 +31,7 @@ from yasuki_core.engine.rules.effects import (
 )
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.stats.card_values import effective_force
-from yasuki_core.engine.rules.triggers import begin_action, resolve_effects
+from yasuki_core.engine.rules.triggers import answered_action, begin_action, resolve_effects
 from yasuki_core.engine.rules.turn.action_sequence import submit
 from yasuki_core.engine.rules.turn.sequence import run_stack
 from yasuki_core.engine.rules.vocabulary.actions import (
@@ -44,6 +46,7 @@ from yasuki_core.engine.rules.vocabulary.decisions import (
     TotalAtMost,
 )
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Stat
+from yasuki_core.engine.rules.vocabulary.work import ActionNode
 from yasuki_core.engine.session import EngineSession
 from yasuki_core.engine import ops
 from yasuki_core.engine.table import Location, ZoneKey, ZoneRole, location_of
@@ -75,7 +78,9 @@ STALE_PENALTY = -3
 PROVINCE_PROBE = "province_target_probe"
 
 
-def _enemy_personalities(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
+def _enemy_personalities(
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
+) -> list[str]:
     return [
         card.id
         for seat in game.table.seats
@@ -94,7 +99,7 @@ def _grouped_ability() -> Ability:
         target_groups=(
             TargetGroup(
                 candidates=_enemy_personalities,
-                count=lambda game, source, picked, offered: (1, 2),
+                count=lambda game, node, source, picked, offered: (1, 2),
             ),
         ),
         effects=lambda game, node, source, target: [Bow(target.id)],
@@ -133,10 +138,10 @@ def _stale_bound_ability() -> Ability:
         ],
         target_groups=(
             TargetGroup(
-                candidates=lambda game, source, picked: [
+                candidates=lambda game, node, source, picked: [
                     card.id for card in personalities_in_play(game) if card is not source
                 ],
-                limits=lambda game, source, picked: (
+                limits=lambda game, node, source, picked: (
                     TotalAtMost(
                         tuple(
                             (card.id, effective_force(game, card))
@@ -157,14 +162,13 @@ def test_a_cost_that_lowers_the_ceiling_drops_the_candidates_it_shuts_out():
     game = two_seat_game()
     source = put_in_play(game, personality("P1-src", printed_id=STALE_PROBE, force=6))
     put_in_play(game, personality("P2-heavy", owner=P2, force=4))
-    game.action_record.action = ActivateAbility(source.id)
-    game.action_record.seat = P1
+    game.action_record = begin_action(game, ActivateAbility(source.id), P1)
 
     with probe_ability(STALE_PROBE, _stale_bound_ability()):
         ability = ability_for(game, source)
         # Force 6 bounds the set at 5, so the 4F Personality is on offer when the action is
         # announced; paying leaves Force 3 and a bound of 2, which it no longer fits.
-        assert legality.legal_targets(game, source, ability) == ["P2-heavy"]
+        assert legality.legal_targets(game, answered_action(game), source, ability) == ["P2-heavy"]
 
         defer_ability(game, source, ability, plays_card=False)
         run_stack(game)
@@ -182,8 +186,8 @@ def _heavy_pair_ability() -> Ability:
         target_groups=(
             TargetGroup(
                 candidates=_enemy_personalities,
-                count=lambda game, source, picked, offered: (2, 2),
-                limits=lambda game, source, picked: (
+                count=lambda game, node, source, picked, offered: (2, 2),
+                limits=lambda game, node, source, picked: (
                     TotalAtMost(
                         tuple(
                             (card.id, effective_force(game, card))
@@ -209,8 +213,9 @@ def test_a_phrase_whose_limits_seat_no_pair_is_not_offered():
     with probe_ability(HEAVY_PAIR_PROBE, _heavy_pair_ability()):
         ability = ability_for(game, source)
 
-        assert legality.legal_targets(game, source, ability) == ["P2-one", "P2-two", "P2-three"]
-        assert legality.phrases_reachable(game, source, ability) is False
+        targets = legality.legal_targets(game, answered_action(game), source, ability)
+        assert targets == ["P2-one", "P2-two", "P2-three"]
+        assert legality.phrases_reachable(game, answered_action(game), source, ability) is False
         assert ActivateAbility("P1-src") not in legality.legal_actions(game, P1)
 
 
@@ -223,7 +228,7 @@ def test_a_phrase_whose_limits_seat_a_pair_is_offered():
     with probe_ability(HEAVY_PAIR_PROBE, _heavy_pair_ability()):
         ability = ability_for(game, source)
 
-        assert legality.phrases_reachable(game, source, ability) is True
+        assert legality.phrases_reachable(game, answered_action(game), source, ability) is True
         assert ActivateAbility("P1-src") in legality.legal_actions(game, P1)
 
 
@@ -248,7 +253,7 @@ def _bow_an_enemy(*effects_before_the_bow: Callable[[L5RCard], Effect]) -> Abili
     return Ability(
         timings=(ActionTiming.BATTLE,),
         cost=no_cost,
-        targets=lambda game, source: list(opposing_units_in_battle(game, source.owner)),
+        targets=lambda game, node, source: list(opposing_units_in_battle(game, source.owner)),
         effects=lambda game, node, source, target: [
             *(make(target) for make in effects_before_the_bow),
             Bow(target.id),
@@ -301,7 +306,9 @@ def test_a_target_the_action_itself_moves_still_takes_the_rest_of_its_effects():
     assert guard.bowed
 
 
-def _own_provinces(game: GameState, source: L5RCard, picked: PickedTargets) -> list[str]:
+def _own_provinces(
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
+) -> list[str]:
     return [key.token for key, _ in province_zones(game, source.owner)]
 
 
@@ -313,12 +320,12 @@ def _province_then_enemy_ability() -> Ability:
         target_groups=(
             TargetGroup(
                 candidates=_own_provinces,
-                count=lambda game, source, picked, offered: (1, 1),
+                count=lambda game, node, source, picked, offered: (1, 1),
                 provinces=True,
             ),
             TargetGroup(
                 candidates=_enemy_personalities,
-                count=lambda game, source, picked, offered: (1, 1),
+                count=lambda game, node, source, picked, offered: (1, 1),
             ),
         ),
         effects_for_groups=lambda game, node, source, groups: [],
@@ -329,7 +336,7 @@ def _province_ability() -> Ability:
     return Ability(
         timings=(ActionTiming.OPEN,),
         cost=no_cost,
-        targets=lambda game, source: _own_provinces(game, source, ()),
+        targets=lambda game, node, source: _own_provinces(game, node, source, ()),
         targets_provinces=True,
         effects=lambda game, node, source, province: [],
     )
@@ -395,7 +402,7 @@ def _noting_its_node(handed: list) -> Ability:
     return Ability(
         timings=(ActionTiming.OPEN,),
         cost=no_cost,
-        targets=lambda game, source: [source.id],
+        targets=lambda game, node, source: [source.id],
         effects=note,
         hits_every_target=True,
     )
@@ -448,6 +455,26 @@ def test_a_targeting_an_interrupt_substitutes_reads_the_amount_of_the_action_ans
 
     (node,) = handed
     assert declared_amount(node) == 8
+
+
+def test_targets_read_after_the_cost_see_the_amount_their_own_action_declared():
+    game = two_seat_game()
+    source = put_in_play(game, holding("P2-src", owner=P2, printed_id=NODE_PROBE))
+    amounts = []
+    game.action_record = begin_action(game, ActivateAbility("held"), P1)
+    resolve_effects(game, [DeclareAmount(8)])
+    begin_action(game, ActivateAbility(source.id), P2)
+    resolve_effects(game, [DeclareAmount(3)])
+
+    def targets(game, node, source):
+        amounts.append(declared_amount(node))
+        return []
+
+    after_cost = replace(_noting_its_node([]), targets=targets, targets_after_cost=True)
+    with probe_ability(NODE_PROBE, after_cost):
+        SelectAbilityTarget(source.id, None).resume(game)
+
+    assert amounts == [3]
 
 
 def test_an_ability_resolved_outside_any_action_raises():

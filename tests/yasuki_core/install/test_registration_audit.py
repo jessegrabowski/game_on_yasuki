@@ -295,7 +295,7 @@ def _unlabeled(
     return Ability(
         timings=timings,
         cost=no_cost,
-        targets=lambda game, source: [],
+        targets=lambda game, node, source: [],
         effects=lambda game, node, source, target: [],
         printed_index=printed_index,
         ruleset=ruleset_name,
@@ -468,7 +468,7 @@ def test_a_labeled_registration_names_no_printed_ability_and_is_not_judged(print
         timings=(ActionTiming.OPEN,),
         label="Open: Put this Event into play",
         cost=no_cost,
-        targets=lambda game, source: [],
+        targets=lambda game, node, source: [],
         effects=lambda game, node, source, target: [],
         printed_index=7,
     )

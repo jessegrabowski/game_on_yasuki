@@ -99,7 +99,6 @@ from yasuki_core.engine.rules.stats.card_values import effective_force
 from yasuki_core.engine.rules.vocabulary.decisions import PickedTargets
 from yasuki_core.engine.rules.triggers import (
     TriggerContext,
-    action_did,
     at_cap,
     choice_resolver,
     given_by_effect,
@@ -202,7 +201,7 @@ def _burnt_offering_attachments(game: GameState, seat: PlayerId) -> tuple[str, .
     )
 
 
-def _burnt_offering_targets(game: GameState, source: L5RCard) -> list[str]:
+def _burnt_offering_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Your unbowed Monks, once there is an enemy attachment to destroy."""
     if not _burnt_offering_attachments(game, source.owner):
         return []
@@ -297,7 +296,9 @@ def _daidoji_kaede_assigned(ctx: TriggerContext) -> list[Effect]:
     ]
 
 
-def _daidoji_kaede_opposition_targets(game: GameState, source: L5RCard) -> list[str]:
+def _daidoji_kaede_opposition_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """Enemy Personalities, the only ones that can come to oppose Kaede (CR, Opposed)."""
     return [card.id for card in personalities_in_play(game) if card.owner is not source.owner]
 
@@ -330,7 +331,7 @@ def _daidoji_kaede_granted_ability(
     her at the battle being fought."""
     opposing_id = context[0]
 
-    def targets(game: GameState, source: L5RCard) -> list[str]:
+    def targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
         opposed = source.id in opposed_units_in_battle(game, source.owner)
         opposes = opposing_id in opposing_units_in_battle(game, source.owner)
         return attack_targets(game, source, RangedAttack) if opposed and opposes else []
@@ -560,7 +561,7 @@ def _resolve_matsu_kurutta(
 # --- Millet Farm ---
 
 
-def _millet_farm_targets(game: GameState, card: L5RCard) -> list[str]:
+def _millet_farm_targets(game: GameState, node: ActionNode, card: L5RCard) -> list[str]:
     return [farm.id for farm in owned_holdings(game, card.owner, keywords.FARM)]
 
 
@@ -646,7 +647,7 @@ def _resolve_tarkasha(
     return [MoveToDeck(chosen[0], deck, from_top=0), ShuffleDeck(deck)]
 
 
-def _tarkasha_targets(game: GameState, source: L5RCard) -> list[str]:
+def _tarkasha_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     naga = game.table.creatable_tokens[NAGA_FOLLOWER]
     commanders = creation_targets(game, source.owner, naga, keyword=keywords.COMMANDER)
     return [commander.id for commander in commanders]
@@ -701,7 +702,9 @@ def _tetsubo_of_seven_battles_battle_resolved(ctx: TriggerContext) -> list[Effec
     return [] if gained else [AdjustCounter(tetsubo.id, PLUS_1F, 1)]
 
 
-def _tetsubo_of_seven_battles_targets(game: GameState, source: L5RCard) -> list[str]:
+def _tetsubo_of_seven_battles_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """The enemy attachments with Force no higher than this Item's."""
     force = effective_force(game, source)
     yours = controller_of(game.table, source)
@@ -812,7 +815,7 @@ def _resolve_the_first_kengun(
     return [AdjustCounter(chosen[0], KENGUN_RECRUIT, 1)]
 
 
-def _the_first_kengun_targets(game: GameState, source: L5RCard) -> list[str]:
+def _the_first_kengun_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """What a Fear targets, and the enemy army's Spells and Items besides."""
     attack = game.attack
     if attack is None or attack.current is None:
@@ -858,7 +861,7 @@ HEAD_HONOR = 2
 
 
 def _the_head_of_my_enemy_experienced_dead(
-    game: GameState, source: L5RCard, picked: PickedTargets
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
 ) -> list[str]:
     """Another player's dead or discarded Personalities, both of which lie in a Dynasty discard."""
     return [
@@ -870,7 +873,7 @@ def _the_head_of_my_enemy_experienced_dead(
 
 
 def _the_head_of_my_enemy_experienced_yours(
-    game: GameState, source: L5RCard, picked: PickedTargets
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
 ) -> list[str]:
     return [card.id for card in owned_personalities(game, source.owner)]
 
@@ -907,7 +910,9 @@ register_ability(
 )
 
 
-def _the_head_of_my_enemy_experienced_yu_targets(game: GameState, source: L5RCard) -> list[str]:
+def _the_head_of_my_enemy_experienced_yu_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     return [card.id for card in personalities_in_play(game)]
 
 
@@ -955,12 +960,14 @@ register_granted_yu(
 # --- Togashi Bairei ---
 
 
-def _togashi_bairei_bowed_an_enemy_here(game: GameState, source: L5RCard) -> bool:
+def _togashi_bairei_bowed_an_enemy_here(
+    game: GameState, answered: ActionNode | None, source: L5RCard
+) -> bool:
     """ "If the action was yours and bowed an enemy Personality at this battlefield." """
     here = location_of(game.table, source).battlefield
-    if here is None or game.action_record.seat is not source.owner:
+    if here is None or answered is None or answered.seat is not source.owner:
         return False
-    bowed = (game.table.cards_by_id.get(event.card_id) for event in action_did(game, Bowed))
+    bowed = (game.table.cards_by_id.get(event.card_id) for event in answered.did(Bowed))
     return any(
         card is not None
         and card.owner is not source.owner
@@ -970,9 +977,9 @@ def _togashi_bairei_bowed_an_enemy_here(game: GameState, source: L5RCard) -> boo
     )
 
 
-def _togashi_bairei_targets(game: GameState, source: L5RCard) -> list[str]:
+def _togashi_bairei_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Your Monks, Followers among them, bowed or not: the text asks for no more."""
-    if not _togashi_bairei_bowed_an_enemy_here(game, source):
+    if not _togashi_bairei_bowed_an_enemy_here(game, node.answers, source):
         return []
     return [card.id for card in owned_carrying(game, source.owner, keywords.MONK)]
 
@@ -1116,7 +1123,9 @@ def _wrath_of_the_shattered_star_modes(game: GameState, source: L5RCard) -> tupl
     return tuple(mode for mode, reachable in offered if reachable)
 
 
-def _wrath_of_the_shattered_star_targets(game: GameState, source: L5RCard) -> list[str]:
+def _wrath_of_the_shattered_star_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """Your Monks, bowed or not, once either half of the text has something to act on."""
     if not _wrath_of_the_shattered_star_modes(game, source):
         return []

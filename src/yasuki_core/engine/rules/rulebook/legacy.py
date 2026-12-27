@@ -92,13 +92,13 @@ def _legacy_cost(game: GameState, source: L5RCard) -> list[Effect]:
     ]
 
 
-def _legacy_targets(game: GameState, source: L5RCard) -> list[str]:
+def _legacy_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """The proxy itself while the seat's Legacy is unspent this turn. Offered even when no Legacy
     card can be found: the rules make the whiff a loss, and hiding the option would leak what the
     face-down Provinces hold."""
     if game.has_used(seat_once_key(source.owner, LEGACY, game.turn)):
         return []
-    return itself(game, source)
+    return itself(game, node, source)
 
 
 def _legacy_effects(
@@ -255,12 +255,12 @@ def _province_cost(game: GameState, source: L5RCard) -> list[Effect]:
     ]
 
 
-def _unspent_this_game(game: GameState, source: L5RCard) -> list[str]:
+def _unspent_this_game(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """The proxy itself while the seat's Legacy is unspent this game. Offered even when the deck
     holds no Legacy card, since hiding the option would say what the deck holds."""
     if seat_used_this_game(game, source.owner, LEGACY):
         return []
-    return itself(game, source)
+    return itself(game, node, source)
 
 
 def _deck_search_effects(

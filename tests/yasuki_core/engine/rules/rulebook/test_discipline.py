@@ -49,14 +49,14 @@ ENTERING = "entering_discipline_probe"
 HONOR_ABILITY = Ability(
     timings=(ActionTiming.OPEN,),
     cost=no_cost,
-    targets=lambda game, source: ["hero"],
+    targets=lambda game, node, source: ["hero"],
     effects=lambda game, node, source, target: [GainHonor(source.owner, 1)],
     located_at=(CardLocation.HAND,),
 )
 ENTERING_ABILITY = Ability(
     timings=(ActionTiming.OPEN,),
     cost=no_cost,
-    targets=lambda game, source: [source.id],
+    targets=lambda game, node, source: [source.id],
     effects=lambda game, node, source, target: [PutIntoPlay(source.id)],
     located_at=(CardLocation.HAND,),
     hits_every_target=True,

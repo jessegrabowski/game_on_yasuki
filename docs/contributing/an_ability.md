@@ -56,9 +56,11 @@ not what it costs, so it sits in `effects`.
 
 ## Targets
 
-`targets` returns the ids the ability may be pointed at, and an empty list means it cannot be
-offered at all. That is how a card with nothing to target stays off the menu instead of appearing
-and failing.
+`targets` maps the game, the ability's own action as `node`, and the source card to the ids the
+ability may be pointed at. An empty list means it cannot be offered at all, which is how a card
+with nothing to target stays off the menu instead of appearing and failing. A Response reads the
+action it answers as `node.answers`: "after the action Recruits this Holding" is
+`action_recruited(node.answers, source.id)`.
 
 **What you return is not final.** `legal_targets` narrows it by the Rules of Location before the
 ability is offered, so write the predicate for the card's text and stop there. Reimplementing

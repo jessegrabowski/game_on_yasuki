@@ -84,15 +84,16 @@ class SelectAbilityTarget:
         if ability is None:
             return
         group = ability.phrases[len(self.picked)]
-        limits = group.conditions(game, source, self.picked)
+        node = _own_action(game)
+        limits = group.conditions(game, node, source, self.picked)
         candidates = self.candidates
         if candidates is None:
-            candidates = tuple(choosable_targets(game, source, ability, self.picked))
+            candidates = tuple(choosable_targets(game, node, source, ability, self.picked))
         else:
             # The candidates were fixed before the cost was paid and the limits are read against
             # the board the cost left, so a cost that moved a ceiling can shut one of them out.
             candidates = within_reach(candidates, limits)
-        minimum, maximum = group.wanted(game, source, self.picked, candidates)
+        minimum, maximum = group.wanted(game, node, source, self.picked, candidates)
         # Only the maximum bends to the board: a phrase cannot reach more cards than are there. The
         # minimum is what the card asks for, and a phrase with no legal answer to give targets
         # nothing rather than asking a question the seat cannot answer.
@@ -170,7 +171,7 @@ def defer_ability(game: GameState, card: L5RCard, ability: Ability, *, plays_car
     if ability.targets_after_cost:
         game.stack.append(SelectAbilityTarget(card.id, None, ability.key))
     else:
-        targets = tuple(choosable_targets(game, card, ability))
+        targets = tuple(choosable_targets(game, _own_action(game), card, ability))
         game.stack.append(
             ApplyAbilityEffects(card.id, targets, ability.key)
             if ability.hits_every_target
@@ -339,21 +340,24 @@ def lapsed_targets(game: GameState, effects: tuple[Effect, ...]) -> frozenset[st
     if source is None or ability is None:
         return frozenset()
     picked = targeting.targets
+    node = triggers.answered_action(game)
     lapsed: set[str] = set()
     for index, group in enumerate(picked):
-        offered = set(group_targets(game, source, ability, ability.phrases[index], picked[:index]))
+        phrase = ability.phrases[index]
+        offered = set(group_targets(game, node, source, ability, phrase, picked[:index]))
         lapsed.update(target for target in group if target not in offered)
     return frozenset(lapsed)
 
 
-def action_targets(game: GameState) -> tuple[str, ...]:
-    """Everything the action last taken outside a step has targeted, in the order its targetings
-    resolved and as an Interrupt substituting one left it. What an Interrupt or a Response
-    targets is left out, as its own action's. A card picked inside a later question is not among
-    them, and neither is anything an ability that takes no target affects (CR X.2). Empty where
-    no action has been taken."""
+def action_targets(action: ActionNode | None) -> tuple[str, ...]:
+    """Everything ``action`` has targeted, in the order its targetings resolved and as an Interrupt
+    substituting one left it. What an Interrupt or a Response taken against it targets is left
+    out, as its own action's. A card picked inside a later question is not among them, and
+    neither is anything an ability that takes no target affects (CR X.2). Empty for no action."""
+    if action is None:
+        return ()
     return tuple(
         target_id
-        for targeting in triggers.action_performed(game, ResolveAbility)
+        for targeting in action.performed(ResolveAbility)
         for target_id in targeting.target_ids
     )

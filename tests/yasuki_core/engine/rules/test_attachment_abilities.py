@@ -30,7 +30,7 @@ register_ability(
         timings=(ActionTiming.OPEN,),
         label="test",
         cost=bow_parent_cost,
-        targets=lambda game, card: [card.id],
+        targets=lambda game, node, card: [card.id],
         effects=lambda game, node, source, target: [
             AdjustCounter(source.id, WEALTH, effective_force(game, attached_to(game, source)))
         ],

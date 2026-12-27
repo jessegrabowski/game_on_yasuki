@@ -709,7 +709,7 @@ GIHEI_ABILITY = Ability(
     timings=(ActionTiming.BATTLE,),
     label="Battle: dishonor a target enemy Personality",
     cost=no_cost,
-    targets=lambda game, source: [
+    targets=lambda game, node, source: [
         card.id for card in personalities_in_play(game) if card.owner is not source.owner
     ],
     effects=lambda game, node, source, target: [Dishonor(target.id, source.owner)],
@@ -1283,7 +1283,7 @@ def _battle_duel(*, loser_destroyed: bool) -> Ability:
         timings=(ActionTiming.BATTLE,),
         label="Battle: challenge the guard to a duel",
         cost=no_cost,
-        targets=lambda game, source: ["guard"],
+        targets=lambda game, node, source: ["guard"],
         effects=effects,
     )
 
@@ -1485,7 +1485,7 @@ def _probe_that_destroys(victim: str) -> Ability:
     return Ability(
         timings=(ActionTiming.OPEN,),
         cost=no_cost,
-        targets=lambda game, source: [victim],
+        targets=lambda game, node, source: [victim],
         effects=lambda game, node, source, target: [Destroy(target.id, source.owner)],
         hits_every_target=True,
     )
@@ -1496,7 +1496,7 @@ def _probe_that_bows(victim: str) -> Ability:
     return Ability(
         timings=(ActionTiming.OPEN,),
         cost=no_cost,
-        targets=lambda game, source: [victim],
+        targets=lambda game, node, source: [victim],
         effects=lambda game, node, source, target: [Bow(target.id)],
         hits_every_target=True,
     )

@@ -127,7 +127,7 @@ def register_entry(
     """
     timings = timing if isinstance(timing, tuple) else (timing,)
 
-    def targets(game: GameState, source: L5RCard) -> list[str]:
+    def targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
         if not may_join(game, source.owner, source):
             return []
         if condition is not None and not condition(game, source):
@@ -361,7 +361,7 @@ def register_event_entry(
         None, every arc.
     """
 
-    def targets(game: GameState, source: L5RCard) -> list[str]:
+    def targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
         return [source.id] if may_join(game, source.owner, source) else []
 
     def effects(
@@ -626,7 +626,7 @@ def _resolve_terrain_entry(
     return _terrain_enters(game, source_id, destroyed=chosen)
 
 
-def _terrain_entry_targets(game: GameState, source: L5RCard) -> list[str]:
+def _terrain_entry_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     attack = game.attack
     if attack is None or attack.current is None:
         return []

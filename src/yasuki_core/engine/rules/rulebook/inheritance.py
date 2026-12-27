@@ -47,7 +47,7 @@ def _inheritance_cost(game: GameState, source: L5RCard) -> list[Effect]:
     return [SpendSeatOncePerGame(seat=source.owner, tag=INHERITANCE), TurnOver(stronghold.id)]
 
 
-def _inheritance_targets(game: GameState, source: L5RCard) -> list[str]:
+def _inheritance_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """The seat's Holdings, while it did not go first and has not spent the ability."""
     seat = source.owner
     if seat is game.first_player or seat_used_this_game(game, seat, INHERITANCE):

@@ -36,7 +36,7 @@ register_ability(
         timings=(ActionTiming.OPEN,),
         label="test",
         cost=lambda game, source: [],
-        targets=lambda game, card: [
+        targets=lambda game, node, card: [
             held.id for held in game.table.battlefield.cards if held.owner is card.owner
         ],
         effects=lambda game, node, source, target: [AdjustCounter(target.id, WEALTH, 1)],
@@ -226,7 +226,7 @@ def test_an_untargeted_strategy_still_resolves_before_it_is_discarded():
             timings=(ActionTiming.OPEN,),
             label="test",
             cost=lambda game, source: [],
-            targets=lambda game, card: [
+            targets=lambda game, node, card: [
                 held.id for held in game.table.battlefield.cards if held.owner is card.owner
             ],
             effects=lambda game, node, source, target: [AdjustCounter(target.id, WEALTH, 1)],
@@ -309,7 +309,7 @@ register_ability(
         timings=(ActionTiming.OPEN,),
         label="test",
         cost=lambda game, source: [],
-        targets=lambda game, card: [
+        targets=lambda game, node, card: [
             held.id for held in game.table.battlefield.cards if held.owner is card.owner
         ],
         effects=_note_where_the_source_sits,
@@ -389,7 +389,7 @@ for _key, _amount in (("small", 1), ("large", 3)):
             timings=(ActionTiming.OPEN,),
             label=f"Open: Add {_amount} wealth",
             cost=lambda game, source: [],
-            targets=lambda game, card: [
+            targets=lambda game, node, card: [
                 held.id for held in game.table.battlefield.cards if held.owner is card.owner
             ],
             effects=(

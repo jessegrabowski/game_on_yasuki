@@ -236,7 +236,7 @@ def test_ring_of_the_void_does_not_count_or_discard_the_imperial_favor(favor_hol
     assert session.game.favor_holder is favor_holder
 
 
-def _enemy_personalities(game, source):
+def _enemy_personalities(game, node, source):
     return [card.id for card in personalities_in_play(game) if card.owner is not source.owner]
 
 

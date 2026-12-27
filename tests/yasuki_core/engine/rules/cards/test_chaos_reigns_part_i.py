@@ -328,11 +328,10 @@ def test_honor_your_oaths_reads_the_favor_without_spending_it():
 
 
 def test_honor_your_oaths_is_not_offered_without_the_favor():
-    """No Favor, no first clause, and the enemy Personality is the action's only target."""
     game = _oaths_game(holds_favor=False)
     source, ability = _oaths(game)
 
-    assert ability.targets(game, source) == []
+    assert ability.targets(game, answered_action(game), source) == []
 
 
 def test_nothing_may_discard_the_favor_in_the_seats_place():
@@ -512,7 +511,9 @@ def _bow_a_personality(keywords_printed: frozenset[str]) -> Ability:
         keywords=keywords_printed,
         label="Open: bow a target Personality",
         cost=no_cost,
-        targets=lambda game, source: [card.id for card in owned_personalities(game, source.owner)],
+        targets=lambda game, node, source: [
+            card.id for card in owned_personalities(game, source.owner)
+        ],
         effects=lambda game, node, source, target: [Bow(target.id)],
     )
 

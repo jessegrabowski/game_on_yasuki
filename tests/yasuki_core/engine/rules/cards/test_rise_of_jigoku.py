@@ -1870,7 +1870,7 @@ TARGETING_ABILITY = Ability(
     timings=(ActionTiming.OPEN,),
     label="Open: target a Personality",
     cost=no_cost,
-    targets=lambda game, source: [card.id for card in personalities_in_play(game)],
+    targets=lambda game, node, source: [card.id for card in personalities_in_play(game)],
     effects=lambda game, node, source, target: [],
 )
 
@@ -1882,7 +1882,7 @@ RANGED_ABILITY = Ability(
     timings=(ActionTiming.OPEN,),
     label="Open: Ranged 3 Attack a target enemy Personality",
     cost=no_cost,
-    targets=lambda game, source: [
+    targets=lambda game, node, source: [
         card.id for card in personalities_in_play(game) if card.owner is not source.owner
     ],
     effects=lambda game, node, source, target: [RangedAttack(3, target.id, source.owner)],
@@ -2054,7 +2054,7 @@ def _kuri_killer() -> Ability:
     return Ability(
         timings=(ActionTiming.OPEN,),
         cost=no_cost,
-        targets=lambda game, source: ["kuri"],
+        targets=lambda game, node, source: ["kuri"],
         effects=lambda game, node, source, target: [Destroy(target.id, source.owner)],
         hits_every_target=True,
     )

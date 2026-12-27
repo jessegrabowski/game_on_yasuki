@@ -284,13 +284,19 @@ def recruit_from_its_province(
     return recruit_effects(game, _arrival(game, source))
 
 
+def recruit_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
+    """The targets of an ability that Recruits its own card: itself, where :func:`recruitable` lets
+    its controller Recruit it."""
+    return recruitable(game, source)
+
+
 def _arrival(game: GameState, card: L5RCard, *, proclaim: bool = False) -> Recruit:
     return Recruit(
         card.id, from_province=province_key_holding(game, card.owner, card.id), proclaim=proclaim
     )
 
 
-def _proclaimable(game: GameState, source: L5RCard) -> list[str]:
+def _proclaimable(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     return recruitable(game, source) if can_proclaim(game, source) else []
 
 
@@ -300,7 +306,7 @@ def _recruit_and_proclaim(
     return recruit_effects(game, _arrival(game, source, proclaim=True))
 
 
-def _investable(game: GameState, source: L5RCard) -> list[str]:
+def _investable(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     return recruitable(game, source) if invest_amounts(game, source) is not None else []
 
 
@@ -338,7 +344,7 @@ def _resolve_invest(
 def _register_recruit(
     key: str,
     label: str,
-    targets: Callable[[GameState, L5RCard], list[str]],
+    targets: Callable[[GameState, ActionNode, L5RCard], list[str]],
     cost: Callable[[GameState, L5RCard], list[Effect]],
     effects: Callable[[GameState, ActionNode, L5RCard, L5RCard], list[Effect]],
 ) -> None:
@@ -361,7 +367,7 @@ def _register_recruit(
 # Repeatable Dynasty, (pay Gold): bring a target face-up Personality or Holding from your Province
 # into play (CR, Recruit). Proclaiming and Investing are chosen with the Recruit, so each is a way of
 # taking it.
-_register_recruit(RECRUIT, "Recruit", recruitable, recruit_gold, recruit_from_its_province)
+_register_recruit(RECRUIT, "Recruit", recruit_targets, recruit_gold, recruit_from_its_province)
 _register_recruit(
     RECRUIT_AND_PROCLAIM, "Recruit & Proclaim", _proclaimable, recruit_gold, _recruit_and_proclaim
 )

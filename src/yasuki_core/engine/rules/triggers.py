@@ -454,8 +454,8 @@ def choice_resolver(
 def resolving_node(game: GameState) -> ResolvingNode | None:
     """The action or the battle resolution now resolving, as its node of the resolution tree with
     everything that has resolved beneath it so far. Inside an Interrupt step or a Response Step it
-    is the action taken there and not the one it answers. None where neither is resolving, as at a
-    turn's end or in a duel, which the tree does not hold.
+    is the action taken there, whose :attr:`~.ActionNode.answers` is the one it answers. None where
+    neither is resolving, as at a turn's end or in a duel, which the tree does not hold.
 
     A walk that is stepping belongs to this node, since an action taken under another finishes
     before the outer one's walk goes on.
@@ -463,13 +463,23 @@ def resolving_node(game: GameState) -> ResolvingNode | None:
     resolving = game.resolving
     if not resolving:
         return None
-    return _standing_node(resolving[-1], walking=None)
+    record = resolving[-1]
+    node = _standing_node(record, walking=None)
+    if isinstance(node, ActionNode) and record is not game.action_record:
+        return replace(node, answers=step_answers(game))
+    return node
 
 
 def answered_action(game: GameState) -> ActionNode:
     """The action last taken outside a step, which an Interrupt or a Response answers, as its node
     of the resolution tree with everything that has resolved beneath it so far."""
     return _action_node(game.action_record, walking=None)
+
+
+def step_answers(game: GameState) -> ActionNode | None:
+    """What an action taken in an Interrupt step or a Response Step answers, as
+    :func:`answered_action` gives it, or None where no action has been taken for it to answer."""
+    return None if game.action_record.action is None else answered_action(game)
 
 
 def resolve_choice(
@@ -2000,25 +2010,29 @@ def _showed_hidden_cards(standing: ActionNode | BattleResolutionNode) -> bool:
     )
 
 
-def action_recruited(game: GameState, card_id: str) -> bool:
-    """Whether the action now resolving Recruited ``card_id``, as "after the action Recruits X"
-    reads, rather than putting it into play some other way."""
-    return any(
-        event.recruited and event.card_id == card_id for event in action_did(game, EnteredPlay)
-    )
+def action_recruited(action: ActionNode | None, card_id: str) -> bool:
+    """Whether ``action`` Recruited ``card_id``, as "after the action Recruits X" reads, rather
+    than putting it into play some other way. False for no action."""
+    if action is None:
+        return False
+    return any(event.recruited and event.card_id == card_id for event in action.did(EnteredPlay))
 
 
-def action_destroyed_personality(game: GameState, seat: PlayerId) -> bool:
-    """Whether the action now resolving destroyed a Personality ``seat`` controlled, as "if the
-    action destroyed your Personality" reads.
+def action_destroyed_personality(
+    game: GameState, action: ActionNode | None, seat: PlayerId
+) -> bool:
+    """Whether ``action`` destroyed a Personality ``seat`` controlled, as "if the action destroyed
+    your Personality" reads. False for no action.
 
     Whose it was comes from the record of how it stood as it left play, since a card lying in a
     pile is on nobody's side of the table.
     """
+    if action is None:
+        return False
     return any(
         event.left_as.controller is seat
         and isinstance(game.table.cards_by_id[event.card_id].printed, PersonalityPrint)
-        for event in action_did(game, Destroyed)
+        for event in action.did(Destroyed)
     )
 
 

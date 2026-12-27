@@ -210,7 +210,7 @@ def _resolve_enlistment(
 # --- Harsh Choices ---
 
 
-def _harsh_choices_targets(game: GameState, card: L5RCard) -> list[str]:
+def _harsh_choices_targets(game: GameState, node: ActionNode, card: L5RCard) -> list[str]:
     """The Event itself. It names no target, and it acts on the Province it is sitting in."""
     return [card.id]
 
@@ -252,7 +252,7 @@ def _ichiba_district_cost(game: GameState, source: L5RCard) -> list[Effect]:
     return [BanishTopFate(source.owner)]
 
 
-def _ichiba_district_targets(game: GameState, card: L5RCard) -> list[str]:
+def _ichiba_district_targets(game: GameState, node: ActionNode, card: L5RCard) -> list[str]:
     return [port.id for port in owned_holdings(game, card.owner, keywords.PORT)]
 
 
@@ -328,7 +328,7 @@ def _mantis_kama_penalty(source_id: str, target_id: str) -> GrantModifier:
     )
 
 
-def _mantis_kama_targets(game: GameState, source: L5RCard) -> list[str]:
+def _mantis_kama_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Every Personality and Follower in play: the card reaches either a single Personality or a
     Follower, and a Follower target may bring in a second one through the effect."""
     return [card.id for card in personalities_in_play(game)] + [
@@ -389,7 +389,7 @@ def _otokoshi_district_cost(game: GameState, source: L5RCard) -> list[Effect]:
     return [Destroy(source.id, source.owner)]
 
 
-def _otokoshi_district_targets(game: GameState, card: L5RCard) -> list[str]:
+def _otokoshi_district_targets(game: GameState, node: ActionNode, card: L5RCard) -> list[str]:
     return [market.id for market in owned_holdings(game, card.owner, keywords.MARKET)]
 
 
@@ -458,12 +458,12 @@ def _resolve_overwhelmed_performer(
     return [Destroy(chosen[0], seat)]
 
 
-def _overwhelmed_targets(game: GameState, source: L5RCard) -> list[str]:
+def _overwhelmed_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """The Strategy itself, once you have a Personality to perform it and an enemy army stands at
     the battlefield."""
     if not _overwhelmed_performers(game, source.owner):
         return []
-    return itself(game, source)
+    return itself(game, node, source)
 
 
 def _overwhelmed_effects(
@@ -621,7 +621,7 @@ register_ability(
 # --- Rout ---
 
 
-def _rout_targets(game: GameState, source: L5RCard) -> list[str]:
+def _rout_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Every Personality on the board, each naming his unit: a unit is a Personality and the cards
     attached to him (CR, Unit), and the card names no side."""
     return [card.id for card in personalities_in_play(game)]
@@ -672,7 +672,9 @@ register_ability(
 # --- The Shattered Stormfront of the Mantis ---
 
 
-def _the_shattered_stormfront_of_the_mantis_targets(game: GameState, source: L5RCard) -> list[str]:
+def _the_shattered_stormfront_of_the_mantis_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """ "Your target Holding"."""
     return [card.id for card in owned_holdings(game, source.owner)]
 

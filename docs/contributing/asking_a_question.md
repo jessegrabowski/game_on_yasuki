@@ -43,8 +43,8 @@ to spend, and the answer decides what the card can reach:
 An amount printed in the cost block, a :X:, is paid at step B and shapes the targets chosen at
 step C (CR, Action Sequence). {func}`~.declare_amount` asks it, and its answer is charged and
 declared for the action. The ability sets `targets_after_cost`, so its `targets` are read once the
-cost is paid, and they and its `effects` read {func}`~.declared_amount`. `effects` passes the
-`node` it is handed, and `targets`, which is handed none, passes {func}`~.answered_action`:
+cost is paid, and they and its `effects` read {func}`~.declared_amount` from the `node` each is
+handed:
 
 ```{literalinclude} ../../src/yasuki_core/engine/rules/cards/shattered_empire.py
 :pyobject: _hired_killer_targets

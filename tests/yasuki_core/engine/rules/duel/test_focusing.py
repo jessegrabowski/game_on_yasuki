@@ -41,7 +41,7 @@ PROCEDURES = [TWENTY_FESTIVALS_FOCUSING, PRE_GOLD_FOCUSING]
 PROCEDURE_IDS = ["twenty_festivals", "pre_gold"]
 
 
-def _enemy_personalities(game, source):
+def _enemy_personalities(game, node, source):
     return [card.id for card in personalities_in_play(game) if card.owner is not source.owner]
 
 

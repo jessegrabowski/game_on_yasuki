@@ -83,7 +83,7 @@ def focused_by(procedure: FocusProcedure) -> ruleset.Ruleset:
     return replace(ruleset.SHATTERED_EMPIRE, focus_procedure=procedure)
 
 
-def enemy_personalities(game, source):
+def enemy_personalities(game, node, source):
     """Every Personality another seat controls, which is what a duel-creating probe targets."""
     return [card.id for card in personalities_in_play(game) if card.owner is not source.owner]
 

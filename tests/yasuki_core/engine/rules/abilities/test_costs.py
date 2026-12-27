@@ -58,7 +58,7 @@ register_ability(
         cost=lambda game, source: [
             Choose(source.owner, (source.id,), 0, 1, "test_cost_pauses", source.id)
         ],
-        targets=lambda game, card: [
+        targets=lambda game, node, card: [
             c.id
             for c in game.table.battlefield.cards
             if c.owner is card.owner and c is not card and "Farm" in c.keywords

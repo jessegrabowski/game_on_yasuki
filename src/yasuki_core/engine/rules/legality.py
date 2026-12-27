@@ -62,7 +62,9 @@ from yasuki_core.engine.rules.gold.discounts import (
 )
 from yasuki_core.engine.rules.gold.producers import gold_reach
 from yasuki_core.engine.rules.state import GameState, seat_once_key, used_this_turn
+from yasuki_core.engine.rules.triggers import step_answers
 from yasuki_core.engine.rules.turn.structure import ActionRound
+from yasuki_core.engine.rules.vocabulary.work import ActionNode
 from yasuki_core.engine.rules.rulebook.equip import has_caster, is_spell
 from yasuki_core.engine.table import controller_of, location_of, ZoneRole
 from yasuki_core.engine.rules.battle.records import AttackKind
@@ -510,6 +512,9 @@ def _usable(
     ready: list[tuple[L5RCard, Ability]] = []
     # Presence is the seat's, not the card's, so it is settled once rather than per card offered.
     present = has_presence(game, seat)
+    # Asked before the Response Step opens too, to learn whether anyone holds a Response, so the
+    # timing asked for says whether the action answers one and not the round that is open.
+    answers = step_answers(game) if ActionTiming.RESPONSE in permitted else None
     for location, card in seat_cards(game, seat):
         if location not in at:
             continue
@@ -560,9 +565,21 @@ def _usable(
             costs = ability.discounted_cost(game, card, plays_card=plays_card)
             if not payable(game, costs):
                 continue
-            if ability.targets_after_cost or phrases_reachable(game, card, ability):
+            if ability.targets_after_cost:
+                ready.append((card, ability))
+                continue
+            announced = ActionNode(_taken(card, ability, reached), seat, answers=answers)
+            if phrases_reachable(game, announced, card, ability):
                 ready.append((card, ability))
     return ready
+
+
+def _taken(card: L5RCard, ability: Ability, reached: Reach) -> Action:
+    """The action that takes ``ability`` on ``card`` the way ``reached`` says."""
+    if reached is Reach.ACTIVATED:
+        return ActivateAbility(card.id, ability.key)
+    disciplined = reached is Reach.PLAYED_UNDER_DISCIPLINE
+    return PlayStrategy(card.id, ability.key, disciplined=disciplined)
 
 
 def _raid_battle(game: GameState) -> bool:
@@ -607,13 +624,15 @@ def has_absent_ability(game: GameState, seat: PlayerId) -> bool:
 
 def group_targets(
     game: GameState,
+    node: ActionNode,
     card: L5RCard,
     ability: Ability,
     group: TargetGroup,
     picked: PickedTargets = (),
 ) -> list[str]:
     """The ids ``group``, one "target" phrase of ``ability``, may be pointed at from ``card`` right
-    now, given the phrases already settled in ``picked``.
+    now, given the phrases already settled in ``picked``. ``node`` is the ability's action, which
+    the phrase's own functions are handed.
 
     Filtered centrally: during a battle, a card in a unit may only be targeted at the
     battlefield the battle is at (CR, Rules of Location), unless the ``Ability`` sets
@@ -622,7 +641,7 @@ def group_targets(
     # Filtered against the limits here so the offering, the question and a substitution all agree
     # on what is targetable, and a phrase whose limits leave nothing withholds the action.
     offered = within_reach(
-        group.candidates(game, card, picked), group.conditions(game, card, picked)
+        group.candidates(game, node, card, picked), group.conditions(game, node, card, picked)
     )
     attack = game.attack
     if attack is None or attack.current is None or ability.targets_any_location:
@@ -636,7 +655,7 @@ def group_targets(
 
 
 def phrases_reachable(
-    game: GameState, card: L5RCard, ability: Ability, picked: PickedTargets = ()
+    game: GameState, node: ActionNode, card: L5RCard, ability: Ability, picked: PickedTargets = ()
 ) -> bool:
     """Whether ``ability``'s "target" phrases after ``picked`` can all still be met, which a seat
     must be able to do to announce the action or make a choice in it (CR, Good Faith Rule; CR,
@@ -650,40 +669,44 @@ def phrases_reachable(
     if len(picked) == len(ability.phrases):
         return True
     group = ability.phrases[len(picked)]
-    offered = tuple(group_targets(game, card, ability, group, picked))
-    minimum, _ = group.wanted(game, card, picked, offered)
-    if minimum == 0 and phrases_reachable(game, card, ability, (*picked, ())):
+    offered = tuple(group_targets(game, node, card, ability, group, picked))
+    minimum, _ = group.wanted(game, node, card, picked, offered)
+    if minimum == 0 and phrases_reachable(game, node, card, ability, (*picked, ())):
         return True
-    limits = group.conditions(game, card, picked)
+    limits = group.conditions(game, node, card, picked)
     if not answerable(offered, max(minimum, 1), limits):
         return False
     if minimum > 1 or limits:
         return True
-    return any(phrases_reachable(game, card, ability, (*picked, (target,))) for target in offered)
+    return any(
+        phrases_reachable(game, node, card, ability, (*picked, (target,))) for target in offered
+    )
 
 
 def choosable_targets(
-    game: GameState, card: L5RCard, ability: Ability, picked: PickedTargets = ()
+    game: GameState, node: ActionNode, card: L5RCard, ability: Ability, picked: PickedTargets = ()
 ) -> list[str]:
     """The cards ``ability``'s next "target" phrase after ``picked`` offers that leave its later
     phrases reachable (CR, Choice Paradoxes). A phrase taking several cards offers every legal one,
     as :func:`phrases_reachable` reads it."""
     group = ability.phrases[len(picked)]
-    offered = group_targets(game, card, ability, group, picked)
+    offered = group_targets(game, node, card, ability, group, picked)
     if len(picked) + 1 == len(ability.phrases):
         return offered
-    minimum, _ = group.wanted(game, card, picked, tuple(offered))
-    if minimum > 1 or group.conditions(game, card, picked):
+    minimum, _ = group.wanted(game, node, card, picked, tuple(offered))
+    if minimum > 1 or group.conditions(game, node, card, picked):
         return offered
     return [
-        target for target in offered if phrases_reachable(game, card, ability, (*picked, (target,)))
+        target
+        for target in offered
+        if phrases_reachable(game, node, card, ability, (*picked, (target,)))
     ]
 
 
-def legal_targets(game: GameState, card: L5RCard, ability: Ability) -> list[str]:
+def legal_targets(game: GameState, node: ActionNode, card: L5RCard, ability: Ability) -> list[str]:
     """The ids ``ability``'s first "target" phrase may be pointed at from ``card`` right now, which
     is what an Interrupt may substitute for a chosen target."""
-    return group_targets(game, card, ability, ability.phrases[0])
+    return group_targets(game, node, card, ability, ability.phrases[0])
 
 
 def has_presence(game: GameState, seat: PlayerId) -> bool:

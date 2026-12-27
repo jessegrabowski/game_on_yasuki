@@ -37,7 +37,7 @@ from yasuki_core.engine.rules.legality import has_wind
 from yasuki_core.engine.rules.rulebook.equip import attach_restriction
 from yasuki_core.engine.rules.units.membership import attached_to, attachments_of
 from yasuki_core.engine.rules.state import GameState
-from yasuki_core.engine.rules.triggers import action_did, at_cap, choice_resolver
+from yasuki_core.engine.rules.triggers import at_cap, choice_resolver
 from yasuki_core.engine.rules.board.queries import opposing_units_in_battle
 from yasuki_core.engine.rules.board.seats import seat_stronghold
 from yasuki_core.engine.table import Location, controller_of
@@ -64,7 +64,7 @@ register_entry("asceticism", clears=keywords.EDICT, ruleset=ruleset.SHATTERED_EM
 WEALTH_CAP = 3
 
 
-def _caravansary_targets(game: GameState, source: L5RCard) -> list[str]:
+def _caravansary_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Itself, once the action just resolved was its controller's and discarded a Fate card.
 
     Reads the action rather than the board: nothing on the board says whose action discarded
@@ -72,9 +72,12 @@ def _caravansary_targets(game: GameState, source: L5RCard) -> list[str]:
     """
     if at_cap(source, WEALTH, WEALTH_CAP):
         return []
+    answered = node.answers
+    if answered is None:
+        return []
     mine = any(
         event.side is Side.FATE and event.cause is source.owner
-        for event in action_did(game, CardDiscarded)
+        for event in answered.did(CardDiscarded)
     )
     return [source.id] if mine else []
 
@@ -132,7 +135,9 @@ def _hida_gojiro_tetsubo_master_experienced_challenge_cost(
     return [DiscardFromHand(seat, 1, seat, seat)]
 
 
-def _hida_gojiro_tetsubo_master_experienced_targets(game: GameState, source: L5RCard) -> list[str]:
+def _hida_gojiro_tetsubo_master_experienced_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     """Gojiro's Heavy Weapons."""
     return [
         card.id
@@ -171,7 +176,7 @@ OATHS_HONOR = 1
 DECLINE_SECOND_CLAUSE = "Take neither"
 
 
-def _honor_your_oaths_targets(game: GameState, source: L5RCard) -> list[str]:
+def _honor_your_oaths_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """The enemy Personalities at the battle, offered only while you control the Favor.
 
     Controlling it is a condition rather than a cost: nothing here spends it, and the clause below
@@ -278,17 +283,18 @@ def _latest_fashions_attach_restriction(
     )
 
 
-def _latest_fashions_targets(game: GameState, source: L5RCard) -> list[str]:
+def _latest_fashions_targets(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """Itself, once the action just resolved was Political and targeted or was from the Personality
     wearing it."""
-    if keywords.POLITICAL not in action_keywords(game):
+    answered = node.answers
+    if answered is None or keywords.POLITICAL not in action_keywords(game, answered):
         return []
     wearer = attached_to(game, source)
     if wearer is None:
         return []
-    record = game.action_record
-    from_wearer = isinstance(record.action, ActivateAbility) and record.action.card_id == wearer.id
-    return [source.id] if from_wearer or wearer.id in action_targets(game) else []
+    action = answered.action
+    from_wearer = isinstance(action, ActivateAbility) and action.card_id == wearer.id
+    return [source.id] if from_wearer or wearer.id in action_targets(answered) else []
 
 
 def _latest_fashions_effects(

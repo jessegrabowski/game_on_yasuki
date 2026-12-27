@@ -28,7 +28,9 @@ HONORABLE_GARRISON_LABEL = (
 )
 
 
-def _the_honorable_garrison_of_the_lion_targets(game: GameState, source: L5RCard) -> list[str]:
+def _the_honorable_garrison_of_the_lion_targets(
+    game: GameState, node: ActionNode, source: L5RCard
+) -> list[str]:
     opposed = (
         game.table.cards_by_id[card_id] for card_id in opposed_units_in_battle(game, source.owner)
     )

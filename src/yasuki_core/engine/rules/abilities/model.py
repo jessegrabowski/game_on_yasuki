@@ -182,17 +182,18 @@ class TargetGroup:
     Attributes
     ----------
     candidates : callable
-        Maps ``(game, source_card, picked)`` to the ids this phrase may be pointed at, where
-        ``picked`` is the groups already settled, in order. The Rules of Location are applied to
-        what it returns, as they are to a one-phrase ability's ``targets``.
+        Maps ``(game, node, source_card, picked)`` to the ids this phrase may be pointed at, where
+        ``node`` is the ability's action as :attr:`Ability.targets` is handed it and ``picked`` is
+        the groups already settled, in order. The Rules of Location are applied to what it
+        returns, as they are to a one-phrase ability's ``targets``.
     count : callable, optional
-        Maps ``(game, source_card, picked, offered)`` to the fewest and the most targets this phrase
-        takes: ``(1, 2)`` for "one or two". ``offered`` is what the phrase may be pointed at once the
-        Rules of Location and its own limits have had their say, for a card whose count is "any
-        number of them" or as many as the board allows. The maximum is clamped to it. Default
-        exactly one.
+        Maps ``(game, node, source_card, picked, offered)`` to the fewest and the most targets this
+        phrase takes: ``(1, 2)`` for "one or two". ``offered`` is what the phrase may be pointed at
+        once the Rules of Location and its own limits have had their say, for a card whose count
+        is "any number of them" or as many as the board allows. The maximum is clamped to it.
+        Default exactly one.
     limits : callable, optional
-        Maps ``(game, source_card, picked)`` to the
+        Maps ``(game, node, source_card, picked)`` to the
         :class:`~yasuki_core.engine.rules.vocabulary.decisions.PickLimit` conditions the phrase
         puts on the set, which narrow the board as the seat picks. Default none.
     targeting_message : str, optional
@@ -205,26 +206,34 @@ class TargetGroup:
         effects are handed its :class:`~.ZoneKey`. Default False.
     """
 
-    candidates: Callable[[GameState, L5RCard, PickedTargets], list[str]]
+    candidates: Callable[[GameState, ActionNode, L5RCard, PickedTargets], list[str]]
     count: (
-        Callable[[GameState, L5RCard, PickedTargets, tuple[str, ...]], tuple[int, int]] | None
+        Callable[[GameState, ActionNode, L5RCard, PickedTargets, tuple[str, ...]], tuple[int, int]]
+        | None
     ) = None
-    limits: Callable[[GameState, L5RCard, PickedTargets], tuple[PickLimit, ...]] | None = None
+    limits: (
+        Callable[[GameState, ActionNode, L5RCard, PickedTargets], tuple[PickLimit, ...]] | None
+    ) = None
     targeting_message: str | None = None
     provinces: bool = False
 
     def wanted(
-        self, game: GameState, source: L5RCard, picked: PickedTargets, offered: tuple[str, ...]
+        self,
+        game: GameState,
+        node: ActionNode,
+        source: L5RCard,
+        picked: PickedTargets,
+        offered: tuple[str, ...],
     ) -> tuple[int, int]:
         """The fewest and the most targets this phrase takes, given the picks already made and the
         ids on offer."""
-        return (1, 1) if self.count is None else self.count(game, source, picked, offered)
+        return (1, 1) if self.count is None else self.count(game, node, source, picked, offered)
 
     def conditions(
-        self, game: GameState, source: L5RCard, picked: PickedTargets
+        self, game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
     ) -> tuple[PickLimit, ...]:
         """The limits on this phrase's set, given the picks already made."""
-        return () if self.limits is None else self.limits(game, source, picked)
+        return () if self.limits is None else self.limits(game, node, source, picked)
 
 
 @dataclass(frozen=True, slots=True)
@@ -250,8 +259,11 @@ class Ability:
         Maps ``(game, source_card)`` to the effects paid to activate, applied before the ability's
         own.
     targets : callable, optional
-        Maps ``(game, source_card)`` to the ids of the cards the ability may target, empty when
-        none are legal, which also means the ability can't be offered. The shorthand for a card
+        Maps ``(game, node, source_card)`` to the ids of the cards the ability may target, empty
+        when none are legal, which also means the ability can't be offered. ``node`` is the
+        ability's action as its node of the resolution tree: bare as the action is announced, and
+        holding what it has declared and done once it is resolving. Its
+        :attr:`~.ActionNode.answers` is the action a Response answers. The shorthand for a card
         printing one "target" phrase that takes exactly one card, which is nearly all of them. Set
         it or ``target_groups``, never both. Default None.
     targeting_message : str, optional
@@ -355,7 +367,7 @@ class Ability:
 
     timings: tuple[ActionTiming, ...]
     cost: Cost
-    targets: Callable[[GameState, L5RCard], list[str]] | None = None
+    targets: Callable[[GameState, ActionNode, L5RCard], list[str]] | None = None
     effects: Callable[[GameState, ActionNode, L5RCard, Any], list[Effect]] | None = None
     label: Label | None = None
     printed_index: int = 0
@@ -405,7 +417,7 @@ class Ability:
             raise ValueError("an ability declares its targets in one phrase or in groups")
         return (
             TargetGroup(
-                candidates=lambda game, source, picked: targets(game, source),
+                candidates=lambda game, node, source, picked: targets(game, node, source),
                 targeting_message=self.targeting_message,
                 provinces=self.targets_provinces,
             ),
@@ -526,7 +538,7 @@ class InvestAbility:
     effect: Callable[[GameState, L5RCard, int], list[Effect]]
 
 
-def itself(game: GameState, source: L5RCard) -> list[str]:
+def itself(game: GameState, node: ActionNode, source: L5RCard) -> list[str]:
     """The target list of an ability that names no target: its own card. Paired with
     ``hits_every_target``, so the ability resolves against itself without asking the seat to pick
     the only card it could mean."""
