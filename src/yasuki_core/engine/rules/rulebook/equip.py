@@ -5,7 +5,7 @@ from collections.abc import Callable
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules import triggers
 from yasuki_core.engine.rules.abilities.invest import equip_invest_amount
-from yasuki_core.engine.rules.effects import AttachCard, Invest
+from yasuki_core.engine.rules.effects import AttachCard, DiscardPlayed, Invest
 from yasuki_core.engine.rules.units.membership import attachments_of
 from yasuki_core.engine.rules.board.queries import owned_personalities
 from yasuki_core.engine.rules.vocabulary.decisions import ChooseEquipTarget, DecisionResponse
@@ -206,8 +206,8 @@ def equip_targets(game: GameState, card: L5RCard, *, discount: int = 0) -> tuple
 def equip(game: GameState, card_id: str, *, invest: bool = False, discount: int = 0) -> None:
     """Announce an Equip: take the card out of the hand into its entering-play area, settle the
     board that leaves, then ask for its cost with the choice of which Personality it joins queued
-    behind. Answering that choice attaches the card (CR, Action Sequence steps B and C; CR,
-    Entering-Play Areas).
+    behind. Answering that choice resolves the attach as the action's effect (CR, Action Sequence
+    steps B to E; CR, Entering-Play Areas).
 
     Equip is the rulebook action, with a cost and a target. An effect that merely *attaches* a card
     reaches the same board without paying (CR, Equip), so the two do not share a path.
@@ -226,12 +226,15 @@ def equip(game: GameState, card_id: str, *, invest: bool = False, discount: int 
     hand = game.table.zones[ZoneKey(card.owner, ZoneRole.HAND)].cards
     if any(held is card for held in hand):
         game.announced_cards |= {card_id}
+    game.stack.append(SelectEquipTarget(card_id, candidates))
+    price = equip_gold(game, card, invest=invest, discount=discount)
+    game.stack.append(RequestPayment(card.owner, price, card.name, card_id))
+    # Queued first, so a question a trigger asks of the Invest is answered before the cost is
+    # asked for. Paying the Invest settles the board as its walk commits it.
     if invest:
         triggers.pay_costs(game, [Invest(card.id, equip_invest_amount(game, card))])
-    game.stack.append(SelectEquipTarget(card_id, candidates))
-    price = equip_gold(game, card, discount=discount)
-    game.stack.append(RequestPayment(card.owner, price, card.name, card_id))
-    triggers.enforce_state_based_actions(game)
+    else:
+        triggers.enforce_state_based_actions(game)
 
 
 def equip_gold(game: GameState, card: L5RCard, *, invest: bool = False, discount: int = 0) -> int:
@@ -274,26 +277,16 @@ class SelectEquipTarget:
 def apply_equip_target(
     game: GameState, request: ChooseEquipTarget, response: DecisionResponse
 ) -> None:
-    """Attach the paid-for card to the chosen Personality."""
+    """Resolve the paid-for card's Equip onto the chosen Personality."""
     resolve_equip(game, request.source_card_id, response.choices[0])
 
 
 def resolve_equip(game: GameState, card_id: str, target_id: str) -> None:
-    """Bring the paid-for attachment out of its hand or discard pile and onto its Personality.
-
-    Raises
-    ------
-    RuntimeError
-        If the card does not arrive, which the Equip's legality rules out before it is paid for.
-    """
-    game.announced_cards -= {card_id}
-    arrival = AttachCard(card_id, target_id, equip=True).perform(game)
-    if not arrival:
-        raise RuntimeError(f"{card_id} was Equipped to {target_id} and did not enter play")
-    # Queued beneath the settling, which may stop to ask a question, so the board is legal before
-    # anything is told the card arrived.
-    game.stack.extend(triggers.AnnounceEvent(entered) for entered in arrival)
-    triggers.enforce_state_based_actions(game)
+    """Hand the paid-for attachment's arrival on its Personality over as the Equip's effects (CR,
+    Action Sequence steps D and E), so it is held beneath the Interrupt step and may be negated.
+    An attachment whose Equip left it in its hand is discarded once the action is done."""
+    game.stack.append(DiscardPlayed(card_id))
+    triggers.resolve_action_effects(game, [AttachCard(card_id, target_id, equip=True)])
 
 
 def is_spell(card: L5RCard) -> bool:

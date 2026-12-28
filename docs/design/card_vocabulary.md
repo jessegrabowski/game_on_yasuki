@@ -240,11 +240,11 @@ the action rather than by deserializing it.
    abilities.activation.ApplyAbilityEffects
    abilities.activation.ResolveChosenTargets
    abilities.activation.SelectAbilityTarget
-   abilities.strategy.DiscardPlayed
    abilities.strategy.ResolveStrategy
    battle.resolution.FightNextBattle
    battle.resolution.ResolveBattle
    effects.ApplyEffects
+   effects.DiscardPlayed
    gold.payment.ContinuePayment
    gold.production.CompleteProduction
    rulebook.equip.SelectEquipTarget

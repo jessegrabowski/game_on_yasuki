@@ -70,7 +70,7 @@ Terrain does too, and is its own case, below.
 There is no per-kind machinery for staying, and none is needed, because the rule asks where the
 card ended up, not what kind it is:
 
-```{literalinclude} ../../src/yasuki_core/engine/rules/abilities/strategy.py
+```{literalinclude} ../../src/yasuki_core/engine/rules/effects.py
 :pyobject: discard_played
 :language: python
 ```

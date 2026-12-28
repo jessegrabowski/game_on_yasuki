@@ -10,6 +10,7 @@ from yasuki_core.engine.rules.battle.records import BowExemption
 from yasuki_core.engine.rules.board.seats import cards_in_hand
 from yasuki_core.engine.rules.rulebook import favor_proxy
 from yasuki_core.engine.rules.rulebook.copies import may_enter_as_unique
+from yasuki_core.engine.rules.rulebook.discipline import in_discard_pile
 from yasuki_core.engine.rules.rulebook.entry_state import enter_in_entry_state
 from yasuki_core.engine.rules.rulebook.joining import may_join
 from yasuki_core.engine.rules.rulebook.recruit_restrictions import may_recruit
@@ -3354,6 +3355,56 @@ class ApplyEffects:
             triggers.resolve_action_effects(game, list(self.effects), provenance=self.provenance)
         else:
             triggers.resolve_effects(game, list(self.effects), provenance=self.provenance)
+
+
+@dataclass(frozen=True, slots=True)
+class DiscardPlayed:
+    """Discard a card that has finished resolving, unless it is now in play.
+
+    A Strategy goes to its owner's Fate discard once its ability is done (CR, Action Sequence step
+    F), so this is stacked under the ability's own work and runs after it. The exception is the
+    card that put *itself* into play (a Terrain, a Kata, an Edict), which stays where its own text
+    left it. An Equip stacks it the same way, for an attachment whose attach was negated.
+
+    Attributes
+    ----------
+    card_id : str
+        The card to discard. Its owner is the cause, since playing a card is its owner's doing.
+    disciplined : bool, optional
+        Whether the card was played out of its owner's discard pile under Discipline, and so is
+        removed from the game rather than discarded. Default False.
+    """
+
+    card_id: str
+    disciplined: bool = False
+
+    def resume(self, game: GameState) -> None:
+        discard_played(game, self.card_id, disciplined=self.disciplined)
+
+
+def discard_played(game: GameState, card_id: str, *, disciplined: bool = False) -> None:
+    """Queue the discard of a card whose play has finished, unless it has already left the hand.
+
+    Step F discards the played card "unless it is now in play" (CR, Action Sequence). A Terrain, a
+    Kata or an Edict reaches the board as the thing its own text does. A card that banished itself
+    has left by another road, and discarding it would drag it back out of the pile it chose, so the
+    test is whether it is still in hand rather than whether it reached the board.
+
+    A card played under Discipline is removed from the game instead once its action ends, while it
+    is still in the discard pile it was played from. One that put itself into play is removed the
+    next time it leaves play (CR, Discipline).
+    """
+    game.announced_cards -= {card_id}
+    card = game.table.cards_by_id[card_id]
+    if disciplined:
+        if any(held is card for held in game.table.battlefield.cards):
+            game.banished_on_leaving_play |= {card_id}
+        elif in_discard_pile(game, card):
+            game.stack.append(ApplyEffects((Banish(card_id),)))
+        return
+    if card not in game.table.zones[ZoneKey(card.owner, ZoneRole.HAND)].cards:
+        return
+    game.stack.append(ApplyEffects((Discard(card_id, card.owner),)))
 
 
 @dataclass(frozen=True, slots=True)
