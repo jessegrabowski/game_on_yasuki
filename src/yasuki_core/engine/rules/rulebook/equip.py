@@ -226,12 +226,15 @@ def equip(game: GameState, card_id: str, *, invest: bool = False, discount: int 
     hand = game.table.zones[ZoneKey(card.owner, ZoneRole.HAND)].cards
     if any(held is card for held in hand):
         game.announced_cards |= {card_id}
+    game.stack.append(SelectEquipTarget(card_id, candidates))
+    price = equip_gold(game, card, invest=invest, discount=discount)
+    game.stack.append(RequestPayment(card.owner, price, card.name, card_id))
+    # Queued first, so a question a trigger asks of the Invest is answered before the cost is
+    # asked for. Paying the Invest settles the board as its walk commits it.
     if invest:
         triggers.pay_costs(game, [Invest(card.id, equip_invest_amount(game, card))])
-    game.stack.append(SelectEquipTarget(card_id, candidates))
-    price = equip_gold(game, card, discount=discount)
-    game.stack.append(RequestPayment(card.owner, price, card.name, card_id))
-    triggers.enforce_state_based_actions(game)
+    else:
+        triggers.enforce_state_based_actions(game)
 
 
 def equip_gold(game: GameState, card: L5RCard, *, invest: bool = False, discount: int = 0) -> int:

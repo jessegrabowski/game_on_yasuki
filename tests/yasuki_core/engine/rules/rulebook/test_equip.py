@@ -4,7 +4,9 @@ from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.stats.keyword_grants import keyword_grant, KEYWORD_GRANTS
 from yasuki_core.engine.rules.stats.card_values import effective_weapon_limit
-from yasuki_core.engine.rules.effects import AttachCard
+from yasuki_core.engine.rules.abilities.model import InvestAbility
+from yasuki_core.engine.rules.abilities.registry import _INVEST, register_invest
+from yasuki_core.engine.rules.effects import AskOption, AttachCard, Bow
 from yasuki_core.engine.rules.units.membership import attached_to
 from yasuki_core.engine.rules.rulebook.equip import (
     ATTACH_RESTRICTIONS,
@@ -23,8 +25,12 @@ from yasuki_core.engine.rules.rulebook.equip import (
     weapons_on,
 )
 from yasuki_core.engine.rules.vocabulary.actions import Equip
-from yasuki_core.engine.rules.vocabulary.decisions import DecisionResponse
-from yasuki_core.engine.rules.vocabulary.game_events import EnteredPlay
+from yasuki_core.engine.rules.vocabulary.decisions import (
+    ChooseOption,
+    ChoosePayment,
+    DecisionResponse,
+)
+from yasuki_core.engine.rules.vocabulary.game_events import EnteredPlay, Invested
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Modifier, Negation, Stat
 from yasuki_core.engine.rules.triggers import answered_action
 from yasuki_core.engine.rules.turn.structure import END_OF_TURN
@@ -34,6 +40,7 @@ from yasuki_core.engine.rules.vocabulary import keywords
 from yasuki_core.game_pieces.constants import AttachmentType, Side
 from yasuki_core.game_pieces.prints import AttachmentPrint
 
+from tests.yasuki_core.engine.rules.conftest import probe_resolver
 from tests.yasuki_core.engine.builders import (
     attached,
     attachment,
@@ -340,6 +347,43 @@ def test_a_negation_naming_the_attachment_as_a_source_leaves_its_equip():
     session.submit(P1, DecisionResponse(("hero",)))
 
     assert game.table.units == {"katana": "hero"}
+
+
+def test_a_question_asked_of_an_equips_invest_is_answered_before_its_cost_is_asked_for(reacting):
+    state = TableState.empty_two_seat()
+    put_in_play(state, personality("hero", printed_id="invested_watcher_probe"))
+    put_in_play(state, holding("mine", gold_production=3))
+    katana = attachment("katana", printed_id="invest_equip_probe", gold_cost=2)
+    state.zones[ZoneKey(P1, ZoneRole.HAND)].add(register(state, katana))
+
+    def _ask(ctx):
+        return [AskOption(P1, ("yes", "no"), "Bow?", "invested_question", ctx.card.id)]
+
+    def _answer(game, node, source_id, chosen, seat):
+        return [Bow(source_id)] if chosen == ("yes",) else []
+
+    reacting(Invested, "invested_watcher_probe", _ask)
+    register_invest("invest_equip_probe", InvestAbility((1,), lambda game, source, invested: []))
+
+    try:
+        with probe_resolver("invested_question", _answer):
+            session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
+            session.act(P1, Equip("katana", invest=True))
+            assert isinstance(session.game.pending, ChooseOption)
+
+            session.submit(P1, DecisionResponse(("yes",)))
+            pending = session.game.pending
+            assert isinstance(pending, ChoosePayment) and pending.amount == 3
+
+            pay(session, P1)
+            session.submit(P1, DecisionResponse(("hero",)))
+    finally:
+        _INVEST.pop("invest_equip_probe", None)
+
+    game = session.game
+    assert game.table.units == {"katana": "hero"}
+    assert game.table.cards_by_id["hero"].bowed
+    assert game.pending is None
 
 
 def test_a_face_down_card_attached_from_out_of_play_arrives_face_up():
