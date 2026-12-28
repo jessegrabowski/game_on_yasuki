@@ -48,6 +48,7 @@ from yasuki_core.engine.rules.vocabulary.decisions import (
 )
 from yasuki_core.engine.rules.rulebook.equip import apply_equip_target, equip
 from yasuki_core.engine.rules.gold.production import produce_gold
+from yasuki_core.engine.rules.vocabulary.game_events import ActionAnnounced
 from yasuki_core.engine.rules.interrupts import (
     apply_interrupt_effect,
     apply_interrupt_target,
@@ -121,6 +122,8 @@ def perform(game: GameState, action: Action) -> None:
     if is_printed_action(game, action):
         record_printed_action(game, acted_in.priority)
     game.stack.append(TakeAction())
+    announced = ActionAnnounced(acted_in.priority, getattr(action, "card_id", None))
+    triggers.fire(game, announced)
     # An action resolves fully before the next input; one that paused for a decision leaves its
     # remainder for the submit that answers it.
     run_stack(game)

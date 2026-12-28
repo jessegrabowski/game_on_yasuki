@@ -477,6 +477,25 @@ class ActionResolved:
 
 
 @dataclass(frozen=True, slots=True)
+class ActionAnnounced:
+    """An action was announced (CR, Action Sequence step A), before its cost is paid, its targets
+    are chosen or anything it does resolves. Announced for every action a seat takes, one taken in
+    an Interrupt step or a Response Step included, and not for a Pass.
+
+    Attributes
+    ----------
+    seat : PlayerId
+        The seat that announced the action.
+    card_id : str or None
+        The card the action is taken from, which for an Equip is the attachment. None for an
+        action that names no card, as a declared attack.
+    """
+
+    seat: PlayerId
+    card_id: str | None
+
+
+@dataclass(frozen=True, slots=True)
 class TargetsChosen:
     """An action's targets were chosen (CR, Action Sequence step C), before any of its effects
     resolves and before the targeting is carried out. The choices "define the action's targeting"
@@ -737,7 +756,8 @@ class DuelEnded:
 WINDOWS: frozenset[type] = frozenset({ProducingGold})
 
 GameEvent = (
-    ActionResolved
+    ActionAnnounced
+    | ActionResolved
     | Assigned
     | BattleResolved
     | BattleEnded

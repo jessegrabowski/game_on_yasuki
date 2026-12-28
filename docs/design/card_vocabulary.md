@@ -165,6 +165,7 @@ left play reads it as it was (CR, References to Other Points in Time).
 
 .. autosummary::
 
+   ActionAnnounced
    ActionResolved
    Assigned
    BattleSegmentStarted

@@ -50,6 +50,7 @@ from yasuki_core.engine.rules.triggers import (
     resolve_action_effects,
     resolve_effects,
     answered_action,
+    taken_under_the_action,
 )
 from yasuki_core.engine.rules.turn import action_sequence, sequence
 from yasuki_core.engine.rules.turn.structure import (
@@ -81,6 +82,7 @@ from yasuki_core.engine.rules.vocabulary.decisions import (
     DecisionResponse,
 )
 from yasuki_core.engine.rules.vocabulary.game_events import (
+    ActionAnnounced,
     Bowed,
     CardDiscarded,
     Destroyed,
@@ -975,6 +977,20 @@ def test_a_played_interrupts_own_effects_resolve_inside_the_step_and_are_not_the
         ("Bowed", None),
         ("HonorChanged", ATTACKER),
     ]
+
+
+def test_an_interrupt_is_announced_under_its_own_action_and_not_the_one_it_answers():
+    session = _fear_announced(
+        {}, strategies=(("probe", "interrupt_probe", DEFENDER),), probe="fear_then_honor_probe"
+    )
+
+    session.act(DEFENDER, PlayInterrupt("probe"))
+
+    (interrupt,) = taken_under_the_action(session.game)
+    assert interrupt.did(ActionAnnounced) == (ActionAnnounced(DEFENDER, "probe"),)
+    assert answered_action(session.game).did(ActionAnnounced) == (
+        ActionAnnounced(ATTACKER, "raider"),
+    )
 
 
 # --- when the step does not open ---

@@ -86,7 +86,7 @@ from yasuki_core.engine.rules.vocabulary.segments import Boundary, DuelStep
 from yasuki_core.game_pieces.constants import ONYX_LOBBY_PROXY_ID
 from yasuki_core.engine.rules.effects import TakeFavor
 from yasuki_core.engine.rules.turn.action_sequence import submit
-from yasuki_core.engine.rules.vocabulary.game_events import ActionResolved
+from yasuki_core.engine.rules.vocabulary.game_events import ActionAnnounced, ActionResolved
 from yasuki_core.game_pieces.constants import IMPERIAL_FAVOR_ID
 
 from tests.yasuki_core.engine.builders import (
@@ -1138,6 +1138,20 @@ def test_a_declared_attack_announces_its_resolution_as_it_is_declared_and_only_o
     session.submit(PlayerId.P2, DecisionResponse(()))
 
     assert _resolutions(session.game) == declared
+
+
+def test_a_declared_attack_is_announced_naming_no_card():
+    state = TableState.empty_two_seat()
+    province_card(state, "p1-prov", seat=PlayerId.P1, index=0)
+    province_card(state, "p2-prov", seat=PlayerId.P2, index=0)
+    put_in_play(state, personality("raider"))
+    session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
+    end_phase(session)
+
+    session.act(PlayerId.P1, DeclareAttack())
+
+    announced = triggers.answered_action(session.game).did(ActionAnnounced)
+    assert announced == (ActionAnnounced(PlayerId.P1, None),)
 
 
 def test_a_pass_announces_no_resolution():
