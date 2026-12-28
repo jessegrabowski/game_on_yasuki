@@ -1,3 +1,5 @@
+from dataclasses import dataclass
+
 from yasuki_core.engine.rules import triggers
 from yasuki_core.engine.rules.abilities.activation import apply_ability_target, activate
 from yasuki_core.engine.rules.abilities.strategy import (
@@ -46,6 +48,7 @@ from yasuki_core.engine.rules.vocabulary.decisions import (
 )
 from yasuki_core.engine.rules.rulebook.equip import apply_equip_target, equip
 from yasuki_core.engine.rules.gold.production import produce_gold
+from yasuki_core.engine.rules.vocabulary.game_events import ActionAnnounced
 from yasuki_core.engine.rules.interrupts import (
     apply_interrupt_effect,
     apply_interrupt_target,
@@ -75,44 +78,56 @@ from yasuki_core.engine.rules.rulebook import (  # noqa: F401
 )
 
 
+@dataclass(frozen=True, slots=True)
+class TakeAction:
+    """Take the action now resolving, as it was announced: pay its cost, choose its targets and
+    resolve it, by the procedure for its kind. Deferred so whatever answers the announcement
+    resolves first."""
+
+    def resume(self, game: GameState) -> None:
+        taken = triggers.resolving_action(game)
+        match taken.action:
+            case Equip(card_id=card_id, invest=invest, discount=discount):
+                equip(game, card_id, invest=invest, discount=discount)
+            case ActivateAbility(card_id=card_id, ability_key=ability_key):
+                activate(game, card_id, ability_key)
+            case PlayStrategy(card_id=card_id, ability_key=ability_key, disciplined=disciplined):
+                play_strategy(game, card_id, ability_key, disciplined=disciplined)
+            case DeclareAttack():
+                resolution.declare_attack(game)
+                game.stack.append(resolution.OpenDeclaredAttack())
+            case PlayInterrupt():
+                play_interrupt(game, taken.seat, taken.action)
+            case _:
+                raise ValueError(f"no handler for action {type(taken.action).__name__}")
+
+
 def perform(game: GameState, action: Action) -> None:
-    """Apply a chosen action, dispatching to its handler. The single action-apply dispatch,
-    mirroring :func:`~.submit` for decisions. Raise ``ValueError`` for an action with no handler."""
-    # Read before the handler runs: one that opens a round of its own leaves that round on
+    """Apply a chosen action: yield on a Pass, and otherwise announce the action and take it. The
+    single action-apply entry, mirroring :func:`~.submit` for decisions. Raise ``ValueError`` for
+    an action with no handler."""
+    # Read before the action is taken: one that opens a round of its own leaves that round on
     # `game.round`, and the round to hand on from is the one the action was taken in.
     acted_in = game.round
-    if not isinstance(action, Pass):
-        record = triggers.begin_action(game, action, acted_in.priority)
-        # An Interrupt or a Response answers "the action", which stays the one it answers.
-        if game.round.kind not in STEP_ROUNDS:
-            game.action_record = record
+    if isinstance(action, Pass):
+        yield_priority(game, passed=True)
+        run_stack(game)
+        return
+    record = triggers.begin_action(game, action, acted_in.priority)
+    # An Interrupt or a Response answers "the action", which stays the one it answers.
+    if game.round.kind not in STEP_ROUNDS:
+        game.action_record = record
     # "Resolved no printed actions" during a battle counts Interrupts and Responses too, so the
     # record is kept here, where every action a seat takes passes.
     if is_printed_action(game, action):
         record_printed_action(game, acted_in.priority)
-    match action:
-        case Pass():
-            yield_priority(game, passed=True)
-        case Equip(card_id=card_id, invest=invest, discount=discount):
-            equip(game, card_id, invest=invest, discount=discount)
-        case ActivateAbility(card_id=card_id, ability_key=ability_key):
-            activate(game, card_id, ability_key)
-            # Resolve the target, unless the cost's cascade paused for a decision first.
-            run_stack(game)
-        case PlayStrategy(card_id=card_id, ability_key=ability_key, disciplined=disciplined):
-            play_strategy(game, card_id, ability_key, disciplined=disciplined)
-        case DeclareAttack():
-            resolution.declare_attack(game)
-            game.stack.append(resolution.OpenDeclaredAttack())
-        case PlayInterrupt():
-            play_interrupt(game, acted_in.priority, action)
-        case _:
-            raise ValueError(f"no handler for action {type(action).__name__}")
+    game.stack.append(TakeAction())
+    announced = ActionAnnounced(acted_in.priority, getattr(action, "card_id", None))
+    triggers.fire(game, announced)
     # An action resolves fully before the next input; one that paused for a decision leaves its
     # remainder for the submit that answers it.
     run_stack(game)
-    if not isinstance(action, Pass):
-        yield_after_action(game, acted_in)
+    yield_after_action(game, acted_in)
 
 
 def submit(game: GameState, response: DecisionResponse) -> None:

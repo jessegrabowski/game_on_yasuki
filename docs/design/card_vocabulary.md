@@ -165,6 +165,7 @@ left play reads it as it was (CR, References to Other Points in Time).
 
 .. autosummary::
 
+   ActionAnnounced
    ActionResolved
    Assigned
    BattleSegmentStarted
@@ -248,6 +249,7 @@ the action rather than by deserializing it.
    gold.production.CompleteProduction
    rulebook.equip.SelectEquipTarget
    triggers.ResumeCascade
+   turn.action_sequence.TakeAction
    turn.sequence.AccrueSincerity
    turn.sequence.BeginNextTurn
    turn.sequence.OpenRound

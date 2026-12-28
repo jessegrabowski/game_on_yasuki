@@ -40,6 +40,11 @@ end in a question of its own: `SelectAbilityTarget` resumes by setting `pending`
 
 What is on the stack, and what each continues:
 
+- `TakeAction` in `turn/action_sequence.py`: an announced action's own procedure, deferred behind
+  whatever answers {class}`~.ActionAnnounced`. {func}`~.perform` begins the action's record,
+  queues this item and announces the action (CR, Action Sequence step A), so a trigger that
+  answers the announcement resolves, and has any question it asks answered, before the cost is
+  paid.
 - `SelectEquipTarget` in `rulebook/equip.py`: an Equip's target choice, deferred behind its
   payment. A Recruit needs no step of its own: it is an ability whose effects are the
   {class}`~.effects.Recruit` effect, whose arrival is followed by its Sincerity tokens removed, a

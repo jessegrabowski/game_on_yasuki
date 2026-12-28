@@ -4,21 +4,29 @@ from yasuki_core import ruleset
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules.abilities.activation import action_targets
 from yasuki_core.engine.rules.abilities.costs import declared_amount, declared_options, no_cost
-from yasuki_core.engine.rules.abilities.model import Ability
+from yasuki_core.engine.rules.abilities.model import Ability, itself
 from yasuki_core.engine.rules.abilities.registry import _ABILITIES, register_ability
 from yasuki_core.engine.rules.board.queries import personalities_in_play, rulebook_proxy
 from yasuki_core.engine.rules.rulebook import proxies
 from yasuki_core.engine.rules.rulebook.lobby import LOBBY
 from yasuki_core.engine.rules.turn import action_sequence, sequence
-from yasuki_core.engine.rules.vocabulary.actions import ActionTiming, ActivateAbility, Equip
-from yasuki_core.engine.rules.effects import AskOption, DeclareAmount, DeclareOptions
+from yasuki_core.engine.rules.vocabulary.actions import ActionTiming, ActivateAbility, Equip, Pass
+from yasuki_core.engine.rules.effects import (
+    AskOption,
+    Bow,
+    DeclareAmount,
+    DeclareOptions,
+    Effect,
+    GainHonor,
+)
 from yasuki_core.engine.rules.triggers import (
     answered_action,
     begin_action,
     choice_resolver,
     resolve_effects,
 )
-from yasuki_core.engine.rules.vocabulary.decisions import DecisionResponse
+from yasuki_core.engine.rules.vocabulary.decisions import ChooseOption, DecisionResponse
+from yasuki_core.engine.rules.vocabulary.game_events import ActionAnnounced, Bowed
 from yasuki_core.engine.session import EngineSession
 from yasuki_core.engine.table import TableState, ZoneKey, ZoneRole
 from yasuki_core.game_pieces.constants import ONYX_LOBBY_PROXY_ID
@@ -33,8 +41,13 @@ from tests.yasuki_core.engine.builders import (
     register,
     two_seat_game,
 )
+from tests.yasuki_core.engine.rules.conftest import probe_ability, probe_resolver
 
-P1 = PlayerId.P1
+P1, P2 = PlayerId.P1, PlayerId.P2
+
+ANNOUNCED_PROBE = "announced_probe"
+ANNOUNCEMENT_WATCHER = "announcement_watcher_probe"
+ANNOUNCEMENT_QUESTION = "announcement_question"
 
 
 def test_an_unhandled_action_is_refused_rather_than_ignored():
@@ -206,3 +219,70 @@ def test_a_responses_own_target_is_not_recorded_on_the_action_it_answers():
         assert action_targets(answered_action(session.game)) == ()
     finally:
         _ABILITIES.pop(RESPONSE_PROBE)
+
+
+def _bow_for_honor() -> Ability:
+    return Ability(
+        timings=(ActionTiming.OPEN,),
+        cost=lambda game, node, source: [Bow(source.id)],
+        targets=itself,
+        effects=lambda game, node, source, target: [GainHonor(source.owner, 1)],
+        hits_every_target=True,
+    )
+
+
+def _announce_the_probe(game) -> ActivateAbility:
+    """P1's probe ability in play, with P2's watcher to answer its announcement."""
+    source = put_in_play(game, holding("P1-src", printed_id=ANNOUNCED_PROBE))
+    put_in_play(game, personality("P2-watcher", owner=P2, printed_id=ANNOUNCEMENT_WATCHER))
+    return ActivateAbility(source.id)
+
+
+def test_an_action_is_announced_before_its_cost_is_paid(reacting):
+    game = two_seat_game()
+
+    def _bow_the_watcher(ctx) -> list[Effect]:
+        return [Bow(ctx.card.id)]
+
+    reacting(ActionAnnounced, ANNOUNCEMENT_WATCHER, _bow_the_watcher)
+
+    with probe_ability(ANNOUNCED_PROBE, _bow_for_honor()):
+        action_sequence.perform(game, _announce_the_probe(game))
+
+    action = answered_action(game)
+    assert action.did(ActionAnnounced) == (ActionAnnounced(P1, "P1-src"),)
+    assert [bowed.card_id for bowed in action.did(Bowed)] == ["P2-watcher", "P1-src"]
+
+
+def test_a_question_asked_of_an_announcement_is_answered_before_the_action_is_taken(reacting):
+    game = two_seat_game()
+    honor = game.table.seats[P1].honor
+
+    def _ask(ctx) -> list[Effect]:
+        return [AskOption(P2, ("yes", "no"), "Bow?", ANNOUNCEMENT_QUESTION, ctx.card.id)]
+
+    def _answer(game, node, source_id, chosen, seat) -> list[Effect]:
+        return [Bow(source_id)] if chosen == ("yes",) else []
+
+    reacting(ActionAnnounced, ANNOUNCEMENT_WATCHER, _ask)
+
+    with probe_ability(ANNOUNCED_PROBE, _bow_for_honor()):
+        with probe_resolver(ANNOUNCEMENT_QUESTION, _answer):
+            action_sequence.perform(game, _announce_the_probe(game))
+
+            assert isinstance(game.pending, ChooseOption)
+            assert not game.table.cards_by_id["P1-src"].bowed
+
+            action_sequence.submit(game, DecisionResponse(("yes",)))
+
+    assert game.table.cards_by_id["P2-watcher"].bowed
+    assert game.table.cards_by_id["P1-src"].bowed
+    assert game.table.seats[P1].honor == honor + 1
+
+
+def test_a_pass_announces_nothing():
+    game = two_seat_game()
+
+    action_sequence.perform(game, Pass())
+
+    assert not [event for event in game.turn_events if isinstance(event, ActionAnnounced)]
