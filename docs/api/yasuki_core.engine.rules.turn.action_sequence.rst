@@ -3,6 +3,12 @@ yasuki_core.engine.rules.turn.action_sequence
 
 .. currentmodule:: yasuki_core.engine.rules.turn.action_sequence
 
+.. rubric:: Classes
+
+.. autosummary::
+
+    TakeAction
+
 .. rubric:: Functions
 
 .. autosummary::
