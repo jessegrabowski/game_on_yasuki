@@ -4,15 +4,14 @@ from yasuki_core.engine.rules import triggers
 from yasuki_core.engine.rules.abilities.activation import defer_ability
 from yasuki_core.engine.rules.abilities.registry import ability_for
 from yasuki_core.engine.rules.battle.presence import record_terrain_played
-from yasuki_core.engine.rules.effects import ApplyEffects, Banish, Discard, Effect
+from yasuki_core.engine.rules.effects import ApplyEffects, DiscardPlayed, Effect
 from yasuki_core.engine.rules.gold.discounts import card_purchase, discounted_gold_cost
 from yasuki_core.engine.rules.gold.payment import RequestPayment, payment_request
-from yasuki_core.engine.rules.rulebook.discipline import in_discard_pile, under_discipline
+from yasuki_core.engine.rules.rulebook.discipline import under_discipline
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
 from yasuki_core.engine.rules.vocabulary.work import Provenance
 from yasuki_core.engine.rules.vocabulary import keywords
-from yasuki_core.engine.table import ZoneKey, ZoneRole
 from yasuki_core.game_pieces.cards import L5RCard
 
 
@@ -103,31 +102,6 @@ def play_strategy_with(
         game.pending = payment_request(game, card.owner, cost, card.name, target=card)
 
 
-@dataclass(frozen=True, slots=True)
-class DiscardPlayed:
-    """Discard a card that has finished resolving, unless it is now in play.
-
-    A Strategy goes to its owner's Fate discard once its ability is done (CR, Action Sequence step
-    F), so this is stacked under the ability's own work and runs after it. The exception is the
-    card that put *itself* into play (a Terrain, a Kata, an Edict), which stays where its own text
-    left it.
-
-    Attributes
-    ----------
-    card_id : str
-        The card to discard. Its owner is the cause, since playing a card is its owner's doing.
-    disciplined : bool, optional
-        Whether the card was played out of its owner's discard pile under Discipline, and so is
-        removed from the game rather than discarded. Default False.
-    """
-
-    card_id: str
-    disciplined: bool = False
-
-    def resume(self, game: GameState) -> None:
-        discard_played(game, self.card_id, disciplined=self.disciplined)
-
-
 def resolve_strategy(
     game: GameState, card_id: str, ability_key: str | None = None, *, disciplined: bool = False
 ) -> None:
@@ -151,28 +125,3 @@ def resolve_strategy(
         record_terrain_played(game, card, battlefield=attack.current)
     game.stack.append(DiscardPlayed(card_id, disciplined))
     defer_ability(game, card, ability, plays_card=True)
-
-
-def discard_played(game: GameState, card_id: str, *, disciplined: bool = False) -> None:
-    """Discard a card whose play has finished, unless it has already left the hand.
-
-    Step F discards the played card "unless it is now in play" (CR, Action Sequence). A Terrain, a
-    Kata or an Edict reaches the board as the thing its own text does. A card that banished itself
-    has left by another road, and discarding it would drag it back out of the pile it chose, so the
-    test is whether it is still in hand rather than whether it reached the board.
-
-    A card played under Discipline is removed from the game instead once its action ends, while it
-    is still in the discard pile it was played from. One that put itself into play is removed the
-    next time it leaves play (CR, Discipline).
-    """
-    game.announced_cards -= {card_id}
-    card = game.table.cards_by_id[card_id]
-    if disciplined:
-        if any(held is card for held in game.table.battlefield.cards):
-            game.banished_on_leaving_play |= {card_id}
-        elif in_discard_pile(game, card):
-            triggers.resolve_effects(game, [Banish(card_id)])
-        return
-    if card not in game.table.zones[ZoneKey(card.owner, ZoneRole.HAND)].cards:
-        return
-    triggers.resolve_effects(game, [Discard(card_id, card.owner)])

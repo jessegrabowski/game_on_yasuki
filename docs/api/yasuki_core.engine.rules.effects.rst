@@ -39,6 +39,7 @@ yasuki_core.engine.rules.effects
     Discard
     DiscardFavor
     DiscardFromHand
+    DiscardPlayed
     Dishonor
     DrawCard
     Effect
@@ -108,6 +109,7 @@ yasuki_core.engine.rules.effects
 .. autosummary::
 
     adjusted_honor_change
+    discard_played
     honor_loss_reduced_by
     no_honor_lost
     pile_for

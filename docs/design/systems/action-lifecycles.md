@@ -50,8 +50,8 @@ What is on the stack, and what each continues:
   {class}`~.effects.Recruit` effect, whose arrival is followed by its Sincerity tokens removed, a
   Proclaim's gain and the refill. An Invest needs no step of its own: it raises the card's Gold Cost before the payment,
   and {func}`~.resolve_invest` answers the card's entry.
-- `ResolveStrategy` and `DiscardPlayed` in `abilities/strategy.py`: a played Strategy's ability,
-  then its discard. `SelectAbilityTarget` and `ApplyAbilityEffects` in `abilities/activation.py`:
+- `ResolveStrategy` in `abilities/strategy.py` and `DiscardPlayed` in `effects.py`: a played
+  Strategy's ability, then its discard. `SelectAbilityTarget` and `ApplyAbilityEffects` in `abilities/activation.py`:
   an ability's targeting or its untargeted effects, deferred behind its cost. `ResolveChosenTargets`
   beside them: the ability's resolution against the targets chosen, deferred behind whatever
   answers {class}`~.TargetsChosen`.
