@@ -22,6 +22,7 @@ from yasuki_core.engine.rules.board.queries import (
     province_zones,
 )
 from yasuki_core.engine.rules.effects import (
+    AskOption,
     Bow,
     DeclareAmount,
     Effect,
@@ -41,10 +42,12 @@ from yasuki_core.engine.rules.vocabulary.actions import (
     PlayInterrupt,
 )
 from yasuki_core.engine.rules.vocabulary.decisions import (
+    ChooseOption,
     DecisionResponse,
     PickedTargets,
     TotalAtMost,
 )
+from yasuki_core.engine.rules.vocabulary.game_events import Bowed, TargetsChosen
 from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Stat
 from yasuki_core.engine.rules.vocabulary.work import ActionNode
 from yasuki_core.engine.session import EngineSession
@@ -62,7 +65,7 @@ from tests.yasuki_core.engine.builders import (
     put_in_play,
     two_seat_game,
 )
-from tests.yasuki_core.engine.rules.conftest import probe_ability, probe_interrupt
+from tests.yasuki_core.engine.rules.conftest import probe_ability, probe_interrupt, probe_resolver
 
 # Imported for the ``substitute_probe`` Interrupt its module registers, which answers a
 # ResolveAbility by pointing the action at another card.
@@ -124,6 +127,155 @@ def test_one_card_targeted_by_a_declared_group_is_held_as_the_actions_targeting(
             "P2-src targets P1-victim",
             "bow P1-victim",
         ]
+
+
+WATCHER_PROBE = "targets_chosen_probe"
+WATCHER_QUESTION = "targets_chosen_question"
+
+
+def _target_the_victim(game: GameState) -> None:
+    """Take the grouped probe as P2 and choose P1's victim, with P1's watcher in play."""
+    source = put_in_play(game, holding("P2-src", owner=P2, printed_id=GROUPED_PROBE))
+    put_in_play(game, personality("P1-victim"))
+    put_in_play(game, personality("P1-watcher", printed_id=WATCHER_PROBE))
+    game.action_record = begin_action(game, ActivateAbility(source.id), P2)
+    defer_ability(game, source, ability_for(game, source), plays_card=False)
+    run_stack(game)
+    submit(game, DecisionResponse(("P1-victim",)))
+
+
+def test_an_actions_chosen_targets_are_announced_before_it_resolves(reacting):
+    game = two_seat_game()
+
+    def _bow_the_watcher(ctx) -> list[Effect]:
+        return [Bow(ctx.card.id)] if "P1-victim" in ctx.event.target_ids else []
+
+    reacting(TargetsChosen, WATCHER_PROBE, _bow_the_watcher)
+
+    with probe_ability(GROUPED_PROBE, _grouped_ability()):
+        _target_the_victim(game)
+
+    action = answered_action(game)
+    assert action.did(TargetsChosen) == (TargetsChosen(P2, "P2-src", (("P1-victim",),)),)
+    assert [bowed.card_id for bowed in action.did(Bowed)] == ["P1-watcher", "P1-victim"]
+
+
+def test_a_question_asked_of_the_chosen_targets_is_answered_before_the_action_resolves(reacting):
+    game = two_seat_game()
+
+    def _ask(ctx) -> list[Effect]:
+        return [AskOption(P1, ("yes", "no"), "Bow the watcher?", WATCHER_QUESTION, ctx.card.id)]
+
+    def _answer(game, node, source_id, chosen, seat) -> list[Effect]:
+        return [Bow(source_id)] if chosen == ("yes",) else []
+
+    reacting(TargetsChosen, WATCHER_PROBE, _ask)
+
+    with (
+        probe_ability(GROUPED_PROBE, _grouped_ability()),
+        probe_resolver(WATCHER_QUESTION, _answer),
+    ):
+        _target_the_victim(game)
+
+        assert isinstance(game.pending, ChooseOption)
+        assert not game.table.cards_by_id["P1-victim"].bowed
+
+        submit(game, DecisionResponse(("yes",)))
+
+    assert game.table.cards_by_id["P1-watcher"].bowed
+    assert game.table.cards_by_id["P1-victim"].bowed
+
+
+def test_an_ability_that_takes_no_target_announces_no_chosen_targets():
+    game = two_seat_game()
+    source = put_in_play(game, holding("P2-src", owner=P2, printed_id=GROUPED_PROBE))
+    put_in_play(game, personality("P1-victim"))
+    game.action_record = begin_action(game, ActivateAbility(source.id), P2)
+
+    with probe_ability(GROUPED_PROBE, replace(_grouped_ability(), hits_every_target=True)):
+        defer_ability(game, source, ability_for(game, source), plays_card=False)
+        run_stack(game)
+
+    assert game.table.cards_by_id["P1-victim"].bowed
+    assert answered_action(game).did(TargetsChosen) == ()
+
+
+def test_a_trait_that_targets_announces_no_chosen_targets():
+    game = two_seat_game()
+
+    with probe_ability(GROUPED_PROBE, replace(_grouped_ability(), trait=True)):
+        _target_the_victim(game)
+
+    assert game.table.cards_by_id["P1-victim"].bowed
+    assert answered_action(game).did(TargetsChosen) == ()
+
+
+def test_a_phrase_that_takes_no_card_announces_no_chosen_targets():
+    game = two_seat_game()
+    source = put_in_play(game, holding("P2-src", owner=P2, printed_id=GROUPED_PROBE))
+    put_in_play(game, personality("P1-victim"))
+    optional = replace(
+        _grouped_ability(),
+        target_groups=(
+            TargetGroup(
+                candidates=_enemy_personalities,
+                count=lambda game, node, source, picked, offered: (0, 1),
+            ),
+        ),
+    )
+    game.action_record = begin_action(game, ActivateAbility(source.id), P2)
+
+    with probe_ability(GROUPED_PROBE, optional):
+        defer_ability(game, source, ability_for(game, source), plays_card=False)
+        run_stack(game)
+        submit(game, DecisionResponse(()))
+
+    assert answered_action(game).did(TargetsChosen) == ()
+
+
+def _other_enemy_personalities(
+    game: GameState, node: ActionNode, source: L5RCard, picked: PickedTargets
+) -> list[str]:
+    return [
+        card_id
+        for card_id in _enemy_personalities(game, node, source, picked)
+        if card_id not in picked[0]
+    ]
+
+
+def test_an_ability_with_two_phrases_announces_both_once_the_second_is_chosen():
+    game = two_seat_game()
+    source = put_in_play(game, holding("P2-src", owner=P2, printed_id=GROUPED_PROBE))
+    put_in_play(game, personality("P1-first"))
+    put_in_play(game, personality("P1-second"))
+    two_phrases = Ability(
+        timings=(ActionTiming.OPEN,),
+        cost=no_cost,
+        target_groups=(
+            TargetGroup(
+                candidates=_enemy_personalities,
+                count=lambda game, node, source, picked, offered: (1, 1),
+            ),
+            TargetGroup(
+                candidates=_other_enemy_personalities,
+                count=lambda game, node, source, picked, offered: (1, 1),
+            ),
+        ),
+        effects_for_groups=lambda game, node, source, groups: [],
+    )
+    game.action_record = begin_action(game, ActivateAbility(source.id), P2)
+
+    with probe_ability(GROUPED_PROBE, two_phrases):
+        defer_ability(game, source, ability_for(game, source), plays_card=False)
+        run_stack(game)
+        submit(game, DecisionResponse(("P1-first",)))
+        assert answered_action(game).did(TargetsChosen) == ()
+
+        submit(game, DecisionResponse(("P1-second",)))
+
+    assert answered_action(game).did(TargetsChosen) == (
+        TargetsChosen(P2, "P2-src", (("P1-first",), ("P1-second",))),
+    )
 
 
 def _stale_bound_ability() -> Ability:

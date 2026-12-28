@@ -188,6 +188,7 @@ left play reads it as it was (CR, References to Other Points in Time).
    Rehonored
    Revealed
    Straightened
+   TargetsChosen
    TurnBoundary
 ```
 
@@ -236,6 +237,7 @@ the action rather than by deserializing it.
 
    vocabulary.work.WorkItem
    abilities.activation.ApplyAbilityEffects
+   abilities.activation.ResolveChosenTargets
    abilities.activation.SelectAbilityTarget
    abilities.strategy.DiscardPlayed
    abilities.strategy.ResolveStrategy

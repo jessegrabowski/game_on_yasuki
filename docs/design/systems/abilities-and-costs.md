@@ -177,6 +177,12 @@ registered with `register_interrupt` as an {class}`~.Interrupt`, whose `answers`
 type it may be played against and whose `interrupt` maps the pending effect to an
 {class}`~.Interruption`: the effect that resolves in its place and whatever else happens.
 
+Once an action's targets are chosen (CR, Action Sequence step C), the engine announces
+{class}`~yasuki_core.engine.rules.vocabulary.game_events.TargetsChosen` with what each "target"
+phrase took, and the ability resolves against them only after whatever answers that has resolved.
+An action that chose no target announces none, and neither does a triggered trait's targeting. An
+Equip's Personality and an Interrupt's own target are chosen outside this path and announce nothing.
+
 The Interrupt step is step D of the Action Sequence, and it is a round of its own. When an action
 hands its effects to {func}`~yasuki_core.engine.rules.triggers.resolve_action_effects`, they are
 held on the stack as a `HeldAction` and, when any seat holds an Interrupt to take, an `ActionRound`

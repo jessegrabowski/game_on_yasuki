@@ -2,6 +2,7 @@ from dataclasses import dataclass
 
 from yasuki_core.engine.players import Cause, PlayerId
 from yasuki_core.engine.rules.turn.structure import Phase
+from yasuki_core.engine.rules.vocabulary.decisions import PickedTargets
 from yasuki_core.engine.rules.vocabulary.locations import CardLocation
 from yasuki_core.engine.rules.vocabulary.segments import BattleSegment, Boundary
 from yasuki_core.engine.table import Location, ZoneKey
@@ -476,6 +477,36 @@ class ActionResolved:
 
 
 @dataclass(frozen=True, slots=True)
+class TargetsChosen:
+    """An action's targets were chosen (CR, Action Sequence step C), before any of its effects
+    resolves and before the targeting is carried out. The choices "define the action's targeting"
+    for what answers it, so this is what "is chosen as an action's target" and "after an action
+    targets" read. A substitution that changes the targeting afterwards announces nothing.
+
+    Not announced for an action that chose no target, for a triggered trait's targeting, or for a
+    target picked while the action resolves.
+
+    Attributes
+    ----------
+    seat : PlayerId
+        The seat that took the action.
+    card_id : str
+        The card whose ability the action is taken from.
+    targets : tuple of tuple of str
+        What each "target" phrase took, in print order: card ids, or the tokens of Provinces.
+    """
+
+    seat: PlayerId
+    card_id: str
+    targets: PickedTargets
+
+    @property
+    def target_ids(self) -> tuple[str, ...]:
+        """Everything chosen, phrase by phrase in print order."""
+        return tuple(target_id for group in self.targets for target_id in group)
+
+
+@dataclass(frozen=True, slots=True)
 class BattleResolved:
     """A battle has resolved (CR, Resolution), before After Resolution bows and sends home its
     survivors.
@@ -739,6 +770,7 @@ GameEvent = (
     | Rehonored
     | Revealed
     | Straightened
+    | TargetsChosen
 )
 
 

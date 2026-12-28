@@ -6,7 +6,7 @@ from yasuki_core.engine.rules.abilities.model import Ability
 from yasuki_core.engine.rules.abilities.registry import ability_for, use_tags
 from yasuki_core.engine.rules.effects import Effect
 from yasuki_core.engine.rules.negation import action_provenance
-from yasuki_core.engine.rules.vocabulary.game_events import GameEvent
+from yasuki_core.engine.rules.vocabulary.game_events import GameEvent, TargetsChosen
 from yasuki_core.engine.rules.vocabulary.work import ActionNode
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming
 from yasuki_core.engine.rules.vocabulary.decisions import (
@@ -281,25 +281,58 @@ def _advance(
     if ability is not None and len(picked) < len(ability.phrases):
         game.stack.append(SelectAbilityTarget(card_id, None, ability_key, picked))
         return
-    _resolve_against(game, card_id, picked, ability_key)
+    _announce_targets(game, card_id, picked, ability_key)
 
 
-def _resolve_against(
+def _announce_targets(
     game: GameState,
     card_id: str,
     picked: PickedTargets,
     ability_key: str | None,
 ) -> None:
-    """Resolve the ability against what every phrase took, behind the :class:`~.ResolveAbility`
-    that names it all: held at the Interrupt step as the action's targeting, so an Interrupt may
-    read it and substitute for it (CR, Substitution and Targets)."""
+    """Announce what every phrase took, and queue the ability to resolve against it once whatever
+    answers the choice has resolved (CR, Action Sequence step C). A triggered trait's targeting is
+    no action's, and an action that took no target chose none, so neither is announced."""
     source = game.table.cards_by_id[card_id]
     ability = ability_for(game, source, ability_key)
-    if ability is None:
-        _resolve(game, source, ability, [])
+    game.stack.append(ResolveChosenTargets(card_id, picked, ability_key))
+    if ability is None or ability.trait or not any(picked):
         return
-    held = ResolveAbility(card_id, picked, ability_key).built(game, triggers.resolving_action(game))
-    _resolve(game, source, ability, [held])
+    seat = triggers.resolving_action(game).seat
+    triggers.fire(game, TargetsChosen(seat, card_id, picked))
+
+
+@dataclass(frozen=True, slots=True)
+class ResolveChosenTargets:
+    """Resolve an ability against the targets chosen for it, behind the :class:`~.ResolveAbility`
+    that names them all: held at the Interrupt step as the action's targeting, so an Interrupt may
+    read it and substitute for it (CR, Substitution and Targets). Deferred so what answers the
+    choice of targets resolves first.
+
+    Attributes
+    ----------
+    card_id : str
+        The card whose ability is resolving.
+    targets : tuple of tuple of str
+        What each "target" phrase took, in print order.
+    ability_key : str, optional
+        Names the ability among the several the card prints. Default None, the card's only
+        ability.
+    """
+
+    card_id: str
+    targets: PickedTargets
+    ability_key: str | None = None
+
+    def resume(self, game: GameState) -> None:
+        source = game.table.cards_by_id[self.card_id]
+        ability = ability_for(game, source, self.ability_key)
+        if ability is None:
+            _resolve(game, source, ability, [])
+            return
+        node = triggers.resolving_action(game)
+        held = ResolveAbility(self.card_id, self.targets, self.ability_key).built(game, node)
+        _resolve(game, source, ability, [held])
 
 
 def _resolve(
