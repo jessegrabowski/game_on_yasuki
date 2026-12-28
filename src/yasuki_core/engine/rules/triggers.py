@@ -1790,7 +1790,7 @@ def _popped_stash(game: GameState) -> ResumeCascade:
 @dataclass(frozen=True, slots=True)
 class AnnounceEvent:
     """Announce ``event`` once the work queued above it has run, for a procedure that settles the
-    board before telling anything a card arrived, where the settling may stop to ask a question.
+    board before telling anything what happened, where the settling may stop to ask a question.
 
     Attributes
     ----------

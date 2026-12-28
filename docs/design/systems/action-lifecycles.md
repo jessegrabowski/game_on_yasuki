@@ -46,7 +46,10 @@ What is on the stack, and what each continues:
   answers the announcement resolves, and has any question it asks answered, before the cost is
   paid.
 - `SelectEquipTarget` in `rulebook/equip.py`: an Equip's target choice, deferred behind its
-  payment. A Recruit needs no step of its own: it is an ability whose effects are the
+  payment. Answering it hands the attach over as the action's own effect through
+  {func}`~.resolve_action_effects`, so it is held beneath the Interrupt step and may be negated
+  (CR, Action Sequence steps D and E), with a `DiscardPlayed` queued beneath for an attachment
+  whose Equip left it in its hand. A Recruit needs no step of its own: it is an ability whose effects are the
   {class}`~.effects.Recruit` effect, whose arrival is followed by its Sincerity tokens removed, a
   Proclaim's gain and the refill. An Invest needs no step of its own: it raises the card's Gold Cost before the payment,
   and {func}`~.resolve_invest` answers the card's entry.
@@ -61,8 +64,8 @@ What is on the stack, and what each continues:
 - `FightNextBattle` in `battle/resolution.py`: the next battlefield, or the end of the Fight
   Segment.
 - `ResumeCascade` in `triggers.py`: the remainder of a walk an interrupting effect paused.
-  `AnnounceEvent` there is an event announced once the settling queued above it has run, as a
-  card's entry into play is.
+  `AnnounceEvent` there is an event announced once the settling queued above it has run, as the
+  start of a phase is.
 - `ApplyEffects` in `effects.py`: effects held until the work above them has run, which the rulebook
   procedures and an Interrupt's effects behind its payment push.
 - `AccrueSincerity`, `EnforceMaximumHandSize`, `BeginNextTurn`, `OpenNextTurn` and `OpenRound` in

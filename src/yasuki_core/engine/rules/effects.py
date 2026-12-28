@@ -3364,7 +3364,7 @@ class DiscardPlayed:
     A Strategy goes to its owner's Fate discard once its ability is done (CR, Action Sequence step
     F), so this is stacked under the ability's own work and runs after it. The exception is the
     card that put *itself* into play (a Terrain, a Kata, an Edict), which stays where its own text
-    left it.
+    left it. An Equip stacks it the same way, for an attachment whose attach was negated.
 
     Attributes
     ----------

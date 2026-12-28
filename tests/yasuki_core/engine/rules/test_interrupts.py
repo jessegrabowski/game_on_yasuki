@@ -30,6 +30,7 @@ from yasuki_core.engine.rules.abilities.registry import (
 from yasuki_core.engine.rules.board.queries import attack_targets, owned_personalities
 from yasuki_core.engine.rules.effects import (
     AdjustPending,
+    AttachCard,
     Bow,
     Choose,
     Destroy,
@@ -67,6 +68,7 @@ from yasuki_core.engine.rules.vocabulary.actions import (
     ActionTiming,
     ActivateAbility,
     DeclareAttack,
+    Equip,
     Pass,
     PlayInterrupt,
     PlayStrategy,
@@ -101,6 +103,7 @@ from yasuki_core.game_pieces.prints import ActionPrint, FatePrint, HoldingPrint,
 
 from tests.yasuki_core.engine.rules.conftest import probe_ability
 from tests.yasuki_core.engine.builders import (
+    attachment,
     dealt_table,
     end_phase,
     holding,
@@ -346,6 +349,16 @@ register_interrupt(
     Interrupt(
         label="Interrupt: negate a Bow",
         answers=Bow,
+        interrupt=lambda game, source, effect: Interruption(Negated(effect)),
+    ),
+)
+
+
+register_interrupt(
+    "attach_negating_probe",
+    Interrupt(
+        label="Interrupt: negate an attach",
+        answers=AttachCard,
         interrupt=lambda game, source, effect: Interruption(Negated(effect)),
     ),
 )
@@ -991,6 +1004,45 @@ def test_an_interrupt_is_announced_under_its_own_action_and_not_the_one_it_answe
     assert answered_action(session.game).did(ActionAnnounced) == (
         ActionAnnounced(ATTACKER, "raider"),
     )
+
+
+def test_an_equip_holds_its_attach_beneath_the_interrupt_step_and_may_be_negated():
+    state = TableState.empty_two_seat()
+    put_in_play(state, personality("hero"))
+    state.zones[ZoneKey(P1, ZoneRole.HAND)].add(register(state, attachment("katana")))
+    _strategy(state, "P2-probe", "attach_negating_probe", P2)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
+    game = session.game
+
+    session.act(P1, Equip("katana"))
+    session.submit(P1, DecisionResponse(("hero",)))
+
+    assert session.legal_actions(P2) == [Pass(), PlayInterrupt("P2-probe")]
+    assert not game.table.units
+    assert game.announced_cards == {"katana"}
+
+    session.act(P2, PlayInterrupt("P2-probe"))
+
+    assert not game.table.units
+    discard = game.table.zones[ZoneKey(P1, ZoneRole.FATE_DISCARD)].cards
+    assert [card.id for card in discard] == ["katana"]
+
+
+def test_an_equip_attaches_once_the_interrupt_step_is_declined():
+    state = TableState.empty_two_seat()
+    put_in_play(state, personality("hero"))
+    state.zones[ZoneKey(P1, ZoneRole.HAND)].add(register(state, attachment("katana")))
+    _strategy(state, "P2-probe", "attach_negating_probe", P2)
+    session = EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
+    game = session.game
+    session.act(P1, Equip("katana"))
+    session.submit(P1, DecisionResponse(("hero",)))
+
+    session.act(P2, Pass())
+
+    assert game.table.units == {"katana": "hero"}
+    assert not game.announced_cards
+    assert not game.table.zones[ZoneKey(P1, ZoneRole.FATE_DISCARD)].cards
 
 
 # --- when the step does not open ---

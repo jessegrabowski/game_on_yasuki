@@ -15,7 +15,6 @@ from yasuki_core.engine.rules.rulebook.equip import (
     creation_targets,
     equips_from_discard,
     has_caster,
-    resolve_equip,
     is_spell,
     may_cast_spells,
     equip_targets,
@@ -26,7 +25,9 @@ from yasuki_core.engine.rules.rulebook.equip import (
 from yasuki_core.engine.rules.vocabulary.actions import Equip
 from yasuki_core.engine.rules.vocabulary.decisions import DecisionResponse
 from yasuki_core.engine.rules.vocabulary.game_events import EnteredPlay
-from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Modifier, Stat
+from yasuki_core.engine.rules.vocabulary.modifiers import Duration, Modifier, Negation, Stat
+from yasuki_core.engine.rules.triggers import answered_action
+from yasuki_core.engine.rules.turn.structure import END_OF_TURN
 from yasuki_core.engine.session import EngineSession
 from yasuki_core.engine.table import TableState, ZoneKey, ZoneRole
 from yasuki_core.engine.rules.vocabulary import keywords
@@ -291,13 +292,54 @@ def test_attaching_as_an_effect_costs_nothing_and_asks_nothing():
     assert [event.card_id for event in events] == [katana.id]
 
 
-def test_a_paid_equip_that_does_not_arrive_is_refused():
-    game = two_seat_game()
-    hero = put_in_play(game, personality("hero"))
-    katana = put_in_play(game, attachment("katana"))
+def _katana_in_hand() -> EngineSession:
+    state = TableState.empty_two_seat()
+    put_in_play(state, personality("hero"))
+    put_in_play(state, holding("mine", gold_production=2))
+    state.zones[ZoneKey(P1, ZoneRole.HAND)].add(register(state, attachment("katana", gold_cost=2)))
+    return EngineSession.start(state, P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
-    with pytest.raises(RuntimeError, match="did not enter play"):
-        resolve_equip(game, katana.id, hero.id)
+
+def test_an_equip_resolves_its_attach_as_the_actions_own_effect():
+    session = _katana_in_hand()
+
+    session.act(P1, Equip("katana"))
+    pay(session, P1)
+    session.submit(P1, DecisionResponse(("hero",)))
+
+    game = session.game
+    assert game.table.units == {"katana": "hero"}
+    assert not game.announced_cards
+    arrived = EnteredPlay("katana", from_hand=True, equipped=True)
+    assert answered_action(game).did(EnteredPlay) == (arrived,)
+
+
+def test_a_negated_equip_discards_the_attachment_and_keeps_the_gold():
+    session = _katana_in_hand()
+    game = session.game
+    game.ongoing.append(Negation("ring", END_OF_TURN, effect_kind=AttachCard))
+
+    session.act(P1, Equip("katana"))
+    pay(session, P1)
+    session.submit(P1, DecisionResponse(("hero",)))
+
+    discard = game.table.zones[ZoneKey(P1, ZoneRole.FATE_DISCARD)].cards
+    assert [card.id for card in discard] == ["katana"]
+    assert not game.table.units
+    assert not game.announced_cards
+    assert game.table.cards_by_id["mine"].bowed
+
+
+def test_a_negation_naming_the_attachment_as_a_source_leaves_its_equip():
+    session = _katana_in_hand()
+    game = session.game
+    game.ongoing.append(Negation("ring", END_OF_TURN, source_kind=AttachmentPrint))
+
+    session.act(P1, Equip("katana"))
+    pay(session, P1)
+    session.submit(P1, DecisionResponse(("hero",)))
+
+    assert game.table.units == {"katana": "hero"}
 
 
 def test_a_face_down_card_attached_from_out_of_play_arrives_face_up():
@@ -481,6 +523,22 @@ def test_equipping_from_the_discard_pile_pays_and_attaches_but_is_not_from_hand(
     assert attached_to(game, game.table.cards_by_id["monks"]).id == "hero"
     assert game.table.cards_by_id["mine"].bowed
     assert EnteredPlay("monks", from_hand=False, equipped=True) in game.turn_events
+
+
+@pytest.mark.usefixtures("discard_permissions")
+def test_a_negated_equip_from_the_discard_pile_leaves_the_card_in_the_pile():
+    session = _follower_in_the_discard_pile(OPEN_PROBE)
+    game = session.game
+    game.ongoing.append(Negation("ring", END_OF_TURN, effect_kind=AttachCard))
+
+    session.act(P1, Equip("monks"))
+    pay(session, P1)
+    session.submit(P1, DecisionResponse(("hero",)))
+
+    discard = game.table.zones[ZoneKey(P1, ZoneRole.FATE_DISCARD)].cards
+    assert [card.id for card in discard] == ["monks"]
+    assert not game.table.units
+    assert game.pending is None
 
 
 def test_a_discounted_equip_charges_less_and_may_join_only_the_personality_granting_it():
