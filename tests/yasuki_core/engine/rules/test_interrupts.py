@@ -1221,6 +1221,7 @@ def test_an_ability_targeting_two_cards_holds_one_targeting_naming_both_at_the_s
     request = ChooseAbilityTarget(P2, ("P1-victim", "P1-stand-in"), "P2-src")
 
     apply_ability_target(game, request, DecisionResponse(("P1-victim", "P1-stand-in")))
+    sequence.run_stack(game)
 
     assert interrupts.foreseen_now(game)[0].describe() == "P2-src targets P1-victim, P1-stand-in"
     assert interrupts.held_action_targets(game) == ("P1-victim", "P1-stand-in")

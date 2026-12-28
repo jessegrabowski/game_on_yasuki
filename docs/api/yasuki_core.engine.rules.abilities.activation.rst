@@ -9,6 +9,7 @@ yasuki_core.engine.rules.abilities.activation
 
     ApplyAbilityEffects
     ResolveAbility
+    ResolveChosenTargets
     SelectAbilityTarget
 
 .. rubric:: Functions

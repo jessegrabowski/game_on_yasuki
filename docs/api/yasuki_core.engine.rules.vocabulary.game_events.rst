@@ -41,6 +41,7 @@ yasuki_core.engine.rules.vocabulary.game_events
     Revealed
     Straightened
     StrikeDeclared
+    TargetsChosen
     TurnBoundary
 
 .. rubric:: Functions

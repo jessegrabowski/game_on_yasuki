@@ -47,7 +47,9 @@ What is on the stack, and what each continues:
   and {func}`~.resolve_invest` answers the card's entry.
 - `ResolveStrategy` and `DiscardPlayed` in `abilities/strategy.py`: a played Strategy's ability,
   then its discard. `SelectAbilityTarget` and `ApplyAbilityEffects` in `abilities/activation.py`:
-  an ability's targeting or its untargeted effects, deferred behind its cost.
+  an ability's targeting or its untargeted effects, deferred behind its cost. `ResolveChosenTargets`
+  beside them: the ability's resolution against the targets chosen, deferred behind whatever
+  answers {class}`~.TargetsChosen`.
 - `RequestPayment`, `ContinuePayment` in `gold/payment.py` and `CompleteProduction` in
   `gold/production.py`: the question a Strategy or an Equip asks for its cost once the board its
   announcement left has settled, the payment loop, and the bow that follows a producer's window.

@@ -98,6 +98,7 @@ The events a trigger can answer:
 - {class}`~yasuki_core.engine.rules.vocabulary.game_events.Invested`
 - {class}`~yasuki_core.engine.rules.vocabulary.game_events.ProducingGold`
 - {class}`~yasuki_core.engine.rules.vocabulary.game_events.ProducedGold`
+- {class}`~yasuki_core.engine.rules.vocabulary.game_events.TargetsChosen`
 - {class}`~yasuki_core.engine.rules.vocabulary.game_events.ActionResolved`
 - {class}`~yasuki_core.engine.rules.vocabulary.game_events.BattleResolved`
 - {class}`~yasuki_core.engine.rules.vocabulary.game_events.BattleEnded`
