@@ -1080,7 +1080,7 @@ def begin_action(game: GameState, action: Action, seat: PlayerId) -> ActionRecor
     return record
 
 
-def _taken_in_this_round(game: GameState) -> bool:
+def taken_in_this_round(game: GameState) -> bool:
     """Whether the action last begun was taken in the round now open. One held beneath a step is
     still resolving, and a question answered outside any action has none."""
     resolving = game.resolving
@@ -1095,7 +1095,7 @@ def end_action(game: GameState) -> None:
     """End the action taken in the round now open, where one is resolving. Its node hangs from the
     action it was taken under. Its record keeps what resolved beneath it, for as long as anything
     keeps the record."""
-    if not _taken_in_this_round(game):
+    if not taken_in_this_round(game):
         return
     ended = game.resolving.pop()
     if game.resolving:
@@ -1121,7 +1121,7 @@ def end_battle_resolution(game: GameState) -> BattleResolutionNode:
 def abandon_action(game: GameState) -> None:
     """Drop the action taken in the round now open, where one is resolving, leaving no node: an
     action backed out of was never taken."""
-    if _taken_in_this_round(game):
+    if taken_in_this_round(game):
         game.resolving.pop()
 
 

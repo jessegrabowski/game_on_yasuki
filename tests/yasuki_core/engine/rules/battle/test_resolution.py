@@ -1760,14 +1760,12 @@ def test_a_created_battle_suspends_the_action_phase_round_and_hands_it_back():
 
 
 def test_the_response_step_to_the_creating_action_opens_before_the_battle():
-    # Caravansary responds to the creating action's own Fate discard, so the window the CR puts
-    # "immediately after" the action must open before the battle the action delayed.
     state = TableState.empty_two_seat()
     province_card(state, "def-prov0", seat=PlayerId.P2, index=0)
     province_card(state, "atk-prov0", seat=PlayerId.P1, index=0)
     put_in_play(state, personality("a", owner=PlayerId.P1, force=3))
     put_in_play(state, personality("d", owner=PlayerId.P2, force=1))
-    put_in_play(state, holding("inn", printed_id="caravansary", owner=PlayerId.P1))
+    put_in_play(state, holding("answerer", printed_id="response_probe", owner=PlayerId.P1))
     probe = register(
         state,
         L5RCard.of(
@@ -1791,7 +1789,17 @@ def test_the_response_step_to_the_creating_action_opens_before_the_battle():
         hits_every_target=True,
         located_at=(CardLocation.HAND,),
     )
-    with probe_ability("probe_created_battle", ability):
+    answers_any_action = Ability(
+        timings=(ActionTiming.RESPONSE,),
+        cost=no_cost,
+        targets=itself,
+        effects=lambda game, node, source, target: [],
+        hits_every_target=True,
+    )
+    with (
+        probe_ability("probe_created_battle", ability),
+        probe_ability("response_probe", answers_any_action),
+    ):
         session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
 
         session.act(PlayerId.P1, PlayStrategy("probe"))

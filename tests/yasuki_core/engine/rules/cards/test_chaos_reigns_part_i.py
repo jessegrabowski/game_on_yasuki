@@ -150,6 +150,38 @@ def test_the_caravansary_is_offered_after_your_action_discards_a_fate_card():
     assert ActivateAbility("caravansary") in session.legal_actions(P1)
 
 
+def test_the_caravansary_is_not_offered_for_the_strategy_your_action_was_taken_from():
+    game = two_seat_game()
+    put_in_play(game, holding("caravansary", printed_id="caravansary", name="Caravansary"))
+    strategy = L5RCard.of(
+        ActionPrint,
+        id="played",
+        name="played",
+        printed_id="strategy_probe",
+        side=Side.FATE,
+        owner=P1,
+        gold_cost=0,
+    )
+    game.table.zones[ZoneKey(P1, ZoneRole.HAND)].add(register(game.table, strategy))
+    does_nothing = Ability(
+        timings=(ActionTiming.OPEN,),
+        cost=no_cost,
+        targets=itself,
+        effects=lambda game, node, source, target: [],
+        hits_every_target=True,
+        located_at=(CardLocation.HAND,),
+    )
+    with probe_ability("strategy_probe", does_nothing):
+        session = EngineSession.start(game.table, P1, ruleset=ruleset.SHATTERED_EMPIRE)
+
+        session.act(P1, PlayStrategy("played"))
+
+    assert not _step_is_open(session)
+    discard = session.game.table.zones[ZoneKey(P1, ZoneRole.FATE_DISCARD)]
+    assert [card.id for card in discard.cards] == ["played"]
+    assert session.game.table.cards_by_id["caravansary"].counters == {}
+
+
 def test_taking_the_response_banks_a_wealth_token():
     session = _caravansary_game()
     session.act(P1, ActivateAbility("probe"))

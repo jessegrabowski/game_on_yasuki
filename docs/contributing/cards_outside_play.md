@@ -32,8 +32,9 @@ there. Resolution stacks the discard before deferring the ability:
 ```
 
 The stack is last in, first out, so the discard runs *after* the ability, whether the ability hits
-every target at once or pauses to be pointed at one. A Strategy's own handler never discards the
-card.
+every target at once or pauses to be pointed at one. It then waits for the action's Response Step to
+close, so a Response is taken while the Strategy is still in its resolution area (CR, Action
+Sequence steps F and G). A Strategy's own handler never discards the card.
 
 The ability itself is ordinary apart from one field:
 

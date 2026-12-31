@@ -54,7 +54,8 @@ What is on the stack, and what each continues:
   Proclaim's gain and the refill. An Invest needs no step of its own: it raises the card's Gold Cost before the payment,
   and {func}`~.resolve_invest` answers the card's entry.
 - `ResolveStrategy` in `abilities/strategy.py` and `DiscardPlayed` in `effects.py`: a played
-  Strategy's ability, then its discard. `SelectAbilityTarget` and `ApplyAbilityEffects` in `abilities/activation.py`:
+  Strategy's ability, then its discard, which waits until the action's Response Step has closed
+  (CR, Action Sequence steps F and G). `SelectAbilityTarget` and `ApplyAbilityEffects` in `abilities/activation.py`:
   an ability's targeting or its untargeted effects, deferred behind its cost. `ResolveChosenTargets`
   beside them: the ability's resolution against the targets chosen, deferred behind whatever
   answers {class}`~.TargetsChosen`.

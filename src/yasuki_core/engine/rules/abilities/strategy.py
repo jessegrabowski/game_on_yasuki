@@ -112,7 +112,8 @@ def resolve_strategy(
     """Resolve a paid-for Strategy: its ability against its target, and then its discard.
 
     The discard is stacked *under* the ability's own work so it runs after it, whether the ability
-    hits every target at once or pauses to be pointed at one. A Terrain played during a battle is
+    hits every target at once or pauses to be pointed at one, and it waits there for the action's
+    Response Step to close (CR, Action Sequence steps F and G). A Terrain played during a battle is
     recorded as played before its ability resolves, so one whose entry is negated still counts
     (CR, Play).
     """

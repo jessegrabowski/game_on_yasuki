@@ -19,6 +19,7 @@ from yasuki_core.engine.rules.effects import (
     AdjustCounter,
     ApplyEffects,
     DiscardFromHand,
+    DiscardPlayed,
     DrawCard,
     RevealProvinces,
     Simultaneously,
@@ -33,6 +34,7 @@ from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
 from yasuki_core.engine.rules.interrupts import interrupt_actions
 from yasuki_core.engine.rules.legality import activatable, permitted_timings, playable
 from yasuki_core.engine.rules.state import GameState
+from yasuki_core.engine.rules.vocabulary.work import WorkItem
 from yasuki_core.engine.table import controller_of
 from yasuki_core.engine.rules.turn.provinces import refill_short_provinces
 from yasuki_core.engine.rules.turn.structure import (
@@ -82,14 +84,33 @@ def begin_game(game: GameState) -> None:
 def _waits_beneath_its_round(game: GameState) -> bool:
     """Whether the top of the stack is held beneath the round open over it until every seat has
     passed: an action beneath its Interrupt round, a battle's After Resolution beneath the Response
-    Step its resolution opened, or a duel's next step beneath a duel window."""
+    Step its resolution opened, a duel's next step beneath a duel window, or the discard of a
+    played card beneath its action and the Response Step that follows."""
     top = game.stack[-1]
     held = game.round.kind is RoundKind.INTERRUPT and isinstance(top, triggers.HeldAction)
     resolving = game.round.kind is RoundKind.RESPONSE and isinstance(
         top, resolution.AfterResolution | resolution.OpenCreatedAttack
     )
     dueling = game.round.kind is RoundKind.DUEL_WINDOW and isinstance(top, DuelWork)
-    return held or resolving or dueling
+    return held or resolving or dueling or _awaits_the_response_step(game, top)
+
+
+def _awaits_the_response_step(game: GameState, top: WorkItem) -> bool:
+    """Whether ``top`` discards the card an action was taken from while that action is still
+    resolving or its Response Step is open, since the card is discarded after both (CR, Action
+    Sequence steps F and G). A card that is now in play is not discarded, so it waits for nothing.
+    An action taken inside a step has no Response Step of its own, so its card is discarded as it
+    resolves."""
+    if not isinstance(top, DiscardPlayed):
+        return False
+    if game.round.kind is RoundKind.RESPONSE:
+        step_ahead = getattr(game.action_record.action, "card_id", None) == top.card_id
+    else:
+        step_ahead = game.round.kind not in STEP_ROUNDS and triggers.taken_in_this_round(game)
+    if not step_ahead:
+        return False
+    card = game.table.cards_by_id[top.card_id]
+    return not any(held is card for held in game.table.battlefield.cards)
 
 
 def run_stack(game: GameState) -> None:
@@ -449,7 +470,8 @@ def yield_after_action(game: GameState, acted_in: ActionRound) -> None:
     An action that opened a round of its own (a battle's Engage Segment, off the Attacker's choice
     of where to fight) hands on nothing. The new round names its own first actor, and yielding here
     would take the opportunity straight back off the Defender. A Response Step comes next when the
-    action left anyone something to respond with.
+    action left anyone something to respond with, and the card the action was taken from is
+    discarded once that step closes, or here when none opens (CR, Action Sequence steps F and G).
     """
     if game.awaiting_decision or game.game_over:
         return
@@ -464,6 +486,10 @@ def yield_after_action(game: GameState, acted_in: ActionRound) -> None:
     if game.round.kind not in ROUNDS_OVER_HELD_WORK:
         game.action_record.modifications.clear()
     if game.round is not acted_in:
+        # A round handed to a seat is still the one the action was taken in, so the action ends
+        # here, and the card it was taken from is discarded with no Response Step to wait for.
+        triggers.end_action(game)
+        run_stack(game)
         return
     announce_action_resolution(game)
     # A reaction to the resolution may leave work deferred, as a delayed effect an action scheduled
@@ -473,6 +499,10 @@ def yield_after_action(game: GameState, acted_in: ActionRound) -> None:
         return
     triggers.end_action(game)
     if open_response_window(game):
+        return
+    # A battle the action created opens behind the discard, and its round names its own first actor.
+    run_stack(game)
+    if game.awaiting_decision or game.game_over or game.round is not acted_in:
         return
     yield_priority(game, passed=False)
 
