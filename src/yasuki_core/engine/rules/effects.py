@@ -3339,7 +3339,8 @@ class ApplyEffects:
     effects : tuple of Effect
         The effects to resolve, in order.
     provenance : Provenance, optional
-        Where the effects came from. Default a rulebook procedure's, neither an action's own nor a
+        Where the effects came from. One that is ``paying`` pays them as a cost, as
+        :func:`~.pay_costs` does. Default a rulebook procedure's, neither an action's own nor a
         trigger's.
     """
 
