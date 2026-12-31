@@ -58,9 +58,10 @@ What is on the stack, and what each continues:
   an ability's targeting or its untargeted effects, deferred behind its cost. `ResolveChosenTargets`
   beside them: the ability's resolution against the targets chosen, deferred behind whatever
   answers {class}`~.TargetsChosen`.
-- `RequestPayment`, `ContinuePayment` in `gold/payment.py` and `CompleteProduction` in
-  `gold/production.py`: the question a Strategy or an Equip asks for its cost once the board its
-  announcement left has settled, the payment loop, and the bow that follows a producer's window.
+- `ContinuePayment` in `gold/payment.py` and `CompleteProduction` in `gold/production.py`: the
+  payment loop, and the bow that follows a producer's window. A Strategy or an Equip asks for its
+  Gold Cost as a {class}`~.PayGold` cost held in an `ApplyEffects`, so it is paid once the board
+  its announcement left has settled.
 - `FightNextBattle` in `battle/resolution.py`: the next battlefield, or the end of the Fight
   Segment.
 - `ResumeCascade` in `triggers.py`: the remainder of a walk an interrupting effect paused.
