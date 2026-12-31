@@ -4,9 +4,8 @@ from yasuki_core.engine.rules import triggers
 from yasuki_core.engine.rules.abilities.activation import defer_ability
 from yasuki_core.engine.rules.abilities.registry import ability_for
 from yasuki_core.engine.rules.battle.presence import record_terrain_played
-from yasuki_core.engine.rules.effects import ApplyEffects, DiscardPlayed, Effect
+from yasuki_core.engine.rules.effects import ApplyEffects, DiscardPlayed, Effect, PayGold
 from yasuki_core.engine.rules.gold.discounts import card_purchase, discounted_gold_cost
-from yasuki_core.engine.rules.gold.payment import RequestPayment, payment_request
 from yasuki_core.engine.rules.rulebook.discipline import under_discipline
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
@@ -57,7 +56,8 @@ def play_strategy(
     cost = strategy_cost(game, card, ability_key, disciplined=disciplined)
     game.announced_cards |= {card_id}
     game.stack.append(ResolveStrategy(card_id, ability_key, disciplined))
-    game.stack.append(RequestPayment(card.owner, cost, card.name, card_id))
+    if cost:
+        game.stack.append(ApplyEffects((_gold_cost(card, cost),), Provenance(paying=True)))
     triggers.enforce_state_based_actions(game)
 
 
@@ -99,7 +99,11 @@ def play_strategy_with(
     game.stack.append(DiscardPlayed(card.id, disciplined))
     game.stack.append(ApplyEffects(effects, provenance))
     if cost:
-        game.pending = payment_request(game, card.owner, cost, card.name, target=card)
+        triggers.pay_costs(game, [_gold_cost(card, cost)])
+
+
+def _gold_cost(card: L5RCard, amount: int) -> PayGold:
+    return PayGold(card.owner, amount, card.name, target_id=card.id)
 
 
 def resolve_strategy(

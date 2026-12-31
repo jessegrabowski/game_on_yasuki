@@ -11,14 +11,14 @@ something else.
 
 ## A Strategy acts from hand
 
-{card}`Sneak Attack` is played out of hand, resolves, and is discarded. Announcing it does two
-things and neither of them moves the card:
+{card}`Sneak Attack` is played out of hand, resolves, and is discarded. Announcing it queues its
+resolution, queues its Gold Cost ahead of that, and settles the board. None of it moves the card:
 
-```python
-game.stack.append(ResolveStrategy(card_id, ability_key))
-game.pending = payment_request(
-    game, seat, effective_gold_cost(game, card), card.name, target=card
-)
+```{literalinclude} ../../src/yasuki_core/engine/rules/abilities/strategy.py
+:start-at: game.stack.append(ResolveStrategy(card_id, ability_key, disciplined))
+:end-at: triggers.enforce_state_based_actions(game)
+:dedent: 4
+:language: python
 ```
 
 The card stays in hand until the payment is answered, so backing out of the payment leaves it

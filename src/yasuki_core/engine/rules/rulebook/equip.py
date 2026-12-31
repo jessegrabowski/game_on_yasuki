@@ -5,13 +5,19 @@ from collections.abc import Callable
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules import triggers
 from yasuki_core.engine.rules.abilities.invest import equip_invest_amount
-from yasuki_core.engine.rules.effects import AttachCard, DiscardPlayed, Invest
+from yasuki_core.engine.rules.effects import (
+    ApplyEffects,
+    AttachCard,
+    DiscardPlayed,
+    Invest,
+    PayGold,
+)
 from yasuki_core.engine.rules.units.membership import attachments_of
 from yasuki_core.engine.rules.board.queries import owned_personalities
 from yasuki_core.engine.rules.vocabulary.decisions import ChooseEquipTarget, DecisionResponse
 from yasuki_core.engine.rules.gold.cost import effective_gold_cost
 from yasuki_core.engine.rules.gold.discounts import discounted_gold, equip_purchase
-from yasuki_core.engine.rules.gold.payment import RequestPayment
+from yasuki_core.engine.rules.vocabulary.work import Provenance
 from yasuki_core.engine.rules.stats.keyword_grants import effective_keywords
 from yasuki_core.engine.registrar import HandlerRegistry
 from yasuki_core.engine.rules.state import GameState
@@ -214,9 +220,8 @@ def equip(game: GameState, card_id: str, *, invest: bool = False, discount: int 
 
     With ``invest``, the card is Invested in before its cost is asked for, so the cost is its raised
     Gold Cost (CR, Invest). Raise ``ValueError`` if ``invest`` names an Invest whose amount the
-    player chooses. Every
-    attachment printing one prints a fixed cost, so the amount is settled here rather than through a
-    decision, and a variable one would need a step this path does not have.
+    player chooses. Every attachment printing one prints a fixed cost, so the amount is settled here
+    rather than through a decision, and a variable one would need a step this path does not have.
 
     With ``discount``, the Equip is paid that much less and may join only the Personalities granting
     it (CR, Targeting Paradoxes).
@@ -228,7 +233,9 @@ def equip(game: GameState, card_id: str, *, invest: bool = False, discount: int 
         game.announced_cards |= {card_id}
     game.stack.append(SelectEquipTarget(card_id, candidates))
     price = equip_gold(game, card, invest=invest, discount=discount)
-    game.stack.append(RequestPayment(card.owner, price, card.name, card_id))
+    if price:
+        gold = PayGold(card.owner, price, card.name, target_id=card_id)
+        game.stack.append(ApplyEffects((gold,), Provenance(paying=True)))
     # Queued first, so a question a trigger asks of the Invest is answered before the cost is
     # asked for. Paying the Invest settles the board as its walk commits it.
     if invest:
