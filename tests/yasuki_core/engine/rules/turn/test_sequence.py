@@ -1,5 +1,6 @@
 import inspect
 import re
+from dataclasses import replace
 
 import pytest
 
@@ -12,6 +13,7 @@ from yasuki_core.engine.table import TableState, ZoneKey, ZoneRole, DeckKey
 from yasuki_core.game_pieces.constants import Side
 from yasuki_core.game_pieces.cards import L5RCard
 from yasuki_core.game_pieces.prints import (
+    ActionPrint,
     DynastyPrint,
     FatePrint,
     RulebookPrint,
@@ -21,6 +23,7 @@ from yasuki_core.engine.rules.vocabulary.actions import (
     ActivateAbility,
     DeclareAttack,
     Pass,
+    PlayStrategy,
 )
 from yasuki_core.engine.rules.state import GameState
 from yasuki_core.engine.rules.vocabulary.modifiers import (
@@ -59,6 +62,7 @@ from yasuki_core.engine.rules.effects import (
     Banish,
     DelayStraighten,
     DelayedEffect,
+    GrantPriority,
     Straighten,
 )
 from yasuki_core.engine.rules import legality
@@ -105,7 +109,7 @@ from tests.yasuki_core.engine.builders import (
     stronghold,
     wind,
 )
-from tests.yasuki_core.engine.rules.conftest import probe_resolver
+from tests.yasuki_core.engine.rules.conftest import probe_ability, probe_resolver
 
 
 def _game(hand: int = 0, fate_deck: int = 1) -> GameState:
@@ -702,6 +706,121 @@ def test_taking_the_only_response_closes_the_step():
     assert game.round_stack == []
     assert game.round.timings == suspended.timings
     assert game.table.cards_by_id["caravansary-P1"].counters == {"wealth": 1}
+
+
+def test_a_played_strategy_is_discarded_once_its_response_step_closes():
+    state = TableState.empty_two_seat()
+    put_in_play(state, holding("answerer", printed_id="response_probe"))
+    strategy = L5RCard.of(
+        ActionPrint,
+        id="played",
+        name="played",
+        printed_id="strategy_probe",
+        side=Side.FATE,
+        owner=PlayerId.P1,
+        gold_cost=0,
+    )
+    state.zones[ZoneKey(PlayerId.P1, ZoneRole.HAND)].add(register(state, strategy))
+    does_nothing = Ability(
+        timings=(ActionTiming.LIMITED,),
+        cost=no_cost,
+        targets=itself,
+        effects=lambda game, node, source, target: [],
+        hits_every_target=True,
+        located_at=(CardLocation.HAND,),
+    )
+    answers_any_action = replace(
+        does_nothing, timings=(ActionTiming.RESPONSE,), located_at=(CardLocation.BATTLEFIELD,)
+    )
+    with (
+        probe_ability("strategy_probe", does_nothing),
+        probe_ability("response_probe", answers_any_action),
+    ):
+        session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
+        discard = session.game.table.zones[ZoneKey(PlayerId.P1, ZoneRole.FATE_DISCARD)]
+
+        session.act(PlayerId.P1, PlayStrategy("played"))
+
+        assert session.game.round.kind is RoundKind.RESPONSE
+        assert discard.cards == []
+        assert session.game.announced_cards == {"played"}
+
+        session.act(PlayerId.P1, Pass())
+
+    assert [card.id for card in discard.cards] == ["played"]
+    assert session.game.announced_cards == frozenset()
+
+
+def test_a_strategy_played_as_a_response_is_discarded_as_it_resolves():
+    state = TableState.empty_two_seat()
+    put_in_play(state, holding("answerer", printed_id="response_probe"))
+    hand = state.zones[ZoneKey(PlayerId.P1, ZoneRole.HAND)]
+    for card_id, printed_id in (("played", "strategy_probe"), ("reply", "reply_probe")):
+        strategy = L5RCard.of(
+            ActionPrint,
+            id=card_id,
+            name=card_id,
+            printed_id=printed_id,
+            side=Side.FATE,
+            owner=PlayerId.P1,
+            gold_cost=0,
+        )
+        hand.add(register(state, strategy))
+    does_nothing = Ability(
+        timings=(ActionTiming.LIMITED,),
+        cost=no_cost,
+        targets=itself,
+        effects=lambda game, node, source, target: [],
+        hits_every_target=True,
+        located_at=(CardLocation.HAND,),
+    )
+    replies = replace(does_nothing, timings=(ActionTiming.RESPONSE,))
+    answers_any_action = replace(replies, located_at=(CardLocation.BATTLEFIELD,))
+    with (
+        probe_ability("strategy_probe", does_nothing),
+        probe_ability("reply_probe", replies),
+        probe_ability("response_probe", answers_any_action),
+    ):
+        session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
+        discard = session.game.table.zones[ZoneKey(PlayerId.P1, ZoneRole.FATE_DISCARD)]
+        session.act(PlayerId.P1, PlayStrategy("played"))
+
+        session.act(PlayerId.P1, PlayStrategy("reply"))
+
+        assert session.game.round.kind is RoundKind.RESPONSE
+        assert [card.id for card in discard.cards] == ["reply"]
+        assert session.game.announced_cards == {"played"}
+
+
+def test_a_strategy_that_hands_on_the_opportunity_to_act_is_discarded_as_its_action_ends():
+    state = TableState.empty_two_seat()
+    strategy = L5RCard.of(
+        ActionPrint,
+        id="grants",
+        name="grants",
+        printed_id="grant_probe",
+        side=Side.FATE,
+        owner=PlayerId.P1,
+        gold_cost=0,
+    )
+    state.zones[ZoneKey(PlayerId.P1, ZoneRole.HAND)].add(register(state, strategy))
+    grants_priority = Ability(
+        timings=(ActionTiming.LIMITED,),
+        cost=no_cost,
+        targets=itself,
+        effects=lambda game, node, source, target: [GrantPriority(PlayerId.P1)],
+        hits_every_target=True,
+        located_at=(CardLocation.HAND,),
+    )
+    with probe_ability("grant_probe", grants_priority):
+        session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
+
+        session.act(PlayerId.P1, PlayStrategy("grants"))
+
+    discard = session.game.table.zones[ZoneKey(PlayerId.P1, ZoneRole.FATE_DISCARD)]
+    assert [card.id for card in discard.cards] == ["grants"]
+    assert session.game.announced_cards == frozenset()
+    assert session.game.round.priority is PlayerId.P1
 
 
 def test_the_step_opens_on_the_seat_holding_the_response():

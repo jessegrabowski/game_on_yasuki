@@ -3362,10 +3362,12 @@ class ApplyEffects:
 class DiscardPlayed:
     """Discard a card that has finished resolving, unless it is now in play.
 
-    A Strategy goes to its owner's Fate discard once its ability is done (CR, Action Sequence step
-    F), so this is stacked under the ability's own work and runs after it. The exception is the
-    card that put *itself* into play (a Terrain, a Kata, an Edict), which stays where its own text
-    left it. An Equip stacks it the same way, for an attachment whose attach was negated.
+    A Strategy goes to its owner's Fate discard once its action has resolved and its Response Step
+    has closed (CR, Action Sequence steps F and G), so this is stacked under the ability's own work
+    and waits there until both are over. One played inside a step has no Response Step and is
+    discarded as it resolves. The exception is the card that put *itself* into play (a Terrain, a
+    Kata, an Edict), which stays where its own text left it. An Equip stacks it the same way, for
+    an attachment whose attach was negated.
 
     Attributes
     ----------
@@ -3386,7 +3388,7 @@ class DiscardPlayed:
 def discard_played(game: GameState, card_id: str, *, disciplined: bool = False) -> None:
     """Queue the discard of a card whose play has finished, unless it has already left the hand.
 
-    Step F discards the played card "unless it is now in play" (CR, Action Sequence). A Terrain, a
+    Step G discards the played card "unless it is now in play" (CR, Action Sequence). A Terrain, a
     Kata or an Edict reaches the board as the thing its own text does. A card that banished itself
     has left by another road, and discarding it would drag it back out of the pile it chose, so the
     test is whether it is still in hand rather than whether it reached the board.

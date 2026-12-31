@@ -60,6 +60,7 @@ yasuki_core.engine.rules.triggers
     rulebook_trigger
     shown_hidden_cards
     step_answers
+    taken_in_this_round
     taken_under_the_action
     trait_opening
     trigger_label
