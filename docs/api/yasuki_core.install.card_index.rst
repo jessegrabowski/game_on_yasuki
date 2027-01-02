@@ -17,6 +17,7 @@ yasuki_core.install.card_index
     iter_set_entries
     main
     read_index
+    retitled_ids
     untagged_title_ties
     write_index
 

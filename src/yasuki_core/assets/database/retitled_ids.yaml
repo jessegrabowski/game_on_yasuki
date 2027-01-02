@@ -1,0 +1,6 @@
+# Card ids whose printings do not all print one title, each with every title the card carries. A
+# reprint that retitles its card pins the card's id, and `pixi run card-index` refuses two titles
+# under one id unless both are listed here.
+tairao:
+- Tairao
+- Chuda Tairao

@@ -48,10 +48,12 @@ subtitle `Princess of Rokugan` is `iweko_miaka_princess_of_rokugan`.
 
 A subtitle is not part of the card's title for play (CR, Card Subtitles), and it belongs to the
 printing: a reprint may add one that the card's earlier printings lack. Such a printing pins the
-card's existing id with an explicit `id:`, so the reprint stays the same card. An explicit `id:`
-appears on 246 of 20,135 entries. Besides those pins, they are tokens, whose ids describe their
-stats, and cards sharing their extended title with another card. Each of those ends in the
-`short_id` that `set_info.yaml` gives the set that first printed it, as `aulus_goc` and
+card's existing id with an explicit `id:`, so the reprint stays the same card. A reprint that
+changes the title itself also pins the id, and `retitled_ids.yaml` lists every title that id
+carries. `pixi run card-index` refuses two titles under one id that are not listed there. An
+explicit `id:` appears on 246 of 20,135 entries. Besides those pins, they are tokens, whose ids
+describe their stats, and cards sharing their extended title with another card. Each of those
+ends in the `short_id` that `set_info.yaml` gives the set that first printed it, as `aulus_goc` and
 `aulus_cr3` do, and `pixi run card-index` refuses a shared title without them. A back face takes the
 front's id plus `__back`.
 

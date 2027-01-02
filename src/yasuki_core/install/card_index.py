@@ -1,5 +1,6 @@
 import argparse
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterator, Mapping, Sequence
+from functools import cache
 from pathlib import Path
 from typing import NamedTuple
 
@@ -14,6 +15,7 @@ DEFAULT_CARDS_PATH = DATABASE_DIR / "sets"
 LOCAL_SET_SUFFIX = ".local.yaml"
 DEFAULT_INDEX_PATH = DATABASE_DIR / "card_ids.txt"
 DEFAULT_SET_INFO_PATH = DATABASE_DIR / "set_info.yaml"
+RETITLED_IDS_PATH = DATABASE_DIR / "retitled_ids.yaml"
 TOKENS_SET = "Tokens"
 
 
@@ -26,7 +28,6 @@ class SetEntry(NamedTuple):
     creates: tuple[str, ...]
     text: str
     extended_title: str
-    pinned: bool
     publisher: str | None
     legality: tuple[str, ...]
 
@@ -68,7 +69,6 @@ def iter_set_entries(cards_dir: Path) -> Iterator[SetEntry]:
             creates = tuple(entry.get("creates") or ())
             text = entry.get("text") or ""
             extended_title = card_identity.extended_title(entry)
-            pinned = bool(entry.get("id"))
             yield SetEntry(
                 yaml_file,
                 data["set"],
@@ -78,13 +78,18 @@ def iter_set_entries(cards_dir: Path) -> Iterator[SetEntry]:
                 creates,
                 text,
                 extended_title,
-                pinned,
                 publisher=entry.get("publisher"),
                 legality=tuple(entry.get("legality") or ()),
             )
 
 
-def card_ids(cards_dir: Path) -> list[str]:
+@cache
+def retitled_ids(path: Path = RETITLED_IDS_PATH) -> dict[str, list[str]]:
+    """Each card id whose printings print more than one title, mapped to every title it carries."""
+    return read_yaml(path) or {}
+
+
+def card_ids(cards_dir: Path, retitled: Mapping[str, Sequence[str]] | None = None) -> list[str]:
     """
     Every distinct card id in the per-set YAML, sorted.
 
@@ -92,6 +97,9 @@ def card_ids(cards_dir: Path) -> list[str]:
     ----------
     cards_dir : path
         Directory of per-set YAML files.
+    retitled : mapping of str to sequence of str, optional
+        Card id to every title its printings may print. Default is the committed list,
+        :func:`retitled_ids`.
 
     Returns
     -------
@@ -103,25 +111,27 @@ def card_ids(cards_dir: Path) -> list[str]:
     ValueError
         If two different cards claim one id, or if the set files hold no cards at all.
     """
+    retitled = retitled_ids() if retitled is None else retitled
     # Reprints repeat an id legitimately; two *different* cards sharing one never do. Token ids are
     # stat-descriptive (`courtier_0_3_2`), so that is where a genuine clash is likeliest. Both this
-    # index and load_cards keep whichever came first, silently. A reprint may retitle its card, and
-    # then it pins the id its earlier printings derive, so pinned and derived titles are compared
-    # only among themselves.
-    derived: dict[str, SetEntry] = {}
-    pinned: dict[str, SetEntry] = {}
+    # index and load_cards keep whichever came first, silently. A reprint may retitle its card by
+    # pinning the id its earlier printings derive, and then ``retitled`` lists both titles.
+    claims: dict[str, SetEntry] = {}
     for entry in iter_set_entries(cards_dir):
-        claims = pinned if entry.pinned else derived
         first = claims.setdefault(entry.card_id, entry)
-        if card_identity.card_slug(first.title) != card_identity.card_slug(entry.title):
+        titles = {card_identity.card_slug(first.title), card_identity.card_slug(entry.title)}
+        if len(titles) == 1:
+            continue
+        listed = {card_identity.card_slug(title) for title in retitled.get(entry.card_id, ())}
+        if not titles <= listed:
             raise ValueError(
-                f"{entry.source}: {first.title!r} and {entry.title!r} "
-                f"both claim id {entry.card_id!r}"
+                f"{entry.source}: {first.title!r} and {entry.title!r} both claim id "
+                f"{entry.card_id!r}. List both under it in {RETITLED_IDS_PATH.name} if one card "
+                f"prints both titles."
             )
-    ids = derived.keys() | pinned.keys()
-    if not ids:
+    if not claims:
         raise ValueError(f"No card ids found in {cards_dir}")
-    return sorted(ids)
+    return sorted(claims)
 
 
 def untagged_title_ties(
