@@ -560,6 +560,12 @@ async function doImportPdf(file) {
     return;
   }
 
+  if (!result.recognized) {
+    progress.close();
+    alert('Import failed: no cards were recognized in that PDF.');
+    return;
+  }
+
   progress.disableCancel();
   progress.update(ADDING_STARTS, 'Adding cards to the deck');
   // With no card identified there is no decklist to import, and the cards the user accepts from

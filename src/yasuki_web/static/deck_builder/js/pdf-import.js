@@ -285,6 +285,12 @@ export function swapArtDigests(images, matches) {
   return artDigests;
 }
 
+// Whether an image is near a printing, whole or by its frame. A PDF with no such image is not a
+// sheet of cards, whatever shape its images have.
+function isNearACard(match) {
+  return Boolean(match) && (match.distance <= MAX_MATCH_DISTANCE || match.frame.distance <= MAX_FRAME_DISTANCE);
+}
+
 // What one image's matches say it is: `{ line, side }` for a decklist line and the deck it goes
 // in, `{ unidentified }` with the fields that report it, or `{}` for a back face. `art` is the
 // printing with the nearest art, which only an art swap has.
@@ -308,6 +314,7 @@ function readImage(match, art) {
 // answers the i-th image of `images`, and `artMatches` maps an art swap's dhash to the printing
 // with the nearest art. `name` is the deck's, `identified` counts the card copies listed, and
 // `unidentified` holds each image left out, with the printing it most likely shows as its `guess`.
+// `recognized` is whether any image is near a printing at all.
 //
 // An art swap whose art has a clear source is listed as the frame's card with an `{art: ...}`
 // suffix, which the import rebuilds as a custom print. One whose art no printing leads for is left
@@ -335,7 +342,7 @@ export function deckYamlFromMatches(name, images, matches, artMatches) {
     lines.push('', `${SECTION_LABEL[side]}:`);
     for (const [line, count] of sections[side]) lines.push(`  - ${count}x ${line}`);
   }
-  return { name, yaml: lines.join('\n') + '\n', identified, unidentified };
+  return { name, yaml: lines.join('\n') + '\n', identified, unidentified, recognized: matches.some(isNearACard) };
 }
 
 // Digests sent in one request. A sheet is matched a batch at a time so that the import can show

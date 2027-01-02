@@ -340,6 +340,16 @@ describe('deckYamlFromMatches', () => {
     assert.equal(yaml, 'name: Sheet\n\nFate:\n  - 1x Strike [Set]\n');
   });
 
+  it('recognizes a sheet when any image is near a printing, whole or by its frame', () => {
+    const far = { distance: MAX_MATCH_DISTANCE + 1, frame: { ...swapFrame, distance: MAX_FRAME_DISTANCE + 1 } };
+    const nearFrame = { ...far, frame: swapFrame };
+    const recognized = (...matches) => deckYamlFromMatches('Sheet', images(...matches.map(() => 1)), matches, noSwaps).recognized;
+
+    assert.equal(recognized(match('Far', far), undefined), false);
+    assert.equal(recognized(match('Far', far), match('Strike', { distance: MAX_MATCH_DISTANCE })), true);
+    assert.equal(recognized(match('Donor', nearFrame)), true);
+  });
+
   it('reports an image that another card is nearly as near to, unless it is a back face', () => {
     const lead = (bits) => ({ distance: 3, runner_up_distance: 3 + bits });
     const twin = match('Twin', lead(MIN_CARD_GAP - 1));
