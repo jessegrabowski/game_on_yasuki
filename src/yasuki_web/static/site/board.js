@@ -586,8 +586,9 @@ export const UNPLACED_POSITION = [-1, -1];
 // Put `delta` tokens of `counter` on a card (negative takes them off); the server floors the count at 0.
 export const adjustCounterIntent = (id, counter, delta) =>
   intentMessage({ op: 'ADJUST_COUNTER', card_id: id, name: counter, delta });
-// Adjust the acting seat's honor by a signed amount; the server clamps the bounds.
+// Adjust the acting seat's honor by a signed amount, or set it outright.
 export const honorIntent = (delta) => intentMessage({ op: 'SET_HONOR', delta });
+export const setHonorIntent = (value) => intentMessage({ op: 'SET_HONOR', value });
 // Adjust a seat's Force counter; the server floors it at zero and refuses the other seat's counter
 // while that seat keeps it closed.
 export const stepForceCounterIntent = (seat, delta) =>
@@ -2499,17 +2500,75 @@ export function initBoardInteractions(
 // clicks, a scroll or a typed number is one change on the server and one line in the log.
 export const STEP_SETTLE_MS = 400;
 
+// The most digits a typed count takes, which keeps it inside the server's integer bound.
+const TYPED_COUNT_DIGITS = 4;
+
 // Wire the local seat's honor as a stepper, bound once on the persistent `panel` container so it
 // survives the inner-DOM swap each SNAPSHOT does. Binding only the local panel is what keeps the
 // opponent's honor read-only. Steps show at once and reach the server as one change when the streak
-// settles. `send` receives a room-less client message.
+// settles. A number typed while hovering the honor sets it outright, sent when the typing settles.
+// A leading "-" makes it negative, and waits for its first digit for as long as the pointer stays
+// on the honor. `send` receives a room-less client message.
 export function initPanelHonor(panel, send) {
   const streaks = stepStreaks((_, change) => send(honorIntent(change)));
-  bindStepper(panel, '.panel-honor', (delta, honor) => streaks.step('honor', honor, delta));
-}
+  const shownHonor = () =>
+    [...panel.children]
+      .flatMap((child) => [...child.children])
+      .find((el) => el.className.includes('panel-honor'));
+  let typed = null;
+  let hovering = false;
 
-// The most digits a typed Force count takes, which keeps it inside the server's integer bound.
-const FORCE_COUNTER_DIGITS = 4;
+  const commitTyped = () => {
+    if (!typed) return;
+    clearTimeout(typed.timer);
+    const { text, from } = typed;
+    typed = null;
+    if (text !== '-') {
+      send(setHonorIntent(Number(text)));
+      return;
+    }
+    // A snapshot may have redrawn the honor while the "-" was showing, leaving none to take back.
+    const honor = shownHonor();
+    if (honor.textContent === '-') honor.textContent = from;
+  };
+
+  const setHovering = (over) => {
+    hovering = over;
+    if (!hovering && typed?.text === '-') commitTyped();
+  };
+  panel.addEventListener('pointerover', (e) => {
+    setHovering(Boolean(e.target?.closest?.('.panel-honor')));
+  });
+  panel.addEventListener('pointerleave', () => setHovering(false));
+
+  bindStepper(panel, '.panel-honor', (delta, honor) => {
+    commitTyped();
+    streaks.step('honor', honor, delta);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!hovering || e.ctrlKey || e.metaKey || e.altKey || isTypingTarget(e.target)) return;
+    const isSign = e.key === '-' && !typed;
+    if (!isSign && !/^[0-9]$/.test(e.key)) return;
+    // An observer sees the near seat's honor in this panel, read-only.
+    const honor = shownHonor();
+    if (!honor.classList.contains('is-editable')) return;
+    e.preventDefault();
+    typed ??= { text: '', from: honor.textContent, timer: null };
+    // A sign alone starts no timer: were it to lapse before its first digit, the digits would set
+    // the positive number.
+    if (isSign) {
+      typed.text = '-';
+      honor.textContent = '-';
+      return;
+    }
+    streaks.drop('honor');
+    if (typed.text.replace('-', '').length < TYPED_COUNT_DIGITS) typed.text += e.key;
+    honor.textContent = String(Number(typed.text));
+    clearTimeout(typed.timer);
+    typed.timer = setTimeout(commitTyped, STEP_SETTLE_MS);
+  });
+}
 
 // Wire the Force counter's halves as steppers like honor, bound once on the counter's persistent
 // container. Only a half marked editable steps. Steps show at once and reach the server as one
@@ -2557,7 +2616,7 @@ export function initForceCounter(container, send) {
     if (typed && typed.seat !== hoveredSeat) commitTyped();
     streaks.drop(hoveredSeat);
     typed ??= { seat: hoveredSeat, digits: '', timer: null };
-    if (typed.digits.length < FORCE_COUNTER_DIGITS) typed.digits += e.key;
+    if (typed.digits.length < TYPED_COUNT_DIGITS) typed.digits += e.key;
     halfOf(typed.seat).children[0].textContent = String(Number(typed.digits));
     clearTimeout(typed.timer);
     typed.timer = setTimeout(commitTyped, STEP_SETTLE_MS);
