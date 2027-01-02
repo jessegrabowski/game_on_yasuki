@@ -60,6 +60,16 @@ def test_lookup_tells_apart_cards_sharing_a_title_by_set(client):
     assert body["cards"]["ambush"]["card_id"] == "ambush"
 
 
+def test_lookup_prints_carry_the_layout_the_card_detail_gives_them(client):
+    looked_up = client.get("/api/cards/lookup?name=Ambush").json()["cards"]["ambush"]["prints"]
+    detail = client.get("/api/cards/ambush").json()["prints"]
+
+    def layout(prints):
+        return [(p["print_id"], p["era"], p["layout_type"], p["back_era"]) for p in prints]
+
+    assert layout(looked_up) == layout(detail)
+
+
 def test_match_images_answers_each_digest_with_a_printing_and_its_frame(client):
     digests = ["0" * 64, "f" * 64]
 
