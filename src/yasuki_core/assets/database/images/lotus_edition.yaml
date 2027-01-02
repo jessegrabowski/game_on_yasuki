@@ -1360,7 +1360,7 @@ images:
     sha256: 2f827b76e61679bcf1950ca569fc81af2f8787d4f99aef890d00a452eb950a73
     dhash: a920b3709926b992c90a8e069e268c32859a896ee2a0eb34cb54e17ce920a924
     art_dhash: d989c925b18415021c621a2318033b837d831a23b43b94389c1c5c8c49cc23d9
-- card_id: hitomi_munoto_experienced
+- card_id: hitomi_munoto
   printing_id: lotus_edition
   files:
   - role: front
