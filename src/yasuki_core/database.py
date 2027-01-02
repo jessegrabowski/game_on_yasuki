@@ -503,6 +503,67 @@ def get_cards_by_names(names: list[str], *, card_format: Format | None = None) -
             return cards
 
 
+def get_hashed_images() -> list[dict]:
+    """
+    Read every card image that carries perceptual hashes, for :mod:`yasuki_core.image_match`.
+
+    Returns
+    -------
+    images : list of dict
+        One record per front or back image, ordered by ``print_id``: ``print_id``, ``role``,
+        ``image_path``, ``card_id``, ``set_name``, the card's ``types``, and ``dhash`` and
+        ``art_dhash`` as 64 hex digits each.
+    """
+    with get_db_connection() as conn, conn.cursor() as cur:
+        cur.execute(
+            """
+            SELECT
+                pi.print_id, pi.role, pi.path AS image_path, p.card_id, s.set_name,
+                -- bit_send prefixes the bits with a 4-byte length.
+                substr(encode(bit_send(pi.dhash), 'hex'), 9) AS dhash,
+                substr(encode(bit_send(pi.art_dhash), 'hex'), 9) AS art_dhash,
+                (SELECT array_agg(type::text ORDER BY type) FROM card_card_types t
+                    WHERE t.card_id = p.card_id) AS types
+            FROM print_images pi
+            JOIN prints p ON p.print_id = pi.print_id
+            JOIN l5r_sets s ON s.set_id = p.set_id
+            WHERE pi.role IN ('front', 'back') AND pi.size = 'master'
+                AND pi.dhash IS NOT NULL AND pi.art_dhash IS NOT NULL
+            ORDER BY pi.print_id, pi.image_index
+            """
+        )
+        return cur.fetchall()
+
+
+def get_printings(print_ids: list[int]) -> dict[int, dict]:
+    """
+    Read the printings with the given ids.
+
+    Returns
+    -------
+    printings : dict
+        Maps each ``print_id`` found to its ``print_id`` and ``set_name`` and its card's
+        ``card_id``, ``name``, ``extended_title``, ``decks``, ``types`` and ``is_back``.
+    """
+    with get_db_connection() as conn, conn.cursor() as cur:
+        cur.execute(
+            """
+            SELECT
+                p.print_id, s.set_name, c.card_id, c.name, c.extended_title, c.is_back,
+                (SELECT array_agg(deck::text ORDER BY deck) FROM card_decks d
+                    WHERE d.card_id = c.card_id) AS decks,
+                (SELECT array_agg(type::text ORDER BY type) FROM card_card_types t
+                    WHERE t.card_id = c.card_id) AS types
+            FROM prints p
+            JOIN l5r_sets s ON s.set_id = p.set_id
+            JOIN cards c ON c.card_id = p.card_id
+            WHERE p.print_id = ANY(%s)
+            """,
+            (print_ids,),
+        )
+        return {row["print_id"]: row for row in cur.fetchall()}
+
+
 def back_face_ids(records: list[dict]) -> list[str]:
     """The back-face ids the double-faced cards among ``records`` link to, for
     :func:`get_back_faces`."""

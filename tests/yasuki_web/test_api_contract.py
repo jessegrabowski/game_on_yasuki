@@ -60,6 +60,53 @@ def test_lookup_tells_apart_cards_sharing_a_title_by_set(client):
     assert body["cards"]["ambush"]["card_id"] == "ambush"
 
 
+def test_match_images_answers_each_digest_with_a_printing_and_its_frame(client):
+    digests = ["0" * 64, "f" * 64]
+
+    matches = client.post("/api/cards/match-images", json={"digests": digests}).json()["matches"]
+
+    assert len(matches) == 2
+    for match in matches:
+        assert {
+            "print_id",
+            "card_id",
+            "name",
+            "extended_title",
+            "set_name",
+            "image_path",
+            "frame",
+            "decks",
+        } <= match.keys()
+        assert isinstance(match["distance"], int) and isinstance(match["is_back"], bool)
+        assert match["distance"] <= match["runner_up_distance"]
+        assert {"card_id", "distance", "art_distance"} <= match["frame"].keys()
+        assert len(match["frame"]["art_rect"]) == 4
+
+
+def test_match_art_answers_each_digest_with_a_printing_and_the_nearest_other_card(client):
+    digests = ["0" * 64, "f" * 64]
+
+    matches = client.post("/api/cards/match-art", json={"digests": digests}).json()["matches"]
+
+    assert len(matches) == 2
+    for match in matches:
+        assert {"print_id", "card_id", "name", "extended_title", "set_name"} <= match.keys()
+        assert match["distance"] <= match["runner_up_distance"]
+
+
+@pytest.mark.parametrize("endpoint", ["match-images", "match-art"])
+def test_match_endpoints_refuse_more_digests_than_the_deck_builder_sends_twice_over(
+    client, endpoint
+):
+    response = client.post(f"/api/cards/{endpoint}", json={"digests": ["0" * 64] * 21})
+
+    assert response.status_code == 422
+
+
+def test_match_images_refuses_a_digest_that_is_not_64_hex_digits(client):
+    assert client.post("/api/cards/match-images", json={"digests": ["abc"]}).status_code == 422
+
+
 def test_lookup_refuses_sets_that_do_not_line_up_with_names(client):
     assert (
         client.get("/api/cards/lookup?name=Aulus&name=Ambush&set=Gates+of+Chaos").status_code == 400

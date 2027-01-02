@@ -1,8 +1,10 @@
 from fastapi import APIRouter, HTTPException, Path, Query, Request
+from pydantic import BaseModel, Field
 from typing import Annotated
 from asyncio import to_thread
 import logging
 
+from yasuki_core.image_match import match_art_hashes, match_image_hashes
 from yasuki_core.database import (
     query_cards_page,
     query_random_cards,
@@ -194,6 +196,54 @@ async def lookup_cards_by_name(
     except Exception as e:
         logger.error(f"Error looking up cards by name: {e}")
         raise HTTPException(status_code=500, detail="Failed to look up cards")
+
+
+# The deck builder matches a sheet in batches of 10 images to show its progress (MATCH_BATCH in
+# pdf-import.js), so one import of a 100-card sheet with art swaps is up to 20 requests.
+_MATCH_RATE_LIMIT = "120/minute"
+_MAX_DIGESTS = 20
+
+
+class ImageHashes(BaseModel):
+    digests: list[Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]] = Field(max_length=_MAX_DIGESTS)
+
+
+@router.post("/cards/match-images")
+@limiter.limit(_MATCH_RATE_LIMIT)
+async def match_card_images(request: Request, hashes: ImageHashes):
+    """
+    Identify card images by perceptual hash, for importing a deck from a sheet of card images.
+
+    Each digest is a :func:`~yasuki_core.image_hash.dhash`, which the client computes from the
+    image's pixels, so no image is uploaded. The response's ``matches`` holds, per digest and in
+    order, the nearest printing and its ``distance`` in bits. The nearest printing is returned
+    however far it is, and the client decides what distance counts as the same card.
+    """
+    try:
+        return {"matches": await to_thread(match_image_hashes, hashes.digests)}
+    except Exception as e:
+        logger.error(f"Error matching card images: {e}")
+        raise HTTPException(status_code=500, detail="Failed to match card images")
+
+
+@router.post("/cards/match-art")
+@limiter.limit(_MATCH_RATE_LIMIT)
+async def match_card_art(request: Request, hashes: ImageHashes):
+    """
+    Identify the card an image's art came from, for rebuilding an art swap found in an imported
+    sheet of card images.
+
+    Each digest is the :func:`~yasuki_core.image_hash.dhash` of an image's art window, cut as
+    :func:`~yasuki_core.card_art.art_hash_box` cuts it with the ``art_rect`` that
+    ``/cards/match-images`` gave for the image's frame. The response's ``matches`` holds, per
+    digest and in order, the printing with the nearest art, its ``distance``, and the
+    ``runner_up_distance`` of the nearest other card.
+    """
+    try:
+        return {"matches": await to_thread(match_art_hashes, hashes.digests)}
+    except Exception as e:
+        logger.error(f"Error matching card art: {e}")
+        raise HTTPException(status_code=500, detail="Failed to match card art")
 
 
 def _prints_with_layout(card: dict, card_id: str) -> list[dict]:
