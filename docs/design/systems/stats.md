@@ -196,10 +196,12 @@ forgets records whose target left the table keeps it, since it has none.
 
 ## How long one lasts
 
-`Duration` has three values. `UNTIL_END_OF_TURN` is the default for an action or an ability.
+`Duration` has four values. `UNTIL_END_OF_TURN` is the default for an action or an ability.
 `WHILE_SOURCE_IN_PLAY` expires when the card the effect came from leaves the battlefield, which is
 how counters, attachments and continuous auras are held. `PERMANENT` outlives its source and still
 ends when its *target* leaves the table, because a card that leaves play ceases to exist.
+`UNTIL_ACTION_RESOLVES` lasts until the action now resolving is announced resolved, so it covers the
+entry of the cards that action brings into play. It lapses then whatever became of its source.
 
 ## Where a card plugs in
 
