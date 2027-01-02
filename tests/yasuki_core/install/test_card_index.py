@@ -8,6 +8,7 @@ from yasuki_core.install.card_index import (
     card_ids,
     iter_set_entries,
     read_index,
+    retitled_ids,
     untagged_title_ties,
     write_index,
 )
@@ -75,12 +76,24 @@ def test_a_collision_across_two_set_files_is_caught(tmp_path):
         card_ids(tmp_path)
 
 
-def test_a_reprint_may_retitle_its_card_by_pinning_the_id(tmp_path):
+TAIRAO_RETITLED = {"tairao": ["Tairao", "Chuda Tairao"]}
+
+
+def test_a_reprint_may_retitle_its_card_by_pinning_the_id_and_listing_both_titles(tmp_path):
     write_set(tmp_path, "ivory", [{"title": "Tairao"}])
     write_set(tmp_path, "shattered_empire", [{"id": "tairao", "title": "Chuda Tairao"}])
     write_set(tmp_path, "onyx", [{"title": "Faith In My Clan"}, {"title": "Faith in My Clan"}])
 
-    assert card_ids(tmp_path) == ["faith_in_my_clan", "tairao"]
+    assert card_ids(tmp_path, retitled=TAIRAO_RETITLED) == ["faith_in_my_clan", "tairao"]
+
+
+@pytest.mark.parametrize("retitled", [{}, TAIRAO_RETITLED], ids=["unlisted id", "unlisted title"])
+def test_a_pinned_id_under_a_title_it_does_not_list_is_an_error(tmp_path, retitled):
+    write_set(tmp_path, "ivory", [{"title": "Tairao"}])
+    write_set(tmp_path, "shattered_empire", [{"id": "tairao", "title": "Doji Hoturi"}])
+
+    with pytest.raises(ValueError, match="'Tairao' and 'Doji Hoturi' both claim id 'tairao'"):
+        card_ids(tmp_path, retitled=retitled)
 
 
 def test_a_file_that_is_not_a_set_names_itself_in_the_error(tmp_path):
@@ -167,6 +180,17 @@ def test_every_retired_id_is_gone_and_names_a_card_that_exists():
 
     assert committed.isdisjoint(retired)
     assert all(current_id(card_id) in committed | {None} for card_id in retired)
+
+
+def test_every_retitled_id_carries_each_title_it_lists():
+    retitled = retitled_ids()
+    printed: dict[str, set[str]] = {card_id: set() for card_id in retitled}
+    for entry in iter_set_entries(DEFAULT_CARDS_PATH):
+        if entry.card_id in retitled:
+            printed[entry.card_id].add(entry.title)
+
+    assert printed == {card_id: set(titles) for card_id, titles in retitled.items()}
+    assert all(len(titles) > 1 for titles in printed.values())
 
 
 SETS = {"Gates of Chaos": "goc", "Chaos Reigns Part III": "cr3", "Ivory Edition": "ivory"}
