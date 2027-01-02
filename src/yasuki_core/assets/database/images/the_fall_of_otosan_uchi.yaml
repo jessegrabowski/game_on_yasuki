@@ -6,927 +6,1237 @@ images:
   - role: front
     file: a_champions_strike.jpg
     sha256: 5b4beea804e46bbc997233758cddbd554b5c610f51ee88d933a1bfb2cbdf0b5d
+    dhash: 86dcc1dcb900bd10d94a88c4ad6c9456e65ea59cfce4dd2cf174e75ce0f0ba80
+    art_dhash: f598f5895d1d332c78656ca651c2d1cbd95bd575b96fad4bbc8b9f5dae928def
 - card_id: a_new_path
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: a_new_path.jpg
     sha256: e6791e78de6dc55badc7387c6c7d1c854fff83b5ceb9479369ef5f07a53b572a
+    dhash: 82bcc1b8fe00f264e2e4b60cee0cf316ca3e9fa4ececeb9ce6dce28ce8f0f4d1
+    art_dhash: ea35c273caf1c6f3c6e3eb87ce03d453dd43d307b313b319f26aa229923d3297
 - card_id: agasha_oshu
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: agasha_oshu.jpg
     sha256: 48dc72080b8fd52abfa7a7eca126458e00d7a8306f505448f484fa81b1501b8d
+    dhash: ae9eb1b08bd4a3f28566946ca338c78ca1ce958cf2a4d2bcd4acd4ace8e8e9a5
+    art_dhash: 81b880b803b18b618d6765632c73119e064ec51c858c4f854f878b4749e74383
 - card_id: agasha_yubisaki
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: agasha_yubisaki.jpg
     sha256: b82c317176966c56bc7d397ee27cd18b39378fef792a521f21a19068f42bf6fd
+    dhash: ac9ab17080d4a5e2c9eab156a4d6d22cd0729f44f6a4d334da34ca94e8b4a9b5
+    art_dhash: dcf25dd0bdd49ab4527a715b632fca69cdf1c0d7c236523762333c716139b35e
 - card_id: aid_of_the_fortunes
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: aid_of_the_fortunes.jpg
     sha256: 65bc9c6f8cd9677aa7fc8582a1a1af3bcd24e260c262bca9b81e7fa13b18d312
+    dhash: c0fce158bf049b268e8ec69cc4dcc4dc9336d314f298ed34e4dce118c6fcf6d1
+    art_dhash: 270bb7119b239e83869b8e8f8c8f84df84dec4deccdcce8cbccbb173663b261b
 - card_id: akodo_tsuri
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: akodo_tsuri.jpg
     sha256: 352a9409c3d49c19d2fced7c39fd639ea463064d7fa9ee9d0a578edbea09260c
+    dhash: ac2cb3708e04ac62c49ae218ae30b982b5f69d6cf7a8c4d4d574d364e4985655
+    art_dhash: d6b458b18cbda2ad4aadc32dc62cce2c7e3cc219da92fac2b584d8f447e965d7
 - card_id: ambush_pits
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: ambush_pits.jpg
     sha256: a664ee10f10e7edd2baf1af3c6088f9138aed96ff3e9c92a88e9ca15e040bfd7
+    dhash: ca6ce1b8bf00bdf0e9e4f8e2e88abab698beb1b4ececf9fcf2b0e63ce4e07ee1
+    art_dhash: f970f9d8fae9917191b3f8b4f26bf0a5d2865aa752b1723b749d70dd70d272ef
 - card_id: armed_and_ready
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: armed_and_ready.jpg
     sha256: 2c76e78a6da81a1b6270be92ffff1a420a773ac7b3f01087e044de2114e11e4e
+    dhash: c26ce2b8be00e794d534f662f306ea9cb824bda4ece4dbccf554e068e4e8fea0
+    art_dhash: cb5d8f53aa992b3b691aae39c435c421e241e21392cb96c7b8dff693ff2270c3
 - card_id: arrow_of_purity
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: arrow_of_purity.jpg
     sha256: 8d045d389031c2547f10b5ab9d53f68cde3a14440a747d7786c664386dcbd7e7
+    dhash: c55ce0bcfc04e606f3829ff0c792af8af1c6f3e4f298d5a4d24cea4cc4fcf4d0
+    art_dhash: de25ce03ef41e780d7c0ffc85ff83ff813c0858db68c9286cb06cf83c7c5e5e1
 - card_id: balance_in_nothingness
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: balance_in_nothingness.jpg
     sha256: 2f1e6571e3ee4dcdc16181fdd7e5555459bbf31da7bb03e645adeefdcc9688e7
+    dhash: c6ccc53cbf00fe00e980f684f502f406f006e70cececfe8cf670d354e4e074e1
+    art_dhash: ee00fc01f503d581d9895c03aa83ed87e585cd01e801e803e003f001e0116513
 - card_id: bayushi_kaukatsu_experienced
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: bayushi_kaukatsu_experienced.jpg
     sha256: 2cf608403018aa0f5605e91e291c576484e6d604939d6c568596b37d5bd6e90b
+    dhash: 88e2f130cf54ed60d974e138b138d378d934a568e4e0d1b4e17cca14f2d4a9a6
+    art_dhash: dda4b5a2b5eb71b95139d33dc334e316e336e336e33c635d631da31bb1dad276
 - card_id: bayushi_seiryo
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: bayushi_seiryo.jpg
     sha256: 00fc8a793cfbedcf1f897d611015bb1af9b73ff0f5b51c0725f54d1c9e927316
+    dhash: 8eccf170cf0cb316930aaf84b488ded0cae4ad48e5a0d2f4c874ccc4f2b0bda7
+    art_dhash: e5c96315a346a326b2823a83de8bdf86f496ecc4fcc870716ebda6dab7f2d766
 - card_id: bayushi_sharaku
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: bayushi_sharaku.jpg
     sha256: 1341ad9971a6546918938e052ea41f8957856bef5f37fcedfe2478826a0b93cf
+    dhash: 8ee6f150d714ec84d8ece16ca3acc63cccdc9d58f7a0c27cca5cd23cf4341c47
+    art_dhash: dd02b592b8e360e750f3d072cb72e3b2c4b2c69a861b0e9b151f9c5e2ceab9ec
 - card_id: beachhead
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: beachhead.jpg
     sha256: 1fee0f62f56f9ea9a4be8a7947c021c3b95ecf88a772dfbff9f372fbe70eb008
+    dhash: 865cc278ff00fe50dcd8d7accbc4c964dd2aad14ece4f168f6d4f69ce4f0bcc0
+    art_dhash: fe0cfe44ed4da9c5b8b5ba94ef9e5b0b1bc32ad382f395539963bb95bb576e33
 - card_id: blood_money
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: blood_money.jpg
     sha256: b755244ae2e9e8c22038a33f8084eb572b72372c76c9b2af421f94c557b94913
+    dhash: c5bcf1789f6e8b388d3a866a866aa99ac7368326a458c554c55ccaeca988f8e0
+    art_dhash: 337a0f9ccbbe1d3e99380d310e740e652c764456dd441bcc118b19990f984f31
 - card_id: bonds_of_fate
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: bonds_of_fate.jpg
     sha256: ebab30c7386171cde15445fcf893b8ebc87f1649e308dce793c6dbae900e5185
+    dhash: c2fce178bf00d824db84db94c984cd8aec2ab924cceceadcea48c30cf4e47aa1
+    art_dhash: ee525aa758633b871f89555973c913cb1389138393c49b8d8b8bcb1598853265
 - card_id: broken_words
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: broken_words.jpg
     sha256: 2b0c1be0079b745067a2dd2c58ffbf9be2820edfc1d12ceb66139b7d85b8049f
+    dhash: dd84e558bd06dd06dd0acf3a9a1e8b1e8f5e932eb9a0cb4cd664e194a888fac5
+    art_dhash: b1893d133f113f041d449e3b9f1c374b7a4c2a8f3b8c128e9f25175d0f2b2f17
 - card_id: carrions_breath
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: carrions_breath.jpg
     sha256: 886fd056eeb7bb40aad6a95d79d7d92e705852ce1c1c5bba43a434e99268d10e
+    dhash: da5ce158b702e4f8a43087a8a7ac883e943e9a1cd914e5dcd87cce5cc32c32e1
+    art_dhash: cc2c4cfdbabccc5d8a5d9bbd0ad40bc5a3d6ad96b915360f7ad74c55749b711d
 - card_id: chaldera
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: chaldera.jpg
     sha256: 512de8e30d37226714b3f7e37c301a8e5a2db6fb9f0a430dc2796a00f24ae66a
+    dhash: b982b0f08ca490cac6148c6c994c99cad1b29966f6a0c5bcf1b4c6a4f1b8f890
+    art_dhash: e8d520e5244d0c1b1c1a1c3739271925396f736732a3338a33cc63b03288334b
 - card_id: chtppukich
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: chtppukich.jpg
     sha256: af770b7607588f20ba8b7cf2743f6b8e32ca7e36508794810e3f046ca9e9e288
+    dhash: da58e0b8b6a6bbbae666f4e6d4cae5c2c8fa9a74d914e4dcdc5ce17ccb2cb6c1
+    art_dhash: d6dee19c126ec641c631cc71cce548e348c460c26bf24971c1648d503abc2135
 - card_id: consuming_darkness
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: consuming_darkness.jpg
     sha256: 2b7ff7a5211a7600997c47d5bf6429c18d992cceb1340fd6e5701db3de5c0079
+    dhash: c79ec15cb884b06eb62aad16fd4efd1af650ef04f298f324d29cfd14e6dcbca1
+    art_dhash: 6c73663772576e6554ad552d5d2b792b7913f916d916e91ce90cea4dec29eb1b
 - card_id: daidoji_ekiken
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: daidoji_ekiken.jpg
     sha256: 4ffd2d7232debf4c8855fa780f338dd4f49ebe9d1bb4be8d5a3e7e8496c85d8d
+    dhash: be60b1309790bd40b95085d4b3e8bb98a2b49de8f6a0d3b4c274cb6cd55cda51
+    art_dhash: ddd49962b968b3ecb9e9b9e94dea45ea45a663f6f3acb30d970dd69956ba6db4
 - card_id: dark_eyes_on_the_wall
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: dark_eyes_on_the_wall.jpg
     sha256: 8cbdb6e1c818c3d72183bdc5d97f916a8185eff569626667d5783d011c63be10
+    dhash: acc2b5708f0481229d56bc12958691d285968dccf6ccc75cc2d4e0b4e0c0fcd5
+    art_dhash: d1b081210c25b9a6e5cbdcd9ec2ebd8cb8a9cb93c64aa9ecad4c8989658b01c7
 - card_id: denkyu_no_shiryo
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: denkyu_no_shiryo.jpg
     sha256: a85cbc6fc41f642cc4e7961707d40eafa928636644c8ba67ca473b0da6a38dd3
+    dhash: bce2f3b08f849f8e9e82bfcabde6ba62bce0bd48eccccd5cc57cc5bcf0c4fac4
+    art_dhash: 6fc776c7fec31cc17e417eccff62fde3ede27991b5b07860f4e8e4e0fc60f962
 - card_id: dojo_raiden
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: dojo_raiden.jpg
     sha256: 9de8ce89f21d638c184545ed14fff06a1f4d26087bc499b6f967cadb46e49e28
+    dhash: da58e0f89722d4b8dd7cba2aad2e8886cd1eba3cd914ecdcd574e6cceb2cb4c0
+    art_dhash: ed3c4dbd2cbd3d3df97df71ff63fd4b5f537f9371992729290a34d299d0c9417
 - card_id: dotanuki
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: dotanuki.jpg
     sha256: 10a800a0c3ce09daf53f49f88de752ae0f7aa3d19be4c1193f9323e6e7a43f06
+    dhash: c91ef0f0ce04b61aae32e322a366a35ab9bcdb2ce3b0e8d4d954ca94f8f0b4d1
+    art_dhash: 6e1bc7ad4d0ece18cfb8c7b8d39079b19bf3c373d327e2ae71ce739a6bb77b97
 - card_id: earthly_yearnings
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: earthly_yearnings.jpg
     sha256: efa12299cebf5a88e2d3d52dc120c5701268963c9daf26d524b0ecd1fd49ff80
+    dhash: c1fce358bf84a7c6f590ebb4c3a2ab62d960e718fa94e4e4e4ace178e6dc70d1
+    art_dhash: 4ef14fd14b48eb18bf9e959b958a549556954bba5b39d2b9b3b5fb32b9623a71
 - card_id: eye_of_the_needle
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: eye_of_the_needle.jpg
     sha256: c55fe2a6d52974d71a4daacb9679154b807ad06641cc4004fa437b2be775d8eb
+    dhash: da5cb0989b06bc62b662b212ba0ebe3ab6369a5cd914ecd4c8bce55cc32c74e1
+    art_dhash: f864fc30dc30ce30ce60ce48f649f647f607e807fb87780efc3aea3aea9a5679
 - card_id: far_and_wide
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: far_and_wide.jpg
     sha256: a0ef793843de12fa276fbff43353cfe9c32bcad6e1daafec222c2cb51de818ff
+    dhash: 82ece238fe00fe30f26cd390ce8cf07ebb60a770ece4de54f554d68ce4e0fca1
+    art_dhash: bc3c967b227367736257715b239d7a899a639e97ce9fc027e037f663eb2344f2
 - card_id: favor_for_a_favor
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: favor_for_a_favor.jpg
     sha256: 2a66e61307ea443f05c2f7ef2144b423bde9f26c8577c6677e82d72fe1d41ef4
+    dhash: bda0c3bc9d0e9cde98ce994e9a8eb9ce986299bcb9aad2b4cdbcc53cad98d650
+    art_dhash: 3c6f78473c4370c73065794369e5332736477cc53a87738171e17061e27074e5
 - card_id: fields_of_grain
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: fields_of_grain.jpg
     sha256: 425b6c960d17020a37648f6755549811d98d42ccb381f057d1d437fdff0ead30
+    dhash: ca58f2b0bf06f218c808c8ecd8f8fd74ebe4ba54dd14ecccc96cc35cc32c74c1
+    art_dhash: cc7ce71fe20ed1a1bc2638103c0624ff60fd7d98ea9eea5b7b7b7562d7bbd2d5
 - card_id: fires_of_the_phoenix
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: fires_of_the_phoenix.jpg
     sha256: a859129eec2f21240dfd873947687c509ab916e05108d5ad3fcb1e539e1f04c3
+    dhash: 873cccb8fd04ec62ec78c75cc39ecd8eeaaceb2cd2bccb54dafcd44cc4fcf480
+    art_dhash: d83198749876dc7ede4e9e2e8f3e1b1f16c902cd0acb198b7987d35794971677
 - card_id: footmans_yari
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: footmans_yari.jpg
     sha256: ec3dbcc273eedae122b88aaee531f51c490f90dccbe62ea2f360706e440bf337
+    dhash: 81bef1b0cf84b3f8b1f0b4fef45ee41ef216d314e3b0d0e4c55cc2dcf8f0b4f1
+    art_dhash: 63f949fa61fce1f8c0f3e46f6c9fe44de84fc95fe85fd61ff20bf315621d258b
 - card_id: forgery
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: forgery.jpg
     sha256: e122eadfa937e5a0bb46f24bbe4fe4ff053a87b966536a6b666e0fd47bf6a9ae
+    dhash: 80ece0f8bf009bbcae9c9e1c9e64b6d2bd92999cfcecc6b4f6d4e69ce0f0fec0
+    art_dhash: 379e339f778f4ccd7ecfbc0abc2f3c273d232ca76e2976c97ed9efa1f5ac798d
 - card_id: forward_guard
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: forward_guard.jpg
     sha256: ea0cc0de37beb67ae37cc75b6b25614295beaf6a87d541b9d0503137247c8437
+    dhash: c0ecf0b8bf00bf90bf1ced4eb94a92c2e1eaa536f4ecfcccf514e72ce4e8fef0
+    art_dhash: b7fcf6dcbe497f1eef16cf375dc7dae59b45b317b545b6e965acc1c288d69975
 - card_id: fury_of_the_damned
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: fury_of_the_damned.jpg
     sha256: f9bb8cc8b2e811b111770c131c67fa0b04d5c9d85a6d1a1167a0bd225719b495
+    dhash: c2fcecb8bf40bf069f0ce338e96cc178d4d6a71cece4fc34f354c24ce0e07ea0
+    art_dhash: 7f43fb81ff033ba79f0f171dd335cb258b27d3279327b13fc17da6f9a8eb48eb
 - card_id: glick
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: glick.jpg
     sha256: 9c0b7303bdb907500817d3c98165460c4350673fd22908347f2c63afaad7b1ea
+    dhash: 899ef0f0cf84bfa0e6c0a6e8a7f0adb0e374e568f4a8d154dd4ce0b0f590b4f3
+    art_dhash: 5fb05da2c9c1cae5cee1cee6c2f6d1b0c6fad6da999ab3bdad59a77ba7fa8f74
 - card_id: h_tachch
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: h_tachch.jpg
     sha256: 5832712911b13d0b5a712d69e6494e00d8f6885c91ffeb81bd8d4d798b803ebb
+    dhash: ad84f170d794fe50dc60f8e0ecc4fd4cb136f548f4a0cd64e16cc4c4f9d0dac4
+    art_dhash: df74be6a3c617c717175f1d5f8d0fdc8d968e9c2d96b69677935e13cc1b3212b
 - card_id: hand_of_the_shogun
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: hand_of_the_shogun.jpg
     sha256: 727388fbcc909a2fcbeace90b124fbaf552593ac20e7e91f96c37c57752af803
+    dhash: 9d80e4b8a506e286a8c2b982b8c6aeae9936b83abda0d294dd4cd9a4a888fe44
+    art_dhash: 84410481c7c1d061d8e0e9c1d181d1e1d0d160417a465cd2ac92b59bf799710d
 - card_id: hida_ishi
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: hida_ishi.jpg
     sha256: 7a23b6a782f500024d3e4f6c6f773fd60f83def6d250d28a6f4747b46468d78e
+    dhash: 8d8cf170cf04a68a858e819c873c8f1e86f8bd48e4a0da64e46cd1ace5b8ada1
+    art_dhash: ce644ea588a7ad87a7870397439f449b473f0b078e0e930e9edede3d4cb32fd6
 - card_id: hida_yagimaki
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: hida_yagimaki.jpg
     sha256: 31e3df7179eed3876f27e5e481df2c746021c2248c7b3b12e45fa208f80e4efc
+    dhash: 8da4f2f0d404e802d0a2e416b0ead02ad01aac6cf6a0caa4daaccd2cf954b650
+    art_dhash: d051a8c5208448924290c499d8497085e045c0e5d074503c701c224ca42ec13b
 - card_id: hideo_spawn
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: hideo_spawn.jpg
     sha256: a6610fe6775c3ccd7b073e2b60f87c1b59252de14e70ee1df8557f99fdaf54af
+    dhash: acc2b1708fe09db2b942a9a2a9e299d2aa66beccefecdc54c27cd074e0e4f8f1
+    art_dhash: a9d9abc8fb30eba4ab31f3d9d1d9d1f1e9d5d0d163c9754cd560d6729a721e63
 - card_id: hiruma_tatsuzo
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: hiruma_tatsuzo.jpg
     sha256: ac14bbb8e95f5da5865227e5d5b9fd434123f4d28b3d1174cb0f558796587759
+    dhash: 8d82f170cb4499f484c6b344a7d8b678ae74ad6ce6a0f2f4d854c14ce0c8bec4
+    art_dhash: 7972506359cb9cf54d55e543f373e3228324ccaaccaddc66ce509e6a2e5b5f7b
 - card_id: hitaka
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: hitaka.jpg
     sha256: f40896646d03b2aa2324feb1b85aed709f6a82a7fb10417a828c63b42cfbf51d
+    dhash: 85bcf0f0d704e882c082a6e0a270c07ce47ce568f4a0d6fcc53ce13cf35438e5
+    art_dhash: d980b080328042884cdcccf1ccf06cb052b8d23cc17d48ad023d8a3b8a7ec97e
 - card_id: hoshi_chuichi
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: hoshi_chuichi.jpg
     sha256: 7675bdc5c82f8cf32bc0a78ecbaec5c8b9c6e66e708df531a6e0dd921a2caf45
+    dhash: a920b130b784a3c2d2b28336b306845a8be6a9ece2a0e55cdd34c13ce928e924
+    art_dhash: d3e8b3e0a2b0e2dc0658072d079b739b639b6343a6450cd6817c93f835fb73f7
 - card_id: hungry_ghost
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: hungry_ghost.jpg
     sha256: 87229da5c67105333f0361a9b2cca72ef58b14cb3f5030deb7b9e72a552caa64
+    dhash: da5ce178bf26bb229b42b782af96a982a386b33cd914e8ecc47cf2dce32cb4c1
+    art_dhash: f339f731f72937211d840f846f804789cfc99fcd97c93389d380d1a2d7a38523
 - card_id: hunting_cabin
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: hunting_cabin.jpg
     sha256: 209d205f23c3a5c2edc7afefe61ff7307e0a139b5f350fffa021785923f01d3c
+    dhash: da58c1b8b686bcc2a2ce8ea29eaabe2e9e26ba7cd914dcc4c86cf54ce32cb6c0
+    art_dhash: de6258e0e0c6d16692661e250ead3e812ab239d63e4ead4fbe1376236e9b1a29
 - card_id: hurricane_tattoo
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: hurricane_tattoo.jpg
     sha256: 82b722c5d2218463fc60042d929efc46d255487ce68d1001d2b6208393236f87
+    dhash: c27ce4d8bd00fc44f682a4cab898b8b8e9cee386ccecdd34f4dcd544e4e876a0
+    art_dhash: f860f0676d51fe40ed80faaccaa4d824599658ed31a7a2baf8def364d9c7c9c3
 - card_id: ikoma_kyuso
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: ikoma_kyuso.jpg
     sha256: 1a6447d4bcd7324c74cef91eb35119f8c9b265c6f8c1767d255a48f9e28c4b2e
+    dhash: bc24b1308234e330d4b4a1f8b0f8f0f8f8e4a548f4a0d3d4c52cd3b4e568edad
+    art_dhash: c614a71aa499449d4199c1b9c1f6c0f6407ac4d8c4cc40f7f0f1b0e3b1f3d3b4
 - card_id: imperial_messenger
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: imperial_messenger.jpg
     sha256: 17cbe161c0f08facb24d2353dd5ef3dce66e217a549e76d2aa2bfeeb6434617e
+    dhash: da5ce2d8be06e63aed0ef85aec4af256dc469a34d914fcfcd974e74cc32c34e1
+    art_dhash: 865a0656c60fd91119c510854064746c7026b425e621e629e26ba62baa09b803
 - card_id: imperial_proclamation
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: imperial_proclamation.jpg
     sha256: 10f4556e568654cc849c2e8c6c4913748a5f0a2b7654563bf91cbf6e74002f55
+    dhash: c27cca5cfe80f6d8cdd8eb0caa1898fca13c9f1cece4fd64f5acd24ce4e8bee0
+    art_dhash: ececea688b75c8db99ed5924b32e93a99e49d6956e4d334d31f7713f461f5b4f
 - card_id: inferno
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: inferno.jpg
     sha256: a3dd1a64e0ee408cae4d0dff1c2377b487ff056f6dfc89694624811802b96ec5
+    dhash: bd80c1f8bb16bc1aac5cbc6a9e02b016b9d6966cb9a2cb4cd2f4cd0ce988d4c0
+    art_dhash: 720cc927cc1ddc4f996fbc2e9c74fd38be007e207c02604ae189d04cb1ca315b
 - card_id: informant
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: informant.jpg
     sha256: c1e34688a749a442f3b05b5fbc876ccd70f4da682748e2621850ad89b70b246b
+    dhash: 865ec178ff40ce78ceb89e3abb28b8cef80eba9cececf534f554f0ece0f0b6d0
+    art_dhash: 9b348a768a7698948abe9a1c2a9e6a266a34eb8ef14e3057f0cbd90bb207f25f
 - card_id: isawa_nodotai_experienced
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: isawa_nodotai_experienced.jpg
     sha256: c1b4ed9c49e8045dd36d5cf521645900b608efcdd3a843b1736bdd3568e24af8
+    dhash: ae9eb2708ba4b0f2a33a97169334f2a8baa29cc4f6a0d534c6bcc22ce8e8aaa0
+    art_dhash: e0f8c174c33cb23aa6122e07270f261b271ba69ba6966695e315f2baf2ba78e1
 - card_id: iuchi_huasha
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: iuchi_huasha.jpg
     sha256: 0095776ba1b83376d9a8d45e50d2b96d74f13afea3fa47e3e3614e66c522967a
+    dhash: 81fcf2b0d614ede4c264e2f0b3c8f3d0c3ece550f6a8cec8c97cca6cf0605461
+    art_dhash: 993239fb68f346714675c678c2f0e278c26af3d4c38443fd62c1a2fa21f28bc4
 - card_id: jester
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: jester.jpg
     sha256: 92d7f8b0763607c4baa2bc6ffc95bf9c2f460a7928aa3975df05f8f51cf142a1
+    dhash: acc2b0f08f08ed68e8ecdeaec66ccbcced2cad44eeace8dcc73ced94e0c4fae1
+    art_dhash: d936d9379b77d8d7d2d7f287941724564e560f5757ce97ae95a6cdb6c9b399db
 - card_id: kaeru_contractor
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: kaeru_contractor.jpg
     sha256: e83f22e72967fbc43df26c7575bb3ea08e2d4151975bc6ae286ad543b47c7226
+    dhash: da5ce278b926f062e0dab096d5b687b68f869b34d914dc94c0a8e558cb2cb4c0
+    art_dhash: e061c973c2618461984ca8ccc89dc0992c996599559905990d8d9fa7b7c12f25
 - card_id: kaiu_tasuku
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: kaiu_tasuku.jpg
     sha256: 9f9356d0446485af3fc1824adc0790cd895b717701a75529c12ce6253517bd0c
+    dhash: 8da4f330d644f844d81cf074a838c82cc85ca544e7a0d0d4d47cc6dce48cb451
+    art_dhash: d026a123a02b781b782fe039e028f238c17c991c981918573257b05731abd35f
 - card_id: kakita_instructor
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: kakita_instructor.jpg
     sha256: 4540e50583f5567a837459787ea99c834f1946f5976ef64fa03130dbe4cf5394
+    dhash: bce2b2508f0496468ee68ce297b297b2d1e6adcce48ce69cc2bce19ce0ccf6e0
+    art_dhash: 6e254e61d6a4d2f1d4e0d4f19cf0a6ecacb8ad98e7b8a7dca759e2d1b5a11877
 - card_id: kakita_munemori
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: kakita_munemori.jpg
     sha256: 7f6beb8451763ba88d63f43c56871a72289c722ef9219a49fe935d6af609b91d
+    dhash: b860b2d09714b28ade6eae64ad50e91a81169964e6a0cb9ccbbcc5bccd6cc988
+    art_dhash: d5ae348eae980432f4775e76cc725c5b7948d94899489cc8123001655489651b
 - card_id: kakita_nakazo
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: kakita_nakazo.jpg
     sha256: d5ea8dfc36d55400923a46891f393a1bb4cf2297d7ecad91727e660639b4df89
+    dhash: b860b1709694b9f0994a954c9714873a865a96ecf6a0c7dccf4cc594e0b8dcb0
+    art_dhash: f4bc51fb39db3b54e346256749662b072f3b072b0f2f0ea72fa5ce2c4e2e2eab
 - card_id: kakita_yariga
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: kakita_yariga.jpg
     sha256: e1b5c2c9b0fa1e5d8f27d684e61259fb96bd3cfbfd7767d4f1aec7722af4620f
+    dhash: be60b1709394ba92d2caa056a236d23ac0f68864e7a0e598d294cea4ecd8dc51
+    art_dhash: d48830c921c364c342f5c2c7525b422b421bc21fe27d625820d600b50079007b
 - card_id: kansen_haunting
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: kansen_haunting.jpg
     sha256: 22f7a2a3c91ccd2f492aae3b1afae54e3796a66a13043656ce6fd1ec2e97b9fc
+    dhash: 9da4e1389d8e9526952ab84e8cb69daed12ca5b2a9b8c9dcca54e2b4a9d8fe55
+    art_dhash: 2311a3112d95adb4e5267422f1eb272b9db2959a19a22b82595271a6b34a6d15
 - card_id: keen_eye
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: keen_eye.jpg
     sha256: c870fa1b0f93c902dd0c1b954d11bd8aaa7ba98461b33952e05dfb25c8de724d
+    dhash: caece378bf009ff8bf1ccdb8dc58de74f874b5b4fce4ea9cf0f8e43ce0f8fca0
+    art_dhash: abfc3c7e793eec0edb4395119b1cb8eb3855f845db459c3fb87bf83bf0bb68b9
 - card_id: kirei
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: kirei.jpg
     sha256: 31e0795c86f7507cb396ed570c9bf742d235e78905f06f1ed08bc585254938bd
+    dhash: bcc0b0f08e84bd32b58eceb2915eb9ecd17ca44ceeccddd4c96ce29cf0c07ae1
+    art_dhash: f630e998d9beea56ccdb964994d8b43c252e735f65dbe95bd9f3f1aff1bb24bf
 - card_id: kiseru
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: kiseru.jpg
     sha256: caea05ea9762ca83ccd50e8cb0c9aaa6723860696209d5b85d1da4add470ed9e
+    dhash: 813cf1f0cb24fb34cb34d922b4f2a458b95cf948e330c24cc09cf0e4f8f0b4d4
+    art_dhash: f311d21b931b925b828c9a34b3b0f8b8e8fced9ce59cc4bccb4ee22f732f612f
 - card_id: kitsu_juri
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: kitsu_juri.jpg
     sha256: 926101bb6d9847c0e0993f66b163318b57374ad11053b1d1e32cb0a3d6c48005
+    dhash: bc26b1708e44bd68f928b138b118f330d6b68d4cf7a8c3acc954c39ce654b2c4
+    art_dhash: f924e932eab4f135d530e13cc53ef52ee12ce128e61876b9217968b92eb922b3
 - card_id: kjgkt
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: kjgkt.jpg
     sha256: bb91c0885f1beaef27dfa0b5c823b57b3ad5a013f1822b60ca89ba0fd8f2c8a9
+    dhash: a922b0f29a82b382a5768b6692e6accab16e996ee2a4c96ccb2ccd34eb28e924
+    art_dhash: d382cac189c98d6b87334ba513a365ab54db34d3a4b78de6ddf4c9b5e36f7367
 - card_id: kokujin_experienced_2
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: kokujin_experienced_2.jpg
     sha256: 6fe3a9690213b9414a415e1e00ff0d949a17716aa314ff78d20e064a7c5bd7e6
+    dhash: 859ef070ce04bc02bc8a9b049f04bb22b9129d44e4a8c8acc9d4c55ce418b9e3
+    art_dhash: 6cc9dc05dc14bcd2bc823b03732376036e235723d722b732fb10fb1c7b897999
 - card_id: konetsu
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: konetsu.jpg
     sha256: 04d08c0e19da2f3b16b50876bdb7f32f1c2a4f91ddf55e9bb135fce0ecba7841
+    dhash: b860b0f09504b582b49a90749664af628ce2d9e4f1a0c52cc654cf24ed4cda90
+    art_dhash: 6b8888848c9d989ae99a689b627f626b2a637e63d65389618d65d8650cd02cd9
 - card_id: kyofu_experienced
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: kyofu_experienced.jpg
     sha256: 3a2a099e29d504d911651ed7a02464e03cacfa3b807f48174d7191f811450661
+    dhash: 859cf170cf04b692ae8c9cb4b194bbd8b8d4bd68f4a8cb24e57cdd5cf35c36e3
+    art_dhash: 6d8a5cdddcf59ca29c863cad79d879d26116658ea7cef3d9f3cdf0cb79437c96
 - card_id: kyuden_doji
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: kyuden_doji.jpg
     sha256: 2e914a2e9fdc2326d2d71b69145c3118bb155de3e6820912d2886c9004bdbe83
+    dhash: c06ce1b88bd0b3c2b19aa3a8adfab6489398b6cc98ea92e4d6c4d274dd449cd0
+    art_dhash: a5e54bf4cf6d666fb36ddcd9cce6ee37e69d23b1b323b3af3afbf1b3e3337339
 - card_id: kyuden_gotei
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: kyuden_gotei.jpg
     sha256: ad41b537eb1e1ce413cb6ea1e12e04d2254a908472235d08a86c09b79c3f9e2c
+    dhash: c31ce178bf04bda4baf0ab70af62967cb2bcb9ccb91cfc74f24cda54d4d494d0
+    art_dhash: e9324bba993bdb1799d79d1f959db5b91d5b273ead6ba964b1177547e597e8d1
 - card_id: led_into_darkness
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: led_into_darkness.jpg
     sha256: 13cf1fd99a20779acf609d55b5d51cd5753162cf62524dbde94e5f00128c418b
+    dhash: c27ce1389f049aee9bae9bb6a8b2996cd86cf32cf298d3d4f0d4d6ace6fcf4e0
+    art_dhash: 3673b457b0d732a7338733b133b9f399f4d9d09dd5b6b4b635361d66bc7622b7
 - card_id: legendary_strength
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: legendary_strength.jpg
     sha256: c412dbc30a81a8d34678e970ffcea867232296c2b9f83550defcd07425863a53
+    dhash: c2bce168bf00f506e642e1d0d3b4c732ec1abc0cfce8fd54f3a0ca5ce0f0f8e0
+    art_dhash: f882cc11e9c3ce419621d141d158c2d0c2d16391953b851b8d1c9d0e75067c47
 - card_id: let_courage_guide_me
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: let_courage_guide_me.jpg
     sha256: 92bba9e8bac567b0cc380bfeec603951c19adf273dd260ce50083268b751c77a
+    dhash: c2fcc15cfe00f3f0f9f0dc38fad8daf4ea8ab754ececdb54f574c60ce0e0faa1
+    art_dhash: f7a8b3f9d369f3f9d9abf23bf8bbfc7ae27deaed765a3a63b4b9969dd2c54d6b
 - card_id: lost_ashigaru
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: lost_ashigaru.jpg
     sha256: c0409936b0d2b5be6458ef77a18ecfa5470cf8e4037ab6d3b3b49eb2c5b15ee5
+    dhash: acc2b2708924b9aaf5aaadb2a99aa4e6932eaccce6acc55cc3bce2b8f0e8fae5
+    art_dhash: f1d2f9d6edd6ed92edb29d91a599858c91d294c494cd88d98bd3a796b654219b
 - card_id: master_sculptor
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: master_sculptor.jpg
     sha256: 553dbb615e1ba0d0b7e81f0a553140c47be96d100a5d5e38166fc621b7c6cf2d
+    dhash: da58e338bf12fe88c3caf382d382c58ebd9cba78d914ecccc97cc354cb2cb4c1
+    art_dhash: fd8c7e846ae602a102e2c786e382f39062d227c107c4a3864dc21d87f18fe19e
 - card_id: matsu_masakado
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: matsu_masakado.jpg
     sha256: 727641d6f5b1ab679fb6b77e4b9ca3ece4bb314460e646d005a35fea5b5cb3cd
+    dhash: bc28b2b09704ef30d03ce4c4b964c196c446ad44f6a8c17cd074d76ce6d8f6a5
+    art_dhash: d7b0363a2a1f621d64c7d8cbe0c2e8b279927113e12bc6ca16d60944084bc843
 - card_id: matsu_reishiko
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: matsu_reishiko.jpg
     sha256: 25c3cbbdc454d88a0bd1bf9763655b3f2394f370ed15be2ccf7421742f0daf9f
+    dhash: bc24f4b08984e982e3aaa6a4a764a1a2b9bcad68f4a8e23cd1b4c564e768f6d5
+    art_dhash: d1d1b9a581a445d64c93ce9bc6238f338d73cc3acbf0c5b4d5ac51b243ae4abc
 - card_id: menhari_gata
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: menhari_gata.jpg
     sha256: 9785e7a24dd07e1ed9f53d9b68ad9ca1b70a3bc8a3008d9976966fdb74144e4b
+    dhash: c13ef1b0cf04be0ebe02dc8efc728dca8766d94ce2b8e19cd29cca8cf8f094e1
+    art_dhash: 7e0f8f077e0d9899fc01fc01bc87bccdbcb17e5833ac1dd29d658d530e717467
 - card_id: mirumoto_tachiyama
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: mirumoto_tachiyama.jpg
     sha256: 29f0ead7d272f5c581a008f21146d53d66003a8cbb18b4ac2b7d15c5e557fc4b
+    dhash: a920b120bc92b8fad2f2b096b49ca98287728946e2a0eb34c9e4c9a4e9ace964
+    art_dhash: d8eaa98e29dc42f2e0c230cb70c360d74487448fa9cd99c299c5092d467a3e29
 - card_id: mirumotos_haori
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: mirumotos_haori.jpg
     sha256: ed667254c73dc59f266cb4bf072675b5ce01eb986153a562e0fbd86064028641
+    dhash: c91ef5b0ce84fcd0f1e0ca74c65ce77ca5d49b2ce3b0cb6cd164c27cf0f094a4
+    art_dhash: fcc4f5eeede4e1e8e0f18c7b967c926e8e7e066e4b5faf5b8d678d4b45d37753
 - card_id: moneylender
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: moneylender.jpg
     sha256: 366653c86d0f7863471215a3b3967ab1a3e82682c671d464cf5e2a615416a720
+    dhash: da5ce0f8bf96f13aa362df6acb4a9b9adfe29b54d914ccdcd510f9c4cbacb4c1
+    art_dhash: e38cf118d331c7613b215d221b262e223d423a543244325cb2dcbad83bc22e71
 - card_id: monkey_magistrates
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: monkey_magistrates.jpg
     sha256: 9614108a8088d0ea410c7fe33cd76861e749c4c1fd3fd888aa0a792a09ad940b
+    dhash: bce0baf09d04b572c374e7acf3eae462c1cead4cecc4c59cc974c1ece0e476f1
+    art_dhash: e968e97cc338a339cb39ceffcd53c553e9d3e2e6e624ed30ed53a1c383c70b27
 - card_id: moshi_hinome
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: moshi_hinome.jpg
     sha256: 50a16eb0bd6c31891a15d90f1efb0b7419bb57f5b260db4476e8e4c37be80c62
+    dhash: 821eb1709794e8f0d13492d4a98ceaeea9e89c6cf3a8cb3ccaaccd5cf130b8e1
+    art_dhash: d4ec213b633be73b612ba4df224a8eeea8cf9ba399a38ce782e9a169d17a4477
 - card_id: moto_sanpao
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: moto_sanpao.jpg
     sha256: a26b53134118dc34af2c7bed124a0d8a8074b8fd940301c2f545830a67c8a399
+    dhash: 853cf2b0d694e8c0d1a0f2c4b1accc8ac6e6e96cf2a0e4dcd28cd8d4f160b455
+    art_dhash: d0c6b9e223f061b149b0c5e3e4eae5a2e3b6e1a7f8d81ca61ca7a4740cef953b
 - card_id: moto_tsusung
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: moto_tsusung.jpg
     sha256: 32be3cafa5f2926eae902f1d675889d0fa93e71b8af468f391e40951296d21bb
+    dhash: 85bcf370ce84b482a992b9f881fc836ab6b2b444e6a0c55cdb94d5b4e5cc99a8
+    art_dhash: 6d81cdc4f984d988d1a8b58939fc615c017e09de92e6a166a6665e4eca524edb
 - card_id: mystic
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: mystic.jpg
     sha256: 862444a70b4e897339ac4d4e7d9938a81d9aa51f08cbfac391042a22c198d14b
+    dhash: da5ce178af96af92ce8ece1ece6ecc1ee442ba0cd914e8e4d87ce34ccb2cb4c1
+    art_dhash: 9fca9b8a97d5bd95bc83be073f4e1c0f9c3c74639463940f8806ca46c860d901
 - card_id: now_face_me
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: now_face_me.jpg
     sha256: 9b43eb2ab272510f05fe72c6f53b70d06235ad300fef105383f65dd3a6a9dcb6
+    dhash: c07ef2d8bf80eaa8ca78c8f2cde2cd8694b6efb6ece8eed4e69cf31ce0f0bed0
+    art_dhash: d69ad6b656f6626e566c5278457958b91df1953419881d0a16e26ad177490e5b
 - card_id: ogre_hordes
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: ogre_hordes.jpg
     sha256: 394984ccb0d5adc0eb843398f28b6dde942c67e1ce675e8571128efaa38e1329
+    dhash: c23ce378bf08961cb4cce9ccf0eef3a6d596a30cecece8f8f0f4d54ce4e076a1
+    art_dhash: 979ee60deccffcefecc7e1e7f9e7d0e7d2c7c267e373eda16d996d896d8b4fa7
 - card_id: omoidasu
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: omoidasu.jpg
     sha256: 6914fea2448b7c1af51c542dec6ba71cb8545b0e6b38e296a974ff8c69172b0a
+    dhash: acc8b1708d84b4e28e468bb6c546c7c282c28dc4ee8ccabcca64e2fce0c472f1
+    art_dhash: ead8ecf09cf09d239eaf9abadb928ddac5d58145cb408cc398c094e072e102e9
 - card_id: one_will_fall
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: one_will_fall.jpg
     sha256: bf60e1c3241e0f15a0e4cdf694f1997f855b0e8950b9b9561b0accb866ce6bab
+    dhash: c0ece2b8bf00b518dab8bcb895c0fd46e06ca984dce4f54cf0f4c12ce0f07ca1
+    art_dhash: 6818e34d692966a6329c3a589ab46abd6af02f423d617565c763e237c67dd273
 - card_id: perfect_attunement
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: perfect_attunement.jpg
     sha256: 30eaac604e4eb664fbdd10dbf9e31b3a5c4a3c18c54c07eb7c137361b41e1657
+    dhash: c75ce2d8bf84eecce192c392d092d89acc0eeb1cd29ced8cc5bce4dce6dcfc81
+    art_dhash: 9f461ec700cac0d581c901480586268862d960943088708cb054b8078a231e1b
 - card_id: pile_of_stones
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: pile_of_stones.jpg
     sha256: 28d45cd0f74a3e91b0521c18c78d8398714082f46b5e9863c0f9a0b2705e1a1c
+    dhash: da5ce278bf86ee32cf72d362e676b490bb2ebb1cdb14ed5ccb78ebdccb2cb4c0
+    art_dhash: a6389e399e399d38157896b146304622c46fcc4bee72e4cdedb9f9927313b317
 - card_id: playing_with_madness
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: playing_with_madness.jpg
     sha256: 2d2004d56f08e09094b70ea7948a7dbd51812d3be6bc1899119a052e00285061
+    dhash: c37ccc9c9f049986e9e2b1a8b1e6f782d61edb0cf298f7ecca2cf294e6dcbea5
+    art_dhash: 7b87bac19bc193f189f889accbb6e8aee1f2d3d3e753cf93af97ae0fae3d35c3
 - card_id: precise_orders
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: precise_orders.jpg
     sha256: 82948bf14f3066d100c6ed701e309bcb517172ddf45fd2e4d79e5365b16fda50
+    dhash: 831ef130cf04fc12f9e2c6a2d7a29882bc129b26e330cabcc15cc0dcf8f014a1
+    art_dhash: 7e0df0c5e1acf9b09e809e138c928f91afb5a935a82530cd70cc70287c293f49
 - card_id: private_dojo
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: private_dojo.jpg
     sha256: d4a8d6f49ba019e4a453912fbee859f465bb922a2a9ad30942f427a09f41b7f0
+    dhash: da5ce130b606a332f3e2bd82edf6f688e4c2b274cd1cecdcd4fce6dcc3ac34e1
+    art_dhash: c73ec658c1bac6f2e332ebb2e918fc03981cd9e91b83d695ce894d84c9f2c9c9
 - card_id: pulse_of_the_black_river
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: pulse_of_the_black_river.jpg
     sha256: 18e418db39f5a6d8c384988d54eed267f8154647faf760e5710b2e532514ea05
+    dhash: c5bcd96cac06a462ba42bc82b8da84da86468daea1a8d0a4d1ecc8dca998d844
+    art_dhash: 9c30c230e960e644f84af890d8c298c0e8c1f2cca4cc8ca6c8d3cc758ce91e29
 - card_id: purify
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: purify.jpg
     sha256: 210a033b48ff5557feebc330855935342d8c1df4dcac87f0fd344119f79a2f5c
+    dhash: c0fce078be40e668e7f8cad8cdbcf0b8d4b0f3b0f298ff2ce88ce338e6dcfee5
+    art_dhash: 8e788e75cf76cfb0ebfeda7c9b8dace999deb91bcabb66def1d4a1bdf5b92cd9
 - card_id: recruiting_drive
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: recruiting_drive.jpg
     sha256: 3c7757dde6c3c73a4396e6fb1853a304db28228408f28afc2b59fe179e5a4a56
+    dhash: 864ec5bcff40cfd8ce68ce689eecbcecda469d44ece4de54f16cf04ce4e0f6e0
+    art_dhash: 8f2c9fcc1fe71f641e701e741cf41cfe5c676c777c77fca794e7b663b6433463
 - card_id: run_for_your_lives
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: run_for_your_lives.jpg
     sha256: 613be909fd19f52de511e0a33461c6be33fac687f313a6163f97fdb379a2cf80
+    dhash: 9d84cafcae6aa376b27aae6a92aa8a269bda9176b9bad25cc6d4c8bcad88f650
+    art_dhash: 8f79823fa339ae3dccb59e548e543eda3a9226b5963b3632be1274aa73ac2549
 - card_id: scouting_maneuvers
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: scouting_maneuvers.jpg
     sha256: 1da845b9589ff196dd929b2af230747722b1bf3bbb8d4bfe3bd3cc332597b685
+    dhash: 827ce978bf2094f897f299ce9d849b0a97668d34ece4eea4f694d654e0e0fe84
+    art_dhash: 64f62c7eccd7d749879b99d595c599c999cb3ac55bc5b723b7852a1117676e71
 - card_id: shahais_fan
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: shahais_fan.jpg
     sha256: ad655a216768a0908908f04949c773bf45fa3ce4b450f6cee84ac7f1aa63b1c2
+    dhash: 891ef1f0cf84b8aaf956c0aec2fee5fca3fc8960e3b0e29cc99cca4cf8f094a4
+    art_dhash: 74d575d5f14bd4ab98ab8ad79955956994ab82f68955c5abd2aecb5d44f972fa
 - card_id: shiba_takeishi
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: shiba_takeishi.jpg
     sha256: d9b7d804f33670d75d90e74c8d6cd5a1726d111ec9ebb79ca166b23fccf42176
+    dhash: ae9cb1508e14bb54997aab68a668d56cd51c9c46f6a4d2bcd2a4eaacea4ca9a5
+    art_dhash: f2ca127af13eab32f23d72254234d23c82386634a93d2b770a752a6f699f6b2f
 - card_id: shiba_yoma_experienced
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: shiba_yoma_experienced.jpg
     sha256: 6f28558d14c068cac3e7adb627f8e2e65417bc9fec8c13342cb0387cd816c613
+    dhash: ae9eb1308f54b860bc34b828ac48d45ad32ca324f6a0c49ccaacdaa4eaa8a8a5
+    art_dhash: 5124f022e0b9ecbd3c39d033c034b076986ecc6aca6f4c4d6c4da636a7b6d38b
 - card_id: shinjo_horsebow
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: shinjo_horsebow.jpg
     sha256: 9a572905ae89b57f914625c906037639dbdb52b083109347fbd6cc8e585dac26
+    dhash: c03ef2b0cfa4b1e4f2e0dab0fa72ea72c9ecc920e3b0d0d8d0d4ed2cf8f0b4f4
+    art_dhash: bb729d62ee72aab1aa72aab8aab9a3b0b379b678e278ab519aecbba591a539a7
 - card_id: shinjo_rao
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: shinjo_rao.jpg
     sha256: eff2a83dbc45844622bcabaaa7480b07f210c3bb42d6a5fc63941878cc630ca9
+    dhash: a17cf370d784ef80d374a074a1b4b936bd9efd48e6a8c55cc4fcca1ce46899a9
+    art_dhash: dbd6a7c32733432d4379c27dca5ac93ac2be91bba19ba3b9f29dd90d598d7ccf
 - card_id: shinjo_shono_experienced_2
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: shinjo_shono_experienced_2.jpg
     sha256: eeec8674148582647fbe7b60287368823fbce4e5562cc9b903a43c08a9185d08
+    dhash: 81bef170cb44a262a72a936c99c8929a96429e44f2a0d554d45cdd6ce16cb651
+    art_dhash: 8ee1c638c734eb15c716459735262b76714645c4a6ccb61eb39bd66166b224d3
 - card_id: shiro_tamori
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: shiro_tamori.jpg
     sha256: 32760362fb1a4c08952dc12ce6058d98baf9f3d054c629c37f4535b48e1c628f
+    dhash: 892ce338af12ed1aea3ae068b0aaa24a825c956c8c988dbc9d54cecce9c8a925
+    art_dhash: 990f939df41be819f068e049c025c055c011cb13cd13c933953386a328a324b9
 - card_id: shosuro_miyo
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: shosuro_miyo.jpg
     sha256: 41c81625ffd81df63b0d1f5d328a5c1ef8659e5a522b80a9c3afcb0a6fa9a315
+    dhash: 8ae4f2b0cb84bb14dcd4ac94a998cdb298b2ad4cf5a0c974c97ccb4ce860baa7
+    art_dhash: f716764b28cb286928c9b8cdd9cad99ad58ed58c559859981998319871b23475
 - card_id: show_of_good_faith
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: show_of_good_faith.jpg
     sha256: 52a8b361d51b7690e251495d22b9417a1b975712e3d0b0a419907e12b1be2359
+    dhash: c2f4e4dcbd80db84da929f0eb31699c69bca9b16dce4f5b4f170e65ce4f8bac1
+    art_dhash: b38297813799b699b6c9b34f3f077b0d630a664b71e379e379e2bbb6b3c533e9
 - card_id: shrine_of_the_moon
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: shrine_of_the_moon.jpg
     sha256: 5fb6e87663004ba129519c5c6d114f5c352584f2a7c0a1365dda3871b347e8cd
+    dhash: da58c258bea2e8f0c0fcd1f4a2f686ce9ec69a64d914ccdccd34f16ccb2cb4c0
+    art_dhash: 82e412ec30ee20fe00ff48ffa9f3c7fb40fba6d996b98ae34ac7fcc39ce33e63
 - card_id: shrine_of_the_sun
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: shrine_of_the_sun.jpg
     sha256: 3b7a507f6f4d4f1bcdc845fbb1e961eceb2eb8bef784152d3cef13048e7c9f60
+    dhash: da5ce258be02fcc0c8f4e0fcc2bcc0b6e4d6bb1cd914ed4cdcb0d45ccb2cb4c0
+    art_dhash: fba07b0030e730ff10f2e079213f832f82a714df885f989d4ae91bca684a89a5
 - card_id: snake_tattoo
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: snake_tattoo.jpg
     sha256: ee94862921c56d005bbb13b24d22c56ba4991cfca65da84e3235cff47f72e7c1
+    dhash: c27ce178bd90ed20ec14ecccec2ae62ef306a384ececfc64f550d314e0f0fee1
+    art_dhash: db84deb0dc78dc7ad99ad8c2d8c6d8a6dc27d4455415c6178e33a632f78fd721
 - card_id: song_of_corruption
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: song_of_corruption.jpg
     sha256: d241dd7bdee10b4bd8bc751b12468b7e70575b3bb96a3a20c5f0e479afa6bdef
+    dhash: dc84e1189f96bef2ae62bce68486aa368cfe8ba6b9e0e96ccaacc3d4adc8fe45
+    art_dhash: 7efc5efc577957795e71dcf1fae1c8e3ace1a59184d1a51bd95b9d5dd9ed3cc5
 - card_id: soshi_kiyo_experienced
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: soshi_kiyo_experienced.jpg
     sha256: fb59a2658086ff729d47b22567997fe80839bb114d299d99c093aea629c936fb
+    dhash: 8ec4f370cf14e738c5f4e4f0aec0c2b4e6aca548e7a8c1a4ccb4d92ce5589453
+    art_dhash: c734aeba2aba2b6d5df5d0fcd4fcdce4dee0d6f4d7d55699969d9cbb0da3cd66
 - card_id: storm_legion
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: storm_legion.jpg
     sha256: 78d514a57c5d56d6f4208825d784dd820064c5e37027baee911cc6a3b59af7b9
+    dhash: acc2b1b08f049e02c51abe52caf6c97ef432ad48ecccd554c9ecc254e0cc54d1
+    art_dhash: a6025859a55a8d4a856c9b2de628c24fa25990dd99f291dab17be8505d1a7815
 - card_id: strike_at_the_soul
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: strike_at_the_soul.jpg
     sha256: 55ed022ae9df4d919af7c62b9d9a0b05da07ad167516c4b81506613aafcef06c
+    dhash: 860cc55cff00e6d0c7c2da4ccb4cca4cd0d8ee78ece4da7cd6b0d658c0e4f4a0
+    art_dhash: 661ec463c8f18bf18ec3205d146617661787b725b66902e7baaf344c64cc40e6
 - card_id: summon_the_dead
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: summon_the_dead.jpg
     sha256: 8dddbc77491fec2e2393485cfe7568e23e33b1eeecfce609037cabec32194411
+    dhash: c27ce158bf00e024fe36e146ed76d126f86ed53ce298e3a4dcb4da74c4fcf4a1
+    art_dhash: 811100118031784bbcdbc143816241f348f3533b5f3b4b3bb327f927f0667077
 - card_id: superior_swordplay
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: superior_swordplay.jpg
     sha256: 70da9e3c58d9ee4b33341a363a5a3a6105e86d902d49ee88492d2568d27f2e74
+    dhash: 8cfcc6d8fd88e0ecc1a4d1d4b132b03eb0feb12cfcecf674f6a4e558e0f0faa1
+    art_dhash: c0c6c1c681d2819204e221cb01c96159497143186316e11679de787978cb41d7
 - card_id: tempting_kansen
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: tempting_kansen.jpg
     sha256: 3ef7c3a6b548a07330f7f4b6064cd9411bc8853afd33fa0aff50c085b6d6ae73
+    dhash: c0ece178ff00f970f1d8e4f0e758f1569d36bb3cf4e4f554f374f13ce0e876d1
+    art_dhash: fd30f938f1def1dac5f4d15aceb4ceb0cb24c32cc349e1dbf19be9abf1bb7b3f
 - card_id: terror
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: terror.jpg
     sha256: 4bb72d25d16deb4c0387f6f6a7241ec3594ebb02a5588fe85d1daf8ad66fcddc
+    dhash: c2ece178fd80e3e0c6ecbe669790c9a6c42eb58cececd4b4f574d154e0e0fea1
+    art_dhash: d3f0877157f10c752ce7e711ea316b606fcc2f883390928b88938c93441328af
 - card_id: the_anvils_blessing
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: the_anvils_blessing.jpg
     sha256: fb0dc8b3a30bd7ac2245f143b4efc3ec28c83c9baccaa9674cb4f2171e0555f5
+    dhash: 86cec8acff00f818b228a63ca732bd0a9e069714ece4fb54f554d624e4f8bcd0
+    art_dhash: f058b80ed12df5af66264695c612d612d5b8d599dd097d293c233e173e037e0a
 - card_id: the_deathless
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: the_deathless.jpg
     sha256: b90f25ad2f18b61f936ad9dfb22f6eb497d3bd7a39165e86210bcb015d393189
+    dhash: 811ef270cf84f570f580ed8ccdd8cfcac75ce924e320c18cc17cc61cf8f09494
+    art_dhash: e4e8e536e5a9f580f587ddc7ed8badebbd6e8d6a9f4a8ee483e69bed1459483f
 - card_id: the_seppun_temples
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: the_seppun_temples.jpg
     sha256: 8b9e53d45025728ee94d1be3d8f31bc9b3043afc60f594698f7cf1323a61194e
+    dhash: 9c84e99c9d06a006bcc6b34eb1629ef69b86a1aef4d8e0accad4f1bce698f0c1
+    art_dhash: 8205c121c815e844f451e7c1e7a68323d971e160e1f8fcf17e5af3cc7ba53393
 - card_id: the_shadows_claw
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: the_shadows_claw.jpg
     sha256: d3bd460bd014b577418ff68606a65555d9374470e21cc5fd8b096b58d418a5ad
+    dhash: c6fce8e8ff40ebc4e922e96ae87498f6cdfe8facececeb14e65ce64ce0f8f6e1
+    art_dhash: b5cc95ebb3b384d59929d165b36dd161c3699c35b816b06ab9fa99f79bcd9955
 - card_id: the_time_is_not_right
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: the_time_is_not_right.jpg
     sha256: 4d84c5aaa376f327e5af082fc87885c6a3a27de759d1d84eae88710851abc9c7
+    dhash: 869cca5cbf40e564e464c4e2ccf0d0f0f5f2e354dce4cf5ce654f294e0e0fea0
+    art_dhash: c7748d95ccb5ce758c75cca38cf18cf91cf108b9309933bf64b164f4c5bddfe9
 - card_id: third_whisker_warren
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: third_whisker_warren.jpg
     sha256: 9f30df6620fcdc5c06c59f7c4bac51e31711dcee84c10ab7080184a4607142fe
+    dhash: da58c0d8be96d790c962f266e4cacececb8eba1cd914dec4d47cf0dccb2cb4c0
+    art_dhash: 25ce4ddb6b595b32753ce4b9d463c463d66796c51ac51e831c6315c7b3c156d3
 - card_id: togashi_kansuke
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: togashi_kansuke.jpg
     sha256: 211d16e975f1284c9b59e10a93c1adf633bed69a14287bacb970134f76a33456
+    dhash: ad20b1328b26b692acda918eb89eaf22a9e2ad66e2a4e948c85ce93ce920e925
+    art_dhash: e7695e85de569e4658ee0187118371837987f08fbe2a9f08ae90c1b0d398d7d5
 - card_id: togashis_shrine
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: togashis_shrine.jpg
     sha256: b560e5935d9d5ed4f97c8bfa443997a6fb592a5cf45fc878e21bbec07404fc67
+    dhash: 9c04e13c9b009ee08ee4a7b4b3908be88d3c899cf8d8e07cd9bce96cead0f2c0
+    art_dhash: 7e545c601c619f9c9e61de73cf596799678d778d2bafbbf59ab7953c2ade1b3f
 - card_id: traveling_ronin
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: traveling_ronin.jpg
     sha256: 4cecf8200de9b17d50b6b1c856aaddf8b39750fcde19fb035d9ffeaa5fe8a6cb
+    dhash: acc2b1b09e84f7c0e49cf6dcb8b698ceba268d14edcccbd4c7ccebc4e0c4f2e0
+    art_dhash: eda0c5a3c5c7c707accacccf644fa48ceabad1d19199a9af7267fa31d6920b99
 - card_id: trickster_spirits
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: trickster_spirits.jpg
     sha256: cf87fbb7419dadd257b93e6ef4cad918535450c02fe6bc7618aade4efa618c18
+    dhash: 8294e378ff00fee8f8f0d968f170f4b4d84ea52cece4de54f33ce1fce4e07ef1
+    art_dhash: f6ecfad6f8b9f8f8f1d4f2f4b134b17ca339e5f3c4b3d5bbf1a97031306f70c7
 - card_id: tsuno_blade
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: tsuno_blade.jpg
     sha256: d27cf8e5635834b421b90290d81942d3df4ca4dbf5c705b947731efb466bf8fc
+    dhash: 891cf170cf04fcc0ee0cdd0af32ab8429f06b960e330c2bcdab4c69cf8e0b4a4
+    art_dhash: e9c09eeca2edce2b9c06bf16b52bb6cbe196a735d661f46172331ba33a657d2b
 - card_id: tsuno_house_guard
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: tsuno_house_guard.jpg
     sha256: efe14f3f8241fc2f42987b7ae2a9cb30bf559451723b038c530981240d2c5a7a
+    dhash: ec42b0d08f80b0d2c54ec72ea4ee92de92d69484eccccb5cd35cf13cf0ccfef0
+    art_dhash: c2dad8cbd17bcd6b99cf879f84b7886648f2ddb94ecf26cbb26fa66fa64b26d9
 - card_id: tsuno_sochi
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: tsuno_sochi.jpg
     sha256: 24ef309f42ef227d0648ffc74fa6fea90fbd8e1c544aaeef0c0506d7ad177002
+    dhash: 8c9ef170d714ed80f594a7a8b1f0c5b8c1c4ed48e4a8cc8cd174c6b4e558b062
+    art_dhash: d814b903a9a9e38b4d8bedd7cdd256e472d8cb78c17c159d058cab8593439b21
 - card_id: tsuruchi_hunters
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: tsuruchi_hunters.jpg
     sha256: 2d95649842d5858e361880211d9e5dd8ae2f06e75d3c9c5326ee5b3e84b91863
+    dhash: bce0b1708d149d36963496f6bed6b736d62aad44ec8ce4d8cb6ce178e0c0faf1
+    art_dhash: ab383e7d2e3d8a39aa3bb2baae498ee5eaabeacbddd9d67d6532a6b6ecae4f3b
 - card_id: tsuruchi_technique
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: tsuruchi_technique.jpg
     sha256: 8d424986c8f22d4eae772e350abba5855e7c42b96578240e43bbec29319ce4f4
+    dhash: c27ce138fe80e120f23cce38ce38ec3c8e5cba1cece4f2b4ea58d714e4e85ea1
+    art_dhash: d190e530a139a43ba42f942e943e363d0e3c163ddc3edc1bfc3b9e3e1e4b724f
 - card_id: tsuruchi_terao
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: tsuruchi_terao.jpg
     sha256: 8677e515e4c880737db96bac2bf7a6ff71a809b9dcc886b784b7397725a1702c
+    dhash: a318b2d08f04ba12d22ab264b058cc5ad926ad64f4a0cb6cdf5ce59ce5bcf4d0
+    art_dhash: d249a62ca414647274f2f277e62ee226e23cc43cccac097a591991157111d313
 - card_id: tsutomu_no_shiryo
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: tsutomu_no_shiryo.jpg
     sha256: 9803a3f9eb83ebf8e45a2d6efddc6312927f9445d5b9396f7632ff9d0120018b
+    dhash: bce2b1b08e048e0e9f429f8cbf10fac2f326a44cecccccdcd2b4c12cf0c4fac0
+    art_dhash: 5c26dc33dd145f19bd633ee7bbc4bf18ef14fd2cf2e0ece1f0c1e391d3118613
 - card_id: unicorn_striders
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: unicorn_striders.jpg
     sha256: 38e467a87384abf5a2b70af1c524a5aa3bc88506141929b66572512b6d66aec4
+    dhash: bce2b1708704f132d1acb13ea7baa6e89b1e9d4cecccc73cc29ccedce0ccfae0
+    art_dhash: e328c194c19c82b6a1abad1de33fe38fd788eeb4cee6c6628fab3683734b310b
 - card_id: unquiet_spirits
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: unquiet_spirits.jpg
     sha256: c95e3487f055ec80a1631f9ff43c17b5c6efb6512232010f1e505b29a6a6df6b
+    dhash: ac88b1708f049e0aba9abc92b462b84298c69dcceeccea74da5cc4acf0c0fae1
+    art_dhash: bd02bb42da46da4cfa4cb8ccf8b8e878e470ed70e961f861f460f26179613961
 - card_id: unraveling
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: unraveling.jpg
     sha256: e6a184037207d29495a734108be1cdf2db5d1b3fd09c207f2d30e9652d665401
+    dhash: c1fce378bca0bde0fbf4fb70fbf0cd50cd28e738f298e56cd6dce65ce6dcfcf1
+    art_dhash: f9b2eb71d3bbf3d3f669f739f778f7b8b7b8b7a9b7e9b32dbb4cb95c9db41c34
 - card_id: using_the_wish
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: using_the_wish.jpg
     sha256: d1f90c138e26823d5a46c13624ada60a04bd094d5989fde135e347015ddb50d6
+    dhash: dd84e2b89d46922e89a2c862b266b8669c468ae6b560db5cf654e4aca898f8c5
+    art_dhash: 7647662b2a72133218f110f10c709a50c274e362f2aaf83368c26d223d2034a3
 - card_id: vengeful_dead
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: vengeful_dead.jpg
     sha256: 454575441c46c458a9f5637dc5d154506833c2d37b9ad2f1b5f07e7eb3f8ce16
+    dhash: 9d84e0b8a2a6a982a1a2aa6aae62a6468e769136b978cb74d254c1dca988fa81
+    art_dhash: 95c071a47a10c3988490a4a0926494269c7a9c70ce72ca43fa617a789e320f19
 - card_id: watanabe_builders
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: watanabe_builders.jpg
     sha256: 290d484b7c20db8da2f5b32e54b1f47a8a562cbfa395e237db81dfad93e8ca98
+    dhash: da58e178be26b612b002a6a2cacecc4ecece9a1cd914dcd4cd7ce54ccb2cb6e1
+    art_dhash: ae3ade2bdd41e1c1dc319eb09ab02636529734d52d59d932084734d738451643
 - card_id: wazinu_no_yokai
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: wazinu_no_yokai.jpg
     sha256: 85e7ff8ac345be8b21016234065ee90b0ecd3f8132d72b26fd14fa85bbc09ae3
+    dhash: bce2b1b08d44b19287488ec0ba7493cc997cbd48eeccc75ce15ccaecf0c45ac1
+    art_dhash: c1a0c1abe3a126068e650ac11f817623faa3fa3fb3bf23832667797f6177017a
 - card_id: wear_him_down
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: wear_him_down.jpg
     sha256: 74a48cd6b0b4caece63d519e1379c2018f1dbabdde76ad8f016b328560152198
+    dhash: c0cee2b8ff00e8d8e264e4b4a450ace29c2e9d1eececd734f2bcd334e4f876c1
+    art_dhash: d8cad168d172d272ca72c8b9c899c99bc8fac876cd70c8b05ce159673e473c47
 - card_id: whispers
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: whispers.jpg
     sha256: c002adbece8820e988be371db2d1172dc3fc7b04d308914a1747e3cf38e1f959
+    dhash: c0ece1f8bf408df0b3f0bbda89b08db8914abd4cece4f5b4f684d624e0e076d1
+    art_dhash: 39fa19fd7b794bfc557077ecf6e81af432bc113cd9be59a655ae75e575353765
 - card_id: words_cut_like_steel
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: words_cut_like_steel.jpg
     sha256: b12662c68cf5eb9cb8812839d61c5e576d81f0ba63cfb06298ac2619a3280167
+    dhash: c25ec56cef50de58bc3cb4f4b2e0bd56b59ead8cece4f6e4fcc4d68ce4ecbec0
+    art_dhash: be4c3ca6741ffcbfddbee9b1e85bfcf3cdb472b3ebf3eb69cbcbdd43e58fad8b
 - card_id: yasuki_yukinaga
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: yasuki_yukinaga.jpg
     sha256: 1f52f7e7ab60050ded54bc6865f6df2ddc1a285c518b09a68f9c3ae5e43c46c8
+    dhash: 8f8cf170ce44c4d2c4d2b754af58a6e4876cad48e7a0f064da6cd5ace358bcc1
+    art_dhash: 8c3d8ccd88cc09ca4e4ce62b966989488f6c8da48d318ef38ef38ef38f378f3e
 - card_id: yokutsu_no_shiryo
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: yokutsu_no_shiryo.jpg
     sha256: 95f3923da737bf33b09f8b731b06c3ace1286a9b894a5b22bea97058bce9b637
+    dhash: bce2f3b08d44bf609dfcb9f8adf8b2f892ec9d48eec8c5dcd5acc1ece0c4fac0
+    art_dhash: bf302ff46ffcbcf8fdeefde8faccf17cdafecdd8e5f4f5f6e6fc72f76ab73ae6
 - card_id: yoritomo_kalilea
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: yoritomo_kalilea.jpg
     sha256: add1a62610192f37b808490141383806dd5d7f5b49a30a4e28c9911a18bc92cc
+    dhash: a29ab1309714fdc0d5b4f0d0b0d0e3b0c4e48c48e2a8c6dcd9accb2ce928c9a0
+    art_dhash: dbb433e233936bf16cd9e0e9b4e874ece4e0d2ccc32c4399c3e582fb84e22cb6
 - card_id: yoritomo_komori_experienced
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: yoritomo_komori_experienced.jpg
     sha256: 6a7f3b81d47d658fdb5d82deca1875ae2d09b9f0fbb5e2f796b8edca33e89821
+    dhash: b31cb1708b24b652be2a9e0c8c56b58ab3869d68f6a8d694d1b4d6dcf54cf4e0
+    art_dhash: 6e694e24be3cba16ba721a4f5a2b58274c2b4c2b8cceacc4b5c457c467c363d3
 - card_id: yoritomo_yoyonagi
   printing_id: the_fall_of_otosan_uchi
   files:
   - role: front
     file: yoritomo_yoyonagi.jpg
     sha256: ef525decfbfe069b08fd2f95b14be041fd3bb3e90fe7c37f57dc0e19c7ec7005
+    dhash: 821ab1509f04ef18d05cb668b4ccdc9ccc94acc4f6a0d754dd74d25ce138f8a1
+    art_dhash: df0eb70ea04d606d706de07ce466e4e6fcd6c0d2e0a7682b78cb98db98cbcccb

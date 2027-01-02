@@ -6,3009 +6,4013 @@ images:
   - role: front
     file: 1_000_cuts_technique.jpg
     sha256: 49d6c2ff1866365d7d364d4cb9d10ec009a218b12a1f0133a5fee03c17c57eef
+    dhash: fb5ce58cc7beb1aaa88892b2b3f2e3b2cfa2f700ca4cdd44e618f920fe80ef0e
+    art_dhash: 4c948a9dc2173597352554ae2a8c2c99369b97bbc2d933712379c3f18ad988a9
 - card_id: a_game_of_dice
   printing_id: three_dynasties
   files:
   - role: front
     file: a_game_of_dice.jpg
     sha256: 6b405054bf687b7d4ef8abbdb18c8e38d1bb9f5308adf1765bd006e2570231f2
+    dhash: fa34e55ce0bef0feb07e83468dce87d69f86f4c0e558d2b0e690e138faa0cf0e
+    art_dhash: 80dfc1dbe09fe0bff0dff0df70db333b026b87678f6719ef11fb07fb0fcb1bcf
 - card_id: abandoning_the_fortunes
   printing_id: three_dynasties
   files:
   - role: front
     file: abandoning_the_fortunes.jpg
     sha256: 3b19a45e73dd015601e3c6f999ed8812386d337d1c2878fe5452cad46ee0365d
+    dhash: bb54a4a2cd48c850b258a244f2a48348c718c7bac5beada6c9b6cdb6c6dac4da
+    art_dhash: 3c0599548952984898a8d84872483248c2424422f6e0b0b093a4c34d83498b0d
 - card_id: again
   printing_id: three_dynasties
   files:
   - role: front
     file: again.jpg
     sha256: f2deffafbd300449d3605e8cbb5395ed00bb93d5a53f43cb85ca6b19860426c4
+    dhash: f964f0f090f8c1e4e2c6b0c6a1368732ab3ad704db4cc2bcf510f110fe80cf0e
+    art_dhash: 307930f8c0f9c8e651a605c782e3e0e3e44b25cf532f692bdd2b279b93396119
 - card_id: agasha_naname
   printing_id: three_dynasties
   files:
   - role: front
     file: agasha_naname.jpg
     sha256: ffb60bf02036ef144cf1d9d6e6c0308b0afbf48395c6ff61a2e4fbd45ede8aa5
+    dhash: bdc2b71aa730b2b0e0b2e124e318afbcecfcfd40c2fce0b8da70d8d4e968d290
+    art_dhash: 663a633865b232b0b2d8e8f3c9b3e126e14cc70c67b86fbe1dccc8f6e8d6a8b8
 - card_id: agasha_uzeko_master_of_water_experienced
   printing_id: three_dynasties
   files:
   - role: front
     file: agasha_uzeko_master_of_water_experienced.jpg
     sha256: ef38ba781acab5601ce46f58cad40c940f13251331bf5d9e7ee96a232493b09f
+    dhash: b552bb72bf9eb9bebd9efbc0f25ab24ee88ced48e2c8d1b0d2b4e0b8e578e290
+    art_dhash: 3ebe3b9e7aae39be3cbe7dee738ef2e8e358e248e44be66b70eeb3cdba2fc9c6
 - card_id: air_dragon_experienced_4
   printing_id: three_dynasties
   files:
   - role: front
     file: air_dragon_experienced_4.jpg
     sha256: edf3006db70d8c5cde488b45871459ea77bd8be4ca7c08b06c9a686db02dcf9a
+    dhash: b2d2b232c236ccbec69eb11ec754f064f87ceae8d2c8cae0f548f224f220e390
+    art_dhash: c03ecebe9c3e9c9a9c9e64ce569b7b1e6146236ecc5ad176e064d1cace3ede3c
 - card_id: akaru_no_oni
   printing_id: three_dynasties
   files:
   - role: front
     file: akaru_no_oni.jpg
     sha256: ff0eaac2f9426fa05ff2995fddd37e5289d04f298c025bb7de57069e627802f2
+    dhash: b292b552b99eb1b4e93ad872d8f4e92cf860f540f2b0f870d624e3b8e358e390
+    art_dhash: 698c699a619a7138f919f939d239d87bdc73d0d658f4db26d32af92af124e460
 - card_id: akashiro
   printing_id: three_dynasties
   files:
   - role: front
     file: akashiro.jpg
     sha256: 5ac1820e1c16700d331b56aa2d72ad1226d0a886bc3a47e7bfd6d58a713ca6c4
+    dhash: b962b8e2be70bd40b9c499c8cd14e7e0e1e0d9d0f2e8f920cbb0e178f1e0f290
+    art_dhash: 7ea86e727972314233c63ac279a815cc195e8c3ccd92e7d0ebe0cbf0eb60b990
 - card_id: akodo_akeno_soul_of_akodo_senzo
   printing_id: three_dynasties
   files:
   - role: front
     file: akodo_akeno_soul_of_akodo_senzo.jpg
     sha256: 769d711b8739f0cf5dd41ca4212c716f0114babdfc45e95453ab16d9de8afd1f
+    dhash: af52beb2b436ecb6cca69b2c932c93349874d958e2b8d834d47cf870e860e290
+    art_dhash: 6473ec33ecb2ecb2ccb3d8b618ee132e133693269326a336a6b28c32993a111f
 - card_id: akodo_atsumamaro_soul_of_akodo_kin
   printing_id: three_dynasties
   files:
   - role: front
     file: akodo_atsumamaro_soul_of_akodo_kin.jpg
     sha256: 90a9cfd64f3d090c8405f63cdd275c1f517e300a078acfb133f933793719c571
+    dhash: 8adaaa72ad2e8f469b2ebf0e9c7cb9e8adcaed48e2b8cab4e078e278f0e0e290
+    art_dhash: df3ecee28f468f060f2f37263b371f0f5b2f1cbc32fc34ea19ea19ca595519c5
 - card_id: akodo_iori
   printing_id: three_dynasties
   files:
   - role: front
     file: akodo_iori.jpg
     sha256: 42c80f2091f8167d2fa26888d93ced515798dca9fd91d82492f9e8742adfe8ec
+    dhash: aad2bab2e360a0e4a498a38c8ae88a58c958e940c2acd868e838e178f0e0f290
+    art_dhash: c57035b074b054f044c8548b652ec98c4a8c1aec12e816e85258975c99589979
 - card_id: akodo_jirobei
   printing_id: three_dynasties
   files:
   - role: front
     file: akodo_jirobei.jpg
     sha256: e1c03adac1e8c983785468344e968f41aefd3d69d3e77be6ec72bb00de4df9b2
+    dhash: 8f52bd12e8f8c0fa8178c170d172d0e282e2d140f2f0d460f070c87cf4e0e290
+    art_dhash: e9fcf8fd80fd82fd11f901798379c3788132c971f0ebb0ebe2e3c2f384e204e9
 - card_id: akodo_mushanokoji_soul_of_experienced_ikoma_hagio
   printing_id: three_dynasties
   files:
   - role: front
     file: akodo_mushanokoji_soul_of_experienced_ikoma_hagio.jpg
     sha256: a2ca3da659f1bd9ac89d41fe7775771fd8957d9d91152b8dcc01a4e233197889
+    dhash: aacaac4af942b172b968f1b8b5d88568d8d8f948e2d8c8f8e438e834e8f0e290
+    art_dhash: e949b1ca312aab78794cf9e0d1b9d1b8779875c8696cedbc8d2c9d59b8de983c
 - card_id: akodo_orinosuke_soul_of_akodo_shigo
   printing_id: three_dynasties
   files:
   - role: front
     file: akodo_orinosuke_soul_of_akodo_shigo.jpg
     sha256: 150fa2490464bbcf447ec0f2d9828eb58471d12da51379851f2a07ded91bdc11
+    dhash: 8a52aeb29a1c856c9244d85cd12cf8b8ce78ed50e2e8d434f070e978f4e0f290
+    art_dhash: 5c1e4ada2d6e2566166654e2bc6aba6c895ed32ed1bcf0bce8b8ecd8de589b58
 - card_id: akodo_satsume_soul_of_akodo_shigetoshi
   printing_id: three_dynasties
   files:
   - role: front
     file: akodo_satsume_soul_of_akodo_shigetoshi.jpg
     sha256: 629101c44edb22ef068139e37bcc0029a76385c800ad51a2de1e0d95feeae53d
+    dhash: 8ed2ae92a97cc16e8c9e8f1ed11eb01e81decd40e2b8fe68fc30f034f0e0e290
+    art_dhash: 846ed97491eac5668ade8c9e8b1a1b1ee51e540ef11ea21f645f8053c18d08af
 - card_id: akodo_terumasa_soul_of_akodo_tezuka
   printing_id: three_dynasties
   files:
   - role: front
     file: akodo_terumasa_soul_of_akodo_tezuka.jpg
     sha256: 10ad914af94d8a3d783e41b84828d602a0e88fe9d2fe398fa5aae77e40fcdc31
+    dhash: aaf2ae92c192f1cef13ce37481d4d3d6d186cd40e2f8dce4d17ce828f4d0e290
+    art_dhash: c113e1f3b1e5e14de10fe31ee274cb73c94491d491d297d392d392a3918395c3
 - card_id: akodo_yosuke_soul_of_akodo_hachigoro
   printing_id: three_dynasties
   files:
   - role: front
     file: akodo_yosuke_soul_of_akodo_hachigoro.jpg
     sha256: 109052c03306e729178ba487cbfddf44c017dbdf4d2882ee65031d1aa16efec9
+    dhash: 8dd2ad92b9fca7808f8a9fc68fc68f1c87bacdd8e2d8cc74b874f034f0f0e290
+    art_dhash: f1fef3fca7b885c00d898f8e9dc696c683429be29ee39e8f9e6c871a8fb48ddc
 - card_id: akuma_no_kenzoku
   printing_id: three_dynasties
   files:
   - role: front
     file: akuma_no_kenzoku.jpg
     sha256: 7824c483d6e05083824b2d77ea7c0f658d98ac8befc55fee35c4975dd74078c9
+    dhash: b842b2928d40be90d786c684c9dcb0eaf64cfd44e298f4b0e9a8e4a8f180f390
+    art_dhash: 5dc05d245d5878883b22abd2a682c6ca87cab3ceb9da60ebf2eaf364f64ced5c
 - card_id: alert_the_guard
   printing_id: three_dynasties
   files:
   - role: front
     file: alert_the_guard.jpg
     sha256: d20b34855b09f58d7d9b5269a70eb73958d2a5dfe5a14cd50bcf83414cd565a2
+    dhash: f5ece29c94d098c89c6cce44ab66b696bf06f580c96cc52cdb20e590fe80cf0e
+    art_dhash: 58d934d834c414cc38e4326498661c769e54c6568b264b636b3b26da26992bcb
 - card_id: ancient_feud
   printing_id: three_dynasties
   files:
   - role: front
     file: ancient_feud.jpg
     sha256: 8d8b5a43c27a009c601cbaa15ac255f078e1b7610550e26c5244f61c1da449a1
+    dhash: f454e290f092e136e976f056f4d0e2d2af02f4c0c4acc6aceb20d944fea0cf0e
+    art_dhash: c01dc098d113d913e33bd133e87ae96ae05bd045e8d4a4d4a4d0c6d34ac34b41
 - card_id: annexation_experienced
   printing_id: three_dynasties
   files:
   - role: front
     file: annexation_experienced.jpg
     sha256: 7775f763457d966d1ab79ee540957bceb3e5b81692722e03f92988476a074f10
+    dhash: ba74a1bced82cda0d0c4e0c4e3d0f0e8e218c69ac9aec9e6cd96edc2c6dac4da
+    art_dhash: ee83ed83d983d1a0c502d0eaf4c2b4c4d6e6c852c350d559d0e1f0e4d2c2da40
 - card_id: aranami
   printing_id: three_dynasties
   files:
   - role: front
     file: aranami.jpg
     sha256: 33db587653521a8dbef437a613c20f36c5be595070aadef165a4f5f5ad060b90
+    dhash: bba2b8e2be1afc3ef87299f2d988d988e304e548e2d8c948f528d55ce2b8e390
+    art_dhash: 7c0d7e135c37f07ff07bf0b3f16939f919f199d999889b8abb02f306e306e74e
 - card_id: archers_position
   printing_id: three_dynasties
   files:
   - role: front
     file: archers_position.jpg
     sha256: e3c4c9894631f55fcaeef161ffbbb61e9eb5fb58765678a038214410b5b06e36
+    dhash: eb54e71cf94cf900f594b7f0b5c6ad70af9ef4c0c4ace0e8e928e490fe80ef0e
+    art_dhash: 4f03f32ef8ec1b80d91cf880e189759aadbb6fe1e5c625c359f0697029b8699f
 - card_id: as_the_breakers
   printing_id: three_dynasties
   files:
   - role: front
     file: as_the_breakers.jpg
     sha256: f9d5a775c77b31cb1542bcdbff7da47c304fa76bbc89018163e5ae27ebac32f3
+    dhash: f2b4e418be40e1bce7508db6bed8ccdeef86f680f2a8e52ae358f920fe80c70e
+    art_dhash: 3a417e857e44e1a4c9b48b58a7594d1b4dd259f27ddc7e4c5ed95ccbcdcbcccf
 - card_id: asako_kingo
   printing_id: three_dynasties
   files:
   - role: front
     file: asako_kingo.jpg
     sha256: 68c3ec696436c7d7cc7b7d05083069064b0aa58b467ed7691fd345c4ba4b6461
+    dhash: bd72b332a000b802f9a0f990f130d2309ab8fd48e2b8c5ace8b8e938f0e0f490
+    art_dhash: 219058217803f842f808f9e8f9c8f9d0f990e130ab34da34f34cba9c3abc5a3c
 - card_id: asako_kudate
   printing_id: three_dynasties
   files:
   - role: front
     file: asako_kudate.jpg
     sha256: 17679cc2f5e76421b71cbc342ed9d3dcc2c89d8d7f12e449c578b46bd803831b
+    dhash: bcd2b712e5dee19ec2b882b698d4f0daf1dae3c8e2b8d3b0e278c464f1b0f290
+    art_dhash: c3df6d4fd48a49b4c1b492b932b942bad2f6f8d618ecf8cdf0ece07df26ef3cb
 - card_id: asako_shino_experienced
   printing_id: three_dynasties
   files:
   - role: front
     file: asako_shino_experienced.jpg
     sha256: 83fa5704d35ac12adcb731747f62bc56cd5a5f3249323c79e3be2794a345e489
+    dhash: bd72b332870293c292fa88be814ea1a6a188ed48c298f970ea78d374d964f1b0
+    art_dhash: 07010b010701f5e1d2f151ed00fb811ac09cc0c5036751846193a1a0a58541e5
 - card_id: asako_takamasu
   printing_id: three_dynasties
   files:
   - role: front
     file: asako_takamasu.jpg
     sha256: 9249a6370a38c993ac17177b8594828d3a49cec2f881dc11875e9e31d12c2fa5
+    dhash: bac2be3ab136b11c93469686c6a686ce8c6ccd48e2b8d560e9cccbacf0b0f290
+    art_dhash: 53376916698a496a17461756164356a756a7d4a795a786ae86cc08a70d6f8a4d
 - card_id: asako_utamuro_soul_of_isawa_toshiji
   printing_id: three_dynasties
   files:
   - role: front
     file: asako_utamuro_soul_of_isawa_toshiji.jpg
     sha256: ae5d89b4125cc67d5f2a956a011676356ad1680cbef835efde9c22c612ca66d8
+    dhash: baf2b2b285908d98a58689caeb3e93129d14e940c2dcf9b0ba30eabcf8e0f290
+    art_dhash: 4c890d9909aa1d98658ae18139c309d9990edb3e5b7e133b170305061d5ad232
 - card_id: asceticism
   printing_id: three_dynasties
   files:
   - role: front
     file: asceticism.jpg
     sha256: 8e0274ee5042bf2cece8f55714b7feefddd962ff329826cdba162882f8ccad2e
+    dhash: faf4f2b484be99f8cb54f94e8d068f948f06f230e6a8f4c2ea68faa0fe80cf0e
+    art_dhash: 761340a00cbb117931f91fc8bb26d952f127c3473d070e970f171f97a9d40c1f
 - card_id: ashigaru_levy
   printing_id: three_dynasties
   files:
   - role: front
     file: ashigaru_levy.jpg
     sha256: 3a3f88644b269ee1f66d409fa5cdc19c603d48d5937cdda1cc8a844f44f74540
+    dhash: 9bb298c2c2d4f354d6d0c22adbaad33aeb54d33cc1fcd2e4caaccc8ce8d8e0d8
+    art_dhash: 9657a359a349956ad6dcf69bcaeba219b99dababf33bb39eb15b4b7a693bb318
 - card_id: assigning_blame
   printing_id: three_dynasties
   files:
   - role: front
     file: assigning_blame.jpg
     sha256: 17acb49b6619373913fe4885d1dfdfcdd64f1e25750f2e51eca3ea6d5f943b39
+    dhash: fb24e098bab0beb29da0e64cc666f4c2df02f540f56cc894caa4eab0fe80cf0e
+    art_dhash: 72a866a85ea96cb93cb93ca539a4dda2ccc64e268e6686638e4368c120c1d9c1
 - card_id: avoid_fate_experienced
   printing_id: three_dynasties
   files:
   - role: front
     file: avoid_fate_experienced.jpg
     sha256: 34e8243d39d6453f8c4a84fb3c2bec202193a4b7b20b7921b24a22e6c217fdc6
+    dhash: fa74f1b4a67ee99ee70e924ccf3ccdfc9f04f2a0c52ccaccce54f2b0fe80cf0e
+    art_dhash: 76476e6754efd91ec98ec39fef47c75f664c574e570ed736d91eccbc9cfeb8d6
 - card_id: bajozutsu
   printing_id: three_dynasties
   files:
   - role: front
     file: bajozutsu.jpg
     sha256: e732ce321ffc102a68b14ef27ae1770af2f9257bd92a90db8483ad8f0a56f96c
+    dhash: 9b6299b2cd30ede0ffc0f464dc60dd10b712c32cda64dabce118ea60e8f0cf1c
+    art_dhash: 5e25df30d5109ee0b950f8fefbc0f140d476d96494629d609420fd1275020f0f
 - card_id: bamboo_harvesters
   printing_id: three_dynasties
   files:
   - role: front
     file: bamboo_harvesters.jpg
     sha256: 11a98b76fec2b5a9d977f9511beae27937067e81ddc84057734c16b2051e4b53
+    dhash: bad0e64a9fa4b9469b56b3f0bae69f4a9b26e320d3a4d324e4f0e328f320e2be
+    art_dhash: bca20eb2b3a233c65367195b1463339e23e96bf96af17467b6671f657f4d3f43
 - card_id: banish_all_shadows
   printing_id: three_dynasties
   files:
   - role: front
     file: banish_all_shadows.jpg
     sha256: 227bea0cdd11727eb1112f1df1e7b2f8e03ec3c4eec1b3a1866df11d208bcb4e
+    dhash: f8b4e61cec8cf248bc18aa4c9a688e228f00e680d6acd954f9b0e2ecf2908f0e
+    art_dhash: 7247d886c884a22ca24ce84c6c1c3c0c3416165518621a641a475e331a310a10
 - card_id: bansho
   printing_id: three_dynasties
   files:
   - role: front
     file: bansho.jpg
     sha256: 9fdf2c3aa6a0f5752d5bddfc27393b0b9c4c9d63a0ad4c9562f7d3860682d21a
+    dhash: b950f8e2df20fe30be32b278f824fb109b26e320c4e4d4a4d8b4f320f320eabe
+    art_dhash: 3b06bf81bf30fe38fa18fe1b7e197c9974386668f8b6f822f814f988f9107f43
 - card_id: battlefield_of_shallow_graves
   printing_id: three_dynasties
   files:
   - role: front
     file: battlefield_of_shallow_graves.jpg
     sha256: 3b486d9649207c31bc615b0054e5035ecc06d650268b223c6c459497c1539e88
+    dhash: f274e612f060bc30ac38a65cf298a2aeff24f4c0eaa8f2b0d154f9e0fe80cf0e
+    art_dhash: 62aae0a034303c783c3838387c38a478927a4eaec8ce72cc42b542b56675eea4
 - card_id: bayushi_atsune_soul_of_bayushi_kaukatsu
   printing_id: three_dynasties
   files:
   - role: front
     file: bayushi_atsune_soul_of_bayushi_kaukatsu.jpg
     sha256: 93cb05bd50d24521bdb492d6a4c3c058e1eec38e07057d6318fe4b914f80f04e
+    dhash: 9d729f92fcd8d878b878fb72d238c41e853ccd4cf2b0d930e3b8e1b0f0e0e290
+    art_dhash: fcdcf8dcf8fff26c726c3868b268f17ab2129619d73da41d241d041c851e8d3e
 - card_id: bayushi_ena
   printing_id: three_dynasties
   files:
   - role: front
     file: bayushi_ena.jpg
     sha256: 76b83e817e1b6ec73655ba9723324924ae5a17b3cd3df477baedc260c938c83f
+    dhash: 9ef298d28970833e8d2e8d6e8f1a8f0c8cc8dd48e2f8e1a8fba8e1b8f0e0f290
+    art_dhash: 1b6a1b77173b133e1b3e192f18e71d6f1f2b1f1b1f4a1f4e0fce17ae19ce0dca
 - card_id: bayushi_fusa_soul_of_shosuro_adeiko
   printing_id: three_dynasties
   files:
   - role: front
     file: bayushi_fusa_soul_of_shosuro_adeiko.jpg
     sha256: 547d087edaf35464422d7e74ee2a527dd5c6d56c17cfb1740870cfe98d2e81fc
+    dhash: 94f29692d3da9ada9aca9bd29fca9f9a9e12dd40e2f8f130f9b0eaa8e8b8f290
+    art_dhash: d3cd9b4d9add98cd18cd1ac551cd1fa513c99dcd9bc91e891f191fb91e191c2d
 - card_id: bayushi_jurobei_soul_of_bayushi_jutsushi
   printing_id: three_dynasties
   files:
   - role: front
     file: bayushi_jurobei_soul_of_bayushi_jutsushi.jpg
     sha256: 9216566fabd49ff09167f1e60232ccd2f56c41b1135c2692acd5a4d85a6fcee0
+    dhash: 9d529f12cec0e070f0f0f0709a18db08e844ed40e2f8d2a8f1b4f0e0d4a0e290
+    art_dhash: de408cc0e068e678f07064d0f070e878ec909b18eb58cb4d730c3534e462d966
 - card_id: bayushi_kanihime_clan_champion_experienced_2
   printing_id: three_dynasties
   files:
   - role: front
     file: bayushi_kanihime_clan_champion_experienced_2.jpg
     sha256: 1f89f7678858ad045c01b2fd8c22fac3247ed4c17af9feb577dadf1d423a70bb
+    dhash: 9db29a72f2f8f2ccf2ecf0aef4dcf8f8f270fd60f2d0e1b0f9b0e9bcecc8e290
+    art_dhash: f2bcf2b4f2e4f264f2e6f2cef2acf6acf4b6f4d6f4dcf5ecf4b8f670f772f660
 - card_id: bayushi_keyuko_soul_of_soshi_komiko
   printing_id: three_dynasties
   files:
   - role: front
     file: bayushi_keyuko_soul_of_soshi_komiko.jpg
     sha256: fb83ef3ea595a37cc4321cbd529fb1902d0405b7c68bbdb71b9c1e5010f6933e
+    dhash: 9d929b32c3dec6dec6dce4d8e7d0e7d2e5c4ed40c2b8d330e9d8f1a0f0e0f290
+    art_dhash: 95cec7cfc7cfc64ece5ecede4dda4cd8e6d8c6d0e651a7d2cf92c6c2e1c2c3c6
 - card_id: bayushi_kojuro
   printing_id: three_dynasties
   files:
   - role: front
     file: bayushi_kojuro.jpg
     sha256: 62cfbfdcdcec612c2a2fa7aeb224b2074fcd22023db979ecd55540feaee33745
+    dhash: 9d729b3280f298628de69cfe887a86ce8e86cc4ac2e8f9e0f3f0f8a4f2b0f890
+    art_dhash: 01d120f332631b6318e30de52ca5343d3abd585958b95ee74bcf4b974c8f4e0b
 - card_id: bayushi_nichirin_soul_of_bayushi_kwanchai
   printing_id: three_dynasties
   files:
   - role: front
     file: bayushi_nichirin_soul_of_bayushi_kwanchai.jpg
     sha256: 2fd5d6370e0533b60afda18fc462c2595f532b204ff2a08380b8cb69ae49051a
+    dhash: 8d529d12fe00f8c0f940ff78f178fbd8de50fd40f0f0cda8e9b8f0f0f4e0e290
+    art_dhash: fe00fe80fcc0f8c0d944db409f68ff58e6bce958f358fb58fbd8ba58ae58eb70
 - card_id: bayushi_nitoko_sociopath
   printing_id: three_dynasties
   files:
   - role: front
     file: bayushi_nitoko_sociopath.jpg
     sha256: b7db65a0fab615dfdb5e2fc69a406fc98642f21520c902f988e34f7d0a9ac642
+    dhash: 9d729dd2d078e31ac38ed7b4d924c828b0f2d964f2b0f560f3f0e9b4ed60e290
+    art_dhash: d17d431e4f0e458bcbc5cb96d794d7b69b9451245424d425982ca8b924d93133
 - card_id: bayushi_shoyo_soul_of_bayushi_fujio
   printing_id: three_dynasties
   files:
   - role: front
     file: bayushi_shoyo_soul_of_bayushi_fujio.jpg
     sha256: d2e1216d507ab0f799a643617bb84c4bc99d407d2162de32d886e80cdd186189
+    dhash: 9d729b32fe7ae458eccce0dee39ee39ae31ced48e2f8cba8e8f8e9e0e8b0e290
+    art_dhash: fe58fc78ec58ec5cccecfcecedeae84fe2dfe39deb8fc747c783d789d71ed55e
 - card_id: black_veil_estates
   printing_id: three_dynasties
   files:
   - role: front
     file: black_veil_estates.jpg
     sha256: e7571299f13900337059f800432eb93eba141e6882c7c8e9970db64776c113e7
+    dhash: e9fce68cf00cfc0ccc0a8e6a876cc64cc72cbeacf538e548abaaf1f8baa0ceae
+    art_dhash: bc036c01ff01ff01e701cf018789c18d3ec516d9159e45cdc3c9c389d30de303
 - card_id: blade_of_champions
   printing_id: three_dynasties
   files:
   - role: front
     file: blade_of_champions.jpg
     sha256: 081d3ea03cfdf80b14d107b055a9d553b01cb927f6c664f0e6573421ceb79f0e
+    dhash: 9e529a92bc50f87ae87cf378d9a0960e9f02c32cc974e558e358f130f0b0cf1c
+    art_dhash: 5d797858785af859f079e85ee8fce05af118ba7419a497a49f22160f16659871
 - card_id: blade_of_hubris
   printing_id: three_dynasties
   files:
   - role: front
     file: blade_of_hubris.jpg
     sha256: 372e89a615175a4c57664f0a19f43ae6f1f55deb85c0afa9d52fa6ea9cb187cf
+    dhash: 9f329b92ae78e678fceabf788dccc36ea32ec32cd2b4dca4f870dd0cf0b0cf1c
+    art_dhash: 0f1c0e781e7cde7cecfcf4ecfae4ecf8ba58b1282da80b4e5b6ecb2ec3660b56
 - card_id: blessings_of_the_red_panda_spirit
   printing_id: three_dynasties
   files:
   - role: front
     file: blessings_of_the_red_panda_spirit.jpg
     sha256: 9c75782439f468c1596273fef6d8a288e231b13a91920f28c1027acd2f7d3dcf
+    dhash: e3f6a4becf20cee2cfe8cf28e748bef2a792c4dac5cec1b6ebdec1bac4dac6d8
+    art_dhash: 5a938b718e318fb18e61dee18fe18f298f2d8eedced9d7293a69fdf17e997aab
 - card_id: blue_tanuki_bar
   printing_id: three_dynasties
   files:
   - role: front
     file: blue_tanuki_bar.jpg
     sha256: 8331beda4de34c1a000b94082d0f2934bbe07db3ad856482d035bb4f4d2af448
+    dhash: ad50e4dab38a87caa6ba87d68fdc8ab89b02e320e2d8eb38d970f120f320cabe
+    art_dhash: 33c532d5238d23c52f454cab55ab54fb16573fca1f8e1bde86d91a94175d7f4b
 - card_id: bounty_hunter
   printing_id: three_dynasties
   files:
   - role: front
     file: bounty_hunter.jpg
     sha256: f9bc3de025568a4786a14bade3abc00f09a9d5663ce3bdb4dfe3b506bf4c5310
+    dhash: 94529912d3c4f772f4669c56f16ac97ce4b8d338caa8e2b8e9e8e9ace8d8c0d8
+    art_dhash: 97e2d66266526670e461bd233cb73d59fd69b36ed5fe996c91386cb8e4d8971c
 - card_id: brash_hero_experienced
   printing_id: three_dynasties
   files:
   - role: front
     file: brash_hero_experienced.jpg
     sha256: 15858a0813a461a8fcf1d2d0b1154aec8de6f3b60c7f23c74ce7437d036dc5fa
+    dhash: f274f13cdf2cdf1ad710c252f312f352fb22e2a0ea28e9b0dd74fd50fe80cf0e
+    art_dhash: c6a68f66bf0abf0abe0bbd9bb710b618862b866992dbf313b35bf253a350e252
 - card_id: breach_of_etiquette
   printing_id: three_dynasties
   files:
   - role: front
     file: breach_of_etiquette.jpg
     sha256: 078b231b303a39dd6fea49ac0523b41f606ed17a61206ec20f34d77ae2cd6357
+    dhash: faece29cebd8c3aad142df26ad6abd8ebf22e540d6a4d520e510ec98f680cf0e
+    art_dhash: 37d3dbdc4bd8c3da93e983edabcaa9e3be229f225d325d655d657daf7fe77f31
 - card_id: brilliant_victory_experienced
   printing_id: three_dynasties
   files:
   - role: front
     file: brilliant_victory_experienced.jpg
     sha256: 13f6f6f471c2e98bea91a3086d47ac7bf4aee78081775b197e50ccff869c0201
+    dhash: ea74e39cf338f632967aa682acce8dc2bb24f610e4a8f328ea28fb20fe80cf0e
+    art_dhash: 72d3e3faf218e633c61a2638264d26096e016e811cc75c675d440de01ce352e6
 - card_id: broken_blade_fortress
   printing_id: three_dynasties
   files:
   - role: front
     file: broken_blade_fortress.jpg
     sha256: 235cd5284ea9b9579444b88cab9d2b36f1f5842f3e4f79ed2b52d43ff8858543
+    dhash: 95bcd6ced70ca704cf0a9f8a9b9cf11ef14cd6acb710b6caae2ab490b6a0c69e
+    art_dhash: 3fe13300338906d825d0c6d0cfc80fe8097219b39fb234f2bce1f8a9f0e97863
 - card_id: brothers_in_arms
   printing_id: three_dynasties
   files:
   - role: front
     file: brothers_in_arms.jpg
     sha256: a9cf7bca570a19c3a0458d3290cb6e8eb7390ba04e3681191ccf037ab037bc8b
+    dhash: 9d529d82d6b0d798b61a8e549ec6b690c6709338e558ca54c82ce12ce0d8e0d8
+    art_dhash: be98b698b79c878827092e422c664e6f16d596d636d534956690d47294329318
 - card_id: brothers_in_battle
   printing_id: three_dynasties
   files:
   - role: front
     file: brothers_in_battle.jpg
     sha256: 0f62d485bc132feb2fd499600fa737a579acab96a75483d02b903728dfbeec50
+    dhash: eaace79ca4c6b0c6dce6e8d2ba4ce05adf0ef320d548f498ec90e268fe80cf0e
+    art_dhash: 448a44ca55c274c66666a465d0a7fcce50fbd8f37842724762494259e59db2d5
 - card_id: buoyed_by_the_kami
   printing_id: three_dynasties
   files:
   - role: front
     file: buoyed_by_the_kami.jpg
     sha256: fd5e2b66be571105a9f0d2cdb53494dc422d617382b26751d8652780d1ead969
+    dhash: f954e64cb260b8b6ccf2c18081d8f19eff0ef360c568eca2e992f8e0fe80cf0e
+    art_dhash: a6f23221707078713cb1acb39cf3c9a1c18940d009c213c2a6dfe5dff3cf7bcb
 - card_id: call_the_inferno
   printing_id: three_dynasties
   files:
   - role: front
     file: call_the_inferno.jpg
     sha256: 0c594fe72f5fe176b5ce15b02d84813706aaf34ca8317eb53e6cc696210293fe
+    dhash: b374e31cbcc6b8e2fab2fab2d13eb33cc71cc554cebce2a8d8a0fb00f4d0c55e
+    art_dhash: 3f4f7cc77d833af178637279f2a3f2b972db92b981bba32ea32ea326a71ea71c
 - card_id: chuda_jomei
   printing_id: three_dynasties
   files:
   - role: front
     file: chuda_jomei.jpg
     sha256: 6c043a1923faea6b23bb5a9e698531559bb048abdf235eb4c318a4e7da75891d
+    dhash: b352b3b2cf30d3e0f4a0f080b330b230c9e0cd60f2f0f8e0f950e568f180e390
+    art_dhash: 9b381270b2e8a3c0a6b0cca0d060658071807350735072307230c3f4936099f3
 - card_id: chugo_seido
   printing_id: three_dynasties
   files:
   - role: front
     file: chugo_seido.jpg
     sha256: c19bfbda68f5aac44a2e0bb1da19668e2ba2574a451b09d01dd13d1c410c018b
+    dhash: b250f172ece0f8a2f6c0cecaccc48f4c9f26e330c49cec48cab4e2b8f3309abe
+    art_dhash: 5ce2ac64d1f0b92baaf1bec5eec94ecc0ccc94ee14d29cd69cd21cee1d4c3f4f
 - card_id: churetsu
   printing_id: three_dynasties
   files:
   - role: front
     file: churetsu.jpg
     sha256: ea701418b03baeef1a0bdf6b191840bab7d101eea890786bbbca3cf3caf33462
+    dhash: 996298e2df04df04de04df04ce00be84fb18c32ceeace524f070d224e2b8cf1c
+    art_dhash: 8f061f0e98029f02df0edc029f02de465d03bc84de055c01de825ec07a954b5e
 - card_id: city_of_sacrifice
   printing_id: three_dynasties
   files:
   - role: front
     file: city_of_sacrifice.jpg
     sha256: 23fd2897655940de4b53a14027b999bc816db9885d44126680d880c1158c2342
+    dhash: f494e45c824cc104818ac0cae6eab0caa06ce68ca498e248aabad328b498f69e
+    art_dhash: 8086c0c2c4c284c000601860c022c032c3326618631a432476307c34789c7098
 - card_id: clan_standard
   printing_id: three_dynasties
   files:
   - role: front
     file: clan_standard.jpg
     sha256: 8610a492428c0560972abc1b46b02e94515c221264f2eaf47ff090651259ab2b
+    dhash: 9ac2992af1e4ecd4ced4b7cace32a7b28f22c338c15cd4a4eca8eea8f0b0e71c
+    art_dhash: 6baad9e163ecf9d74c5b16caa8d3ecce6df194f1de519e39c61b6db15fb19722
 - card_id: command_staff
   printing_id: three_dynasties
   files:
   - role: front
     file: command_staff.jpg
     sha256: a4a529d977f3c712e5771079db21857ce1b7b11cda77d6fc46c8d17529430297
+    dhash: 9e529942ba1492689ec69cc6bf90b81cbc28d33ce948cb54c97ce9ace8d8e0d8
+    art_dhash: 3818380c326c36429f821c123cd338c335c17f187c0c780c703c383d700db314
 - card_id: contentious_terrain
   printing_id: three_dynasties
   files:
   - role: front
     file: contentious_terrain.jpg
     sha256: 5236db8d2693552811b9abb1a80df207c4d30371ac2da20285e321ba68151018
+    dhash: fd2ce78cfe00fc00e920cd02ae90d664fb0cf4c0c4ace6a8f140e510fe80cf0e
+    art_dhash: 7e05fe40fc00fc82f810e814c920c9a089218c004e9a4a89ce3aaa72ea66f0cc
 - card_id: courage_experienced
   printing_id: three_dynasties
   files:
   - role: front
     file: courage_experienced.jpg
     sha256: 06b372fef216c1c37961315124fe2e13793fb802a64af8f5c03156b43e0444bd
+    dhash: f9c4f874c9bac5ac855c852c851ee994fb08c71cc8acece2caa8e320fe80cf0e
+    art_dhash: 35a9d2398bb685a69abe192c1f4c15ce154c572d551f57d34bd6c9965a9af30e
 - card_id: covert_attack
   printing_id: three_dynasties
   files:
   - role: front
     file: covert_attack.jpg
     sha256: a14ce0e4c97103f86bd23759b7faebc5644add80351fdaddbdc83b524c896241
+    dhash: f474e31cfad4eb5ce8c6b4c69cc8d902ef86c70cd52cd6aced50ed08fea0df0e
+    art_dhash: 2ac6aad66adacb6e4b2ed273e8c268c274823cc33ccb54c03481394bdf0dd381
 - card_id: daidoji_akoshige_soul_of_daidoji_naoshige
   printing_id: three_dynasties
   files:
   - role: front
     file: daidoji_akoshige_soul_of_daidoji_naoshige.jpg
     sha256: f0a57ea6a902ec636ba046922287f57d2d6b0e38117436dd8327f3ba61321153
+    dhash: aab2b65ac92ec0ded46ea776cd7ed65e84f6d140c2f8d0b0f3d0eb70e2b8e390
+    art_dhash: 892ea12f80cfd4cf546fd44fe27b4733cd768d74957fb55ea65faedf0db29374
 - card_id: daidoji_hanshiro_soul_of_daidoji_sakihiko
   printing_id: three_dynasties
   files:
   - role: front
     file: daidoji_hanshiro_soul_of_daidoji_sakihiko.jpg
     sha256: 059387a13a4b939ea5f4f0ed945807c64991c1b53dc76f41925a8608aad3f1d1
+    dhash: ac90b612fc80fce0f860faa2fd60fd24ff84f960c2f8d0f4e198d1acf160e390
+    art_dhash: fc95fcd1fc61fc41fc45f1a1f9e8f2a2faaaf93af962f922e9b6fc96fa96fb10
 - card_id: daidoji_kousan
   printing_id: three_dynasties
   files:
   - role: front
     file: daidoji_kousan.jpg
     sha256: 4c85369bdf0ba5e6b431dee9d11da240250f47e29f476577bb612c0f6b9d193d
+    dhash: bcd2b112ede2b8f2b8b2d1e496e6b9a6e708ed40d2fcf1f0f2d0e990f160e390
+    art_dhash: dde1dcf239537ad378f17d95d894c1f632e4aea64ca739e419a662e5c7258fd8
 - card_id: daidoji_seibei
   printing_id: three_dynasties
   files:
   - role: front
     file: daidoji_seibei.jpg
     sha256: 5ae19a8f1df041fe0b1ad9e5dde664caae9a432fb5017bb0656f39d8aeaa9d52
+    dhash: b472b352f22ec016b01a80188118a0308c08e948d2fccab8db54e998f560e390
+    art_dhash: d02ee226c016801bf019300690148809851c43180158405844188418a88d3863
 - card_id: daidoji_seijuro_soul_of_daidoji_soken
   printing_id: three_dynasties
   files:
   - role: front
     file: daidoji_seijuro_soul_of_daidoji_soken.jpg
     sha256: 80cd67ea1483df153c91c22b9c4a93b8211994b28002c3efa6d87f4a5d2ea938
+    dhash: ab72b1b287d0dfc2d3c2e976e466c366f0e6fd60e2f8e0e8e1d8e198f160f390
+    art_dhash: 43c0af80ef81b7c19fc156c153f2ab72c992ec7284738377c7f2a673e0f26172
 - card_id: daidoji_tomokazu
   printing_id: three_dynasties
   files:
   - role: front
     file: daidoji_tomokazu.jpg
     sha256: a3ea3c51e47034debd31c76138fffdf58ba72d7a19dc4b2766c82c61080e55df
+    dhash: a8d2b35add3cd532e45aed1ed31c933c993ccd68d2fcd9b0e2f8e1d8f160e390
+    art_dhash: d43cb93cb531b531e5d9c459c57dc917cf1fa714a396a33c2174317493341134
 - card_id: daidoji_yoshiro_soul_of_daidoji_narizane
   printing_id: three_dynasties
   files:
   - role: front
     file: daidoji_yoshiro_soul_of_daidoji_narizane.jpg
     sha256: 3075204605af830bfb1bae5626677fcc80fe6ba50243c5188f55e41715f19c1f
+    dhash: a992b7b2b322873287b6cfe4cff0cf70a670ef60e2f0d830f1f8e994e960e390
+    art_dhash: d33307310731877187720dd69ff49ee28ddeddf0cfb0cf30ceb05770467052f0
 - card_id: dance_of_the_kami
   printing_id: three_dynasties
   files:
   - role: front
     file: dance_of_the_kami.jpg
     sha256: 53b65640cc17e2f9050538970ac123ba48133ee0e62e729466e296982a509b42
+    dhash: aad4e64cbe60fcf0fc70f358b33083988558e558d224cf06c490f330f4d0c55e
+    art_dhash: 3f623d607c707cd0fdf0fcd8fc58f068fb48733863385738a75092d0368c0b6c
 - card_id: dangerous_reconnaissance
   printing_id: three_dynasties
   files:
   - role: front
     file: dangerous_reconnaissance.jpg
     sha256: e1ee10e9d00b46d3a0937464d35a5384175a2579e54b534452c030c867cf0e90
+    dhash: facce71af784f38ccb94c164c142c4c29f06f5c0eb64e932eb60e3a8ee80cf0e
+    art_dhash: 77c36fc6e7c6e796978ccbcc8bc483f28b624162c161834383c983c98cc1bcc3
 - card_id: death_of_hantei_xl
   printing_id: three_dynasties
   files:
   - role: front
     file: death_of_hantei_xl.jpg
     sha256: 261be5f4a381d4f2ec7d7134bbda244e74857a98202ef4198926a6843f6eba41
+    dhash: b88ca62eef40bfa49734aab8dcc0f546ca30c6dac5aedda6cde6cdd2c6da84da
+    art_dhash: f3c3e140cf48ff108decbd1c0534529a4eba3aba9cf498c459c5e54ecc729a68
 - card_id: decisive_duel
   printing_id: three_dynasties
   files:
   - role: front
     file: decisive_duel.jpg
     sha256: 00e2a63ed5a2048543495748b80e63145610a5ea6a14af88249208eb116157c7
+    dhash: f554f298e4f89cb8fc5e9e2e9f1e9e18af00e500dd2cdce0d554f920fe80e70e
+    art_dhash: 7678f0d86ce818b95898585cfa4fbc0f3d2f3e2f3e2f3b0f3c192e193608566c
 - card_id: directed_fire
   printing_id: three_dynasties
   files:
   - role: front
     file: directed_fire.jpg
     sha256: 1af0d2d22ced2d7a8770ed0b7d59f3a46246216b3db56979409a1ea564c1fb10
+    dhash: f634f290fa26b464e4a6e53ed3bed3bed326f694d448d984cdb4f960fe80cf0e
+    art_dhash: 7237f737fe7338704573c2f6c8f785a745b7e53dc3b5c3bdc39f67bfa77fa3ff
 - card_id: disciplined_recruits
   printing_id: three_dynasties
   files:
   - role: front
     file: disciplined_recruits.jpg
     sha256: 69f29a2d84aa59e3d22716406c13935bb41a70fd1874e77f127d99159e03111d
+    dhash: 9d2298a2e5b4cfaccf88cd98938eb8acd254d32cc0fce158ca74cabce8d8e0d8
+    art_dhash: a9a4cc94cfd4c7d4ce9ccd8cd5c88d8b818ce72d2466b4acb1ac9a56a256b316
 - card_id: disreputable_machiwari
   printing_id: three_dynasties
   files:
   - role: front
     file: disreputable_machiwari.jpg
     sha256: 730aaa8950756db2af4fa4d2524fdab7830e97da8b71ddfc002593198a3b4c1e
+    dhash: b950e51abf84b54699c699d6827284328f2ae330c38ce8e8e178f120f320f2ba
+    art_dhash: 3c263fa62f8767c76dc779c779c7199331d3116304f304338c334c314d744f4f
 - card_id: distractions_in_court
   printing_id: three_dynasties
   files:
   - role: front
     file: distractions_in_court.jpg
     sha256: 0779fa12c5fd9970b9e70037e4529273f393bf0d574ed2af4a6bcc35b839e10e
+    dhash: fd54e2acc42281a29582c5c0a548826c9f20f710caa4daacd530f960fe80cb0e
+    art_dhash: 281388128a9189b129b329a129e12581a1c141c449e26d6045648d6436641a74
 - card_id: divide_into_ash
   printing_id: three_dynasties
   files:
   - role: front
     file: divide_into_ash.jpg
     sha256: 8306f41dc573c472fb15419095414a51daccc046d43649f9115bf308a51abef5
+    dhash: a4dce2dcba14b85ef046c716e486ae7ca65ce718d3d4d564dd90f0a0f4d0c55e
+    art_dhash: b93373127a5a794e50976163e063ec4bac578d1fcc0bcc87cdd44a3e4a1e5e4e
 - card_id: doji_atasuke_soul_of_doji_yorio
   printing_id: three_dynasties
   files:
   - role: front
     file: doji_atasuke_soul_of_doji_yorio.jpg
     sha256: feea98b2a194f0722b712dbda8b3be7c21b33990494556c110b720ada1567b8d
+    dhash: b6b0b332ff0aff4eff26f856f232cc30cc10ed40e2b8b8a0e9b8f390e548e390
+    art_dhash: ff09ff0aff47ff67ff27ff57fa6ab06bf0dbf219f239f43acc38cc78cd39ce12
 - card_id: doji_etsuki_soul_of_doji_numata
   printing_id: three_dynasties
   files:
   - role: front
     file: doji_etsuki_soul_of_doji_numata.jpg
     sha256: 6d4f4c983220413e34612ae6a7d85e7131e7b969481be4c05ebd3b8a4a15a094
+    dhash: b2f0b2b2a396e6148e34cc34e4c6ecc4e4cef94ae2f8d970d0f8d2b4f560e390
+    art_dhash: 2694c31dc61c86148e143e343eb45c36cc77c8d6ece60cceccceccc6e4ca64cb
 - card_id: doji_hisato_clan_champion
   printing_id: three_dynasties
   files:
   - role: front
     file: doji_hisato_clan_champion.jpg
     sha256: 422d1776309fc736f662b29fda17a9d9bf6b99071ca137943080a984d3b40fe2
+    dhash: b2b0b072ab86c13ce13686b6cc74c40ea63ef94ae2f8c1f4d9f8d954d568f210
+    art_dhash: 87922b12a92ca12ee13aa1b2a6b3ceb3c6f28a74c97d8ca7874e8737427ee47a
 - card_id: doji_kaishime_experienced
   printing_id: three_dynasties
   files:
   - role: front
     file: doji_kaishime_experienced.jpg
     sha256: a44295265b643a3bc289b6a77f808bcc4c996b21d80afefd74ae19b7021588ca
+    dhash: b5b0b2b2db1add18d828f788f428b86eb912dd48c2f8f2a8d1dccb54f130f390
+    art_dhash: b309b318b718fd18b98cfab4f7a4f504e6c4e4d4ef246862784e704b1913953b
 - card_id: doji_mashiro_soul_of_doji_tajihi
   printing_id: three_dynasties
   files:
   - role: front
     file: doji_mashiro_soul_of_doji_tajihi.jpg
     sha256: 4afa0938d20b9ce5190cebc010cc5d1b64ac9d5234dfacc07ec4ec1caf06e325
+    dhash: b6b2b232fe82fdc8fd88fce0f98af888f994f948e2b8e0b8e9d8e290f160d390
+    art_dhash: dec1df449d4ddd89dda4fc8dfdd1f0f0f851d8c8f989ba8df884f985db84fb8c
 - card_id: doji_miwako
   printing_id: three_dynasties
   files:
   - role: front
     file: doji_miwako.jpg
     sha256: 9dc8b3b285f5bb47beae8374b85f3c060948a9d3ffed194140b4520fc45ec117
+    dhash: b6b2b2b2e980d344cb70c7d283c2a34083b0cd60c2fce378f9d0f1b4f330f890
+    art_dhash: d980d360b320ab448b58c96097418551c3d183b38fd321d0c368033063b843b0
 - card_id: doji_rintaro
   printing_id: three_dynasties
   files:
   - role: front
     file: doji_rintaro.jpg
     sha256: b7a7a4b4f2e06391b3659c9c5420253e1830c6bf24a77278fd3a87a20a11a9d9
+    dhash: b4f0b2f28cd8b8d8ac8ebc9682b08b9c8394edc8e298e0f0e3b0db34d534f690
+    art_dhash: 4cc858d872c870c874a84d8e5cd37cda789c42f842960b9c0b9c0b16039e2b9e
 - card_id: doji_shuji_soul_of_doji_nagori
   printing_id: three_dynasties
   files:
   - role: front
     file: doji_shuji_soul_of_doji_nagori.jpg
     sha256: 0566bedff8b771c44a756002261b6a2524fd2466ef95f63daa77f73e16339f18
+    dhash: b0f2b2b28348c7a2d298d668f760a270e738f340e2f8d9e4d178f398f530d390
+    art_dhash: a26c855695e2d393d194d69cd6dcd6644e6c6768e7507272527846f84538e738
 - card_id: doji_teru
   printing_id: three_dynasties
   files:
   - role: front
     file: doji_teru.jpg
     sha256: 4bf4067eb8ea3991c5b4b7952eea1eb3b693f76c3bf95cb6c8532d3b48e9b361
+    dhash: baf2b93288f899c284b0cf1e87ec9d6cba4ced4cd2f0e178d054eb54e0d8d390
+    art_dhash: 98fc99f899c831c284b484340f189fae9f0d0fc41f2c1f6c1b6e28662aee9a6e
 - card_id: doji_toju
   printing_id: three_dynasties
   files:
   - role: front
     file: doji_toju.jpg
     sha256: 2b60e8e4f84fb83aaf8e244889a4b1c2e03062be093470d077b57f050b371b11
+    dhash: baf2b932f98ced88e780ce90acb2d8b0b7a0ed60c2dcd8bce0d8d1b4ed98e390
+    art_dhash: f914ff8ccf84cb88cf84c7a4c6b08c508d904c926cb078a897286db867a464f0
 - card_id: doji_yasuko_soul_of_doji_takeji
   printing_id: three_dynasties
   files:
   - role: front
     file: doji_yasuko_soul_of_doji_takeji.jpg
     sha256: c81ec845ad1017964c3dcd81fd57e6586be7e403add05be3cb6b7b25fa51f8af
+    dhash: b2b0b2b2c5c8efc4eea4ee8ced2cac98ac9cee48e0f8d3b0f1b0f1d0c5ace390
+    art_dhash: 89c4cdedcf458f51ceb1eef5eea5ca85cd5dcd4ded8ded8d6c8d6c8d6c8d6c0d
 - card_id: draw_your_blade
   printing_id: three_dynasties
   files:
   - role: front
     file: draw_your_blade.jpg
     sha256: bfe13427bf20caaa9f4e953064d9b7e6c0510a0e97ff56821c94c0e4a12ae6dc
+    dhash: e9acee8ce858ce68ce6ac62ac63aec38ef0ce710e558e598f970ed24fe80cf0e
+    art_dhash: d080d850ca55de6dd86ddc25ce65c665c635c63d963dd62dca2eedbcfc3cd896
 - card_id: duty
   printing_id: three_dynasties
   files:
   - role: front
     file: duty.jpg
     sha256: 396367414a5e9b3c78b1fd7f8fc2624cc997d7ca5a51eba1e02ec82aad686433
+    dhash: f9c4fcc4f4f0c296c44e8cb694ce8dec8f20f320cad4ea52e560e530f690cf0e
+    art_dhash: 12a374e4b4b69497849784a78e6f8c560cd344d6245614df15df597559705923
 - card_id: earth_dragon_experienced_3
   printing_id: three_dynasties
   files:
   - role: front
     file: earth_dragon_experienced_3.jpg
     sha256: 1b98bd37985c179eb236df4961344763192277f58955061510b99e0c51f512df
+    dhash: b4d2b332d1ecd372c772e738e6bce6f08ed2fd40d2e8cae0fd50f944fd50e390
+    art_dhash: 31f621f2a37aa36b877b8e73cf32cfb667bce7b8c698c6f0ceb06e734edc6e5c
 - card_id: eastern_domain_hantei_xli
   printing_id: three_dynasties
   files:
   - role: front
     file: eastern_domain_hantei_xli.jpg
     sha256: 9c208dadc70fe07c53f958c542d2949512df3a70d20c0b499338ae5b7a2ae662
+    dhash: eabca07ccf7ead3edf3cae3cf63ed9fec33cc69c815e95569d56c53ee2bac69e
+    art_dhash: d273a63b5799a799e6b40eb057b017c4d7c023a0a1c1f941ed21f0e0d4a0ca10
 - card_id: embers_final_fire
   printing_id: three_dynasties
   files:
   - role: front
     file: embers_final_fire.jpg
     sha256: d683e0cf6e2ea1a8d1770ccce2bbdf07824321a05230339b2de41e5edf4fd003
+    dhash: acdce72e9f00ef00e4c8e968c8ecc8c8e55ae518f3b0e4f8e368f530f4d0c55e
+    art_dhash: 3f013f007f005e00cf04cc8ccccccc6cc96cc96cd0e090ec90cc98ccd8e99942
 - card_id: emerald_hills
   printing_id: three_dynasties
   files:
   - role: front
     file: emerald_hills.jpg
     sha256: 38aea708d6337339fdea60cbf6e056bc599abc1a4bec750b01522bb7acfe3ad3
+    dhash: b450f292f91efecacc4ee37090cc8b129b22e320caacee60c8a4e968f320cabe
+    art_dhash: 84eee18e734ffdcdbe559ac89d66dc0f5529e27831ceb0c42725173517537f4b
 - card_id: emma_os_amulet
   printing_id: three_dynasties
   files:
   - role: front
     file: emma_os_amulet.jpg
     sha256: 4191dd758bffdf2c00ddbb3fbebdd76d889f0d9835a25cb4eb012c9f87ed2e34
+    dhash: 9ee29bc2d2b8c07084708270807082609970e1a8d46ccbaced28ef70f0b0cf1c
+    art_dhash: acdcaab890f0a072827202320072027202788278807886700270027012709168
 - card_id: enginoshi
   printing_id: three_dynasties
   files:
   - role: front
     file: enginoshi.jpg
     sha256: b0b23c921ad4c2097685085e1e71332a33a9a6b4b036b7f74ff3ecd7e42cf438
+    dhash: 9aa298e2b4c8b8d8bcf8b2b8a79cc29cdb02c32ccabcca2cf370d5c4f0b0cf1c
+    art_dhash: 6fc06c4c34cc30cc78d478f0acd828ec20b56695679c6f8cc71e831e96e39f27
 - card_id: enlightened_ruler_experienced
   printing_id: three_dynasties
   files:
   - role: front
     file: enlightened_ruler_experienced.jpg
     sha256: 7fa1f9f098690d2fbb9a06366b2c2fce7acaf97ab9bb57e0e9abc4c8284e1558
+    dhash: ab3ca29cb22882b8958cb744876ca6ace73cc69acddecd96cbf6cda2c6dac4da
+    art_dhash: 6275a23cc63c46384a98829985862586230723460a660d26642646b666b45ba7
 - card_id: entreat_kyufoki
   printing_id: three_dynasties
   files:
   - role: front
     file: entreat_kyufoki.jpg
     sha256: eb8435b8514be42b74141ade7279e3b96df1ea5005dacb088e2a6ee553c7b797
+    dhash: b2dce13e88acc8cc9cd6a49efd80be82e5dae718ed28ed78e1b0e15cf4d0c55e
+    art_dhash: 14a31ca454e458e49964b8c668d92cd14cd74c9e5d9cf580fe817ce16cc9d961
 - card_id: erosion
   printing_id: three_dynasties
   files:
   - role: front
     file: erosion.jpg
     sha256: 5ef0eaf1c9c9ebf0afafd691934f452374f97d649815d1f0b77d16bfb21c93c8
+    dhash: b954f0e099f08d6289d085e4c5e4cc96e55ae518e4a8cca8e9d0ea78f4d0e55e
+    art_dhash: 39f013f079e20d6a997949d899b812ea0b6215e3097284b48c76089a4dddd54d
 - card_id: excellent_armor
   printing_id: three_dynasties
   files:
   - role: front
     file: excellent_armor.jpg
     sha256: 99fc218f11ddb5cb487aff6b1d7a7d447bb29f0914f72420842920799ae830c3
+    dhash: 98b29892ceac855e92b6e334e5dacd6ecd4ec128c8f4ca9cdfacc74cf2b0ef1c
+    art_dhash: aaaacaac9aa69576255b12b72ab9a17ac2bee339ece9edcac96e19e609ee8cce
 - card_id: expendable_resources
   printing_id: three_dynasties
   files:
   - role: front
     file: expendable_resources.jpg
     sha256: 62ce8696ceddaa72bc897746a55223937c6fa3c76172245883454975f04a025a
+    dhash: b940e71adcd2b8dad958d898d98ce3169b22e120c49ce4c8e558e568f320eabe
+    art_dhash: 345299e848d5b8f734ddb4d8b95ab91e989eb89eb0ceb886fba6eb8b6b5aef0b
 - card_id: exuberant_miko
   printing_id: three_dynasties
   files:
   - role: front
     file: exuberant_miko.jpg
     sha256: 548708e8bcf5b6b3df88fd7aed230d0ab39991acc6a77eb1fa86f85ecd19089d
+    dhash: aa10e29afc789e509e7abca8dd228d668f26e120d2acf9b0e4e0e238f320f2be
+    art_dhash: 732ef83cec593c502c7146543e592cf92cf27d10d930b47b797309730d73cf53
 - card_id: factionalism
   printing_id: three_dynasties
   files:
   - role: front
     file: factionalism.jpg
     sha256: 0015f66f7bc543fd9cde640019fab5ec0fa7b565de18f51fbde0b6067e16bb10
+    dhash: f574f0bc91f0b97299e091c0e192e19a9f20f540ca54e8c4f542f920fe80cf0e
+    art_dhash: 211d117131b869b97179197039d031c011c091c833916199c119e1998b193119
 - card_id: fall_back
   printing_id: three_dynasties
   files:
   - role: front
     file: fall_back.jpg
     sha256: 509e84a1e1f1cb7be9dd2587c8e0aa01b3c146a85a6e8be5c35081d96126af0d
+    dhash: f2b4f17c95beb5b6e274c6ae8a348a24cf24f710d0a0d0d4ca44e738fe80ef0e
+    art_dhash: 1d9f159eb5af75b762b256dad46ac72586a584a594a94b291b2d2a339cb29d92
 - card_id: fallow_fields
   printing_id: three_dynasties
   files:
   - role: front
     file: fallow_fields.jpg
     sha256: a8c4821eaf1e2d4ec74e7c22bdcd3ab53b3b08cce8ab8bd5c234aa62cc82ecc4
+    dhash: b750f132f630c4a0b26cad14ba62ac629b22e320c56cd450d4e0e4c4f330cabe
+    art_dhash: 7c0aee02ae328cb18eb463175b6662f2ed866b4a47c676614a73d86b35417f03
 - card_id: famous_bazaar
   printing_id: three_dynasties
   files:
   - role: front
     file: famous_bazaar.jpg
     sha256: 44d527dcc1665ff17839e61f6e8c414a8c3f8e460e58547cd1209a16ea4043a5
+    dhash: ac50e31ab60aabaae4eacc44a6e4a56abf26e330d0a8d664f2b0f370f320e2be
+    art_dhash: 29cb7e0a6b254b276a86e2656ca5adc585679c6514766cb22ca32f656d696f43
 - card_id: far_traveler_castle
   printing_id: three_dynasties
   files:
   - role: front
     file: far_traveler_castle.jpg
     sha256: c91c6d3147c77d573c0240497a67d37391ad70e9e1239f4d0d967cb3e3422aa9
+    dhash: fa8ce9ccf98491c48e7a93fa9c5cd37aca6cc68cb6d0e574c328e1b8b690c69e
+    art_dhash: 70ea16d280fc917a871e06ce38560dfe30ea08d61e925e12c6da22ad56af4ea9
 - card_id: fierce_blood_of_the_earth
   printing_id: three_dynasties
   files:
   - role: front
     file: fierce_blood_of_the_earth.jpg
     sha256: f2a3fd9eb84e7de504afd26d6080e2af8cb6bb2483bc3363ccc090c2991c2a80
+    dhash: b954e6daa364a3a4e3e4dce2d8a2feeee45ce558d2d4d52ced88e5b0f4d8e55e
+    art_dhash: 4f794b7863a647b6c7b2e3a6ebf2db6adc6a9ce3bcb3bab3fcf3b4edbeec5d6e
 - card_id: fighting_unrestrained
   printing_id: three_dynasties
   files:
   - role: front
     file: fighting_unrestrained.jpg
     sha256: c6945b4b533b333f23e0b4a235ecf5246ac1a608f053b25765733dccb56dd1b4
+    dhash: f4a4e2dcd08e9256e4cab4aa811c85749f26f700c8d8d524f2f0f920fe80cf0e
+    art_dhash: 86cdb08f80c608c6b263e441ccc38cd82cac6129259e069c157905b407224ce3
 - card_id: final_duty
   printing_id: three_dynasties
   files:
   - role: front
     file: final_duty.jpg
     sha256: 0aae94a4303d8024baa04ca4171f934690d47c8b6cc6d5a28b86d9fdad2ba23e
+    dhash: f2f4f938c630f09e819890b2c6c28796af26f700f568e648f270f920fe809f0e
+    art_dhash: 1da80cb8e219fa9ff88cc19c09dd109a10ba075b8cc1c4c14594078f2d1f60d7
 - card_id: fine_silk_merchant
   printing_id: three_dynasties
   files:
   - role: front
     file: fine_silk_merchant.jpg
     sha256: 596cfeb19521f569ea21442c43305c19166f861021225644006d62a0e2403663
+    dhash: b950eb5adc48de60cc30c4a4c0e0e1f49b26e330cbecda74f970e960f320f2be
+    art_dhash: ae4cbc6c9e6c9e659e74ae759819cc98cc948c9448f138e0c2f2c8f8d16ef707
 - card_id: fire_dragon_experienced_4
   printing_id: three_dynasties
   files:
   - role: front
     file: fire_dragon_experienced_4.jpg
     sha256: 1d8e0fb65020384eea9f9e80a16e8d62c6851b631c62a5aafc4c503916cb04bb
+    dhash: b2d2b23294fad4cebcceaac4f99cf294a554f948d2c8cae0fd50f568f2b0e390
+    art_dhash: 24da2aeba3e7a8c6f88e7d465ee61be62d4eabdbfa96d29ee39e519cc556ac56
 - card_id: fireworks
   printing_id: three_dynasties
   files:
   - role: front
     file: fireworks.jpg
     sha256: a5c33435906b7cdb14bda682609152a67266c9b4a5eaf6f69b8b218a87e242b4
+    dhash: ab439932ff04ff00fd02fd18ed50f0c2c318c328cd2cd6a8f930e258f0b04f18
+    art_dhash: d746ef44fe80bf00fe00ff00fd03fd03fe10fd19dd08d159f313e8e5c191c31c
 - card_id: flanking_action
   printing_id: three_dynasties
   files:
   - role: front
     file: flanking_action.jpg
     sha256: 3a659c514b127df4962d2e7f1d44cabeee2c8433c8e1907c60e1417957d5c0ac
+    dhash: e754e29c9d90c72c87b4e5d8c7c88b88db8cc704cbacc6a4ea58f930fe809f0e
+    art_dhash: 359b3590b590a3948b16a9a64e9267ba6f9995ccccecc7ccc3a41a94aa88b386
 - card_id: flawless_tetsubo
   printing_id: three_dynasties
   files:
   - role: front
     file: flawless_tetsubo.jpg
     sha256: f5299e7c69c6e60452062633441ed43d8a60d6d2189b33a5ad4ee7d40a23e32c
+    dhash: 9f6299828df886d0a1f0f1b8b848de78dd30c32cc13cf150e550ed88e358c71c
+    art_dhash: 9dfa8dbc8d7886e8c6d8c3d0c330c3b0a1b4b0dcf0c8bc6c9e6cba34bc329d3a
 - card_id: flee_the_darkness
   printing_id: three_dynasties
   files:
   - role: front
     file: flee_the_darkness.jpg
     sha256: a56d3a33f6c56236d1dc903cc29bc43e647d2e7115fedd637673dd1c05a3e5cb
+    dhash: eaf4e518aee0bf20dba0f7c0c3e0cf8a8f84f680e468f532f1b0e928faa0ef0e
+    art_dhash: 47b34bd05ef05e605aacb3b0b3e013e0a3c9af40cf64cbd1cba89d8d878a8782
 - card_id: flooded_pass
   printing_id: three_dynasties
   files:
   - role: front
     file: flooded_pass.jpg
     sha256: 66f9ad22cf6ab196c9384de3e50442e110bc4ac139d4328c07fd35008794c7c1
+    dhash: f4f4e290f5b2fce499e0c8e28740ce12df20f4c0c4ace0e8d484f960fe80cf0e
+    art_dhash: 779af592edb0dc56e4f674f033e432e5b0e1d93549e40f289b40a6219e3bbb30
 - card_id: forced_conscription
   printing_id: three_dynasties
   files:
   - role: front
     file: forced_conscription.jpg
     sha256: 2652835871dc9b8ba2e1586d26cc80e25c2c751ba220b691fae86d8953a756f5
+    dhash: fadce65ce6b4d4b296b2d6b4d7149136ff26d704f892ea92eaa8e758fe809f0e
+    art_dhash: c481e491e696b491255566552ea584b16695a495aeb0abb3ad33257335b3b572
 - card_id: forest
   printing_id: three_dynasties
   files:
   - role: front
     file: forest.jpg
     sha256: 02e2dbb3404856598453324dfc7418fbfd69e9f81772d518a88068deecafbbe2
+    dhash: b950f4e295acbd2cf99af8e2b0c4b512bb26e320d54cd0f8d9a4f120f320e2be
+    art_dhash: 16aa75ae75ae6daeda2ef8a87389f099f4a3f86974c0b4c235c96e3975156f07
 - card_id: fortunes_folly
   printing_id: three_dynasties
   files:
   - role: front
     file: fortunes_folly.jpg
     sha256: ab148b4c7e83ef80f8b44d89d32522c28aad4ee9206bfa78a48e1a98407b1299
+    dhash: b690e39ab3f8f1b8e83e904cb704b340bb26e330eaa8ccd4c964eb60f320cabe
+    art_dhash: 63f863f862f8619ce7aef8b6e11fcb292065104f7654362267026368e368674f
 - card_id: forward_camp
   printing_id: three_dynasties
   files:
   - role: front
     file: forward_camp.jpg
     sha256: 1f12e214c4f498949e72d15e2940eb1b38f0f0156cddf29e6cf44e50136c5609
+    dhash: a6f0e19a8e00c2cc8a628aceca528e5c9f26e320c9ccd190c574e128f3209abe
+    art_dhash: 0c020c000a020a86a2c6c6c91e611a6952ef0ae98b6bea4b1a691a4d0b4c7747
 - card_id: fresh_recruits
   printing_id: three_dynasties
   files:
   - role: front
     file: fresh_recruits.jpg
     sha256: fb2a06c15154695d9fbb1db3005fc4a4756e407b99820cbc6f1908b19ef1de4c
+    dhash: 9cd29b128f84ebc6eca6e61cccb6f0dce8e8db2cc1fcc1b8c9acc56ce8d8e0d8
+    art_dhash: 1d8febcbcbcbc483cca3eaade88c662c8cab88bbc0b6d0ebf8dcb0ed8ce99714
 - card_id: from_every_side
   printing_id: three_dynasties
   files:
   - role: front
     file: from_every_side.jpg
     sha256: f4d9b760cdcc9b6b32d0650218cb9f76317fd6160e4406a34c931021b3916fec
+    dhash: e99ce64cf9f0f3e8b798f75cdb7cc9bceb28f704d344e5c2e900f9a0fe809f0e
+    art_dhash: 78eba5aad2fad3ece3ec63cc65ace59cf69cbb6eb74a932cd1b69b9ec91ce32c
 - card_id: front_line_fodder
   printing_id: three_dynasties
   files:
   - role: front
     file: front_line_fodder.jpg
     sha256: da24fdb51767228e3acc946da8680fb88a9158b34460710803a15bf714dfb2f2
+    dhash: 9ca29ad2e3d08364c16899c893d2836a8a9cd31cc25cc568cdd4e55ce8d8e0d8
+    art_dhash: e7c983eaa332e334c964a164b1c9d1d4b1f2a2532769166d432d4a8d18cc9716
 - card_id: fubatsu_no_dachi
   printing_id: three_dynasties
   files:
   - role: front
     file: fubatsu_no_dachi.jpg
     sha256: 93306b3cf87a0e994302af3c973fc08ac5fae19cb1bd3dae5a4127652a75c8fc
+    dhash: 9f529bc2af80b40abc189c409d48af52bf1ec32cd534dbf4eb20c914f0b0e71c
+    art_dhash: 5f9b4da84d002c35746c39523e2219843c383c073d003d463e682f513d1b1d1e
 - card_id: fujin
   printing_id: three_dynasties
   files:
   - role: front
     file: fujin.jpg
     sha256: 4500c80948a67127ebe19afcb59c270b4a78321d07f852356b730c164adb73a3
+    dhash: bdc2bcc2b63ea236c378c6f28c828c66d84eed40f2e8d274f270db38e898f290
+    art_dhash: 348f723b6a36a336c37cc33c867186728ee18cd18cb51ca798679867d86ed84e
 - card_id: game_of_sincerity
   printing_id: three_dynasties
   files:
   - role: front
     file: game_of_sincerity.jpg
     sha256: 2dc57f8f12f620daa09dbeaef0c7cf3b2950053e8e3e39bcd513e03eca94751d
+    dhash: e8cce228ecccca9ccb84a2a2a6ecc5caff82f540d6acccd4f130f370feb08f0e
+    art_dhash: 38e9ecf4cccd94f6839d838f8be4eaa6cab24ad16a64456c15eb8debc5cde5a7
 - card_id: gates_of_persistence
   printing_id: three_dynasties
   files:
   - role: front
     file: gates_of_persistence.jpg
     sha256: 717db222067fe857b4df845a82ffe79af29c04efdfb180cdb394eebbfef05a3f
+    dhash: bcd4e40cec4cc00cc60ac28ac10cc22acc1cce8cb658e5788a38e438b680d68e
+    art_dhash: 8610d20348c362814101c303c1a103b176a3f043e063c9294c27c0a743a347b3
 - card_id: gekko_soul_of_gozu
   printing_id: three_dynasties
   files:
   - role: front
     file: gekko_soul_of_gozu.jpg
     sha256: 044e28fac7c0224ec3b77cc55278c3fdf5eab394e02cb5455c146d2fdfdf9b64
+    dhash: b8d2b172fc02d0b094b8a428ef50fa92bb90ed40e2f8d6b0fb20fd00f490f390
+    art_dhash: f885c322e1f090b8b49c20ac6c3c44345c30ca50ea5062c8628aeb89eb19e908
 - card_id: genbu
   printing_id: three_dynasties
   files:
   - role: front
     file: genbu.jpg
     sha256: 6a2fcfaec549e28b5cbea95c45535128d961834f99d4c937925f814d91a0b503
+    dhash: bd42bcf2ac7cc8f8e27c832c832ea38ee38ee74ce2f8d130dab4f270d578f690
+    art_dhash: 2c6c187ea0b990bcc2fcc27e362e972c43368337811f238e678ec78ec38ec746
 - card_id: genjiro
   printing_id: three_dynasties
   files:
   - role: front
     file: genjiro.jpg
     sha256: 1cf17453444a5d508024106f47061464e0cb4755df154d3aaae00919b063f1c4
+    dhash: b9d2b0f2cd7c8ff0df0ece5e86488f46d9e6fd60f2f0ed90f510d564eac8e390
+    art_dhash: 9d3e0dfc0df51db09f8397278e6e866ac64e96cc96450f454f27b9e698e2a9f3
 - card_id: gifting_ceremony
   printing_id: three_dynasties
   files:
   - role: front
     file: gifting_ceremony.jpg
     sha256: ccd352eeb11da9822492419f3cdfd84f635d9e3a14d836b3e564e6da6ac47525
+    dhash: a6c4a30aea30fb30bb20bb30bac09ba4f7a8c6dac5bec59ec5d6cdaac6dac4da
+    art_dhash: 765bd618ff10fb90f712f31af312b312bb1039da3fd83cf237d235d057905384
 - card_id: golden_obi_of_the_sun_goddess_experienced_2
   printing_id: three_dynasties
   files:
   - role: front
     file: golden_obi_of_the_sun_goddess_experienced_2.jpg
     sha256: 572edb565e51a6031ef72c30c0a56bce2ed0ad8cad7add3d7e61456f93d5d0bc
+    dhash: 9b529b72f0c6f0e6e566e1e6c374f0a4e72ce338e1bcdaa0cb6ccd2ce2e8cf1c
+    art_dhash: 29c7e0c3e0c3c1e3c863e963e923e8e3e173e371c350867e64b4e4a47124c726
 - card_id: grateful_reward
   printing_id: three_dynasties
   files:
   - role: front
     file: grateful_reward.jpg
     sha256: 798288e7cb0642e4fcca66b3e4ca960baf7aeada2a763dbc7d7ab9b916fc11a2
+    dhash: f84ce3188c7ea602d260da929b868bac8f02c70cda64ca94f550ea70ee80ef0e
+    art_dhash: 4dd11c3b884f0d035401b670a6729274925b528b13a51b861ad61b841bac89ad
 - card_id: greater_sacrifice
   printing_id: three_dynasties
   files:
   - role: front
     file: greater_sacrifice.jpg
     sha256: 6fd093ab6020e75cf03ba1ebd10fcd6bdd64c8ff022e8e51e847ea8c348dd276
+    dhash: ead4e31caf8689ced84afa189d38db30df26f700faa0d564f2a0f290fe80cf0e
+    art_dhash: 7e777497e707991751c5544d9a6fa9aaaeadbb149b14193c919ad23a93269527
 - card_id: guided_by_honor
   printing_id: three_dynasties
   files:
   - role: front
     file: guided_by_honor.jpg
     sha256: b6b55cb1b97a015246202610492ffabb43a738d70ba9a84e6242063af5a10e69
+    dhash: fae4e298f020d03ef838f878e858be54ef0cf320c5acea52caa4f8e0fe80cf0e
+    art_dhash: c061e831f230bf31b03bb02f78b8b86cf86cf8bcf86cdc3e7f4e3e5a3e5acc5e
 - card_id: harsh_choices
   printing_id: three_dynasties
   files:
   - role: front
     file: harsh_choices.jpg
     sha256: e7c8a832756bf523a415c4e6a89a8a501c5afec07c8aefcea64fea18533f5b40
+    dhash: b574a33ce2869732e526f896aca6cb86d73ac6dac5bec5aee9aecd8ac6dac4da
+    art_dhash: e2c3e0c3e282a790b713b533e823d813e892f8937c3355812fa1cb469e5ffd27
 - card_id: heart_of_honor
   printing_id: three_dynasties
   files:
   - role: front
     file: heart_of_honor.jpg
     sha256: d3824c2be3ccf4041c53974e67fe15d38967ddac30b79cf05e9a2882dbbdab97
+    dhash: f4f4e2b8bcc0f878e936e236e476d8769f26f320c664cae4d8e4f6a0fe80cf0e
+    art_dhash: 34687d547ce8fc58f961f377f232f333e23bc23be4bbe4d7c9329973b86a38eb
 - card_id: heaven_has_no_justice
   printing_id: three_dynasties
   files:
   - role: front
     file: heaven_has_no_justice.jpg
     sha256: 1f51423673328f853c7ad3c0bb322124cbb11508200061aff9c9ba06100a2dd8
+    dhash: b8aaeaa6d8c2f8ccb2ccb4ceee8e90cc955cd514d94492eacc54e948f4d0c55e
+    art_dhash: 78cdb8c919c829c8b8ceb2ce32ce74cd64e5e4c7e4a6d4a764ce34ce34ce1566
 - card_id: heichi_gengyo
   printing_id: three_dynasties
   files:
   - role: front
     file: heichi_gengyo.jpg
     sha256: 15d0a1ac11d9b20090e8122df94a7c2578e62ef3f7aab5a19f975e0131b79a97
+    dhash: bd42b772e4729070ba32e21c88bc9926e130f560e2b8c834da5cf270f170f390
+    art_dhash: e0702479166a21727a387a99f29ac21ac21c029e89ae1977393369b9e1346130
 - card_id: heichi_ukon
   printing_id: three_dynasties
   files:
   - role: front
     file: heichi_ukon.jpg
     sha256: 750ce0fc0e3f4257e0c72cb5806963196c2be9e2b9dbbc817ef505c318b19197
+    dhash: b962b1328a2cd4a69cbad3b0d9b0d53ed128dd48e2b8e078d530d064f690e390
+    art_dhash: 8e2a2336a736acb62cb834b8b0b432b413b9b1b09470953f913f912a9368914c
 - card_id: heichi_yachi
   printing_id: three_dynasties
   files:
   - role: front
     file: heichi_yachi.jpg
     sha256: 25bafeafed282e523fb75cc99f6758618594f7667ce034d58ac916bbd15166ce
+    dhash: b952b372ae60a646bc84999ad268b0e8b938f158e2b8eb70f530f8d0f690e390
+    art_dhash: 1d2256626663e7226ea36c86398639ca98cae648516850ec74ec32ec71b87918
 - card_id: heichi_yuuka_favored_by_the_celestial_dragon
   printing_id: three_dynasties
   files:
   - role: front
     file: heichi_yuuka_favored_by_the_celestial_dragon.jpg
     sha256: 60b7e6d39a5416fb3c8cd6ff6228847287e7817ceffd090ce5e2228b63b51f5c
+    dhash: b5b2b752fe389a308b1cf312d922d2c0b440bd48e2b8d058f0f0ea98f130e390
+    art_dhash: df387c2c3a349a101a0c5202931ae358f999b109b261f2c15641544164483d6a
 - card_id: hida_adokenai_experienced
   printing_id: three_dynasties
   files:
   - role: front
     file: hida_adokenai_experienced.jpg
     sha256: 947330fd49100861efba6146d73a3993a0446604218e2ec1e49fedbb0f052cf8
+    dhash: 9ee2be52953eaaa6b4329032f25ac85a9672fd48f2c8d970f8b8eb60ea40f190
+    art_dhash: 41bb69037683549350336437b9933293321be239d259da499a59ac19b6e93a6d
 - card_id: hida_anshin
   printing_id: three_dynasties
   files:
   - role: front
     file: hida_anshin.jpg
     sha256: 7678a214d355589e0ecf7d4dbd6e307a33e6aa3fb2e9e0daf7db6a2dead65c06
+    dhash: 9ab2bb328ccecc649e788e5a8a5aa25aa09ce940f2f0d4f0f0b0ea60f0e0e390
+    art_dhash: 3eee9c669474997492749d748c5c9e688e29922ae26c526c524c40ce4488e25c
 - card_id: hida_gochou
   printing_id: three_dynasties
   files:
   - role: front
     file: hida_gochou.jpg
     sha256: 3564805e7e542e0c81eed704e1fa0ffe68e965a8754b0af63a513ec664962383
+    dhash: 9ab2ba32e668945888f8e0e0c4ce859eb1d0f540f2f0d160f170fa60f0e0f390
+    art_dhash: e26cad788e58255808f898f8f8f0f0c0e491c4c382ce8c8ca98ea18bb5d2b1d0
 - card_id: hida_kyuso
   printing_id: three_dynasties
   files:
   - role: front
     file: hida_kyuso.jpg
     sha256: f9d6aecdcb1d9af535585d6638b261f6980746541bb7b811bf4ece9801d0eb3c
+    dhash: 9ad2b932d180d132f9bc99c2b2c6dceeeb2efd48e298f970f870d360f0e0e390
+    art_dhash: 75c0d1319533a133b12bc9f472b65bc999cb2ac3aaf6eae6dca6dd36db36d5b6
 - card_id: hida_naguriko_soul_of_hida_yaheiko
   printing_id: three_dynasties
   files:
   - role: front
     file: hida_naguriko_soul_of_hida_yaheiko.jpg
     sha256: d773caa47218ffbf429e92b00a510651021503a0429f31306e5a8a8f1e2b5bbe
+    dhash: 9eb2ba72e678bf18c31cd79cc69ce3b8f3a8ed60f0f0d320e978e178f0e0e390
+    art_dhash: c778169cb49ceb0c630c970c975c979c869c86dcc6dcc694e394e3ace3a8d369
 - card_id: hida_rikako_soul_of_inexperienced_hida_o_ushi
   printing_id: three_dynasties
   files:
   - role: front
     file: hida_rikako_soul_of_inexperienced_hida_o_ushi.jpg
     sha256: ec0f799cc0cd29a6daf2b45499a798291ea07c96f4b26026c8179b3e0b7ee9c7
+    dhash: 9af29ab284c68062d932a3b8921c985c98cafd48e2d8d270f170e168f0e0e390
+    art_dhash: 88d304638861a061b02a993b4bbb23ba229a2256320e335e3858393d386d398f
 - card_id: hida_saizensen_soul_of_hida_daizu
   printing_id: three_dynasties
   files:
   - role: front
     file: hida_saizensen_soul_of_hida_daizu.jpg
     sha256: 457be00ff10cb0a4008f7b3653988ca2ec71623cd6633fe85db8722864bb74ee
+    dhash: 9df2baf2e784b900e8b8e8f2bce0f8e2f05efd48f2f0d060f830ea78f0c0e390
+    art_dhash: ab82af84bb0471147098c83cf0a8d2b9d0e02db098e0f9b4e0f5f46dd47ff87c
 - card_id: hida_sanjiro
   printing_id: three_dynasties
   files:
   - role: front
     file: hida_sanjiro.jpg
     sha256: ffccbbbdcaceef800471c3bf7708f2faa2d7a27321cd8b944be1bb4137808460
+    dhash: 9ab2bab2cea0bd60f8d8e258d23cc17ae0bee548f0f0e8a8e9b8d870e4c0e390
+    art_dhash: de909e00bd40f960fcc0fa9cc24cc24cd27cd27ed29ad66ac36ee9aee29ee2ba
 - card_id: hida_toranosuke_clan_champion_experienced_4
   printing_id: three_dynasties
   files:
   - role: front
     file: hida_toranosuke_clan_champion_experienced_4.jpg
     sha256: 7e7c3f8612f176235d3f5dfda8fe9b1e2c9ba4120695f246101b4c7fdf966df0
+    dhash: 8dd2bc72b1aeb3bed3829b22ad38c74ac732ed48d2c0e1e0f878f560e050e390
+    art_dhash: 61f731b763b7e3b7e7bff2d5b2e3bb332f2e5d2c6d358e8d8f48871a873a87e8
 - card_id: hida_tsushao
   printing_id: three_dynasties
   files:
   - role: front
     file: hida_tsushao.jpg
     sha256: c7de7550eb255e7129bf81f0d9204d98a4b2659ffdd71e2f8b2e67a1d87ff765
+    dhash: 9eb2be12e4eee0b6c0aeadcec9dc92f486ecfd40d2a8f970f170f970f0e0e390
+    art_dhash: c4ad64f7a4dac0b3c0b3c09f88ce59ce4dec89dc92dc23f626fe96eec6ee18e4
 - card_id: hired_killer
   printing_id: three_dynasties
   files:
   - role: front
     file: hired_killer.jpg
     sha256: 16d29e8475736dfe3b0d0e40e949083a5ac00b5615776f682f7a655c6178490d
+    dhash: f2b4f338a1e48af09b789b58b3da9738df28e540d344c554f860eb48fe80cf0e
+    art_dhash: 6cf82de4d1f213e01a5813bc32d833283358334937cda7c967ca6714273cb72c
 - card_id: hirotaka_soul_of_hitofu
   printing_id: three_dynasties
   files:
   - role: front
     file: hirotaka_soul_of_hitofu.jpg
     sha256: 658d215f67b1f61306385cbac21d86fcc7ed7aebf9eeea35483f7297a9882919
+    dhash: b9f2b862870083e08b688f628fb0c7f2d5eeed48e6b8db10fae8f560cc20f390
+    art_dhash: c601874017c095a19f5c9b241ba01d420f282f9687d2973086f1d5a591669dbe
 - card_id: hiruma_eizo_soul_of_hiruma_tama
   printing_id: three_dynasties
   files:
   - role: front
     file: hiruma_eizo_soul_of_hiruma_tama.jpg
     sha256: ca060b5c74d724f027da6d213279734fba4281d9fc8613158eefb3c7c0d514b2
+    dhash: 9f32bdb2ddc0cb08ec20f4c6f864b2ac85f2ed40f2f0d970f178f360f140f390
+    art_dhash: 9d44bf89bf20db245a20cc25b4e3e563c044e0d5d365630aa6a424a585f98d32
 - card_id: hiruma_okurete_soul_of_hiruma_shigeo
   printing_id: three_dynasties
   files:
   - role: front
     file: hiruma_okurete_soul_of_hiruma_shigeo.jpg
     sha256: 2de20fad9527b41a8a11ba0c35b39b38c6535c73eb93d981af37e463ff6113a4
+    dhash: 9f52bd32b322bd76b06aa252b328c2dce14cf948f2f0e8b8f170f870f0e0e390
+    art_dhash: 73297b2039327f7270627a6674436650737b632d396e12e6c2dce06ce34e696e
 - card_id: hoji_hikaro
   printing_id: three_dynasties
   files:
   - role: front
     file: hoji_hikaro.jpg
     sha256: d3c0ea4c777a63c8719dea16fa904fd39734899d45b56af7facf8d2f5daebb9a
+    dhash: b8c2b2b2b474ee2eb862cbe68bc68b96c336cb64c2dcf550f504d22cc4e4e390
+    art_dhash: e472e2b2ce325c6a767b7073d2f343e30be219e31bc31b8ba78b9713c713de33
 - card_id: hoji_shiho_soul_of_yoritomo_sachina
   printing_id: three_dynasties
   files:
   - role: front
     file: hoji_shiho_soul_of_yoritomo_sachina.jpg
     sha256: ec966bfaac57160f0812470b7315b77ceef8afcb49a2c2a8f256b28a5ab883cd
+    dhash: bae2b762d67eb9bebdbebf0efb40a0b4a330ed48f2b0e9b8f134eca8ead0e390
+    art_dhash: a47ea8bfa8bfa9bf299f6dbe6b5e6b2efb26fb62f6c025b402f483529353a358
 - card_id: hoji_tsai
   printing_id: three_dynasties
   files:
   - role: front
     file: hoji_tsai.jpg
     sha256: 02db9953b429cdb440c4aef7a3345c83beee3972d3aceee817c11d9275b6e0d7
+    dhash: ba62b122c70ecc1a87ba9ca6bc72f8f0b0e0e540f2a8fd48f1b4e948f3b0f390
+    art_dhash: c70f8a0f8c0b998b93098fbd17e72d8378237421bc53f8d8f068f0e4b0f0a4f0
 - card_id: hoji_zainin_soul_of_yoritomo_manzo
   printing_id: three_dynasties
   files:
   - role: front
     file: hoji_zainin_soul_of_yoritomo_manzo.jpg
     sha256: 7f820c62e210f749b4cb90017431918272b424a3b1f7691783c8e1d9a7b406d1
+    dhash: baa2b6f2f9a0f920a332d726ad94a2f2c798ed48c2dcd6d8e928eab8f7b0e390
+    art_dhash: f9b0fba0fba07b28632143325239b7342da7298e79da70e464b1c6998f9c8f2c
 - card_id: honesty
   printing_id: three_dynasties
   files:
   - role: front
     file: honesty.jpg
     sha256: 1b77c90e5e6678b801e414330f7e80be8b524d1783fc02190be5fce9ca131719
+    dhash: f944e0fcfad8cb38ca388b7cea56924cdf06f320c0e8d164fe52fd70fe80cf0e
+    art_dhash: ae27b6d47258c35d913d8b3d062c92bc935e1457d35bd056526656667566b543
 - card_id: honor
   printing_id: three_dynasties
   files:
   - role: front
     file: honor.jpg
     sha256: 7488676f19d3a622931223fb6bee0bb6de6fb5976775a123e99168ce06427f92
+    dhash: f9c4fcd4f04ea75c8b5c82aa831cf29cff08f320c54cc4bcf150f490fe80cf0e
+    art_dhash: 1183f8c56a67062763570a464b4551350685262d475e0b1c4a96e6def59db58e
 - card_id: hoshi_eisai_experienced_2
   printing_id: three_dynasties
   files:
   - role: front
     file: hoshi_eisai_experienced_2.jpg
     sha256: 14aede9410fa4f5e18bb1d214324b66850a58bc75ac424736dec446b5ee701e8
+    dhash: b951b1b2a6e2ae608e46de0ce500ce20dc2aed48d2bccb6cd05cf130eaa8e390
+    art_dhash: 06a00c621c749e609e621e66ac44ba06b688a512cd64d8249e218a24cc236c21
 - card_id: hototogitsu_experienced
   printing_id: three_dynasties
   files:
   - role: front
     file: hototogitsu_experienced.jpg
     sha256: 79d3b65d7c311143396c2a34fcdb760dcfb804bcd659e5108bbc60eeddb84107
+    dhash: b2f4a27ce1c4f44ad8e89f48ff68f762a71ac69ac1bec596cdaeed82c6dac4da
+    art_dhash: e3bae3a6e8c4a0cb7c0afe6898f899c8b1299f86de60fd60f362e7509655ae31
 - card_id: house_of_plum_blossoms
   printing_id: three_dynasties
   files:
   - role: front
     file: house_of_plum_blossoms.jpg
     sha256: 09a07491a38a1aecf4bb512bba3da95b180d11cfa4040fadcae5631814dd23a0
+    dhash: b9f0f2b29a129c449626a7cca6cca4c68b06e320c554e158e170f370f320dabe
+    art_dhash: 33027219c472f4e6b44b3c163c576f354ba4ea6564c76ec66cc769c78543ef47
 - card_id: house_of_striking_wings
   printing_id: three_dynasties
   files:
   - role: front
     file: house_of_striking_wings.jpg
     sha256: b81511a280d31f26af6f69a4c326a054ac9c7dd223c794e087bbb8a3c0b4a338
+    dhash: b94cdd26ff44bc348a7aa68acaaae99afd8cd6dcb6d8c764b32ae4a8b4d8c4de
+    art_dhash: 9fce0d16b786b036cc9e8ccfa3b4a76102b944654cb3558c730e4d52fc5232f2
 - card_id: house_of_virtues
   printing_id: three_dynasties
   files:
   - role: front
     file: house_of_virtues.jpg
     sha256: 2039fedc70809df15ec77bcbee634c3524f84cad6baa448c7023813871464403
+    dhash: ae70a29ab3c2d396edb6ed24ed84ee548f26e320e2f8e470ecf8e358f320cabe
+    art_dhash: 336667c1c7c3a7e3e58aeadad592dd92dd14ed84eb82e8d2c9d2ccd2cf52df43
 - card_id: hunting_tiger
   printing_id: three_dynasties
   files:
   - role: front
     file: hunting_tiger.jpg
     sha256: 47bf3c1da4313ac02e86feaf0357a3b559aeb76c58cc4dc82aa59f657e2cd796
+    dhash: 9d729eb2a0f4b320b320b3acf220f314fe20d33cc3bccb6cc9ece57ce4d8e0d8
+    art_dhash: 70f27330f32073207370713a732a73ae76aa732073227316f356ea0abf329f14
 - card_id: ibuki_soul_of_tsukotu
   printing_id: three_dynasties
   files:
   - role: front
     file: ibuki_soul_of_tsukotu.jpg
     sha256: ac0b8153566543d885eb445846f87a5feb31096fafbfb751c010b50f720e9c6a
+    dhash: b9d2b0f2ed08f68ec23cc63cfc34bd1ae592f540f0f0f8e0faacfd60e350f390
+    art_dhash: cd10dd06e4c7868e8c1e831d861e8c2e8bfeec76f43cec1ca9aae9abe1dba2d3
 - card_id: ichiro_yojimbo
   printing_id: three_dynasties
   files:
   - role: front
     file: ichiro_yojimbo.jpg
     sha256: 0a4404a9425a7c950656f180c22124f8f1f9cb7bd9a4d2c6f6c50f581a52de33
+    dhash: 9ad29b12fe84fc86fc06fc96fc06bc0eea18d33cc0fce5b8e9b4e4bce8d8e0d8
+    art_dhash: fe86fc82fc83fc63fc23f84bf88afc8afc22fc16f8067c0e681c7218c251d714
 - card_id: ide_igo_caravan_master_experienced
   printing_id: three_dynasties
   files:
   - role: front
     file: ide_igo_caravan_master_experienced.jpg
     sha256: 079c7e99eae30ea9a6603bf83a137c1989da64c774668af329f576d4792f9328
+    dhash: 99d2b972a37286b8c6ecc7cce3c8cec2cf80ed48e298e1f0f960f1f0f0e0e390
+    art_dhash: c353472447a4a4be86ae84ec87e485ec87e4c5c467c84ac1cfe08f508bc28d88
 - card_id: ide_jegu_soul_of_ide_eien
   printing_id: three_dynasties
   files:
   - role: front
     file: ide_jegu_soul_of_ide_eien.jpg
     sha256: bdde6f4283e590ba24cd0789270570dcfec8da34c5a90b37429af7766f93f445
+    dhash: 9af2ba72f18cf18cf18cf3acf128e9b0e198f948d2f4d0d0f3f0c1e4f0d0e390
+    art_dhash: f1ccf19cf1bcf194f184f1ccf28cf3a4f3a4f125e335eb11eb91eb98d398f188
 - card_id: ikoma_ayumu_clan_champion_experienced_3
   printing_id: three_dynasties
   files:
   - role: front
     file: ikoma_ayumu_clan_champion_experienced_3.jpg
     sha256: 7973f3c942f2d67e347a493680dfa9d3b05741e541d5f8d89b0ac5cce75274db
+    dhash: aeb2bd72ccc6d8cef31cd16cc26ac6ca8bcccd4ce6d8e078ecb8d874f2f0f290
+    art_dhash: b4e39ae398e6d9ac508cf20ea32e95666266a669ce4e8a6dacad66c70bcc19cc
 - card_id: ikoma_kohuri
   printing_id: three_dynasties
   files:
   - role: front
     file: ikoma_kohuri.jpg
     sha256: add6cb68aa62dad1226049b2e8c574f09733df02461e60e132f1f5ce2e09ba1b
+    dhash: 8ef2bf32fe60bc60fa60e758e378eaf4f1d4ed40e2f8daa8d034d024c4c8f290
+    art_dhash: de61bc61fc20fd30ec60eb40e750e758e768c672c37ac3dad2f293e2e1d2cda2
 - card_id: ikoma_kyoukai
   printing_id: three_dynasties
   files:
   - role: front
     file: ikoma_kyoukai.jpg
     sha256: 2b2a46e8e32c83282df0d443c4e31ffdc266974db061427254ec30f1079f8552
+    dhash: 8eb2ae92ea0cd1a4f5c4faccb32ca9a6c4a6dd48e2b8fcf0f0b0f860f450f290
+    art_dhash: cb46ca96d59679a6e9c4acc656e4fad1f266b3363b3d653392b3c8a7b4a7edae
 - card_id: ikoma_masaru_experienced
   printing_id: three_dynasties
   files:
   - role: front
     file: ikoma_masaru_experienced.jpg
     sha256: 395436d5123c9185f5f02a8392a29fda73159a9fbcf499a489f3f374877ac64a
+    dhash: aed2be52d9e299e292e09ae087f0c6e4c5c8dd48c2f4d0e0f038fa30e4f0f490
+    art_dhash: 9b6319e131e131e133e536e112e11ae10ce00f698fb88eb88de683c68db48de8
 - card_id: ikoma_tokkai_soul_of_ikoma_tsukasa
   printing_id: three_dynasties
   files:
   - role: front
     file: ikoma_tokkai_soul_of_ikoma_tsukasa.jpg
     sha256: 5f87eabcc1e4625ccc2302b7d58e8aecb0da35b0c53850d7e961332022ef2661
+    dhash: aef2bdb2fd309110f4b4f0d0f8d2f8f0b8e4fae2e2f8d4f0e4b8f230f0e0e290
+    art_dhash: dd70b959b198f518e532fcb6f4e0f8d030d068f2f889f8d8d8789874387638f3
 - card_id: imperial_assembly_experienced
   printing_id: three_dynasties
   files:
   - role: front
     file: imperial_assembly_experienced.jpg
     sha256: 48349e1f25ce2708b175dab13943d4c061a66d567984e88a1b5d1f2091d98e97
+    dhash: a8c8e71aa5a4a1b49974cd72e5f2d6f08f20f320e2d8f4f0e954f124f320e2be
+    art_dhash: 0db64da665b665b6695e6974b9743c71b87b8762cd8b69e36fdaaee925287f05
 - card_id: imperial_benefices
   printing_id: three_dynasties
   files:
   - role: front
     file: imperial_benefices.jpg
     sha256: b0380818d59908f9ca1b939eaa7467fc70e1a0a6e9dfcbbdf13e9de1e515c3e9
+    dhash: a8d4a71aaf3cae3cd838feb0bc3cfe0ce63cc7bac9cec5bed7a6cdeac6dae4da
+    art_dhash: 62bbef366f1c6f3e6f3c5abc5cbc5e70fed0ed80ee94bc6c3814bf06fc06dc26
 - card_id: imperial_decree
   printing_id: three_dynasties
   files:
   - role: front
     file: imperial_decree.jpg
     sha256: 9d02a673d424fd8c43c90bcfcdf6a9a6f675204d924f5a402dc80ca3e184242c
+    dhash: f854e71ce878fe409812de3efd70a930ab26f710d468c93ce650ee20fe80cf0e
+    art_dhash: 6e6fe86cea68e0646e407645983198174c378e3db51c5a5b5a5aca3569796937
 - card_id: impressment
   printing_id: three_dynasties
   files:
   - role: front
     file: impressment.jpg
     sha256: 4c2145eee74241fbd9cacdfa75194ee8feef6c173f6ed868ab3ba1182153132c
+    dhash: b4d4b338f3cccad6d6dad59ad4cadace979cc7bac9dedddecbaeadc2c6dae4da
+    art_dhash: 73dde75d63c59ae98a8dcadac6dace9b9d9b8d9bcc8af4eb96cb5acb1cca1ec6
 - card_id: inexplicable_challenge
   printing_id: three_dynasties
   files:
   - role: front
     file: inexplicable_challenge.jpg
     sha256: c0a4b0756a40e8d0ddecd442e4c743d368a885dcfd6440c8412f6ebe7ed6f810
+    dhash: fa94e594e688e4e48ed0a514a58cc98ceb2cf540caacecd8eb58e658fe80c70e
+    art_dhash: f08bcc88cea4cce6ccea4cea8cf84edace1a4e1a4d0ac58f958ed18ed3ced3e4
 - card_id: infamous_strike
   printing_id: three_dynasties
   files:
   - role: front
     file: infamous_strike.jpg
     sha256: 9484fec075a27e75946e650e2531d0bc0770db9ad28be4eec707cf76712f81c0
+    dhash: f454e51cfaeefabaf23ad02ad44ef13cfb24e540d554dd60ea70e988fe80cf0e
+    art_dhash: 79d7f9dcf2acf6a8d2bbe25bf02bd22bb42fb57794678557f42ff51e613ef176
 - card_id: ingenuity
   printing_id: three_dynasties
   files:
   - role: front
     file: ingenuity.jpg
     sha256: 3fb3af6932015e3552418b6a22d428c12960e305bb42c28d533ad4d7bff78582
+    dhash: fa44f974bb32974af508d586bb82bd82ff22e540c7dcd5b4f230ed30ee08cf0e
+    art_dhash: 5213756b7739a61d37451742f545c509b58735c5d385738133837d8379c0e961
 - card_id: inspiring_presence
   printing_id: three_dynasties
   files:
   - role: front
     file: inspiring_presence.jpg
     sha256: 8e9bb9a963ee828b5182d3308369307388d51ad62f10537ce7ee7742d3847165
+    dhash: fad4e518e9b4f072e692925eb20ed78ebf22f580c568c6a8ed10f0d0fe80ef0e
+    art_dhash: 49b9c9b2b034b131ea23eac36e9b8c1d1589324f76665603d60fb7953f813fa1
 - card_id: isawa_eizo_soul_of_isawa_emori
   printing_id: three_dynasties
   files:
   - role: front
     file: isawa_eizo_soul_of_isawa_emori.jpg
     sha256: 119a26a5561f195079c08c778b09936f85317967f671a7aee4d0b343c3c410e8
+    dhash: bb62bab2ad5aeddab3dad490e6f8fcdaf670ef48e0f8d974fb70e2b8e050e290
+    art_dhash: 695b4bdb49cbeac963c932cdb2b9d591d4a94ef4bad8fcd1ecd9ecf96c71ce39
 - card_id: isawa_haruna_soul_of_isawa_hachiko
   printing_id: three_dynasties
   files:
   - role: front
     file: isawa_haruna_soul_of_isawa_hachiko.jpg
     sha256: 6fc6aff1886da88b4ddbc469154d693c6d58568c2b5c80b831adeb960ac38894
+    dhash: b6f2b632bf9cc79cf1c8b9f0b3f0e3f8f3f4ed58e2f8c930fab0d9f4f0e0e290
+    art_dhash: 2f9c2f9cd79cc79ce7ccf1d8e9f06bf03af033f0637063f8c3fcd3f4f3f4b3f4
 - card_id: isawa_korenaga_tsunami_legion
   printing_id: three_dynasties
   files:
   - role: front
     file: isawa_korenaga_tsunami_legion.jpg
     sha256: 2f54ce7e1c1e5240c26de66ad40994905b41a605c85fe0c1bbff4f5c6c11e9c6
+    dhash: bdf2bab2a180f388e704d056e03e903c94dcc9c4c2d8d130f830e138f0e0e290
+    art_dhash: 71946284638463c967016683e44ba067a0b72036623e8236123e342e34d4c8cc
 - card_id: isawa_satai_soul_of_isawa_shioki
   printing_id: three_dynasties
   files:
   - role: front
     file: isawa_satai_soul_of_isawa_shioki.jpg
     sha256: f557a0597d8fb95953d9a7bd5d3dc24b33d2b5672bcd0ec691a92b2ddaa98702
+    dhash: b6f2b3329c1293a8a6c085e6ccf09eacaadacd68c2d4d920f2b8c974f0e0e290
+    art_dhash: 18d53334a72447a462c824c42dcf25e98df098f08ae8b62a748e46cc52d528d2
 - card_id: isawa_taji_historian
   printing_id: three_dynasties
   files:
   - role: front
     file: isawa_taji_historian.jpg
     sha256: b18ffcae49f4992043062e097bb5d6a54e472695ebe05b8dc3720deb131e0b92
+    dhash: bb62b9728fc689d69990d3cc8b089a08b278f360e2f8d560f170eaecd050e290
+    art_dhash: 1ff70fc71b5539d6bbd2339a2314e7a490cc8f0c3a083a083a0e1e0c26586230
 - card_id: isawa_utaro_soul_of_isawa_uhiko
   printing_id: three_dynasties
   files:
   - role: front
     file: isawa_utaro_soul_of_isawa_uhiko.jpg
     sha256: c530d5cd3f62696de9a7e93f6d1a707919753541d3f8204c30f0fc6f71961f80
+    dhash: b472b332e780b070b03cf81cf878f18efb88fec0e2f8f330fab0e1b8e050e290
+    art_dhash: 87a0605020703078b03cb03c301ef01cd84cf038705c78def18ff386fb80bd08
 - card_id: isoras_call
   printing_id: three_dynasties
   files:
   - role: front
     file: isoras_call.jpg
     sha256: e69f4b6d2c79af446c487df2797a6aeaf87c8fc3b5a6acbb1cda3fa93ff24eca
+    dhash: b474f336b360f060d0f0f138ef1ab83cb45ee718d1508e56f0b0f920f4d0c55e
+    art_dhash: 58d371e063606ae0e970e870e0f0f1bcf33cf59ccf19df1dba1c783c705a714a
 - card_id: iuchi_sotan
   printing_id: three_dynasties
   files:
   - role: front
     file: iuchi_sotan.jpg
     sha256: 84cf95bde1c031271306a6529ca14868e725b572ee1c6db0c9602b5b22dcc4d2
+    dhash: 9df2ba32bc98e50cbf06bd36fd92f75ad802dd48e2e8d1c0f170f9f0f4e0f390
+    art_dhash: 7d986d8ac10ee966ff03fd1379337d33fd91dc90fd92e753a4489fc0980a81cb
 - card_id: iuchi_ukiyobi_tsunami_rider
   printing_id: three_dynasties
   files:
   - role: front
     file: iuchi_ukiyobi_tsunami_rider.jpg
     sha256: 9c0f8be7fa3becce2ad4a10d9ebde1f453e0b2d9611c4dfa524752d294a3e830
+    dhash: 9ab2b872af98904cf0ccf038a5268d6e9dc8fd48f2d8d8e0f150f1f0f0e0f390
+    art_dhash: 5d895d3d355ed0ec70ccf0ceb05cd03871386132cd278d678d671dcfaccd257c
 - card_id: izaku_librarian
   printing_id: three_dynasties
   files:
   - role: front
     file: izaku_librarian.jpg
     sha256: 953d8b38a3c42c5f848a26e19ad3674914dc96608e71f186150d401cd4f979f4
+    dhash: a8b0e71a87d8c7da8ed2ccd0cee8a7109b24e120c9a8e6f8f0b0cd64f628cabe
+    art_dhash: 07ca07dc87dacfd987d88e998e9d4ed0ccb0ccd8acc4dca64e514e044f156f03
 - card_id: jade_embrace
   printing_id: three_dynasties
   files:
   - role: front
     file: jade_embrace.jpg
     sha256: 5ee7a9c415ccd7cc6ac32a78ccf347ca372f1c4f210741781fcdae8586b5c329
+    dhash: b6d4f358bb80b7a0b2a8f978c168a32a859ef510db54c52cf230f130f4d0c55e
+    art_dhash: 7ea177a473c037e0679406b472b4637cf37c51ec11dc03b8c72d532d25a92987
 - card_id: jade_pearl_inn
   printing_id: three_dynasties
   files:
   - role: front
     file: jade_pearl_inn.jpg
     sha256: 44b7337b18351e9098714a1749633b4fbb58c7124efb2ffc1583938a5eb0abfd
+    dhash: b4b2e25ad2b89e9898f098a4ccc6ad529b26f320d914c91ce0f8d524f320e2be
+    art_dhash: f07a90382e983e889c8cb89c14f434d01832dd8698a388539cce59c35951df47
 - card_id: jade_suns_judgment
   printing_id: three_dynasties
   files:
   - role: front
     file: jade_suns_judgment.jpg
     sha256: 2861ece40c03abddfc1eefb398a42097d32368c429f7400d6ff5ca7ffd2d96b7
+    dhash: bab2e59ebe38bc4cbce2b388e798df80e714e558e1e8ca2ce520e2b8f4d0c55e
+    art_dhash: 7f093e34763c7c4d6c6e7966796138e5ba852585c58ccf9ccf98d980fe10ff02
 - card_id: jade_works
   printing_id: three_dynasties
   files:
   - role: front
     file: jade_works.jpg
     sha256: 1239533bc017de783232c600fd611c4e3d807448eace4c0b47231c5d96a3a6de
+    dhash: b0f0f332e436e60ee24eba4ef16ca30c9b26e320eaa8d6e8c154e160f320eabe
+    art_dhash: e236ea37ca16ce0fc647c6674a65ae47ea476a47f166e55ee31e4d0453177503
 - card_id: jotei_isawa_keiji_master_of_void_experienced
   printing_id: three_dynasties
   files:
   - role: front
     file: jotei_isawa_keiji_master_of_void_experienced.jpg
     sha256: 4aba4411c1fc4d6942d67d2476f670eef3223984ced186260c64fa8427738ab2
+    dhash: bcc2bcd2e2c6c64ec606c712fe16be3eb4f6e148f2c0c568d0b4c97cc968eb98
+    art_dhash: c6c7c6478e47ce4f8e078e13ce03cf03de13fa13fe0bbf3f5e7f7c1fe1fb0367
 - card_id: jotsu_eihime
   printing_id: three_dynasties
   files:
   - role: front
     file: jotsu_eihime.jpg
     sha256: 1788b4b5c4be358092e0384052018c2241ebeb81ed3777df2c7f8f6056b594c0
+    dhash: be72b132cdbee2bcb270b6e6c464c64ec5f0cd48c2f8d96cd544e138f0d0f390
+    art_dhash: c917499e629e663866747260f2f0b6e2d4e2c466c774ce37c74647c2cdf1897c
 - card_id: jurobei_soul_of_osami
   printing_id: three_dynasties
   files:
   - role: front
     file: jurobei_soul_of_osami.jpg
     sha256: b72ecbb60c6704531d9aa2864ba55c1a7ac611bb056198bc742c7fd7dd70c567
+    dhash: b972b9f29f62fd62fa50f4cab22aaeb4ac52fd40d2e8f860f550fd50f2a0f390
+    art_dhash: 5f62be63ed75dd75f87022d8e2dbf6cbf6c9536d6e2aae2aee9d6cdd755d6d71
 - card_id: justly_earned_victory
   printing_id: three_dynasties
   files:
   - role: front
     file: justly_earned_victory.jpg
     sha256: a36e3fde9316104ad0b1bb45ac075ade9f4da102c16573f1863f4f957cea090f
+    dhash: f5bcee4692c698ccc9d4e3d2f998f300fb26f708d428d66ce8e0f920fe80ef0e
+    art_dhash: 52e322e332c52ac428c4aacc99c68b52c7d5d6d392daf9c8ef4cf300f303f217
 - card_id: kaiu_houi_soul_of_kaiu_taru
   printing_id: three_dynasties
   files:
   - role: front
     file: kaiu_houi_soul_of_kaiu_taru.jpg
     sha256: ad9085fa5a4fa58632ae5a3b3ccf1b76852d4149f72a141c93488f9805499994
+    dhash: 98f2bb329726d302e9928a709cbc8c3c8434dd40c2d8c1b0d938e2f0f0e0e390
+    art_dhash: 9736972697259311f199d191d0f35b7209bc09f438b414351c3f2c3e1c390db0
 - card_id: kaiu_kanna
   printing_id: three_dynasties
   files:
   - role: front
     file: kaiu_kanna.jpg
     sha256: 16707dc4a0d260d1f1edea294ea9b211087fabb1e249cb4a3bdbca30c3740c69
+    dhash: 9ef2bb328df08c30cb369bbec7fed1e2a6f0e968f2f0f160e138e2b0f5f0e390
+    art_dhash: 1d711da01cb09c128f148b139b3bbaae9f9d8b77c79ef3c779f1c0f84ef2ec78
 - card_id: kaiu_ono
   printing_id: three_dynasties
   files:
   - role: front
     file: kaiu_ono.jpg
     sha256: b8d65de2e28fd1df2b51d666cbd9a333a86d88a2b21309ecd6c85198a35643d7
+    dhash: 9b6299b2c8ced846f8f2e930e23ce63eb51cc32cc5dcf2f0c464f960f0b0c71c
+    art_dhash: b4cfd8c7d8c9b84bf0537853e973c9b3d912c07ec0bed23cc614c61fe99d291e
 - card_id: kakita_adachi_soul_of_experienced_kakita_munemori
   printing_id: three_dynasties
   files:
   - role: front
     file: kakita_adachi_soul_of_experienced_kakita_munemori.jpg
     sha256: aa3e13631608683310e77f3c79b80d18c99abe90f63f68db3c881e866738c1ce
+    dhash: bb50b712ec76fcc2fd96eb16f346f346f026ed40c2c8b5f0f158dad4f160e390
+    art_dhash: ec63fc73fce3fcd3f982fb92f992eb02d602d242d143f14372637323f0a3a623
 - card_id: kakita_sayoko_soul_of_doji_rengetsu
   printing_id: three_dynasties
   files:
   - role: front
     file: kakita_sayoko_soul_of_doji_rengetsu.jpg
     sha256: 1ffc00f43ffe0a3b44a39d584f3e34f2923d93ba1355c82da77ac87333fff807
+    dhash: bad0b732e99ccd9e95b6b102f30af19eb18ef948e2b8cae4e1d8ebd8f170f390
+    art_dhash: c99cd91acd9acd9a5b9e5b37f503710be28bf209f34d7119718bf18131cbf32a
 - card_id: kakita_sunoko
   printing_id: three_dynasties
   files:
   - role: front
     file: kakita_sunoko.jpg
     sha256: 176ec3d4edb492b70ab685f5c473e2c5d43ff9e85e596cccadeef0577c73f1ff
+    dhash: bbd2b3128368b62eb362e64c9ec6ba66ea5eeb40c2d8e920f170f290f160f090
+    art_dhash: 8768126a362e7b2eb3339571ce68d44af6cab4c298b638673a777a1bca6f4a26
 - card_id: kakita_tsunako_soul_of_doji_soh
   printing_id: three_dynasties
   files:
   - role: front
     file: kakita_tsunako_soul_of_doji_soh.jpg
     sha256: cc4e91b2c642ce0d9232ba35d9b8a03cffbcd689448514286f7d334eec6eb764
+    dhash: aad2b232fc70f990fb30f730ee70ec60ed60ed40e0f8d2b4e1d8cad4d2a4e394
+    art_dhash: fc30f930f990f990f190f310f310f530e630ee70ec70ec60ec60cd60cd60c860
 - card_id: keitaku
   printing_id: three_dynasties
   files:
   - role: front
     file: keitaku.jpg
     sha256: 23766ef554968c17fc27d808df97dbe7bbbb9e99c2a01f418f82c2a2b3d2cd90
+    dhash: 9ac299e2b39ab930f950fd00fc20fc60fb00c32cc4a4d2d4fa30f520f0b0cf1c
+    art_dhash: 17872f8133183938f870fb90f950fe50fd41f995f930dc60f872fca0ef04f942
 - card_id: kincho_the_seventh_soul_of_kincho_the_sixth
   printing_id: three_dynasties
   files:
   - role: front
     file: kincho_the_seventh_soul_of_kincho_the_sixth.jpg
     sha256: fcb2e59dd54b691cc5507d0d7a788ce1655b4f058a02382eb615d37ea2afdd92
+    dhash: bb4ab692832c8d54cd5699d6d3d690d686a6cd68e2f8d4e0f9b0f950f130f390
+    art_dhash: 1225070a044a514a514a554a194a13cb33cb33cf37cf27df24df265786b707b7
 - card_id: kioku_naki_okiya
   printing_id: three_dynasties
   files:
   - role: front
     file: kioku_naki_okiya.jpg
     sha256: a464d42b7a3dbc14f521219a6592a9973b84cfbaba58b2e5edd02db9e54c143e
+    dhash: ad58e6cae99eecdeef36e90ef85cf7089b22e320cabce558d9a4e9d4f320cabe
+    art_dhash: 7102ba8db0bbb6bfccc6cd46cf2b8d21d727c952d916f904f814b734e5486f43
 - card_id: kitsu_yutomo_soul_of_kitsu_yutaro
   printing_id: three_dynasties
   files:
   - role: front
     file: kitsu_yutomo_soul_of_kitsu_yutaro.jpg
     sha256: 85c802b9253ba887ff11d8864cfbe4745ecff3cfc07edc4485e0b673afae1fcd
+    dhash: 8af2beb2b67c82fc8394bb96fd64fdccf998ed40e2f8dc64e8f8f06cfce0e290
+    art_dhash: 265d267e12fe117e03b283aab7d63b96ff36fd64fd64fdc4b9ccf99dfd99f562
 - card_id: kitsuki_goichi_soul_of_kitsuki_berii
   printing_id: three_dynasties
   files:
   - role: front
     file: kitsuki_goichi_soul_of_kitsuki_berii.jpg
     sha256: 56bc173e93edecc0ae45bc5160ea7445295e6bd40b2565fdc5728a156bdf46f0
+    dhash: a991b332e51e9276c2cec4ee80eca1aec0f2e948c2b8cda4da6cd138d4ace390
+    art_dhash: cd16853d96339667f29fc2cf90ee84efc56785e680e420e301a7c1b6c0f1a2d8
 - card_id: kitsune_den
   printing_id: three_dynasties
   files:
   - role: front
     file: kitsune_den.jpg
     sha256: bdef9e4575edfb97fa261277d2122e85cf25c7ff1971253e94ea48d81dbc17fe
+    dhash: b270e0b2e7cab726bd808cba8798a3029b26e320cd44d454f160f960f320e2be
+    art_dhash: c4e2c6e5e7c3eb836733316279ca749c95bd12b99288418c5f00470153157f0b
 - card_id: knife_in_the_darkness
   printing_id: three_dynasties
   files:
   - role: front
     file: knife_in_the_darkness.jpg
     sha256: 7c5d57410c36435a0f2807c56c4481447c712cd2251910da252e70e66f28b8ac
+    dhash: f554feacb940aa40d646b4cea268e1a8af80f680d954c6a8e2a0e550fe80c70e
+    art_dhash: 3a5239c539441a44fa61c261d669a4e5a6e764e768fce234a138abaccaa84ae8
 - card_id: koukei_claws_of_the_pride
   printing_id: three_dynasties
   files:
   - role: front
     file: koukei_claws_of_the_pride.jpg
     sha256: c39aaa2ee8653ec5ff3c3f1ced01fa13134db05dbc78504392b77cc249c4729f
+    dhash: a8e2b8f2be00bb80ff00fd80e910f298e6c0cd48e2b8d8e8d878f070e558f390
+    art_dhash: 5e007f4073c0b301bb215b40fad0dcd0fd40d950d830f298f6c8e6c4e54089a1
 - card_id: kuni_doru_soul_of_kuni_daigo
   printing_id: three_dynasties
   files:
   - role: front
     file: kuni_doru_soul_of_kuni_daigo.jpg
     sha256: cafc601f631c0fe7ab5aaa26ae7c13131e9d5f59ca928d12ad91af3b166ca7ac
+    dhash: 9972bb32bbcabb90f660b73ef336e762e622ed40e2f8c928f170f960f260f390
+    art_dhash: 79e933866310d490f640d674f67c373fe33ae37be233ee32a571e631ef31cf34
 - card_id: kuni_kairi
   printing_id: three_dynasties
   files:
   - role: front
     file: kuni_kairi.jpg
     sha256: b44604ea2c3469663d5fb81b3a55bd19c2e93147a2a3f5606b898bbae82fb3ff
+    dhash: 9ad2b932e192c592d0f2c33aa32e896e817a9948f2d0d9f4d130f970f060f390
+    art_dhash: c191c719cb95c59dd4f5b0b1a49da6ada73da72d8725c927c977497b0179193e
 - card_id: kuni_kinoju_soul_of_kuni_kiyoshi
   printing_id: three_dynasties
   files:
   - role: front
     file: kuni_kinoju_soul_of_kuni_kiyoshi.jpg
     sha256: 68dd4d46d5d65621ba11a9937e05ae29922b95d20f6846c69e4c6220ed923c08
+    dhash: 9cf2bab284b2accab6e2a7ae8f949ea49f62e748e2f8d470b230f870f0e0f390
+    art_dhash: 2db964ebb0d218cd2f7836f966c047ee0fbc0f9c8d1236a41e561f221f6e84d4
 - card_id: kuni_sanjuko_soul_of_kuni_tansho
   printing_id: three_dynasties
   files:
   - role: front
     file: kuni_sanjuko_soul_of_kuni_tansho.jpg
     sha256: 5f87b10ebbc69d832a363868fd6a8ccdbc75b5e443bde0525fdba399adc96acd
+    dhash: 9eb2bab29b7e937e84fca4f084d685e8855ce548e2f8c978f070e160f0e0f390
+    art_dhash: 337e307f932e1a7e54de04de04f04cf88cf0c8da8cd28ce22dc86d682d5a854f
 - card_id: kuni_seifukusha_witch_hunter
   printing_id: three_dynasties
   files:
   - role: front
     file: kuni_seifukusha_witch_hunter.jpg
     sha256: 249f264463a08fa85be90f126c03fc280cd74351bde062e604a7fe80acda78d6
+    dhash: 8d52bc72d07ce66ca4f4c7a4e7408262e722d560c2d8eaf8f170f160f0e0f390
+    art_dhash: d076c47ec63e447ec47ea4f6efc68fb68526cb404d60c8728270a371c709d734
 - card_id: kuni_yurisa_soul_of_kuni_shikehime
   printing_id: three_dynasties
   files:
   - role: front
     file: kuni_yurisa_soul_of_kuni_shikehime.jpg
     sha256: 6e8b313eade79716e4c14e9aab17fc7d1db81c0b0df0bbb9183ca4d6b1593068
+    dhash: 9cb2ba329e22fad4f2a0f1b4a474a8b4e4d0ed40e2f8e878f170f850f0c0e390
+    art_dhash: 5e255aa3d2d0d3d2f6e2f2a2f3a4b194e4d0e479cc7548f5599849d8ccdac9c4
 - card_id: kyoso_no_kenzoku
   printing_id: three_dynasties
   files:
   - role: front
     file: kyoso_no_kenzoku.jpg
     sha256: 22946ff4bfac8e1df2c11added6408d14acfc712b63df81cc1776b1d22f8f4ea
+    dhash: ba62b70299688f44eba4fec0cfd2cd88d980fd40e2b8eab8f9f0f594fd00e390
+    art_dhash: 99e8336c2762c5525e82ed92e7d87cc9dd87ddc3d6c8dc84d984d588db82db82
 - card_id: lakeside_retreat
   printing_id: three_dynasties
   files:
   - role: front
     file: lakeside_retreat.jpg
     sha256: 619e7540844a1e074e7613dc4bb3c1d9e48cddcd33af57aa750d42a0801079d4
+    dhash: fd6ce54c99c8bde0bdf2bbb28b32a4829f02f4c0c4ace0e8d354f910fe80cf0e
+    art_dhash: 3ae539e4d9f95ff57ef47cf37df3fdd3739bb3933b131933d23325830ce31cc1
 - card_id: landed_gentry
   printing_id: three_dynasties
   files:
   - role: front
     file: landed_gentry.jpg
     sha256: 0049aaae3bdd604b53cdd883a2561b51622ae9eca6d2a307afb1aedb92cfa1a0
+    dhash: b852e2ba98cafcc8f8ccf9ccb98ceb248b26e120c9ace6d0e968f170f320e2be
+    art_dhash: b4e694e550e55cc4fcc4f8e5f0c67155b855b1c77107719611a4d336d373df4b
 - card_id: last_breath_castle
   printing_id: three_dynasties
   files:
   - role: front
     file: last_breath_castle.jpg
     sha256: bda04b06a6e29145449f2108d31ecdf1dc8c16afea5104590ea48d410427c890
+    dhash: b36cb5cccc8cc384a71aa1ba91ba943c87acc68cb510b89aaa1ae878b698e69e
+    art_dhash: cef0c4b8e3d8e5f0b9e0b3c321a326e39047106610b69ac69146988e9c869a66
 - card_id: last_glance_castle
   printing_id: three_dynasties
   files:
   - role: front
     file: last_glance_castle.jpg
     sha256: b29b87761ca46b5221142516fee618fa049466ba4de823c11b55cad0760bf41e
+    dhash: b1ac84cc872cd62ce0bae88ae68aeaaae6ace68c9638b732b51af4d8b698c69e
+    art_dhash: 93880b8acb96db26e222e8c2e9aaec93da3be91d693d4935c5b64da6e4a7f6a6
 - card_id: latest_fashions
   printing_id: three_dynasties
   files:
   - role: front
     file: latest_fashions.jpg
     sha256: 235a161dd833ed09b42524c739d5a7d88292e0da3c08f8f940d1b60294d4f323
+    dhash: 9af29b1a9584ba28ba4cb924c4b8e4d8e728e128c4e4fad0f060f558f070cf1c
+    art_dhash: 0e01378751867aa43e243e463646156439a4e9b08cb8d434cc78ecd8e598c528
 - card_id: legion_of_the_khan
   printing_id: three_dynasties
   files:
   - role: front
     file: legion_of_the_khan.jpg
     sha256: fb3a1c4750b9bb074a9fcd18e721e6441ecacc031ae1d4a6301ed802d2f24327
+    dhash: 9d529b42fb54ffb8efa4e70ae566fec2bb8cd33cc17ce518e9e8d88cc8dce0d8
+    art_dhash: fb49eff0e9b8ef9ccfb2cb636f0def1dab35ed67ede0bec77fc33b867bac931c
 - card_id: lessons_from_kuro
   printing_id: three_dynasties
   files:
   - role: front
     file: lessons_from_kuro.jpg
     sha256: 5efa7acd1abc0590d379a6775204e675eb596a5e235511c4c896385da5c1971c
+    dhash: 9e529942ff82fe00fcc0f8e0f8c0f900fb08c128d5fcc574ead0f900f0b0cf1c
+    art_dhash: df85f781bf01f6407e40fe80fc80f8e0b8e0f8d078d4f8c0f940ff00ee00b16c
 - card_id: lies_lies_lies_experienced
   printing_id: three_dynasties
   files:
   - role: front
     file: lies_lies_lies_experienced.jpg
     sha256: b80e99dd72acef6b73d643d76e47f6c838dcefc4e5544f1838b0fdcd0f167fb8
+    dhash: fdb4e49cf8e6f8a4c5c4c9b0cc64dc2adf06e618caece2a8e938f160fe80cf0e
+    art_dhash: 705bf067f8e7fc76c2b289b68546812291b219b919bc98265c279c25bc279c87
 - card_id: lonely_battlefield
   printing_id: three_dynasties
   files:
   - role: front
     file: lonely_battlefield.jpg
     sha256: 4d93185fc8f774caecd2c7cfe4e765f2f2e459a93e45378150adaa46f3d14b5e
+    dhash: facce658d78a938a95709a148a94a8a6af22f4c0c4acc4ecf350f540fe80cf0e
+    art_dhash: 3705bf85b7c1b70912e937ca556a516a572a569a56b256d25ad25b9258b648c2
 - card_id: machinations
   printing_id: three_dynasties
   files:
   - role: front
     file: machinations.jpg
     sha256: c30b45fbe765e97d8c80e1e9a4746f93c1ee78fcfb62da5e9318a11cb812b6d5
+    dhash: f3f4f2b4cd1cdd56fc4cf738c334d75efe22e580e368d994e750d4c0fe80df0e
+    art_dhash: 36139d3a8d1ecd1ad95a995c7924d866df28d7aed22a82378a57a65a661af279
 - card_id: maga_yari
   printing_id: three_dynasties
   files:
   - role: front
     file: maga_yari.jpg
     sha256: 1da08eb9fbfd6f65d9c34abb52237a3845b2d68bd8e71be69fdabf9304123932
+    dhash: 9ad298b2bfd4ff4cf730fee8fb20ec60db22d31cc4acfab0eaa8d484f0b0cf1c
+    art_dhash: 1fdc3fdabf12ff64ff4cf718f730ce20f6c8d860fa20fa20f620eae0d8e0b962
 - card_id: magistrates_justice
   printing_id: three_dynasties
   files:
   - role: front
     file: magistrates_justice.jpg
     sha256: 535a67cd8495537b2f0a8e5f4846e98868907628f46f8364c4011d960606aedb
+    dhash: 99629bd2da98ae58cad8e39cf39ea30e8f1ec31ccd5ce4f8e468e138f0f0cf1c
+    art_dhash: 528dd28cba4c2e4cd24c4acdcaddcbcdcb8deb9ce39feb9eebcf0b6d0b0f0d0e
 - card_id: magohachi
   printing_id: three_dynasties
   files:
   - role: front
     file: magohachi.jpg
     sha256: 1c6320d795b4314eceb42de95707cf9bbadb196253613fa59b2f839ad9c19170
+    dhash: bab2b0b28232835c8cce93be8dce90d2a1bef54ce2b8ea98f120f5a8f180e390
+    art_dhash: a21a4219825e030e8cce0dcf31af31fc570f45272c87188930d321b248dd118d
 - card_id: maidens_of_the_wind
   printing_id: three_dynasties
   files:
   - role: front
     file: maidens_of_the_wind.jpg
     sha256: 5c2f8455c892b20da1c8651e3f604f7f75fc19dbb67499d4a15c0803aa578825
+    dhash: 9b429ba2c334868c998682d4929692aed31ed33cc0acd954895ce958e8d8e4d8
+    art_dhash: 832406ce0f8e868493849d4694de865a96de029f429326872607e716871b931c
 - card_id: marshal_the_ranks
   printing_id: three_dynasties
   files:
   - role: front
     file: marshal_the_ranks.jpg
     sha256: 7756c51941494fc9575f052640221f8cec4dc1918f83ebca498d7b3632a07750
+    dhash: eaaced1c99f0ba60bbd4ccd2d6f28bd08fa0f708cca8c9b4eb22f530fe80cf0e
+    art_dhash: 7dd079f03bf83b786a68647031d85588cc9bccc0ccda1ca91a290ae809a81fb8
 - card_id: marshalling_grounds
   printing_id: three_dynasties
   files:
   - role: front
     file: marshalling_grounds.jpg
     sha256: 890520cbad27e228a68b9229debc6ed74cf72331bee1fd0eb5d39effaf2038a9
+    dhash: b968e89abc409c40b830a9128a1299129b26e320d54cf158d958f120f320cabe
+    art_dhash: 78e27e023c42bc427e42781078d05959791948190a191a993229312b31213f03
 - card_id: matsu_haruichi
   printing_id: three_dynasties
   files:
   - role: front
     file: matsu_haruichi.jpg
     sha256: ded87ed05f7499e09689b0e90c3ec44fe2b691e6763d8d679378d4f358f9e0e5
+    dhash: aed2af52fb38b98cf90cd51cb0569c08be28fd48e2b8d86ce438d064e0f8f290
+    art_dhash: bb38f39c718c718cf10ef58ebd4ebb8aa20d604f711351055c880cac3c667f3c
 - card_id: matsu_haruko
   printing_id: three_dynasties
   files:
   - role: front
     file: matsu_haruko.jpg
     sha256: 668c5faac2c03828539ff1bb485caa1bd52d25bd91614df62db08d82efc9946e
+    dhash: 8ed2af12b780af008e008e10a7408f809380fd40e2f8ca64c878f870e178f290
+    art_dhash: 37822f022f020f021e481e101e285e4046302f6035c00f800fa0378037803b84
 - card_id: matsu_keishi_soul_of_akodo_kitaka
   printing_id: three_dynasties
   files:
   - role: front
     file: matsu_keishi_soul_of_akodo_kitaka.jpg
     sha256: 99de5a99bc1d64e34f8aa460a9537b143e668213e0322896972534cd11413077
+    dhash: ad92bf72f8e6f0ce80fe92fcb3ecc336d276e540c2e8dcb4e8b8e07cf8e0e290
+    art_dhash: fc6ef1a7f2cea4eea5ea84fa96fea2b422f262ee6366c13283359232e263e273
 - card_id: matsu_kumiyo_soul_of_matsu_rika
   printing_id: three_dynasties
   files:
   - role: front
     file: matsu_kumiyo_soul_of_matsu_rika.jpg
     sha256: bce7888ceecf2f8cc4da8d7990e384fe93f0ca2145983381c6798c9a62452e04
+    dhash: 8eb2aa32e8e4ba6aff62ff02ce92ef12a8d2ed60e2f8da30f0b0e878e4f8e290
+    art_dhash: 59c458f47a69ba65da257971ee11ef07b745de89de89db11cf11d39158d978e5
 - card_id: matsu_nissho
   printing_id: three_dynasties
   files:
   - role: front
     file: matsu_nissho.jpg
     sha256: 61cc49a7ce4e6c6b42ccabc07358264375263e83d339a0e9333ef4d8f98a4b1f
+    dhash: 8f52bf12b89892d8943c887a803a811a8ab6a94ee2d8cc74e078e070d460f690
+    art_dhash: 289d2cdd325db09da51c24ba0c79086d31b920f9223901991119031322b50077
 - card_id: matsu_shina_soul_of_matsu_nishijo
   printing_id: three_dynasties
   files:
   - role: front
     file: matsu_shina_soul_of_matsu_nishijo.jpg
     sha256: 0363ddfacad69d220270efc5ce8420fb1fda18f5fd2dcce68da440b88eb2429d
+    dhash: 8d72bf92fc38f86cf06ee0eee338b2dcfc7cfa48e2b8ec78f870e978e0f8e290
+    art_dhash: fc3cf46cf06ef8aea86eb06ef06ee8eff1a96339c34972cc0e7cf06cfc3ef06c
 - card_id: matsu_sho_soul_of_matsu_eishi
   printing_id: three_dynasties
   files:
   - role: front
     file: matsu_sho_soul_of_matsu_eishi.jpg
     sha256: 03c6567ecedf8196427c63ae4b2625036678442a78a1cb50a20e41490bc7361c
+    dhash: a972bab2a08ee1eca08ed49e839a8a3ce22cf948e2f8f860f070f860f0e0f290
+    art_dhash: 69af6e662dc641e6718e30ce38cf7c9f8799299b8a9c561c8a1cc03cc2af9225
 - card_id: matsu_suzu_soul_of_matsu_satsune
   printing_id: three_dynasties
   files:
   - role: front
     file: matsu_suzu_soul_of_matsu_satsune.jpg
     sha256: 760e7e1f1d6291a3d39e701a05770cc5b0a843584294bab227850c9316614b7c
+    dhash: ab72beb2f8f6e170f070b8f0b8f0a850d4f0cd40c2f4d0b0d834f870e4f8e290
+    art_dhash: f0fcf072e170e171e37ce030f07098e03ad130d130b1045045508950a4d1ada0
 - card_id: matsu_tayuko_experienced_3
   printing_id: three_dynasties
   files:
   - role: front
     file: matsu_tayuko_experienced_3.jpg
     sha256: aab5d081b8ac1f643c622fa71f91550a189bcedb652acef0fc312b7b537d0519
+    dhash: 8ed2bf32b7b8be8ce380f7c4b3c8e2a4e376e568e298c0f0b0b0e970ece0f690
+    art_dhash: b79877ac3a8cbe8e738dc7f2c7c6f7e667c4774c27c9c6c3c3a6c33fc273c23e
 - card_id: megumi
   printing_id: three_dynasties
   files:
   - role: front
     file: megumi.jpg
     sha256: 7196fd765f60ef7f34832459d426954ceabb2284dd03d4102c265ff6f33d5f96
+    dhash: 9ba298e29f869826bf02bd02ff00fc00ff00c32cc5b4d2c4f084e9b0f0b0cf1c
+    art_dhash: 0f0faf83b693bab3b8633c633a037f037f21fc20ff00ff00f8a0fe00fe00ff00
 - card_id: might_of_the_kami
   printing_id: three_dynasties
   files:
   - role: front
     file: might_of_the_kami.jpg
     sha256: d2b9d3b332cd9f2bbf7bd17a730cdeb0e30d04ff50aa897fb51530bee08d2b5e
+    dhash: aad4e64cf920f19cd9f8c0bcf9bcf33af51ae758cbacd526ce48eb48e4d8c55e
+    art_dhash: 3800b140b190e5bcb59ab15c91fd90f890bec59ea9bdd3e5f361f339f31dff1d
 - card_id: militia_training_ground
   printing_id: three_dynasties
   files:
   - role: front
     file: militia_training_ground.jpg
     sha256: 163f17329e57eb79e3f94a7187891ead1929393cb5920fc0c1edd41e4e286ef7
+    dhash: a7b0ec4aff7c92489a6099689c28cf129f26e320cc7ccc6cc4b4f120f3209abe
+    art_dhash: 7f387f3eaf7ea77b326c2e60126433683b683b6c9c343c351d359e319f59af43
 - card_id: mirumoto_goro
   printing_id: three_dynasties
   files:
   - role: front
     file: mirumoto_goro.jpg
     sha256: d33036bd913d0c8c6b10cca3281f335381a84edce1ee9058c3b3cb8d8722f903
+    dhash: aeb2bddabe32b5a2ad72a962b8cab888b8b0e960c278c17cdb5cf170c9fce390
+    art_dhash: 2e320733a7b339b33973297159735877736578ad70eb34c819e855a07a90eaf0
 - card_id: mirumoto_hidetora_soul_of_mirumoto_satobe
   printing_id: three_dynasties
   files:
   - role: front
     file: mirumoto_hidetora_soul_of_mirumoto_satobe.jpg
     sha256: b80840e78556ea24124a95365e27608331fd1564ef6d74bd9bbc3f3bf4e500cf
+    dhash: a97ab71283fe83fe83de827e8cbe8dfe85decd48c278f4e0ec58f530e4d4e390
+    art_dhash: c3fe85fe83fe83fe83de81df826fc69f8c3e18df0d3c8d7e89fe8dfe8dde8dcd
 - card_id: mirumoto_himeka_experienced
   printing_id: three_dynasties
   files:
   - role: front
     file: mirumoto_himeka_experienced.jpg
     sha256: 051f7249f34df3ea4c8a01a30bfa9ac6cb8ca3d34b9f78d1d5ae1525da235611
+    dhash: aea1ad8ae9def8eefa7ef85eb13cf0dae4dee948c2ccc22cdb54f128f2f0f390
+    art_dhash: d1ded0ccd8fcf943fa65f2fef0fef85e703a613ef03cf0dc715ea8dc84ccac2f
 - card_id: mirumoto_sui
   printing_id: three_dynasties
   files:
   - role: front
     file: mirumoto_sui.jpg
     sha256: c77e692b7717363fbc766572f591cdcffb6eea17f055e8c041eaf7a2f227b6a3
+    dhash: be70b592877ec172d57aa972a462dc32ea72fd68c27cf250caf8e370e75cf490
+    art_dhash: 0f758275a0718167d47de579f151d95544b14c61ac6574713535d215ca55c87f
 - card_id: mirumoto_takanori
   printing_id: three_dynasties
   files:
   - role: front
     file: mirumoto_takanori.jpg
     sha256: b5cbe9a78f24a55751b610458d8fea7457a6535b90e6067e815d70634153d014
+    dhash: ad70af1af562b0eee1f4e6fe935ac258e33ee94cc278f660c93ce93cf0f0e390
+    art_dhash: f561e1e270e77166f1e6c5f6e475ccaca29da35a325a465a8258833bb23eb33e
 - card_id: mirumoto_tsukazu_soul_of_mirumoto_dakotsu
   printing_id: three_dynasties
   files:
   - role: front
     file: mirumoto_tsukazu_soul_of_mirumoto_dakotsu.jpg
     sha256: 8c572dc8e76a551907c7f25830cb41c1b6e923824e8f2baa70d37c8fa18c16e0
+    dhash: a969b53ae4b6ecbc99348c6e8cc6ac98f49afd40c2bcda60d350e874f0f0e390
+    art_dhash: ccb2c8b6589c453c313a19361d360c660c071c57a8522cdbe888e888e8d8e89b
 - card_id: mirumoto_yutaro
   printing_id: three_dynasties
   files:
   - role: front
     file: mirumoto_yutaro.jpg
     sha256: 0bb7ac93d038f34d1d2a3b23c4f757e2959b50ae911b59581065676147d1a7a1
+    dhash: aed0ae8aaa80f02cdc20dce09cc49f2e96acdd50c2dcfa70e178d2b4d074c390
+    art_dhash: 6d804a44702ef026fc761e2a952499e0bce0bd4258ca3c8b3f273a2694a66899
 - card_id: moshi_fukami
   printing_id: three_dynasties
   files:
   - role: front
     file: moshi_fukami.jpg
     sha256: 49c28f35091a08d0ce7937f2a4894db3354bc5e4c39410bc1861a421e55a2ff4
+    dhash: bce2b312c8ecd1f8d1fcf1f6e376c6728778cd58e0f8c928e9b0f920f2f0f890
+    art_dhash: 92e278f0d9f0d1fcd1ecb1eeb1f6f1f6c1f6c7f2c77b867986f884f8a738a73c
 - card_id: moshi_yuna_master_of_fire_experienced
   printing_id: three_dynasties
   files:
   - role: front
     file: moshi_yuna_master_of_fire_experienced.jpg
     sha256: 8cfd1cf4f227f61011610fc9ce51c69301042d4c74310b43cb4b6c0fe40ce929
+    dhash: b162b962b8f0b46cb458f338d866a6cc9a96ed50f2e8cb30c974e1a8f0e0f290
+    art_dhash: 38e830e860ec6d6c6d64645cf0b8f3b8f268f07358564b862ac41ac4ba8b9719
 - card_id: moto_akhutai_soul_of_shinjo_katsuo
   printing_id: three_dynasties
   files:
   - role: front
     file: moto_akhutai_soul_of_shinjo_katsuo.jpg
     sha256: 35c894acde1e65493c027d153a4d9365fe750965218fc6e096ff7cead4b28148
+    dhash: 9672beb29c24cf8ea352f9b2f748cb8ceaaced68d2c4d0e8e8e8f9f0f0e0e390
+    art_dhash: 18368c348f668d8e875b435961bbdea1d799e56d226d93868ab68226caa6caa4
 - card_id: moto_budan_soul_of_utaku_gyonwan
   printing_id: three_dynasties
   files:
   - role: front
     file: moto_budan_soul_of_utaku_gyonwan.jpg
     sha256: 66f4ce791fe65842305e56fd9fda5b01cddb1195979d100d80ed08337676f6f8
+    dhash: 9ab2b7328734cc1ce66cc57cc85e815ad99ef94cf2b0f0d0faf0f0f0e8e8e390
+    art_dhash: 87a4cf3ed41e8c3e666ccf66c56ec5fed92ec053b84b105e531eb9dabd9eb19e
 - card_id: moto_khubilai
   printing_id: three_dynasties
   files:
   - role: front
     file: moto_khubilai.jpg
     sha256: 9c8173094fb384cb6536965fc0ea6688bbaf4b35c6a9a8e95ee61b444a759663
+    dhash: 9eb2bab29ac8c0fca88e903ae738a6bce61aed48d2d4c8e0f2f0d1b0f4d0e390
+    art_dhash: 1ac892c8937cd1e640c6688f18bf711b0739ce98cb3c413424b4e6bce639e71c
 - card_id: moto_lian_jiang_soul_of_moto_jeng_yun
   printing_id: three_dynasties
   files:
   - role: front
     file: moto_lian_jiang_soul_of_moto_jeng_yun.jpg
     sha256: 343a03067ed4f52bd262f2a494522435b3666cfa322accaed183c72b91af5d3a
+    dhash: 9eb2b49ad70ad71c8b28a686ed22a8588854ed40d2d4d8e0d8d0f8f0f4d8e390
+    art_dhash: b72bcf0fcf0fb69c8bbc9d24b222eeb6d8a36d23e52bdb5d525691169a521a50
 - card_id: mountain_heart_palace
   printing_id: three_dynasties
   files:
   - role: front
     file: mountain_heart_palace.jpg
     sha256: 7d0c41cb17dcc0b8ad359600d2e5347a4f38be5abac062b09940b270eb875615
+    dhash: b29c8ece8e0c8f848b8a9b8abfbadf0a9dac969cb510dd64aa1eea58b698c69e
+    art_dhash: 0fc00ff086e08ee094e086e086f00d701d7655767b33bf539f53df83cfc7b2ed
 - card_id: mountains_of_the_phoenix
   printing_id: three_dynasties
   files:
   - role: front
     file: mountains_of_the_phoenix.jpg
     sha256: 69aa8bdad0d6f553a9222608b691e9055a166657e81bfd8084304525eb8eca4b
+    dhash: fb28ed36df04d340de74d666de6cdd9cbf20e730c4ace068eaaaeb58fe80cf0e
+    art_dhash: 7603ab06b982b3c4b4007cc89c7296739e729676bf249e6a9c4e9c8ff91af890
 - card_id: my_fathers_blade
   printing_id: three_dynasties
   files:
   - role: front
     file: my_fathers_blade.jpg
     sha256: b020727228cd51a6dee661a3c924abbaf3378af4ffa49e1726c2ad2de4b27d7c
+    dhash: 99929ac2bf848c1c8388fa00dc12fb12bb22c31cc4dcf370d984f370f0b0ef1c
+    art_dhash: 2ec26c863d26180c499806c8a68bf344faa0fa00dc00dc19fc13fa116b308722
 - card_id: naka_kansaku_grand_master_of_the_elements
   printing_id: three_dynasties
   files:
   - role: front
     file: naka_kansaku_grand_master_of_the_elements.jpg
     sha256: 1544cc1107569774537318640b7c6da5abf5b18aba457da2e3fa31621e78dca9
+    dhash: b2d2b2d2f466e58ef0bee056e4e480f8e0fced48e298f470f4a8f170f280f390
+    art_dhash: 756c6ce2ed86498eca9ee0fc70fbe17fe0c664e6e0f050f410f8a0faa4eea13a
 - card_id: new_rokugan_iweko_tokisada
   printing_id: three_dynasties
   files:
   - role: front
     file: new_rokugan_iweko_tokisada.jpg
     sha256: 8790cbb92930754e5dc79f41081b705949c3ad261c6e8f8f838ad52dd54ca6b2
+    dhash: f4d4a23cc8fec9be96bcae3cffbefcfe9b3c821a8a56a5c6844ee1bee69ac69e
+    art_dhash: 8216a71c673265fa6dd94bd81dc91ac8b640b360bb62af645cf4dd787d96df8e
 - card_id: ninja_genin_experienced
   printing_id: three_dynasties
   files:
   - role: front
     file: ninja_genin_experienced.jpg
     sha256: 4b1a5baf12c2f7ede3724beb6036efec8ee2af09de74683189dbd02c6ce3afa1
+    dhash: 9b7299b2eec0df1c8f1cce5ca53ed34ce4e4d324c0dcc568eaa8e9ace8d8e0d8
+    art_dhash: 4ec0bb44b73e5f285d5c4e5c8c1e9668d7396c9ea15e955eda4ee8e664e69727
 - card_id: no_hiding_place
   printing_id: three_dynasties
   files:
   - role: front
     file: no_hiding_place.jpg
     sha256: cafea1cb88530f1408ebcdc20d5f6c9caa4c40185635ee97e851288209ea289a
+    dhash: e8b4e4d8e0c4ed84e52ca516a5869672df22f700da48d8a4f490f370fe80cf0e
+    art_dhash: 7e43c0ca6cca4d966db2ed26ad27ad36472f45b74586450715e3147ba23ba233
 - card_id: no_quarter
   printing_id: three_dynasties
   files:
   - role: front
     file: no_quarter.jpg
     sha256: e0c95f8d9ee2ae45260c0b0eebf890efc005b4e83cf2c61f5d32a140f05b19cc
+    dhash: f4b4f27cb0dab0ee80fef0f0e8b898b8df20f320daa4f442fd52eda8fe80cf0e
+    art_dhash: 76fb72db74d968cfe8f5a8bfa8ffa8ffe074e8b0f8b8d0bc696abab8988c98e4
 - card_id: nobori_raiu
   printing_id: three_dynasties
   files:
   - role: front
     file: nobori_raiu.jpg
     sha256: ac717f288980b4b4181e81d3cd111e79133216e7523a09a210413e1f0b2825a7
+    dhash: 9d7299b2dba09070dbb2b980ff20af02b716c32cea28d374dad0e568f0b0cf1c
+    art_dhash: 91e29fa233b03138b659b1b1ba71ba856b357ad1fb209aa05e81fb252554dd0a
 - card_id: oath_of_vengeance
   printing_id: three_dynasties
   files:
   - role: front
     file: oath_of_vengeance.jpg
     sha256: 90aa0ab90e88de0d700469218e1c36d00568c25cdc5922436f69f8a5d892efd9
+    dhash: e8d4e73ced82970a8baabee092b0e26abe08e580db64d8b4e542f9a0fe809f0e
+    art_dhash: 1401cc83c9878b0c370d56ab5ea79b853ec4da74379556d6ce226665ea4d12e5
 - card_id: obsidian_moons_insight
   printing_id: three_dynasties
   files:
   - role: front
     file: obsidian_moons_insight.jpg
     sha256: 4946e14cb52b046e30c8e97a25efdac95ca79168d2eea918c653d0e372613c92
+    dhash: bacae222e3a0a650a40cab1c9516dbbcf598e558d76cd64edc64f510f4d0c55e
+    art_dhash: c8c8d2a063d046185c0d5c4c556e552eee2a6b0a331a251a958a938ef2acdbb4
 - card_id: okudo_ogre_bushi
   printing_id: three_dynasties
   files:
   - role: front
     file: okudo_ogre_bushi.jpg
     sha256: 723cb71b616cf9880c45b2b5def8237c9856a7ef872825c33bbf350ac74162ba
+    dhash: b952b072f6cca96291a4c9b6842a971ab20efd48c298f860f970e6f8f180f390
+    art_dhash: eccee41d4963690331c6292619a398a380b584bd8d0da711971912832a07a00f
 - card_id: okura_is_released
   printing_id: three_dynasties
   files:
   - role: front
     file: okura_is_released.jpg
     sha256: c0d118d3a5779d3f3f4f21bda3eef53f9e832d4973c60198099bfaf03aafff44
+    dhash: ec64e25e8076c0f4f0dcb258a326b178bf08f700ca4cf060e564f920fe80c70e
+    art_dhash: 00e3217301b280f2b2dad1d4e17ce02c729866584b73672f6134614ce04972e9
 - card_id: one_virtue_and_seventy_faults
   printing_id: three_dynasties
   files:
   - role: front
     file: one_virtue_and_seventy_faults.jpg
     sha256: d708b37fe468313688b9b7877ec654ec5f13787d6d8adda94535917ac1b5d1eb
+    dhash: b264b69ab098ae8eee06fc0cfa1ee41cc51ee558c53cd654d4a4e190f4d0e55e
+    art_dhash: 6503f098758e964f5e86fea7ce97ce96f42e541e6617b919580d52ae441aab0f
 - card_id: oni_daikyu
   printing_id: three_dynasties
   files:
   - role: front
     file: oni_daikyu.jpg
     sha256: b2722570de0d6da6112a4ceba034cf8cff190a2eb67d9a771da6032d68be8af5
+    dhash: 9af29a32bf74bbd0fb16aa64aaece574c774c32cc9fcf5b0dae4f960f0b0cf1c
+    art_dhash: db1572643fa45bcc79fc7915e616ef94562c3c646b7562e4e7f4cd76c9769b74
 - card_id: only_the_wind
   printing_id: three_dynasties
   files:
   - role: front
     file: only_the_wind.jpg
     sha256: e556cf14d54f68bbc067277a211a840663622c25e6c0c9d62df55664fc213073
+    dhash: f6ace298fed0f9f0e3f085f2c7808b80ff20f540d42cdd2ce62cfdb2eea8cf0e
+    art_dhash: 363befd8fcd8fef8fbf8d3f8c3f84bfc0bf885c095c08780c6c42bd19f80f700
 - card_id: opening_the_hearts_door
   printing_id: three_dynasties
   files:
   - role: front
     file: opening_the_hearts_door.jpg
     sha256: 6e4c8d2ef326ae9922b54c90d9fc1a4b71503fcaa6bf0f85335fb635ed556ba7
+    dhash: f8d4ea92fd94959edd9cfb34eea0f2b2af20e580cee8e4a8dd28cad4eea0cf0e
+    art_dhash: 7dbafddaf596339fb79f959e9d9edd9edb3e6b6acf41deb0cab9aab1eeb06f28
 - card_id: opportunistic_ronin
   printing_id: three_dynasties
   files:
   - role: front
     file: opportunistic_ronin.jpg
     sha256: 825cc8a36407921f4fbd5a77873fde5d1a7bf2eb61e04cfa488d60d7e27ae0f7
+    dhash: 9d529ad2d072e4f6cf56da36dd969f869f80d320c0fccb48c9ace9ace8d8e0d8
+    art_dhash: b073c573c4f286534b424b128a729ab2b912bb929d82bb423f829fc31f019700
 - card_id: oracle_of_the_void_experienced_2
   printing_id: three_dynasties
   files:
   - role: front
     file: oracle_of_the_void_experienced_2.jpg
     sha256: 316abde580650927f7e89320e27372aba9af11aadcf4867cd7cdf39ed37fe8d5
+    dhash: aa50e65af030d632b032b2689630f030fa24d330c6ecd5f4d454ea48f330cabe
+    art_dhash: f039f039e038943922396a393a3938354aa4725c322c0e3a8d39e099f03ae045
 - card_id: otokoshi_district
   printing_id: three_dynasties
   files:
   - role: front
     file: otokoshi_district.jpg
     sha256: d95457832bab4360a0ce806edd84ab8a76f1ff583239a50c68be400cda768a26
+    dhash: a658e79ad7b0c9249f2096a09f8a972e9b26e320caace2f8d0f4f174f160d2be
+    art_dhash: 9eb627babfdcb104f44215139620965096928510b19536153e15e62f3747af4f
 - card_id: outer_walls
   printing_id: three_dynasties
   files:
   - role: front
     file: outer_walls.jpg
     sha256: 41bcc5a930f3ad4aed8c14acc024951f12a3c6d839cde009e3430d7e089cdb62
+    dhash: f374e378ee5cee4e8f16ed2ce82ca09eef0ee708f330e558e590f550fe809f0e
+    art_dhash: 6e65e964e66cce4ede2b9b53df4b1f13dc35dd363a36da376a9622cf62d547c7
 - card_id: overconfidence
   printing_id: three_dynasties
   files:
   - role: front
     file: overconfidence.jpg
     sha256: d16d245a11982c8170a9da53817d92104d87bfc48851631e53108c2bab0b593b
+    dhash: f474e2bcdd64d992eb889872e4ca8bc69f22f540caacc9ace170e3a8f6b0cf0e
+    art_dhash: 3f72bde296e59dbaf585538dfb9ed3257a5938d9acc9cdc5d5861fc133e30631
 - card_id: pekkle_no_oni
   printing_id: three_dynasties
   files:
   - role: front
     file: pekkle_no_oni.jpg
     sha256: e2e08c60bb067ba8856ca7e36e4344ad3ea01705522e704f272c5a0d6f2e311b
+    dhash: b592b152ff06ff0efe82fb02fa82bb6c8968cd40f2b0f070ea58fda4e9a8e390
+    art_dhash: f622df05bb46da43be83fe0bfe037d02be82baa5b3a073227b641964896c89bc
 - card_id: phantom_blade_kata
   printing_id: three_dynasties
   files:
   - role: front
     file: phantom_blade_kata.jpg
     sha256: 5cff5dffa42b47ea7dbced4cf0d6a9edf8cd5b5229435f686db52a76e6412284
+    dhash: fad4e2a4f468d064b126d826f14af116bb2ef580cee8eae8cd28f960fe80cf0e
+    art_dhash: 6633e46c84669c66b362633361315333b233b023f045f04be11be01b71277127
 - card_id: platinum_mine
   printing_id: three_dynasties
   files:
   - role: front
     file: platinum_mine.jpg
     sha256: 8df55fcebba19c0312d0035f7cb438f16902a9be22261c07c718b917fc277498
+    dhash: a730e19ac7e0c770d7f8b3f8baf8f7589f22e320c56ceae8c974f560f320e2be
+    art_dhash: 2fe28bf097f067f88f78877897f8767c67fc33fc72fc72fc727cf74cff1cff1f
 - card_id: preserve_your_forces
   printing_id: three_dynasties
   files:
   - role: front
     file: preserve_your_forces.jpg
     sha256: 43e54250eb677245e3d40cdd6c4efa6beffcff28b11a90051e6ca40db46c862f
+    dhash: f894e6c4cfba9db49d3c96788972e3b48fa6e794daa4fa32f950f550fe80cf0e
+    art_dhash: 07fc8f5d5edb9abab9b73d662d37333436752cfa29f98935cb32c79646955397
 - card_id: productive_mine
   printing_id: three_dynasties
   files:
   - role: front
     file: productive_mine.jpg
     sha256: c4970a8ab6cfa01f413a30c8024930190e4c2d7c903b8d0625f786b590460780
+    dhash: aa90e39ab318f70cf38cb30cb3c687049b22e320c2ecda94db74f120f320e2be
+    art_dhash: 754c770c7b0c730cf70cf70cf7867786770677077307736727c7cf064f242f4f
 - card_id: provision_storehouse
   printing_id: three_dynasties
   files:
   - role: front
     file: provision_storehouse.jpg
     sha256: a7739ac9db8288067fee403b627b304f117ea89ae60de87dea036bf6111ad3a6
+    dhash: bad0e28afd82a866e9eae66c9e3cc53e8b26e320cacce2f8d060f124f320eabe
+    art_dhash: bde2dee339843862b863d9c5d1f5e472c8668a76360e6a3e9a3fab2e29255f43
 - card_id: reckoning_of_steel
   printing_id: three_dynasties
   files:
   - role: front
     file: reckoning_of_steel.jpg
     sha256: ec7d12e6f387972dfeabbd3f878a6ff56a3533d8f31c6a3f6b217bc6af2059d9
+    dhash: f914e0ccf978ff6ec8fea7fab69ee59eff0ee500d54cec68f5d2f320fe80ef0e
+    art_dhash: 727dc9e8ed68ff6def6dd15fa87f28ff23fd67ed6fcd669f6c1fc79fc01fd417
 - card_id: reinforce_the_gates
   printing_id: three_dynasties
   files:
   - role: front
     file: reinforce_the_gates.jpg
     sha256: 61e0188052b9ceae31fb109393fe628eca04931429348ff8568bc5589b57cda2
+    dhash: fadcef4c9768a38ea58afc0ceecce79eef02e790e6b8d4a4f170ea58fe80cf0e
+    art_dhash: 1ee92fec277677a6538a41cb44cb619d79add44ffccdce4fd78cd78dcb8fcb93
 - card_id: reject_conflict
   printing_id: three_dynasties
   files:
   - role: front
     file: reject_conflict.jpg
     sha256: c036121b367e03b079f98d7b7c28a21cee229a25371789d0492b112e1a5e9a99
+    dhash: f4bce33cfe60fd80e8c6f0e4f1e0e1f6ef2af710f550f8a2ec92f460fe80cf0e
+    art_dhash: 7a267c70fe60fa40fd85d983d8939cc969f2f162f960f1e1e1f261f6e273c5fb
 - card_id: remote_temple
   printing_id: three_dynasties
   files:
   - role: front
     file: remote_temple.jpg
     sha256: 89834f825f1c08b47ba144f9843987a6f4317d262b7b8b083217fd4a2a7f0fb2
+    dhash: ad50e31abe00ff00df88dfa4dfa4de029f26e320d2bcd4c4d474f160f320e2be
+    art_dhash: 6e226e00fe00ff10ef12bf86bf84ff847fa49f9497949f969e94bcc1bf007f07
 - card_id: rend_the_soul
   printing_id: three_dynasties
   files:
   - role: front
     file: rend_the_soul.jpg
     sha256: 5963cda4f04403dde02a3fe1299a2ddf3f89890e79db60fd3945487a0d8c2444
+    dhash: f4acf2b8d14acf96d25a9b069226bc5aff24d714daacf4e0f48af520fe80ef0e
+    art_dhash: 74e9a86d8763ae538b928ad3964d975316493a25323733333e933c5df967e136
 - card_id: restoring_the_jade_throne
   printing_id: three_dynasties
   files:
   - role: front
     file: restoring_the_jade_throne.jpg
     sha256: 24f46560314858722e9656b1d5478dc9fbb87745c110f7c2e09fda1a7ff97faf
+    dhash: b2eca6928fcc86e89eeaa7e287eac66ac718c6dac39ec5ca8986ed82c6dac4de
+    art_dhash: 6e4f8bceb3c896ecb6ec96e9b6c19169af6aaf6aafa28a768676a476a66ebe2c
 - card_id: rice_farm
   printing_id: three_dynasties
   files:
   - role: front
     file: rice_farm.jpg
     sha256: e78ba857ef3f3e910bc26fd0ef841502c1af0def26ce3d5768383acae340901d
+    dhash: b2f2f332b002c00e92c2f32ce2acd12a9f24e320c094c0d4e9a8f170f320e2be
+    art_dhash: 30027001e005c087c00720672ec2c7f1e331fb2ec22ee0ae902db86d755e7d4b
 - card_id: ring_of_air
   printing_id: three_dynasties
   files:
   - role: front
     file: ring_of_air.jpg
     sha256: 8506eafc925a03c44a25ff086f4922396e5a3adc4b22795fa033237526bba503
+    dhash: f234f13cbc228f4eaf2e8cac8cacccccc8ecbc42fe10dd50fd60d444baa0ef2e
+    art_dhash: 062e1c20781f276f0fed0b271dafcb278da41ca41da45da45ce69dd6dc66d8e6
 - card_id: ring_of_earth
   printing_id: three_dynasties
   files:
   - role: front
     file: ring_of_earth.jpg
     sha256: 5955782d4668942d7d045eee29b85ca30101e21102c5b86d301b265b03731871
+    dhash: f6d4f71ca8f2f150f6b2f79af71af71ab7cabc42e448ee88dca8fc10baa0ef2e
+    art_dhash: 4aef4cef54fad54c7619e494b6a9a7cba589a599a719e399a519a759670926c9
 - card_id: ring_of_fire
   printing_id: three_dynasties
   files:
   - role: front
     file: ring_of_fire.jpg
     sha256: 8bc0f815d9eeb8abe4b0248e7b0baa861feba7533940aa5b56ef0968e6162347
+    dhash: f274f3b0bf48bec8af3efc98bd18bc70af62bc42f480da84daa0f6a0baa0ef2e
+    art_dhash: fe417e687ec87f6c3ecc4e7c5f3e78ab78a878987a1879987d587c705e714f61
 - card_id: ring_of_the_void
   printing_id: three_dynasties
   files:
   - role: front
     file: ring_of_the_void.jpg
     sha256: 9a21d249578c18292bf9df0ab2a1b788799d71b3c366cb33275959b326a413fd
+    dhash: e49ce35cbc989334f730f4d0f2b0f2b6b8e6bc42f610dea4dcc0ca68baa0ef2e
+    art_dhash: 5ab358c87c9b341df751f572f77062bcecdca598a330faa0f2b0f2baf2a7e0e7
 - card_id: ring_of_water
   printing_id: three_dynasties
   files:
   - role: front
     file: ring_of_water.jpg
     sha256: 589a3771aa17a906d7523bc348175d618cbed29de8ae3dc3a85a345ca5b5cf1f
+    dhash: f6f4f35cc19e855e8c1ece26d836dc66997cbc42d6a0d230dd50e618baa0ef2e
+    art_dhash: 85cfa19d413dc51d4d5f4d5f1d4f9c979e339e339cb3b033b633ac469c3e8a5e
 - card_id: ronin_blade
   printing_id: three_dynasties
   files:
   - role: front
     file: ronin_blade.jpg
     sha256: de8505a6d5f49f412851aa1967052f1b51fb06a11dbe8eebccab16dce542343d
+    dhash: 9e529b32cb9e9a5eba1e891ad81ea056fb2ec32cca7ceab8d2b4f120f0b0cf1c
+    art_dhash: db1cdb9a5a9b983b925b320f7a1f4b3d89198918b90f920b0c4bc8456055bb27
 - card_id: rout
   printing_id: three_dynasties
   files:
   - role: front
     file: rout.jpg
     sha256: 2a741015b0c7e42c26351ad481fff5bfad269a51f40f624f022bce3127cdb640
+    dhash: f9c4fcdcb03cb0b0f138fd36ae26ca06ea24f700dac4f1b0c62cf130fe80cf0e
+    art_dhash: 581f601e70bc70bc7090c198e39c793d7d355d32f5336a329e53da0ad212d622
 - card_id: running_battle
   printing_id: three_dynasties
   files:
   - role: front
     file: running_battle.jpg
     sha256: 0bc282ca9dec5dc76217dca0da4717a3799263f5ddfc4e74e480615410c71746
+    dhash: f554e09cd1d0bcbaeb32e662b75a9bd6df20f708d448cb50e528d330be80e70e
+    art_dhash: 824ba1c831dc7d1d39b837b8934dc72ea632e4e15575531573c533d19b8c9964
 - card_id: ruru
   printing_id: three_dynasties
   files:
   - role: front
     file: ruru.jpg
     sha256: 090e8217ef58fb662a369ea2407f6e4801de8f4611e04a67f164f2ee3ecef82f
+    dhash: b9d2b9d2b39e9b2088b29998e932bd469cc6fd48f2f0d450f320f454e690f090
+    art_dhash: f38b631bbb399b2018119c9999893198d999cb306b233b47394739831dc61ce7
 - card_id: ryoken
   printing_id: three_dynasties
   files:
   - role: front
     file: ryoken.jpg
     sha256: cec6c23e154bd98e48f747aa1c9bf21da2016cdd1d8b8e6ad6351b88fd361bf3
+    dhash: b9c2b8e2bdb8f8b8f9e8d164f1e4f998f9f0f158d2dce238f2b8e834f0e0e290
+    art_dhash: 7ba85938fa3ae0b8d9bcf16ca1e68966e1e6b3e4f1c4f188f998b990f9b0e178
 - card_id: sacred_watch_palace
   printing_id: three_dynasties
   files:
   - role: front
     file: sacred_watch_palace.jpg
     sha256: 2ff4ffca46a973344656c5cb4e4893b0bca26e0418f50c02e703d52e2aba6b23
+    dhash: b15cb544878497a4a56a927ac61a865a9c1ce69ce238e0b89b1cc01cb49ac69e
+    art_dhash: 38e493920bf66c6431dc733c93cdf9478381788ee388021fc3899389638b8ecb
 - card_id: scouring_flood
   printing_id: three_dynasties
   files:
   - role: front
     file: scouring_flood.jpg
     sha256: 4c81a3bcadc9ad852a36a5ca1796f23e80416c8887b3d160f0ada2ffded5f719
+    dhash: b52ce69abf14af369634c6788cf69878b452e758ed48f1b0c2bcf520f4d0c55e
+    art_dhash: 32991b5a5e1a4b1dcc7bd4630cb0271cc62dc4fe0db54ad798d7b85c3c787931
 - card_id: searing_siege
   printing_id: three_dynasties
   files:
   - role: front
     file: searing_siege.jpg
     sha256: 9f7454971ee35df7b1cc845956eaa2731a2329a3fb06d8243b63af1b2102aef1
+    dhash: b574e298e710e740e370f198e130ff20f558c554c6d8c5acccc0e958e4d8c55e
+    art_dhash: 6788cf54a631e6626740e710e718c3f0b39cf19cf8b8e338ff10ff20f610fd40
 - card_id: second_city_outpost
   printing_id: three_dynasties
   files:
   - role: front
     file: second_city_outpost.jpg
     sha256: dfb49dc0f5007e400c01534df5d5c269b512b494130cb95df243b0103cd5f4ba
+    dhash: b9b0f69a9f2691f2d574db34feeae86a8f26e320c9b4caf4f9f0c5a4e6b8eabe
+    art_dhash: 76c26b231731b2f931fd6332d97275325b36df38bcb0eaa97a69f0e9dd6bcf47
 - card_id: seeking_the_truth
   printing_id: three_dynasties
   files:
   - role: front
     file: seeking_the_truth.jpg
     sha256: a998fcc7fd0c8ad4f09938e00e32c735118477efda5da37b602675bb68e2a57f
+    dhash: eaace54c87348f34bb24b32cb3e0b780df26f5c0d968d554c754f6b0fe80ef0e
+    art_dhash: 171327122f124f129f123b1273127716771677147790779476e017c4570c9a27
 - card_id: seeking_the_way
   printing_id: three_dynasties
   files:
   - role: front
     file: seeking_the_way.jpg
     sha256: a0fd5d7381aa5db81c90ca4285bfcdbc41eae211814a4afa225caecb4541f844
+    dhash: aad4a548be22bcb2f4b0f330eb38e968e498d754d4f4f070f2b0f920f4d0c55e
+    art_dhash: 3e813f217e215c31fcb8fcd0f0e4e61ce7187230d334c32dcb2dcb2ccdcccd18
 - card_id: seppun_blade
   printing_id: three_dynasties
   files:
   - role: front
     file: seppun_blade.jpg
     sha256: 44ad852664a46a112664fdfc7dcf76910de582783a18fa05a8332525f87f591a
+    dhash: 9a229992b8b8be70daf0fa42cae89b0c9b28c31ccadcd4a4d2acdd48f0d09f1c
+    art_dhash: 613971bc6e986ef84c7956b996d9d2627a4892a3d2b48af4ba34bb8c3af6bb74
 - card_id: servitors_of_stone
   printing_id: three_dynasties
   files:
   - role: front
     file: servitors_of_stone.jpg
     sha256: 64900e81e42b9155cefb4b530d6f7a54c08ba6c308d9a79cfc8929c3e428b3cd
+    dhash: aa54eb0c91caa23ce71eb348fb68bcf6b51ae518f270f258e518f920f4d0c55e
+    art_dhash: 33e773c401d44a14ca3cae1ce617863db71d714cf26cd36577523ab37dfb3b30
 - card_id: shadowlands_sickness
   printing_id: three_dynasties
   files:
   - role: front
     file: shadowlands_sickness.jpg
     sha256: aed3c2168a0f6e74d379ab51dc569718b5fce810ee1eb44a51b46003b44b27ab
+    dhash: f95ceac69950b14ae14ef21ceb3c8b188b26f540c624da60d1d2e688fe80cf0e
+    art_dhash: e246b934194872657365c14dc166c46ef60e621a6976a43cd33953191b493ba5
 - card_id: shameful_death
   printing_id: three_dynasties
   files:
   - role: front
     file: shameful_death.jpg
     sha256: 514ca381b0b1c08bb612837d200dc3bd8ea311dce7fdb06be44200b07a84ece8
+    dhash: f46ce498f4d8f468e458f21c906c816cfba0f714d5acecaacd10eb28fe80ef0e
+    art_dhash: 669bec98eceaceeaf43acc6ee8eeec7ee24e629e622a296e39760b7492dcf2d0
 - card_id: sheltered_port
   printing_id: three_dynasties
   files:
   - role: front
     file: sheltered_port.jpg
     sha256: 30ec653918979021141c3a50e9fafe801a10b469ec1a8f1dc392bdb3b5dec700
+    dhash: b528e59af0729872c462854ab1a6a70c9f22e320cbdce2a8eae8f120f320eabe
+    art_dhash: 903a8073e87338731861986188650c6d8d6d0749393161ebe7afdf467716ff03
 - card_id: shiba_ozawa
   printing_id: three_dynasties
   files:
   - role: front
     file: shiba_ozawa.jpg
     sha256: 1bbba8cbfa64f268b29803107a3e7618908a00a700bb6f0e83aff20419a93442
+    dhash: bb52b712c630ace0d4f0ece0da60dc54ce26ed60d2ecd970bb50d324e090f390
+    art_dhash: 8e10a6d00de80cf0b4e2a4f0e870cce0cef89a60986cb85cbc579e33de36ce76
 - card_id: shiba_sudoshi_voice_of_the_masters
   printing_id: three_dynasties
   files:
   - role: front
     file: shiba_sudoshi_voice_of_the_masters.jpg
     sha256: c19b300b06dd3b15f2d7eddf0bc2dfa2ace929ac69dfd1f953b4185003f60068
+    dhash: b692b232f0fec3fcc1f8e0f8c6308e38a032f944c2d8e2b8fb38f0b4f6b0e290
+    art_dhash: f0fae1f6a2eca3d8e3e4d198e0e4e0e8e078ea3886380e38ba18433829389c33
 - card_id: shiba_tamashii_clan_champion_experienced
   printing_id: three_dynasties
   files:
   - role: front
     file: shiba_tamashii_clan_champion_experienced.jpg
     sha256: db099b07b30b2e69e331c3b7961e110dc3fc5600f56c14029a4453c068e1872c
+    dhash: aed2ba72e1eeeb1a9b9c8f9c9ff49d6ecf8ec960e2e8d9b0f2b0c9b4e068f290
+    art_dhash: e1f6caf9cb1bc309139a3b8e0dce05863fbebff4bdb6bc6698ef8f4e8f859b33
 - card_id: shiba_tensei_soul_of_shiba_denbe
   printing_id: three_dynasties
   files:
   - role: front
     file: shiba_tensei_soul_of_shiba_denbe.jpg
     sha256: e46d3cc261a54499c85eec1d2cc711007785e109983c49c675c085045bd40bdc
+    dhash: b7b2b0b2d8d6f17cf16cd53ce07ed8aed8f4e960e2f8d974f178d1a4d964e290
+    art_dhash: 30cff177f13ce178f072c14ea51ea53ec03acc53c4afb0a790b6987b98fad072
 - card_id: shinjo_daikyu
   printing_id: three_dynasties
   files:
   - role: front
     file: shinjo_daikyu.jpg
     sha256: 9d7ab582e9f57df10b66b779da3c3325277e23689e0bc532f4e6abe1f3702260
+    dhash: 9a5298b2f27c9e5c861e8c048620851c9304c32cc13cf1b0f9e0c534f0b0c71c
+    art_dhash: ac3ed43e7268b448964c8e1ec44f82088c2c9c068c448f302d1e251416841f53
 - card_id: shinjo_inejiro_soul_of_shinjo_hwarang
   printing_id: three_dynasties
   files:
   - role: front
     file: shinjo_inejiro_soul_of_shinjo_hwarang.jpg
     sha256: c61234b2268e09dea3d181687f3184bd0deace532c424dcffacf7c7c965178da
+    dhash: 97b2b592ce0a871cb7aceb30e2f2e73ecf6add48d2d4c9e8f0d0f9e4f0e0e390
+    art_dhash: cc05ea0c8f2c0e5e270ce7ace330f330cab2d2f266f3e37784bccdbe9f6a9f3b
 - card_id: shinjo_koyo_soul_of_shinjo_yasoma
   printing_id: three_dynasties
   files:
   - role: front
     file: shinjo_koyo_soul_of_shinjo_yasoma.jpg
     sha256: 44059a37760b3efa1d702db3c6b599c8199e029cdd71001626112ed6a8d6ac60
+    dhash: 9372b132ce62af28d3188cb09830fc129a12fd48f2f0f1f0f1d0f1f0f0e0e390
+    art_dhash: cc762b744f3ccb0c9309b30d94980cb8aab832b0b91afa05fd119c8ab3583718
 - card_id: shinjo_masahiro_soul_of_shinjo_dak_ho
   printing_id: three_dynasties
   files:
   - role: front
     file: shinjo_masahiro_soul_of_shinjo_dak_ho.jpg
     sha256: bd05a5c2c7e033d77dbbc34a44c37429e84579dffb280ea4d66602f83110b72b
+    dhash: 9e92beb2a738e33a951c80feb25ea34a816ccd60e2b8d0e0fb70f1b0f0e0e390
+    art_dhash: 2f386733eb3bcb3c951a953e115f14fe0659a25f32cf63ab3349332d834d0967
 - card_id: shinjo_nobunaga_experienced_2
   printing_id: three_dynasties
   files:
   - role: front
     file: shinjo_nobunaga_experienced_2.jpg
     sha256: af11859e25fd4b20d6471195087695dde59501f566a844f847b8af14aa35d6fb
+    dhash: 9ec2be1ac932e61ccc3ec61e871ec36ae26eed48e298e8d0e958f9f0f050f390
+    art_dhash: 8132931ee61cce1cd4389e3e8c0ccd1e871c871e871f036bc36bc723c66fc465
 - card_id: shinjo_nori_soul_of_shinjo_hansu
   printing_id: three_dynasties
   files:
   - role: front
     file: shinjo_nori_soul_of_shinjo_hansu.jpg
     sha256: 180eec0bc1afad401ea98660e4bc6d06d76c3bb4f1a9526b8b9f5e1730127622
+    dhash: 9172b932ff00e608c7028bc28f84db04cb20f940f2f0d2f0f2d0f1f4f0e0e390
+    art_dhash: ff04ef05ee84ee04cf04af0011c19bf21b6297c69f86970693169f26cb259b31
 - card_id: shinjo_oikazu
   printing_id: three_dynasties
   files:
   - role: front
     file: shinjo_oikazu.jpg
     sha256: 555e4b7159f12ae4ded6e0a53ee6b3b91b2ffc1365838ba26daf3ccb77a07565
+    dhash: 9a72bb92b7fc86f8c4e2c1eec39e9c96f81ec948f2f0c9f8f8f0e1e8f0e0f610
+    art_dhash: 66fc26de0e8e96f8c4f8c8e1c1e2c1ecc3da839e8b9f9d9f999b3819e419c51b
 - card_id: shinjo_outriders
   printing_id: three_dynasties
   files:
   - role: front
     file: shinjo_outriders.jpg
     sha256: 138888533b76ad578047aff139c3a1d7208e670134bec97cb9ea5b53547e0f3f
+    dhash: 9a529d928f988d38cee886dc87fe86b2a63adb3cc23cf2f0eab8ccb4e8d8c0d8
+    art_dhash: 1d985e94493499768ee58eb496de86cc87dc8736829b8ebb2631227166bbdf1d
 - card_id: shinjo_saeki_clan_champion_experienced_3
   printing_id: three_dynasties
   files:
   - role: front
     file: shinjo_saeki_clan_champion_experienced_3.jpg
     sha256: b65e55e0f776ef22a0f1e8b2609b7492d4ed5c055aac17d14b1dbb65247a77fc
+    dhash: 9752b972bceeef869c1aae3ee73a959ca388e860d6b0e0f0f8e0c9f4e0c8f890
+    art_dhash: 7ce6bee7cfa7ff9bff19bc17dc17ee2a6f1bef1d8f0d079c358a798a63c445a4
 - card_id: shinjo_senko
   printing_id: three_dynasties
   files:
   - role: front
     file: shinjo_senko.jpg
     sha256: 2a8a4effd4bc08f6c94599dd83e779499382ff8a91fd16f461237696d3d32e9b
+    dhash: 9b52b5128ee0f250ed70e6e2e466c6a6b666fd40e2b8d1e0ebf8f1f0f0e0e390
+    art_dhash: dee056a0f6d0ea58ea38cde0d560c6a2e6a3f4e3cc67c767a2a7ac33b752bf24
 - card_id: shinjo_tsubomi_soul_of_shinjo_tsuburo
   printing_id: three_dynasties
   files:
   - role: front
     file: shinjo_tsubomi_soul_of_shinjo_tsuburo.jpg
     sha256: b3bbfcf81f174962882f0072ff6bd852b39360002d46ab35e97f73dc5eb02482
+    dhash: 9eb2b792a3de8e7c857883ae85cce338e732ef40f2f0d960f160e0e0f4f0e390
+    art_dhash: 83ce077e9a3e9c7c8c78a55806b881ae032e0ace09e60258673ec738cf18cd10
 - card_id: shinrai
   printing_id: three_dynasties
   files:
   - role: front
     file: shinrai.jpg
     sha256: 24e39667af6b3fad18fa332e37737163815e59fe6661fe7532435fb59893e9ed
+    dhash: 99e298e2bb319922bb02b1b8f978b942fd20c32cd5bcd274d6a0f948f0b0cf1c
+    art_dhash: 7f013318333139b13d6139617a1133a97528713031506958b351b9397d20fd20
 - card_id: shinseis_shrine_experienced
   printing_id: three_dynasties
   files:
   - role: front
     file: shinseis_shrine_experienced.jpg
     sha256: 3ef208058a4fd385d21957cf8c16005f47d743509e4077ef5d832173ea80a8a3
+    dhash: a432e71ab9fc8b10ba42a3eaa1f4b2449b26f320eca8e0b8f960f924f320cabe
+    art_dhash: 5feedfe771fc2f182f393600265127e166e063ad65d4413c51ae676227467743
 - card_id: shiro_heichi
   printing_id: three_dynasties
   files:
   - role: front
     file: shiro_heichi.jpg
     sha256: 92eb958280202b5ec4f232236f6062643881dec568ff67f20cfc2ed9031f0d50
+    dhash: b2d4f39cffece3e4c7ea837a83ece0ecccccc6acb618b28acf4cd538b6a0c69e
+    art_dhash: fdfef9feb1fec3f6c3fee7fe63de83de11fe38fe00fac0f8e07c607e601ccc1f
 - card_id: shisou_maru_blade
   printing_id: three_dynasties
   files:
   - role: front
     file: shisou_maru_blade.jpg
     sha256: a353be1ccbee45f1cda52df0ece371947a6de11b0461896ff80b06462eed600a
+    dhash: 9ad29f42a314b194b0c4ce44e386c346c318c31ccacce2b8e534e328f0b0cf1c
+    art_dhash: 631e630e638e218ee18e63ca62ca3cca8e42c742c782c6e2874a8366a32b830a
 - card_id: shosuro_hojatsu_soul_of_shosuro_toson
   printing_id: three_dynasties
   files:
   - role: front
     file: shosuro_hojatsu_soul_of_shosuro_toson.jpg
     sha256: 7d7adf27622392395595a91c5ad0cb36a403d60a48a22185cc181d06a6d1ebe5
+    dhash: 9f529fb2986ec8fe82be983a82fae37ae172cd48e2b8c5b8f0b0f174f0e0f290
+    art_dhash: 946e9cee88ef906ea2be82ba1aba18b8053c84bcc2f98279f379e171e179a17c
 - card_id: shosuro_korenaga
   printing_id: three_dynasties
   files:
   - role: front
     file: shosuro_korenaga.jpg
     sha256: 5b4e13b0825ddba234ebcda9518033807f1e3c7d9d86483a5e4814b64d61e7c7
+    dhash: 9cd29f4294f0b8f090fab8dec9f6e9b4e874ed48f2f0cb70e9f8f170f0e0e290
+    art_dhash: 2cf029f03af812f830f830f330de38de32ffc1a7d1a7c9b751b550b3403b497d
 - card_id: shosuro_masumi
   printing_id: three_dynasties
   files:
   - role: front
     file: shosuro_masumi.jpg
     sha256: 632804ea25c75432d024aec8b0f078314ec48a876f8d33b102434ced299606e1
+    dhash: 9e429f1ae5b8cffa8772873a872286e6f66ced48c2e8e930f3a0f9f0f0e0f290
+    art_dhash: e5b8cd98cbba8fee87740e750f33ae3baf3b8f2b8e6b8eeb0ea20472f466e06c
 - card_id: shosuro_riiko_experienced_2
   printing_id: three_dynasties
   files:
   - role: front
     file: shosuro_riiko_experienced_2.jpg
     sha256: f75a618d0d2857631b60d59052eac538261555598efde76eb177cf292c8493e9
+    dhash: 9e329b92a516930ec38e9158e990ade8adb4ed48f2a8d120f9a8f9a0f6d0e290
+    art_dhash: 311f6317230b930d8387c1d543ce1148294d493445306d696de869b449b28d9c
 - card_id: shosuro_shigiri
   printing_id: three_dynasties
   files:
   - role: front
     file: shosuro_shigiri.jpg
     sha256: caedaa0953902dbb02a1b7215a5a9ed715d27ba5836bdab705f4954822866c88
+    dhash: 9c329f129801b0619c498de1c246f222b932ed60f2f0c978f0b0f178f0f0e290
+    art_dhash: 00013001203168615841848109e909e159d3a0c7a647b20bb331f1a1d9b1c931
 - card_id: shosuro_sora
   printing_id: three_dynasties
   files:
   - role: front
     file: shosuro_sora.jpg
     sha256: 781ba04aaf3dc21ceef9b324e836452cbd02c1775071569ba186d41c3f418368
+    dhash: 9e329b92e94eecf2da30d872e0d6cf028578ed48f2f0d9b0f9c0f1a0c8c4f290
+    art_dhash: e16fd957dcbbbcbaf234d238947c98788cd9c2db601b9c17cf83cbf14d394d0d
 - card_id: shosuro_taikan_soul_of_shosuro_rokuta
   printing_id: three_dynasties
   files:
   - role: front
     file: shosuro_taikan_soul_of_shosuro_rokuta.jpg
     sha256: 0a0556a404fcfe4ebc5cf76a58b71d3a388c56cd93f7fd9f27bb3a5c6a2a9c86
+    dhash: 9d329fb2fcbade9ede86dc9ad8b8e472e58aed40f0f0e930faa0e9e8f040f290
+    art_dhash: f4bbf69c7c8edc8fdea3d685969ddc9d309db09988b9e839c46944ebe493c593
 - card_id: shosuro_yuuko_soul_of_shosuro_rin
   printing_id: three_dynasties
   files:
   - role: front
     file: shosuro_yuuko_soul_of_shosuro_rin.jpg
     sha256: d74bb35c7b563c320dda9558903042d690be02bd6920976ae00b40ee9ebf6a4d
+    dhash: 9d529a32dcf8b8b8fb34ed1cd91cf87cb642ed40e2a8d170f8e8e1b8f0f0e290
+    art_dhash: bcf8d8e878a871b8731a6b1e733edd5cd1acd52c956eb43cf87968717631764d
 - card_id: shrine_of_eight_heavens
   printing_id: three_dynasties
   files:
   - role: front
     file: shrine_of_eight_heavens.jpg
     sha256: d79f5004312f20e0499ba9890b5ee437521b52608bb5f75c41f52c65f4b6207f
+    dhash: bab4aa4e818cc5acd6aa8bdae4aadbac9b8c968ca318ea4ceb18d55cb498c69e
+    art_dhash: 03650d649366e7649b265bb297989291b4d3283252b4b234d6744ee5cec4adc0
 - card_id: shrine_to_amaterasu
   printing_id: three_dynasties
   files:
   - role: front
     file: shrine_to_amaterasu.jpg
     sha256: b2535de7fecfd59bae02a9eae2b02c813ea970c1ca8a199b9a067d7eea9cbf85
+    dhash: bab0e62aaf4eaf6e9b8e920c9a6a936e9b26e718edb0d8e0f0e0ed28f338fabe
+    art_dhash: 4d77ce674f5f4b67b36733e737c73786b686b6553d643465b4edb4e5b5653747
 - card_id: shrine_to_daikoku
   printing_id: three_dynasties
   files:
   - role: front
     file: shrine_to_daikoku.jpg
     sha256: 1830d4f2bb01951854c7b957457c65bdddf5c3e5f81a429054b0da117e9cab69
+    dhash: a958e71ac6cce6ac9d2aad26b4e6b1369b22e330c96ccad4e8b0fb20f320eabe
+    art_dhash: cfc68fce8ece8616e6a02e8963393b230927592358e368e978ed50fa253a7f0b
 - card_id: shugorei
   printing_id: three_dynasties
   files:
   - role: front
     file: shugorei.jpg
     sha256: b0063a45fe3bc7014b714bbe7f9f83b5698bd2b3daf502d417c57b6e5d27fb14
+    dhash: b9b0b8f2bf30d53ccc3abda8ff389f1cbe70fd40c2b4d864ca5ce9acc554e390
+    art_dhash: 7f297b32fb3c957c9d729cbf3e3cfcb8ebb6ef34ff349f183a947e0c577814e0
 - card_id: silence_fool
   printing_id: three_dynasties
   files:
   - role: front
     file: silence_fool.jpg
     sha256: 94d29b3d248b40f29006337c01ee7c8475df5d6081abc3202b36695b8e8c6e78
+    dhash: f254e790b860b866b174f1d6f3d2e7a2ee22f700f8a8f52af950f6b0fe80df0e
+    art_dhash: 63413061703070a1527272727172613269f2ebe8e3d567534693a7936721e621
 - card_id: silk_and_shadow_palace
   printing_id: three_dynasties
   files:
   - role: front
     file: silk_and_shadow_palace.jpg
     sha256: 3162af8c85e15e414e47f940c4c47816b2cb6d95c71fc60284bfbf23742b8907
+    dhash: f8e4da7693acd7c4cb4afdeabf2c8f1e822c8eacb538a72ae8d8f4d8aea8c6ae
+    art_dhash: 01ec93d091fa8ef88ed8c69c8cba963ebe94be643f663f87b78727ca46c20f86
 - card_id: small_time_bully
   printing_id: three_dynasties
   files:
   - role: front
     file: small_time_bully.jpg
     sha256: 5b88b9addef86885e9c4bbf6bf5fd2965f0200367afdcadfd98deebaaaa3d9ea
+    dhash: aaa8ee4ad6c08860ec62c6468b8c8f8e9f2ce120d334c234f2b0f130f320dabe
+    art_dhash: ce128ee065404f502a684af448f7cc639e53b65b2b863b861e969a970d4fbf4f
 - card_id: son_of_the_crane_castle
   printing_id: three_dynasties
   files:
   - role: front
     file: son_of_the_crane_castle.jpg
     sha256: 310597464a16feda3f8fb81d854b6099629b095af02367545f02caa7c10e2c8f
+    dhash: b2c29626bd349c348a1a80cacf4ae45aac1ce6dce658a548db2ceaa8b6d8e4de
+    art_dhash: 9e46fbc70a070f070f838d0b8493821b8672c0c646d307ca7069c129672b660a
 - card_id: soshi_hatsue
   printing_id: three_dynasties
   files:
   - role: front
     file: soshi_hatsue.jpg
     sha256: ad4f0aa4af1d6f403d2662799db4f218c28e6c901acf6b7ebf6b7ca557cc0085
+    dhash: 9df29d52b62ebc0ed99cd87cb874b13e98e6ed40e2b8e8b0f9f0f1b0f0b0f290
+    art_dhash: 362e1c263c4d8c0d999cf1aeeb5ef4fef07ab8733074a1b7b317121778fb89eb
 - card_id: souls_sacrifice
   printing_id: three_dynasties
   files:
   - role: front
     file: souls_sacrifice.jpg
     sha256: 0054604d552378e05869fe7b261bfba0ebe8010d5789518be4bc41971a65ee85
+    dhash: f294e6d8bfc8b738f628f6a8ec10e500cf22d704df24f6d0f970e68cfe80c70e
+    art_dhash: 77f477b477447f54ee3c6e2c6e5cee1cec9ce6a8cc98cc184d184d804b014a01
 - card_id: sparrow_clan_aide
   printing_id: three_dynasties
   files:
   - role: front
     file: sparrow_clan_aide.jpg
     sha256: 2154b260470f9071911601836dc1b911d8009b055dccf4e8e100f411966a65a8
+    dhash: 9c429ba29e169e16af96b7b6bfbedfbcde9cd33cf160dbdceab8e59ce8d8e0d8
+    art_dhash: 3e0a1f1b1e9a5f9a7eda6edb6e9a373a3fbabfbabf9ebebeefbeda9eda9c931e
 - card_id: spinning_heel_kick
   printing_id: three_dynasties
   files:
   - role: front
     file: spinning_heel_kick.jpg
     sha256: 4a367be8faebf44d46f313bf0d17d565531fadf5fe2c4628e0d7681f7482429e
+    dhash: fad4ed5c8eda8e1afa98e478e530d230de24f680d228e9a8f550fb08fe80c70e
+    art_dhash: 06db1ed91e581e193e19ee9bda9db49cecdce45ccd7eeb38f330f73096329432
 - card_id: spirit_legion
   printing_id: three_dynasties
   files:
   - role: front
     file: spirit_legion.jpg
     sha256: d858b241e372e7045e9d9c34c4d58c66c4a575bdafbcc5143da7c03a9680dcd0
+    dhash: 98b29bb2e33cfb26f470e2b0f042e062f192d33cc2dce2b8e2b8d5ace8d8e0d8
+    art_dhash: a73efb24dab2da32f070f4d8e4a8e0b8c0e8c163c065c26be269f1ebd58b9714
 - card_id: split_the_reed
   printing_id: three_dynasties
   files:
   - role: front
     file: split_the_reed.jpg
     sha256: 021cc346a6d33819fdb1cdb51220a78025d9282290e69f3d1cd03dfb8a1d7059
+    dhash: f3ece29cede4cdcce7c4f2ceb3dee3cecf2ed714d2a4f4d0e318faa0fe80cf0e
+    art_dhash: ded2cff26dc6adc6d9c4cb80ce84c7c4e2e463ef725b33df73e743cfc3eb42f7
 - card_id: stand_against_the_waves
   printing_id: three_dynasties
   files:
   - role: front
     file: stand_against_the_waves.jpg
     sha256: 7ea618ff9dd80331179697f5e454f3e4c6deb7695e8c7a6dd82a3f2f8c3d0367
+    dhash: f9a4e452e74689d2892e8daaae2ae1dadb90f704f942ed72f532f670fe80cf0e
+    art_dhash: 6e5bed57ab572b331cd358a72b33194f35ab4bab4ea551754c6dadc8a1d9b1dc
 - card_id: storm_heart
   printing_id: three_dynasties
   files:
   - role: front
     file: storm_heart.jpg
     sha256: 8409562269303b9a71d2ea62382cb58abc9c17ecb315feb0dad5f6fa9ba6f9fd
+    dhash: f354f3349b6eb9e4f9e88dd0b4e0f1a6dfa8f540eab0fb32d654e728fe80c70e
+    art_dhash: 6265334577e569e46856bbe7e9b4bd659dc919c82664d4d2d0a3b1a3f331b6dc
 - card_id: strength_of_the_bamboo
   printing_id: three_dynasties
   files:
   - role: front
     file: strength_of_the_bamboo.jpg
     sha256: 5fd929cd7fe6eed3b8c1c7143e93c666193fb8652afb5200c6aa0495235061ed
+    dhash: f854ea86b674d3bcd2bcc85cc94ce02eef02f580f6a8f670d260fb20fe80cf0e
+    art_dhash: 7a6b6a3aea38ca9ce91ca33ca2bca29c82d89077896f802ec02fc02fc8a94449
 - card_id: strength_of_the_divine
   printing_id: three_dynasties
   files:
   - role: front
     file: strength_of_the_divine.jpg
     sha256: f5a7310781b50619bb02e460fb753e1eb0d6099484f2610830b3395a70145f18
+    dhash: f85cf2c6a9d4ae4ed2d2d322f52ace44df8cf320d2a0e450ee28f920fe809f0e
+    art_dhash: 6d4b29ca50ca648ade4e9a4c975b92d3b3a0a128f730f520dc8c9e529c46dcc6
 - card_id: strike_with_no_shadow
   printing_id: three_dynasties
   files:
   - role: front
     file: strike_with_no_shadow.jpg
     sha256: b4a226708d1d2e2511f2f06405f2937c810db8b96693f38563dc9f6b447840e2
+    dhash: fca8e486e6e0f6e0f26c85ae84ae9616af06f680e358f250ea92f158fe80cf0e
+    art_dhash: 7643dee0c6b0e4b8a4a2a6e4a6e406ed088f09b612a7053786d31a572ccb2e93
 - card_id: suitengus_wrath
   printing_id: three_dynasties
   files:
   - role: front
     file: suitengus_wrath.jpg
     sha256: 24d89e283a6f25b23074aae561d5e1ecd4e471b594f613de15a796b6a46515f0
+    dhash: aa6ced8abe129b0a9788f700a44abe70b718e558f1709e96e51ceb58f4d8c55e
+    art_dhash: 680d7a097e137f273b0a171c578e77ac7351cd872c4f2c5d6c2d5e7a3c303f24
 - card_id: superior_strategist
   printing_id: three_dynasties
   files:
   - role: front
     file: superior_strategist.jpg
     sha256: 1fbfaa02a54023e8ccefd30bf6ef59b33f5d52d6bea50e0a0a434cc495f26c2a
+    dhash: fa54e70cf2a6b2b69096e3268a56c5d8bf88e540d5b4d2aaf330e744ee88cf0e
+    art_dhash: 66e7c665a291229145910695a89d0b8dd131a32323731657b5db05dc85dc65dd
 - card_id: surprising_resistance
   printing_id: three_dynasties
   files:
   - role: front
     file: surprising_resistance.jpg
     sha256: 411138252f290cd4288ec0cdbc5858055443333757131523d8625ac1ad79d80d
+    dhash: fa54f56cfd60fd0cbd06fe86ef80e3c2cf02f704d654e860d562f130fe809f0e
+    art_dhash: 7c60bc60bb30d91cf84f7d077d23fd83fe83be83af013f807be04303438352e1
 - card_id: suryn
   printing_id: three_dynasties
   files:
   - role: front
     file: suryn.jpg
     sha256: 6ed8e4aecce71782fea7f49939670daf552802be5bee14283b43116cd12e1c6b
+    dhash: 99c29962ab2a9d22fd02fc40f9a0e920ed0cc32cc4a4d6f4f680f520f0b0cf1c
+    art_dhash: ab2baf0aab323d22bce2be42bd02bcc2b560fca0f1a0f3b071a0db34cd6ccf26
 - card_id: suspicions
   printing_id: three_dynasties
   files:
   - role: front
     file: suspicions.jpg
     sha256: f808c6ec9cc19e88a8d8eb57fd8b57d2339ed294e9ca4953fbeea909c7730aa8
+    dhash: bad4a2b08f20cc98d0acf384f304f710c7b8c7bac9dec5aee5bacdd2c69ac4da
+    art_dhash: ce110b348e348c90889c908c9094b294b3a6e582e502f722fb12e698c3989aa2
 - card_id: susumu_tessai_soul_of_daigotsu_susumu
   printing_id: three_dynasties
   files:
   - role: front
     file: susumu_tessai_soul_of_daigotsu_susumu.jpg
     sha256: c5528cc4184e49e6ab9450b8f4c9eeb7e6c7f6b3f33f837f7b8993f7088b8e11
+    dhash: ad42b692d2dade6ade2ada62db1c8bac8ecc8d48e0f8f5a0b2b8ea38e5b0d390
+    art_dhash: 32dd10b505d51e551c151e559e559a51121413141334031c03ac1cec0ecc190c
 - card_id: suzaku
   printing_id: three_dynasties
   files:
   - role: front
     file: suzaku.jpg
     sha256: 2902b5587fbf36b9a16d88ee4e9118e298d50b66f5176f67cfa00569ea215e52
+    dhash: b942b8f29a8e9b869a46b878b178f1b89b1af948c2dcd130e0b8eabcf0e0f290
+    art_dhash: 728617873687338732c23a4aba5e38bc7b786378611871bc319c31b433153315
 - card_id: tadakas_mirror
   printing_id: three_dynasties
   files:
   - role: front
     file: tadakas_mirror.jpg
     sha256: a11a8bc4859be15c3e2f30457dcaf1b28c261d05f7d25db6772adf2a064646a1
+    dhash: ab34e11e8698ce508e52cf0e9786a7e6f5c4e750ea48daa6f2b0f230f4d0c55e
+    art_dhash: 281f2c9c4d9cce1896581a594e4b17659f2796a32683a7a257a207d2eff37f87
 - card_id: tamori_fumio
   printing_id: three_dynasties
   files:
   - role: front
     file: tamori_fumio.jpg
     sha256: f29ae1c867eb8d2af7dd10470f174b24f13b5002880e580ed35951b3db79180f
+    dhash: bc52b392e37c9470f672ace8c2b4c3588534ed40c0f8d4a4f130e138f170f390
+    art_dhash: 467cc37c447ca8f8e4702675d67649fc48e8879a8226932e89d8c9318978cf76
 - card_id: tamori_kinzo_soul_of_tamori_kazushige
   printing_id: three_dynasties
   files:
   - role: front
     file: tamori_kinzo_soul_of_tamori_kazushige.jpg
     sha256: 4e828ab290e7975459386f7055f29239e5560daf1f885722ab5ea0739f1910de
+    dhash: b571b712e252e33cf11886569766bc628d42ad40c0f8c568c56cc17cf0b0e390
+    art_dhash: e450e2cae5b8e734f31cf318d5c88e5467768776676331612861b9649a638a63
 - card_id: tamori_orisuke_soul_of_tamori_muzu
   printing_id: three_dynasties
   files:
   - role: front
     file: tamori_orisuke_soul_of_tamori_muzu.jpg
     sha256: 9d5b6fa77328d02e41ef86485a6937c424dc52c09a6dee4db846be8246f9aa16
+    dhash: a971b7b2c864e8acd8bcc4d8f4def1cad5caed40c2f8d044daf4e96cc954e390
+    art_dhash: 9cf4d8f5e8d5d0feb12691f884fcce98ccaef64ae4d5ecc5b345f1c795c3edc2
 - card_id: tamori_shima
   printing_id: three_dynasties
   files:
   - role: front
     file: tamori_shima.jpg
     sha256: dd0ea5a676fe4a42267b6b9522a5af777128fda5e124a55fcd3020f29a216372
+    dhash: bc71b312d38ec79ec350d0c0c6628ab289e2cdc2c2b4d358b550e83cf0f0e390
+    art_dhash: e926c78ecd9b879a875a8358b35ca2c09cbf8e738b2382831cd301a341e3c1e3
 - card_id: tamori_togara
   printing_id: three_dynasties
   files:
   - role: front
     file: tamori_togara.jpg
     sha256: 02056f56fabfff15b593c576621c09adefacb0e4126bcfb32664d23090c6e39a
+    dhash: ac51b332b90cbb06f302fc02e602f0c0f348ed40c2f8da64d534f870d2cce390
+    art_dhash: 7344694e7b0372a57785f765f931e801e641e600e640e4c0b4c1f1c1f761e741
 - card_id: temple_of_serenity
   printing_id: three_dynasties
   files:
   - role: front
     file: temple_of_serenity.jpg
     sha256: ddb694bf26ade4dfa404aaa3106dcc0a2be61364c3122e38e1d6a9e1e8f8cfce
+    dhash: aac8e24af3a2e3e0e7e0cf72cfb2ff209f26e320d964d3a4d8f0d0b4f530e2be
+    art_dhash: 73b373b1e7f1e7f5eff5c7e0cfeacf2acf739ff38e5bef9bbfb2ffb2ff30ff43
 - card_id: temple_to_shinsei
   printing_id: three_dynasties
   files:
   - role: front
     file: temple_to_shinsei.jpg
     sha256: 70d369b67bf4eb94c181f346956fb81ebf28119233e818d48d228a225add597c
+    dhash: a8a8e29ae072c032a2d282dc8296934e9b26e320c9acd4acf570f160f320cabe
+    art_dhash: 4b7ee079c0b9a11cc23124310ac94ac50a9412cc02cf02f31357254f015fff47
 - card_id: temples_of_gisei_toshi
   printing_id: three_dynasties
   files:
   - role: front
     file: temples_of_gisei_toshi.jpg
     sha256: add00ae582c388eb1e001ad99f8ee5a9bba9c8cb6a6a82e6cc929f081ff8c99a
+    dhash: b4d0e76ad6a4d324a23cd62cc2dc9b0e9b2ee320daecd444f1b0e358f330e2be
+    art_dhash: 8f92a6b6a3b6a336a3342b3462362a3c2a3eae2e94aac6eb1aecb68f770b7f4f
 - card_id: tesshin_forge
   printing_id: three_dynasties
   files:
   - role: front
     file: tesshin_forge.jpg
     sha256: e418f40ac63749f83d2f2733f1f370f483b0ee1d76f69a4c98a26f30a65e7bfc
+    dhash: b550f392df00b78681c8c70ed8c2bde09f26e320d954d8a0d4e4e9acf320eabe
+    art_dhash: 5782df843d106783498f2dcc31c907c287a7ad27bce613c311797de09dc03f47
 - card_id: tetsumon_blade
   printing_id: three_dynasties
   files:
   - role: front
     file: tetsumon_blade.jpg
     sha256: 1ad84eeb96b26df9e23b5cfc481aef0bfa027afa41b3851043aa904962e2b493
+    dhash: 9eb298c29f20b38089d0b9f0bc348ce4df10c31cc16cdab4ea5cea94e4b8df1c
+    art_dhash: 7e019f20b720f3a0f3c899c099c0d9d4bbc83a2cd4343036a83018761bd49c32
 - card_id: tetsuo_gempachi_soul_of_sandayu
   printing_id: three_dynasties
   files:
   - role: front
     file: tetsuo_gempachi_soul_of_sandayu.jpg
     sha256: d193e5fb47d1e8bd03f65da37ac6be356a7d6f3c70cdee111df13fd6dc011974
+    dhash: ae0ab3a2b98cb596a1a2a9c0d3c2d3a2ebe2dd48e2b8c2a8f018f310f790f390
+    art_dhash: 5ba617a6768ce1b3e1b3e9a3a9eb89c9938125c587c39383f3abf1b3d311a145
 - card_id: tetsuo_nishimura_soul_of_omigawa
   printing_id: three_dynasties
   files:
   - role: front
     file: tetsuo_nishimura_soul_of_omigawa.jpg
     sha256: 99754c46d9f071f4c8c0d0c92bbc49b43b093e89cb47dbe1aacb4a9f102f3c0d
+    dhash: aecaba62bd84b380cf86e758f6a0bed0bb48dd48e2b8cd24ea18eb5cf790e390
+    art_dhash: 79827bc87380e718df92c6e6c76c56d856a866a0cec05c5a58c85b482b053b64
 - card_id: the_blessed_herd_experienced
   printing_id: three_dynasties
   files:
   - role: front
     file: the_blessed_herd_experienced.jpg
     sha256: ec5f5f8acae4634ce996f04c9bbec83dbef577aeec39f2f7016dff8f4d0ae97b
+    dhash: 99b2bcca8d989f64f9e0e960f960f9c0f902ed40e2d8c8f0faf0c9f4f8d0e390
+    art_dhash: ab998f543fe2bfccfde4fbd0fbc0ebe2eb20db24fb64fb80f3c0d8c1f702df18
 - card_id: the_daimyos_gift_experienced_2
   printing_id: three_dynasties
   files:
   - role: front
     file: the_daimyos_gift_experienced_2.jpg
     sha256: 1a6aaa9b1dc08d0a05499c1bd80d0da18e0861305dc6b16e77feed9b783e5fad
+    dhash: ab8aec6af878e0bcc5ae8b4e8326f378bb26c324cafcd4e0eb58e568f320e2be
+    art_dhash: 7c3af035f83de8bce2be83a7ccab14bb1b370b6d06630737c339a730e764e743
 - card_id: the_egg_of_pan_ku
   printing_id: three_dynasties
   files:
   - role: front
     file: the_egg_of_pan_ku.jpg
     sha256: 6d1a9fdfe638abc15dec486b8ad128921bf6bd0bc5628407def2d2044550609d
+    dhash: fa6ce9d492c49c66b382b304a702d492de80f4c0cd28f6e2ce52f960fe80af0e
+    art_dhash: 12c192e4218659663c773493338533053385730523056f05c983e8d2b8d8a088
 - card_id: the_fortunes_smile
   printing_id: three_dynasties
   files:
   - role: front
     file: the_fortunes_smile.jpg
     sha256: 1355df679851de19f48aecfca80a80b4b7fcc12aa20f81730095b9f64fd99982
+    dhash: fb8ce84cfe74ec92f67cfc52bc74de64de20e718f2a0d214d5d4ed30fe808f0e
+    art_dhash: 7e34be2af759d4c9ec9aee06ea6ef96af252bcd9bcd87e7a7d32be64bab0bc60
 - card_id: the_height_of_courage
   printing_id: three_dynasties
   files:
   - role: front
     file: the_height_of_courage.jpg
     sha256: ae6c89820919d4711ebaf3da78e34281a40b2dc737170d51ed162ab274da983f
+    dhash: fa94e8a2bd769c32dc16aa20f260e6b0ee22cf0ce768da54e690f050fe80cf0e
+    art_dhash: 7e337d3279527c53bcb3bc939c5b191755306630e460e2e1e6e0c6b8c4b1e671
 - card_id: the_ivory_courtroom
   printing_id: three_dynasties
   files:
   - role: front
     file: the_ivory_courtroom.jpg
     sha256: 1675f33774cbd2a1ea9b3cc07605b1863afbee4cddad1c7e70b57e199cf297e5
+    dhash: beb0ea0af34cf168cb708860ad74ef4c9b22e330e224faa0e9ace62cf330eabe
+    art_dhash: 5202734ce34ea365736c5228d370ca728a74097448e2496ac972cd4de5466f0f
 - card_id: the_kamis_whisper
   printing_id: three_dynasties
   files:
   - role: front
     file: the_kamis_whisper.jpg
     sha256: ed516c1bd43d9f06d1121afa11ebe81dce1997d6569f0fbb37d5ddfe956c6a67
+    dhash: bad4e9ceb83e9e36dc769466f63cf2b6e516e558d1ecaa8af750e528e4d0c55e
+    art_dhash: 66c5781e7d377c1b3e1bbc5394329e762c6bac636eaba43f963bb5abc49acf12
 - card_id: the_light_of_justice
   printing_id: three_dynasties
   files:
   - role: front
     file: the_light_of_justice.jpg
     sha256: f12acc268fff0b148add1f9a4acff20b1de0d675d52c6a8ab49983ad0b0782e7
+    dhash: ea94e4ccfaf0e4fce9ceda6c9c58873cef28f710d974d270ce28ec68fe80cf0e
+    art_dhash: 7ee6f6f0f9f8eafccaffe957d9d7d9c6d2e6146d9c5d9c5d1e7e0e1ccd78a7fc
 - card_id: the_new_order_experienced
   printing_id: three_dynasties
   files:
   - role: front
     file: the_new_order_experienced.jpg
     sha256: 853614c96283df38feb5bc3a6d1f92421adbb9935493214a36058b0629809d84
+    dhash: ad34a69cc1be96ccd5e8f5aae266a376a316c6b6c5aed596c19ecdd2c6dac4de
+    art_dhash: f21fc16581da863a97cc342cb1ecf5ade5ace6acc6e65663a6636372435a838b
 - card_id: the_path_of_wisdom
   printing_id: three_dynasties
   files:
   - role: front
     file: the_path_of_wisdom.jpg
     sha256: 8ca6ccdaadf37d6f52e1814d9ec7b5e0c813d40457db9d7e01df03882abad7c7
+    dhash: f16cedacee78fe70f9b0f9f8f398fb94bf04f710dbc4d214f762e490fe80cf0e
+    art_dhash: 765bfe78de78de78f672fbb0f590f5d0f1f8fb7cfa9cf29cf39cfb92fb967bd4
 - card_id: the_starved
   printing_id: three_dynasties
   files:
   - role: front
     file: the_starved.jpg
     sha256: fbb90aee2f6fe59991504923cabb2acf1a75d8d4a764e15c14b5eae18628b185
+    dhash: b6d2b2f2e8d0e2c086d0c6b2c394e5c6cd86ecc8f2b0f060fa94f960f1a0e390
+    art_dhash: cde4d0d8d2c2c6c386d08ed0a658a43884b9859ac392e7c5f5e38d8f8d13dd92
 - card_id: the_sun_returns
   printing_id: three_dynasties
   files:
   - role: front
     file: the_sun_returns.jpg
     sha256: 1187e3176d4b29eea8a04568aa29349a285eead1813399c73ce0265eee0dec7f
+    dhash: e964e54cf662e662f8a0f83af650e448ef26f540d2c8fa60df34f920fe80ef0e
+    art_dhash: 7a63be61e660ce65f662f230f9b0f8acf91df1b1f2b0e65ddc68ea48e9cccf22
 - card_id: the_twelve_ronin
   printing_id: three_dynasties
   files:
   - role: front
     file: the_twelve_ronin.jpg
     sha256: 9e08d79f2968815133d7de6cee00bad6c54abc88d4f2c1764d8548b8b1b3a1a4
+    dhash: 9d529ac2efe6e5e6e568aa62e622d30af104d31cc05cf1f0e9e8c92ce8d8c0d8
+    art_dhash: ebe639e67df3ad55ad6aa5edac754a7b4673ce37cf03a305a025a14aa14b9714
 - card_id: the_white_tower
   printing_id: three_dynasties
   files:
   - role: front
     file: the_white_tower.jpg
     sha256: 798d31a8fb4548658955659d396b32c544d0f0ba3d71ea4da9c66dedfcf8d67e
+    dhash: a9a4e48cf30ce384e3ca93ba83fad58ea54c9e8cb658e568eb5ce478b680c68e
+    art_dhash: d8c0d0e0f1f0e9e0e1e0e17cd1f4d1f690f690f68eee8a3e1a2bcb65a2b3039b
 - card_id: togashi_basuke
   printing_id: three_dynasties
   files:
   - role: front
     file: togashi_basuke.jpg
     sha256: 269c88d094b26144ee82926be3626260f1492af52b5b0d6811cc6309b6fed817
+    dhash: ac52bb1afd28f8e0c8e0f968c1d8f078fee0ef68c2b8d334e2d8c92cf0d0e390
+    art_dhash: d5a465e4f1e0d9e1d8e0d8f0d874f868f1688368e1ecf0b8f630fc60fca0fea0
 - card_id: togashi_chiyo
   printing_id: three_dynasties
   files:
   - role: front
     file: togashi_chiyo.jpg
     sha256: 7b444c72423f7aa16c5f78214625951c69d59a115c67f701853f6d57d495ddb4
+    dhash: bcb2b392bf20f8e0e280ae20be20bc00f6b6ed48c2b8d474d65cc928f0f0e390
+    art_dhash: 7f307e20fc20f8e0e2a0e69024386e20e3207d307c887a086c10bc92beb3feb5
 - card_id: togashi_hachimon
   printing_id: three_dynasties
   files:
   - role: front
     file: togashi_hachimon.jpg
     sha256: fc2dcf0d2f3a60a12a1e9aa0b7e1cef01de17a7927caa233044e3c7e0ad4db86
+    dhash: a9b1b75ad230c0329402c18682b4f136847ac948c2b8f750d2f4b0b0e1f0f610
+    art_dhash: 44b862548075e8956a1b8c6b88d3c1c701ce839ed2b2f132f036e03acc7b8d62
 - card_id: togashi_hoshi_clan_champion_experienced_3
   printing_id: three_dynasties
   files:
   - role: front
     file: togashi_hoshi_clan_champion_experienced_3.jpg
     sha256: 97bfaa819a72737f1f275a6dd0c0e8f102f769ac444ff3939948e0d1e3726f05
+    dhash: bc52b3728e9a9f988a34e618ece8ac32acb2fd48d2ecd174eb68e928e4dce390
+    art_dhash: 0f8b0faa5798179c1b1d4a3c6a16dc5cac1cdc6cdcf14c3b6c3b6c9b489b549a
 - card_id: togashi_kyuwa
   printing_id: three_dynasties
   files:
   - role: front
     file: togashi_kyuwa.jpg
     sha256: 528eb0cf709c4758cc3403b946e4b5f3bbc0eaa88470f7520694ad6a09941c50
+    dhash: bd52b332bb32b4d8e4dce78ce32cc3ccc56ced40c2b8d554d274d154f0f0e390
+    art_dhash: 7b51761174d8e4cce4ccc4f4c68ec7c6e726ce34a346a3c6a32c872ec52ec926
 - card_id: togashi_nodamu_soul_of_togashi_kanmu
   printing_id: three_dynasties
   files:
   - role: front
     file: togashi_nodamu_soul_of_togashi_kanmu.jpg
     sha256: 1a467fd41be455a3996e6e8cf0c5b165822fa80235d1781c7241b117d4f5d5ac
+    dhash: a911b7129bdadb98b358887ccc9ccc3c906ce96cc2bccaacc9b4f870f0f0e390
+    art_dhash: 3bca7bc85b98dbd833d8264c4a3c08fc0c7c88dc8c9c89bc8d7c946cb0fc29ac
 - card_id: togashi_saiko_soul_of_mirumoto_satoe
   printing_id: three_dynasties
   files:
   - role: front
     file: togashi_saiko_soul_of_mirumoto_satoe.jpg
     sha256: a7c893e543c542df7b28699b80e91764f2c627ca6891d925cfb91ffb17bef59a
+    dhash: ad52b352827ca15af156ff5ede3eee6ef6e6ed68c2f8c96cf2f0d33cf0f0e390
+    art_dhash: 0779427dc15dc1ddc1dce31af31efa5efc5ebe1ebebede6eceeeefa6f6e2fdf2
 - card_id: togashi_tozuki_soul_of_togashi_jusai
   printing_id: three_dynasties
   files:
   - role: front
     file: togashi_tozuki_soul_of_togashi_jusai.jpg
     sha256: af90cc504134e19d052840465d8d9362a2801b45d06cd05a8cc6ad66970aeb78
+    dhash: a950b3529392c89ac8dac9d6e33ace3af73af14ac2bcd360b124e938e498e390
+    art_dhash: 178113899199d099d0d9d8dbd18bd9ebd2b3c5338b3dce398e398eb8d739e533
 - card_id: toku_matsune
   printing_id: three_dynasties
   files:
   - role: front
     file: toku_matsune.jpg
     sha256: 108d946e9de5f48b4e0cccaf9b49bcbd7f550dc10f42de3720858cb4d1946cdf
+    dhash: bec2b642a1fca138a3ba89d2a3f2a63081c6e144c29cf898f154d5b4e4f8e3b8
+    art_dhash: c9ace93ea93c013801b84abacddec9d2e1dae1d862aa6620c5382d5a80cb01e7
 - card_id: touch_of_the_infinite
   printing_id: three_dynasties
   files:
   - role: front
     file: touch_of_the_infinite.jpg
     sha256: 51829f77ed2a7f09646790207fb47368e0749e847619723fc904d576d15d6d99
+    dhash: aa9ce51ce8c897cab876bc2ef806fb02d4d8e558c8d484b6e6b0e298f4d0c55e
+    art_dhash: 2189e8c4ce4d8fee35d52aeb587b76324c3b7807d042e8035c097301f191d940
 - card_id: trading_hub
   printing_id: three_dynasties
   files:
   - role: front
     file: trading_hub.jpg
     sha256: 9c7a8ae4130858afa43d4e047f08c525ec1509f01c4a80a973b182767eba14a0
+    dhash: b550f0d2a83ab912ad1a9f06922697029b26e320e2b0e5a8e9a0fb20f320cabe
+    art_dhash: 4432483e791d781d113956395d194d85030b7c8a063222122f23ae2135007f43
 - card_id: tranquil_garden
   printing_id: three_dynasties
   files:
   - role: front
     file: tranquil_garden.jpg
     sha256: 332ac939c8ccae9bd1b354eff0fb7015cac15ba2b58b52d29758156f79177235
+    dhash: a8d0e31aab02a7628d668f06b8969c6a9f22e320dae8eca0f2b0da64f320fabe
+    art_dhash: 5602560043b14f638f634f320f370d771d235e137603701330a3384a3d293f01
 - card_id: traveling_peddler
   printing_id: three_dynasties
   files:
   - role: front
     file: traveling_peddler.jpg
     sha256: 54b24fdaeb70ac483b8402401e42f23ed6755c98d2fe8633fec228c2df014707
+    dhash: a950e69ae8d0e178c6fcc4dcc0f0f1b09b22e330caacd4d0d9d4f120f320eabe
+    art_dhash: f082f2c0c2d8d2dcc37c8b7c86ac14de84de844ec06bd1f8d0b0f1b0f161f743
 - card_id: traveling_ronin
   printing_id: three_dynasties
   files:
   - role: front
     file: traveling_ronin.jpg
     sha256: a5fb5afa28e1edd1a7ace55cd1b162574b879d75434ddb09e4678718b7d907fc
+    dhash: 9ea29a8ab236f306c4ceb6cefab2d8b6fa36db30c0fcd8ecc86ce45ce8d8e0d8
+    art_dhash: e446e636f227e4c6a546a4c6e4cf666de6eaeaf2d199a88bb8a67a33fa32d310
 - card_id: troublesome_metsuke
   printing_id: three_dynasties
   files:
   - role: front
     file: troublesome_metsuke.jpg
     sha256: 93ef3195bfa7891874a12815c1234be02127816a014638bd7f06204476602cbd
+    dhash: b248e4aacf4acf94e6d2d336fb869b0e9f26e120d6a8f2c8f170e350f320fabe
+    art_dhash: 5f62df60db65cfa5cf92cf99c6e9e6dba373b3b3d38353833cc31a471d4f3f4f
 - card_id: tsuruchi_danjuro
   printing_id: three_dynasties
   files:
   - role: front
     file: tsuruchi_danjuro.jpg
     sha256: 0a1d5458f5cb59fb3bc2d9a44cb0ffafe29f71cd53121e0a339c16ad70719702
+    dhash: ac42b72ab7e4ee3efc26cc2ea65edb8e9ca0fc60e2f8db3cf8a8ca5ce290e390
+    art_dhash: 77f08e8e4e1efc3fb037ac376c379c3d8c7d666d764bd38ab3c732c13af4beb2
 - card_id: tsuruchi_jirou
   printing_id: three_dynasties
   files:
   - role: front
     file: tsuruchi_jirou.jpg
     sha256: af3f9f9eeb7e5461b04484cc8ee8970d697d809e07c2995cee415915cba3569c
+    dhash: bea2b292f9d8c962e992c5faf1eac8d8df70ed70e2f8ca88e138f2b0e798e390
+    art_dhash: f1d8eb7289650b4351944998adfbc7f1e1bb73eb91d358da545817541f645f31
 - card_id: tsuruchi_renjiro
   printing_id: three_dynasties
   files:
   - role: front
     file: tsuruchi_renjiro.jpg
     sha256: 0e3c70ec73e5904b38c5b2c4819138412a3db64ab11b787a5313eb8d94ee5521
+    dhash: ad42f742e640c1c687e4c2a4b2ea939cc5d4ed48e2f8f598de6ced48f230e390
+    art_dhash: e640e26061c261d225f6277617664ea664d454c676e63696218e09cac6cc4ddc
 - card_id: tsuruchi_shou
   printing_id: three_dynasties
   files:
   - role: front
     file: tsuruchi_shou.jpg
     sha256: 7bc74653f0d9b759e17407d0d4ddfb1c2f98cdd317d1ca5b7807d7cf1574bed4
+    dhash: bea2b3b2b56e817e95c6e35ec53ea5bea1bef1cce2f8d150fd28f170f7b0f390
+    art_dhash: 53445d73231503ea25f247c6239c6b1fc36c453e853e64ba653e41b6c1ba219e
 - card_id: tsuruchi_technique
   printing_id: three_dynasties
   files:
   - role: front
     file: tsuruchi_technique.jpg
     sha256: 0738c33555731157d30a0581bdca509f5899f86072b74209b8723a67cd266fc5
+    dhash: f8b4e70c8c92c130a63e9e3c963cdc3aff26d6a4daa4f3a0e946f920fe80cf0e
+    art_dhash: 06994c9119d14520651961196433262f341e363c6e3e3e3e9c1dd51ff61bbe37
 - card_id: tsuruchi_yashiro_clan_champion_experienced_2
   printing_id: three_dynasties
   files:
   - role: front
     file: tsuruchi_yashiro_clan_champion_experienced_2.jpg
     sha256: fd0f74233b31bbf46af0520501bf7aeccf025ed714471d8561c819c724f817b4
+    dhash: a94ab562d4d0c5c8c2c493f48cf2a6ea916afd48d230d350fd50fd70f1f0f390
+    art_dhash: 48c8d9c8d948d944cbc4c6d49ad493f2197a547a5cbb6ceb87e5874539ed3961
 - card_id: twilight_mountain_mine
   printing_id: three_dynasties
   files:
   - role: front
     file: twilight_mountain_mine.jpg
     sha256: 5720fc18c51acdd4300463798e474f3e4a1c957dd8ea8c9a807bce367505e35a
+    dhash: b958e4ea8dc28666e736f8c0ff80ff469f26e320d564d4d4e168f120f320e2be
+    art_dhash: 08621dc917c30ee7cef7c773e73bea1a71c2fde0fee0fb00bdcaffc37d417f47
 - card_id: ulterior_motives
   printing_id: three_dynasties
   files:
   - role: front
     file: ulterior_motives.jpg
     sha256: 731a4a08a60c6430ead1af023a0a414126d384cd8a12794ae9b9ad3b7839def1
+    dhash: f554e51ccbc4ff4cfa2ed92ac85cca2cdb2ece14c4b0e298e530e690fe80ef0e
+    art_dhash: 8b079b4095c66fcefb49fa23be66392c7929b9abd15fd25eda5c923cd3ad9365
 - card_id: ultimate_sacrifice
   printing_id: three_dynasties
   files:
   - role: front
     file: ultimate_sacrifice.jpg
     sha256: db3b953f763e78250d7b0019eecc66a442e8a55335be8694df91af4bc0da00b2
+    dhash: e5dceb1cf19ee944bba0db50b948b0b29f26f4c0d6b4eaa8eab8f920fe80cf0e
+    art_dhash: b399f456c39cca2af3c2f38479a1d3b0d1c89b5d7f68796871887693607a3877
 - card_id: unimpeachable_name
   printing_id: three_dynasties
   files:
   - role: front
     file: unimpeachable_name.jpg
     sha256: 9cc0408dbc9b9eb516ca0973a8b4823f04fbc8284dd427f8d2000398daac347f
+    dhash: fa54e644c7548c12a63689449196a1b2b7a2f540cb24d324f060dea4fea0e70e
+    art_dhash: ce46875227530d1108812e2b6b292a76186603d2a196b193a183499b71b96589
 - card_id: unpredictable_strategy
   printing_id: three_dynasties
   files:
   - role: front
     file: unpredictable_strategy.jpg
     sha256: 6ed1dc20a19344d1467be5561215af434557f6fdba55e328723bcdf809a76309
+    dhash: f9d4ec56bc68b8f2d4e0b0a6b996aef4db22f714fa50f2a2f160f330fe80cf0e
+    art_dhash: 3c34782878a168e37cb1f0a894a0f0e162f369a6b10b7f93572666d030d2b3d3
 - card_id: unwelcome_supervision
   printing_id: three_dynasties
   files:
   - role: front
     file: unwelcome_supervision.jpg
     sha256: 71dfbf8b42b684cf8d42d056c099e2e22cc9162a501fe61aa3c1af3a7bb74801
+    dhash: fa44ed16be68ac52bf369230841e882eab0ee710e218dcd4d270f920fe80cf0e
+    art_dhash: 3bce32742c652cdd5479527b7d3a7f1a061a121814190c4328071e17192f525f
 - card_id: usagi_emao
   printing_id: three_dynasties
   files:
   - role: front
     file: usagi_emao.jpg
     sha256: f9e04421a5c4cb14b6af5d9227333344541d9382184fc5b2c1e9b8ec949be458
+    dhash: bec2b1a2c9788bb0b06090c4e0c8c35289b6dd48e2b0d310ed28f930f690f390
+    art_dhash: d17c997053b255d494f02064c0c680c070c27244e0cca148e67a42b2112f1977
 - card_id: usagi_tamotsu_soul_of_usagi_heiji
   printing_id: three_dynasties
   files:
   - role: front
     file: usagi_tamotsu_soul_of_usagi_heiji.jpg
     sha256: 18e2cf82d1f0f1069c161c092578bf97066a771650b4ab287776b4fa877a4f75
+    dhash: bca2b2a2f3ccd382b3c4f150f0d0cbda813af948e298d330eb28ec20f690e390
+    art_dhash: f74cd6c3f787b382b3c4736472c6f374f1d0f1d8f21ccaccc9c9879b8b3b9139
 - card_id: utaku_chikaze_soul_of_utaku_liu_xeung
   printing_id: three_dynasties
   files:
   - role: front
     file: utaku_chikaze_soul_of_utaku_liu_xeung.jpg
     sha256: 70157b2a4d1edbba71c7ee1122775009e467ea3d4ddff03bd868ea7048b437f6
+    dhash: 9a72b692d6feb8cee4bef05682f882a88368df48f2b0c8f4e2f8f1f0f0e0e390
+    art_dhash: 97feb4f170e6b8ced89ce52ef54af056e2f6a2d882f317f416bc367d5768d760
 - card_id: utaku_haniko
   printing_id: three_dynasties
   files:
   - role: front
     file: utaku_haniko.jpg
     sha256: 2c95527ad60e3bdb4b4427e1829a1872f48befa7c3ced5f1df902d8cdea0d350
+    dhash: 9cd2b51281e882768732c92aa5ecc4d2a258ef48f2b0d0f0f8e0f9e0f4c0e390
+    art_dhash: 82ec217e04568228c5228f888b3e491899ac0dac65fc84db02d9c6d9b770c67c
 - card_id: utaku_sakiko_experienced_3
   printing_id: three_dynasties
   files:
   - role: front
     file: utaku_sakiko_experienced_3.jpg
     sha256: 92a6badb8036d4a70f0b04aaad342947186402ad4835dee77a7d94517478ec44
+    dhash: 9db2b512fe60fe30ec24f83ca46ce4aef0a6e164e2f8e8e0f9f8d1e0f4d0e390
+    art_dhash: fe707e61f630feb0fe30c856f27cf03ce02c4c6444e4c4aed5a6e1a7e1a7e0ab
 - card_id: utaku_saori
   printing_id: three_dynasties
   files:
   - role: front
     file: utaku_saori.jpg
     sha256: b5481a0458ed63836e91df681f2f090c537c6a6babbfd571b0763a7d84b49fb4
+    dhash: 9b52bb32f29af0d2e0f0e170e3308598a2a2fd48f2d0e8e0f0e0f1f0e4d8f390
+    art_dhash: f2cde2c9e0c9c0c8c0eab16ae4f2c130c130c53083b8059885980ba62aa373e3
 - card_id: utaku_taisuke_soul_of_utaku_takai
   printing_id: three_dynasties
   files:
   - role: front
     file: utaku_taisuke_soul_of_utaku_takai.jpg
     sha256: c8f9b6336167f3f79136811954556fbadb609a89a8f7b1b73496e033392ebc86
+    dhash: 9ad2bab2b90cf94ed846fc4cfdc6a4e0a8c4fd40e2b8e0f8e178e1f8e150f390
+    art_dhash: 598cf92ef847f147f146d8c6b847ac46a946e95169d56fe16ee058e268c268c2
 - card_id: utaku_toki
   printing_id: three_dynasties
   files:
   - role: front
     file: utaku_toki.jpg
     sha256: 4847b79301761f93f3c05c7a05cc49afecbfc5e613c035e61d8b7ee8bd33d4d3
+    dhash: 9b72b9b2e8169306b316831ed11ad2eee6cced48f2b0e8d0e970f0b0e4e8f490
+    art_dhash: d91ca6060a06330e331b731b331fab1f831ba71bb50bb56ab2ead4cbc4ce664e
 - card_id: utaku_trainee
   printing_id: three_dynasties
   files:
   - role: front
     file: utaku_trainee.jpg
     sha256: d240e25fa70ed7189547ee1e168fe16f6bca18f86c1c010c11e383ebab1dc658
+    dhash: 9cf29f32c2e8cd78e9b8b332f332d6a2d72ad330c0acc95ce1b8e33ce8d8ecd8
+    art_dhash: cae49a74d87cc9d849a9e1bde338e339f379e531f730a6b4a6b49630d7299734
 - card_id: utaku_yugana
   printing_id: three_dynasties
   files:
   - role: front
     file: utaku_yugana.jpg
     sha256: 529b21b26d3078772c87e49a0173101eff5e95dba0950cd328fd638a53e6178f
+    dhash: 9ed2b732ffa2deb8deb2dbb2ca22ec22dda8ed40f2e0d9e0e3f8d1e4f4e0e390
+    art_dhash: ff21bea9b628b6aafeaab6bbb6b39b339b939a318e228d23cc635db31924a12c
 - card_id: utaku_yukika_soul_of_utaku_yanai
   printing_id: three_dynasties
   files:
   - role: front
     file: utaku_yukika_soul_of_utaku_yanai.jpg
     sha256: 41b99f651b92fd1ed5ba624205e1455477fb9b32614e399aad4dd88edad2f48a
+    dhash: 9332b2b2bb08c346c88ed69e886ef0e498bcfd48f2b0d9e8f170f1f0f0e0f390
+    art_dhash: 3304f3569550cd46ca87988f9c8fb69f82af892e786eb0e6e0f6d2b410ac382c
 - card_id: vast_paddy_fields
   printing_id: three_dynasties
   files:
   - role: front
     file: vast_paddy_fields.jpg
     sha256: c3b886146e69648b3b303e1345da5ff8291c3420551da5f4a095004fe2655a06
+    dhash: abb8e6cafdc8ff8ef576f682b258f2309f26e320e2f8d130e168f120f320eabe
+    art_dhash: 7de27dc1fdc4ff93ff66f18ff139e5e2f0cdfc376a097a2c7458e030f510ff43
 - card_id: veiled_menace
   printing_id: three_dynasties
   files:
   - role: front
     file: veiled_menace.jpg
     sha256: b05d8bd9acb9dc9da7e94095efcae9aaf52b1b7f1e7bdcf0d16ea0c65c121466
+    dhash: f2d4e3388672dab2da36d834acf2b7d0bba0f540d528d6b4ed58f920fe809f0e
+    art_dhash: 48314d31a273b293ba919a919a119ab7d8b2d83a58796cfb6cd9659875e830e4
 - card_id: versatile_army
   printing_id: three_dynasties
   files:
   - role: front
     file: versatile_army.jpg
     sha256: 0d15820026d4a939031a79baad14058639da0ec1e1288e424c6bd7ea525ed3b1
+    dhash: f8b4e398b1b0b138b73aa636b43cbc58ff2ae700e490e0f0e550f920fe809f0e
+    art_dhash: 23a339b131b131382338233b2f3d8ab96e9b6d0d643ca47c6d347955ae5ccf64
 - card_id: veteran_advisor
   printing_id: three_dynasties
   files:
   - role: front
     file: veteran_advisor.jpg
     sha256: 9e2fb2ce52f1fe8232b919c0948e691fb17e25e82e90115fef6ca5febd8a717d
+    dhash: 9eb29aa2eeb0ecd8ccf8e778b4f899a4cee2d32cf2b0d2f0ccace9ace8d8e0d8
+    art_dhash: cdb1cce5ccf49cdc5df89d68c778cd6c656820cc319631b69be29fe39ee3b704
 - card_id: victory_through_deference
   printing_id: three_dynasties
   files:
   - role: front
     file: victory_through_deference.jpg
     sha256: 877a5d67deb802ddf5ce35881fe2ec3ebe06d2590418c7551d1f5e479f82b91f
+    dhash: f99ce64ec8cea3e6e6a0c6f08b4cc53afe32eb00c1a8f6d0ed52d920faa0cf0e
+    art_dhash: 565a9e779bc5b3c756e346a146a887b8c6d846f452d6516edb1cd538d179543b
 - card_id: voice_of_the_heavens
   printing_id: three_dynasties
   files:
   - role: front
     file: voice_of_the_heavens.jpg
     sha256: 1a0d2ecaddc83f26b092b26aecf83800af048ae8156345bf9c30b11e24e6bad4
+    dhash: bde4f69cb170f2eae9cef498ece0ce88e55ee558e3d8d534d548f060f4d0855e
+    art_dhash: 72b4633462ed62ede0ede0add1c7d5c4f48cfc18e470d0d0dc88dc88da8ddb45
 - card_id: void_dragon_experienced_4
   printing_id: three_dynasties
   files:
   - role: front
     file: void_dragon_experienced_4.jpg
     sha256: b3b6f42283be60fa83dfe3a691eb049bcb4bb4fe48ee6f689f9ca3c6d753880e
+    dhash: b2d2b232b0e0a6989eac95d4c4a6e5ccf318ed60d2c8cae0fbd0f7a0f9d0e390
+    art_dhash: 70e0617127188cc89e6456b414d715d68ed69dd7cda7cd46e786e70ab31cd935
 - card_id: wakui
   printing_id: three_dynasties
   files:
   - role: front
     file: wakui.jpg
     sha256: 1dac4f5da8627c7673af119b08ae79a66fcf22573e5a942e93a914fdac3f61b6
+    dhash: b8f0bcf2d218989a9cc68ccc98fc98fac5f0cd48f2e8c9acead8eb58f160e390
+    art_dhash: d249930a9c9c188f18871cd60cce1cce186c186419d818fe19fb99b80df2c2f8
 - card_id: wandering_budoka
   printing_id: three_dynasties
   files:
   - role: front
     file: wandering_budoka.jpg
     sha256: b503bdf441d85ef85da71ce0984954a60ae7e6dc8181e341f8bc2c26b325a2f2
+    dhash: 98a29d92eb54c330aa4e9376b374e26ce528d338e9a8f270d514c8ace8d8c0d8
+    art_dhash: cb6ad3aaabb18d562a2e53467357727522f26776f376e26ccb48e9956b2c9718
 - card_id: wanted_for_questioning
   printing_id: three_dynasties
   files:
   - role: front
     file: wanted_for_questioning.jpg
     sha256: a80682e39603b9055efe719d58715bca960c8229bba9b8c843afc8636ce5148e
+    dhash: fd6ce6a6f6c4e378d3b4e2d8e49ea4baff20f714f540c54cebb0e758fe80cf0e
+    art_dhash: 6ee36cc29644eb7496faa3aaa3ba9a9aa2d4a35ee2cfec8b4dae6dad4cbcf8b8
 - card_id: water_dragon_experienced_4
   printing_id: three_dynasties
   files:
   - role: front
     file: water_dragon_experienced_4.jpg
     sha256: 70a5844e1a18e8c59967e4285f4d2f3ff74c14e44876897a96da9293e940dc1b
+    dhash: b2d2b732c4f0cf00cf268f289ba8ce188e0ae948d2c8cae0f550e56cf0c0e390
+    art_dhash: 48d04cf08f408e188f269f238f358f348f229ba699989e989e18cc19ae552687
 - card_id: weapon_rack
   printing_id: three_dynasties
   files:
   - role: front
     file: weapon_rack.jpg
     sha256: b33a8b7c046a1a0eacdcff80da1219db9d7b827d45f9c5d7d6e2d9aeb153a5b5
+    dhash: 9aa29892d9d8ed50dd48cd48ad64a5a2af26e318d294d1b4d504f270f0b0cf1c
+    art_dhash: f3f5ed5d9d546d556d486556a549d5516d556d544d044ba26d226fb16da39f53
 - card_id: wedge
   printing_id: three_dynasties
   files:
   - role: front
     file: wedge.jpg
     sha256: 3df25bdd384f54579b8f0d38a3a2de49232dd8c4b6b8b1fb94fa36b9870f572c
+    dhash: f944f574816e847a866e932e8232a23abf26f710d654d754e528f490fe80c70e
+    art_dhash: 26730b35016f09690c7d066e0e770757252f212502900039027302b4623d65b3
 - card_id: weigh_the_cost
   printing_id: three_dynasties
   files:
   - role: front
     file: weigh_the_cost.jpg
     sha256: 44c0b8c8b8011b4e36f9d29d4d9022c0a97e6e6073bef8657abe8fe6b559dfaa
+    dhash: f0ace39cf810f490e594e59ce498f09abb8ac68ce278ca2ccd24f0a0fe80e70e
+    art_dhash: 72137210f018f89ae898c894c594af14ebdeeddacd98c99c68bb68db68d970dd
 - card_id: well_prepared
   printing_id: three_dynasties
   files:
   - role: front
     file: well_prepared.jpg
     sha256: 2acbf56953ddbe7f5acb88e440cbf485f3c57cf9dc53702d5e31f731874d79d1
+    dhash: f1cce7788f60af2e969cb774a7d4b5aaaf24d704caa4e4ccea80f920fe80cf0e
+    art_dhash: 6ef007e297322f2caf67569fa6fe36f6676c67e467ea4aace99f6dab25b645f2
 - card_id: well_scouted_target
   printing_id: three_dynasties
   files:
   - role: front
     file: well_scouted_target.jpg
     sha256: 02347127451f5b7dd4d03bbc265d3c89685073ac4ee38aeee08fe76ba90c4daf
+    dhash: f2b4f2ccb39aad8cf18ed19ab020c060fb20f710f560f160e698f510fe80ef0e
+    art_dhash: bed3739d6f8d9e0e398ce98fb187808d018b9189918e60e46044a054c050f160
 - card_id: western_hub_sake_works
   printing_id: three_dynasties
   files:
   - role: front
     file: western_hub_sake_works.jpg
     sha256: 51b6d3bda4d56c3a780f4076930e752dad3cee1f20bc5ebc8f8242ddf293bd0e
+    dhash: bbb0e332c8fa89e48de88472b930b1749b26e330da2cfa90f4b4e2a8f320eabe
+    art_dhash: 883e98fd18f911f38bf68bf40de80cf90e711b1930743195213030747544ff47
 - card_id: western_provinces_iweko_miaka
   printing_id: three_dynasties
   files:
   - role: front
     file: western_provinces_iweko_miaka.jpg
     sha256: 12967df72ad4de65fd2bf287a5d3cf00c6f93397058811d1f73e6a9f4c411d36
+    dhash: ea6ca17ce1bed1dee79ccd5cce9ee53ec6bc851e96c2956e92b6f176e2bac69e
+    art_dhash: 642c6d1c6836586a585a50da519a53bad7a2e6a2e7a2c7cec6ecc774cb24cb24
 - card_id: wheat_farm
   printing_id: three_dynasties
   files:
   - role: front
     file: wheat_farm.jpg
     sha256: 8db5af397005adbb4312e152ef5e277183b0886a66e17366f0bf39654491c3b7
+    dhash: b250f192b3f0b670f9d8d81aceccc7469f26e320e2b4ecd0f5b0f170f320dabe
+    art_dhash: 66aaf5f063ba65b83678b30cf1c472c33022b3099ec88f8697c78fc7cf47ef43
 - card_id: wheels_within_wheels
   printing_id: three_dynasties
   files:
   - role: front
     file: wheels_within_wheels.jpg
     sha256: e5ebc94de3e88f7b65b0b2e6822253a0e0e2ec23985a07509932c6406a2e796c
+    dhash: fad4e2cec98ac98eec84f394cedc8294bf20d704d968c598cdd4e728fe80cf0e
+    art_dhash: d3c7d265d381d283d39f9586aa865594638cf3dc6ad44ecc96c4ca9c225423fa
 - card_id: where_tsudao_stood
   printing_id: three_dynasties
   files:
   - role: front
     file: where_tsudao_stood.jpg
     sha256: f9d716a99a45763f73e21174b3f5e79b56c85518ce51d476a33fde5297703077
+    dhash: f954f4c4ce1cd69adeaeee4ee722ff06ff26f4c0ca54fa24f2b0f530de80cf0e
+    art_dhash: 16079f0e8e96ae96a69cbe9b9ea672675e47cd46c54bc79bef22fb07fe97fe13
 - card_id: white_shore_palace
   printing_id: three_dynasties
   files:
   - role: front
     file: white_shore_palace.jpg
     sha256: f5881d0b6b2abe63e36735e49bb107d60e20bf5e7284384c2ba3c5d54ea1a241
+    dhash: edbce4ccb0e4a0e4a45af83aec0aed4ae70ce68cd658e2f0c174e2b8b690e69e
+    art_dhash: a81e603e602e931ae31933493c0159c5fe05fdc7efc73c11f798f71036426653
 - card_id: will
   printing_id: three_dynasties
   files:
   - role: front
     file: will.jpg
     sha256: b2e57b9cf13d932173222d40c00f837a7dccbd53f94a17f0c61c6d0482d2975d
+    dhash: f8c4f4dceb5cac5e997ab8f0a0f8a596ab26f320dd6cd94cf130f8e0fe80cf0e
+    art_dhash: 7b4edf4f4a6e5acf5c4f494dbb75397939b538f260f6447d649b44e7419f4133
 - card_id: wrathful_yokai
   printing_id: three_dynasties
   files:
   - role: front
     file: wrathful_yokai.jpg
     sha256: fd86894978cc9a3a51e8437ed95d3eda71cf0594dabb06a79d681a07bcdf642f
+    dhash: 9dd29a92d1f2d1b691b29262a6669d5ef15cfd48e2d8f960eae8f9b0ecc8e290
+    art_dhash: e072a3baa3bba11b33bb21bb236b2663366724731c733c79194f396ff26d326d
 - card_id: yamaryu
   printing_id: three_dynasties
   files:
   - role: front
     file: yamaryu.jpg
     sha256: 1bc9fba1d0b5e9241670dd55fc74f4d20fd5a52106f888d0fa9f4a5e8f043d2b
+    dhash: bbf2b872bc3cb92cf9bcfbacf998faf0c368e948c2dcf96cdb74f364f0f0d390
+    art_dhash: 7c3e763e7926f92cdb3df1eef1acf3acf9b4fbacf958fa94faf0bb788368076c
 - card_id: yarijutsu
   printing_id: three_dynasties
   files:
   - role: front
     file: yarijutsu.jpg
     sha256: 0f3531d82fd9646158fd8e869e38afabc68bf1655faf02a157254e4297776a51
+    dhash: fae4f0e6fe12b216f23efd0cfc9ecc0eff26f704b2a0da60f270f920fe809f0e
+    art_dhash: f60bbc19de59e0932313c637d236f276f86cfd2dbf3efe9f788f981bac13f863
 - card_id: yasuki_hayate_soul_of_yasuki_tanimura
   printing_id: three_dynasties
   files:
   - role: front
     file: yasuki_hayate_soul_of_yasuki_tanimura.jpg
     sha256: 91683037c05cf4d4d1be515ddb75b931a3aaab405700a0db78c7224769f8fb23
+    dhash: 9dd2b7b280c2935eb34ea746ab429cb2ba1ccd44f2f0f2f0f978d174f520e390
+    art_dhash: 844290c32147a35d2207234ba34727472d530b4b1a613cb33c9b188e5a9c525a
 - card_id: yasuki_iena_soul_of_yasuki_baiko
   printing_id: three_dynasties
   files:
   - role: front
     file: yasuki_iena_soul_of_yasuki_baiko.jpg
     sha256: 1326886dd93991b0675f9764bac4f06523313cbd043846b9fd1da7aac0ebe247
+    dhash: 9ef2bbb2c716c70cc70cce6ceb0cf72cc51ce54cf2f0c8a8f970e1e8f4d0f390
+    art_dhash: cf534f4e8f0ecf0ecf0e072ec72ece2ed86eda26d326572ce32ec56cc59e615e
 - card_id: yasuki_inoko
   printing_id: three_dynasties
   files:
   - role: front
     file: yasuki_inoko.jpg
     sha256: 790e59be2833a44a05f5fcc2915a15a43640046ae99bcfc56fd646f34c556f67
+    dhash: bef2b1b2e392e756e546f6c4f6caf680fbd0f940e2f8cae0e9d8e2f8e138f390
+    art_dhash: c619ebd5ed55e545e545e545e6d5e4d2e2c2e4c2f6c6a684ea91bc70bad9f799
 - card_id: yasuki_juzo_soul_of_yasuki_jekku
   printing_id: three_dynasties
   files:
   - role: front
     file: yasuki_juzo_soul_of_yasuki_jekku.jpg
     sha256: 6f2c8ed9c772636a2e8c27e5d1f4a7a4eb81723031382329c0d8458a728c7430
+    dhash: 9d72bdb291e2cd62ad72bd629c84b9d0b970fd60e2d8f1b0f070f860e4f0e2b0
+    art_dhash: b1f235270df39d333d333d293d313d213d833c843e043f8a31d0315159705db0
 - card_id: yasuki_matoi
   printing_id: three_dynasties
   files:
   - role: front
     file: yasuki_matoi.jpg
     sha256: 11c132e759fa19c4f11d9e318778dabccd9fdee209a0fcbfc373367d1a2b4624
+    dhash: 9d52bf32fec2f6c0e480e980f210e320f3c0fd40f2d0e178d028e178e590e390
+    art_dhash: fe42ffc2f6aae6c0e6c1e5c1d5a1f9a1e39166916230e330c360e3c0f3c063c0
 - card_id: yasuki_yushiro
   printing_id: three_dynasties
   files:
   - role: front
     file: yasuki_yushiro.jpg
     sha256: d11abf1f1a20e4b284976d568213d7ff44c037e59f16851136738130afa54d6e
+    dhash: bcf2b732f384f91cf94cd4ccc85c884cc9e6ed40c2dcc9e8d0bce1b4e924fa90
+    art_dhash: b282b3b2f11af95eb94af94a948ed4ced0ced04e90ce884e104e90e6d067d175
 - card_id: yogo_izumo_soul_of_bayushi_shintaro
   printing_id: three_dynasties
   files:
   - role: front
     file: yogo_izumo_soul_of_bayushi_shintaro.jpg
     sha256: 7d53613e2a94ecbecc8d49860c1cae34084a0d81c9a341c272773676937c93e4
+    dhash: 9af29d329382b380a380a8a2b8a2a14aa14afd48c2d8c1b0e8f8e1b8f0e0e290
+    art_dhash: 87c30300738033a0ffad1761435b4ca554a764a560a511c545055145514d616d
 - card_id: yogo_jun
   printing_id: three_dynasties
   files:
   - role: front
     file: yogo_jun.jpg
     sha256: ab18989140f8f29849767708c0db67056655cafb80517a63c3ce032077d8c9bc
+    dhash: 9a6299a2df00f990f038e89898cc99c8a2e0ed48f2f0e968f3b0d8b4d0c0f490
+    art_dhash: de00df84d984ff98fb18e0bcee9cd05c98ec30ec71ccb9cc11cc30e4e0f0c2e4
 - card_id: yogo_kazuko
   printing_id: three_dynasties
   files:
   - role: front
     file: yogo_kazuko.jpg
     sha256: 56a42b9aef4bed14bbdbb08af1432b2d02de44fd6d70711c419a75c187b39207
+    dhash: 9eb29eb2efc8e7e0e7a8cf24cfccd3f897f8d178e2f0e130f1d8e1b0f0e0f290
+    art_dhash: cfc8c3e8c7e8cfe8cfe8c7b0cf94cf268f668fc68f8c93ccb3f817fc8bec87bc
 - card_id: yogo_kurenai_soul_of_yogo_shidachi
   printing_id: three_dynasties
   files:
   - role: front
     file: yogo_kurenai_soul_of_yogo_shidachi.jpg
     sha256: ab5bcbf17c04cba0d7d0650288b194a755095e94317efc3e384fe2d7171f298b
+    dhash: 9ef29292c47689ee887ed830c87ec07ec076ed48f0f0dbe0dba4f9b0e9a8f290
+    art_dhash: 0c76455b09af186d887c287e1832b831a83ed83d00fe8077f07790778076d079
 - card_id: yogo_suiken
   printing_id: three_dynasties
   files:
   - role: front
     file: yogo_suiken.jpg
     sha256: f076f2e387dfdff67c8ef49ce8b1a8e71b71b3ec12ebd161781928693caef2b0
+    dhash: 9eb29b3287c087f083d48bbc83ea8fca8fc8ed40e2f8c968e1e8f9b0f170f390
+    art_dhash: 87c02fe00bf813d013d4135203d40bbc03e893e583eb8bcb0fcd0fcc0dcc0f69
 - card_id: yopparai_last_of_the_seppun
   printing_id: three_dynasties
   files:
   - role: front
     file: yopparai_last_of_the_seppun.jpg
     sha256: 92735f71a57c750c4439f456ace6b5cd7b1c0d9724c7ec6f71089cd7be3f81b9
+    dhash: baf2b2f2fdfcfcfaf5bef336f7acff1efa1cfd48f2f0f548fa94f370eea0e390
+    art_dhash: f97ef8fa7cfafcfabdb6a5baa13aa33ab332a3a6ee8efededb1ef90eff1ef00e
 - card_id: yoritomo_koharu_child_of_thunder
   printing_id: three_dynasties
   files:
   - role: front
     file: yoritomo_koharu_child_of_thunder.jpg
     sha256: b370cd71a71455f2306b73bb26d7a40017ea53a1a28be12137e45b6c767a918e
+    dhash: ab22b962a660e7acf6c6f6e2e6a0d7e8d2b8fd48ebb8d114ed0cd124f7b0f390
+    art_dhash: 4670676c673ce7a6e7c6f0d3fef3754964b3d6b0a4f0a564a5b886b8c6bce69c
 - card_id: yoritomo_minoko_clan_champion_experienced_4
   printing_id: three_dynasties
   files:
   - role: front
     file: yoritomo_minoko_clan_champion_experienced_4.jpg
     sha256: 6211aa62738e58257571b123a334cb64ea4c456c59d4b84c3d444608b2733688
+    dhash: ab42b962dd60ed70e170f166e332dab2f8e6f9c0d374d5b8f0acd954fab0d390
+    art_dhash: dd70b970f970c978e978e328b32671427965d331e2b992b932a3faa3f8e371c6
 - card_id: yoritomo_murai
   printing_id: three_dynasties
   files:
   - role: front
     file: yoritomo_murai.jpg
     sha256: 62c7efc23321a86c5a7f0ac8c3f5a321724e0e1653c38f4633eb40b8e7cf7db0
+    dhash: ba62b282ecf0ecb4e1b8c9fc907ccb9cd7d2cd48f2f8d90cf960d5acf7b0e390
+    art_dhash: deb8dcf4d9f4d9a4d9acc1b8cbd8957894bab27a3a7e7b3ecf8ddfd996d99be3
 - card_id: yoritomo_nokatsu
   printing_id: three_dynasties
   files:
   - role: front
     file: yoritomo_nokatsu.jpg
     sha256: 8efab9a66c58441ecb91163738592f7c0e401671344cf99d1677d35dea44d285
+    dhash: aa42b702e798ee32c970ea9cac66986283fced48e298cb2cf32cf338e490e390
+    art_dhash: a598f7989e32ca3cc978da78daf8e89acc2e2c60486018e0182a1eec25fc43f6
 - card_id: yoritomo_yusako_experienced
   printing_id: three_dynasties
   files:
   - role: front
     file: yoritomo_yusako_experienced.jpg
     sha256: 903f1dc15a43599b567f33ad970c9cc1bbe6fb07d38ba0a2d93eb7dcef3300a1
+    dhash: ba42b582c7daa5ee8cf6c5dec4ea9d2a9ebee948c298e118e938fa94f1b0e390
+    art_dhash: 87588d5e8dfc4de28cb68cf28cda8dea85ea8ceb866bad693d2b3d2d169d162d
 - card_id: yotsu_mikaeru_soul_of_yotsu_dagurasu
   printing_id: three_dynasties
   files:
   - role: front
     file: yotsu_mikaeru_soul_of_yotsu_dagurasu.jpg
     sha256: f3a47f72568522379d6da3f6fb1304e45823fd339009321eed5653aab96560a3
+    dhash: b2d2b6b287e08db0bc22e36ee736ba7ab5bcfd4cf2b0eb58eaa8e3b8f3b0e390
+    art_dhash: 0f800de01bb81db039117853eb67c76fcd3fcf36453b7259724d69b56dbc313e
 - card_id: you_walk_with_evil
   printing_id: three_dynasties
   files:
   - role: front
     file: you_walk_with_evil.jpg
     sha256: 73e42891ee77acd9dddf08bd4f36c34a34dd52694d4d9ef113d55d276727a5c7
+    dhash: faa6eaae93a4b3f0f270f9c6b38af0ccbf04f540dadccaa4f490e4a8fe80e70e
+    art_dhash: 37a33ba266a863f073f073f1be71b264e9d2f3c6638d6acd66cef4c6b1c670d6
 - card_id: yukihimes_hot_springs
   printing_id: three_dynasties
   files:
   - role: front
     file: yukihimes_hot_springs.jpg
     sha256: 594a88a1c7ac94fb14b3e8819d4bf14a23a9b4c05a4bc5077ba1c2ec3f49c168
+    dhash: b4b0e2aa937c93f0999a9998b51eb1989b2ae320e698e6a8e160f120f320f2be
+    art_dhash: 171e335a077813f823f833d839591999b38eb98c750c658fe09c608cf18c9f0f
 - card_id: yuruginai
   printing_id: three_dynasties
   files:
   - role: front
     file: yuruginai.jpg
     sha256: c29668d455404e3d008edee3f65df2ab46af40a1bf87288edfafe488a04c252f
+    dhash: 9a629872bb0099a296829f22b8e2fdc0ff00c32cc5b4d6e4d5b0cd14f0b0cf1c
+    art_dhash: 5b0d7f895b32346a3b1b3cab76902b232b23bb22716938e9f8e0ff40fd40df40
 - card_id: yutao_soul_of_yung
   printing_id: three_dynasties
   files:
   - role: front
     file: yutao_soul_of_yung.jpg
     sha256: efe0a278ba1b7b6d2775c6f4fa927a9b4990ed03a5cc4ee0e4c25f024621e7f5
+    dhash: b9d2b172fe40f830f0f8f0fca13cd33ae1f8f148f2b0faa0e908d534f570e390
+    art_dhash: ff007e40fd20f938f1f8f0fef0fc62fca3bca33e633af538931ce1bce5fce17c
 - card_id: zokujin_burrows
   printing_id: three_dynasties
   files:
   - role: front
     file: zokujin_burrows.jpg
     sha256: 8dec37e934b755d72b5921a8f8316a57fcd4ef9fd91ea15688795d73d51e9c4a
+    dhash: acd0e31ad928bb0cbae895e29f8297e69f26e320d5ecc4ecc554f120f320dabe
+    art_dhash: 746eb06cb31e3b8ef316ee0d3a6872e325e19961bfb5d58d2fc32be22f615f43
 - card_id: zurnagun
   printing_id: three_dynasties
   files:
   - role: front
     file: zurnagun.jpg
     sha256: f42440586479729bdce7f851d03616f9099144421dcab6c16cee2da5adda6424
+    dhash: 9af2b872f9f0fb90fba8fb48fecce798f930fd60f2e0fa70d0b4f370e8e8e390
+    art_dhash: fff0f3e8f7d2f718fb94fbdcfeccfb4cfa4cf6acce5ccf9ae698f3b8f938fd32

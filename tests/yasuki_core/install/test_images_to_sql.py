@@ -1,3 +1,5 @@
+import re
+
 import yaml
 import pytest
 
@@ -7,6 +9,7 @@ from yasuki_core.install.images_to_sql import CARD_BACKS
 
 IMAGES_DIR = DATABASE_DIR / "images"
 MANIFESTS = sorted(IMAGES_DIR.glob("*.yaml"))
+HASH = re.compile(r"[0-9a-f]{64}")
 
 # A renamed card's image files keep the name they were stored under, its retired id.
 FORMER_IDS: dict[str, list[str]] = {}
@@ -20,8 +23,6 @@ def test_manifests_exist():
 
 @pytest.mark.parametrize("manifest", MANIFESTS, ids=lambda p: p.stem)
 def test_manifest_shape(manifest):
-    """Every manifest matches the contract load_print_images reads: set + images[card_id,
-    printing_id, files[role, file, sha256]], front-first, unique printings."""
     data = yaml.safe_load(manifest.read_text(encoding="utf-8"))
     assert isinstance(data["set"], str) and data["set"]
 
@@ -39,6 +40,8 @@ def test_manifest_shape(manifest):
             names = (image["card_id"], *FORMER_IDS.get(image["card_id"], ()))
             assert file_info["file"].startswith(names)
             assert len(file_info["sha256"]) == 64
+            assert HASH.fullmatch(file_info["dhash"])
+            assert HASH.fullmatch(file_info["art_dhash"])
 
 
 def test_card_backs_constant_covers_decks_and_eras():

@@ -6,921 +6,1229 @@ images:
   - role: front
     file: a_heros_gift.jpg
     sha256: 8295efdf4d1165304d06d4a0c08a29593a675c26dbf1d9a035f7b1426854cf20
+    dhash: 80ece5b8fb00f044f45aa15ce84cea66d9a69d64ece4d6acd524c69ce4e01ca0
+    art_dhash: b562a463296d6aad4d25496dc34b9b4f9b4f80c712cf965bd733c9a353b261d3
 - card_id: a_life_for_a_life
   printing_id: path_of_hope
   files:
   - role: front
     file: a_life_for_a_life.jpg
     sha256: d390c617c2965f2b2b06c56da7ea9898c49671f91969258a4da5b5478453bda0
+    dhash: c07ce1989f84c7a2af9ab6dabb9abb5a8b56cb54ea98f55ce92ce73ce4fcf4d4
+    art_dhash: 2f902fa08fd49d865daccc64edc6e7ceb7ced2cae68af74ab32e332937693345
 - card_id: abandoned
   printing_id: path_of_hope
   files:
   - role: front
     file: abandoned.jpg
     sha256: 8b66e9f231a95bb755d2e2f39e04930e333be5387d3ec4c9bb0acee6c3227762
+    dhash: 825ce0f8bf00b620de3cdf1cc750a558b87abd8cececf4bcf6dce45ce0f0b6e0
+    art_dhash: aaa2ab36bb367a3c7a3d9a5d3b1d2b2daf3d9f29cf2dc57dd65dd35df57d765d
 - card_id: accusation
   printing_id: path_of_hope
   files:
   - role: front
     file: accusation.jpg
     sha256: 73847f6214e770a2cade38b005cb81ee105dfb01e39533cdf56a9937c13b6cf1
+    dhash: 822ce278bf00ea90f4d6b5d2b574adb4aab8af38ececfd54eedccb4ce4e0b8e0
+    art_dhash: f68cd6a994abace96d29cd69e5e8e17ae77ae36aeb7bdb52cad2d2dad7d4dc39
 - card_id: agasha_shaku
   printing_id: path_of_hope
   files:
   - role: front
     file: agasha_shaku.jpg
     sha256: c55a8ab9ab3d5e624c933e4d030164b35b4c68b627d81aef0ab80326a649d365
+    dhash: ae9cb1709690e360d3f4b3e8a0d8c2c4f3a4b54cf6a0ca2cd2a4c2bce2b8a9a5
+    art_dhash: d774a39323d163d5435d63206bb4c1ccc16cc06a946193e162cbb3dba732d196
 - card_id: akodo_michio
   printing_id: path_of_hope
   files:
   - role: front
     file: akodo_michio.jpg
     sha256: f07787301beafa581d61dcac1e615445cd531b50940d59f2b2dd1de4fc30bcdc
+    dhash: ac24f1308f04b6c2d2c0bcc8adc8c16a86369d66e6a0cdbccbacc2acfb549774
+    art_dhash: de40cec2a4c1b2c9f8c1f9c558e6b966b9a499c6b1e62375933707b54c3d2c3b
 - card_id: akodo_nariaki
   printing_id: path_of_hope
   files:
   - role: front
     file: akodo_nariaki.jpg
     sha256: dc2ce3064a12b8f3f9a496c0e82292b67bb3ed73e024b3d9610670d8ceaee3cb
+    dhash: ac08b15085a4e31ad19ab0a4b8a694529a9eb444f7a8e29cc32cd2b4f4409664
+    art_dhash: 832ea48ca58cc3aae2c2e297e0d3f095719b7895b828b458294c52cc32cf368b
 - card_id: akodo_terumoto
   printing_id: path_of_hope
   files:
   - role: front
     file: akodo_terumoto.jpg
     sha256: fdc4db9aa69dd9377d077a9fc4a0ff894b7ca8b2493b4e4491f85a33511dbb75
+    dhash: ac08f0b09604e600af029c84ae2ca75c96348d46f6a8c39cdaacd23cf5409ea1
+    art_dhash: 8f069e22ce00bb829f82398b3c831ca31e57de35ce1bce4e872646324f7b2733
 - card_id: akutenshis_tribute
   printing_id: path_of_hope
   files:
   - role: front
     file: akutenshis_tribute.jpg
     sha256: 6310b27b12cb2ff083ca8517ff61efa701e2462e148e89c674d81e678e94fdf8
+    dhash: 8efcc0b8ff00c7d4c3d8a932a4aab862a2269346ece4dc5ce45ce658e0f0bae0
+    art_dhash: 8bbfa74b86cf95cb8bc99baa9dca997a98d6ca52e252f073d831ecd3a2b3d251
 - card_id: allegiance_to_the_emperor
   printing_id: path_of_hope
   files:
   - role: front
     file: allegiance_to_the_emperor.jpg
     sha256: 34605f48e0216a02a389a8bf09570195fb8a5cf602d01facfcd2c17862b1f28d
+    dhash: c69cca4cf620d638c69cc328c712843299a699c4fce4d6b4eab4f25ce0f0b4d0
+    art_dhash: ae3eae6f2a9fae8faa4d83058327012f0d2b0b3923394cb95db31db171b171b3
 - card_id: allegiance_to_the_shogun
   printing_id: path_of_hope
   files:
   - role: front
     file: allegiance_to_the_shogun.jpg
     sha256: ca275e5bb7c21cbfbc78197ce68653c0b647ab432ed37dd486025f54fa0d1658
+    dhash: c0ecc75cb700e788ed84cf38ad4cbdca8ce68de4ccecda9ce54cc30ce0e014d1
+    art_dhash: cf0acf868f8a85c2d5c11da15f1d572ed907994fc94be94968e538e53ce31ce3
 - card_id: always_ready
   printing_id: path_of_hope
   files:
   - role: front
     file: always_ready.jpg
     sha256: 66d96b04f0b1f26fb76ed8cb577927403da76120973f68f8c090c7520c50ed1c
+    dhash: 827ce378ff00f308c234e60ce718c010c412b986ece4d654f4c4d4bce0e096e0
+    art_dhash: ce34ca8cb1919a99c21b82539017c60feb0fcb1fcb1b881ba019c41dcc0d1a81
 - card_id: arrival_of_the_obsidian_champion
   printing_id: path_of_hope
   files:
   - role: front
     file: arrival_of_the_obsidian_champion.jpg
     sha256: b69527890ade7f55d262f5530cbe3d63c87c2699806a9da39b66b08372e96856
+    dhash: 82eec65cff00fc12e8a6ccecb0e8b9229d769daeececea54f9cce27ce4f09c80
+    art_dhash: fc8db88939999b335927933e98ead5a4c8e6e8e4f070f931fb31796b793d7539
 - card_id: arrogance
   printing_id: path_of_hope
   files:
   - role: front
     file: arrogance.jpg
     sha256: 0e8b1c692cab3e6d90bb8bb4a843f44f42899cebff0941563f7fc9fb6d401c89
+    dhash: c0ece2f8fe40f44aec62bd228caacf2add069994ece4ecacee2cc12ce4e0b6c0
+    art_dhash: e266ee5cc979d870dd295b296930ad32983e8cb628b23a371bb336333d2311c9
 - card_id: baraunghar_technique
   printing_id: path_of_hope
   files:
   - role: front
     file: baraunghar_technique.jpg
     sha256: 36cab374b833caed6d05efd5869fcc4fa339772696ddfd8cd07ee2f1fe826787
+    dhash: c46cc13cff40fcc8f9e0f8e0f8e0c8e4fe32ff24d4e4ca7ce62ce378e0f8bef0
+    art_dhash: f864fae4e476e5c0f1d0f1d0f9b1b871f8f1f0e1b4e5d4e394e3f22dee697431
 - card_id: bayushi_kageki_experienced
   printing_id: path_of_hope
   files:
   - role: front
     file: bayushi_kageki_experienced.jpg
     sha256: 4b57bf3cca67919b6e637a276de42766fede3df51f52d68f623b35c90294dbca
+    dhash: 8ae6f550ce84b8dae8b0f5e8a650cfd0c788ad58e5a8c4dcccacead4f5141887
+    art_dhash: 78e451cc52e9d1c9b8d3a8d5a9f4aca0a5e8a4ec3e6c2be88f8185928da28df4
 - card_id: bayushi_kaneo
   printing_id: path_of_hope
   files:
   - role: front
     file: bayushi_kaneo.jpg
     sha256: adf40b76fc96f143b782b58512c07b3f6fa2e55b26b186a5d803fbbfa1cf882a
+    dhash: 8ce4f570cf04cf22ee3ae4a8b4b8f418f074ad44e4a0e278c2bccbace2181ca2
+    art_dhash: da10bb389e38de585c5cccdecc96ec96e8ace858ecccec96e425a46f686bd87b
 - card_id: bayushi_moyotoshi
   printing_id: path_of_hope
   files:
   - role: front
     file: bayushi_moyotoshi.jpg
     sha256: 8bfbb1cc070df95f234f7dc0e9826aa52f707b9e179cef3d51f115e3d7fcc540
+    dhash: 88e6f170c794b3d0a74c8b1c98d0a5d8cee4ad48e4a0c49ccc94cd2ce8581452
+    art_dhash: c2ece6e8efe2cf67cf25370b530a3ad238f468e8c8cc8d4c1d9c9db214e296f4
 - card_id: bayushi_shumpei
   printing_id: path_of_hope
   files:
   - role: front
     file: bayushi_shumpei.jpg
     sha256: 296674eed1a7d470da007e0f7b86a4573a7926f01790a3dbbcfc3124d54838ae
+    dhash: 8accf170cf04f066f0bee8a4a8e4f222f212edc0e5a8c59cc32cca44f2b01ca3
+    art_dhash: c171307120774a1ec096e193b1d2d8d26af2f072f0337433660da30da2c9d0c5
 - card_id: blood_and_steel
   printing_id: path_of_hope
   files:
   - role: front
     file: blood_and_steel.jpg
     sha256: c669d605abb1cad556200423f33d82a1eb78d26a1ba53d87d7a58787338ade40
+    dhash: c2ece6b8ff00c72ccd0ca984cb8e998ec99e8f1cece4f6e4f214f618e0f0bee0
+    art_dhash: e7128d1309161b061b0f570751879583878933b511a731a7358722cf198f1d0f
 - card_id: blossoming_conflict
   printing_id: path_of_hope
   files:
   - role: front
     file: blossoming_conflict.jpg
     sha256: 708d2541cf628189f3166ef13f3bbe163683f31c778ce718878819fe13b4cd14
+    dhash: c0ece198bd40bc4abd8ab398e28cecbaaaf6951cece4d6ace5ccda64e4e0b880
+    art_dhash: 39f3aa45aca4a986b18eb5dee2aea6d6e28ec89b999688b598d99af952b236eb
 - card_id: castle_gate
   printing_id: path_of_hope
   files:
   - role: front
     file: castle_gate.jpg
     sha256: 5eef092b91ddd7625914a200ecf63a9a0a6f51459e951ed185a145d1a64048df
+    dhash: da5ce178b70680feed1ead9e8d9eb28ab9a6b214d914ccccc97cd544d32c34e1
+    art_dhash: 91cd11ed8a0d9d8f9e1d9f8d9eee1bcf1a8f194fba8f2ce7e281e1c1e1f1b131
 - card_id: castle_towers
   printing_id: path_of_hope
   files:
   - role: front
     file: castle_towers.jpg
     sha256: 163693c7100f9db8b03a26c8b5884bdd9b63f1694dae631581b1570d6190fa90
+    dhash: da78f170870e8bce8a72ba46b162b3469e1a9b3cd914eeacccacf7cceba4b0e0
+    art_dhash: 1bdb1ae5ba708a71e238943eda22ea61eb38eb53c966ea6161226f4aab1a5e45
 - card_id: castle_walls
   printing_id: path_of_hope
   files:
   - role: front
     file: castle_walls.jpg
     sha256: 0927b7a8a295ad518470075547d1d8ebd23ffff83342c6af8a9e98cc6fb870db
+    dhash: da58c178be06e8d8d9e4aa669d9a9cb299a69a3cd914e4ccc87ce64ccb2cb4c0
+    art_dhash: f89c92cc02f1226131fcc673b2f57f812b9c799c354c715f6b48b010f31573b3
 - card_id: chitik
   printing_id: path_of_hope
   files:
   - role: front
     file: chitik.jpg
     sha256: 7453aaf3cf51aad5d312e6e31960b0424d80707301f5f95a017bef7e52da05c3
+    dhash: adccf0f0c654f8e0d1dcedd0a08cd19cc0ace5d8f4a0dc54d544e2b8f04c9ac6
+    art_dhash: ddf431f223e561e550edd9ccd9ccc9b2cac6e5c6e1d637cf348fa497848ad4d4
 - card_id: chuda_hankyu
   printing_id: path_of_hope
   files:
   - role: front
     file: chuda_hankyu.jpg
     sha256: c543b25216a539b7c0b8f677d52300e424d92c057270a1040b4343a1e8ec3b2a
+    dhash: 811ef130cf849e86af02bf0ab48ab182b306ed06e3b0d0ecdb44c8b4f8f094d4
+    art_dhash: 3d519d515d45b541d7043b0c9e36e2c76c07c48cc178c3c06380e3814f81cc01
 - card_id: conscriptors
   printing_id: path_of_hope
   files:
   - role: front
     file: conscriptors.jpg
     sha256: 233bc8573a98ec484ff7d77e7cbb2a63ca8f2e6689af92f42251a0ea402ae54f
+    dhash: da58e178bd86bdd2b59ead1aad2a9a4ab50eba14d914e4dcd57ce56cc32c30c0
+    art_dhash: e9a9f9e8e8c8e89ce88fcb17cd159924997095161b2cf62ab0a868a4e9266f15
 - card_id: conserve_your_strength
   printing_id: path_of_hope
   files:
   - role: front
     file: conserve_your_strength.jpg
     sha256: f4211faac2583d617c5ffa2c9b4914c24b91081473cd41a0590e38279880a550
+    dhash: 864ec2b4fd00d930d39adbb2d138f03ab06ea386f4e4c73cf6b8d54ce4f8bea0
+    art_dhash: fb58a319b31d299c359c7659b299b199b79ce31fe929613df4b4f437e4336663
 - card_id: counsel_of_the_keepers
   printing_id: path_of_hope
   files:
   - role: front
     file: counsel_of_the_keepers.jpg
     sha256: 9766580679b5643a0cda3d51de7b597c67b66165cc493ecb552cde7e65560326
+    dhash: 861cc0bcff00ecc0ac88edccef54a3cc996ea9d4fce4dcacf6a4f71ce4f0b4e0
+    art_dhash: dd61c9e1e9ed5dc5dd85d9c7db439b479b6fdb2bcb47a74592e513762b5718cb
 - card_id: courtly_scholars
   printing_id: path_of_hope
   files:
   - role: front
     file: courtly_scholars.jpg
     sha256: 70838e872ac3bac5ebfa231f957adc55a9584c19f6d03ac079baef23433c4480
+    dhash: da5ce178be26b92ab08ab46aad68a54c8b4e9a7cdb14cd54cc7ce9d8c36c34c0
+    art_dhash: e266e50ae296eb8aea8668876945fe65f9649b34b9252966e24792cfd227ad7f
 - card_id: credit_where_due
   printing_id: path_of_hope
   files:
   - role: front
     file: credit_where_due.jpg
     sha256: 71969ca13e559eb99607dcbc3ed1d9eb2eb0fa13caf8230de8c48def2a2cb4e3
+    dhash: c23ce2d8b640f646f672b266be72a672b1728734ece4d2b4f55ce2b8e4e0bce0
+    art_dhash: e763e653a653a651a679a669a671e671fe71de796e79de79ca71c979a17c1b39
 - card_id: daidoji_munabu
   printing_id: path_of_hope
   files:
   - role: front
     file: daidoji_munabu.jpg
     sha256: 31de6a2499b5631a567626ee40946896f80d127c27d486bcbd42165688609276
+    dhash: b860b15089a4b5c2a1e292e692f6bcc2b4f299e4f3a8c5acd324ceaceda89c50
+    art_dhash: 678949e5c9e08de2a1d222e341e366e363ab72aba1e3b8629ecadcec48b921fb
 - card_id: daidoji_naito
   printing_id: path_of_hope
   files:
   - role: front
     file: daidoji_naito.jpg
     sha256: d37aecce440441ac12c53dd3e9682d4b393d71df35981437de6cb1d3e0402217
+    dhash: b860b17089a4b132a1ba8c36a136a332e132c164e2a0e4d8cb5cc70ce52c9cd0
+    art_dhash: 7359d414e69c819c91b2543354b5453d459d413dc93bcbb907198539853941d9
 - card_id: daigotsu_fumiaki
   printing_id: path_of_hope
   files:
   - role: front
     file: daigotsu_fumiaki.jpg
     sha256: f1990a3ab5d9dad3ea879edbb93f90fd811a46899f0b2d223105a9bb5d5cfdc7
+    dhash: 85bcf170cb84bc06b86698b4b534adc699e6fd44f4a0cd4cca7cc130e5303ca2
+    art_dhash: fd09fc25b965e873d879711970a968996b1d595d8db990d239ee5b635bf33279
 - card_id: daigotsu_ogiwara
   printing_id: path_of_hope
   files:
   - role: front
     file: daigotsu_ogiwara.jpg
     sha256: ca46ded70d5db2b497e89cecd2b7ebda1e1399568dba6541ae176f590ab6a9bf
+    dhash: 81bcf130d604f858d024ec0cf818d00cc836ec44f4a8c32cc954dcf4f56838a2
+    art_dhash: 9020300e22464133511bd893d016d40cd40ef80e680740977107220da2399c1b
 - card_id: dark_feeding
   printing_id: path_of_hope
   files:
   - role: front
     file: dark_feeding.jpg
     sha256: c1d9089dee63bce1136c89d1776cfe70e0828900b3acb922e048a48dd9c3a57c
+    dhash: 84dce2b8fe40fcf0c438cf34cb84d32cd50eb144ece4d55ce53cf238e0e0b8e0
+    art_dhash: fcb8f4b8ac1d8c3d8c971d379fb39bab138bb6d33b23332f23276507652f6329
 - card_id: doji_fujie
   printing_id: path_of_hope
   files:
   - role: front
     file: doji_fujie.jpg
     sha256: 0a133f709de52381f3a5a256c3d47682a7338d2306c61fbf173f3ad023675b99
+    dhash: b860b170b550a8c2b1469c9c978ebe1ade669da4e6a0e3bce75cc4b4ed388a80
+    art_dhash: d161b1e8e461c743d943359b5c1b3e8b1b876f83ef84fc1dfa2dfa5d6d717433
 - card_id: doji_junai_experienced
   printing_id: path_of_hope
   files:
   - role: front
     file: doji_junai_experienced.jpg
     sha256: 94214e42b6429da0b26e33cd9cf8927dc980d3436c313d632caf4adccb079244
+    dhash: bc60b1709f04ba62b262b276b298b032b286d964e2a0dad4ef44c68ced588a90
+    art_dhash: d260b230e230e232e63266396659461b449e669de7bcc078e8baf2a066a92533
 - card_id: doji_kazo_experienced
   printing_id: path_of_hope
   files:
   - role: front
     file: doji_kazo_experienced.jpg
     sha256: 1b0fb280db0662bcde32d8fd96ff2df03e959c6c9a55222e95a32508792cda93
+    dhash: b860b1709704b6f294cc8cc69c86ba0a98729c64e6a0d524d3bccd8ced909880
+    art_dhash: d499a6502e526ccf2c533cc33923194335c33443b4439446b554716c79383b35
 - card_id: draw_your_blade
   printing_id: path_of_hope
   files:
   - role: front
     file: draw_your_blade.jpg
     sha256: 9b16c2ea8f18f4947a9bbda39e61ab67d33fce913e0612de33cc73600f4d5d12
+    dhash: c61ce2bcfb40e820ee50ee54c674e67cfd3abd1cece4f4dcf4c4ee5ce0f09ec0
+    art_dhash: d252d855d6599e4998699c699c6984658c778c2b8c3b943bd87ed93ddd3a501f
 - card_id: eyes_of_the_serpent
   printing_id: path_of_hope
   files:
   - role: front
     file: eyes_of_the_serpent.jpg
     sha256: 448e37d197010f6a7d807cc39adbe85005b4696ecff7b19ba642b927a50733bb
+    dhash: c47ce0b8bd04d8669c6ab58a9942ae5ac732e354f298d34cddace698c4fcfce0
+    art_dhash: 70d9397370c33db3cf14c9b4a98dcb89b3c5b3253368b46a1d278e390b38093f
 - card_id: favor_to_the_dragon
   printing_id: path_of_hope
   files:
   - role: front
     file: favor_to_the_dragon.jpg
     sha256: 7ce71e2e7111bdb7d34fb368dec5826b26fe976096d532533440a5de471b6024
+    dhash: c06cee98ff00eb08fd10e40cf12cf04ef912b50cece4eed8f270de1ce4e87ca0
+    art_dhash: f304932edd21cc83e199dd07ce1bc875e065f323e333ca27da8d509953096b17
 - card_id: favor_to_the_horde
   printing_id: path_of_hope
   files:
   - role: front
     file: favor_to_the_horde.jpg
     sha256: 8cd5b84a18367dbabf5771ddb0a2bb6aaf6d871ebdccf07c0613cf02bea131b2
+    dhash: c0ece0b8bbc0b0f088f49366b1e6aa66b1329b14ece4e558f270f2b8e4e0b6e0
+    art_dhash: e0fae1fdc1ff90ff91fb31737673c353c1e3e1b1f0e952e9d771e3b1f1197125
 - card_id: favor_to_the_scorpion
   printing_id: path_of_hope
   files:
   - role: front
     file: favor_to_the_scorpion.jpg
     sha256: 546ae4543ea3380f72c7bfb7140ba23a023ec7224a7365802cf4d5cffa0b1098
+    dhash: 821cc4dcff40dc38de5cde3cd8f8d7929dceb18cfce4d4eceb54e2ace0e8bce0
+    art_dhash: bc3c3c2e3c4f3c5f3e4f324f1a9f3d32357cb5b632cca4896d296d43b8c7b367
 - card_id: favorable_terrain
   printing_id: path_of_hope
   files:
   - role: front
     file: favorable_terrain.jpg
     sha256: 6235e0ab14c9b13b38634a0c37b35979e21a5cea9d64a3bbffb1e194499165b9
+    dhash: 82bce178fd00f568da64a4ecd6eccd3ab41ea634f8e4d12cf6d4cb0ce0e8bcd0
+    art_dhash: c956ab46b9767673726754e74cf72deb2ab7b4a5152d152f181fec1bec0f4ccb
 - card_id: fields_of_foolish_pride
   printing_id: path_of_hope
   files:
   - role: front
     file: fields_of_foolish_pride.jpg
     sha256: f26532747a7216d2574210225f23deb4adf9ea9711c58e3fd970c0a96ea7947c
+    dhash: 80ecc65cfe00e8c4cd58d486c9e6912ac796ab14ece8e968e44ce2f8f4e01cc1
+    art_dhash: a08212c192618a2c992eada7ada39da5d9e50b922b337a3569a54d8f8fc906c3
 - card_id: flee_from_tomorrow
   printing_id: path_of_hope
   files:
   - role: front
     file: flee_from_tomorrow.jpg
     sha256: 88ebd8a6872832c31c2038d9816aa6670d319cc562f193eeb6485150a1d957f6
+    dhash: c64ec57cbb40bad8fb08c378b190b8aa8b86bf0cece4f17ce524e4dce0f8bec0
+    art_dhash: 72ce72cef28e7646f752e4e286fe7b11ead1e998f994f415f2a17383b3c98e47
 - card_id: forest_cleansing
   printing_id: path_of_hope
   files:
   - role: front
     file: forest_cleansing.jpg
     sha256: a885c4337ff5c7e1766040f41f4344a1c9b8d2637d60656c273d2296e43433e5
+    dhash: 861cc2d8ff80f530e7309758d32cdd669a4eb82cece4d59ceb4ce178e4e0bea0
+    art_dhash: e9b8e838c6188739a7314f35654d95ad65272617ae33593b2967666772477447
 - card_id: forest_killer_cavern
   printing_id: path_of_hope
   files:
   - role: front
     file: forest_killer_cavern.jpg
     sha256: dcd13a3e1c0f77f1e629e5b0e7e854b658de2820eb45442bb9034dff606ff87e
+    dhash: da5ce898be06f6d0f682c606c61a984ce176a2d0d914dc54dc5cd54ccb2c34e1
+    art_dhash: e4d8e4d5ecc5ccc5ccd50c930c96cc09cc389e2e9c0b5c4333c6e14fc1798159
 - card_id: fortress_of_the_bear
   printing_id: path_of_hope
   files:
   - role: front
     file: fortress_of_the_bear.jpg
     sha256: f43168bf6c4f3608287840ebe84ba5ea385a4f130faa9a39d38c36a44432b25c
+    dhash: 83bcca58bf84b3e4bb889c4c8c2ab61c9a4c93dcc6bcd344cb44dcece538f4a0
+    art_dhash: 324135913e111f111e091e0fce87a69bd759564b73a7b3b7af35a33521d93671
 - card_id: fuhaos_shadow
   printing_id: path_of_hope
   files:
   - role: front
     file: fuhaos_shadow.jpg
     sha256: 0bc42270928a3e5fe49ddcc3119a61a225185f92858de7ebfbb41bf56a7df31d
+    dhash: c4fce378ff04e53ae728e638e6accd66d976d364f298e738e158e638c4fcf480
+    art_dhash: 8c3cd93c8d34dd36ccba8a3ece1a8e8686968da68db299b2b972b37873703131
 - card_id: golden_obi_of_the_sun_goddess_experienced
   printing_id: path_of_hope
   files:
   - role: front
     file: golden_obi_of_the_sun_goddess_experienced.jpg
     sha256: ca12174cced7519d1f089d3d4eae612e460904e78dd57d90394c590e18e76054
+    dhash: 8b3ef370cf24ba30f8b4e2f0e6b8ecd8e294f322e330e1b8e8accd4cf8f09cd2
+    art_dhash: 7eb8f69af0ddfa4df4fd96f9c65de69d8695d452c5d4cad49aceb4cba689e715
 - card_id: grtik_er
   printing_id: path_of_hope
   files:
   - role: front
     file: grtik_er.jpg
     sha256: d40da6a02d5e71e41aff2d552626cf23cc9a1c7c552c8a841c3b1b18a62f3e01
+    dhash: 8dccf0f0cb04a71ae798a338828c9aeeb43ead6cf4a0e598d74cc94ce8c09ae4
+    art_dhash: 8b4c8f1c8d9ccf8ccdbcc21cc2ad432f43570cc79a83b0b624766c344d3d6339
 - card_id: heart_of_the_mountain
   printing_id: path_of_hope
   files:
   - role: front
     file: heart_of_the_mountain.jpg
     sha256: 1e0c27f3bfa7c74ead9fc8320b5cb9b9c4a441508dcd180e92821f69f4c1b96d
+    dhash: 869cc5bcfb00f924fb06d262ca62daaad232ab34ece4d2ace6d8f65ce4e474a0
+    art_dhash: f192f1b173a371a3750373636233b615b734967116bd3ab12ab56a91b2391719
 - card_id: hida_hiyao
   printing_id: path_of_hope
   files:
   - role: front
     file: hida_hiyao.jpg
     sha256: 8615d45cf1304481b87735e3a67bcf0918a5e03826e106011bed4298d711bc32
+    dhash: 8f8cf170cf04a780c7a0a6f4a7fc8b8a9682ad48e6a0c8acc85cc654fea4b8e0
+    art_dhash: c7c04fe2a7a1afb989b78d1b0ede49d24f5e2f5e8986b52395ac668cbcc18777
 - card_id: hida_iseki
   printing_id: path_of_hope
   files:
   - role: front
     file: hida_iseki.jpg
     sha256: 72bd555e1e56d0fe24bee2079c595f3f5680013f3c7908af19102c12ed84d8f2
+    dhash: 87d8f170de14bcb2f492949491e6cc5686f6ad6ef6a4db54d1c4c6dce04098c2
+    art_dhash: fc5cf8c8b8d8e8d8e8d86ccd6edd64db69ab6273d8539e6b9aa8f2ecd8f92cbb
 - card_id: hida_takuma
   printing_id: path_of_hope
   files:
   - role: front
     file: hida_takuma.jpg
     sha256: 7010fd161f080bfe11b792c715ca52e693eb461848eabd4f0fbc2411cec0750f
+    dhash: 8788f2f08e8cb6e2bcd2f9d0a958a7528d569d44e4a0c8cccd6cc1ace2a838a8
+    art_dhash: dc69dce4fcc1fcc9f859f2d8f1acc2acd5ae8d284a294b29572d51655b4969e3
 - card_id: hida_unkei
   printing_id: path_of_hope
   files:
   - role: front
     file: hida_unkei.jpg
     sha256: f2f0b57f6869ffd1348ff2db03c58b1a0ef8a3106d02b89272a11c8553a47477
+    dhash: 8f98f370cf84bce28d648beca1bc963caa4cad48f5a4f274d454c75cf4d09c41
+    art_dhash: 59e2dce0b571a9a1d32312a752e650f615de46dea65bae1b2c97a697d666526e
 - card_id: hida_war_cry
   printing_id: path_of_hope
   files:
   - role: front
     file: hida_war_cry.jpg
     sha256: 9dc7f8dfa969c48299036b7809347d8b2df4752e9909737e171e95a2e2ad38f4
+    dhash: c6fcf2f8fe44e316c61cacdce1d4fb6694e2b4b4ececc56cf544f494e4f0bac0
+    art_dhash: 874b878b874f860d8ecd9ccddcaed0c651ee49cb73b2f332b2a2bcb324f164d7
 - card_id: hiruma_hino
   printing_id: path_of_hope
   files:
   - role: front
     file: hiruma_hino.jpg
     sha256: a82383d948487d4b24c630736b75a86d058e9940d5d0b677cf27ad02b8f688ef
+    dhash: 8d84f2b0d714ee40d664b6b8ad78d370e374bc44e6a0d6d4d95cca4ce538b270
+    art_dhash: ddc6bac3b2636e216eafe697c6eeda38183ebc66b579a558e659e6788b5b7715
 - card_id: hiruma_hitaken
   printing_id: path_of_hope
   files:
   - role: front
     file: hiruma_hitaken.jpg
     sha256: ed72c51bf03f79d32ce29d88dd365153d06032982073b87d3aa1585397f39a35
+    dhash: 8f8cf570c784f9b8f15ce05ca4e8d456d47cac48e4a0c55ccadcd584e1589442
+    art_dhash: d39e30aaf36f616d616dc927cabcc24eccc6ccd6c0d74c636c69ac2fac77dc76
 - card_id: hisaki
   printing_id: path_of_hope
   files:
   - role: front
     file: hisaki.jpg
     sha256: 611c4a80120652602bb1f1ad9fdb4c0bfa409971b9590216d840f606bc70c95b
+    dhash: a6dab1708e04f992d31ce59ca638d2ecc0fced48e4a0d2b4c92cc59cd7149880
+    art_dhash: d4d2339a2308474a274fce9ecd9ecd1ecd3ec43ea63462e36ed9acf2a83ad9a6
 - card_id: homecoming
   printing_id: path_of_hope
   files:
   - role: front
     file: homecoming.jpg
     sha256: 5477c2a50aeb4bec3a7f82ecef3c27346d2d3992547f6ea446dea8cf4d24e385
+    dhash: c0ecf138bf00e7a8e7a8e59cdcbccf1ccf9cbb3cece4c54ce558e59ce4f8bea0
+    art_dhash: c798c734c734c7b4c596cdd6890e8b2ab92ababe989e941e9d0f5dcf158b139f
 - card_id: honor_guard
   printing_id: path_of_hope
   files:
   - role: front
     file: honor_guard.jpg
     sha256: daa742c09431922f8f3595a3a79b9e7b76f227b063c094020cdf85da87bcdfba
+    dhash: bce2b1308f04df38dc3cb07cb06eac7a9c3c9ccceccced64c554e9acf0e098e0
+    art_dhash: a718bb0e3f8f3237fc1ff12fe037e053f063f473d475dc3c9cae3caf2a0f2aab
 - card_id: house_of_the_white_jade_fan
   printing_id: path_of_hope
   files:
   - role: front
     file: house_of_the_white_jade_fan.jpg
     sha256: fb629bc7438091e535a6fa359148bc466af9aade34ecf415bbe0ff88b5b16a63
+    dhash: da58f0a8bf2abd08abe8a32ab13aae929f06923cdb14e4d4d554c2dccb6c34c0
+    art_dhash: fb15fb27dd45d365b3b5dab15635c72fd55dd154ce2dda2889ecce1df70535c5
 - card_id: howl_of_the_wolf
   printing_id: path_of_hope
   files:
   - role: front
     file: howl_of_the_wolf.jpg
     sha256: 7a800d723dfbc4a837aedaa2b3853ca8c31f3db0ee3a0b3761509e080ef8ad8a
+    dhash: 85dec29cbd8c9512b4d2b6aeba5a8f169d8ed304f298cb0cc46cea48c4fcfcc0
+    art_dhash: 691269884f4848c84cca4a936a9766a6564e72645b0ab6aa3f1d3f85b5846dc5
 - card_id: i_know_that_trick
   printing_id: path_of_hope
   files:
   - role: front
     file: i_know_that_trick.jpg
     sha256: 7e080f414e3b372314675eab2d9a35e2001f4f1cdf623290365a2262d6118dc5
+    dhash: c0ece2d8bd40a9909d2ea796b562a36296e68b44ece4d64cf66cd2cce4e09c80
+    art_dhash: 79e85b898d922d375c358e69ca5bea99cfb9cd614361c76587630d732ae33a43
 - card_id: ide_jiao
   printing_id: path_of_hope
   files:
   - role: front
     file: ide_jiao.jpg
     sha256: 3feb196db752efc41303e94c2e72461e8be0f48773d25cb11bf0f3dc74f693a0
+    dhash: 85bcf170ce44bce0cb70a230a9ec82ea8b36b964f2a0d194cd5cc8c4edc49ac2
+    art_dhash: d4f4b8e2baf01a39165986598a1c92969372916cb5c4a4d69673977997d97399
 - card_id: isawa_sata
   printing_id: path_of_hope
   files:
   - role: front
     file: isawa_sata.jpg
     sha256: 04954276f887ccfb0afb840935353506d1767deb0b04e3f869f377e0bcb91e65
+    dhash: ac9cb3708b04b032c13a816c8f049e8a8c8e9e04f6a0c6bcd6accaaceaa8aaa8
+    art_dhash: ca38d09cc47d011c33164157434e332e5b2f1e83b6833c832e857b4515c56a07
 - card_id: isawa_tanaka_poh
   printing_id: path_of_hope
   files:
   - role: front
     file: isawa_tanaka_poh.jpg
     sha256: 1fcdad3a4bb3eb17dce6400242e722ecab5a37a8781be8d6b764ec3dac185163
+    dhash: ae98b23089a4b4f2a6aab68eb4dcb656a4f69de6f6a0d69ccaaccaaceaa8aaa0
+    art_dhash: 88ed6cb494b0e4a4ecb42c956aa74bad68ef6c6cac47ee48ce48ccdacd986db1
 - card_id: isawa_tomita
   printing_id: path_of_hope
   files:
   - role: front
     file: isawa_tomita.jpg
     sha256: 9599256b2660ac895199e6047a53b923bf88cff3455687a1df2ce9a36fb45511
+    dhash: ae98b3708284a2d2a64a8cc681ec89caa3c69c66f4a0c4bcdeacc2bceaeca8a4
+    art_dhash: c3d8c65486549c528c520c530cc31cc311d723f793e5b3cc91e64fd447e16263
 - card_id: iwase
   printing_id: path_of_hope
   files:
   - role: front
     file: iwase.jpg
     sha256: b5633277b7a6ed03be8e83b43a983b0bd5139448459dbdce411840f42361a8f4
+    dhash: 8c9ef0f0d794fa20fa20f278f458f450d874bd18f4a0f170cb6ccaace458b9e2
+    art_dhash: d334b632b63374357415e47ce67ce47cf47ce55ce958c85dca59a619ba5ad19c
 - card_id: jade_petal_tea
   printing_id: path_of_hope
   files:
   - role: front
     file: jade_petal_tea.jpg
     sha256: f931d03bc600dd059324b61b0bf10b990d19d43164a7016beb38c4fc221d61a2
+    dhash: 806ce258bf00b31cb712a43295b89922c362afb4ece4d4accb64d50ce4e034e0
+    art_dhash: 690e670ff783e705ee0bcc09ec09dd9c6ddc2cd43fb03b306314933183e14b81
 - card_id: kakita_tsuken_experienced
   printing_id: path_of_hope
   files:
   - role: front
     file: kakita_tsuken_experienced.jpg
     sha256: 54c6ca9510f92932f3d017da2541d26a7ee3567400c3623e4e0db1d9f00e042a
+    dhash: b860b1708ba4b662a6728cf8ac46e84ab4029c44e6a0c34cc36ce178e5988890
+    art_dhash: 6e31ce70dee88e788d581cb81cdc0c6f48635843d943d966c826a824e995786b
 - card_id: kharmic_struggle
   printing_id: path_of_hope
   files:
   - role: front
     file: kharmic_struggle.jpg
     sha256: 3048fcd057cb2d41b20996e94dc7f7a4d91a6d600444eab283859dee566650f0
+    dhash: c37ce558bf14d334da36cb56cecebf48bec4db10e298eaa8d50ce4bcc6dcb480
+    art_dhash: d30aaf1faa3b2239b2abb30b352b972196c99ac59cc6d34cbb67d7c3f0f23ce1
 - card_id: kitsuki_ryushi
   printing_id: path_of_hope
   files:
   - role: front
     file: kitsuki_ryushi.jpg
     sha256: 62b2187c92e940c0ec1591bd6c6f48124d7c75cffc58299454bb6ec9da9b9745
+    dhash: a960b1729986b892b99299589b94b68a86be9c2ce2a8edbccbbcc16ce370a960
+    art_dhash: da89daccf0ccfac9f3cb714d73ae713f73db37dba5c3adc2aa356a3fcb892cb7
 - card_id: kitsuki_seiji
   printing_id: path_of_hope
   files:
   - role: front
     file: kitsuki_seiji.jpg
     sha256: f15cb486bfd4b0a47907637535b0a6e0b23104a94dfffbdc7d507e7af8ee0143
+    dhash: ad20b3f08da6b5d2adca8cfe8ddead7aa95aace6e2a0e3b4cb5cc934e920a924
+    art_dhash: 69c9d9c4d954b9e2988638df18bf397d195719dd98469b7c9b3cdb4cdb4c78d9
 - card_id: kokujin_experienced_3
   printing_id: path_of_hope
   files:
   - role: front
     file: kokujin_experienced_3.jpg
     sha256: 17fa56f192039b221069ed6e00831ef67b62ff5cc6cf65fc9fa26e3b48ed33bc
+    dhash: 89bcf170cf04b8c2f364f338b230f338c614ee64f4a0d554da94ca94f0b039e2
+    art_dhash: f8e4f168f369f379e370e290eb1cc71cc718e618c71cc52cc606ae070c998c19
 - card_id: kokujins_temptation
   printing_id: path_of_hope
   files:
   - role: front
     file: kokujins_temptation.jpg
     sha256: f088dffd7bb9b6943cb6282b397611cc7ee7ac8b460664d9ea065f9df123ea38
+    dhash: 823cc258bf20a760f4b2c7a28ca4a6e6c526c9a4fce4fe34f494e2b0e0e09e80
+    art_dhash: c732cf31ecb1e89999b9bb9b96b987a18eb31da35cd37461cef1cab582332953
 - card_id: kunis_eye
   printing_id: path_of_hope
   files:
   - role: front
     file: kunis_eye.jpg
     sha256: 44be2b84e67fc19bef4fcf20f712c1828f02a73bcb1ee6056ade0662fab726ea
+    dhash: 833cb170de64ecb0e99cd8469b8ef2ceb90ebb6ce270d574d954e498f8e014a2
+    art_dhash: 949ed49a558a558e7187b0a39a5b3a2163c57e0772cf66e764c7718f7b2b6087
 - card_id: kyosos_hunters
   printing_id: path_of_hope
   files:
   - role: front
     file: kyosos_hunters.jpg
     sha256: 9a36781717d63fabfb1e1de2fc5b248bc3a94d71cc348e2158efe87e4c58a4fd
+    dhash: bce2b7708904b82ef1feb0d2b31ebb36bd4e9d1ceec8cd9cc72ce1fce0c4b6e0
+    art_dhash: f033f137f097c1fee2f8e2f8e6cde749e74ced0ceb2ff31df133f926f9273915
 - card_id: letter_of_confession
   printing_id: path_of_hope
   files:
   - role: front
     file: letter_of_confession.jpg
     sha256: bca57978296c8a3b81366b98476e43f61c99f0140aa567b388413d97a2689717
+    dhash: c096f520cf24be06be02b946b966a45290f6c92ee3b0d898cad4e4acf8f09ca4
+    art_dhash: 5e037e025a00be49fa45f162f261f361f311d539bd698ce8a931a85825531155
 - card_id: lone_magistrate
   printing_id: path_of_hope
   files:
   - role: front
     file: lone_magistrate.jpg
     sha256: 3f2807f7dee7d78858a599dd8a4a1e6711bf4e5002dee8a64954a5c421babaef
+    dhash: ac80b2509a64b3409a72aa9e9cae8b7edcdcadccee8cecdcd36cc86ce8c8b2f0
+    art_dhash: f780f727d73ef239f2c9b2da92d60ad634d634b522b69b37af3ea46f5c6618cf
 - card_id: matsu_hirake
   printing_id: path_of_hope
   files:
   - role: front
     file: matsu_hirake.jpg
     sha256: 05e7f8d6776331046b1c7713c37c0b93a591780af368e60ff1f69db653ca6b6f
+    dhash: bc24b1709f04ee82fcecb8f48f1c8f3ab9569c44e4a0e33cd26ce794f54096e0
+    art_dhash: de819c413863f9f7f06d78fb78b355cb470f3c379b9f8a3a8b350725516b70e3
 - card_id: matsu_shimei
   printing_id: path_of_hope
   files:
   - role: front
     file: matsu_shimei.jpg
     sha256: f00c4827267b9db15050380b851c11942b4138f32f60cd2f9ac3d5638a3f63df
+    dhash: ac08f1709224e91ad058e05ca0d4f0da80dea56ce4a8c49cc65cca5ce35896f4
+    art_dhash: d248294c2d4e4c4d40afc04fc14ec00cc0dac1cad36b406fa44c614e94ee24af
 - card_id: matsu_yoshino
   printing_id: path_of_hope
   files:
   - role: front
     file: matsu_yoshino.jpg
     sha256: 1bc40e19e9c2521203403b9d9e1e9d2d8b3e10ccc3717b9232d32d985048e0bb
+    dhash: bc88f7709e14d780d704c7e0cd78c2f486f69d64fda0c654c56cc370e64894c0
+    art_dhash: 8e4627ca2b8b2f010e310ff0b7f09be68e6e9d7496f015f506ef0ee54e596c7b
 - card_id: mirumoto_chojiro
   printing_id: path_of_hope
   files:
   - role: front
     file: mirumoto_chojiro.jpg
     sha256: 9cc0d2c0d2d18146e23f8e53c1248497bff1af0a6041cf63b1c85c7e3dac4768
+    dhash: a920b5b288e6b4f6a87eb13ca2bc8462a472a964e2a0cecccc74c96ce530a964
+    art_dhash: 656b546dcc65907bd03d815f452c65ab44ced2b9c03114730c71d851a159817b
 - card_id: mirumoto_masae_experienced
   printing_id: path_of_hope
   files:
   - role: front
     file: mirumoto_masae_experienced.jpg
     sha256: 31ceec2efb04a86d71028c64790c71edbf5a95e5f1c8c06480b0ab6c5174e4a4
+    dhash: ad20b4b088a6b192b692a0c6b6c6a582a5968da4e2a0e5dce17cc9acedaca924
+    art_dhash: 6519c5cce28cea8aec92e4c34887c5836683e4c3cc82cc828d86cdc4cd986d9b
 - card_id: mishakene
   printing_id: path_of_hope
   files:
   - role: front
     file: mishakene.jpg
     sha256: edb12d33ac95c3a9e05a0e0824fd0c1cb953ba1233fa95c016b211d575e56ceb
+    dhash: 809ef1f0ce04a2f2c966d3a8c730d3b4d3eced48f4a8e370ccacf96cdab432e2
+    art_dhash: c8b496da0b395b311333b7b327a4a7eeaf9cab1825b937bd23cd23e323a3d316
 - card_id: mitsus_return
   printing_id: path_of_hope
   files:
   - role: front
     file: mitsus_return.jpg
     sha256: 2b19970abf02c73f41291ba97102d6da623b1ce52ba9bf3d1f10aa4e3beca3c3
+    dhash: 857cc378ffe0b1f4be2cbd1ebd8290f6d174d330f298f534d698d168c4b874a0
+    art_dhash: 61ba69db7793fd33d637da4fe98fe90bf495d895e09160a021fab17b217d2034
 - card_id: moshi_sayoko
   printing_id: path_of_hope
   files:
   - role: front
     file: moshi_sayoko.jpg
     sha256: 52bb41c1302499aa876d73121ea05758d8c8372acfcfa606305db807060f8b70
+    dhash: b0f0f5309350e528e470a678f270f2a2fc96fc64f4a8ded4ca6cd5dcf17014c1
+    art_dhash: a7360933683346682c5c9c6ecc5ec336841aa273c271465235a099c1bc897c93
 - card_id: moto_kang
   printing_id: path_of_hope
   files:
   - role: front
     file: moto_kang.jpg
     sha256: 32628aeadd774781c0c06e2ce79803a1b0a1cd6fb6d56416b5468d8f177988da
+    dhash: a078f1709714b320d194e958bb58dc6cd070f478f2a0cd14ca8cca6cf1d016c1
+    art_dhash: 8b34e69a630a61cb78c8d14cb52ab18e55ae4a2c64b7386d28542038513ad07c
 - card_id: moto_tsume_experienced_3
   printing_id: path_of_hope
   files:
   - role: front
     file: moto_tsume_experienced_3.jpg
     sha256: 0d493e14e57db4783df9c5527c23c2601ff5a880b8effc4b2650488cf1328f8d
+    dhash: 81bcf170cf04a7188e1a9a3cb278ba70b65c9d68f4a0caacc35cc8b4c13cb262
+    art_dhash: ef2c5f2f8e8fb64db64f060f761e763e6632423ce238b2b9e72de72fc62e4676
 - card_id: nck
   printing_id: path_of_hope
   files:
   - role: front
     file: nck.jpg
     sha256: cecae4cc111838f7aa0ce6407ba29a234370cba1a63e669700dd1d983f6e0a2d
+    dhash: 9cd6f0f0cc24b792ac4a9a4c9d9c992ea4da8d44f4a0d4d4dd4ccb5cedec9654
+    art_dhash: 6e994acc5d31bbacbaee36273467185739cf398fb933b112e09ec4cccccd08c9
 - card_id: night_crystal_scepter
   printing_id: path_of_hope
   files:
   - role: front
     file: night_crystal_scepter.jpg
     sha256: 8a6c7a8fc681138a6072c010bb403f410cdc9f526be0999d36acfef3bd85382b
+    dhash: 831cf4b0cf04b41af5a2bf0abae2b2628326890ee330c59cc4fcc254f8e0b4e2
+    art_dhash: 44ade56d9359a8b1ad81df43fb1efefbdea9f2d0e2708672a7268b151f394585
 - card_id: obsidian_riders
   printing_id: path_of_hope
   files:
   - role: front
     file: obsidian_riders.jpg
     sha256: a807d421b78a217f9ee86b3d81d2d4f1270b78142d497d0bc161c13897572057
+    dhash: acc0b1708e8c9c8e979ab696bc06b8028f868d0ceeaccabcc7dcc86ce0e096f0
+    art_dhash: 7cc26c466c16af86a788a74e6c464c4764417201f810d424d2819d815f83388b
 - card_id: p_otch
   printing_id: path_of_hope
   files:
   - role: front
     file: p_otch.jpg
     sha256: b91a568f1f2f27e1b5f4725fb6f28aaf3cd3e1c77e5bc1e3e359fb1568debbff
+    dhash: add4b070d704f1c0d1e495b8947488b285e09d48f4a0d464c76cca5ce59896c0
+    art_dhash: d3c4a1c3633322b54afd49dc03de28da6d724c3ab45abadab09c85dd4fa229a6
 - card_id: preparation
   printing_id: path_of_hope
   files:
   - role: front
     file: preparation.jpg
     sha256: 547da081f230513962007e200e1afb192ae1ef1871777606628cc1e9f55071ae
+    dhash: 869cc078bf00e862f072f044b2d0da2a984a9d64fcecce74e7b4f23ce4d4bca0
+    art_dhash: d9e0d2b18231a111f051d069c121e367e8ede2e972d0b634b611358d74476661
 - card_id: proof_of_dishonor
   printing_id: path_of_hope
   files:
   - role: front
     file: proof_of_dishonor.jpg
     sha256: 273e552d714db1c9ab2b513c0a79bbe0a898e1b43fb489f928942cabd835de93
+    dhash: 891ef270cf84fe30d62ecc46cc02cc1ee556d366e330da44c96cdd5cf8e094a6
+    art_dhash: ee0ddc3aac3fe623fc03f9418d4198e59e093c361c0e1c1b981558b34d29cd75
 - card_id: prosperous_plains_city
   printing_id: path_of_hope
   files:
   - role: front
     file: prosperous_plains_city.jpg
     sha256: 88a626c2e55bc68e87dc677a59130086925dec29caf730960c31f1a57d896c3e
+    dhash: c07cc12cb590e222cc72c460a62aae2e8688bb4c9f92f980cb3ce278ce5498d0
+    art_dhash: 0c3c0c3e06de0e5c230c4ecce744ce1c0d2ccf619362d7638e348fb80f16f998
 - card_id: rapid_deployment
   printing_id: path_of_hope
   files:
   - role: front
     file: rapid_deployment.jpg
     sha256: c8aa13dbaa032acb0b0af2c74f352d086b8c3dc08195d357488afc33c2762048
+    dhash: 829ce278ff00f278f070da68d4d4f19ed19ebd0cece4d564e458c65ce0e8b2d0
+    art_dhash: f40c872ef2289a7ac83b2639f22f6a712c4ba8cf299d699e458f65c72983550f
 - card_id: repair_crew
   printing_id: path_of_hope
   files:
   - role: front
     file: repair_crew.jpg
     sha256: e538ad1130b528f1f8a84b2ff826bbff730d76cb02e4e9a9ca19948fb16abb60
+    dhash: da5ce138bea6f0969556b576904e9a26dab6b23cdb14ecccca5ce36ccb2c34c0
+    art_dhash: a4d9f0db8cdba4792569f379eb5929297baf546beca73473b05b307b74dd749d
 - card_id: righteous_doshin
   printing_id: path_of_hope
   files:
   - role: front
     file: righteous_doshin.jpg
     sha256: 6ea45856375409b5be167d664d8fe68555b8f2a76d6c21d9c4e7741086b02d6a
+    dhash: bce0b3908e04be02b5e2ad52ad62ad62b6d29dcceeccdb5cc99ce2bce0c09ce0
+    art_dhash: 7e207e70e9306e61e5a94948d9a9dd2ccb3cc930496069204d70775c76c93f61
 - card_id: sachis_defiance
   printing_id: path_of_hope
   files:
   - role: front
     file: sachis_defiance.jpg
     sha256: 3c9243ecc8582f0647728736997501060193ef1f0c2ae2ec88fa14564ec5200a
+    dhash: 86dcc378bd60d470d342b5d29594b9fa9c969a14ece4d5b4e51cf238e4f0bea0
+    art_dhash: bc68286b4ce9266103554b4d6a5963d9e98924d87fedf7e455d85d815dc736b9
 - card_id: scrutiny_of_the_wasp
   printing_id: path_of_hope
   files:
   - role: front
     file: scrutiny_of_the_wasp.jpg
     sha256: 7c3a0e79ea1ae3b8f4e39fb67a1c48d4be95cdd92b838cedf8997295d15b6556
+    dhash: c21cea489f64a5ecb8da98769c169872938e878cccecdca4f4c4e3b8e4f836e1
+    art_dhash: 4bf2c9f6c296c4cab04a307130c93c7b380a3c22389b38f93279a69df18523c7
 - card_id: second_doom_of_the_crab
   printing_id: path_of_hope
   files:
   - role: front
     file: second_doom_of_the_crab.jpg
     sha256: 65a7aec56fdc96bcc24f8d010e7fd39da49ff39c2a49f402b9cc2e898e6ee50a
+    dhash: 9da4d5bc9f6ea236cb128a9aae1a8e3283ae89aeb528cb6ce12ce33ca8889664
+    art_dhash: d9bd6e5d870d1342931803988f8e9386568e561a161a3618f6593516075421f7
 - card_id: second_doom_of_the_crane
   printing_id: path_of_hope
   files:
   - role: front
     file: second_doom_of_the_crane.jpg
     sha256: 165685c4d59371c341cc0983cf49a8896bb4cf6c1e10ddfff8aa4b6a18e5cc44
+    dhash: bda0c32cbd86bf82b980fa82bc62b822b06a81e6b92ac554c62cc6cca8889660
+    art_dhash: fbc2ff82f6c0f4c1f9a0f290f6c8f4a2fc20ea30f0b1d4b5f234f270ea7264e6
 - card_id: secret_from_the_mantis
   printing_id: path_of_hope
   files:
   - role: front
     file: secret_from_the_mantis.jpg
     sha256: 43e75bbb4d638c085e9aa75305b93e70099ae80d0500723518f006aad91b418c
+    dhash: 869cd15cff80988e814e9262ae26b4429c76a524ece4ca4ce648e458e4e03ca0
+    art_dhash: 128669b769b74ba74b676a252a359a29ce33d623b461fc616c696c6978792973
 - card_id: secret_from_the_ratling
   printing_id: path_of_hope
   files:
   - role: front
     file: secret_from_the_ratling.jpg
     sha256: 3684c19145f2a66ff3fda3dd12e96bd31d42eb7387a66555c328118810b55a9c
+    dhash: c4dcd14cf710c758c668ce34c8f0ccd2cec48ebcdce4f42cecc8e338e0f8bca0
+    art_dhash: 8f6c8f6a0eac0e34967c967b9693b4b391b9b39b90d9b5e99cf59cc99ce31cc7
 - card_id: seeking_within
   printing_id: path_of_hope
   files:
   - role: front
     file: seeking_within.jpg
     sha256: ba51737879cc9eca2aadcf72c4cb896a4c7c4cf2c4bc19a21e290a7b543fd33e
+    dhash: c7bce138be00aee0a6f8b272ba72ac869e72dd14f298e534e99ce758e6dcbea0
+    art_dhash: 9ef856e0cef8cfb8cceee5e9e6f1b659b671bc399d29b981b6c5b4d3ec7c7859
 - card_id: selfless_courage
   printing_id: path_of_hope
   files:
   - role: front
     file: selfless_courage.jpg
     sha256: ae705fd872d9fd362d849f08e6bbe583640f468b741392d8ae2f10ef0f619bb0
+    dhash: c25ee3bcbf00be96be1ca338a33c8f2edf2eaf2cece8ed2ce6b8e59ce4f03ec0
+    art_dhash: b7a9f6d9f6cbb60eb72ea32ea72e871ec71ec71ecf3e9b3f9b173a253b353617
 - card_id: shiba_fugimori
   printing_id: path_of_hope
   files:
   - role: front
     file: shiba_fugimori.jpg
     sha256: 24e7f732130f48bfbb04d199ab56d1a609fcaa3862d051b9a23c22c6621f3044
+    dhash: ae98b2709710ebe0d2cca1f8a7b884b4b73c85e6f6a0d2bcd48cca8ceaa8aaa5
+    art_dhash: d332a362a6c766ed45cbc1d4c66cc14ccf7ecebe8d9b0cd960dda73ead9f65a7
 - card_id: shiba_riza
   printing_id: path_of_hope
   files:
   - role: front
     file: shiba_riza.jpg
     sha256: cacfd35b92f7b7a06293eba3d7a102b0e0144baaa4b3cf5de17a7406591e73a3
+    dhash: ae9eb1708e94cc92c4f289589a2eb11ab09a9de6f6a0d2acd0a4caace2b8a8a4
+    art_dhash: 8a9c88d894d94d584d4c996d1b4d12b722972613b29bf21ad00c508c508c60b9
 - card_id: shinjo_senhao
   printing_id: path_of_hope
   files:
   - role: front
     file: shinjo_senhao.jpg
     sha256: 5c9b132a26a7e5f2fc2ac6619846a77ff56fb5b43b5c7ed6a59c939ebcb5183d
+    dhash: a1f8f1308f84f320d2e4a08ca06cf93087cc9d68f2a0f250da54e6dce1609442
+    art_dhash: cf30279330d120f942f5e0e7c092c5aec126c0f6e114e131394d8f4bc7c760e4
 - card_id: shinjo_wei
   printing_id: path_of_hope
   files:
   - role: front
     file: shinjo_wei.jpg
     sha256: d53a8f3379be5be472791febf89de00a4b8a96fca08b28b040518c0a4394d3b7
+    dhash: 81beb1b0cea4b376a278a2b8a0d8e198cb5cdf78f4a0e178caacc94ce9649a40
+    art_dhash: e769e36b827d9279d27b82bfa29e52ded2ccc2cce2ccc1ad858d9b6f8a6aa63e
 - card_id: shinjo_xie
   printing_id: path_of_hope
   files:
   - role: front
     file: shinjo_xie.jpg
     sha256: fbcbe39d3c07aab636905e7657d9e11787d0c4f47ea80701aad2aaebd81e88db
+    dhash: 81bcb9b0ce04a4a2c5aa8528bcac9646b3aeed84e4a0e1d8c96ccadcf3609c60
+    art_dhash: cd44c9d45cd428f42ba40ba517a45592bc92b8a62c623462e4c3c2815725d51f
 - card_id: shinjos_arrow
   printing_id: path_of_hope
   files:
   - role: front
     file: shinjos_arrow.jpg
     sha256: a20d1af52a2ed508704e6ec10e88d56bb3cb682ebea6671637d029655533ce54
+    dhash: c6bce178ff00c9e0c998c168e764e462a2768f34ececf44cea6cc71ce4e0b6a0
+    art_dhash: 959295b293fa5198711c313c602685764a72c27a4d72cd68ceb1ce735b0152ab
 - card_id: shosuro_mikado_experienced
   printing_id: path_of_hope
   files:
   - role: front
     file: shosuro_mikado_experienced.jpg
     sha256: 873ee8199987c01ee0dd43bb036b018f9926e29edad67bcae4137f7ac5f466f5
+    dhash: 8eccf170d6c4fd08d41ce72ce710d9b2f252a540e4a0e178d524c554e8701643
+    art_dhash: 9616bb07b80f700e6c07cf26cf36cd36e70ac718519c699a71b13661b7099711
 - card_id: shosuro_toma
   printing_id: path_of_hope
   files:
   - role: front
     file: shosuro_toma.jpg
     sha256: 5f35f376f202b3aed07625f44dba0af8d7bb288be6dde428f4b8afbeaf7d0108
+    dhash: 8eccf1b0cf0ce112c47a93a4b09cf11ad93ea54cf4a0cd5ccb2cc5bce1581653
+    art_dhash: 9319a05d2c296456026a252773b361cb904ff09fe04ee312b10ca11ca11bd05b
 - card_id: shuten_dojis_fury
   printing_id: path_of_hope
   files:
   - role: front
     file: shuten_dojis_fury.jpg
     sha256: 107abe4902c7487118e8abe3ef53e2a3f4a2ceb5e38de23493a84d45d1f731e8
+    dhash: c2fce2d8ff40fa10f12cf12cf89cd638e63a853cece4f58cf314e128e4f8bec0
+    art_dhash: f20af689e405e507e317e115e115f0b5f0cdf95eb55ebe7ce878ce39c23d0db4
 - card_id: storm_rider_explorer
   printing_id: path_of_hope
   files:
   - role: front
     file: storm_rider_explorer.jpg
     sha256: 900bd3a01bc4020b5ff2a6d93403a8e35f3b81cdee3f09d896dd6d129819663a
+    dhash: bce2b1908c94b52ee3c6e38299f289f283f68dc4eeccfbbcc39ce13cf0e09ae0
+    art_dhash: 99168993e163c2c1c5e1cbc98b8199b8b1b861b809b85be857f837f807e103f1
 - card_id: tainted_whispers
   printing_id: path_of_hope
   files:
   - role: front
     file: tainted_whispers.jpg
     sha256: fca85e9d8ea5d6d907f22b0e88a7d9d81fb55b613853b9f954fca7392e3f615c
+    dhash: c0fee3789fc6e4c2ab36b7a2b0e6ad8a9146d31cfa98d2b4ccbce318e2dcbaa0
+    art_dhash: 8d618f619cc09712b31ab39aac86ad3163e0c0f0a8c3baacb918eb3069633343
 - card_id: tawagoto
   printing_id: path_of_hope
   files:
   - role: front
     file: tawagoto.jpg
     sha256: 4726657efc92e00153c9c0d74b8f8115b5e53bc3fdc731da1c3ad173cd2100e1
+    dhash: a0def870ce84fe80fee0acb4bca49d0e9e66fd44f4a0d5bcc56cc4ace5b835e2
+    art_dhash: dc82bc82be817ee1ec30fcf118c338d2f8d2dcc3ad8739a699275a6546ed66eb
 - card_id: tchree
   printing_id: path_of_hope
   files:
   - role: front
     file: tchree.jpg
     sha256: 324bafead129b7a4ba34b27992d65e5f71e8b064f967e0025a9e3749e2752243
+    dhash: adc4f0f0ce04f9e0f1f0e7b0a638b652b45a8d44f4a0d974d2cccccce5589ac0
+    art_dhash: d1d4b57aa139657944f9c9f8cb98ca9ccabcec98e27be4eabc62cc68e5cc654b
 - card_id: temple_of_the_general
   printing_id: path_of_hope
   files:
   - role: front
     file: temple_of_the_general.jpg
     sha256: d43e7953a0a18fe58bb0b766c32aa13fdfd01338a6d13277e266c75bda0a1503
+    dhash: 9c0cc5bc9d04ecc8c2ecac2aaa6a8d8689cea8cef8d8c24cc95cf07caeac90c0
+    art_dhash: dac6c9e488e5c2e5c37294b6d6d6da565e3552a5593639c1dae19ee119c552c1
 - card_id: temple_of_the_lotus
   printing_id: path_of_hope
   files:
   - role: front
     file: temple_of_the_lotus.jpg
     sha256: ff631bb8e58d6ed71848358e4d87d9f435dba3c222033276ee558b3497fbfd0a
+    dhash: d278ea48af26ada2a7aeaf26a2268ca68d1e9a1cd914e4dcc97ced4cc32c30e1
+    art_dhash: d9a1dbb18f34dbb69ae297138e0b0eab4631475356534d113d9b1989998d6615
 - card_id: ten_thousand_temples
   printing_id: path_of_hope
   files:
   - role: front
     file: ten_thousand_temples.jpg
     sha256: db2e0c1c1efb46a7f9b0d00905e825add4b6a6148780a40f74107d39c12ae313
+    dhash: 9c04c9acbf00f340ce60f878c350e7e0c5e0add8f8d0e8c8c55cc8acfe80b0d0
+    art_dhash: a7a0b320b7229630bd71bc73b23ed024e52406ac87a987f8c5f087f089f18d6d
 - card_id: test_his_mettle
   printing_id: path_of_hope
   files:
   - role: front
     file: test_his_mettle.jpg
     sha256: d02e7000199cc0ae1f57bfd31cb3d74cb095cfecbbb7604e0ffc8e468b30f304
+    dhash: c25ee4bcff40fb70c758d70ccd0cfe1e8696a794ece4ea4cf6b4e69ce0f89ce0
+    art_dhash: ba3cb33cb33ca72c8f25af272e0f2a054b078baf9567b70fec0b8c1b8fc94fd5
 - card_id: test_of_loyalty
   printing_id: path_of_hope
   files:
   - role: front
     file: test_of_loyalty.jpg
     sha256: 66987aba0098d9c54053fd9ed882a6545ef9cae8f3426aef81c103fd9003f6d6
+    dhash: 82bce2b8ff00efe0c7e0d740ef1cfb2ce758ef94ece4ceacf4acc23ce4e0baa0
+    art_dhash: cff88fe65fc4afe0af706f684fe14da94daf5f8b7e2ad7b5f3b1e739cf05cf87
 - card_id: the_bitter_shadow_of_shame
   printing_id: path_of_hope
   files:
   - role: front
     file: the_bitter_shadow_of_shame.jpg
     sha256: 919754e4ad341d9ec32e65c01dcc1ea007a40442b13835269bd0ab0d932e5b74
+    dhash: c0ecd4dcbf00d7c8f2d8ff84dae4f4c6e678a734ece4dee4e56cc34ce4e0bac0
+    art_dhash: e9526dc62a4e4684e0c555a1fda173635aabbd33b273f561cce5ccc34e36124d
 - card_id: the_death_of_akiko
   printing_id: path_of_hope
   files:
   - role: front
     file: the_death_of_akiko.jpg
     sha256: 32e849996d92a8c386d55be6fde70b935699c39654a476644e7db71c3f7af5cb
+    dhash: dd8cebd89d069e42bf82aec6aca6aca6ada28d82b4a8db4ccbaccc7ca8889844
+    art_dhash: 7fc07e40bf41de60ffa0dea3dca9da99da99d8b19831d891d891d995d5915fd9
 - card_id: the_halls_of_the_damned
   printing_id: path_of_hope
   files:
   - role: front
     file: the_halls_of_the_damned.jpg
     sha256: 0447daaadfaa8181a0a54f9e03abf270ee5977737f0e9fcb1fe911227e193136
+    dhash: 869cd2dcfe80f0c4e390b93ce67889dc91cc9e1cde3cf284d74cc96cd2f4dce0
+    art_dhash: 6326f58d7dcf9f13ee5dc50d6807373f28f3cc47d0f970e9207928fb3d09be0b
 - card_id: the_kamis_blessing
   printing_id: path_of_hope
   files:
   - role: front
     file: the_kamis_blessing.jpg
     sha256: 8a347825b1b1d1bc2127e9575eacdf676fe935678c92886603ff8feb606612fe
+    dhash: c0fceba8bec4be60dce0cc4ccc9aecb2d2f2db68e298e7b8da6ce578c4fc54d0
+    art_dhash: 7c707c617ac179203cb038a29862986a9cda9a9c989498958e99a45a64da32f3
 - card_id: the_tail_strikes
   printing_id: path_of_hope
   files:
   - role: front
     file: the_tail_strikes.jpg
     sha256: bfe16dacd43498b550275209d741f7ee3e55a40841f9d97afce0e1d1332b841c
+    dhash: 84fce578bf00ed26ee22ee88a6c4b7e8b2c69a44cce4f6ace654c2fce4e03271
+    art_dhash: 552d9753de11dc319c11bc9b9ca48ca2ccaa8de1a5e5cde566e566e572637267
 - card_id: the_war_of_fire_and_thunder
   printing_id: path_of_hope
   files:
   - role: front
     file: the_war_of_fire_and_thunder.jpg
     sha256: 3c4a0bc2eef30f05ceeef7637225ae4475b0cd97052bcee24194487809e1164b
+    dhash: c6ccd59cfb00f992f504f512a7088ef685ca8f94ece4ff24f4c4e7a8e4e09c80
+    art_dhash: b180e089e201a503ed138b12f128e50def05cf45a6c91ef99cbb8df5a5ed01c7
 - card_id: thunder_and_steel
   printing_id: path_of_hope
   files:
   - role: front
     file: thunder_and_steel.jpg
     sha256: a98068bf82f914e22c01485c42c729e4348989cc35409efb97054a0589b43dd8
+    dhash: c4cce338ffc0f3e0f5a0d1aac96cc74cc386af9ce4ecd76ce618c64ce0e03a81
+    art_dhash: eff0e2d18b51a971c9b3299523b532f791e30b731b720c468f6387a387071747
 - card_id: togashi_masujiro
   printing_id: path_of_hope
   files:
   - role: front
     file: togashi_masujiro.jpg
     sha256: 2c6f09ee63ea9161ff03251ee2bcc7f46b1aab485ec8699eed01a44573ab71f1
+    dhash: a920b2b2bf22bf3cbd0cb19ca99cb38eac16a924e2a8c92ce33cc93ceb68a960
+    art_dhash: df1eff06bf17fb17fd17618f438f698f498f718fd387639765174a575a1b5c9b
 - card_id: togashi_razan
   printing_id: path_of_hope
   files:
   - role: front
     file: togashi_razan.jpg
     sha256: 9b5e79af9ba0c1f0145bfbffd4d559115bc6dd81abf7b2dc65aac2efe02fd444
+    dhash: a922b1728966b332ab3a8f8e9d86b962a332a966e2a4e9b4c5bcc514e920a924
+    art_dhash: 6b29433dd33cb33aa39e1dcf1dc73d833f833b23b963b972b174d334c3186649
 - card_id: tsukens_blade
   printing_id: path_of_hope
   files:
   - role: front
     file: tsukens_blade.jpg
     sha256: bbc421d3c006c98da54e274a069dce5cd8bfe624ee7210c43a99c6975872d587
+    dhash: 813cf370cf04bf00bd82bbc2bbc2bf849ff09fb0e3b0d8e4dab4c0bcf8f094a4
+    art_dhash: 7f017f067dc1fd837d86fb62dbc0716351c17588be52ff127dc13df03f7c3fae
 - card_id: tsuruchi_chae
   printing_id: path_of_hope
   files:
   - role: front
     file: tsuruchi_chae.jpg
     sha256: fc3b58bf7378f83200275683c4a5559166866c6f3cc72e8d84b4cd4c6fa53a25
+    dhash: a2dcb2b08f04b1b293fa89dc96f0c0e4d0e0f2c4f4a0cd2cdadcdb6ce5589cc0
+    art_dhash: d93851bcb3fc827c92d419cd595e61dc4eeca6e584db84e542716bde32d286d2
 - card_id: tsuruchi_kaya
   printing_id: path_of_hope
   files:
   - role: front
     file: tsuruchi_kaya.jpg
     sha256: 138d893ee5e6f8de8275643af171021dd8de3fc8785496beef241355cbb2bced
+    dhash: a25ef0b09714e78ccc4e9d64b468bce89d868d6ce3a8ce8cd58ccd5cf13896f0
+    art_dhash: c7828cc61c5e18e71943291339a3b95365724972cc72bcf2bcc648e56d89299b
 - card_id: unexpected_testimony
   printing_id: path_of_hope
   files:
   - role: front
     file: unexpected_testimony.jpg
     sha256: 4a3519b13f70bad5dd89e6303f9da267f69973c7e22265be1966f70c5a7d7e6f
+    dhash: c0ecc95cbf0097e8bdccadccadcca56ca6ec8bb8ece4ce5cf454f2bce4e0b6c0
+    art_dhash: b7dce7d6fde7bdc779c7cdc7dde79de78de799c78de7cd67dd77cd778cf70ef7
 - card_id: unity_of_purpose
   printing_id: path_of_hope
   files:
   - role: front
     file: unity_of_purpose.jpg
     sha256: b8ba25b244bf26bc05e748f34e46ca3187c8599abbc416b543283c3ec1affee2
+    dhash: 80ece298fb20e338de0cc9d8f380e31a92a68d44ececfd54f444cd5ce0e8b4a1
+    art_dhash: a574df8c4a2d7a83be06bb66896ea94ee9a4d791c655c51de299a691e61d38c3
 - card_id: utaku_minhua
   printing_id: path_of_hope
   files:
   - role: front
     file: utaku_minhua.jpg
     sha256: d310088048c8df3242390a73955c69ea7116c84fbcbd50aef846e70d4051d862
+    dhash: 85bcf1709714f960c0f4b8e8bb70b9f091d48d64e6a8e16cceace69cf3f094e0
+    art_dhash: d174a1b301fb52f911f1b864a4e6f2e6f372c138cd7cf57463b16b6b63fb63f3
 - card_id: valiant_stand
   printing_id: path_of_hope
   files:
   - role: front
     file: valiant_stand.jpg
     sha256: f93a084833a72c2767081dc0f0079a85eb6dcad79abf2f6342f47576400d6524
+    dhash: 8e5cc17cff409e22bd22bcf29cc6bac2a6f69956ececf774f4a4eb14e0f098c0
+    art_dhash: 3e037e11bf20f8e0fb387d387cf87ce8fce12ce3b5c1d2e2fc987caaca7562fb
 - card_id: wareta_no_oni
   printing_id: path_of_hope
   files:
   - role: front
     file: wareta_no_oni.jpg
     sha256: 44072a275a641d04b28ed683aad5abbce56d489e4e9e540b59746da4b5d58ce1
+    dhash: 81bcf110ce04e89cf60eb284b9c4bdcab6e69d44f4a8c8f8db54ce2ce2dc39a2
+    art_dhash: 918ab287ee07d603cc22c6837243792371a37ba3eb62d9aab565a4d5eaa54af3
 - card_id: water_dragon_experienced_2
   printing_id: path_of_hope
   files:
   - role: front
     file: water_dragon_experienced_2.jpg
     sha256: ce7528bdc55420d276845796e234c36ec32a1073dd02e5001aa346ee550a7acc
+    dhash: 85bcf370d614e8acd8ace218ea68e4f4d18ced58f2a8c494c4acc5bce3b030e2
+    art_dhash: 95c61ac334f731b501bfc32ed22a8e1adb36d2ead54b5ddb28d328d7219f9184
 - card_id: weakened_defenses
   printing_id: path_of_hope
   files:
   - role: front
     file: weakened_defenses.jpg
     sha256: dbf6870709150d9c8a2b7d49380928d53f3eb04f39ee1c5782ae0b3e0776cf2f
+    dhash: c6bce978bf40fb70da70d3c49774e7a4b3febf34ececd554f244c94ce0e01aa1
+    art_dhash: d3385b627b6b3a69766976622361267b25795763cf5bcf95e1d7e7ebeded6bb7
 - card_id: wisdom_and_courage
   printing_id: path_of_hope
   files:
   - role: front
     file: wisdom_and_courage.jpg
     sha256: 9bc7f2dbdad65782469f2c09f4fa8f321796ecca5ae1f9d44f40a3152731d89f
+    dhash: c1fcc2dcbf80e7d8f938fc74f060dc9cd41ee11cd29ce9acccace698c6fcb4d0
+    art_dhash: dfee8fcdcfddf098f938f93afc79fe71eab16b7962757cef688f6b1dc91b582f
 - card_id: wrath_of_the_keepers
   printing_id: path_of_hope
   files:
   - role: front
     file: wrath_of_the_keepers.jpg
     sha256: caf0f2229b80533174b2c2bf2aeffe16682d5434b216e4ac2b13c54b585d1b68
+    dhash: c0fcc4bcbf04b116c9e6c6e6b276b366df8eeb14f298ea54e59cee2cc6dcbc80
+    art_dhash: c74be38a9cd59d8391e125e32ef18273823372cbe25be2f367637aa7af83328b
 - card_id: wretched_mercenary
   printing_id: path_of_hope
   files:
   - role: front
     file: wretched_mercenary.jpg
     sha256: 1222bfc313ac086f4c3f3e4f85f3a28644ad52fa5fa89fe349bb5cc2e0628f6c
+    dhash: b4e2b1509f14bb32b84c990c99aab1a2b5329c74eecccb5cc24cc22ce8c4bae0
+    art_dhash: 6bac73257b2df66560c671c631d671967194f194e2d8e1d0e1d265747d482879
 - card_id: yoritomo_ietsuna
   printing_id: path_of_hope
   files:
   - role: front
     file: yoritomo_ietsuna.jpg
     sha256: 0471cea08eb05de40f0b3d2508f32b9be3576a112a4707b3251333a1e060f5ba
+    dhash: a6d8f3308544d1aad4b6a034e678d23cd86cec6ce4a8c5dcca38c49cf1a894c0
+    art_dhash: c75433b531bd582d48b9c89bc29ac25a867a8c0ecc94623d602f3827206380f2
 - card_id: you_are_too_late
   printing_id: path_of_hope
   files:
   - role: front
     file: you_are_too_late.jpg
     sha256: 4f3e5507afcaa9963a1669a079c05ead88b16735106565f06ad775b4738c7a0b
+    dhash: c2ece578bc40eed0e798e61ce68cf60ef406b514fcecdda4faa4c55ce0f0b481
+    art_dhash: dcca96c9ae89ae9f8f1f8f8fc587ce8f8e07cc87cc07ec07ec03ec41c481cc0b
 - card_id: ytchee
   printing_id: path_of_hope
   files:
   - role: front
     file: ytchee.jpg
     sha256: 2fca7a33cf29a4cdf3256849aa582029fad78dc282b2acd360864a6684d17781
+    dhash: a5d8f0f09794e0e0c4b4a34c90ccb266a5ba9d0ce5a0ce4cc5b4cd2ce9d89ec4
+    art_dhash: 85f094f3949c24d90d1f474e8745366724e73467666ae67ac576cb34cd9e4c9b

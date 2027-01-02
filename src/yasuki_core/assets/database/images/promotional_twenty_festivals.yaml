@@ -6,129 +6,173 @@ images:
   - role: front
     file: a_prophet_revealed.jpg
     sha256: 11e1203b79072f7500b97e792a6e09f067552e9c64ba4b2261736e0f3f07bfbf
+    dhash: b2b2a0a66a50686848faa4ee84fe87f0c73c44dac5aec5d6e5daadc2d5d804c1
+    art_dhash: f272e2dad268d269926491fb89edb4f54c775cf65073886c8afb07fc0779072e
 - card_id: another_time
   printing_id: promotional_twenty_festivals
   files:
   - role: front
     file: another_time.jpg
     sha256: 4c80bfaf66e9fac2a591ad1592135e53a278d08bb9087e77f3fec0982f4b9f03
+    dhash: f2baf0dc92019c309233b894963386049f007700f228e340da24e650fe812741
+    art_dhash: 2c00220031002c183428322867196191248a689362930e492e292c162e152d01
 - card_id: berserkers
   printing_id: promotional_twenty_festivals
   files:
   - role: front
     file: berserkers.jpg
     sha256: be4f2a3678b28f1aefa06843abed52c5571cf9433d20a28df633a7e0213bd050
+    dhash: b1b298b2e71c1e788cf0e81ccc39a4d8e596d328c1e8d9ccd4ace9bce0f8e4c0
+    art_dhash: cf0e9f0ebe1c3c7c38d098d1d8b2d90ed215dc171c3c0c6c4c884cd98c9bc5d7
 - card_id: brilliant_victory
   printing_id: promotional_twenty_festivals
   files:
   - role: front
     file: brilliant_victory.jpg
     sha256: d2e39f431daeca410b71afc1ad76d7627894c5287b2f4cdafff20ce91d768c01
+    dhash: f19af28c7d817e407d70d3b8b1bbbd32fe007700faa8d6c0ed18e8a0fe810f41
+    art_dhash: ff81fd80f980f680fa40ba41b950f958b398b39c639d739d53b95119981dd8dc
 - card_id: claiming_the_throne
   printing_id: promotional_twenty_festivals
   files:
   - role: front
     file: claiming_the_throne.jpg
     sha256: 227ab225a782fcbbd82948fb52e2d9eab7c0ead0a7b398d44bfb66fff6c614a1
+    dhash: b39aa356b226121212daf29af3ef73cef3bc46deedb2c5a2efa6cdcac7d804c1
+    art_dhash: 331762532653a6913619b65db2ddb2dde6dde6cdc7e5f3afe3cff3aff3cef3d6
 - card_id: corrupted_ground
   printing_id: promotional_twenty_festivals
   files:
   - role: front
     file: corrupted_ground.jpg
     sha256: 9bf911c3840bf6f2921ac16ead66d20ad2f51a20e552c4cd26a83cd532fd06d2
+    dhash: f2b2e19ced385d187518d50cf3a374d2df007480d248c568e290f8a0fea10f41
+    art_dhash: ce345f189d1cbd0cf748b718ab0ceb2c2b2c2d0ae78be7b075b1ead3e5d0e350
 - card_id: destiny_has_no_secrets
   printing_id: promotional_twenty_festivals
   files:
   - role: front
     file: destiny_has_no_secrets.jpg
     sha256: 530cf0e80821adbd33b648a4633075fdf760c6bf1b214c448009db723642bd56
+    dhash: f19ae6aa7dc17f003f02ee60fe816d48ff227700cb68da64e614f580fe812b41
+    art_dhash: df04fd64fe80fb10ff007f007f017f05d825de60da51de60de84de84e964ef07
 - card_id: doom_of_the_dark_lord
   printing_id: promotional_twenty_festivals
   files:
   - role: front
     file: doom_of_the_dark_lord.jpg
     sha256: c53198a5f829127e38ecf02d2504173f79e359ce4b8472b9c6fd94cc240f0f89
+    dhash: b19aa69aee60db80db8087a0c5e199b0939844dac9eee5a6cfeecd82c69c04c1
+    art_dhash: dd38dc649a40b6a8b9a0d580a582ad904d30adb805a009e019b03b383b993298
 - card_id: duty
   printing_id: promotional_twenty_festivals
   files:
   - role: front
     file: duty.jpg
     sha256: 642489efb27b520f906457598b248b770c2139addb6e0f15cdc54a75a97052f1
+    dhash: f09af67c7e7a7af871f8b0f0b3e1e66cff247700da60cb24ea58ee28fe810f41
+    art_dhash: 7e5fbe7dfefdeafbfabee2bce2fcf1f8f0d863f063e065f046f6cc66ec666e26
 - card_id: heavy_infantry
   printing_id: promotional_twenty_festivals
   files:
   - role: front
     file: heavy_infantry.jpg
     sha256: 842cdd1487fd477d2a1dcd77391ae0e3000710f47553b2e982fd3d2f8d2fdce2
+    dhash: b3929992cf7a9deefcb6fcf2fcebf178e170d330f2e0f1f0e9e8e13ce8d8e4c0
+    art_dhash: c72c9ced35f76d36d8b7f87258f3dcf978e9bceded65f96ce9e9c3b8c132f171
 - card_id: imperial_summons
   printing_id: promotional_twenty_festivals
   files:
   - role: front
     file: imperial_summons.jpg
     sha256: 9716b8eb984df6ac1816e278e9acdf2718f4a68c94d3c0f275af9bc715eda4d7
+    dhash: f09af71c6c0166c06e01cf18e61567357e207700e948d750ed20f720fe812b41
+    art_dhash: e900cd00cec0cec0cec0cec0de40de109e109f1c9f04c616c632c6328732ce34
 - card_id: jade_works
   printing_id: promotional_twenty_festivals
   files:
   - role: front
     file: jade_works.jpg
     sha256: 3af1dd43dd77e7013a62f311984b5c2732cfa48fe2d2c485bb37e13cbd47f29a
+    dhash: b29ae15ce4d0b4c0cd4c9f28b907ad3c8f226320e2f8e4b8e868f140f32022c0
+    art_dhash: 8fe088e848e84dc9ccf1ec75092419623b231f243f3c3929b325b2257c8c1994
 - card_id: light_cavalry
   printing_id: promotional_twenty_festivals
   files:
   - role: front
     file: light_cavalry.jpg
     sha256: d6857db481d565d0bd94be5840a8921601c4898cdf206298d730cdd922247425
+    dhash: b3929992d97299f6a97ae866e26bea20e3b0d320c0f8d2b0c9acc9b4ecd8e4c0
+    art_dhash: b1713958b95b71bb3b38cb38c4f3d073c1776a37ea25ca35d6a2f530c790c798
 - card_id: light_infantry
   printing_id: promotional_twenty_festivals
   files:
   - role: front
     file: light_infantry.jpg
     sha256: c36fdacc9212f47e087e82273f9bd184db53734f8cb3eeb3e2199779b7ec0c9e
+    dhash: b192995286a4a090ac4ee86cd65eda46f2a0d330ead0c4f4cda4cdbce8d8f0c0
+    art_dhash: 1cc11692c29a4199700b4c4704e6e07fd83ef856bc4f264fb247f121b6a26aa0
 - card_id: medium_cavalry
   printing_id: promotional_twenty_festivals
   files:
   - role: front
     file: medium_cavalry.jpg
     sha256: 95bcb594752e2d481d492722d2099766d901923c11d0aef1447cbc01e7a220e4
+    dhash: b1b298d2853e951e9356988a88dbd1788d9a9314c0f8d2f0a9a8f53ce8d8e0c0
+    art_dhash: adb62d192d1eac4f26511357390e31ad588958d910dc01dc92fce3350b99111b
 - card_id: medium_infantry
   printing_id: promotional_twenty_festivals
   files:
   - role: front
     file: medium_infantry.jpg
     sha256: 03f272e9649931f4f74503f3dfcaf89a867b28be06b44c4959baa5ed2aff153a
+    dhash: b1b298a2fd3ef324f30e836cb1e5f1e6f7e4d324caf0d660eda8e9a8e8d8e4c0
+    art_dhash: fa3d790de722632aa723e706333e1b77eb86e3a6e1e2e3e2f5e3f4e3e6e2e2e2
 - card_id: narrow_ground
   printing_id: promotional_twenty_festivals
   files:
   - role: front
     file: narrow_ground.jpg
     sha256: bb1e5ec6de67869bb43ba7f127ad056c4e6228590714f4b3b8d766048652b1f4
+    dhash: f3baf09ce8eaebc68d4c8d8aac9de8c6ff246484d298cd48e258e538fe812f41
+    art_dhash: f5ecc875d9e193c3dbc2584619560d052981a1654f4c9c9e56dd88d371c3c3a2
 - card_id: scout
   printing_id: promotional_twenty_festivals
   files:
   - role: front
     file: scout.jpg
     sha256: 92ee5883bd62a64c551994407ccc73a030e78248190afe30b1f3a4c9e317d73c
+    dhash: b2b29cf2f1e453d25894f226bb67b892a308d324c278c678ca8ccd4ce8d8f0c0
+    art_dhash: b165d1e1a3c9a6c9b45ab89ae259e22a7227e2667b35797368db789b6988e32c
 - card_id: shadow_of_the_dark_god
   printing_id: promotional_twenty_festivals
   files:
   - role: front
     file: shadow_of_the_dark_god.jpg
     sha256: 6026b69069a9e70287146bde39cecc4a3b73a8f4e026d3e0ac2d4e3bfb73fd43
+    dhash: b2babeda3df873d84ad0c6d0c7b11f68e72444dac59ecdaec5aeed82c7d804c1
+    art_dhash: 70fc79fcebfce3cceb50be68aa688ef88cd0d0f0c4d08dd01fb4376436663772
 - card_id: shadowlands_sickness
   printing_id: promotional_twenty_festivals
   files:
   - role: front
     file: shadowlands_sickness.jpg
     sha256: f368f672a415ca0aa8f659417dcf7c65d441ff2db85e6cf9944d1eedef6f7f07
+    dhash: f19ae2c67b817f207b90df88fc85778c7f0c7700fa60f668e992fd40fe812f41
+    art_dhash: f380f780ef80ef30ff30fb50fb887788b788bdd4bcb0fcd2dd93ef86eb8ceece
 - card_id: victory_of_the_thunders
   printing_id: promotional_twenty_festivals
   files:
   - role: front
     file: victory_of_the_thunders.jpg
     sha256: cbeddb3faa4f90c99b04860a81437c0db7c48539a08723acc9ef440c469dd87b
+    dhash: b292a6c60f813f407bb0c3f0f1f3f238e61c46decdaed5c6cb8ecdeac69824c1
+    art_dhash: 1f805f801f00fd00e720672037d897d89699e3d6b368e1f8d0b9f12ee22cca4c
 - card_id: zombie_troops
   printing_id: promotional_twenty_festivals
   files:
   - role: front
     file: zombie_troops.jpg
     sha256: c93f9346b01477f6f907ffa59f16c2cba1b8d17aad9a6981c294c2b95906652f
+    dhash: b2b2998ae3c1e18286cb96d2a60b4b83f981db30c4ecf1f0e9a8f5a8e8d8f0c0
+    art_dhash: 67c0e3e0cb83d1a194e414d526cd26d969714dc9ce09cf518bd1b384fb81b98b

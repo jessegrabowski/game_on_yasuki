@@ -6,375 +6,501 @@ images:
   - role: front
     file: another_time.jpg
     sha256: f7cb9e58d2f1ce41274e87ac7c4a8c2fcfc4f07446027c760c64275eea9b4403
+    dhash: c0fce1b8ffc0cf508ee8e6f08764ad1e8aaeaf54dce4f694f170f37ce4e04a91
+    art_dhash: 9bc81f4b1e7236e20eea4eb54f71c75915392db15d8dcc5f985ba667b1b3186b
 - card_id: arrows_from_the_woods
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: arrows_from_the_woods.jpg
     sha256: d4579dfabf074d7406e30be6d5947568bcb1afb56ec7e9e0136545dfe755c467
+    dhash: c61ec5dcff008f44d8dee974cc78c196cd169994ececf2b0f5d4f718e4f04ad5
+    art_dhash: bf425e636d23b147b8cbb54bd273ce3f983a8caea2daaba98ba9958ab91b29a7
 - card_id: balash
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: balash.jpg
     sha256: f6daa0c06d42ca38c3aecfae7ae43a07c03f743ed1ebffef543065a6402b9af9
+    dhash: a09ab9f08b64a5128b5aa34ea6deb59289a29f4ee2a0e170c92cf8d8fd686a16
+    art_dhash: 4d29db4d9b1c9a0c1d529d630f27c7574ac545cdb1c7a944e99551d1755136d5
 - card_id: basecamp
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: basecamp.jpg
     sha256: 316f4e97685640c128d54cd129174185a49c2a5ac9008f41106949bef59d0ecf
+    dhash: da5ce170bf26a62cde2c96eab6ccfb8c9e92ba74d914ecccda74e4dcc32c74c1
+    art_dhash: 961b9e1f5e1b3e1b56134f134a73cee3cce2ccb3ccb3d59755d7d5cf77cb35c5
 - card_id: block_supply_lines
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: block_supply_lines.jpg
     sha256: 4580e833b6794fe495755037dddf7bf792030e996cc0a326d8bf440946d536b5
+    dhash: ce0ee47cfd40eec8f180f780b11cf0aead66af50ece4fcd0f0f0f458e0f04ed1
+    art_dhash: fcc0ccccfbc3f1a9ea8dadd8c7b1c643c70af91f6c0ff097ecb7cd9dd973df71
 - card_id: bountiful_harvest
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: bountiful_harvest.jpg
     sha256: 423697a29cbd37d6b8e88d963c9431870a8709b57ae74029338275ddfad31fe6
+    dhash: c29ee178ff40eea0f0a0cd62c326e512e786a796ececebb4e62ce654e4f04ed5
+    art_dhash: ccb09cb2f452d990b5b199628125b92dab739255c71b975beb9f9349c52545e3
 - card_id: careful_planning
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: careful_planning.jpg
     sha256: a23d0964a534115e6004e409bfb81e9bc7a0e4a0528115deeb9462c28efc76f9
+    dhash: c0fce158ff10ed26ccc2da52d4e2fa82fb02bf04ece4f2b0f550f6dce4e05e95
+    art_dhash: cd19cd539cc19c521cc13e1b2b4b54dd8cdcace5a4e1a928b196b285e289e323
 - card_id: charge
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: charge.jpg
     sha256: 63795661bc14237f7868c84c7ae5c2e41b81e631ad3db1991e5939c4ab6f635f
+    dhash: c0fcf078fe80ef30c9f89d6ca6f8e67ce72ca734ececf374f534f69cf4e04a95
+    art_dhash: cfc89f9c997b91fda1f57f75f457551decb3cefdca7dce1fce5fcf3f872fcb95
 - card_id: damesh
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: damesh.jpg
     sha256: b42fd52f640e708f75e3d0682441f06bc55e57b7b802f3a6c6fd29805aca05ed
+    dhash: a19ab8f0b710fcb2d08ea1b6a73ea30e97168d6cf6a8e5bcc1b4ccccf8e86a96
+    art_dhash: df94bc9aa8a7e08e60a6e09b430b4b8f4b15471b830b13234b674f4c2f0b2193
 - card_id: explosives
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: explosives.jpg
     sha256: fdd9e26f0f82789c0cb500257162df17ad7f1f6ab9242e3fd65e938401d3a743
+    dhash: c23ce0f8ff4084f0a4f09df0d6608f26cfaebf54ececee38ff60f048e4e04a91
+    art_dhash: 0cd85ed84af9acf9d4d94bfb53e9ad21ae71ce71be5336754f9f8f958f8a4f2f
 - card_id: falling_star_strike
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: falling_star_strike.jpg
     sha256: 19bc424f31c7802fc3cb2dc54cac79d366b065b989b8aaefe6e8a0ee06019f12
+    dhash: c0fce6b8bf00f820fd66fda4a546946ac626cf30f290e520f238f330c4f84ce1
+    art_dhash: dd18e831b973f931f971f8b1e933e9d3c8e3cd236d272c27ae230e312f318d18
 - card_id: forest
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: forest.jpg
     sha256: a8f7e1a1b9712290d638de3b1033d936ba9f6776416cc915171b133cba5a0272
+    dhash: da58e870b692b4d294b295b295b0b7d8973abb70f914ecdcf0f0f35ceb2c72c1
+    art_dhash: 494e4b4e4b5c5ad65a9c4a9e4bce4bd449d6499e4be84de64fce4b7a4cff4dfd
 - card_id: ginawa
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: ginawa.jpg
     sha256: 8365adff6b98f31f031d651b7862ea5e02b7c92b32e1f971c7d2638ceaa1415e
+    dhash: 859ef0f0dd14ec18ce0cec28a738af90b932bc64f4a8e5b8c4ace52cf1b05ba7
+    art_dhash: dd0c9c0ebd071e175d179c92fc12ee9ecf16cfcc9f8c9f63cf897c186318d833
 - card_id: gold_mine
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: gold_mine.jpg
     sha256: 4406a14f46365ca937bc3591df5dfafff01543503483e9c1189a5bd5a0fdc985
+    dhash: ca58f170bea2d9dad26ad1a6c64aead2b7ca927cf914ed4cd678e5cce32c50c1
+    art_dhash: 6148616656e64e3a4658527146e5a19969335c661c661ae424ee20b4b92693a5
 - card_id: hasame
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: hasame.jpg
     sha256: 6a2f50bfc4796d1b4da47fdbfe00715769dfd9e8697b181fe3ddc901f3b701d7
+    dhash: c59ef170dd04bb9cbb9c9b8c998ca9c6bd9e9d64f4a8e5b8ccf4e178f5f04ae7
+    art_dhash: 75ca778a738eb1ceb3cd33cf33873783738f71e3d3c3dbebfbcdda8f2a0929b3
 - card_id: hawks_and_falcons
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: hawks_and_falcons.jpg
     sha256: efa18479c6c4f23f113699af6e01417541d9e86efcd8175e24907c9ae1f7853c
+    dhash: da5cb2b8bf809cf4d3c2a8f2ace2de32d826ba74d914ecdccc7cf3dcebac74d1
+    art_dhash: f9fde1f967f14ff23da6b43cb6fcb9dcd898799839b424b07a5c72d653116b11
 - card_id: heavy_infantry
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: heavy_infantry.jpg
     sha256: ba444398aed24f24c92433f304efd55c90438233e456f8f4f53161b20e33a2a0
+    dhash: a4beb1709f04b8c29cc295c2c78acb9c8b8c9dc8e4ccdd5cdbcce1dcf0c44af0
+    art_dhash: f2e070a370a534e50c652d6549424ac10aa413a116ed828d872fa58fb5d73be2
 - card_id: hitomi_akuai
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: hitomi_akuai.jpg
     sha256: 3895afa405af4cf3ac4ffc490b3e31cd6a55ed42404a706eb07a1f1b1b064a6c
+    dhash: a922b3709b64b6d2a86a8f1e8716873a971e8c4ee4a0e378d52ccb4cfb204af6
+    art_dhash: 66a94d5df2f5ba6699671d4f1e0f071f0a9b2f3fae9fa71e871d4f1d6f0b2543
 - card_id: hitomi_experienced_3
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: hitomi_experienced_3.jpg
     sha256: 344290cf44cff24a6081cf9ab6eca7264f9bd37d3e2c5ddc9b56a723c77bef58
+    dhash: a90ab8f0b682bc928ca298b4a95e8b5ab0769decf4acd654d2acc2bce2984ad4
+    art_dhash: dcc8fcd4989498a83cb578bb78bb785b59af536f936db31bb236d26a68f972b7
 - card_id: hitomi_kobai
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: hitomi_kobai.jpg
     sha256: 2fee5b5ebe6b8a8f014b43457d8db6673df07c3d8115a2e6330d1ab7fcde9a06
+    dhash: a922b3709240b6e2946293568a7e8c6a907a9c4ce4a0e338c0d8c8ece9604af6
+    art_dhash: a6e1ae74ad51a96aaa6b2a6b193f323f122712f7887598659665d7ad256d317d
 - card_id: hoshi_eisai
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: hoshi_eisai.jpg
     sha256: 4e34d2df2f48a63c1ac06511937e3df4b2b64647d5cd21c6ea9c08147456e641
+    dhash: a1bab370b784e3028f0a9e4e9f46c756ca42b546f2b0f2bcc4acf63cf5404e94
+    art_dhash: c38986258f059f06b5873c0736471e2735673743c78b074e9729bf4196217d63
 - card_id: iaijutsu_challenge
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: iaijutsu_challenge.jpg
     sha256: 93aa4c1b91eb36dd01afaf2a585449ad136abee5b85d9b444b088b303a564ff4
+    dhash: c0fce278ff00e120cd34d59cf574f550f7d8a778ccecee7ce758d69ce4e04ad5
+    art_dhash: c498c5b1d133dd3ab92abcadcfae6909ebbb5959c9d9ed99e569ed2debcc4765
 - card_id: iaijutsu_duel
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: iaijutsu_duel.jpg
     sha256: 2cba7dec03d222b77b7da77b9c604ab5051fbc7e811f9e0cbd309a6eecddad3a
+    dhash: c0bce378ffc0d6b8d2d8f6f8e7a4cc68cdd4afa0ece4fc34f560d74ce4e84ed5
+    art_dhash: ead62adeeade63cf2cde2ec6e4b7e5bfed5bcad3d65138355dafb8eb59cc55b4
 - card_id: ikudaiu
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: ikudaiu.jpg
     sha256: aff46e4851d51bec6ed0d9cae4f9bb80c4bb6c9a084c81c7d1cda7cd17fbc3a0
+    dhash: a59ab9f0b710fa4cd24ca414b4268b8296469d4ef4a0f9e0cdbcffb0f34842d6
+    art_dhash: d452b48eaa43f0a77827cd8ac4934c136c73e833ba93bbc297455c356cc33213
 - card_id: jade_works
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: jade_works.jpg
     sha256: b2f677030c56a3c0c2de35ede1b410f708b6d35bb4d3d40380e99a452379fb4f
+    dhash: ca5ae138bf02f034f30edb4ed94ef198dc36ba7cf914ecc4ec7cf54cebac76d1
+    art_dhash: e419ec0dcf0fc723cb02cb336b32aa226a22692375b3e7bf63af4b83499ad19d
 - card_id: kirazo
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: kirazo.jpg
     sha256: bdc269261088d652eb4da7984da837d572df562bc7437006f807431b22a44172
+    dhash: a5b8b9d0b55099b0c89ca91cac3cc61cc21ca168f4a0f8ccc8cce964f3404e96
+    art_dhash: b0f419da354b108d104d110e510e180f59124c38ce3dc61d866f922f82af02b6
 - card_id: kolat_assassin
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: kolat_assassin.jpg
     sha256: f8c60da3fd8dfaf60e0fe687ec005b6ebb97187fb65a8724a329786d9f3b18d6
+    dhash: c0fcf2d8ff00e4b0c6a0c6b0c30ac30ee296ab04ece4ee58f674f354e4e04a95
+    art_dhash: c4b484dd84b984f196e186c98ec186f9860183458c9583178797d6c7d54b520b
 - card_id: large_farm
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: large_farm.jpg
     sha256: 09e3a141e6db02f47492482f64a939680b0f445fa2a74318866ad8840fed7e63
+    dhash: da58e170bd80f0f8f07afc50df88d8fca83eb234d914ecccc938e558c36c50c1
+    art_dhash: 84bfe19fc44f4356c27ec33ef8b4fc6ffe2cdc535fcafb0fa3a7f8fc12b9223e
 - card_id: light_infantry
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: light_infantry.jpg
     sha256: 81559b75870019775aabf29598db09989b5f1ac401bb83824729d26898049e18
+    dhash: a0fab1709b00e9d0cd6cc438d83cd83cfc6cac68e4ccffd8d294e1e0e0c04ad4
+    art_dhash: f1e01bef954f9767997699364c5c585fb077583f591f2237b85ed9767857d876
 - card_id: medium_infantry
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: medium_infantry.jpg
     sha256: 18b15824c1907c6d83fb56177b1605d4188e2361537bf88baafd870d55013948
+    dhash: a4e6b5709d24b4e2cd9ec62aca46d356c292adc8ecc8ebd8cb2ce1f8e0c44ae0
+    art_dhash: e8f0ccd28cdf398f27d5c5d6a484ad49b6c68c298736664916a90669948d2285
 - card_id: mirumoto_bujun
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: mirumoto_bujun.jpg
     sha256: d562237f349d76f635e59f74740d1141e84b8378d5b600fbb49f73ca8ff5eb1d
+    dhash: a92ab490bed0ab9295da92ccb39c87a2a3e2a1ece2a0eaf8e17ce37ce9204ad4
+    art_dhash: db98d3b3a4e4a9cdd3d365a755eb67d36187658dddd98f30e7f1c6f153f150b5
 - card_id: mirumoto_taki
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: mirumoto_taki.jpg
     sha256: 280d963b2d6ff46e3bdd73c5954871dddbc15a767ae4393774c811a186b765ca
+    dhash: a92ab2909f50b39a91be81bc837c82d286a689ece2a0eab0daa4e130e9604ad4
+    art_dhash: 6f48518de38db23d32df44bf45bf093f196f2a7ba36dc2f946e9539f6ebb34f7
 - card_id: mushin
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: mushin.jpg
     sha256: 6b911dcf433812d0574536be3a2b713c58bfeac9cc7d2928558d5e7cb79fb0a6
+    dhash: c0fcf178fd00ebc0f9d0c9b4e3b0e7e2c3529744ececf578f130f630e0e04ad5
+    art_dhash: fb80c5c1c0e191d9b1ede1bbb3bb93b583dde6b5e7b1c7b1c379e37996692667
 - card_id: naga_bowmen
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: naga_bowmen.jpg
     sha256: 08fe33a605fbf63b420e9e886580a5e8370eec405285580156b62198d225c79f
+    dhash: a47eb0b09b00b988aeeca6f498fc90eca53caf98eccce978dbdce3f8f0c46af4
+    art_dhash: f534e58e93974f334efbdafae6fa96bb729b71cb70c6b2f3a4754d3dcf1f130f
 - card_id: naga_bushi
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: naga_bushi.jpg
     sha256: 47a5da201a3ea0e8c5c98a278b68de07da80e20a8ca09a0311a9d9aeb7332542
+    dhash: a0fab1309b24a738b678ba5c9c5aba3a9d7a9d48ec8ceafcc58ce14ce0c44ad4
+    art_dhash: 8f1c9d9e675ee67eb65e764ee24e744eec4eb84cbc3d3438b23e9a3e3b2e3d3b
 - card_id: naga_shugenja
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: naga_shugenja.jpg
     sha256: d79297eeeee6a499e95876336a565296e05a6304a87713f537347693c93eec53
+    dhash: a19ab2509a90923a92be9e1c9e109e9c9e1c8d6ce6a0e1b8c4cccb24fd686a96
+    art_dhash: 733aae3fe67dae9482cf265f3e1e3e2c7e8c7c99fc8d6c8f7d1d3c0b0e2f20ee
 - card_id: naga_spearmen
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: naga_spearmen.jpg
     sha256: 8b928b7094e7f6e800f90b28b28db8917f6ac51014a1b2895c51e943b3e9af11
+    dhash: a4feb2f09a8494dad49ca61e941eb096980e8c4ceccce978e0bce36ce0c06ef4
+    art_dhash: 6cec04ec30cc3197cc9bc70fce4d8e4d0c5fa00d810de188e08ee070e0ad708f
 - card_id: naga_warlord
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: naga_warlord.jpg
     sha256: d0c3280651dbdc6bc3da954713ca91889d4821c21a79b8c364bbe7f5cae1209c
+    dhash: a19ab2b09dc0b092a69a8e9e8676873a8b2a8e66e2a0d31ce968d75cf9684a96
+    art_dhash: 62c8d18dd28d8f098e8d1e8b0e8b16d726772f3baf3b2f0d1b0cdb153625361d
 - card_id: ninja_thief
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: ninja_thief.jpg
     sha256: b766a2f2fd4692b1e00f9316a94be1bbfbe047680c9c89481e00cc0865028816
+    dhash: c0bce178ff00af828f32a9268a0e95aea9be8b14ece4fd64f2e0f2e4e0e04a95
+    art_dhash: 5f845f8157b117311b191311550d541556a58dcdb949a52539fbdab35abf53bf
 - card_id: no_dachi
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: no_dachi.jpg
     sha256: ea48622322448195c90530618530659e74e3d64f8535549be21d7d4de720db43
+    dhash: c13ef830df84f930e074d414ec1ccc1cee1cf828e3b0e8f8c07cf078f8e04497
+    art_dhash: f72cf72ec31c9a378a2b8839a847880f945e9c5e985f580f541fda1dd90eec0e
 - card_id: outflank
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: outflank.jpg
     sha256: 3a21de5fb2e0c25b377d7921166dd352a0457be709d7255728fd0cc31b71e8a2
+    dhash: c61ee0f8fe40e674f8d8ee0e959ee4c2a4cab596ececfd34f270f560e4f04ad5
+    art_dhash: 4a345618f21dd8ccf8c794a7d6238d3ca78da1c549454c43ace9bd45ec451cc3
 - card_id: pearl_bed
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: pearl_bed.jpg
     sha256: 31fac1040c8e5d6fbba0ad315908118d41c1cd465cbbb05c4175b89f59031447
+    dhash: da78e170bf00e558c588e31cc3e0e590ef90bb30d914ecccd478e16cc32c50e1
+    art_dhash: 996a192719d729975b42a727a24512d49b6c83d92a72ab929bc50dcdabcc3bb6
 - card_id: prayer_shrines
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: prayer_shrines.jpg
     sha256: 9ccf8a0aa6f7e0710dce05f82ab501f250d76b107f0d176c7f6b2346f6931aa7
+    dhash: da5ce170bf8a8daccb569af4b9b8df129d0cb33cd914ecccc67cf2eccb2c74c1
+    art_dhash: 7bbb75ddf5655236639ca4d56b6dd6dffbdf63d7273725d42e5669aa6d88d991
 - card_id: qamar
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: qamar.jpg
     sha256: 24e85020522ad76c1eb5329ffd213ae1ab41ec5a9378f0ec58697effcd9ca6f0
+    dhash: a18ab8f0b510a59acbea84de9ac6899692f69f66e6a0eb5ce498f2b0fd686896
+    art_dhash: 458c598c93a416a64de24bec6ccb654b34d31ac32193112b114924b926f12653
 - card_id: ring_of_the_void
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: ring_of_the_void.jpg
     sha256: 74e35dae35f1a555fc1b3b95af52fc78e91de7f1547338664f8fc19d89ac2ba5
+    dhash: c0fce298ff00dae0db94d8c8c8b8ec5cee24eb14e8e0f8f8e8acd924e4e84ad7
+    art_dhash: ae5aaaf1b0ebb39bb359b2c9e0cfd565b45d9c9d8c7dcc45888fd667cd197a83
 - card_id: ryoku
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: ryoku.jpg
     sha256: ea7c94bebd59c43a0a5fb23eb9e5e05dff02d15f4ba4c066a66d8ae8ff1c835e
+    dhash: c0fce158ff00e1e0f3e2c7c2e686e6a4c500e558f290eaa0f178e168c4f84c95
+    art_dhash: c0f881c4e3f0e5c5e378e2a1aaa18de98cc9c8c3c6838cd1cdbc8b3c89418947
 - card_id: sanctified_temple
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: sanctified_temple.jpg
     sha256: 6290409d546c130029f22b4e6b3b068503eae6d70014559236362a90779e8b31
+    dhash: da58b5d8bf82fc18f01cf946e1c2c132e15ebb5cdd14ccd4c578f4cce32c40c5
+    art_dhash: e92edc73cc07c80fe18ca195f3e5b12381be83e005e23cbe803ac20a830e93d2
 - card_id: seppun_hotaitaka
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: seppun_hotaitaka.jpg
     sha256: bbe84d439423aaa6c6694a3d303a5c47ef432cee200026daa31e58138d3e8239
+    dhash: 819ef170d714fc90d914ff18ae34d24cce48ed48e5a8e2bcc13ccadcf1b04ae7
+    art_dhash: d88cb98ab38af6a57d21f90af60cfd16fa12dc58ce52d159b667b2569b86dd44
 - card_id: shagara
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: shagara.jpg
     sha256: 777891b6ea388e05d82ac9a1ada6a8f453924b1711f98de71ce425a344b3130b
+    dhash: a19ab9f0b690bc62d862981e9b54a8ceacde9d4ce6a0e170c90ce518f9484a96
+    art_dhash: d842b061a064a0d2f4b668a7710f750b750b7273d426d2e7d9cdd9d96ccf3747
 - card_id: shioda
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: shioda.jpg
     sha256: ef1702915f1317b507eb9c51074f3daeedfa58a26f0186f0cb72614311d317da
+    dhash: a59ab8f09974b07ab33a839ea0d6904e915a91eee6a8c72cc94cc53cf3704ed6
+    art_dhash: 607e50bdd23ca239a319430f43cf41c748cb404bc16ba06762a57125656925db
 - card_id: small_farm
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: small_farm.jpg
     sha256: 9c3ffa0f9a4a2db1600c74751e8c105e9b3a79aae995ee2c2d35ad45ee5fd72f
+    dhash: da58e170b700f300f506972af32ec288e6feba5cd914ecccd83ce2cce32c70e5
+    art_dhash: c72a9e889f21db44d68c4a366f3a5f1abb1ba61ffb220cd20cd36d57446596d7
 - card_id: sneak_attack
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: sneak_attack.jpg
     sha256: d68ce1a24da39381c2810adc2d6f39292e49c27cbadca5d25babcf0ad30ca717
+    dhash: c69ee178ff00ff06de86bf8abc26aeb69ef69db4ececfd34f324f3b4e0f04a95
+    art_dhash: dd01ac03bf832f813e8aff8bf74ffc95cf33fb1bd60dcc59b4db32b51cf93adb
 - card_id: spearmen
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: spearmen.jpg
     sha256: fb22867aa68a2989308ab4a5ef6ac7e27e92a8096f5a13b3bf3976033deb208b
+    dhash: a4fab9f09d04b4d294f296b28a128872cc369d08e5ccd994d6cce974f0c44af4
+    art_dhash: e97898a248b876782c9cae9dae989a4d9600b478b038f0181459b47998595c91
 - card_id: strength_of_my_ancestors
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: strength_of_my_ancestors.jpg
     sha256: d689ce485ed1c2ea2683009df81a3e258a589d5ee0d0a393cc71be0f50176de8
+    dhash: c1fcd4bcbe0ce46cc56acb1ede18bce4d466c31cf290e2a0d9bcf2b0c4f84e95
+    art_dhash: c476c573897789458755af1d9617b617ae094c6d4c775cf3686948752c73a48b
 - card_id: takao_experienced
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: takao_experienced.jpg
     sha256: a1e7aa832b73c2c8d81e9994a5490dda2c9844a976a7f4c4a97866b24d1c0a70
+    dhash: a11ab8d09924a8b2b1329d368b26aa3e93169d64e2a0c16cdba4c474f7104e96
+    art_dhash: d0d9c998eb1ce998e31b2d9b34531f6317234523f63ab315db4d5b0d6b093a73
 - card_id: takuan
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: takuan.jpg
     sha256: 9e6fc246c3b143ab04d85ff40219ce0968d931a0cd6cae3d072a91be680d5d1f
+    dhash: 859ef8f0d504f8c8db5cfb50f958f0eac0e0dd68f6a8c4dcd9b4c0fcf1b04ca7
+    art_dhash: d9c4b0e6b36ef32df329f2acf33afa46fb5ef96ef174e0f2e4b480b288f2a8f4
 - card_id: the_house_of_tao
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: the_house_of_tao.jpg
     sha256: f4741ee7c428b2179849f47acbc6077ae704db5d23896da5f1a6884b74ef2401
+    dhash: c19ce5989fda8dd886a8b38aab28af28b518ad78ad98f318fac8d540f9704e96
+    art_dhash: 8768b2e9b3c1d3c5dbc19bcb5b8a5f8c9bcd43c993c9d1cdf6c58ed5a1cd8c53
 - card_id: the_mountain_keep_of_the_dragon
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: the_mountain_keep_of_the_dragon.jpg
     sha256: 965b47e834d5c605078a56be3b5d3eae8ef266524b040e54a444ad47b242a718
+    dhash: c92cc5b4891aa0eaa248be2a8e8c9ec8b48cae1c8af88bdcced8c278f1704ae6
+    art_dhash: c1136a272b251e959e292d290e276d014c333e613f252e73e667d6295c63d653
 - card_id: the_naga_stronghold
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: the_naga_stronghold.jpg
     sha256: 355e437d4f74dc6ff2013d7ec26ac39d3d6ed8569d04f40fa1d85572f5889997
+    dhash: c08cc94c9f189baabaccbacab62cb70ca70cb50c91fc9138fac8d554f5345a94
+    art_dhash: 6b307b003b3078387b64f22667556f49e6c1e7c165c1d5c5edc1cdc1cc816415
 - card_id: the_palace_of_otosan_uchi
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: the_palace_of_otosan_uchi.jpg
     sha256: fc2dbac094f612a44aa5c907111cb615d7675ae6249478e06b224acef4511f2a
+    dhash: c58cd258fe00fc04e184f0c2b34cb41cb238bf4c97dcfbd4de4cd574e8544a91
+    art_dhash: e060e2e0e261f231f3f1e7f16319651375e3f32f70e7e387a7277733fdb5fc91
 - card_id: the_turtles_shell
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: the_turtles_shell.jpg
     sha256: 8845b4f7533ef32959b141ff6dd3ef82ae345b5873d3114a7d6c8e1ac75c7c54
+    dhash: c29ee4d8ff00e1f8c3c6c832d13ada32d8b2ef0cececfe34f468e54ce4f04ad1
+    art_dhash: d26e83d9c5f3c2c39b5b9b2d3239349d659dc71a9739b43c94b294bdd1dd7637
 - card_id: togashi_hoshi
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: togashi_hoshi.jpg
     sha256: 04c0b1e35a7e74fcfe69cf75375826253b9f9c6003744e657790a6733a8053c2
+    dhash: 859ef870d604fb08d564eda4bc60f4c0ce84ed44f4a8c5acc1bce4fcf19042e7
+    art_dhash: dda4a7bab733a565adc3db53d8c2f920f874ecd4eca0ecc9e6d1be23be03dba3
 - card_id: toku
   printing_id: siege_of_sleeping_mountain
   files:
   - role: front
     file: toku.jpg
     sha256: 80408401e62c8866c2640e5afa8e9f20721084952123ffeefb9578df3c4baecb
+    dhash: c59ef8f0cf04b0b29a36a8d8ad68c970dcdcad4cf4a8e3b8ea9ce578f19042a7
+    art_dhash: 6c98f9b2d959b639a279d2efd8eed96ed8a6e9769b759375bb89a84b34cf5ea6

@@ -6,501 +6,669 @@ images:
   - role: front
     file: a_false_accusation.jpg
     sha256: f99c844fcdede49b5b9d0f477e05426b042933c2a85eb94191cd03fc1c358976
+    dhash: f34ce11482ca80ce948c949ea2cec70a8f06e540cb68c254cca0ed30fe804f11
+    art_dhash: 06a442c441df05df96c2a4f761979c967c8f2c9d54cd24cb474bc74546450741
 - card_id: a_magistrates_blade
   printing_id: death_at_koten
   files:
   - role: front
     file: a_magistrates_blade.jpg
     sha256: e630f4f10bf7cbfffa6967342942347b2b56776ec47c9e6e40fc2565eeba0780
+    dhash: 9ad39d929e36b678f582959aef1afb0ad30cc128e4e8f6e0d6a4f720f0b04f15
+    art_dhash: 5e1b2e3b6e37664ce6b9e4e1e9c1e9296489b99d9f99f60d67117f05fb009706
 - card_id: akodo_tsudoken
   printing_id: death_at_koten
   files:
   - role: front
     file: akodo_tsudoken.jpg
     sha256: cc3dd1fc625e95963ae6ddeaba6b6e8390787690ac3a15f4ff026b2400f15119
+    dhash: ac93af129678951a95909d60b1788d58854aed4ae2b8c2b8f838d874f0e0e310
+    art_dhash: 2efa2e7a2d783c8b354b24c63b983a70b26cb14c6374595c0d6a2b69096f2b0f
 - card_id: asako_fosu
   printing_id: death_at_koten
   files:
   - role: front
     file: asako_fosu.jpg
     sha256: c640f1335b4d6168c6b53607a7f808bb136af0cf4d0d03145b45c356b5220924
+    dhash: bb53b9b29f2eb198bb989d8cabc6b3f0b0b0cd48c2d8c928e2b8e93cf0f0e330
+    art_dhash: 1b2d370e711e338963dc738825941d8e5f8e5fc64fc66bf46bf276b0299022b2
 - card_id: blind_rage
   printing_id: death_at_koten
   files:
   - role: front
     file: blind_rage.jpg
     sha256: 1236702de1b42b2991a5569064ac0632d63ac5b0dbf66833e212606a6ca9abb9
+    dhash: f974e89c8d8e9e8e9c248a469938ae60cf20e700dd40e258d750ed80fe804f11
+    art_dhash: 91c719c51d0b2e0b768766862ca29d239a311a637846351433797c705c70ce60
 - card_id: cavalry_tactics
   printing_id: death_at_koten
   files:
   - role: front
     file: cavalry_tactics.jpg
     sha256: 452ef1d18995072d2eb77859db0a2195575c27ea3de94e870203a291606cfcc1
+    dhash: f274f0889816829c88789952890eb62efb26e700eea8d264e650f520fe804f11
+    art_dhash: b84c3047e0136c1ec6ae30ee193c1d333058394d890d191f994f16276417e82d
 - card_id: censure_of_thunder
   printing_id: death_at_koten
   files:
   - role: front
     file: censure_of_thunder.jpg
     sha256: 4fe9dbffdedb7a9781abcdaac173caff696f3168a53fd65927c8b7b290358515
+    dhash: f434ebdcf8d6f2d6e6c6f1a6f4dcf518ff28e320da6cd454ecb0faa0fe804f11
+    art_dhash: f8fbf8e3f9eef0dae6d3ccd3cce794e7f1a3f9b369dfe8dfea5ea95ce91c6c14
 - card_id: chuda_seikai
   printing_id: death_at_koten
   files:
   - role: front
     file: chuda_seikai.jpg
     sha256: a6b73ae7278057cf3a719f41bfcebfd77a2cce6b12892de2a4cdedc94593ec78
+    dhash: bf73b1529bc2fbd2d26096e8cae4986e8d74ed40e2b8d0a0f8d0e8f8f8e0e310
+    art_dhash: aae1abe1f341f3d1b399b261b66476c424a486d49ad69ac538633c6a15764d3c
 - card_id: chugo_seido
   printing_id: death_at_koten
   files:
   - role: front
     file: chugo_seido.jpg
     sha256: a6f21f2e575ec6f5fddf91af63ebb0612f3218b4be354de411a3dc4a8cc9b0d3
+    dhash: bb14f8b8b8f0d6d4dcc49ce6bce4bd2e9b26e320e0f8ca68c5e4cb6cf330cab8
+    art_dhash: 7970a1e9d3f4a39a64d96cc5acc05cc47cc37cc3d8f358e158ea59aad96ae9ea
 - card_id: civil_discussion
   printing_id: death_at_koten
   files:
   - role: front
     file: civil_discussion.jpg
     sha256: e9799476fd77bdaee8e1001986d8c200b21c103c131569f40d71d6e4a62568cc
+    dhash: f2d4e01cce58aba49ea2adaaae74ac5cdf24e540d36cd44ce6e8f650fe804f11
+    art_dhash: de589f4c4e2666171bf25cf154d234995c9c5b055f3bfc73de52bc564e56ad16
 - card_id: conspiracy
   printing_id: death_at_koten
   files:
   - role: front
     file: conspiracy.jpg
     sha256: 5b587dccd252a92dfa5c2230ddc08928a8326b095428d75b87560c9ed642454f
+    dhash: b954a0fce4dcf29ccf8ecb0ae0dab2dcd63cc69ac5eecda6cbceada2c79844d8
+    art_dhash: c55fe4bee5def59e959f95ce8fc53b251b55c35cc35dc0d544d461dc63d63e96
 - card_id: court_attendants
   printing_id: death_at_koten
   files:
   - role: front
     file: court_attendants.jpg
     sha256: c519ff6adbe177233014bd20c5f56add7fe9c85963185b9dc5e92e03a48332c9
+    dhash: 9cd3ba12f226d232df10cc08fc0ae714e790d960f2f0cbd8ca9cddace8d8e0d8
+    art_dhash: e233a239a239a03db2353e09ae48ba829885f08dea2fef166f14cf18cf98ceca
 - card_id: crippling_strike
   printing_id: death_at_koten
   files:
   - role: front
     file: crippling_strike.jpg
     sha256: dbc33730dbda78cf67818e8a90db42f6b9ebee631ae0c3a2f62d664cccf3c0d4
+    dhash: f2acf1acd204f200f260bb14cc18f858fb06e780ca68e558e598f920fe804f11
+    art_dhash: a629a227d102d4002480b6a0d660e6607310558acc0e8c0cb40eb52c788ce28b
 - card_id: daidoji_inada
   printing_id: death_at_koten
   files:
   - role: front
     file: daidoji_inada.jpg
     sha256: 1b116243ae040ebbe44bbd2e53e17c6b2900a1f0d6cedce4e11fc92379a77649
+    dhash: bdd3b2b299cea998e5b2f4e0c646d264c36cf348e2f8eaf8f1d0f930e978e310
+    art_dhash: 399e39c719cb7b1c5318c4b8cda9b4a1e4e2c66586469663368c92e69764c76c
 - card_id: daigotsu_rasetsu
   printing_id: death_at_koten
   files:
   - role: front
     file: daigotsu_rasetsu.jpg
     sha256: b8862793ae554afc2ee622832fbc127c54b23833e2712828bdc4eeda702be235
+    dhash: bd53b312a00cc3e2ffe0a7e09318d50cd532ed60f2a0d4a0f8f0e9b4f8e0e310
+    art_dhash: 680c6304c244876207e1ff213fe04ff027602598271c270cbf069d289d2ad43a
 - card_id: dance_of_flames
   printing_id: death_at_koten
   files:
   - role: front
     file: dance_of_flames.jpg
     sha256: b3ed14782408ba50dda42b3b6a8c847ecdf764bd516117b8f278d8514f2e0360
+    dhash: f634e39cc70cc72ec34ec396c6d8db9edb0ee140c6acceace958ed40fe804f11
+    art_dhash: 052f9d0e852e8f2e8a2f426f072f858b8787831b8699869c84d49cadbbafb39f
 - card_id: defensive_nature
   printing_id: death_at_koten
   files:
   - role: front
     file: defensive_nature.jpg
     sha256: 39339e877c9e452a68a5a6817d1ce0f53cc35be430c14a39cc0c55a52ce194f9
+    dhash: f6b4f18cd3269526878ec89ee49ea096af0ee540ca88d424e2b0f120fe804f11
+    art_dhash: b153b223b233733b2d3325d355170586199e019b089f488f48abc099c2b3c0cf
 - card_id: demonic_possession
   printing_id: death_at_koten
   files:
   - role: front
     file: demonic_possession.jpg
     sha256: 6a830fc987e992dbbf271e7723c259d5f68c0ae03c0c18365acf924daecee31f
+    dhash: fc4ce394b04c80e290d0f08ca994b88ebf0ce780d520d724e5b0f230fe804f11
+    art_dhash: 4a8b6262706740f592b081f305d224d8e284aa8e6bb3d39b7484f4c5920660ca
 - card_id: desperate_battle
   printing_id: death_at_koten
   files:
   - role: front
     file: desperate_battle.jpg
     sha256: 5c1f03c9c85feee17af3f4d4295b519cb37515d57618759b51db3a676d585825
+    dhash: f62ce14ce958db18d7c899cce544f38ceb02e700f560fa10fa40ed30fa804f11
+    art_dhash: d714d15c4b7c3b2a9b2e878ca7ce97ccb3e43aa6b8d64d46e122e5a2d186c3ad
 - card_id: doji_kishio
   printing_id: death_at_koten
   files:
   - role: front
     file: doji_kishio.jpg
     sha256: 33f3e51c14e84c8d9477cd7b83c24e7280543a32d034e77a651ad1459273d68b
+    dhash: bab3b132830083008320fd80a0a0b604bc58f250f2f0d2b8e9d8e994f160e310
+    art_dhash: 03808300030003000320032003211d32e094409860b072e077166d042c443c5a
 - card_id: doomed_undertaking
   printing_id: death_at_koten
   files:
   - role: front
     file: doomed_undertaking.jpg
     sha256: ff87b3a8a86be0696bc825b61020226c644d180fe4e79889a21d42f41dee4a34
+    dhash: e8e4e7468d92c770b3e0a5acb52ca52cdf04e540d928d48ce8e0f920fe804f11
+    art_dhash: 8557199929582f429d3a82f0a9d0436c71b4d1a6ed2a752e562e4e266da78726
 - card_id: dragon_attendants
   printing_id: death_at_koten
   files:
   - role: front
     file: dragon_attendants.jpg
     sha256: f91a39320bae2cb547666022300b24cf36dcb7793b27aa4e5815132b2018de24
+    dhash: 9c53b912c630a712e50ec74acb4abd4adf4ed968f2f0cbeceaa8c8bce8d8e0d8
+    art_dhash: 8fbecd34cd514c53cd97d7279f4d972db32d9b4d9b4da91d694f2b479a479a47
 - card_id: essence_of_destruction
   printing_id: death_at_koten
   files:
   - role: front
     file: essence_of_destruction.jpg
     sha256: a113b06212492a5f3a20d4ccb1899042a88b9a463fc8298ae07747279d92f6f1
+    dhash: f854e6d69464da9cde4aecccd92cb618ef02f710c148ed68dd30f500fe804f11
+    art_dhash: 6c426c646419743fa68c54cf7469b64dd8d6988c29863326362e7c0c6e0c5791
 - card_id: essence_of_evil
   printing_id: death_at_koten
   files:
   - role: front
     file: essence_of_evil.jpg
     sha256: 2f0dd556ebd9fe59aa73d977df31943aedeb78dd66aca4d02f1992a89f3d61c3
+    dhash: f29ce08cfde6f8e0bae2b4ce98ccbb0cbb06e360eea8d590fcd0f9a0fe804f11
+    art_dhash: cb3bcf2378e0f860f970fab1fed57ce174c768c734c730ce7ece7f8e7a0e7217
 - card_id: expected_arrival
   printing_id: death_at_koten
   files:
   - role: front
     file: expected_arrival.jpg
     sha256: 676a886361f513121af9987cf9c6de5ea04528b9609d556980d5bd92ed7fe5d9
+    dhash: f6f4f29cd826be06a782e792e5c2f388fb08e780e528c4d8f920ff20fe804f11
+    art_dhash: f031f221b8233a274f024f816f82cfc1cfc9a7c995c1c5e5e5d3a386a5a4a1a4
 - card_id: exposing_secrets
   printing_id: death_at_koten
   files:
   - role: front
     file: exposing_secrets.jpg
     sha256: dcf45389f06183bb902d8430d1d74348818e1bf70a0ffae1fae321433d39d0b3
+    dhash: f4ace6bce7a28ea8860af488a6cc84cabf26e540d5a4eb50db40e168fe804f11
+    art_dhash: ab916f91ef146f841d840c94ae458f056d94eccc2cc44e46ccc68cc50c5d683b
 - card_id: fatal_error
   printing_id: death_at_koten
   files:
   - role: front
     file: fatal_error.jpg
     sha256: f44de0f28392609afd65adaac3433c8f35b2079d524e63b6b8b5463a2ed9f647
+    dhash: fbf4e198fb92f90cf84ceb489ac6ba52db20e780d568d654dab4fd50fe804f11
+    art_dhash: dfe9f3d9f399f30cf146f946f266d467d56dd5ad370eb2e776eb664972597678
 - card_id: final_duty
   printing_id: death_at_koten
   files:
   - role: front
     file: final_duty.jpg
     sha256: c8247eca4f8f140b00157e6c7f42d590e8c097f8d218425dd326705dee5504c2
+    dhash: f974f8908d62f13c81b281e4858ea52ecb02e700ef48ea68eda0e150fe804f11
+    art_dhash: 3b5819518433f436f118c119119a21b521760ed68d8bcd880d1f2f3f44af8563
 - card_id: forward_camp
   printing_id: death_at_koten
   files:
   - role: front
     file: forward_camp.jpg
     sha256: f2b14ecb3d1a10f91963752811255d43723946ee35972de26665a60fea374d66
+    dhash: b234e48ac602e2cacac4d2d48ed8de44ab26e320ecc8e4f8f170f360f320cab8
+    art_dhash: 8d000e020a020a0ea2cc96c01e611a4b12ee0acb9a4ada791a4d084834692562
 - card_id: friendly_traveler_sake
   printing_id: death_at_koten
   files:
   - role: front
     file: friendly_traveler_sake.jpg
     sha256: 7dae115c2f04c4414cb9a78c0f92ee1cd4d18d7193f40987ae637c184680d4b4
+    dhash: bcc29b22a0c4be508804833ca726f996fb18c328d4eccca8cf6cd544f2b04f11
+    art_dhash: 50d2d8c4136c2e5c7c1b30121016111c039f271f6762c7a3d795d18f719ae0c4
 - card_id: hanayashiki
   printing_id: death_at_koten
   files:
   - role: front
     file: hanayashiki.jpg
     sha256: f4345d9f073c46781b9a8aed6d758f1add8aff9a36224b600c765fedc8a7279b
+    dhash: fb94b01480fa80e284e2a4e0acc0a8c2ab00fdc0f4d0e698fda0fea0fc50e698
+    art_dhash: 806d00b930c500e102c104c10cd00ce008e068a068a0684228c2284949d15ba1
 - card_id: hida_hachimoto
   printing_id: death_at_koten
   files:
   - role: front
     file: hida_hachimoto.jpg
     sha256: ff5e6bbb07e3b2e7201eb5094cee8651c37f2fa87c3c2b82d770c111900fb48b
+    dhash: bcd2bab2f8caa2fc879ace728c3a853895fcd588e2f8f170f070fa70f0e0f310
+    art_dhash: e0c878c944ff62fe64dc0f8b0b7a8e718c530c115c39153905390978317e0dfe
 - card_id: hida_kagura
   printing_id: death_at_koten
   files:
   - role: front
     file: hida_kagura.jpg
     sha256: dea6f014a88fb78e1d07cae1565186d3bc87a7ad0198f254744d4ad7feee1bde
+    dhash: bad2bb32edb28bc08710ec06d5b2d14cd3d6fd50f2b0d170f170f060f0e0f310
+    art_dhash: 3db8dab1dfe59385438497190f12cc021c8eca31e5b7753cd14890c4b5cca6d1
 - card_id: hiruma_akio
   printing_id: death_at_koten
   files:
   - role: front
     file: hiruma_akio.jpg
     sha256: 6608044c1c3ce6dd08543fae176422eda55d75a01dc97f6655b07469b8e98693
+    dhash: ba72bab20f000e100f2263715ab0f9989914dd58f2e0f0f0f170e968e450f310
+    art_dhash: 0e200f000f000e000e200f320f306331df709ef8b6b8f7b8d79cb11c311c1b1e
 - card_id: i_do_not_die_so_easily
   printing_id: death_at_koten
   files:
   - role: front
     file: i_do_not_die_so_easily.jpg
     sha256: 623b26e5baa5f653acedcbec8d81f7fac8e7ae8bd8ba2c9c341d287b47b84908
+    dhash: faa8eaa2dca0dc26b4d2e7869e62bc66bb00e700da20d2b4d554f3b0fe804f11
+    art_dhash: b9b2b9b018509c41ae036c33247420c5c19387532e063e69387330623c676a47
 - card_id: ikoma_ryudo
   printing_id: death_at_koten
   files:
   - role: front
     file: ikoma_ryudo.jpg
     sha256: 7d7c0c3ff7c22d14fefd99ca8d012ac70efa1dc19e50c19c7b7197ba03fa58f6
+    dhash: acf3bf329da2a996ab06ab269b2e914cc12ceb68f2f0d670d4f4d834f0e0e310
+    art_dhash: a9b9a8b329832b9f6b934b135b135b235327532650a6530e14ce95ae932ecb34
 - card_id: imperial_adjudication
   printing_id: death_at_koten
   files:
   - role: front
     file: imperial_adjudication.jpg
     sha256: 03f9df919584188414b2631e78bcecd4853ac58a83f6d8ba654065a4e4fe2cf7
+    dhash: f8d4e734ff38ce58ae509f589e18be52db04ed08d548eaa2f922fca0fe804f11
+    art_dhash: bfaedfbc7f3c9e588e2816585e585b58ab3c7f1c7c5c365cbe7cbe432e10e2e2
 - card_id: imperial_arrival
   printing_id: death_at_koten
   files:
   - role: front
     file: imperial_arrival.jpg
     sha256: 420ba0ab61c3e235c9003548b996c43c12df43f346b2810c46136b662f0ee6fb
+    dhash: b4ccb28cf918ff94f8d4f1c4e164b8e0b710c4dac59ec58eed9ec9c2c79844d8
+    art_dhash: e34ab10dd909fd8afe4af19af0daf2d2a3cad382d142c1e2e3a2f8e260e06d68
 - card_id: isawa_kumai
   printing_id: death_at_koten
   files:
   - role: front
     file: isawa_kumai.jpg
     sha256: 7b2dff5d21ae0b6f11fe3ca5fe2a24e13f5e12422d1ff7e0042a0f750e9b19af
+    dhash: bcd3b132f9d0b0e0c3d8f84ca0eee4a684f4f14ce2d8c138f370f930f0e0e310
+    art_dhash: f9c869c031e020e0b0d051da874ad84d6aae6aae68e6caa6caaea4ee0c9601f6
 - card_id: isawa_mariko
   printing_id: death_at_koten
   files:
   - role: front
     file: isawa_mariko.jpg
     sha256: 23a4c4f8d7aba1de93781fd5787d507a1bd6e87fef88e1e166927af2c933f46e
+    dhash: bcb3b332f0e0f0e0a398e3b8e33091b8bcd8ed68d2d8e930f370d9b4f0e0e310
+    art_dhash: f1e4f260e060e130a3d1679967986698e718e330c33043b833e811bc68d46edd
 - card_id: kakita_aichiko
   printing_id: death_at_koten
   files:
   - role: front
     file: kakita_aichiko.jpg
     sha256: f3cdabbd7f1e0973212124e05d2f833f075325c5c770fa5e50c63b7c4bf5b29e
+    dhash: bd53b712fb60de0295c6e4e6d196c6e2fee6f240f2e0d8b0f1b0e99ce2b8e310
+    art_dhash: 5b64f360b4203c012f872587b5e7b4efc553e193b9b39d9584c9c2e3d26374f6
 - card_id: kakita_tasaka
   printing_id: death_at_koten
   files:
   - role: front
     file: kakita_tasaka.jpg
     sha256: d4ef4b837067cd45152a6bac1af7c0904facc1590ed620dfcf729d866ed3f324
+    dhash: bcd3b312a7609b64dd34f91ef3668f3c8b18ed48e2d8e0f8f1b0f390f160e310
+    art_dhash: 66e06720172433665bf6bd76dd3a9c0a31166667e773b9379f15420c421c523a
 - card_id: kitsuki_umibe
   printing_id: death_at_koten
   files:
   - role: front
     file: kitsuki_umibe.jpg
     sha256: bb338f82ecbd65b0f1f05d75b618a714960b4dc417b4cda444da72e05e990e50
+    dhash: bb53b512fb2cb384b9c8fd90bf10fb60fee0fdc0f2d8c178c97ce138f0e0e310
+    art_dhash: f716bf06bf866f94b31a70de778e7582759074903f10b7345b24ad60f6e2fae2
 - card_id: matsu_shunran
   printing_id: death_at_koten
   files:
   - role: front
     file: matsu_shunran.jpg
     sha256: 44eaf23a63efd41bd419f96fec5f98997603bad82ff14e155c0d8cb5f286b8c8
+    dhash: 8ed3ae52f6c6bf86fd80ad82b59eac2ee8c6dd40f2f8c268f070ea70e0f0e310
+    art_dhash: e6e2e6e27e827f82bf80dc907d107d145d966d962d0c2b1e6c2f4a2758d35a55
 - card_id: matsu_youko
   printing_id: death_at_koten
   files:
   - role: front
     file: matsu_youko.jpg
     sha256: 3641d7d42297e463d5950f889d5d92958b6dd162ea5d6bf492304e39b5861f05
+    dhash: aef3af32cd8cced8ce58cf32d638a45ad60ac5c8f2f0e470e038e838f0e0e310
+    art_dhash: 8b8af9ced6accec8d66cc2dcce3dad339d331e34963ea6196d58ce519c1dac8d
 - card_id: mirumoto_eikaru
   printing_id: death_at_koten
   files:
   - role: front
     file: mirumoto_eikaru.jpg
     sha256: ec4007d43b58be3591a19fb00b5dee6ac74e2c7329bba375842326e504192067
+    dhash: bcb3ac92a956ab74a966932e8aac9714a738a954d2d8ca7ce0e8cbb4f0e0e310
+    art_dhash: 4d631b5d337413741174577753351335153d16bd16ad1a8c07562f2b2ca92f1c
 - card_id: momiji
   printing_id: death_at_koten
   files:
   - role: front
     file: momiji.jpg
     sha256: 1a3716d23b57aa0c7d5c7b031d10434586dadadf77e39b6a2c1a098d67d37ef0
+    dhash: bd73b972f3069622b2729b328f40cf80ff24ecd0d2b8f0f0f8d0f8b0f0e0e310
+    art_dhash: 6003cf029e22560162233751325133917db15b209ba0de449f849b12df32cd30
 - card_id: moshi_enju
   printing_id: death_at_koten
   files:
   - role: front
     file: moshi_enju.jpg
     sha256: 4329e5954243b7bd16f981b29691d25248d2b8bab778bbf0ab8cd7841372ac52
+    dhash: baf2bab2f818f11ca30ecf4ec31ec69ed9cee548f2b0e478f4b8f130f0e0e310
+    art_dhash: fc38f91ef70ee43ee30e470e4fce0f4a9f530997ca1d861b86968c9e894eb14e
 - card_id: moto_rena
   printing_id: death_at_koten
   files:
   - role: front
     file: moto_rena.jpg
     sha256: a657447ec821fb8e16792c7193a334297271c6f888041659daeeac785c6a8d11
+    dhash: 9a52bb32f8ecf964bb229b32bab2ddf0a6dca568f2f0f0f0fbf0f9f0f0e0f310
+    art_dhash: f0a6f166f95670627aea6b2316373313371333913ab1daf168f09d382cdc26ec
 - card_id: moto_sihung
   printing_id: death_at_koten
   files:
   - role: front
     file: moto_sihung.jpg
     sha256: e10794f0147c37a0d92fdcc5bfbaa7ff24fffc888fb5ef9cecfe72c844231a5c
+    dhash: ba52b132d14e971ea4bea6568776a6cecef8cd68f2e0d8e0f9f0e9f0f0e0f310
+    art_dhash: d126a16ba51d2615221264ce6cef4cd72459075b073347cf4ece26e696b29fd8
 - card_id: mutual_hatred
   printing_id: death_at_koten
   files:
   - role: front
     file: mutual_hatred.jpg
     sha256: 29a99745c6d4145730750d63feef045b6c62af556686e92789439d2addb159f1
+    dhash: f34cf3accf42ed46a70297e4d6e4d662bf20e120da4cdab4ed28fb20fe804f11
+    art_dhash: bf21bf0b9d43d947db4b8f415701472336a236e28ba794f3b4f0b6719e600c70
 - card_id: nosloc_no_oni
   printing_id: death_at_koten
   files:
   - role: front
     file: nosloc_no_oni.jpg
     sha256: 74361efac45b2c58f7984d408c74898a8d6c61ce75d6a2b45788bb2f63488a96
+    dhash: b5b2b3d2987e8ce0d868caeaa50e89ac982cf948f290f4d0f510eaa0f180e310
+    art_dhash: 3dbe38be5cf611e49871986824e84cc9ccaf512f410e8e961986092e192e105c
 - card_id: order_of_venom
   printing_id: death_at_koten
   files:
   - role: front
     file: order_of_venom.jpg
     sha256: 7edd77cb9eea04b89814c2664f13fdabd688e9153a3360c1d2a370eecc3a496d
+    dhash: 99739982caf2c3b8e3d8f518f330e258f274d960c0f8c940cb4cc49cecf8e0d8
+    art_dhash: 96d18a9563b4a3bcc3cee36ee56cd50cc31ce33ce23ae319e64ac2dac67ad27a
 - card_id: presenting_papers
   printing_id: death_at_koten
   files:
   - role: front
     file: presenting_papers.jpg
     sha256: 86c075f5b5f065ad9cf20d503fc4e2ccff22b40a185b4c4faa7f0d6f5a4c98a5
+    dhash: f4b4f4dcfb0ae1c6a44ebb4eb94abdb4bf24e540ca50f560cd04f6b0fe804f11
+    art_dhash: 9b0cf7157105610389d304c744ef436b236753475945792579c571962d562532
 - card_id: preserving_honor
   printing_id: death_at_koten
   files:
   - role: front
     file: preserving_honor.jpg
     sha256: 01fad39deb090a312912e249c2b5ae4b349143611a4c6ec68d8828673509b1fb
+    dhash: f494f14cb8e0bcc095509b309f30e970bb20e700d468ca80e920e920fe804f11
+    art_dhash: b36950e078e458c27ce1055a655828a81338153b2f0b273a1a38b938d3385338
 - card_id: ritual_of_binding
   printing_id: death_at_koten
   files:
   - role: front
     file: ritual_of_binding.jpg
     sha256: 1a64328e879227ea55923234c074f250170b9df2cc31cb203777cc31fb99a87a
+    dhash: f67ce59ca794dc9093d2b3c0f0c8f2609f2ce500ca88e7a8cac4e5b8fe804f11
+    art_dhash: 0d9a478a3e8aba09bcc8d9c865c926c125c963c9e6ece3c4e3e6666662742c34
 - card_id: ritual_of_summoning
   printing_id: death_at_koten
   files:
   - role: front
     file: ritual_of_summoning.jpg
     sha256: 25c6ab2ce1957992a31e532c08f540cc208d8bf1c9d43ed5046d765507814ef8
+    dhash: bcd4e2b6bb9ae7aeb984e3ee81ee9ee0b558e5d0caa8c678c234e5a8f4d0c558
+    art_dhash: d1b97319b78c95b6cd577997f396e2c2c2e783e703a711e711e778e67e60fa3c
 - card_id: scouting_ahead
   printing_id: death_at_koten
   files:
   - role: front
     file: scouting_ahead.jpg
     sha256: c404d06231b9839819b0c8066927a0b7c821fbc942a0d1f0800dd3e5d9e5f812
+    dhash: f2b4f09c9c18a4c2f8d4b88aa8ccb6e29f02e540de20d4a0d260e490fe804f11
+    art_dhash: 38cc391e28358ce5dc87c8c2e8c6f94671c579c5198cd8e6d0ea646164a33c85
 - card_id: searching_the_libraries
   printing_id: death_at_koten
   files:
   - role: front
     file: searching_the_libraries.jpg
     sha256: 6ec58c541b65abcfa3f938623571e5d473c40c72118d95501abadceba62c571f
+    dhash: fb54e55aa054c8d6c2e48ee8c1b6c1e6fb84e700c908f2f0f4a0f920fe804f11
+    art_dhash: 215d4149c04a984b904bb073a0f242f44efc8dec9de889db1393237313e3c1e2
 - card_id: seppun_blade
   printing_id: death_at_koten
   files:
   - role: front
     file: seppun_blade.jpg
     sha256: f900874d366d4a8bf50eae59d4c69997f053aa640ee66c5b48dc785d2f2c9170
+    dhash: 9a2399b2b932bcf2daf2bac2cae89b88fb08c128d4e8dad0ca20fd20f0b04f15
+    art_dhash: 6b3971396cb16cf14c79f4f91eb152e1fa40da03f3a996ec123c9b8c33e473e4
 - card_id: seppun_tashime
   printing_id: death_at_koten
   files:
   - role: front
     file: seppun_tashime.jpg
     sha256: 85c3078601fc1bcc817d89fa15410e960f04f54e87a506e2cef0ec38e2a125cd
+    dhash: b4f2b312605060c07bc8498065e83ee8065cfd40f2b8f3b0e538e2b8f180e310
+    art_dhash: c030c850c0c0e0c0e0c073c0d1c0d9808dc1cdc9cde86ce83c690e6a064d0654
 - card_id: shadowed_steel
   printing_id: death_at_koten
   files:
   - role: front
     file: shadowed_steel.jpg
     sha256: 584dbf94df6b52bef7f4c71721f273ea50f2da4bc72d6023f8a09ffc93fe72ed
+    dhash: 9b539d52d22c8c9e86aa8c2ea822c0b68a94d96cc278e658c9ccc9ace8f8e0d8
+    art_dhash: b22e4a2f0e2f198b008f0e250e258c270c26683068b1d033c1979295129f10cb
 - card_id: shiba_kosoku
   printing_id: death_at_koten
   files:
   - role: front
     file: shiba_kosoku.jpg
     sha256: 2e8d6155e6f97aa8713492a8ecaab1ea60da6eaadaa7c05cbb5ac8035b8d1839
+    dhash: bad3b5128e52dc4ad9c282cacb0aea8ec22ef144d2d8ca30fa30e9b4e570e310
+    art_dhash: 1e331e592ccb3b49b965b9c193c582c50ac58b048b088e46ce4ec986ca26862e
 - card_id: shinjo_ji_tae
   printing_id: death_at_koten
   files:
   - role: front
     file: shinjo_ji_tae.jpg
     sha256: 475d007b10318d60093ae69c228c6b0789f8c0ae51b1dc587cc175460e83e5b6
+    dhash: bb72b152b492aeceabd6aceaae22e362e1deed4af2b0f0d0f150e968f0e0f310
+    art_dhash: 60696c9b2caa1ed71a962b226acb6ceb4c75de735ab347716765e365a1df81db
 - card_id: shinjo_kai_li
   printing_id: death_at_koten
   files:
   - role: front
     file: shinjo_kai_li.jpg
     sha256: f13c3b80eac0cadf974a0c0f504e2bdd651d056e267f0e0f57249d73c95a3dc2
+    dhash: 9ad2b552c048808693469c18e75cf74cf8cefd48f2e0e8f0f1f0f8e0f8c0e350
+    art_dhash: 8665814580c300a70382b343b462bd497d886d98c36ae76ee74ee44ee8cff8cb
 - card_id: shosuro_takuma
   printing_id: death_at_koten
   files:
   - role: front
     file: shosuro_takuma.jpg
     sha256: f46b6426c626201ad1396e0bcd0fcdcb2ff992069d9cd85c5105806dd11ff0cd
+    dhash: 9c72bd12a95689d6a9d6ea36965484accc94ed58f2d8f170fbb0f1a0f8e0e310
+    art_dhash: 555255529552555255d6d5d2d0d2db36e6aa5c1a235206d60da61c261c96cc9e
 - card_id: suikotsu
   printing_id: death_at_koten
   files:
   - role: front
     file: suikotsu.jpg
     sha256: 4ac7cb873df143bbae1adf89e3dc37d89401ba2cf46393a6c295583dadd6d85f
+    dhash: b8d3b9e2eb6abf02ff02b612e69af626c4eacd68e2b8d4b0f860e0b0f0e0e310
+    art_dhash: ebb16f65776b7e836f45e791d7315613368dae9de69df42d742fe42ba47284e9
 - card_id: tamori_shaiko
   printing_id: death_at_koten
   files:
   - role: front
     file: tamori_shaiko.jpg
     sha256: d72b49f45be8ad4ada359247b103d80e36719956d71b5c0ed7429ca60af39c59
+    dhash: bc53b352d1dcc6dec6cad350c39aaf1aab1ea144c2b8c178e978caacd994e310
+    art_dhash: a3daa1d8afd2aedeaef0a4d296c49153d256d25dd39a571c571d4f6e42dc531e
 - card_id: the_loss_of_the_soul
   printing_id: death_at_koten
   files:
   - role: front
     file: the_loss_of_the_soul.jpg
     sha256: 48fcde3b9705c8f48dfae33e87419852fd1e3f417469178a3eed504597eee9d8
+    dhash: aa6aa766ffe0ebd2e9d0f590e2e8eae4e314c69acdb6c5e6cfa2cdeac79844d8
+    art_dhash: f6fadee09bd09bf96b685bc0dbe2d9d8b19ca5d8e6acd6e2d2fcdae4d2f2da72
 - card_id: the_second_death_of_kisada
   printing_id: death_at_koten
   files:
   - role: front
     file: the_second_death_of_kisada.jpg
     sha256: 1a8eba61e1142231e3ded73c0ce914fa722519fc53e814a4d227a55b0347bf9e
+    dhash: b4e6a736ec4eb2489564a9bcf59ef392f332c69ac9eec5d6cfaecda2c5d844d8
+    art_dhash: 8e2cda2b7a4f76605662b66025731d52f99ad194498ded9ee298e7b962e963b9
 - card_id: the_sensei
   printing_id: death_at_koten
   files:
   - role: front
     file: the_sensei.jpg
     sha256: 90bbb8790f033086f3c37db580c124b9ee5e0edc12c7003970ef57f216c06f63
+    dhash: 9ad29ab2c7f2df72c6fa9b7acdfceef4de76ed60f2e8f120f3f0f9b0f0e0e310
+    art_dhash: 8371ced2cb75bd3aaceaa4fbabf9baf89b7559baddf4cf7eccfa7e7abc73bc71
 - card_id: the_student
   printing_id: death_at_koten
   files:
   - role: front
     file: the_student.jpg
     sha256: 56e217eb967a06c925e9deeb5450892d5d36dedeeb916493c0572276455cae8f
+    dhash: beb29af2d6708f389f389dd8df4e9ff69fe6fd60f2d0e1b8f1b0f1b0f0e0e310
+    art_dhash: 94388c581f3c1f381fbc1f2c1f2c1cdc199c5f4e9f4f9e6f1ff79ff51ff63ff2
 - card_id: the_water_dragons_favor
   printing_id: death_at_koten
   files:
   - role: front
     file: the_water_dragons_favor.jpg
     sha256: c3d5220ff0a03c2a30d0187ea9f1eee69a3db0f260a9c0e449602fe9405032ff
+    dhash: f2c4e130ede0c4e285e2d4a6cc76cdb28b02e360dab0dda0f4d0f170fe804f13
+    art_dhash: dbe0cae189f088b1adf185f185b395b3a5f3adb385339c73887388b59db39591
 - card_id: togashi_sho
   printing_id: death_at_koten
   files:
   - role: front
     file: togashi_sho.jpg
     sha256: f546e0e7435af8dce2e3dafeff4b1f7d6106aed6349a24f138e9c73809a683db
+    dhash: beb3b9b2de709838e678ac68f39ab37092ccd2e4f2f0c168f178c9bcf0e0e310
+    art_dhash: dc783e703c70a938d23866784e785e6871e6e38ee3cbe78b76722772b2d6b6ea
 - card_id: training_maneuvers
   printing_id: death_at_koten
   files:
   - role: front
     file: training_maneuvers.jpg
     sha256: 640fad5ecd70c7daa42246d5a84280c0fb93bc92c2a59d580789efdd6121ad48
+    dhash: eb54e15ce822dfe2efe6dfe292e6d6ccdf06e540ce48c4a8ef20f650fe804f11
+    art_dhash: c82ed15bf391fff9aff33be3ea63bff19fe159b172e3b2e23a622aaaaaada9a6
 - card_id: tsudo_no_oni
   printing_id: death_at_koten
   files:
   - role: front
     file: tsudo_no_oni.jpg
     sha256: 4191a2622abf6c7d483986182ddd2db1c6650704e98b6791c2da40a6c7c5b467
+    dhash: b5b2b192c2f2867096729aaed770a1f2a3b2fd50f2a8d4a0fb50e550eaa0e350
+    art_dhash: 85f39cf40b724e78a6796e7b2cf93635b8aead364370517049d16bd361930a93
 - card_id: tsuruchi_suzuki
   printing_id: death_at_koten
   files:
   - role: front
     file: tsuruchi_suzuki.jpg
     sha256: db0fd034b93214f2a28900736de919cc6606010a6190cde2f650cf3f3577ef03
+    dhash: acd2bdd2c9d8fef886c896c49b08d708cd18ef48e2d8cc68e0b8d134e4f0e310
+    art_dhash: 39c8c3489dc8f9e844b80ec80e4026e027c4275417243d2ca5488f289528dd58
 - card_id: united
   printing_id: death_at_koten
   files:
   - role: front
     file: united.jpg
     sha256: 464c3428c59d82df5de3b72be760209549aa177782f65da1eb7dca6bf009b580
+    dhash: f974ec64f916e45ae472cdaac48c8e8aaf02e700d6e0f2d0d574e660fe804f11
+    art_dhash: d959b54b5a8bd20dcc4dcc69cc799cb3adb9995949ee8ce60d890b899a448c45
 - card_id: unleashed_fury
   printing_id: death_at_koten
   files:
   - role: front
     file: unleashed_fury.jpg
     sha256: 9102d9a5081154ac9f039c2438ba08d23a09a2fdf2c27af40485f896d849d2a9
+    dhash: f1b4f3c8f5c0c8e4db60bad89fc0ab80ff02e700cca0ca84e448eb10fe804f11
+    art_dhash: ebc0cfe8edf299d29275196432e05af25a5c69c8b364eec01ee15bc0dbe4fda4
 - card_id: veiled_menace
   printing_id: death_at_koten
   files:
   - role: front
     file: veiled_menace.jpg
     sha256: 98102d2e516cb43e8397198044b56e43700923b26385dd75593b8c74b1c062bd
+    dhash: f1f4e12c8c64d266d866d868ade4b5b2bb02e540d36cc2c8c190f750fe804f11
+    art_dhash: 98661a630e6326e7252731233023b427b82db875b4f5d9f669b26d30639165c1
 - card_id: yasuki_tijaki
   printing_id: death_at_koten
   files:
   - role: front
     file: yasuki_tijaki.jpg
     sha256: 98bc03859238b9c446483d146cb559fc8de4418bf9eac71b20f7f1214add2385
+    dhash: bc52bd12ae56861e825c8396930e96869546dd44f2f0d170e878f170f0e0f310
+    art_dhash: 6c524c5004160416065e164c064c231723992b2f23472287268725272d670b47
 - card_id: yogo_kazunori
   printing_id: death_at_koten
   files:
   - role: front
     file: yogo_kazunori.jpg
     sha256: b58c9a635109a968c3e315fa16317578077c8a42e146c266b78f9207bc6b4199
+    dhash: 9cc29a92a8b4e23cc13cc378a268a0fc813edd48f6b0d170fae0f8a0f4d0c910
+    art_dhash: 189463b4e674c63cc41cc52ec772c738c72cc2686274636440ecc8fc41bd237d
 - card_id: yoritomo_iwata
   printing_id: death_at_koten
   files:
   - role: front
     file: yoritomo_iwata.jpg
     sha256: 6a764825aac849b02342ea56c38b7477895999757fa3ea231739995a63ee62df
+    dhash: bd52bd92880e96a6f882b0a2f8f6e0d0c1b0cce0d2e0d470f8b4e934e0f0e310
+    art_dhash: 9c0e3046028716a3f6c110c1e891619339a358a1f0f1e0e1c0ec81c893d185b2
 - card_id: yoritomo_iwata_experienced
   printing_id: death_at_koten
   files:
   - role: front
     file: yoritomo_iwata_experienced.jpg
     sha256: 8ed06c60e4ce73469d61b7b828ccc663df94773ae1450c7e42f095a45d59a10b
+    dhash: bd52bcb280f280c889b081349138d18ec2cae968c2c8c468f8b8f930f8e0e310
+    art_dhash: 267a01f12cf126cd228c13b511310b3a23352332213c91ac95ad948c91ce824c

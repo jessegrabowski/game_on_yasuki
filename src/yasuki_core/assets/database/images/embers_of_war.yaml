@@ -6,981 +6,1309 @@ images:
   - role: front
     file: a_weak_poison.jpg
     sha256: 79ff74c16428e72771d5f1f34cc9dd5a08789ddb6f1f147cee536d1e90c78e9d
+    dhash: f134e4cca34aa64e95ce8b4cea4cf264bf04e500caaced58fd80f920fe80472d
+    art_dhash: c9454259425148656e4546c735c7a1e79b475b26532a9664c666c667e1756372
 - card_id: akodo_tamisu
   printing_id: embers_of_war
   files:
   - role: front
     file: akodo_tamisu.jpg
     sha256: 1a689b8400949e2b2f240876e43711f8ab51c4bf9d9daeaf18db655616b957d6
+    dhash: acd3bd12bec2f8f2fe72f3c8f7a2f1a6d3c6ed40e2f8d078e038e038e968e318
+    art_dhash: 7e8274c278b2fa73ba73fe73fb98f3c8f3e4f3a4e6a5e573a1b33123e6438780
 - card_id: armor_of_the_uruwashii
   printing_id: embers_of_war
   files:
   - role: front
     file: armor_of_the_uruwashii.jpg
     sha256: 7868b7de09c952504be0d73b4031d2d198778d10b339184da0b80f876556542e
+    dhash: 98929cb2ff00fd58fcc0d32cf698eb20f300c338cb6ce110c6acc56ce4b87b3d
+    art_dhash: ff00ff08f718e558e968f8e07cc0f452d7269326868cee9aef90eb10eb10e168
 - card_id: asahina_konomi
   printing_id: embers_of_war
   files:
   - role: front
     file: asahina_konomi.jpg
     sha256: 1935c6f1cc952325c2c8a651cb504d343f13dd9306307b0ecfc4a51be528af5a
+    dhash: bf43b512e56cc478d9c681f2a1e49986b1a2f1a0d0e0c0a8f1d0fb90f160f310
+    art_dhash: e0c68974ed74c6fc84d9d8c2718281fb03fa63e4436649e61983318339a363a3
 - card_id: asako_kikugoro
   printing_id: embers_of_war
   files:
   - role: front
     file: asako_kikugoro.jpg
     sha256: db4dcfba8f6fad5994611b9da3949b0ae7bcb8df59cb9939fca3565937cafdcc
+    dhash: bed3b2b28196829089988ba293aaf1eebc58e940f2e8d920cafcc97cf4f0f310
+    art_dhash: 8197019783900690059409c80b281baa1360139637b453a2f1e6b86aec6c7858
 - card_id: asako_megu
   printing_id: embers_of_war
   files:
   - role: front
     file: asako_megu.jpg
     sha256: 3acf9c8fdebb0e09022707d4c465eb1706d3f5cb9261a921f87c8407d2da508b
+    dhash: bd53b1329b38bb38fa1eec94909c89ae8188fd48c2d8d138fab8d1ace450f310
+    art_dhash: 37183728b72877bc7738b619f6346c1eed9c2c8c709e61b635be852d054d332c
 - card_id: ashigaru_guards
   printing_id: embers_of_war
   files:
   - role: front
     file: ashigaru_guards.jpg
     sha256: bd31c239578df21ca8cc68a410d35fe9d3fddea6a65bbebbea578e429072a946
+    dhash: 9ba39992da0cde0ace4aef18cf368922fea8d968c1f8e158cb2ccdace8d8e0d8
+    art_dhash: a607b44d9e0d14e734659c478d155f18df189f319b130e3330b39331f6a9fca4
 - card_id: assassin
   printing_id: embers_of_war
   files:
   - role: front
     file: assassin.jpg
     sha256: 87404ea7f8b71cd78420775372d3ca96da36c733d26a3978ef83196f0478b9b0
+    dhash: b9f2b062ee4cb66cb61ea79cf64cd1e8f068ed48f2f0ea78f298f920f180f310
+    art_dhash: 944cdcac4e4e2e6e261c263c669c429e638ee24ce46ca5aca5aca56ca36c616d
 - card_id: astonishing_accusation
   printing_id: embers_of_war
   files:
   - role: front
     file: astonishing_accusation.jpg
     sha256: 89dd9a5f290761cfc4b8d29a677a94d4fc2c2d2ed872f8d7fe6646a4293fd49b
+    dhash: f9b4e486bc32de30d660fa48de40d488df08e540cf08e298fc42fa10fe807729
+    art_dhash: d9333833781938182a1ca67826b03644f644d6449648b628b4e8b4ccb5cc718c
 - card_id: bayushi_kazutoshi_experienced
   printing_id: embers_of_war
   files:
   - role: front
     file: bayushi_kazutoshi_experienced.jpg
     sha256: 8f90499a72cbe7c96756acb9e7c7a180bf130a725360f46874def3e81beaf622
+    dhash: bdc29d0ac408c32ac2a2f330f0f0f968f9d0fd60f2b0d120ebb8e9b8e4b0f310
+    art_dhash: 8c09840983298329c725c62092b3e391e172f0d0f0f0f060f958f168f9e1e711
 - card_id: bayushi_nomen_experienced_2
   printing_id: embers_of_war
   files:
   - role: front
     file: bayushi_nomen_experienced_2.jpg
     sha256: c77ff3777e585baef233aa9daacc8b6deb65a0d413785f508b7affffc8dcfbe8
+    dhash: 9d529f12c70883a882c8b1c8f396e260f380fd60f2d0d170f1f0e0e4f0e0f310
+    art_dhash: fe048e0483a284a006e402e002c921c9732af69ad794c632c260e2e0f1005690
 - card_id: bayushi_tenzan
   printing_id: embers_of_war
   files:
   - role: front
     file: bayushi_tenzan.jpg
     sha256: d4fd7ca770b75d6d0f6571d5508faf7341d24c6fe4e328e7e0c9c08b09c57d42
+    dhash: bc529f92e7dcc270c678cb3cc9349a0c9215fd48f2d0dba8f9d0f9f4f8c0f310
+    art_dhash: cefccfdcc7e692708678cc781a1d9b2d8bb6c0b4c9369b0f3a0e120e3a103a31
 - card_id: broken_cipher
   printing_id: embers_of_war
   files:
   - role: front
     file: broken_cipher.jpg
     sha256: e7c3b81973f3636615930fde04f15553d4053109c09f74a5ff38e2985ca7f17a
+    dhash: f334e1988e38dc28d0e0b760e962c398f300e710c120dac0cb68fc20ee88632d
+    art_dhash: db189a549e14bd2cbd66a864b0a123202720652033726141cb43ab44d7c8e399
 - card_id: celestial_sword_of_the_lion_experienced
   printing_id: embers_of_war
   files:
   - role: front
     file: celestial_sword_of_the_lion_experienced.jpg
     sha256: a1a7f885985c86a2154e58dfaf0bab6c96959470f144f8b139cafe831d68b771
+    dhash: 98b29db2bb329922bb42b930d94af960fb0ce32cc29ce2a8e328f6c0f0b0533d
+    art_dhash: 3f017318333839b13d6179613a1177a871ac71707174b56db1197930fd205124
 - card_id: celestial_sword_of_the_unicorn_experienced
   printing_id: embers_of_war
   files:
   - role: front
     file: celestial_sword_of_the_unicorn_experienced.jpg
     sha256: 63dfe0798d40814064f2b260563806c79aa67a4c718da8209a49a47b1d5b9179
+    dhash: 98b29dd2fcc8b8d8bcf0a2b8e718d66ebb0ee328e6a8e298d154f520f0b0533d
+    art_dhash: efc0f8cc70c871dc78947cf0f8d860f562b46e9ccf0ccf0c860ea53fb6713327
 - card_id: centering_the_soul
   printing_id: embers_of_war
   files:
   - role: front
     file: centering_the_soul.jpg
     sha256: 4f1c18cb792472efafa939ab919c38f952e0eee403f00a6aacc200e22bd5d16c
+    dhash: b4a4e1a4be34be1aec1ae61cee34fa74e4d0e4d0cb54b982dd54e9a0f4d0e558
+    art_dhash: 7f337e1afe18fe99fc9c163dcc1dcc9dce5fde1edc16de16d693f412e252e0d3
 - card_id: daidoji_akeha
   printing_id: embers_of_war
   files:
   - role: front
     file: daidoji_akeha.jpg
     sha256: 47e4e6b85504a8bb8c1994608f86ce08455917268d077a7ed40293287f32f950
+    dhash: bcd3b512ec90f928f122c27ec4ba8cf098d0f140c6ccdaf0e1d8f2b0e090e318
+    art_dhash: ec908912d932f534f524e1a8e923c266cb5a8af24cca48ba58fa18c838f4b1f4
 - card_id: daidoji_narizane
   printing_id: embers_of_war
   files:
   - role: front
     file: daidoji_narizane.jpg
     sha256: b4d5b3faf4a0595e86a69e1cc42b1a0b43361946866458d79e205b75e8ebb0e1
+    dhash: bbf3b71a9b98839887bacff2c7f8efd8ab38ed78cad8cae8d17ccb5cf560f310
+    art_dhash: fb98a388039843b907b90fad0fed8ef88ff087edcbe8cdb8cf98cf584bb82338
 - card_id: daigotsu_kazuko
   printing_id: embers_of_war
   files:
   - role: front
     file: daigotsu_kazuko.jpg
     sha256: 70d5c457f13217d4f85c244a908c5fcb82ffb9751b2d9adf05b976265a9364c2
+    dhash: bd53bb52bc009e1ed858e924cc88a2a8aba0ed60e2a8d030f078f0a0f9e0f310
+    art_dhash: 78543c842c342a4c3cccd84cd454d166e926cdc6d5dcc4b454ac56e43aa42bb6
 - card_id: daigotsu_susaiken
   printing_id: embers_of_war
   files:
   - role: front
     file: daigotsu_susaiken.jpg
     sha256: 905fa03a67005ccb616968490890e8193df2534c1cc4d77db1970d2884b0a036
+    dhash: bd53bb5ab20a91ca85849044836283e28266e548e2c8d2f0e8d8e0b0c8d0f310
+    art_dhash: 226d21253105314a0d8005821122206c307002310261036283c283a143630462
 - card_id: daigotsu_takayasu_experienced
   printing_id: embers_of_war
   files:
   - role: front
     file: daigotsu_takayasu_experienced.jpg
     sha256: 4b5b9e7c4678dd39aa8a5108efb2cb4447014d7f1ff8a6144138e466762e8ddb
+    dhash: bcf3bb1a96f0d31c86f2c750c370c358e9aafd48eab8e160e958e8fce550f310
+    art_dhash: 1cc837f02596971a829b86e93670e7588d688a7592615268575dcbcc49e93ab6
 - card_id: daigotsu_tenbatsu
   printing_id: embers_of_war
   files:
   - role: front
     file: daigotsu_tenbatsu.jpg
     sha256: 4b1b95109bf45aa9e5d1dd3d71df0f90998a495f5c7154056d26b0a62b3b2798
+    dhash: bc73bb0ad186dc98c988aa9aacf4cd909e64fd40e2b0daf0f0d4e0e8f4e0f250
+    art_dhash: f18391c6a78c94dc9d9099a8388c669963db58d258d499909d989e191e2b3e62
 - card_id: damning_ceremony
   printing_id: embers_of_war
   files:
   - role: front
     file: damning_ceremony.jpg
     sha256: 7589f6c5f0b8bf519786c2a513c427de214a4c4ccde9bb95e30fa1e5065aefa3
+    dhash: b574e286ce92f704bf088f08c740a3c2e55ce5d0c65cd464ca8ee370f4d0c558
+    art_dhash: bdb3bd59dc8dad0877126f16b74c1f061f05374c0f480f200d4083e183c3e2c3
 - card_id: dazzling_attire
   printing_id: embers_of_war
   files:
   - role: front
     file: dazzling_attire.jpg
     sha256: 9516171a7798fe9c01a5e4cc45cedb326dea71974ee8551c2fd6295315a23f0d
+    dhash: 9a9298c2aec6cd1ad4f8c3e896ec93cc934ac328eb20e5f8cb94ea58f0b07b3d
+    art_dhash: 4cc55d539cd29d19ad08a458a4da81dec5da83dc26de22d6257527ec374721ef
 - card_id: deadly_discipline
   printing_id: embers_of_war
   files:
   - role: front
     file: deadly_discipline.jpg
     sha256: 65d91ff06b865c05c715877cdb755a0494b295c40c7c06942263e3e31bc10def
+    dhash: f55cf55cfec0f182e444fc44bc04bc5cff04e140d638cf9cda40ea40fe805b29
+    art_dhash: dfe1fcc0fc80f880e381cf01ca625ca3dc46de42780274217942384ef84ef85e
 - card_id: deep_snows
   printing_id: embers_of_war
   files:
   - role: front
     file: deep_snows.jpg
     sha256: 9dd60d0f4fcb16154292ce530d8d41ee992f4b2c04967d66bba3135397de1388
+    dhash: fa54e158ccb49914bcc6dc62d8f0fae0de24e330e148ca50fb54e718fe806b2d
+    art_dhash: 64e89aea9ab25aaa3b4a382ab8ebf4e9fe61bc61b83830b0b2b0f4b0f0f034e3
 - card_id: delving_into_history
   printing_id: embers_of_war
   files:
   - role: front
     file: delving_into_history.jpg
     sha256: 68a01612ddb00876b21ca2f90e508dc32f950365eb7ac64cf66825065fceeda3
+    dhash: a6dce144c3e0c720d5e4d184d51495c4a558e4d0cd6cc16cdcd4e948e4d8e558
+    art_dhash: 076087e00eb04f2027801f062744258a230633a093689732271627a20bc02b50
 - card_id: emerald_magistrate
   printing_id: embers_of_war
   files:
   - role: front
     file: emerald_magistrate.jpg
     sha256: d340292cf003eda8cf032c84e56fc8fdf8c33cd79ec621d091b0b06a299f02aa
+    dhash: b9d2b7328606967c92269a4ed4969d1e9d5ecd48f2d0ea68f328eb20f180f310
+    art_dhash: 060f0c2144f0a33c227632e62aae32d63257a657a49b35972c1f3b1e3a5e3d5e
 - card_id: exploited_advantage
   printing_id: embers_of_war
   files:
   - role: front
     file: exploited_advantage.jpg
     sha256: f77f07d5fe65be9f9b0aac9f283a0689906241ec6f65d28dca16a80caadb9434
+    dhash: f9ece734f072b1e8bbd887c8a5c0af10db00e700f560fd20ea50e350fe805329
+    art_dhash: ec78e071c1f161b7e1e6b9ece3ec26ee0f6c06c885e46de06fa46f2ccf189b28
 - card_id: extending_influence
   printing_id: embers_of_war
   files:
   - role: front
     file: extending_influence.jpg
     sha256: b00c2f727bb36711ba2637da9f15be750f11607a51b8adefce7bcd7402808a5f
+    dhash: b694f0acbc70f438f430f038cb388eb4e518e690eaccdea4c58cef50e4d0e558
+    art_dhash: fc64fd70fd68ed68ed3ced98f538ed18e534e574a934131454b40eb79db29b34
 - card_id: field_messenger
   printing_id: embers_of_war
   files:
   - role: front
     file: field_messenger.jpg
     sha256: 1594c72a767fa20eb8b39d555ca109d1aa10fec8cf617794aeec90ed8919f26c
+    dhash: 9dd3b912b184f524b734ed6686eeb798c5be9962c0f8d6d4c9aced2ce8d8f0d8
+    art_dhash: 51c6f5867536e536ee922f1a7a124d769d368c7f0ecf67be679ca51f869f06bb
 - card_id: flanking_unit
   printing_id: embers_of_war
   files:
   - role: front
     file: flanking_unit.jpg
     sha256: 6325f5bb2dbc33b809d760ab4927cede0b54c6d5f176bc37332fbc0a92c4c181
+    dhash: 9aa39852bda299069f2eae2ec796f1beea3cd964c0e8dbb4daace56ce4d8e0d8
+    art_dhash: 5aa05b953997bb07b9153e370e674e6fccb70e9bc39ba1bee9afc3add39ce63e
 - card_id: fresh_recruit
   printing_id: embers_of_war
   files:
   - role: front
     file: fresh_recruit.jpg
     sha256: 8820797dff0e14992b30ae876e61d19ad63373ee02c7dc46470375b641fbeed8
+    dhash: b4d2b152cfbeccb6cdb0cba4a1a2e9eecddced48f2b0ea58ea28e238f180f310
+    art_dhash: 5f9f9e189cba9cbc9d989dd991b191b393a657f3d1a349b349a5d9c5c9ced9ee
 - card_id: gaining_advantage
   printing_id: embers_of_war
   files:
   - role: front
     file: gaining_advantage.jpg
     sha256: 2fe30fec5d0967dc9f51569230df7cf486cb70c2d2fbd08079bfced3e9163167
+    dhash: b564a286f2e2e6eac6d28ea6b550c432c71ac6dac99ed5aae1baed82c4da44dd
+    art_dhash: e061e4f1e669cced8ee5cee52cdb0edb4c921eb373287168e929a53d1cd91749
 - card_id: games_of_will
   printing_id: embers_of_war
   files:
   - role: front
     file: games_of_will.jpg
     sha256: 781d939d6caed79891d2817600455fd91a770a76a4842e76984c18616617d72a
+    dhash: faace588c6808e449a5c99ca9b9adf889b0cd700c498f4a0f292f9a0fa80732d
+    art_dhash: 4728c6500e481cc85e62373e366e164d1a4d39443384378d5f94bf843f06370e
 - card_id: goju_gochiso
   printing_id: embers_of_war
   files:
   - role: front
     file: goju_gochiso.jpg
     sha256: 2c3c1314d09cb99152ff59237c447b1d63ecaec2e30ff5fe03127b92276061e4
+    dhash: beb3b2d2f9dcb238d3fe8fe697b6f19ae03efd48e2b8d160f858f8b0f0e0f310
+    art_dhash: b5daa1ce6a1c6a3d632f81fd86fb0be31fb58fbb3ff3e99fc6afe3ade62ef06f
 - card_id: gozaru_no_oni
   printing_id: embers_of_war
   files:
   - role: front
     file: gozaru_no_oni.jpg
     sha256: 195eb0f4f49c88550ea7df3f082f3a734f4d37af6bcfbfc8a5c97d65edaa2799
+    dhash: b4b2b352e21098c8890286b2a5f28972d84eed48d2a8f440e938f620d2c0f250
+    art_dhash: 6214e21038d018c4111f092349098b93a2a90cf90bf90d73197352bf9047c043
 - card_id: greasing_the_wheels
   printing_id: embers_of_war
   files:
   - role: front
     file: greasing_the_wheels.jpg
     sha256: b7f824b5ba05fe3631f7adb89de3cc028876a274c4e17439090483185179e7e4
+    dhash: fd54e14ce2ce955aa8a8d4209cf8ca72db04c714db40d3a0db34e128faa06b2d
+    art_dhash: c26e48a68682b4f06c4d686d69a4c625bc352ab03498135815991b189a510be0
 - card_id: growing_hostility
   printing_id: embers_of_war
   files:
   - role: front
     file: growing_hostility.jpg
     sha256: 748f68f2ec8fe43d9d18cbb749a7b94080de0c5d374b205c356e6a0868800a39
+    dhash: b2dcb28eff20f3b8fbd8c8ceccf0ffe0f710c4dac59ecdaec9cee5d2c4da54dd
+    art_dhash: ff60fee4ff34ef78f2dad3dcf34cc5d4d4e694679c91ed70def0ffe0ffb06f90
 - card_id: guest
   printing_id: embers_of_war
   files:
   - role: front
     file: guest.jpg
     sha256: 37baa2a53ea3d7c429fd1f54bb0f478f91ad32225baae13d401dd2553c0f2d70
+    dhash: b9d2b4d2fce6ed28ecde96f8f5b2f5cefd3ced68f2f0ea58ed48f930f180f310
+    art_dhash: 79a2e8eae838eb0ee9d60cdeddee1df836f835f16d92fdb6f9d6f18ef9b8ce3c
 - card_id: harukis_deer
   printing_id: embers_of_war
   files:
   - role: front
     file: harukis_deer.jpg
     sha256: b19712fd4efd50c191908c2d5f47f3e1e33b2b4da1311af771a621b1f990ef78
+    dhash: bc72bd328e708e6096749974ab70e578bd7cfe68f2d0e878cdb4d9b4e1a0f310
+    art_dhash: 2a781e723e622e7aac3a8e7a3376337039767a767b76ff7aee72e57a797e3d7c
 - card_id: help_from_the_shadows
   printing_id: embers_of_war
   files:
   - role: front
     file: help_from_the_shadows.jpg
     sha256: efbef9774876ba7cb36ffe3055dd890ebcfa6ad8c081b766e44bd8b1f1fd9178
+    dhash: fad4e556a4ae873ee64ec28cde18dd3abb02e680d548eb30f270f920fe804f29
+    art_dhash: 4c9a44ce45b74b1bab3fae3fcc2f8647a25656c68786762c1c1b1d18393ce96d
 - card_id: hida_bakishi
   printing_id: embers_of_war
   files:
   - role: front
     file: hida_bakishi.jpg
     sha256: 41a043a67cb698856062ae1d09de9e7fef6d5e1a52ce4b544843184f3060f557
+    dhash: bad2baf2ce9c849e8616c61ab63cf9fa8beccd4cf270d870d070d2b4ecd0f310
+    art_dhash: 9e9c8a9a829a218e09962c5a0e13871986b864ba6366a37c53b979ed73e612e6
 - card_id: hida_osote
   printing_id: embers_of_war
   files:
   - role: front
     file: hida_osote.jpg
     sha256: 0abf84fd2175ff2db1e98077110dfd51e8cdfd5727b29bfde215480367121079
+    dhash: baf2b932fc02fcc2cacac85ad5daf0f2e632fd48f2a0e070f878d864f0f0f310
+    art_dhash: 7c97bc43bc43fdc1daca9acaba65a870b15188c994c5a5dbe9ed64ed4639e731
 - card_id: hiromis_vassals
   printing_id: embers_of_war
   files:
   - role: front
     file: hiromis_vassals.jpg
     sha256: ea10fee38b62d766a5b89b61646b8e9d03e2b0e3ef45cff47169328ac21d0ffa
+    dhash: 9ae39b92db2ef12c80cae89eb0469366adc6d968c1f8cb74cafcc8bce8f8f0d8
+    art_dhash: b3663327230ec86c09c510c520d588d7d2dbe24b627160a12b23566a5fe32de3
 - card_id: hiruma_moritoki
   printing_id: embers_of_war
   files:
   - role: front
     file: hiruma_moritoki.jpg
     sha256: 431b389f0ce50421a6132c14c68f382d7f6fec6cadecab048914b40b2728d941
+    dhash: bcd2bd52f660f002e018e0bae070e070f2c0e948f2f0d170f170f860f0e0f110
+    art_dhash: ec60e260f268f020f001e018e028c068c09bc0d5c071c138427ae270a2c6f618
 - card_id: home_guard
   printing_id: embers_of_war
   files:
   - role: front
     file: home_guard.jpg
     sha256: 940b2dcd4b532c2005aafd0c5d854e21c34b1b823f43347153886c9ced43e30f
+    dhash: 9b63b8929e36f752b646e458f528e76af570d96cc96cc248cbacd2acc8dce0d8
+    art_dhash: 3c3b6cb3e574e39951536c52e61acd58ed4ced9ce734c765de69cc67716a9b58
 - card_id: honest_assessment
   printing_id: embers_of_war
   files:
   - role: front
     file: honest_assessment.jpg
     sha256: b43fc5b9cd1da7a7cb1884ceea7217600a4edb9be0b5807465ba892093e839c6
+    dhash: fcd4e30c8e4c8a20b6aeb64cb248b34cdb0ce718d508dd2ccd64e958fe806b29
+    art_dhash: 4e0544440c140d16029026902e756ee67647ea26aa846654e664e48767ca672a
 - card_id: hoteis_contentment
   printing_id: embers_of_war
   files:
   - role: front
     file: hoteis_contentment.jpg
     sha256: 69531c16c45edeb00ea8a53202c94ad9474b1fd5d64f347a43ff6304e103e778
+    dhash: bad4a62cee7eaa7c9b58d358c3468c529366f770e848e89ab60a9e2684eee2bc
+    art_dhash: 9f7ff66fd2af12be5e7e3f28336cb36ca24cb66c066787631be918c92c191323
 - card_id: ikoma_hakige
   printing_id: embers_of_war
   files:
   - role: front
     file: ikoma_hakige.jpg
     sha256: d78f386f7d5a151efd92ec3a5a059c5fbcb418b40dd140670f38639646214f6b
+    dhash: acb3bd32b33a9c3ccc768df4a6ce8aa896d4cd40e2b8ca78d478e878d8a0fb10
+    art_dhash: 313c753b3e36383c18b91c36887628fa6b2b273b34cf046508bc169412d606d0
 - card_id: ikoma_shika_experienced
   printing_id: embers_of_war
   files:
   - role: front
     file: ikoma_shika_experienced.jpg
     sha256: 2bf8fdb66a504dafef5a0c8660e65415b8ffa1c8caa62649dab4579322cd1ea6
+    dhash: ae73b932cffc8f6c8fac8fc69a0c8f628f12cec0e2d8d0f0f470d034e4d8f310
+    art_dhash: 9bcc9ffc1f781f741f744dac8ffd9f2e1fc33f0f3a0d1b051f500f710fa21a0b
 - card_id: ikoma_sido
   printing_id: embers_of_war
   files:
   - role: front
     file: ikoma_sido.jpg
     sha256: 53d61e25dc9e1df3788e4c8510f8d31f6d03226c946a316259254894a089de42
+    dhash: aa73b932d864d81cb028b306b35cb9c8c138f148e2d8f4f8fc70f870f0e0f310
+    art_dhash: b876fa749816a81c2c8c25ae513e635a63236215424c534e7344b1d5a338c308
 - card_id: ikoma_yamahatsu
   printing_id: embers_of_war
   files:
   - role: front
     file: ikoma_yamahatsu.jpg
     sha256: dc80578fbf54b4a2b11a5b6aaa3a5daa24bc0d512681efabff1005813ae5fcb3
+    dhash: adb3ae3289fa83fe91f899b099b08a3ea0b8cd78e2d8c8f8e4b8ea74f0f0f310
+    art_dhash: 1b7c13f041fe07fe033813ee95b811a211b410b021b03816aa3e0abb42b840bc
 - card_id: illusory_defense
   printing_id: embers_of_war
   files:
   - role: front
     file: illusory_defense.jpg
     sha256: 52c086e329b37daa99bb2be0b41c1e4345f925e40c26e4e668a1685c904a9ed5
+    dhash: b274f3acf624ff0ce71ce688cea09fc0e6dce550e0f89e42d530fba0f4d0e558
+    art_dhash: eea0ee16ee26fe06ff0ece8e0f0ece8ece8d9d899ea81fb01fc03fc83de09cce
 - card_id: in_search_of_guidance
   printing_id: embers_of_war
   files:
   - role: front
     file: in_search_of_guidance.jpg
     sha256: 57d85d89a1146ea526954a7925ad678bd34f64a03e0156c02e8170c3df395d05
+    dhash: b4fca75ebe82bec0ba50c8b4cd1cdd44961ec4dac5bec5bacdb6cd8ac4da64dd
+    art_dhash: 5f015e817ec05ec05ec25e4656507072c83994979c9c994e9b4eba6adaa33a83
 - card_id: incite_the_phantoms
   printing_id: embers_of_war
   files:
   - role: front
     file: incite_the_phantoms.jpg
     sha256: 1c79f6bc0ccce536d524f1226341d52642936133a83d8b7bc1674c7f21a0f6e0
+    dhash: bb64e68cafc0bb92df84ed42ede0f910c65ce150c99ce0b8dbd4f350f4d0e55c
+    art_dhash: df84bfc097d15b51769973883d56bc83dae3db60d961d9c2dae09339b15afc5a
 - card_id: inciting_mistrust
   printing_id: embers_of_war
   files:
   - role: front
     file: inciting_mistrust.jpg
     sha256: 4f88fead52ac00223f0ec17d4e8cbba6d10c05876221b507f8af140091a19e99
+    dhash: f15cf11cfc74ec2ef324ba44a726f7629f04e680da2cca64dc2ccd24fe806b29
+    art_dhash: 765aac72f879ec115e17cbbee392f746f64276434e336e13eb29c721a6613c6b
 - card_id: indecision
   printing_id: embers_of_war
   files:
   - role: front
     file: indecision.jpg
     sha256: d0875f8a314514a97f1b1c95cea98aac69c7aa6ebc25f919947b72c6f6140d1d
+    dhash: f8f4e8b88d7c9d7eec5edbced99ed4cecf06ff00f950dd40ea90dd24fe886b29
+    art_dhash: 1a78186c18671d3e1d57355bd54ede4db247a967b58fb1afa12ea98618c7acc3
 - card_id: inescapable_snare
   printing_id: embers_of_war
   files:
   - role: front
     file: inescapable_snare.jpg
     sha256: ee58eff3308fcac2922cdc54dab97d6fbd639d5fd6e3ddefd1be284a094b06f6
+    dhash: b454f4ccd6c6cdc4dd0ab708f660e620c450e550ce48e648e270f920f4d0e55c
+    art_dhash: 0ae726d7abc6abc699c3bdc33425bd0caf0c4b8fabc8ea60ee20ce30cc709c70
 - card_id: inexorable
   printing_id: embers_of_war
   files:
   - role: front
     file: inexorable.jpg
     sha256: a48c5343ef2d93c83e6431ce2cd8ebd16f7d357f104d224f814e60e66b46abec
+    dhash: f9b4f530b520f818c63cc47ce63eab5cfb04e700faa0db24f660f760fe807b29
+    art_dhash: 6d305b30e332f878f89c8c4c8c2e0ab68c3e8cde443ecc37dc4ed956437ee226
 - card_id: isawa_koiso
   printing_id: embers_of_war
   files:
   - role: front
     file: isawa_koiso.jpg
     sha256: 367e079f0551e8fc935f3d7da5a7463f0c0ce590e7bbc55c03fec5cf997ec34e
+    dhash: bcf3bb32f8d0f8e0f0a0f460f4c0e20ce238ed40e298d130d0f8e538e558e2d8
+    art_dhash: 7066f9d8f98cf0e4f066f0a0eca0eca0ec21ec61ecc1ecc0cb04cb8c8a1c8a78
 - card_id: isawa_mina
   printing_id: embers_of_war
   files:
   - role: front
     file: isawa_mina.jpg
     sha256: 6afd94207646ab41db9f87faf71ffd2c8792f6d4e20de7d3166e67cbaa1f0a55
+    dhash: be73b932cc58dcc29ff09b34a6708862cdc2e288c2a8cb74e338caacd4ccf290
+    art_dhash: 9c28ecca54cadb41bdd15bf81eba1e32ba38763046301871186119e199c38dc5
 - card_id: isawa_sanetomo
   printing_id: embers_of_war
   files:
   - role: front
     file: isawa_sanetomo.jpg
     sha256: d29b38ca79dfc956494c9a6db61eb61db2d5a6655ab8df0898a6f24f8eba901c
+    dhash: bcb3b612a73af4e6fbc2d1c29c4adc6eccaece48e2e8d1a8e2b8e9b4fae0e318
+    art_dhash: 0e392731c9a7e4e7ee507bc1d3c373c733451ac9344ba94ab12d5ca5dca58cb4
 - card_id: itoku_experienced
   printing_id: embers_of_war
   files:
   - role: front
     file: itoku_experienced.jpg
     sha256: 298df2606294ea9eb0484d2df0bbf24f73d36b834ffa3367c3712c324aa070b3
+    dhash: b9d2b0d2b398f2ccdae4f8f2f0f4e538c758d958e2b8eee8f2b0f660f5a0f290
+    art_dhash: 679aa386e2cce2c8b2acbae4b8f0e8f0e872f072d0b2e2b4e23cc65b9738935c
 - card_id: iuchi_yuri
   printing_id: embers_of_war
   files:
   - role: front
     file: iuchi_yuri.jpg
     sha256: b18199dc31eb5fe4aade1131c55d1444c49221cc235c2f3e2b164e8998a8440c
+    dhash: 98f2b962bf08bc30e8e08ac2897e8b7c9f70e4e0d2c8e9f8e178f9f0f0e0f310
+    art_dhash: bf806a086d587c1876b0dce0d4e192c112c32bef2b770c560ab41b383e703ae0
 - card_id: kaiu_onizuka
   printing_id: embers_of_war
   files:
   - role: front
     file: kaiu_onizuka.jpg
     sha256: 2fc4261a842637bb94cfe62e60849c60bed294324a0a08646a5f0b11cacc32db
+    dhash: bed2b792d3369336910c922cc68cd53cc33ce140f2f8f070f130f074f0e0f310
+    art_dhash: 973283339313033b23274306a30ea30e26ef94ae8cad8cae9d3e9f3c97149050
 - card_id: kaiu_tojikana
   printing_id: embers_of_war
   files:
   - role: front
     file: kaiu_tojikana.jpg
     sha256: 86bef1053ede5cd42affa95fc17cb891f8d674ecfdea1838d6c56da899e32e21
+    dhash: bcd2be52803e809ec890ea8c8c368556d95ee944f2e0f8f0f970e578f9e0f210
+    art_dhash: 007f209e009e009f8098c09ac08ada96dab45d3a1992285aad5a894aa95ec95e
 - card_id: kakita_gonji
   printing_id: embers_of_war
   files:
   - role: front
     file: kakita_gonji.jpg
     sha256: 40dc8b992ef5a2c92a4bff76770c50240fc34cb19a841d759ba7705704619156
+    dhash: bd53b152e352e642c772db28999c98d8b2b0e358e2f8c0f8ead8d394cc70e258
+    art_dhash: 6b536a636ec26e52665247719b3193289b2c3b94991e3988b9c934d1369826f0
 - card_id: kakita_kae
   printing_id: embers_of_war
   files:
   - role: front
     file: kakita_kae.jpg
     sha256: bc41cef24a5569abfe0c6b2079331f224c94029af2c6e70c913501ff2a77fead
+    dhash: b9f3b1b2e9e0e9b8f538dd2ce97ee136f936ed48d2f0d0f0d1d4f330d320f310
+    art_dhash: e960d9b4d330db18d318e538d53cb92cb97bf9bbc96be967e95bc13b45637123
 - card_id: kakita_kenta
   printing_id: embers_of_war
   files:
   - role: front
     file: kakita_kenta.jpg
     sha256: 82faa344d0a6dffaea698c6f7fac86d0652eeb972f8f59b72df88edf1354d643
+    dhash: b953b5729dde9d8e9f66af769a569a629dc2b960f2f0d2b0d9d4eb1ce338f310
+    art_dhash: 3dd655ce33ce398619c71b633b725e730d33aa3bbe5f3a4b1b2396b53dcb3dcb
 - card_id: killing_intent
   printing_id: embers_of_war
   files:
   - role: front
     file: killing_intent.jpg
     sha256: 0708443f9c4669671d25c707bc36a9aef12d8d5fc9eebe4762ee63abbae4252d
+    dhash: f9ecf0bcbc9c9e58ad4edfcef3cef296df00f700ea48f520fd20e540fe80532d
+    art_dhash: ea1eea8e698c7c942e483e665e675dc72dc7b7e7a767e7e7c7c76787b6129658
 - card_id: kitsu_miro
   printing_id: embers_of_war
   files:
   - role: front
     file: kitsu_miro.jpg
     sha256: 52fb08e5945374fdad01225cf16a8984d03eb0f845bc7fa4bd829fc28c64573c
+    dhash: 8b73bb72cc388c8e96fc9b948728aef8832acf68e2e8dc70f830e834f0e0f310
+    art_dhash: cd38497a1c3d1faa1c8e337c13f817901f96370c172e46204f685398073b2e35
 - card_id: kitsuki_daisuke_experienced
   printing_id: embers_of_war
   files:
   - role: front
     file: kitsuki_daisuke_experienced.jpg
     sha256: d528d983a9258e9c420ee83840ba608b16bfb5f2a81dd13ec56c41669e3f3ef4
+    dhash: bcd3a71283c8d308d3029032b032db46a316ed80d2accbece158c16cc4dcf310
+    art_dhash: 0780034c134c232c93049303b22339312831683160b37312ba56ca46470a6312
 - card_id: kitsuki_jakuei
   printing_id: embers_of_war
   files:
   - role: front
     file: kitsuki_jakuei.jpg
     sha256: bd932d677ad43ecedd9380f73037a680c527eb50416b82643077f8c57ed93841
+    dhash: ba73b71283388bd8abb4f0d4f0c09188918cf148d2f4cb68bd58d134c948f310
+    art_dhash: 1b1c233c0bec1b9c3b9c4b34e9aca0ea60ea7040f1d031c83198319831863386
 - card_id: kitsune_haruki
   printing_id: embers_of_war
   files:
   - role: front
     file: kitsune_haruki.jpg
     sha256: c62d6bf4e90c74b189a4876136a814603350be9d8da57ded809bddde6777ba9b
+    dhash: be52bd72e2e4e1c4e16cb97cc7fce3dcc6c2cb40c2d8cc78f4b4dd24f0e0f310
+    art_dhash: c6e4c1d6c9d4c3d1c365cb6ce96c69dc332c15fcc76ce766d7dc03c8c6e94ec1
 - card_id: lady_matsus_rage
   printing_id: embers_of_war
   files:
   - role: front
     file: lady_matsus_rage.jpg
     sha256: ad6cd9eb53b1e7d0bab1b9eaa80aa223145524c9c30a3d1afa38cb2a9619cdf0
+    dhash: bbdca2e4e672a73a893c823c8332ca02d346f4c0e8488c0e970e9e2684cee2bc
+    art_dhash: ce798e7d8e79ca3c433c033e891f1d9f143e263c0738439916bd908194018543
 - card_id: lion_ancestor
   printing_id: embers_of_war
   files:
   - role: front
     file: lion_ancestor.jpg
     sha256: a609ad3cd6eb2d315cab264552b745b50aba9a3ab161c4008fe5d25a99a75bb4
+    dhash: 8eb3be529e7aa86ca85ca198e398e784a784e5c0f2f0e878f470f070f0e0f310
+    art_dhash: 2c793c3e383e7946b86a762e745e710e61984298c28d43864782670267024782
 - card_id: low_market
   printing_id: embers_of_war
   files:
   - role: front
     file: low_market.jpg
     sha256: cb568f5719f4be0f2b687e905c9caba17f789794d905ef20ef559c1e3cbd6028
+    dhash: fadcb918fc90ba60e0d0e586f358f7e0e5c0fdc0fcc0ca88fe40fd88fc50f2b8
+    art_dhash: f929eed838b072f0f062d860c0c5a0d5c4c0ed83d585d14cf7a8e3d0e7e0dd40
 - card_id: makito_experienced
   printing_id: embers_of_war
   files:
   - role: front
     file: makito_experienced.jpg
     sha256: 2629bb87225aa0d453098f769ec0f56dc94b5c3bb4349a84730633d1fcb5412e
+    dhash: b9d2b9e2fb20ce18c61cd604f806f98eb416fe48f290ea58f518f520d990fb30
+    art_dhash: b980ab30aa389e588e0c8e1c9e0cb6045706f007f143f282f983f98e729a7513
 - card_id: maras_touch
   printing_id: embers_of_war
   files:
   - role: front
     file: maras_touch.jpg
     sha256: ed40d45503ff31fe9844c82707f4553469e0b1f4842fc35ef8aa1737a348fa8b
+    dhash: baace19cb6c0dc64ce70de709b2c9fe895d8e5d0e278c170ea18e2b0f4d8e55c
+    art_dhash: cee1eed46cc42d629d3a9cb3bc78ac783438345a369e3bb13b326f602cec7fe4
 - card_id: mirumoto_hikaro
   printing_id: embers_of_war
   files:
   - role: front
     file: mirumoto_hikaro.jpg
     sha256: 7c91dac5b363348b2ce47ef6c58ff8999a3968a3431d7adc85ed1df9bf77235e
+    dhash: bcb3ac9ad93cf926e766e666f916fb16e6f6ed44d2fcc368e278ca34d1e4e258
+    art_dhash: dd3efb3efb37ff36de26ce66ef66ce66e6b6e136f91efb0af31af4daead2cef2
 - card_id: mirumoto_kouzei
   printing_id: embers_of_war
   files:
   - role: front
     file: mirumoto_kouzei.jpg
     sha256: 6973c501970789ec35f0e97e25f7a80dc77c4ef009f18e539102e5c10f85ee52
+    dhash: bce3bc9afe28ff98fc9ef83cce5ecd46cf82cd48c29ccb78e258e8b8f0e0f310
+    art_dhash: fe4cfea4ff30ff9cff9efc9efc9ffcbcf83e6a3e8adf4e4ba5039d439f839b81
 - card_id: moshi_tomiko
   printing_id: embers_of_war
   files:
   - role: front
     file: moshi_tomiko.jpg
     sha256: 398899c73ccf392513c752d26daf8a4121156a9836fe7053cb64dfd8a04cbfc9
+    dhash: bcd2bf12bc58cd9af7c8a368dcc4f60eec4cee48f2b0e678e8b0e938f0e0f310
+    art_dhash: 2a6c554c754999993534e4c4618c4324f66430e2b8c4c64dce0f9616986ed91c
 - card_id: moto_isul
   printing_id: embers_of_war
   files:
   - role: front
     file: moto_isul.jpg
     sha256: 6fc80c58dac85f239c5fcc4e7ec4fcc5d5f5691c021fb3fb04fdf1c3db3a5d45
+    dhash: baf2b8a2c000d030dfb8b8da942ca084c986cd48d2d0d9e8f1e8f9f0f0e0f310
+    art_dhash: 800080118011b0b1b0b19e06a388308d3cd5b5a724264806449688920ba29987
 - card_id: moto_rani_experienced
   printing_id: embers_of_war
   files:
   - role: front
     file: moto_rani_experienced.jpg
     sha256: c0edbd3b005db454c06ec9a7dcc33cba5d463f1b1c3895dd7c264aa8b760565b
+    dhash: bb53b9329980f9a2c9c6f19af1ccd0f0c8fcfd68d2f0f0d0f0d0f1f0e9d0f150
+    art_dhash: 39803b81ba93fab2998799c6ab2b751ea498a4cce54db1f6b2f1a8f8d8fcd8fa
 - card_id: moving_and_unmoving
   printing_id: embers_of_war
   files:
   - role: front
     file: moving_and_unmoving.jpg
     sha256: d807bfccb361a233da184757d0c4f8fae53df34220054dfc62455ec3a66e53f4
+    dhash: ea74e69ef14ec88ea9a6b9c8d340c682df00ef0cc05ce568d514f520fe806b29
+    art_dhash: 866ca1266907388f984dd8a7598771e553e571e423e4b7209b60aec90e81ae80
 - card_id: murderous_thieves
   printing_id: embers_of_war
   files:
   - role: front
     file: murderous_thieves.jpg
     sha256: 07767296ec57eb560fffbe2e8940bef7ea45e1d46d498736c6fee1c7faf071d7
+    dhash: 9db39ad2d160db40d9c0d98cdf10b3b4e620d960c0f8daa4c8accd2ce8d8e0d8
+    art_dhash: e1e09720962033c823c091c0919991c2913a9f123f093f18273e62b2cea0ce20
 - card_id: ninja_guards
   printing_id: embers_of_war
   files:
   - role: front
     file: ninja_guards.jpg
     sha256: 3bb2d4df155f8accc11a18124d905121a9b6ac8b022c664f104c4b824eceb5a9
+    dhash: 9b439992e93afd0c909c9abee672e7a2c966d960c0f8c2d8eab8c96ce8d8e0d8
+    art_dhash: b9395d27dd26f8ee91ce48ceaa8f729e943bd433653b5951d691cf339ba39b65
 - card_id: ochiais_bravery
   printing_id: embers_of_war
   files:
   - role: front
     file: ochiais_bravery.jpg
     sha256: a48252df1be5d6631d10f37ee57451005d6a6c3ffd1bb9606b98713d067fb293
+    dhash: b1f4f19cf3f6a574e476e656e516cc06c55ee490d344b5aab562fa90f4d0e558
+    art_dhash: b6dae6fac762cd724d7a4d7ac87bca4ba60b865a872bcf0bd29b529338078e47
 - card_id: perfect_sacrifice
   printing_id: embers_of_war
   files:
   - role: front
     file: perfect_sacrifice.jpg
     sha256: 7d100e93c04749230a244a5bbd01442072e612330aba0f2afe7a2fb4b1866f38
+    dhash: f55cf33cc1f289f297588a9aa5f0c06a9312e718d6a8eaa2ea50e920fe807b29
+    art_dhash: a334c9e98be99be13334255c2c4c234c2a8d2aac2aab45d3453c846da1252569
 - card_id: perplexing_guests
   printing_id: embers_of_war
   files:
   - role: front
     file: perplexing_guests.jpg
     sha256: 1443596a0a9e0f2e59a85c0d33374720fcd77a4eaeea0660a2e4dad6545e01ad
+    dhash: f5b4f25c9878d4e2de3eda6ede76dededf26d714dca4ce44e590f930fe806329
+    art_dhash: 3b28387a343e3562b4f2b4d1b4973e37342e3467356d355b3c5a3ece3eed34bd
 - card_id: phantom_visage
   printing_id: embers_of_war
   files:
   - role: front
     file: phantom_visage.jpg
     sha256: 46ffd8d13c1b235b97faea5cc5fdf8514b776dde706d4b6b308484a679cc117e
+    dhash: f2b4f28ceae6b3beb396fa54d844fe82fb02e140c628e920f2b0f920fe807b29
+    art_dhash: d6e754d3c8f7699b678f678de389670bf516aa53aa5ab866fba2fc21eec1f389
 - card_id: pillar_tattoo
   printing_id: embers_of_war
   files:
   - role: front
     file: pillar_tattoo.jpg
     sha256: afa6311c61f0a1e313bd48fb38919fece233042aaecd5f458e2cabd88b22c782
+    dhash: fb54f198969a9e228e16960ae648c518bb0ae320d468cb54ca10e2a0fe804729
+    art_dhash: 274d278d667c6e9d2e1118431d0b1e2a36246605e64cd64c944c946c882c210d
 - card_id: pillowbook
   printing_id: embers_of_war
   files:
   - role: front
     file: pillowbook.jpg
     sha256: 7ab689b20dfa11a936d09a74c4d43c74b8d3141126cdae6dd2a305c0ad8844c4
+    dhash: 99d29c32dbb8fbccf4f0d658e7e0e9e8f912c328caa8f4a4cf58daa4f2e05b3d
+    art_dhash: 9b34bb94bfd6fbd4f364f2e8eceaeceaad6cb66c1ed0e7f2c3c0e8e8d92cf1b9
 - card_id: power_of_strength
   printing_id: embers_of_war
   files:
   - role: front
     file: power_of_strength.jpg
     sha256: c624cec5dd3f2430726da5ae9dead491d525ea1e09d5907a1087f6e78c34dd1e
+    dhash: f4a4e28ce680f780ee30bea2be1cbc18bb0cdf04da40e920f4b2caf4fa805b29
+    art_dhash: a281c681e6a8f780d7c0e758d6707eb81cb17eb17e62fe68ff0e7c8c292ebb16
 - card_id: preceding_reputation
   printing_id: embers_of_war
   files:
   - role: front
     file: preceding_reputation.jpg
     sha256: 22c61f3a00056cfaca30c41ba20de3ad99961256fe9d849861b440c9ef191f9e
+    dhash: e954e59688d4cd148da499a49f64dc7adf22e700cea8da44d654eb38fe804f2d
+    art_dhash: 8d4a10d610c691269d644d22522290a2313b759a3b2a3a72b5466cdd7e39b939
 - card_id: precision
   printing_id: embers_of_war
   files:
   - role: front
     file: precision.jpg
     sha256: 59ac26da5f25c8d9cebc28b8827ad9912e0426f67e3d4eb9551f2b19ebe4129f
+    dhash: f974e470f042cc86ec12881a8d62cf86db26e700fa80e750e698e120fe806b29
+    art_dhash: 4169e151b045b0879c83dc1bd81b9c09988c989b19119b25db258b811b039e97
 - card_id: preserving_forces
   printing_id: embers_of_war
   files:
   - role: front
     file: preserving_forces.jpg
     sha256: b63ab3fbc09354f5186322443d9b75a4194d25bcc33c3eaca9f873e394e5a98d
+    dhash: f4b4e14ce5ce813e81568510a0d0a648bf0ce704ca2ce528d494eb64eea8732d
+    art_dhash: c960c78781d4003fc12fa147851b4949497841283328e548cc9c01a8ce2c544e
 - card_id: pronouncement_of_guilt
   printing_id: embers_of_war
   files:
   - role: front
     file: pronouncement_of_guilt.jpg
     sha256: 11343ebdc5d6a1e6e22c519ae50f3e9dbab5c94bcaae3678b0e7859550d4e0c1
+    dhash: f892e4d6eab0cb94c258d3308568f362ff24e700f520d540eb58e988fe805329
+    art_dhash: 549952995292531a155215121b5c023812b82a3827382d782d34e334ce31e576
 - card_id: rata
   printing_id: embers_of_war
   files:
   - role: front
     file: rata.jpg
     sha256: 91c1fcec06a038a7481479400b69f82c1afb316c6bda7b9556af21e958e18874
+    dhash: b9d2bcd2fd26f566bc1e8196fcb684bed7fefd48f2b0fe90f8a8f544f550f310
+    art_dhash: f9b37933f953f596ed26ec2b2cdba35745b6b23774b75cb38cbf2dbf55ffa53b
 - card_id: reckless_duel
   printing_id: embers_of_war
   files:
   - role: front
     file: reckless_duel.jpg
     sha256: b377c4b1d95de4120528834696397256889d9fa0f2bde79176107b12782a475e
+    dhash: f2acf2dcbe58f256c532f32ac670b678fb00e540d508da94e748f250fe805b29
+    art_dhash: be7c5e59ec6af47be623e91bb1198715e735e325c6dc8c582c5e0c546e5ce674
 - card_id: request_authorization
   printing_id: embers_of_war
   files:
   - role: front
     file: request_authorization.jpg
     sha256: 10d807f429587143b1ac4904e5eb34ea19f4b2cd07254ce73e4f7fdd5cab767d
+    dhash: e8f4e6369268b44c954eced6d99cd49adb08e540c6a8ec68ca84cdacfe805b29
+    art_dhash: 6e3837788a54ec54645675473b672f6f8e1f8ccbaaca91ca978cb78cbc8da85c
 - card_id: riddle_of_rebirth
   printing_id: embers_of_war
   files:
   - role: front
     file: riddle_of_rebirth.jpg
     sha256: f92b9695cf882ba247da54b22b0a2284675ee8d152ebd70bd8ef4b2a72848690
+    dhash: f55cf50cf642f540e4c0d650e870f224bb04eb0ccc24d524d514eea8ee805b29
+    art_dhash: fc25fe29e641e941eb40cc60c9a08a90a6b0acd09848d068d038e2b2e232f312
 - card_id: ride_the_breeze
   printing_id: embers_of_war
   files:
   - role: front
     file: ride_the_breeze.jpg
     sha256: 1924b9f61971975d3913e95551f94d2a681e60d3714ce7fb875626ddc8ba6c98
+    dhash: f2b4f29c99589674be38be56bc18be30ff26e540d528e448d924f920fe806b29
+    art_dhash: 5bed335e3439263b7c7e747c74387438766b76430867f88dfc987c106ab1ba33
 - card_id: rokku_experienced
   printing_id: embers_of_war
   files:
   - role: front
     file: rokku_experienced.jpg
     sha256: bad61e10fd677a19ac2b196448b3a588f6788fd7657ffc9c4b2e49ce57d0ac32
+    dhash: b9d2b4f295b28cd88ee8ccfcc87c9a7a89f8ed70f2b0e678f650deb4e5d8fab0
+    art_dhash: 35b53db52df42cdc2c4c0eec9cfcdcdcccd6da769a763af4b2dea97689742bdc
 - card_id: sakti
   printing_id: embers_of_war
   files:
   - role: front
     file: sakti.jpg
     sha256: 6f56e2efac98bbf23cfde0ae00349f682c0806cb4b361777669b85cc6d92fe25
+    dhash: b8d2b4d2b2709b7ed99ef94cb8d699a69926cd44f2b0e558ed68eb18e4d0f310
+    art_dhash: 672836643270b37eb5beb59ef18ef34c71cc71d271d73b9739b1393319a71827
 - card_id: sankaku_yari
   printing_id: embers_of_war
   files:
   - role: front
     file: sankaku_yari.jpg
     sha256: 151e8987dbd4b2567a973619b326c5d7e6bc84fa54225f94431a6917f2b7c9e0
+    dhash: 9ad299d2b938be1af81af246df0ef79cfb0cc168ca4ce6c8e258f960f0b0633d
+    art_dhash: fe1cf11c691d7c1d264db1cdfaabf029c262f683ee4f3f0fbf8ee79e6fde7386
 - card_id: scouting_the_pass
   printing_id: embers_of_war
   files:
   - role: front
     file: scouting_the_pass.jpg
     sha256: c93c964f34f9b6c9fef5e1cfa36ada0bc79b7ed36586f8a3c9cbea8c8572ea8a
+    dhash: f554e4acbc00bc12f932b1acf71cf504ff0ae540d5a8f470fab2fa20fa807b29
+    art_dhash: f9807c007c18de286c096919b919d10971156195c596e58a6f2c6ce4a946d906
 - card_id: searching_for_answers
   printing_id: embers_of_war
   files:
   - role: front
     file: searching_for_answers.jpg
     sha256: c5bab4289fe87fc1a10ee009b1c00d859eb74993cb4a2ad8d5a997425eb71824
+    dhash: fb54e54e87ccc7ce9506a81c90dce45cbf06e314daa8f2a0f552e940fe805b29
+    art_dhash: 07c207ca274e27cf86c78d27a9135953580e581e601f20de04dfc45ec45e444e
 - card_id: secret_reserve
   printing_id: embers_of_war
   files:
   - role: front
     file: secret_reserve.jpg
     sha256: 65e2b9e8f85e976cc0c340d61448dcd3e9b7bab3b563a1c668e413e29addaa91
+    dhash: f254f3989fc09fc49fca9bca97dc8fcc8f08c304d42ce588d6d4e920fe806b2d
+    art_dhash: 3fc03fc43dc03fc43fc23fe33be53be53bc53bc57bcf7fd777d657e65ee40f64
 - card_id: seeking_the_question
   printing_id: embers_of_war
   files:
   - role: front
     file: seeking_the_question.jpg
     sha256: d2d352fbe1b669b64db9e16c3c16753ce6bf895bf7486a7885b13a6d664e36bd
+    dhash: faa4e5168806880490029c009d98d8d8ab00e140cc94c6accea8f110fe807b29
+    art_dhash: 0a0a18021081100418000002200534081400388429803980398cb0e895cd49cc
 - card_id: shadow_dragon_experienced_2
   printing_id: embers_of_war
   files:
   - role: front
     file: shadow_dragon_experienced_2.jpg
     sha256: 65d77829d134df1e16f0c3b3b44a6a96b3ce7570468abc669a3b88ec81758f0b
+    dhash: bd53b35af1d0f118f11cc308898c950cb30efd48f2b8d1b0f8d8f8b0f450e630
+    art_dhash: f0d8b132e118e309f51ae20ee14e82ccb30c430c1d8c158c350e3b0e330f668a
 - card_id: shamsir
   printing_id: embers_of_war
   files:
   - role: front
     file: shamsir.jpg
     sha256: 4467697f071a6a69913d49b4d83974f459f250e6252feee5eb20d5d655575234
+    dhash: 98b29c72a3c8d21cb4ac8f7c8b3c935cf318c168c2bcca5ccb50f150f290733d
+    art_dhash: 46fcc7e0631eb25ffe97cca74dae09dd1b7e0f3c173c063f127e774e674e61cc
 - card_id: sheathing_the_sword
   printing_id: embers_of_war
   files:
   - role: front
     file: sheathing_the_sword.jpg
     sha256: 553a83d1a942ea1764866bb525f99f4d5c5fff375d74f80c32370be65f739b09
+    dhash: f950e69ea458d798a29895d69cd0dcd2df02e540d528fa52f910f920fe806b2d
+    art_dhash: 5cad5cacd52cc72cb3ac239c65c9cacd2bb329da34da34da34d8bcc89c529d59
 - card_id: shiba_toshisugo
   printing_id: embers_of_war
   files:
   - role: front
     file: shiba_toshisugo.jpg
     sha256: 67c0f3daec7baa3e24a645bae69227e73b5478852fe1a249dbb983c1d7478cce
+    dhash: bef3b712ccd8d5d899d8b948d9689868b868cb60f2b0d120fab0f930f0e0f310
+    art_dhash: acdca5e8ade8ade81568314c32c87a48796c19749944996538e4386c586c7a64
 - card_id: shinjo_hayan
   printing_id: embers_of_war
   files:
   - role: front
     file: shinjo_hayan.jpg
     sha256: 07c495b86d94cfa39a641bf08364144c133c48d1d321954d595e5a4247c3e7a3
+    dhash: bb52b132970295809710d538930caeb09ba2fd48d2e0e0e8e1d8f1e4e0f0f230
+    art_dhash: 170017001f012dc0292027502530353071f1931417040eb04fb01f301ba17b82
 - card_id: shinjo_junpei_experienced
   printing_id: embers_of_war
   files:
   - role: front
     file: shinjo_junpei_experienced.jpg
     sha256: 36ef8e84760d886b50cf4ff2717d05a75081b9ce7cea88b46419d115c28a2e36
+    dhash: ba53b1328e3c9f3c9e7cbce889a08cf88516cd40d2f0c1f0f2f8e9f4e0d0f310
+    art_dhash: 3a641f0c1f3e373c32f8367c3dbc3dd434ed0ac1893508580ce88da84d550d03
 - card_id: shinjo_sarang
   printing_id: embers_of_war
   files:
   - role: front
     file: shinjo_sarang.jpg
     sha256: ae1df0d42a3aa85ae58622832c25c60f55fe0ba466f39ef01629c15d48cb44fc
+    dhash: 9a52b512a8c4b164a0b4c33082f098f4964cfb48f2b0c8e8f1e8d1f4d4e0e310
+    art_dhash: 68ca68e669762462c154699a0e228769c3b825880a748b72baba18ca2c4c3656
 - card_id: shosuro_ietsuno
   printing_id: embers_of_war
   files:
   - role: front
     file: shosuro_ietsuno.jpg
     sha256: f73a7abbf9907420f8fe337f99a815e243787f1e19882fc3253c9cfec56c669d
+    dhash: be729f92e4a0e0f0e170f1f2f0f8ad62993acd48f2d8d130f1e8e1a8e0f0fa10
+    art_dhash: c130e5c2e588e0f0e160c1708358b1b1e2e0d270e4f868786870c57711711b1c
 - card_id: shosuro_ryoichi
   printing_id: embers_of_war
   files:
   - role: front
     file: shosuro_ryoichi.jpg
     sha256: 92764ac3b1bd8d0514ec6dcdf54e35813f473af019cecbbc0a6590742d8accdb
+    dhash: 9c529b32a8bea4bcaf3c94e89ac89acc833c9d60f2d0e120f1b0f9b0f0e0f310
+    art_dhash: 4cab499f219f4c9e4a3e4f3e5f6c1d6c3cec38ec17cc16dc16dc2b9c6a2e0b16
 - card_id: shrine_to_nimuro
   printing_id: embers_of_war
   files:
   - role: front
     file: shrine_to_nimuro.jpg
     sha256: 86bef742ad5577489c07c30b11fd750128b87d11472d51a1212c331c39d03d1b
+    dhash: b2b4f79cff82ca0ef05eb13aa31883188b2ae320d0bce2d8e468ed58f320f2b4
+    art_dhash: ed80fb80fe8132a4bc25060de24ba067a05fa19d20bd407d463e474e060c079c
 - card_id: soshi_yoshihara_experienced
   printing_id: embers_of_war
   files:
   - role: front
     file: soshi_yoshihara_experienced.jpg
     sha256: ed65a4db86dd9937b286353baf16062a29cf6f2bc4f083147931c845ce9095b2
+    dhash: 9db2be92f3d4f3daf3d2e37ae67ae6bcf1aefd68f290cb78eaf0d164d8e0d290
+    art_dhash: e1d663d663d2f7d9f3d363d9e3cdd3e9e529a629a4bae72ae4abe4aae5ad61ae
 - card_id: splintered_weapon
   printing_id: embers_of_war
   files:
   - role: front
     file: splintered_weapon.jpg
     sha256: 7d295abfdbf49943445b42e0ebbc47cdbcac5128d6d198a5bc92af060516c3b2
+    dhash: 9b329c829c229870aae0cd20d7209304bb08c168c2ccda94db44edb8e4a86b3d
+    art_dhash: bc0098113862b06c5678566052c85ba8db309d30933027329f0226066416f00e
 - card_id: staging_grounds
   printing_id: embers_of_war
   files:
   - role: front
     file: staging_grounds.jpg
     sha256: 7d2edb784dabcbb1ec915000abbf072c8c4cfd0524d154ce7e98d71953a25514
+    dhash: b56ce1acf322d30a8b9e939caf1e9f9e9b22e320c4cce2d8d8e0e948f320f2b4
+    art_dhash: 8378c339e315e314670467051fcf334fbbdf0e9f269f760f57379b8ffd8f768f
 - card_id: stand_as_the_mountain
   printing_id: embers_of_war
   files:
   - role: front
     file: stand_as_the_mountain.jpg
     sha256: 9dd8e557aaaf047231be5d9b3e84bdcaa21f5d5e549333245722aee78d579b9d
+    dhash: eab4e796cb108b30c588e532ac72f290fb24e700cb80cb38cb24eb20fe805329
+    art_dhash: cb959b999328931813389b84b98c8989c918ed73ccf1593938716699a718d732
 - card_id: stuck_in_rokugan
   printing_id: embers_of_war
   files:
   - role: front
     file: stuck_in_rokugan.jpg
     sha256: 69ee72fd852e145fc74e9c4ee424f9362ea8edf4ee49730786a74538dea140f7
+    dhash: f574e28ce940be08f990bd30b36cb33aff26e540daccde50d1a0f920fe805b2d
+    art_dhash: 5508554918487c087488d508f188f993f919f5307374677677666725633d7f3b
 - card_id: sudden_guardian
   printing_id: embers_of_war
   files:
   - role: front
     file: sudden_guardian.jpg
     sha256: 5ec971c47332f17647dd712bee9f70725133a38bb7f6362736806c6d26a3e905
+    dhash: b56cf59ca39a8f829f069b0e9e4c9f2ea71ee550c8dcd2a6d2a4f1b0f4d0e55c
+    art_dhash: 739c431cc7955f8d5f212f01350337437701770c774e16c63c8b9d273b276d07
 - card_id: sugihara
   printing_id: embers_of_war
   files:
   - role: front
     file: sugihara.jpg
     sha256: 3ecb2b0deab779ed24e23c284020ec7ba000e798b5d0c0dff239d0fd08258d57
+    dhash: bad3b8e2fc20b45caa589630ff52be18fd18fd40e2d8ca28f8f8e138e568f350
+    art_dhash: f8b47831687bac6eaa7c12b8175917389688f249f55afcd8bc5c7e2c6a0cbb2c
 - card_id: surrounded
   printing_id: embers_of_war
   files:
   - role: front
     file: surrounded.jpg
     sha256: 3fbbdd3068985e5ced02e1429255c61be6e4212d3db03fa5092cdb559084f3ea
+    dhash: fb9cf938db10cb00fa8af6a0d26cf4d4eb12e540dadced40cec4f130fe807b29
+    art_dhash: f9a9bb283d0a92009332f481f381758c6ecaecb994b56659b24aa4a6c54adac8
 - card_id: surveillance_outpost
   printing_id: embers_of_war
   files:
   - role: front
     file: surveillance_outpost.jpg
     sha256: 1625912f8a43f5ae1e78d4ba36cc6803e2ed0c7cde52efdd1ece9754d1d7bfec
+    dhash: a990e5ce9d82e3f6e3b8d3d8f1b0e7f09b22e320ecc8dee8d8b4eb08f320f2b4
+    art_dhash: 9fe07fa17d81939186f9879d869dc7bec3c6c7cc62dc0bacc3cce3c8c2c46ef0
 - card_id: tactical_trap
   printing_id: embers_of_war
   files:
   - role: front
     file: tactical_trap.jpg
     sha256: a439d1d00208d0b4f2812d24e5404673d086deb6d1aedf075ee3eabb7c6f4461
+    dhash: f2b4f1d8d738db8c9e8eceb497909610bf24e540c728cdace528f920fe805729
+    art_dhash: 9798b79ca717b636b3979f861ede74d79cca8b3a8e9a369427158e556ed8e65a
 - card_id: tamori_seiken
   printing_id: embers_of_war
   files:
   - role: front
     file: tamori_seiken.jpg
     sha256: 86baeabfc5c5c23998a59ee918c7491e1608919f6b1d1fc065a8b4d3604cfd90
+    dhash: bc73b132ee0cbc4cb59ee31ec6e687e2c3facd48c2dcc168fb74f930f0e0f310
+    art_dhash: 9616ca0efc4cf84c298d598e739e631e5336d6a6866606b307f307f193b182c9
 - card_id: temple_fortress
   printing_id: embers_of_war
   files:
   - role: front
     file: temple_fortress.jpg
     sha256: 7893725d76b8e72f0343e23e3209794c893d7626b45349839f86e8903202d885
+    dhash: b654f19cf9cced06ef82db26914ad3609b22e320cab8e4d8e968d924f7a0f2bc
+    art_dhash: c7b8fbf2e1e2c162d95393c3ce001990bf18bf21bf53771ca944212425723452
 - card_id: temple_to_the_elements
   printing_id: embers_of_war
   files:
   - role: front
     file: temple_to_the_elements.jpg
     sha256: 2066deb2fa89a061e8db26642a9808e8a378b6e2c9aadd2b56ef18b0cb8cc6ca
+    dhash: bad0a246b9d0a9c8e9d0b9e09740d5b09b20e320ecc8ed28e0b8e168f320f2bc
+    art_dhash: 57e2d3caf3caf3d2fbc2bbc29be2dbe8d3e8d3f05ba05b283f4a9f75cbd9cb99
 - card_id: terraced_farm
   printing_id: embers_of_war
   files:
   - role: front
     file: terraced_farm.jpg
     sha256: 1ea05da12ee47eef7f5bcf775cac02cb8bd81ff453351abbae0b297639953cd6
+    dhash: b234e05c8c72bd74bd30e722cbc4eec8bf22e320ecc8fcd0e178f160f320e2bc
+    art_dhash: 9db938a979689c6de95efd5a1f297939f530cd308d35111f33c31f731ed2dfc6
 - card_id: the_ancestral_sword_of_hantei_experienced
   printing_id: embers_of_war
   files:
   - role: front
     file: the_ancestral_sword_of_hantei_experienced.jpg
     sha256: 29389df1495b7d4a036a5a2f8a992c97caa928046c98d6fe546e3559d83ece77
+    dhash: 9ad29c22b608a4cebe02ff00bf02bf02fb08e32ce2e8ead8ea40dcc4f1e8533d
+    art_dhash: f60c7e0c64cc6ccd3d4b3d4b7e83ae01ff43ef00bf007f017f017f097f04fb04
 - card_id: the_bite_of_winter
   printing_id: embers_of_war
   files:
   - role: front
     file: the_bite_of_winter.jpg
     sha256: bb2dd69b41eaca69881a97e3532d8e99d1690663c57a7b8e50504c187a42d2ab
+    dhash: e59ce5ccb488bc02b60eb390f3888de09f22e540c55cc6a4c608f960fe807b2d
+    art_dhash: e3c170e4bc1ce4c978317e23670566866683c791e710b382d34cbb621fa00d91
 - card_id: the_cycle_of_vengeance
   printing_id: embers_of_war
   files:
   - role: front
     file: the_cycle_of_vengeance.jpg
     sha256: 9f2dd572a7660ea7ab2234606a2f7d81008c6f3320a7315041de5cf94822d629
+    dhash: fb34efce8260ae62de6a9ce29ca6cdaecf2ee700eac0d654c6d8f8e0fe807b2d
+    art_dhash: 1640126046634473bcb5847db47d3da93ca53cf13cf33de31da31da79fe69f77
 - card_id: the_distant_reaches
   printing_id: embers_of_war
   files:
   - role: front
     file: the_distant_reaches.jpg
     sha256: bfbeff4b762553771f9fc4ded5af4f8234f25c3969e8608020890969b52a4a79
+    dhash: ebb4a4d6d4d8b5d8fd40c388fe48f6f4e744f8e0f220ed88ee48fc00fc50f2b8
+    art_dhash: a5fa34dda4fc61fcf8d8f974bb789be18bce2fb4f76cfa45acd2ccd8b5d4aab4
 - card_id: the_heirs_wrath
   printing_id: embers_of_war
   files:
   - role: front
     file: the_heirs_wrath.jpg
     sha256: 8bffbd1c0fb51bbeae5cba61183f1481d98b6140d049b830a01c1dd62eeb84d0
+    dhash: f594e4cca4e2b4e6a4f4a734a736b29abb00e708d4a8d6b4c934f520fe806b29
+    art_dhash: 42f129f16cb16ca14dab4cf24a624eda6aba6b286a1b4a08420ec69a76dd7145
 - card_id: the_hosts_advantage
   printing_id: embers_of_war
   files:
   - role: front
     file: the_hosts_advantage.jpg
     sha256: 99c0117a27a1802210679e0e49dc0dae9ec83da435446fee23fedde0c35f56fc
+    dhash: eabce78eec68f2b2f862d946da80f982db02e330cebcd460fb54fa60fe805b2d
+    art_dhash: ac3c886cdae17ba9a2b8f071f8f1f0f1b1232103a199ad80b480b180b191b191
 - card_id: the_ki_rins_path
   printing_id: embers_of_war
   files:
   - role: front
     file: the_ki_rins_path.jpg
     sha256: 3036b5da7b99833f1d3a3bba5c244433ce962d46a8b9bf3394d6be73b06d6e73
+    dhash: eadceeccee04f004808af16af03cf89a9ffcf68ce6d8e2f8c3bcc5b8d69076b9
+    art_dhash: 9a00f000f000c000808c07107928f06ee0eff98af9677f01fe20ec204f51b737
 - card_id: the_marshalling_fields
   printing_id: embers_of_war
   files:
   - role: front
     file: the_marshalling_fields.jpg
     sha256: fc268955ad6dc685fda921c29b92907507d40abd5c279f7d2d2ebfafbef29dee
+    dhash: b254aaa4bf84fe04df8adf9a871ace3cd83c869cb438b1a8ca1ce058f690f698
+    art_dhash: eff2ff887f88dfe05fe2dff27fb09fd8cfe617c083f022e943c56dd38d83ce83
 - card_id: the_menacing_sky
   printing_id: embers_of_war
   files:
   - role: front
     file: the_menacing_sky.jpg
     sha256: f9b8abb36a0904312a9ab0acc22278451d182a55ffaad43a38e1b8b63f3424ac
+    dhash: b5acf6c6df00fa44f426ac42ae10b300964ce550ce6cc4a4eab8fd50f4d0e558
+    art_dhash: 3700ff4c7e547643f642f616f517e5f6492958497ad9541cde58d749631276e6
 - card_id: the_plain_of_glass
   printing_id: embers_of_war
   files:
   - role: front
     file: the_plain_of_glass.jpg
     sha256: b976110ef87a472decdc3850c53015154c656f44ed3a2e864ba9419ee72f7737
+    dhash: ebd4e54cf1ecceec9fcabffaa798b03aa33c869cf718f068e868f4f8e698f6dc
+    art_dhash: ee86c7f2a73c9efcdde99bd91f9f1fbe2ffa37f266e3a3c28bc23b0a6c7220e4
 - card_id: the_scorpion_wall_is_finished
   printing_id: embers_of_war
   files:
   - role: front
     file: the_scorpion_wall_is_finished.jpg
     sha256: 09f03bc81d47ea955843ef8f2f242f0e5da0ebd33b2a9cd11e57e1e5e2778daa
+    dhash: b1ecb526c7dc82f4d3fec3dc8ffae3c4839cc4dac59ec5aaad96c9eac4da44dd
+    art_dhash: 9fbe979f37ef785f84f4a3db257faee647ecbbac671502f57fe1e7d28726178a
 - card_id: the_snow_has_teeth
   printing_id: embers_of_war
   files:
   - role: front
     file: the_snow_has_teeth.jpg
     sha256: c20dc2fdbf7bc486ac4a49f0b8c17cbc7a3876c367a2673c029eca7af0771686
+    dhash: eb48e5a69cb48e38dd0ed82a9994a3c6cb2ae540de6cd694ea40f290faa06b2d
+    art_dhash: b5b93c993d1e3e6c1f3f0d0f9e07b157b033b41d39a43197399643c213e193ff
 - card_id: the_swell_of_strength
   printing_id: embers_of_war
   files:
   - role: front
     file: the_swell_of_strength.jpg
     sha256: 5b01d29728ca32289676899ca8d4266b26516853466381d01a135e62c96c4f57
+    dhash: aa92e496f0a0b0b8a11c801cd0cebc98f718e550c3acd254f1d0fb60e4d8c55c
+    art_dhash: e2f6e1a8f1b8e1b061b423944b1e521c030e8c0e2486b12f794f7c9cfc3cfe9c
 - card_id: thick_marsh
   printing_id: embers_of_war
   files:
   - role: front
     file: thick_marsh.jpg
     sha256: bed8d64b4203152aa74c5cde0d87bd22b005036511a15c2b6a79c5779defc21a
+    dhash: fbece11c9384b3a0b2a0b316b70afb66fb26e320c0a4de64e310e910fe807329
+    art_dhash: 8bc10bc427a2e784a6b2c6b4f6b4f734e613a703630117093f0537037673f963
 - card_id: togashi_rikyou
   printing_id: embers_of_war
   files:
   - role: front
     file: togashi_rikyou.jpg
     sha256: da0d465cd5f6dfac169ca6ecc2db91e808ff261259b4ed76f888d9151dba16b8
+    dhash: bc73b3329278a2bc94beb66cb4748cc8d1b6ea68f0a8f968f974d26cf0e0f310
+    art_dhash: 337c22f156d652be549c288a4dac54a666666d6a6572a4509cc83bb4a312a1ba
 - card_id: tokiko_experienced
   printing_id: embers_of_war
   files:
   - role: front
     file: tokiko_experienced.jpg
     sha256: 4b81e33a20c89c39faac3a7967efa9652472f5f884fbae24c3d02a34dc8f6065
+    dhash: b9d2b4e299c0bec49b46a9a6832cb19ec58ee948e248e648f530e524f560f210
+    art_dhash: 39ca19c0b6c476a67f4637433363db972ba5170b172a47ce659e21ce498e8987
 - card_id: too_much_for_mortals
   printing_id: embers_of_war
   files:
   - role: front
     file: too_much_for_mortals.jpg
     sha256: 7220b9204352a7570914c12b1f97e11313924b38e1ed24fa78d79449d85c7be5
+    dhash: fad0ed56f360d1c4eb50b24ce5f8c9bccb24e700f560fa40e6a0f320fe805329
+    art_dhash: cd30e770f72ab1d270cad2f49258534652466256e5dee554cbb499b919be10fa
 - card_id: tsuruchi_shichiro
   printing_id: embers_of_war
   files:
   - role: front
     file: tsuruchi_shichiro.jpg
     sha256: 17aa488b969edb0e99f3701aea86bb43d46f925a1e5347c8508e167b3c1c85fb
+    dhash: ac52bf4aec0080008640c600a400f240bbd6ed60e2f8d270e8b8e434e4f0f650
+    art_dhash: cc487880700000d00650064206608d208e080c866d282646e348910b72db73da
 - card_id: tsuruchi_shigekazu
   printing_id: embers_of_war
   files:
   - role: front
     file: tsuruchi_shigekazu.jpg
     sha256: 53bba23c3c36b5314117e6214fff31784816919a4273ef56d46b99edf706ec9b
+    dhash: ad52bf32c9a4c270c4c4e230e038e02ce98efd40f2b0c478e8b8f930f0e0f310
+    art_dhash: d936c7b682f0a63087b4ceccc8cca428c33aca34e234e134c01cc08ee9c67986
 - card_id: tsuruchi_tomaru_experienced
   printing_id: embers_of_war
   files:
   - role: front
     file: tsuruchi_tomaru_experienced.jpg
     sha256: 787fe87c468d9ab61c0c032b309ded724f9e9c57e012647f811d096df5d172e4
+    dhash: ac52bf12c368d370a6b887d08770d4d2854acd40ead8d468d8b0e82cf0e0f310
+    art_dhash: e748c7242660a360369844b845b48ed00e740f30afb33675b49885e285c40442
 - card_id: two_fronts
   printing_id: embers_of_war
   files:
   - role: front
     file: two_fronts.jpg
     sha256: c106b899a797d30cf90889abff3dff57628c65607e0963a2a59cb1fe025f4315
+    dhash: fb54e114a9f4dd4ce568d76496b09d2c9f24e700fd68eda0ea90f130fe805b29
+    art_dhash: e1d151a4697ab96bbd66c56ed96c8e34a6b6a552a57034ba4b996b3592b2b6b6
 - card_id: unsafe_passage
   printing_id: embers_of_war
   files:
   - role: front
     file: unsafe_passage.jpg
     sha256: c86d221b7508897721e26e6b328bb961481e87500dd6634984bc43b8984fd3ae
+    dhash: f254e38ccffcdff0f2b0e3d2e32483ec8b0cf700ec68d4a4f610faa0fe807329
+    art_dhash: 9ffc9ffe9ffc9ff8bfe876f06a38ead8c2d8c3dcc72cc726c73347f627eb13e6
 - card_id: unstoppable_strike
   printing_id: embers_of_war
   files:
   - role: front
     file: unstoppable_strike.jpg
     sha256: 869168d46020a246cdadd6be0de7490b6375ce5a44d8ce301835cbdc15211a71
+    dhash: fa5ce4dcc03092208b70a6e0c3c498ccbf06e700f560c928f1a4f410fe805b29
+    art_dhash: 8aac8418c030653436248e504b50037841f246a0062283e687c690c734c67ccf
 - card_id: utaku_lishan
   printing_id: embers_of_war
   files:
   - role: front
     file: utaku_lishan.jpg
     sha256: 839edad1aba3be8be7fa722221138b1cbc41b05b187c5944351b5cae5733481d
+    dhash: baf2bbb2e778e77ce2b4a9e6c864d9f29db2fe48f2b0f1e0fad0e9f4e4e0e250
+    art_dhash: e779e37e4ffeeb7ee23ce6b668b289e333f31a77d962d972b9d2f97299a95a89
 - card_id: village_raiders
   printing_id: embers_of_war
   files:
   - role: front
     file: village_raiders.jpg
     sha256: 53cebe0c1a39910511ff857352f6a1c47c998167346b16cd5b5d6304e935f7b8
+    dhash: 9b539892c03cd09e9186a192f2c2c0448020d968c0f8c948e2b8d8d8e8d8f0d8
+    art_dhash: 801e801fa09fb18fb1c753835193719b62b3e2e1e381a2669066809608500820
 - card_id: yasuki_makoto
   printing_id: embers_of_war
   files:
   - role: front
     file: yasuki_makoto.jpg
     sha256: 4fd67c6a2b1f4e6d0845715c6818b57c5d5e6814ae60b5146943b6d0fed5029e
+    dhash: bcf2bf12ac48f818ac809980bf00ef02ee80ed28f2e8e8f0f870d364e5f8f250
+    art_dhash: 4c407848f900da487a9858f07f803b823b8079007f005f00f6005e82fea26e90
 - card_id: yojimbo_assemble
   printing_id: embers_of_war
   files:
   - role: front
     file: yojimbo_assemble.jpg
     sha256: 6acaa97b7446fb49a855ff89c50fff2360cb05faa1ba7ef78afd5e7c0780081b
+    dhash: f34cf5ccdbc49388b388f31291129ac0ab02e700dd28d684ee34f630fe805b29
+    art_dhash: b1c0134212c6068cb6843184618ce114f3147315a315b31529c030c376205648
 - card_id: yoritomo_kanaye
   printing_id: embers_of_war
   files:
   - role: front
     file: yoritomo_kanaye.jpg
     sha256: 613e4e112733bede39586f7df7c81bb41f04d37b5017c18d7b900258610b6399
+    dhash: aa52bd1281749066e066d03ef02ef0dea8ceed68cac8da68ecb4e138f0f0f310
+    art_dhash: 017a2332a232226480e7d076c13ee537e0bfa4bfe07f627ec1dfe4cee9cf58cd
 - card_id: you_are_unworthy
   printing_id: embers_of_war
   files:
   - role: front
     file: you_are_unworthy.jpg
     sha256: 4c7910bacb26e8bb39d3506298984ed268f8d8e5adcef7f0e959e58295400667
+    dhash: fd64e494fe48f928a99ca288e3d8e452cf02e700d588dacce8c0fa20fe806729
+    art_dhash: eee0deccfc6cda2c3525611c718a4baae2a84724c5acc5ecc4ccce698c298c65

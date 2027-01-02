@@ -6,699 +6,935 @@ images:
   - role: front
     file: alliance.jpg
     sha256: d0a9d99b2545d16b4c39811ad49e3d1c4efd2ff893e09aaa9bfcbb6c1961f042
+    dhash: a0c8b1e2b0e6b17e8c32b82a8266ad06855694cc8478b558a448a448a0728c39
+    art_dhash: 956df4f0b11c943cc4ad48b2f233c237173585318989d80bb7a185a985230623
 - card_id: ancestral_armor_of_dragon_clan
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: ancestral_armor_of_dragon_clan.jpg
     sha256: fd1cd4cf069bca9653c6ca6e36546d9167c0ba9f04e1b76da290b9b8bf177628
+    dhash: 90f18f6489ecb8b8c91cca6cd98cd1dccbd8f4e0b8e2bcc2b4d2b592bb623af3
+    art_dhash: c5de885eaa3e935f99169c2f952793b7b9a739ab3bab73b302d61de6139c92e0
 - card_id: ancestral_sword_of_crab_clan
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: ancestral_sword_of_crab_clan.jpg
     sha256: 9b72fca5885d28fefa7632da07061417a98dfee73f2ec95c507fc1b2b00a8c26
+    dhash: c8f5ee648924a688a8cebc7aa99aa696898ed420b0eab6cab55ab5aa9b7212c3
+    art_dhash: ac8d8cc6a4c6d066d067b02fb87ee63a8339b98462caef4bd94d9985398731c3
 - card_id: another_time
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: another_time.jpg
     sha256: 316352d5a7a8bfe2b6cf80e888005411e2d949d94883e05b4b3886d09a11d144
+    dhash: c2cc9f92ab12ce5086e0e7f085eca46ec856a55ca078b35ab17aa378931214e3
+    art_dhash: 9f4a1e7216628efa8eb44ff8d7d995b92db15dd5cc5f985ba267b1b3982b4c6b
 - card_id: archers
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: archers.jpg
     sha256: c986cdc8df5f73240e1a1f70ba281a140bc620176614de23eddaff0230f30b86
+    dhash: b09394f6c96ceb20e624e724a6e4a6a09634f314b692e338e828e238b5580827
+    art_dhash: 9720c1a29134b8338631ce318e31ce358e614ef74eb2cea28e250f296e394e1b
 - card_id: biting_steel
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: biting_steel.jpg
     sha256: e06f6f8ab45985d218d92d26d3ec60b20e4fec81be659c6faf602576abf471ad
+    dhash: 9585f578bc7cd1e4c7a6c6c2ea12ae329e34f5189ce0dac8de88dd40cee01057
+    art_dhash: e87ebc9aebbb81f98491c691ccb18ec98ec386489e2c92299a38dc38be387e9b
 - card_id: blacksmiths
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: blacksmiths.jpg
     sha256: 38c68491d2d4ec5ad10cf79f88c1bbe8b900fb0d68cc297098d029ce8aedc173
+    dhash: aa48eaa89fe686b2cb3ac90ecd0cc4bcca5cdb48fac0f230f2f4e9b0e5300f2d
+    art_dhash: 0a9c4a1e121e531653176b8b531329133b0713131b930a8b08cf0548364a322c
 - card_id: block_supply_lines
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: block_supply_lines.jpg
     sha256: 850a842914ef07cdfccfc607f46166e7b1ed99e894e107541c1d11cec0e94839
+    dhash: c2cdbcc2be86e398f4d2ce42ef0cc606e944a348a078eb7aa13ab13aa35a32c1
+    art_dhash: c30c81888cc9c4e0690b3e011e418f058f87d815821388699f939c13c929c1a5
 - card_id: blood_of_midnight
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: blood_of_midnight.jpg
     sha256: f916eddab041cf08ed51965043f2bab7069657d920a77dc3b75b0bde5b97b513
+    dhash: c5cccd4caf389348a7a4ae6a9d8e8e56d96af45cdce8d4c0dca8dfc0ce601937
+    art_dhash: b75cb676664ae79cc792cdb39fa59b349c54bb39b9a2aca3bc4bde4db36c3b23
 - card_id: bushi_dojo
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: bushi_dojo.jpg
     sha256: f067a868c7849e0d49de52fa51530c80390172e985030f57923b60b4db3d50fd
+    dhash: aa48ab68b562bd0eae26d676cb74cf34c5b4db58fac0fa50f230e1b8f5301635
+    art_dhash: 7a173839361974c12f4d2c1d6c58417d7a796e21a72c262a2d144b344b25cb25
 - card_id: careful_planning
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: careful_planning.jpg
     sha256: 9083b0f3786a2ed343718506994e0ab7d16dfa4f0e72ded2644de05b16cb2db5
+    dhash: c6cd9ec29f42e4dae172f2daf71ae610bd62ad64a178e57aa1faab3aa33a3ad1
+    art_dhash: cc5c894d89b1893dc96864ec66cde68de585c709c69d862a9d6d5961f871cc61
 - card_id: charge
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: charge.jpg
     sha256: aa71c1ddbfcf6e920a0e7958b6b5cd638edb57ad1f347229cee4b5a9718b17a1
+    dhash: 42cc9dc29f42f9e0d278c268f274b974f136a0fca178ab7ab1bab97aa37a32c1
+    art_dhash: b0f8b1c3a387e719ae7d9633e63ba67de27ff27bba6fbb2bbab3e23be31bc993
 - card_id: contentious_terrain
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: contentious_terrain.jpg
     sha256: 279e2f5700348cb30c7261feaed2ff61a6a67b0ee052bcf132c8c4378bf40db4
+    dhash: c2cc9f82b656f498f20cb226ea42f0cab30abd78a078b17ab1bab33893123991
+    art_dhash: ed4ceccda397ec0fc695ee93e693f161d565b669eae5f2a5e5a5e72572c6784d
 - card_id: corrupted_ground
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: corrupted_ground.jpg
     sha256: 8dd2a52469b50424664db878cb2b90b6aba5bb320fe5471c1fb9c647d7963900
+    dhash: c6cc9f02ae04e89abaaaacaaa39ad18a990a996ca078f1fab9fab33893223aa3
+    art_dhash: 94d6d8dcb894b096e4ac9da499a5caa5c5add5acd59421b521b525b533a53325
 - card_id: crystal_arrow
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: crystal_arrow.jpg
     sha256: 9e73aa52ae5faf91c5af12c1633119ce9bd0872da34290391f4af45950032ce1
+    dhash: 91f19c64c96ca870f368fa40fd788fac9fec9ce8b862bd42b452b552b3623ae3
+    art_dhash: f0bcd47ac5b275626362bb62dac5e2ccf15cdb3c3fd6bfd64fa78ef7b7e67de6
 - card_id: crystal_katana
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: crystal_katana.jpg
     sha256: 09f7a2e7272661ddc5e08bff80917212411b39669ab92f6228dec3284bcc4c14
+    dhash: 98e28c689868a7e0c788cd9ccadccb88cb84e860b0e2acd2a552a592ba6234d7
+    art_dhash: 8e704fd807c92bc50b930bad511d51873243ba5d168f1ec713211f8147e195e1
 - card_id: dairya
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: dairya.jpg
     sha256: 49ee531d04b9b1a21b8dcf6552b047e56428e7b7090813731aeb9c875474d68c
+    dhash: 90b5cbb0cc6cea60c634f158a048f084d88cf528b690e3a2a568eba8f4d84e25
+    art_dhash: da649262a433a61b4d5bc12ac52ec566d066c062d1a344b36483b487a18ed9c6
 - card_id: deadly_ground
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: deadly_ground.jpg
     sha256: 07ff25bdff08caafdfa5a5ddc3eb66ff84b77d46d3ef4446d64777c6418d349a
+    dhash: c2ccbf12b746b3d694faacd6a4e2ab32e992f934a078e37aa1baa178931a11cb
+    art_dhash: a753e7ebcdc7d4b3aaffcad958db48dbc8a5c8a38cd9546dd7389b98d894cba9
 - card_id: diamond_mine
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: diamond_mine.jpg
     sha256: cf5b1a8848e30a184ea8e6d9817567783dbf736469d9325154816e961a48ffc2
+    dhash: aa68e9a89e72be789b74983cd23cd268d234f358fac0f2b0f2d0e338f5201549
+    art_dhash: 783ebe9f6e3d633d623d617d615fe157e156d4564c5fe65fe23ec1328330debc
 - card_id: diversionary_tactics
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: diversionary_tactics.jpg
     sha256: 99cf95e43985240c320b781c06c97c7564c1e6cbd6a6c3ef0ae08f925b41e4a9
+    dhash: e2cc9f829d729970dbe4d29cd35cf13ce18aa164a268f16ab99ab178932230a1
+    art_dhash: 19d8317035f335b3b553b6cbb4dfc5afa35fe21fd09faadfe95db18dc99561d3
 - card_id: doji_kuwanan
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: doji_kuwanan.jpg
     sha256: 367886d72010d5e79ea96b367cf3a57137ce9c61982d07a322d56b48a84b1d77
+    dhash: b2688788865eeb08d3ca9a14a634e532a52a92a4b692a338a738e6a8e55adb36
+    art_dhash: d7269306b3232ba5e26b621d772c76aa163ae69aaa188738693489370ca42ca1
 - card_id: earthquake
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: earthquake.jpg
     sha256: 5614b29539afd37cdda35e9e312ee395b2c0c073e26d9f7303c3bddfcc3215c5
+    dhash: 35cdf1b8a8fca96eb8e68f169ab4dafcdc38ed18bce099c8da88ddc0dee01223
+    art_dhash: 90f6513353337172e0f168d51a4f33095ac95e9b3659765b72b569fd232c3abb
 - card_id: emperors_peace
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: emperors_peace.jpg
     sha256: 927bed1c9e28b408e9f2a773c4b33e22063cb1927297184f48e3abd778590bc8
+    dhash: 8f64b322a39693169b2691a6969691c6a13ea50880f8a9d8a850a468a2ca9538
+    art_dhash: 6309c709b6813b993311a191a2d134f937092685a085a8b38129cb07d49609bd
 - card_id: encircled_terrain
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: encircled_terrain.jpg
     sha256: b02ddce82a1e482ad056eae1a0ffc877f2fc0807807cf210221b27644c4774ad
+    dhash: e2cc9f02bf06b7869f86bf66caf8cad8b856b378a0f8b17ab1daa378930a1a81
+    art_dhash: ef80ebc1eb816a817c81d9d1ba27da29927c92ec22ce8cde92c55347c54b649b
 - card_id: entrapping_terrain
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: entrapping_terrain.jpg
     sha256: f511bd04ed335ec9a2be53d78a07f2d637d82aef18546b749563bd464012c032
+    dhash: c2cc9f82b714d958d720cd68f6c8c854eb54e778a0f8e17ab1baa338932a39eb
+    art_dhash: b54a906e2d45edb52e33d9339926cf26eb64e4edb0e993a9db2bdd1bd2bb4ebd
 - card_id: explosives
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: explosives.jpg
     sha256: 0110b592d9cd7ce7cf0b5afa7537013359a4e8b2326ac6b4364a4192e1d29e91
+    dhash: c2ccbd62bee4a4b0acf49de2d6669e2ecfaab55ca0f8a3faa3dab378934e30e1
+    art_dhash: 4cd9dc9949f9ade9dddb0bfb73f12d012e714e71de733435379f8e959f8b4f2f
 - card_id: famous_poet
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: famous_poet.jpg
     sha256: 766765b8504225635b9d3d100df9fa642eee258133701b20c15547c2dee1be3f
+    dhash: ba69b9b8bf30f304e52cedaccaf49168d270b348fa40f250f32ce1b8f5b02bc7
+    art_dhash: 572407143a81993a1a371a33250139dd75d124de6a434a6d4b73f133d1acd4fc
 - card_id: fire_dragon
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: fire_dragon.jpg
     sha256: 39783f6df3d99eb2aa8307a5f2403562bb56eb6ce6143983f7d9c5361b88f5b4
+    dhash: 90b1c73cc64cfa34e314b274ae18cf18ca1cb330b692e5a8b1b0e9c8b452051b
+    art_dhash: d756f63b659bd51dde8bc67ae25adad3ce76d9a9ce49de15372da64b949fda9a
 - card_id: frenzy
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: frenzy.jpg
     sha256: 1de2336e1a52713c130ca96b71d708efe04319a2b20bf03a341246b2f0a905e8
+    dhash: c2cc9dc2bf42e278af36f3d2998edd8ecc06a91ca078ebfab1bab378932e39c9
+    art_dhash: 96bcc27cce79c9315d33a2d9e2aff165dac739873985bd831c9398138c87590b
 - card_id: gambling_house
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: gambling_house.jpg
     sha256: 95875370e061575c2b8ec0e175f7c23d529bad3e25783ab746d4e3e3cdd19b02
+    dhash: aa49a948bf82f202b62ae70af210f304f30cfb08dac4fad0f254e9b8f5300095
+    art_dhash: f628c618ce52ce5adedad612932692225602d604c684c6a8ccb0eb61e2a3e3c7
 - card_id: ginawa
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: ginawa.jpg
     sha256: 6d307cd1e979721eb865066bbcac6c626eade75dfe7f2eb3b0417479893ce36a
+    dhash: 90b5d3a0ce6ced18de0cec28a728ef90bf32b434b612e3aaa4b0eba8f4c8452d
+    art_dhash: dd1c9d0ebc0e3c175c179d16fc12fc1ace94cf34df8d9f9997cbf719f91913b3
 - card_id: glimpse_of_the_unicorn
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: glimpse_of_the_unicorn.jpg
     sha256: 1a6270636c05aa3ce5a31a8ab1be615dd4dfc76b7bd288636072b3c385cba3c2
+    dhash: a722aa52aecebf08b4f8b15cb8a6bc529cd68c64a578a968a278a198a45a2579
+    art_dhash: fb2eeb86f48ef4d2adeef967f3a7f287f882f213f428f0a87068f8c818ab39b9
 - card_id: go_master
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: go_master.jpg
     sha256: c52a518a17dd2921390f565b958a8270989a8b81ce48c60a67beefbe797453b2
+    dhash: ba69aaa8bda4f0c8f046ec70f0f0bc8cfd88b308fad0f250fab4f1b8f7302c75
+    art_dhash: 80f304e3c23522b52c75387852f52a7ad8ea12e9e2fdc8d7ecdbf9c7b0c15090
 - card_id: goblin_chuckers
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: goblin_chuckers.jpg
     sha256: 282b614b2a7a18a925430efd2e2154152b1e5da0f1f576a78d87cc90bd21cee8
+    dhash: b6b2c6fc8d7ea5fcc4fce13881be8d1a9d18e750b690a178ad38b478b5480d4f
+    art_dhash: a5b602df4abb09ff88eca16c85becbbd0b2f0b1f389b698d155cc30df8581df9
 - card_id: goblin_mob
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: goblin_mob.jpg
     sha256: 5e881ef2d1df0b1dfaad906f4d166d40c1768100e220b8e7a62a98abdffd7cf1
+    dhash: b292c17cc63eba6eb362ad66bd1a96a68cb6d114b690ed68a438e538b5580717
+    art_dhash: 9c7af166e5f3e7bc6331b633b1b3cb63baccb53c2a5d469325a2edddd899519b
 - card_id: goblin_warmonger
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: goblin_warmonger.jpg
     sha256: 79efba3aa3e9f55c84158074b79d605c1a7a7ae37b90e1fea70758d57f120332
+    dhash: 90b0c7bcce2ca4bab4baad4cb0f6cafc86d8b150b692e5a8b2a0e3a8a6da05d9
+    art_dhash: 6499d99dd98de4aaaa97112745a61ccb4b7a22cdb44f94df97f38ada0ace59c6
 - card_id: gold_mine
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: gold_mine.jpg
     sha256: f5fabc82ace79a08ae8990f106df29cb36a1d15b2a9e692db3a04345b2753829
+    dhash: aa49ab609b229262a71a8f46cf449854c654db98dac4f2d0fad8ebb4e5300e3d
+    art_dhash: 44b9cdb45bbc9f8f27473f231a231d294e691aea1a95b334f97574a44c648c64
 - card_id: hawks_and_falcons
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: hawks_and_falcons.jpg
     sha256: 1d9b05ace71936f1702ff16c0bf2299879a4440205ccf8d495731e72b9b18064
+    dhash: aa69aae9b961f859c9a9c699e635e621f615f3d1dac5f2b1f269eb31f52100bd
+    art_dhash: 9c46b046911613922293539f168b5e4b0d69163cbe0c2f245ca53eba8e8c9634
 - card_id: heavy_infantry
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: heavy_infantry.jpg
     sha256: a771849f32479798dfa3f85a7a06e3462e53b9019cc9ebb5fbedac74c9bcd136
+    dhash: b692c67cc86eb8c69cca85c6c7c8c39c998cd5d0b690e528e438f338b558092b
+    art_dhash: f0a271a175e514e54c6549634b430ae12eac15c506cd031d270f258f35c33be2
 - card_id: heichi_chokei
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: heichi_chokei.jpg
     sha256: 0a649b0227fc01beb789531c567b82f891f1a807dc4e8f74d6c4b5e122e6b1dd
+    dhash: 91b2c7148f2caf028d489dd8ba60ccb2e936b230b692f1b0a5a8e4b8fcd21163
+    art_dhash: cf095b55db559b469b4c394439ac797c5870d230b8d85dd59955914dc64b9653
 - card_id: hes_mine
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: hes_mine.jpg
     sha256: 730199288600f75565f4e210e2e2118f7bb1070d2b6e7535f97d7d713ea9cbd0
+    dhash: c2cc9a629f0289b685b2c9ced8e899d49be49144a078eb6ab1aab1f8a31a3ac1
+    art_dhash: d8a9b1b982998589951d0bd59be793d7f8cbb056b0e5b1ca3169bb5a32a363e3
 - card_id: hida_amoro
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: hida_amoro.jpg
     sha256: 3b3483f9dd586148fffbc1fb1d0dd300b096248ca0f09683ad6ed94048ceab74
+    dhash: a1638334862cb72aae3e9e3c8f8c967298b0bd70b692ac68ae70ae60b6600e4b
+    art_dhash: 63f46435fc369d3ecb373cb73e9a1b126a860b8a432a32754c49749a34d93b98
 - card_id: hida_kisada_imperial
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: hida_kisada_imperial.jpg
     sha256: f5177a11503aada45d1f6def2462e88482bc6d061858f12fdf7dd48353dbd62a
+    dhash: a26387b4866cb312d54aba94b9a88dd49574b670b692acb0ae70a670b6400e63
+    art_dhash: 6511c709a30ea936eb71b6bb70aa351ad12a6154b5e89deb69cd6d58717975da
 - card_id: hida_sukune
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: hida_sukune.jpg
     sha256: ba9627114c1b0db1d69fc8027b9394b908569796913ca93726d1af491d17afc3
+    dhash: 22e396ac8618e9bcd378e230a734a69c861cb650b692a862ae60e6f0b6400e4f
+    art_dhash: 97e6319b2d2a655c633ccf1cc730c6b8c63acf1ac65b54de8406ac0e8f8acf16
 - card_id: hida_tampako
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: hida_tampako.jpg
     sha256: 1aff1535bdb5e0e2d1ecd2b5a382cf7765464f13a4ce3c120f8624b203bdb60d
+    dhash: a0e383b4864cf9e8d1f0b1f8aac8b15893dcb770b692a830ae70ae70b4600a6b
+    art_dhash: b3f6b1fa13fba9fd21fdcbfce27cd8f4ef6cf4ece16d65ed696da34ba9dac9de
 - card_id: hida_tsuru
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: hida_tsuru.jpg
     sha256: 069b3944391078c92854ebb2b4ce2366ee5d6616bf638ecbc17b16f0e551f205
+    dhash: a3638b24874cbbd2b75ca398a9c099888560b650b692a4daae70ae70b4c01e4f
+    art_dhash: dbb4934bb349ef6d6b25cb34d78c91a0d564d5ccd31a619574e62d3397bcc7dc
 - card_id: hida_yakamo_hero
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: hida_yakamo_hero.jpg
     sha256: edb781462e0f1d052ea02e8d70bae4e1f4b32bbdbbc2239fd8962e61bb9a5102
+    dhash: b16387b4866eac72adeaaf68a7e8b7989bb8b370b692ad28ae70a670a650064f
+    art_dhash: 2f775c7d537b94fd2bed3b7456764db65ab653d647cca59d67a57705713a7376
 - card_id: hida_yakamo_oni
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: hida_yakamo_oni.jpg
     sha256: 27b07617debd2974d85d635a7d777751fa70bede75e20054a0b8d36de7410617
+    dhash: b36383b48f4cb18af2cea98cb4c88df8839cb370b612a438ae70ae60b6600e67
+    art_dhash: 6f89d3c5d1e7a6e7a6e793c71bc233926d464cec1d5d2bbf6eed268e975ec33e
 - card_id: iaijutsu_challenge
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: iaijutsu_challenge.jpg
     sha256: cd2e2d976ca8f90409c268795b8171017ce593003cdede60549bfd20608e7532
+    dhash: e2cc9f029f06b80ab012f512eab2de40de82b138a078a96ab9daa338930a28e9
+    art_dhash: e804c885f8adf30df209d01bed6bed4bc94d52bdb6a9ff38af65b665bca96d91
 - card_id: iaijutsu_duel
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: iaijutsu_duel.jpg
     sha256: 068e527debb834bc2af7cba8bbae18425fe456370d920618e21b4384e95ae0aa
+    dhash: c6cc9f12bd26eb06be0cfc14fc14eac4e4d6b154a0f8ab7aa33aa378934229e1
+    art_dhash: d3abd7299255fe57fc0fbc0bfc4af818780af94af813d952d642a0f98aa1a3cb
 - card_id: iron_mine
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: iron_mine.jpg
     sha256: 60d911106caf0c462b066452b98db439797789617f3cc425009832c58fce61b0
+    dhash: aa48eb609e46b3169b269a46f10cd184dc9cdb48fac0f270fa24e1b0f5300e65
+    art_dhash: cb8def196c51cb11f235e46161a1cd05ee29d273c9439981c1818341c2455956
 - card_id: isha
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: isha.jpg
     sha256: 3a105f191dcd5246c262874a743873d9e91683454a7c95b6b0f09af5edb01375
+    dhash: b5698d94ce6cb926f1c2a348a494a1669162b070b692a1b8adaaa998b1e80e4d
+    art_dhash: d332f114a565a5d5c949c345c246404e699b4ac38563c5e3d333519c28732831
 - card_id: jade_works
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: jade_works.jpg
     sha256: 1cab8dee021b426b9e34528c7161ee19a6a7f76de365266ac5eedea6ee209ef6
+    dhash: aa48e9609c72f438ceb8e33cdb48dba0d314f908fac0f2f0fad4e1b4f5300a99
+    art_dhash: 981f5c166c1e3a9e1adf3735d55eed4eee66f567f533f753e5dafe98e784e284
 - card_id: kolat_assassin
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: kolat_assassin.jpg
     sha256: a0524f3db086c8497c7449a2c0e433209c95707cd6797ed87fda69ecb8190edf
+    dhash: c2ccbe92be066d9aab42bd728d8a89ca9b669f7ce0faa3dab9f2a378a35a30c9
+    art_dhash: ddccd5c18251b3a1bca9acabf52d55553545498539d6590619c6bb577372172b
 - card_id: kumo
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: kumo.jpg
     sha256: 0cf6899d4d12b590e33bcbd07a6b079e906fc53e314860e00aa7afd068cf31be
+    dhash: 91f3cdd4c66cbd4cbaeab330ad38ed78e716b350b212a5c8a6b0a1f0bcda05b3
+    art_dhash: 7b4add93f575f6f5d24ee36a6338df185d1efd2c9f6c8d4dbd6dcd6bc719ead1
 - card_id: kuni_yori
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: kuni_yori.jpg
     sha256: 9ef82761e047f4fd1e76b7f240e526c6eae27a29d4a9e6ae365bbb26fb04a5c2
+    dhash: b1628b24866ef46ef87ab1a8b7908f10af94b730b692aa30a670ae70b6600663
+    art_dhash: e74adc6bd839b83dd03de1f4c59e6b926b9a2f081f891e495d495e5a5f0a5f1e
 - card_id: kyoso_no_oni
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: kyoso_no_oni.jpg
     sha256: 5ea224c47ab26d810f2a31a8b42333a3337775885694d38c57eb064fb033736b
+    dhash: 90b6c714c66ce068d568b12ca9a8f568cb54b150b692e588a1b0eae8b4c80761
+    art_dhash: c954855e6d75297455d3d353e516cd3ad90ad2a6c976e36dbb29b379b35bdd47
 - card_id: lesser_oni
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: lesser_oni.jpg
     sha256: f9c2492d646b293b4c4c9748444223846dd4fb04e11a96d153e8e34f93003ea9
+    dhash: b2d2c2b6e62eec84ece8d8da9bd8d3b8d2d4f350b7d0a828a830b128954801fb
+    art_dhash: df02dd8388e39ae4bae4dae4b0ec72ccb6cee52c554465d46494e55da5e984e9
 - card_id: light_infantry
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: light_infantry.jpg
     sha256: d5e2be0af865e69bab70b8df4bc85a372ddf9ca12f294d0fe7b8ac03b683c651
+    dhash: b0d2c6bccc6ee9f8c96cc46cc83cd83cfc6cf538b690eb28bd38e4b8b5581cbb
+    art_dhash: 91f615b7157f117f115609765056105f601759bf1137b036b81e79575877d836
 - card_id: matsu_chokoku
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: matsu_chokoku.jpg
     sha256: 3b412ced2dd4b83739bd3b5db73cf8788922699e5d487580255d6cb4cefab6ce
+    dhash: b952a79ea62aac30f4349408b85cd08ea096a33eb692b1f8aec8a6d894da0b65
+    art_dhash: d838d02ea02bbcb8e01b60157c064e4a504a5042c06ba0cea4878495ead96295
 - card_id: medium_cavalry
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: medium_cavalry.jpg
     sha256: 4d7ed3f94f68a47abba05a4af7b606d430c184219a2716d95e11844e8d9cc742
+    dhash: b292c47ccae8f1e0e1f0c6dcd9ccd2d4d878f710b692e0a8e828e4f8b5500073
+    art_dhash: d1f0e370e3f4e5fdc9b98edd085f124f33ce3346324a766b24e730ee356ea42e
 - card_id: medium_infantry
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: medium_infantry.jpg
     sha256: 3401e3b802c2d961074c825645838af16c9a37db6d748915fa10aeb8027a91bf
+    dhash: 309286f6c56ce4e2d79cc72aca44d244c290e1d0b690e338ad28b130b5580d43
+    art_dhash: 88b488d729cf2b8f2fd5c5d204b48d0936c7162987334625e68d174996a9a28d
 - card_id: merchant_caravan
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: merchant_caravan.jpg
     sha256: 386d34c57db81bf2b8e88f6184abb4b5461310089317c08fa4047ccde653d0d8
+    dhash: 2ee96be8bc50f488dcecc8c4cc3cce68ce50f318fac0f238ea70e938f53029fd
+    art_dhash: d917de9773b37cab746a747346f0517170537c3538bf3cdb7cb61e2a722e3e5e
 - card_id: mirumoto_daini
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: mirumoto_daini.jpg
     sha256: 12175bba0458ad16f648d1b9c58777b86785b861603f16a36cbe6df703d84238
+    dhash: c5b1af8a86bca338d074937ca45cc62e8c629db49696b2baa2daa2d2b4d283ed
+    art_dhash: ca3ec2df9257a2b3e09b621d333e326f2c4f4e6ece1704360c2718355c312d3b
 - card_id: mirumoto_hitomi
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: mirumoto_hitomi.jpg
     sha256: 81886ac57fd95fed46bb2f12fa51df4eb4a27c9b6f033ce5d80e969e0b67fc9b
+    dhash: c5b1af98a61cb4e29162931cb22cf09aa03693649692aaaaa4e2b26ab472836d
+    art_dhash: e8f8d1b148b4daf1a32f512f6492619f6b5664d6e41dc28ec6ddd05d92592673
 - card_id: mirumoto_sukune
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: mirumoto_sukune.jpg
     sha256: a61f47286ab2d9cfe4dc5b9db2155e198183daf1a8b9caf4b759a94982265c11
+    dhash: e590a79aa65ca948d3c4c6f4a674c678c55c933c9696a2baa4caa1fab0f280ed
+    art_dhash: db64dbe2a3e3a5eba5cb60c904be0e7e0c78ce6ace39847c957d953f8d6f250f
 - card_id: mirumoto_taki
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: mirumoto_taki.jpg
     sha256: c9f2a841b9ce02308af4bfc9c9ce083567af86e0ff2955c890c7f5839fe34d64
+    dhash: e580af98a698b798d2bce5bc8a50a2d087a493e49696b2baa4caa3eab17281cd
+    art_dhash: ffcc538fe38fa22d50bd44bd45be093c11fc2278a265c2d944e943974f9b35e3
 - card_id: morito_tokei
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: morito_tokei.jpg
     sha256: 8e27a9ea22cd3e87e82ec268a18f48b82de80d853f3f1cfd2a5c001143b27dc2
+    dhash: 90b4c734c76c968aae529e98b58ad70acf22f634b6d0e3bab6b0e9e8f4e84535
+    art_dhash: 24ccdec55e4a3e4aba4cba9c3e8ee68d61c67c8eb48535222fa51fa51f339e33
 - card_id: moshi_wakiza
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: moshi_wakiza.jpg
     sha256: 1bae900bb6dfebaeaa1e760050b768b5c44e1b2f8f9ba4093bfa52fe9a2c1057
+    dhash: 10b597a0c67cb308f9b4ab30b820f290db14f924b692f3b2b5a0eebaf4484765
+    art_dhash: 67246796d34b93da529dd3b6d3325e345834f8b0ccf146093389b99bbe939637
 - card_id: moto_tsume
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: moto_tsume.jpg
     sha256: f0224502248982189952fe57390c39571066af4ea55731c0277aa449f257955e
+    dhash: 98b3c394c62ce642d120b4c0b2c4d2cce936b310b692a598a5b8a9a0b4da014b
+    art_dhash: 9e0286a4a5b0f1b2c954e566c5aae5b1f068f2c2d097a46da34da19a9db3cd93
 - card_id: ninja_spy
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: ninja_spy.jpg
     sha256: 4dc80b3cb514733baf50254b1c42b4e678ace56e9181631e2f60d87c1fba0acf
+    dhash: 90b6cb2ccfacbfa0b4c4b4e0a332ad72aa9ab130b690e598b5b0eba8ecca060b
+    art_dhash: 7781f6a1ece3edc2ebc2eae26b646ab94b784331db69d168d4dddb4cda3bd99f
 - card_id: no_dachi
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: no_dachi.jpg
     sha256: 27abe8646fcaa48832d81fb0306b7e49fa2662b861cf90cecbd5878cd68b824f
+    dhash: 98e28aa488ecbb38e474d40cec7ccc1cee18f428b8e2bcd2a552b582ba6232e3
+    art_dhash: b72ef73cc8163a2b0829a8112847c83794569c5f18df540f5c0f5a0ed90eec0e
 - card_id: oath_of_fealty
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: oath_of_fealty.jpg
     sha256: 8a70b016999bc66a69a97635f72e9297152099207dbc9bd1a3fe1db97b5d1d64
+    dhash: c2cc9f52be26dcb2ad92d61cc39cc73cc73ce178a0f8a7faa9daa178934a19e1
+    art_dhash: f4705dd954d959dd9bc8b64fa58de99f8f8f97cb93438f3f8e1a862e873e931c
 - card_id: ogre_bushi
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: ogre_bushi.jpg
     sha256: dd56f23265980ccad8bd4e5a42a08023aa37414b5250ac02b7a38fb758e20d06
+    dhash: 90b4c3acc66ca566d266f2b49b8eb99ae11ef130b690e5b0b4b0ea30f4ca07bb
+    art_dhash: 6935d1b3c6716673465bee99669a77073386728f9187fa91e39da39d8a99c913
 - card_id: otaku_kamoko
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: otaku_kamoko.jpg
     sha256: 676bd48596376bcdea5c34d2c9b4644e3903cec1d7741eb4a48817deb1c1120c
+    dhash: a6bca798867ce8c8d0b4e0f8aac0f4f8d17cfb10b692a33aa968acc8b652424d
+    art_dhash: d4e4b1e228ea68d951ddd1bcc0f8cae4ca60cae1cec158bd61eda17b215bb537
 - card_id: outflank
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: outflank.jpg
     sha256: de3fcc28dfdab33343d2df56ff1151702db9c94a6f24d31e1a77baac21b3f3ca
+    dhash: c2cc9aa2be46b276b89aae1eb31684d28c96953ca0f8a3fab3b2b17a935a13a1
+    art_dhash: 4b72665bb31d79cdd0d7dc47cf35bb0b670fcb4348e18ceba8c9ad4d88cb18d3
 - card_id: rallying_cry
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: rallying_cry.jpg
     sha256: 66dc81171e2a616141469f8a725c0aeae8136d0d2fa4cae9e2c5fc9d226a6137
+    dhash: e2cc9d92b776b5709d4ccb36c958c4fc8afca77ca078f5fab1fab338934e31c9
+    art_dhash: edb8a90ca9afab4fab678c9b8b71834bd34dde4e8cfb8edd8fcf42fb367b140f
 - card_id: retired_general
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: retired_general.jpg
     sha256: e1a8b73afa98cd185934f5fdca90b3e108e56cffaf4add6d8de03c56180259fc
+    dhash: aa49ab48b7009308c784dfc4c9e889f0e170bb48fac0fad0faace1b4f5302699
+    art_dhash: 47005703df03bf019e8137cb774b5be145b767b26376625432553155a33d873f
 - card_id: ring_of_air
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: ring_of_air.jpg
     sha256: 1513b0e279fa3c897113851df511d9d6c45d64a7e7828100fd0677290cadc43e
+    dhash: 477ff6a0df00fea0f320f6e4f4e0f4e0f4f0e178e178ee78f368f5e8e378354b
+    art_dhash: ff82fe31f0b1e391e631e473e673e653e0d3e0d1e4d1e4f1e2f1e0f1ecfae8da
 - card_id: ring_of_earth
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: ring_of_earth.jpg
     sha256: 839a972a84e05eaa5f757c786aa0034611828488c3a00d7a906412e2dc698621
+    dhash: 314ff610df00e6c0c244c2f06074c2745078e364e178f970f5b8fb28f3383b69
+    art_dhash: c644e6c0a2c1826384e592a9a469ca79e679e47b8473916b927b906da039f331
 - card_id: ring_of_fire
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: ring_of_fire.jpg
     sha256: 24547a664ec1f34073f9b5c3d58355d7a971ea56d8a2ba58508f8314fe79e048
+    dhash: 436df6b0df40fc40fe40fd00e0e8e0f0e0bccd4ce178e758e3a8ebd8e33839f1
+    art_dhash: ec22dc21fe61fe61fe4df659db31d833c8f5c0f5c0e5c0f9c0f5c173c09b4ccf
 - card_id: ring_of_the_void
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: ring_of_the_void.jpg
     sha256: fe1de94bcb0e42cd2c841596ae8ffadb75b2f566723512eaac40e9812821213b
+    dhash: 034ded41ff05fd60ea84f0c4f1c0f184e1e4e354e0f8f7b0e3a8f2f8c71c16c1
+    art_dhash: ed60f511c7d1ded1f6d3d6a5f4c3e8f1f1a1f1c1e1e1f381f183e1e1d39952d9
 - card_id: ring_of_water
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: ring_of_water.jpg
     sha256: 2bf71bf9e0034685e68276f1f439a02797f85a416e53033dfda461e611a710d5
+    dhash: 436576105f007f386eb06cc86ce86ae864f061386278757871d87328632c3e31
+    art_dhash: ff1eef9c9fb89db8dcf0dee4dc40d8d0d8f098f6d8f692d6f6d0ecf1c8fcc8fe
 - card_id: sanctified_temple
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: sanctified_temple.jpg
     sha256: 19e3fcf7c13f045b6574362dcec5de1ae8054d428d54abe2319a6baa7dbb5bbc
+    dhash: aa49b968bd46f702e380e784e2cccc64cae4fb48fac0f270fa64e9b8f5300e2d
+    art_dhash: 6f020f829f82cf808f8093808f81cfc185c365a38ce3a9b39973467234b034f3
 - card_id: sanzo
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: sanzo.jpg
     sha256: 739067173259b2dec28510aeeeafd22197b302e3f78ebe36b928e88c0deed89a
+    dhash: 90f3cd94cf6cdd84bfa8b338afb8bb389b34b3f0b692b5d8a4a0a1b8b4da067b
+    art_dhash: bdca9b89d7853794e67cc1b7a7bed73e4e9ed99ee71f729dbb1db71b345a23d6
 - card_id: scout
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: scout.jpg
     sha256: 7bbe719d71202be493df4b05cd919c645e69de8a46d45774d45077c74b025aeb
+    dhash: b0d2c476cfa69f82bdc0b938b0eaa7c28d86d350b650ac68a438b6a8955802a3
+    art_dhash: 5b883fe03ee0b9f0f8e0db94f23ef16cb0e4a7f4e598cf62dbc0dbc04b012b01
 - card_id: shiba_katsuda
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: shiba_katsuda.jpg
     sha256: 9bd79dfc0628d3cb5468ff06eba5bbcb49b19fcff597fc57191cdf14f303a695
+    dhash: b6b2879ca668ae08b448b218a9d8d4d4d2a4b320b692a030aab0ad7094d206fb
+    art_dhash: 9524dd19e421e8bcd847e4c4f33cf91c71c459ca58caaacaa8d1aa91d4b134b4
 - card_id: shield_wall
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: shield_wall.jpg
     sha256: d45fd4cd38ee44746ffbf0629ef1e18eda303edb0abe13d26cc9861b8d66e4ec
+    dhash: b2d2c27cc0fac3f096f8aa64d764d528d258f750b690e828acb8b6b8b5500aab
+    art_dhash: 81f609db6f762e6d326fb37b96fbce36653b653355722656e556365c9e5e524a
 - card_id: shinjo_hanari
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: shinjo_hanari.jpg
     sha256: be9f2b8666ce4ff45b0af6cd7d1b71eca700d1a8f56e23808f6ff8b1cd686db7
+    dhash: 839ca798873ca58ad5cac4d4aa6c8a4ad29ebaf4b692a2aaae4aae28b472472d
+    art_dhash: cf8499d3a5dbadf54da52da90cca535352b2d267926d3265da6c62c5898f22f3
 - card_id: shinjo_tsuburo
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: shinjo_tsuburo.jpg
     sha256: b944efd42bafea031d301cce013c093f41b9726a50f2d1ffcfc6566d65bb8df8
+    dhash: 82aca798875cebc8c674e0f0a158e370b724b634b692a3aaaa4aaa9ab5524325
+    art_dhash: dbe493d2a77a1a794c79c578c4b8c2acc32ccbccc9cd6279e739e733ef13ad17
 - card_id: shosuro_taberu
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: shosuro_taberu.jpg
     sha256: e101a290a806145ebc3e292c2a7af5e1d9066d148d7442ae508dc4e49d8d7b02
+    dhash: 94bbc714c648b728d738edd8aed8ccccc5cca3d8b690b328b838e768f4c007b7
+    art_dhash: d636ee3a6f1b6e15096cdb6cdedccceccecedbc61cc71cc31ac309c708ca99c6
 - card_id: skeletal_troops
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: skeletal_troops.jpg
     sha256: dbed7dbd026405368efd7bdeb4c56fe3219611ae93aecedf43d75f8067988577
+    dhash: b292c4fc859e9e86b6c2b3d2a5d2a9b28786d714b690ed78bd30b318b5500a5b
+    art_dhash: 2dc3fec14e61cec9ce51d771b569a58944ab8d89db89e699d9b1cda19f856693
 - card_id: small_farm
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: small_farm.jpg
     sha256: 9cb0eb449f234fb563a517fe43d5216dd0da68e4583480edd0892635f9e192bb
+    dhash: aa49a968bf62ef00e304e606e80ee89cc7bcdb48fac0f250faa4e1b8f5300f1f
+    art_dhash: 2700c308030a07000f010f033c08ec43bc12b007b1dd30be070211b4183d3f83
 - card_id: solar_eclipse
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: solar_eclipse.jpg
     sha256: cdab7154446aa210cd617c2a2d093e78cb6fa1eecf8f8ba4409e0194fd9e2274
+    dhash: ab30b67294369576832e8796954a9a5ea5569146a578ab40a848a528a45aa439
+    art_dhash: 34bda539a73f0b3727bb849d27c937230d7e1d658c4c121528b796e7cdfc4921
 - card_id: spearmen
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: spearmen.jpg
     sha256: c0cab9d3b7ee4a3644cd498432cff0a68e17332a52de4f206fc1e83588b933e7
+    dhash: b292c27c845ea4d6947296b28a1288528c36d510b690e538a830e338b5580c61
+    art_dhash: 896aa9b358b56e786c9c2e9d2a983a4916253418b079b0391059a87918595c91
 - card_id: strength_of_purity
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: strength_of_purity.jpg
     sha256: 369add069657e2f0e893daeda36dbf7d02db8db35f470ce6fd2750b02e3e4c81
+    dhash: c2cc9f0a9f468c668e0aaec2acf2a8ba9eee817ca278f5eab1fab278930e1de1
+    art_dhash: cd5a5c5b5ab31ab35c875a635ee15ee15ce1dcc9dc3dd8bd30bf3cb7dca77227
 - card_id: summon_undead_champion
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: summon_undead_champion.jpg
     sha256: 799e8e22a0902f469d8fe36c23ccfe9cf23aa425fcb061dc00711762022d98b2
+    dhash: c5ccfdaca2dc8adeacd6ed96e512a652c8d4b8589cf0d5b0df38dee0cee01957
+    art_dhash: a2c6d34fb4c5dc4b8cc554adc5add5b991c9c98983a8c72dc32d841d5ced15d9
 - card_id: superior_tactics
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: superior_tactics.jpg
     sha256: ef50b9b71549f042e54618268a26dd677f7b086aaf0dd0a6ba30923e4f4447dc
+    dhash: c2cc9f429f02b3e699e2b9eaab62a172bbc89f64a078e36ab56ab1b0a33a3be1
+    art_dhash: cb7362f162f16af5b9b9f9d4f3d4cb75d765d2e1cbe9c328f3aabbf2edec73e6
 - card_id: test_of_might
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: test_of_might.jpg
     sha256: 113b142eb0d590ed017ea993048ad2f9eba49c41f04d528f295ea6448cdbac14
+    dhash: e2cc9612bf16e232c102e386b5f49742c69aa534a078f37ab5bab378932a35e9
+    art_dhash: e0068418c608a1298b41cbc3c382e591e959cb516b617f602fcc6fcc4e530e33
 - card_id: the_fire_from_within
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: the_fire_from_within.jpg
     sha256: 39f3913352089a3fcae4f46d2d25ccbf76873eb497d431105bf35d6bbb71cc8c
+    dhash: b5cdd6ccb434f478f528e948f060c560cc74e5189cf8d950dce8dd48cee012a7
+    art_dhash: ec2d6d3d4d3d6d356d3151b172a553a6d185e1357b314a314ba543b149f148a9
 - card_id: the_monstrous_war_machine_of_fu_leng
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: the_monstrous_war_machine_of_fu_leng.jpg
     sha256: e3364ff7f2f227be88cea13c37d8cbf560fe3f7353f21ab18493a3339e6fb7a5
+    dhash: 90b5c794c74ce860d230e6d8bdc8f5c8ee34b350b692e7a8a7b0aac8a4da09b3
+    art_dhash: d876907ab33be61da2adc4ccc49ac5a2e9d2fd64ed65e863a956ee7a954bab55
 - card_id: the_mountain_keep_of_the_dragon
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: the_mountain_keep_of_the_dragon.jpg
     sha256: d22887d84ab0772aa801eb3d5193d209a8b4bc130ef12cae8e05b8db2193c061
+    dhash: c5918f889e369f78be3cacba853c831882b889bc8ab8883897c28f8abe329599
+    art_dhash: ff8ffe27f547cc63cccfd457d64d932793e392c793e58b4d210f106710ed098f
   - role: back
     file: the_mountain_keep_of_the_dragon__back.jpg
     sha256: 96c93813f2f3b394f2788301cf6dd97ae1a24989f4955f33e5416d2a5af07063
+    dhash: 7169ed559281b1c97389ee6dfdb0f9e1b4c39f87ba9ddcb5d24de4d9baad66ab
+    art_dhash: 75c659955fa917297a4b56675ccf98efb9aef9bce51de678ae727ce55de03dc5
 - card_id: the_rising_sun
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: the_rising_sun.jpg
     sha256: a2bffeaa1be8ca529ef33b43b453997f604dbce84819ae848bd69b66f1b84b80
+    dhash: a9fcb53aa55699cebf02fc32fc70fe78fa32bc348478a790a860a068a06aad38
+    art_dhash: 31ebdb641f80f7a0fd20fc38fe1afc58fc68f668f42bbc3cde3cfe1cf61b391d
 - card_id: the_turtles_shell
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: the_turtles_shell.jpg
     sha256: 2be0a6c79c5428ca7eab264c8157ac731016003f126ed7d2228198632e182499
+    dhash: e64cdec2b146e1f0e3c6d8b2d31adab4d8baed7cb078f12ab1d2b33893221981
+    art_dhash: f35c81f984a1c3cb8b499129b2996499e18e951abd3c94ba94b2959df27d5737
 - card_id: the_war_fortress_of_the_crab
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: the_war_fortress_of_the_crab.jpg
     sha256: c71efe0dfd61dc82a658d2ee3d67d91f8c9a4f27d295e53b70bcf2ccfa019670
+    dhash: a3e59788b8f6b6e6f4f4c1f0cf749b749cc0ab8883988da49fc09f18be700a99
+    art_dhash: 245ee57f88ff81ff07ef870f2c5fb0bf31fd33cf779d3e3c7c7c78f1d967a993
   - role: back
     file: the_war_fortress_of_the_crab__back.jpg
     sha256: 5d97896300e951f5dba3070a3737ef77611fbc317aeabf47889d5915a561687a
+    dhash: 7161ec159063a8a55659247bd07bb5398da39d45aad9da25d2c5acf99a6d7225
+    art_dhash: ad596a2b4c8f5a5e4355d4999213a513ae93d487d5a99caaad243513d9d53c5c
 - card_id: togashi_rinjin
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: togashi_rinjin.jpg
     sha256: 6830f01bfcac52ca2435c4b42a6c8a32ac2f05326f5fe6d1fcb8b64f52ac4869
+    dhash: c5b1a79aa71caf88ff04db149f869f86be068c349696a2aaa4e2a3d8b4528345
+    art_dhash: db04d682f713b509f711571933193e193c113f9337933f831f855f05ee217461
 - card_id: togashi_yoshi
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: togashi_yoshi.jpg
     sha256: 5fb2c34ef5e49382bef64bd2775354aa849558aab736a54ea98710f2b5c907f9
+    dhash: c591af9a863cb67ea73a9d3c8b388e788cf4a7989696b2baaccaa24ab67203ed
+    art_dhash: 271bce5d5637af3faf3f353b35361f371f3a561c9f3d1e7dbe7d1cfb38d329a7
 - card_id: toku
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: toku.jpg
     sha256: b8f5a0b663651e6ec7cff31cc106adcc3f355e10060e725c6f35aa84cc3ae613
+    dhash: 90f595a0cc6cb9bafa34e958ecd8c968d99cbec4b690f3b2e4a8e7aaf4c04b6d
+    art_dhash: 6c9d75b1d3bbbe9b325dc36b91ee916cfcacd8ecd17553751259231b354f79c6
 - card_id: tomb_of_jade
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: tomb_of_jade.jpg
     sha256: ac826d5effed35453d0cef73ab93d47882fc6a75bac01877c5c823c6fe70e0f3
+    dhash: 35cdf6988d9ca8daeb8ae54ad318d8a2e308e1189ce0dd88d448dfc0cee03227
+    art_dhash: 15c4d96cdaaddaacd3cd95d585e5cb65cb476b9e638e646e74d471901aa05222
 - card_id: torrential_rain
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: torrential_rain.jpg
     sha256: 5e731a35030e4234ccfa65100a461339486bcba361c3f0de0a291ffa81c17e8a
+    dhash: 15cde9b8b8b4dc1ab194bcb699b2e170caf0ed189ce8d968de88de48cee01057
+    art_dhash: f8f99c54b99cebccc98ff289fc59ccb0c8d970d8589e915ec1d4d1b8c37d166d
 - card_id: toturi
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: toturi.jpg
     sha256: f66fa25988221c870c828451ad9589b5ba16a15dbd3d4e0afdf6a371a7066b79
+    dhash: 10b593a0cc6ce438c0bce31cf688e504d664f634b790e3baa2b0e6bae4d8472d
+    art_dhash: cd6c9816349b241e489d452dcb1ae662a6a2b682d2936b074c57252524338433
 - card_id: unexpected_allies
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: unexpected_allies.jpg
     sha256: 0df50625274d0c971a1654598c4661bdd02f3a949d8aab0c960c49ed8de31881
+    dhash: a7a2ac50a68aa236c666d9e699e2b3709d9cb18ca5f8a540aa08a068a45aa431
+    art_dhash: c61da67bcb73ce33a6333570cbe1721a31826df963f96375335e79ac258e2f8f
 - card_id: wounded_in_battle
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: wounded_in_battle.jpg
     sha256: 0dc7563ba38c481cebb77ef56e05cdf0f6f4a0f3f90a297e0421ccd711254928
+    dhash: c2cc9f12bf06ebc4e3ccf204a36ab59293c6b968a078a37ab35ab17aa35a32c1
+    art_dhash: d3e2d3c2c3c2c3c6c3e7eb83e203e25946d55375db75e8cdab8bb3eb35e32167
 - card_id: yasuki_nokatsu
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: yasuki_nokatsu.jpg
     sha256: 84becc34b612837559d68f048f9fee88735ea421f536eea1d870d2add4c70982
+    dhash: a2638fb4a64ce388d1b4b188a760d3e482a4b650b692a832ae70a670b6400653
+    art_dhash: cbc6a39aa1b3611d63d9e3d0e1c4eb98cdb0c670463161f52ce32ab392abd2fa
 - card_id: yotsu_seiki
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: yotsu_seiki.jpg
     sha256: 293e2ef0263679273ed54c57be738d0ae1e0e8147deb3bac6e233d8edf032b21
+    dhash: 90b5c3b0cf6cb5f6ba7ab070e270c8c28e5abc34b610f1b2aca8eab0f4c8074f
+    art_dhash: 6dd9cdf9d331b614fc78ec58d458d71ac658d65cd1e998b39ced1e6d5c1d7c1f
 - card_id: zombie_troops
   printing_id: battle_of_beiden_pass
   files:
   - role: front
     file: zombie_troops.jpg
     sha256: e7cb3b443b09c56016c1709954b9dfac6b1bbb636a57a156b75dda327df5d7a5
+    dhash: b292857e886ea8b2baf2b84ab94e9c969096d114b692ed78b9f8b5b8b5580253
+    art_dhash: d0d978b074b85adad25dd25cfaaef1e7f14fd14de14f2cc13d8998c86589628b

@@ -6,1113 +6,1485 @@ images:
   - role: front
     file: a_growing_rift.jpg
     sha256: 77afd1a63b2cc9806457c6641fcb0615f9a91a76e0a333e9652cd93c6bb603ab
+    dhash: f54cf22cbc06fa049c98d68adacaf8caff06f714d8a8d6accce4ed28ee886b29
+    art_dhash: 781478937c01fe13b6321cc6398bbc89b485a455aa6592e55ac562cd3cccb8c6
 - card_id: aikiren
   printing_id: the_coming_storm
   files:
   - role: front
     file: aikiren.jpg
     sha256: 5619eb861d119c4686c9db806b9a3ce6844291704e0846885451865a9d2abcec
+    dhash: b8d2b872fb2ef2ded1feca3ef8b8acec8beef1d8f2f0dda0fad0eca0f180e210
+    art_dhash: db2de32fa6cff6dfd49ed1fedb7f963a9b3cb974fa997cb83cee59265be793c7
 - card_id: akodo_iketsu
   printing_id: the_coming_storm
   files:
   - role: front
     file: akodo_iketsu.jpg
     sha256: 8fc1fb6983259a07dddb514406f7ab5aadbeab484bbbe9ec5dc66bd2b543dc95
+    dhash: 8a63bb32c116c868c666926e8a6e8f6e87e6cd40d2d0cae8e438e830ece8f210
+    art_dhash: a193a313c15c8829a6d78e6701670e66324e304f0e7f0e6f176f8767076606f2
 - card_id: alchemy_lab
   printing_id: the_coming_storm
   files:
   - role: front
     file: alchemy_lab.jpg
     sha256: 0c5d7b9f6e229327b4872f951a370c7e62d2ed887003679140675ba42af1a91e
+    dhash: baacf078f1f4d1bcf1dcd5ecd5f0ce62ab22e320f3b0eec0e8f0cb6cfb20f2b4
+    art_dhash: 4178a15aa999a995239ba0bfe19d62cf62cf51ef45f76df70dda4dc855301d30
 - card_id: aramasus_mask
   printing_id: the_coming_storm
   files:
   - role: front
     file: aramasus_mask.jpg
     sha256: ea4dc4b2155b36dc4a558b700e5df6bee8fd347dd732e58d7db15b790a005795
+    dhash: 9e529b92bf3c9ccedd86dac2e962f4aeb330e168c468db44d684d354e0d0733d
+    art_dhash: 9fbc7f1c9e167c6e398f2a47a993adc394e1dad1d9635961e989e8b529af3038
 - card_id: aranai_sensei
   printing_id: the_coming_storm
   files:
   - role: front
     file: aranai_sensei.jpg
     sha256: a121141e120aabf97ef45461c04a0435035c56bbc688218adb069d6e38fbe925
+    dhash: fa24b09cf89cfc1cf49cf59cf95cea5cf258fa58fd28d2b4decccea8f72072b9
+    art_dhash: fe50fe50fa12fa33fa30f320f328f362fb72f948f968fd48ed58e558e69cf68c
 - card_id: armor
   printing_id: the_coming_storm
   files:
   - role: front
     file: armor.jpg
     sha256: e05a8f8c1c0b08f3c9286a7a1e23d20d881ff2ab913b93c783cc33e77d5c6890
+    dhash: b8e2b162b8e2a33aa2bea2be819e815a81cee39cc14cc4d8c524cd28d334b330
+    art_dhash: 3aa3786154cd477d223f279f46bf46bf4abf59bf05df079f117f136d136d036b
 - card_id: arrival_of_the_ivory_champion
   printing_id: the_coming_storm
   files:
   - role: front
     file: arrival_of_the_ivory_champion.jpg
     sha256: eb2bb8fa13f0310d09c30baa6a0b8c5d077010767ef27ef9b772de3c3cd01d5b
+    dhash: f148f760f190d1a4a1a4d3ccc14e817ab326d794ca24c4ace2d0f150faa06729
+    art_dhash: e5a8d5a8f588a1a2a9e269f241524352d346a3c683c7ab4fa0c9256d25686179
 - card_id: ashalan
   printing_id: the_coming_storm
   files:
   - role: front
     file: ashalan.jpg
     sha256: 6d450135b0f3d0bcbd16c1b8f82f7bf5927a14995cf6c13242c9fde722f51d53
+    dhash: 94d2b062996c9d2eb09cc59c878c8a18923ccb68c14cdd5cccecd5acd440acd2
+    art_dhash: b82e8b6e19661e3c7cbe649e439cc48e838e83968586978c1a0c0d7a14fe932e
 - card_id: assault_unit
   printing_id: the_coming_storm
   files:
   - role: front
     file: assault_unit.jpg
     sha256: 83e3c30894b975e6fc02b3ba0716ac39c1677ac9f1bd39a053b989004f73b1a3
+    dhash: 9a7398d2c9a0a3849ad6cb368ab69534a568d328c0f8cabccc5ce8ace8d8e0d8
+    art_dhash: 11b9d380438351943a5b76d9909f561b9333dba394ab143a353b257a434a42ec
 - card_id: auspicious_arrival
   printing_id: the_coming_storm
   files:
   - role: front
     file: auspicious_arrival.jpg
     sha256: 29a465ad475be2d8ac1c91a3058412aa8fc136668d27edd30a2671d4e9155809
+    dhash: b4a4a3d4fb18f61cf446fc04fa20ee00e338c69acd9ac5eae1beed82c7d864d9
+    art_dhash: f398f318fb08ee1aec16ec46f0c7f98bec52fda0f430f690fea8dd0ada10f132
 - card_id: awakened_naginata
   printing_id: the_coming_storm
   files:
   - role: front
     file: awakened_naginata.jpg
     sha256: fba5b71b65442d3bdc55b20f27e7bd0bfbcbaa360ce4b009c6f38dfe98b12eee
+    dhash: 995299929bc2e398f59cd84cde66d37af378d334e258f560f230f150f0b0673d
+    art_dhash: e34c33e19fd9c7d8d38ce18ccd4eb4ceb06e9866d877be672e6b2b6dc37ee27c
 - card_id: baraunghar_scout
   printing_id: the_coming_storm
   files:
   - role: front
     file: baraunghar_scout.jpg
     sha256: aaf56258b86577918b5ffeb7c05eed241eb68315ea6cd1e775766fcd9ea71763
+    dhash: 94d2acaa996cc86cc19ed896ac2ea8c6b0e6e070c14cd2bcea54d5b4d4408cd2
+    art_dhash: b82e8b6e9966c23ac8cc918dc3969892318a580d146e58e650c650cb52c660c2
 - card_id: battle_attendants
   printing_id: the_coming_storm
   files:
   - role: front
     file: battle_attendants.jpg
     sha256: d0d3ad352efa45c120aafa8258a323ae9f1d6dbb2aa1fcbba89034377c3a62b7
+    dhash: 9d539d02cc0c8b0cc7069f068adeba76e262d32ce2d8dca8dca4cd6ce8d8f0d8
+    art_dhash: dc069a0c1f84330697029703178329852d2a3c8b5acb166a5639623142756667
 - card_id: bayushi_akagi
   printing_id: the_coming_storm
   files:
   - role: front
     file: bayushi_akagi.jpg
     sha256: c0d9092a6be4b8291188b4a3376079f0942ce4fdc5df4cf414751bd56dd98f59
+    dhash: 9ee29b92e1f8ba66fb70d4d698e6fb54fb98fd40e2d8e938f9b0f9b4fde0f210
+    art_dhash: c3fce1f47ab27a37eb7eeb70f2d0a6d3a8dfbcf6b9e253ce535e575ed29cea08
 - card_id: bayushi_fuyuko
   printing_id: the_coming_storm
   files:
   - role: front
     file: bayushi_fuyuko.jpg
     sha256: 62b0dd9f2c2a44134b0ab00271b9d8b739e4b435c9e1bcd4480274e41cc2c997
+    dhash: 9c529f12f980fd98e998f296fb40b9d099f8fd68f0f8f470f3f0f9a0f5e0e3b0
+    art_dhash: d50cf09cf1dcbdc8ed8c798cdb9cf692f690f6c0f240b3403bc8316830f838f8
 - card_id: bayushi_jinn_ja
   printing_id: the_coming_storm
   files:
   - role: front
     file: bayushi_jinn_ja.jpg
     sha256: 17482b437d2b1e4684404e1f6e83fa6c60e7753e3a37fc28383284c42da8472a
+    dhash: 9cd29f32ff349f34966488a4ae5cde5ccb5ced48f2d0db70e9e8e9b8e0b0f210
+    art_dhash: ebb8ef3a9f12af32ae322e52543698a488b6585a0e4eae4eae1a8e489b4c8b6c
 - card_id: bayushi_kotomuri
   printing_id: the_coming_storm
   files:
   - role: front
     file: bayushi_kotomuri.jpg
     sha256: 88d6b59243a3dbc05ae125ebcbf9ed9061c27966c5b8ba2b4100e7cda0263876
+    dhash: 9de29d32fec0f080f2e0e260f260e1d0e8b8fd48f2c8f330f1e0f1b4e1e8f210
+    art_dhash: ff40fe80f880f180f2f0f2e0e2e0e260ea70e368e268c244c1c4e8d8e898e8b8
 - card_id: beikos_bear
   printing_id: the_coming_storm
   files:
   - role: front
     file: beikos_bear.jpg
     sha256: 857e570b518fd200f38e968e43f75945875404f07520b5b01124646a3247e0a9
+    dhash: bc42b3329946d966e0aee49cc4acc2ecc27cc41cf568c4bccc7ce56cd334b333
+    art_dhash: b7426b405b65f497e0d7e0aee5adc58ec49e848e84ae84e686dc82bc82f68276
 - card_id: bishamons_bow
   printing_id: the_coming_storm
   files:
   - role: front
     file: bishamons_bow.jpg
     sha256: b3593d0b44403cfb2c2cc83713a2a387e4dad83a80d41e2349f75149e038861d
+    dhash: 9b929842c91aad9cac1cbf18bd189c389938cb1ccba8e6a8ced4f960f0b0633d
+    art_dhash: 9d19991d158c598c4d8c4d0e5c5c6d1a6f8c770c7b0c758c3d183f18383c399c
 - card_id: bitter_lies_technique
   printing_id: the_coming_storm
   files:
   - role: front
     file: bitter_lies_technique.jpg
     sha256: 4ff44d88dbf912b9bdf4454217919164b5b20120f569e08b8c45c602914cc3b8
+    dhash: ed7ce286f9669a34d8248a60a408ff12ff20f700ce58c668eb68e250fe806729
+    art_dhash: f3a4f332b3a332bb3c7a18ba1832f0325261126247186804f634f618ff29f729
 - card_id: bleak_lands
   printing_id: the_coming_storm
   files:
   - role: front
     file: bleak_lands.jpg
     sha256: d8cb5ab5c79a792ccf32eca8358565ec0959cc1c859c79b727a69f6d019a4ef4
+    dhash: fad4f898f83ae7c8a4e8fe20ef308e208f20f480cc28c758cba4e110fe806b2d
+    art_dhash: df39e834fb58cfd8ca48c6e44ce40499ae109910de209738cb1a5b142c110f99
 - card_id: bo_of_ritual_blessings
   printing_id: the_coming_storm
   files:
   - role: front
     file: bo_of_ritual_blessings.jpg
     sha256: 4d7da4e64aace749a9e2fd6921f47283b1d4dcc75d93832f25ca212174f833dd
+    dhash: 9cb29892e8308940b188e82cc96ac61ccd16c31cc65cdc50ea50f920f0b06739
+    art_dhash: f138c098ca5859463342213c61c44b96d326dc4648199375a7c68f1e9c5f1ccf
 - card_id: bonds_of_service
   printing_id: the_coming_storm
   files:
   - role: front
     file: bonds_of_service.jpg
     sha256: 9d635c1889f73ae21b03a3127644b57c14a4dbbd1488979e490c1653c41cbcd2
+    dhash: f56ce11ca800a1809584c1e8a3689fa48f04f700dad0ed28e648eb18fe806f2d
+    art_dhash: 99006c10d990c18041854984718630c203c500e481b4477d69393f3a1fb61b4e
 - card_id: bookkeeper
   printing_id: the_coming_storm
   files:
   - role: front
     file: bookkeeper.jpg
     sha256: 3b9ed8c9f2e330442caa1c4c5e6b395f0cd708abdb58607e53754706313a83cd
+    dhash: bac4f0bceb2e8f2e991e8d42f0eae382bb22e330d0b8d474e978f170f320f2b4
+    art_dhash: eb660f2347af1ba31f231b2b3b9b318b31123b512a458ae4aaf4e2baf38cd7c5
 - card_id: bountiful_fields
   printing_id: the_coming_storm
   files:
   - role: front
     file: bountiful_fields.jpg
     sha256: 71f9754231ea5f992024eab5cddb50d58bb122e3598c8a429205922634f8ef02
+    dhash: b2bcf2cae780cfe0bf8cc4a8e938c8289b22e320e2f8d5a0d4b4eb24f138f2b4
+    art_dhash: ffe4ab40af016be01bf01622b6b26aa79ac29df60dbad4bed5b83f90d1c6523c
 - card_id: carpenter_shrine
   printing_id: the_coming_storm
   files:
   - role: front
     file: carpenter_shrine.jpg
     sha256: a3e11ac1d9d4bc226a45208c8f6539baa1da3a426db30aa045288d0320a6725d
+    dhash: b69cf19cfef8fed8fbecfcecbfe0b77c9b28e330c6bcead8f1b0e530e738f2b4
+    art_dhash: fd04fcf0fcf4f4d4fe5cf66cfe67dee7f3b7fcf7fcb3faf27edaedf0e978e77f
 - card_id: cavalry_escort
   printing_id: the_coming_storm
   files:
   - role: front
     file: cavalry_escort.jpg
     sha256: 2914d91309e8a669141cca1bde5b92481ab103855a00d0bf973237c8d8643aae
+    dhash: 9aa398cab6c4acc4b38482c6e54ccdcc8c54d324c0f8d8c0cd2ce0bce0f8f4d8
+    art_dhash: 6ec46c825cca5ca86602638225c226f2cf63cb4289ec89ae9dce9d469d721cf1
 - card_id: champion
   printing_id: the_coming_storm
   files:
   - role: front
     file: champion.jpg
     sha256: 2107fcb5fed06fe138cbbc0b48b2da2b1e404149a7f76b027d5f3dad845671b7
+    dhash: 94d2b062996c996683e289c280c6c1cad2b2c3b0c14ce49cc544d5acd440a4d2
+    art_dhash: b82e8b4e996610e321f343e186e103c321d08b4e706221ca81cace50b292b2a6
 - card_id: clay_yojimbo
   printing_id: the_coming_storm
   files:
   - role: front
     file: clay_yojimbo.jpg
     sha256: 39ed5e49da742aa3776f876026f24a5a6d962e1b17dc015362662aecf66f1345
+    dhash: b7cab232b2d2993a811ae01eb10e84368c32ec30c14cc66cd4a4cf28f334f330
+    art_dhash: 64d166d1531d19190919451bd01dc61d7207614f208f429f441b0c3b0c395c39
 - card_id: cloth_market
   printing_id: the_coming_storm
   files:
   - role: front
     file: cloth_market.jpg
     sha256: bb283440426c3205c9895b19c5fd39f7b84430b5e285b01300fd8c7d1fbe2058
+    dhash: bbd4f138f6c8fe90b320b398e3cacf3e8f22e330e4a8f990f1b0f960f320fab4
+    art_dhash: eff4eee4ea84fe09f8c2fa88e33ee334e760e7846d8ce31ea372b3c69b9f5b3e
 - card_id: contained_at_court
   printing_id: the_coming_storm
   files:
   - role: front
     file: contained_at_court.jpg
     sha256: eec89c74cfc7d873edceb3a38bcdd05f96b0493f6553d27bf11285d9170159d5
+    dhash: f354e38ce70ec64ccb8e8b2a95aa85869f86c784ca80d664d524ed44fe806729
+    art_dhash: 8d8c4f069747a646044616c3128b128d1ba50b6998e7a9b5272b29c30da7058b
 - card_id: daidoji_ryushi
   printing_id: the_coming_storm
   files:
   - role: front
     file: daidoji_ryushi.jpg
     sha256: f7f5829a14ec57131b38d0a91be5e1eba575a2af96b07809ad18493893196e51
+    dhash: bcd3b112f362fa74f6d4f354e270f3eab726ed48e2b8caf0e2d8ebd8f0a0f370
+    art_dhash: f368f32af66aec6ad4eae6e6e456a65486748670b670d1b9f5eba6967717a271
 - card_id: daidoji_sutebo
   printing_id: the_coming_storm
   files:
   - role: front
     file: daidoji_sutebo.jpg
     sha256: 7e7675cc141a9aeaad8270312af84228e998c9c1971cb4fb517409e99bab46a5
+    dhash: bcd3b112a69e94b6d898e438e6b4ed3ae958e948f2f0d9f8f170eabcf160f210
+    art_dhash: d49fe79f369b7d3edd94d899da3cc43c652c753444b8e9b9e939cf19d359d94c
 - card_id: daigotsu_atsushi
   printing_id: the_coming_storm
   files:
   - role: front
     file: daigotsu_atsushi.jpg
     sha256: 42779dff129d20a1eb92846ec3118a555ae1fe71633c65a62427728ff368e508
+    dhash: bf63b79ae144e662fa32b8e2d1f0b150b378ed40e2a8f0b0f870f8a0f0e0f211
+    art_dhash: cdc281428662c661d631f23378a378e1f0f1b1b2c0f045d02159315873683328
 - card_id: daigotsu_teruo
   printing_id: the_coming_storm
   files:
   - role: front
     file: daigotsu_teruo.jpg
     sha256: 5bcbb7e3ecbdfc1629f2ae20ff2e0195cea985ff035d0d0514509e534fc32068
+    dhash: bf63b192bb40fe10f0c0f3b8a17092d2b79cbd40f2d0f330d854eab4e8c8e359
+    art_dhash: 7b607b447b187e18e8d4f0d4d5d4e8dce7b4c150637965d1a5d3528e359e3e14
 - card_id: death_from_above
   printing_id: the_coming_storm
   files:
   - role: front
     file: death_from_above.jpg
     sha256: a5272446fdd317687dc7644f98b2f0dcf68fdfb93f491bcbb7bda3dc800b59b0
+    dhash: f5d4e6ccfce8f8d8f870fa58fd18ff32fe20e700d2b0ccf0da30fe20fe807b2d
+    art_dhash: fe84fca2fce6f8e871ecf1b8f878f0f072e87358f46af53cfd1c77893938bc71
 - card_id: defending_the_city
   printing_id: the_coming_storm
   files:
   - role: front
     file: defending_the_city.jpg
     sha256: 7fcdd883221f0e9176b9401950b2ad09ebd32d20a39d9100496869cbcc686c1b
+    dhash: f6ace2b4bf32bdb09e26cd06e6069606df82f480d774d54cf2d0d8a4fe80772d
+    art_dhash: 6e797629772175c6b9b09c909c033c433c231922ca03ce42c60326071623bf81
 - card_id: defensive_memorial
   printing_id: the_coming_storm
   files:
   - role: front
     file: defensive_memorial.jpg
     sha256: 3edbe2f52fe8dafd10f891c22355ad334264e9589d8f23dd713f66159d286a99
+    dhash: ab64e3a4f670f06ce874c868c468f1229b22e320c2ecead8e1b8f130f538f2b4
+    art_dhash: a471e470ec796c79e272e076d073d039a89c903c346419641d658d758970e170
 - card_id: defensive_miko
   printing_id: the_coming_storm
   files:
   - role: front
     file: defensive_miko.jpg
     sha256: 01bd1daa7295856475cc19d72048542bedb2c45ed51b9ff5d7769ca83cc651b0
+    dhash: 9b9398c283d29a6c9716a10ec98e93acf306d334c1f8e358e178c8bce4d8e4d8
+    art_dhash: 07e914ec344416e43727a7aa6d5f4526718f19a71beb93af172e2d27e2ab661f
 - card_id: denial
   printing_id: the_coming_storm
   files:
   - role: front
     file: denial.jpg
     sha256: 64ee0d77711dd5616946c5ccdb25eb4989fd85f3e32041044be9d3cd6c15a7aa
+    dhash: b8f4a864c966c32ec56c872687a4cf44c7acc69ac5dad5a6cbb6c9dac7d864dd
+    art_dhash: 9b369b679b378737872da62589268b270f630c736ea355a21db29f668f668da6
 - card_id: deny_the_false_form
   printing_id: the_coming_storm
   files:
   - role: front
     file: deny_the_false_form.jpg
     sha256: 7598c4d0de1a42c5561df9f48f927b24c3bb822ab5c8c14c7cb61cfd91f0f2a3
+    dhash: e95ce5b682fec6dee6eecccee9b68fb69f0ee624f940eaa0e3b8fd20fe80772d
+    art_dhash: 97fe27ff0fff067f8ecf8cef8ae3c6b39ca70dafd9afd1bb1db315bb14fb2dff
 - card_id: discovering_the_anvil_of_earth
   printing_id: the_coming_storm
   files:
   - role: front
     file: discovering_the_anvil_of_earth.jpg
     sha256: 10c5613bb9f890c67dec72cd23ebecbfb3d73df7735c48cf720d0d437ec1dc23
+    dhash: fad4e6a6830ee792edd88596cbfccf14cf00f700dac8cea4e460f6d0fe807b29
+    art_dhash: 040f070f870fc52287a9cfacddcc1dce85dd819b13fb177e8f9e1b328e1a8e08
 - card_id: discovering_the_daisho_of_water
   printing_id: the_coming_storm
   files:
   - role: front
     file: discovering_the_daisho_of_water.jpg
     sha256: 56ff1ec6f98e7c3d9c8435420f2917ff50b6230ec47eced671226d6c6aa01411
+    dhash: f940e3be9b94b660a68ee1b6e5c29ba49f26f700f350f510eb20e5b0fe806729
+    art_dhash: 1dbf1ede379a75b2706674ccc487c797c793c71bcca3d9c1e34c13625b233f13
 - card_id: discovering_the_seeds_of_the_void
   printing_id: the_coming_storm
   files:
   - role: front
     file: discovering_the_seeds_of_the_void.jpg
     sha256: be35d4cb2dab604465a3a72d1fbba727dcebca5e043fe1217906bedae1a77200
+    dhash: f948e5cacec8ec54ee54ceeccaecd2e8ff26d714d560d524d6e4ee50fe806f29
+    art_dhash: 8ce58e848ed2cad2db43de4bde5bce6a92ea9eea98ec98e696e496f4a2f4e8b4
 - card_id: discovering_the_shakuhachi_of_air
   printing_id: the_coming_storm
   files:
   - role: front
     file: discovering_the_shakuhachi_of_air.jpg
     sha256: 6e241a5817307e10e5e49ee64d41d6eb70c4d081e7bff32060ad367128841939
+    dhash: f944eb58f4ccfb0cdc26f16ece34ecaece0ce71cc5a8caa0cb40da64eea07729
+    art_dhash: c9a4e9e7ec46f2567b177813b033a8d5c925f16b682a5aaa9c33dcb7d1b78c17
 - card_id: doji_natsuyo
   printing_id: the_coming_storm
   files:
   - role: front
     file: doji_natsuyo.jpg
     sha256: 584552ea04240959a2212c26a086bfa58dc5eea11392d748c14aeb48c883de6a
+    dhash: bcc3b232fa00fd00f10cc1a088f0a4309c98ed48f0f8c9e8d1d8eb10f1a0f210
+    art_dhash: f000f200f300f500f301e114e09cd194917408f28ab298f46c3025103890389c
 - card_id: expansive_range
   printing_id: the_coming_storm
   files:
   - role: front
     file: expansive_range.jpg
     sha256: 492fcd87a1b9e9655719ae2a20e722e20e3653ea06b4496233b617d82b684ad0
+    dhash: b6b4e18ce910ce44dfc4e9f089fcff3c9b22e320e2f8e1b8e130e378f320fabc
+    art_dhash: 9b189b0c927ade635e4037a37ef17f073ee093f361d871be159a49f6df1ef895
 - card_id: fear_the_thunder
   printing_id: the_coming_storm
   files:
   - role: front
     file: fear_the_thunder.jpg
     sha256: dd5733e439ddfaaabeaf0be54c655e0730f978485bbb091d0a2c257368233407
+    dhash: b46cf28ccf06df1ef658f23cf63ee53ec69ef518cba4ed38f530f950b4d2e55c
+    art_dhash: 9fa3bb039f167b1faf1fa75c665c664ce61ee615e61dc62fc61faa2d8b2f8e9f
 - card_id: gates_of_the_second_city
   printing_id: the_coming_storm
   files:
   - role: front
     file: gates_of_the_second_city.jpg
     sha256: 153e97c865165886ec14595a0353b982afb69b58dcb1e7cb3e06d0da4ad7c66f
+    dhash: db44d95efcc4cce48cba940a966c9e2ab65cbeacbe98e558e908eab8eea076a1
+    art_dhash: 7a3a463a463e4737ce06817603001b02030207286b1455965b929f921594db8d
 - card_id: goblin_follower
   printing_id: the_coming_storm
   files:
   - role: front
     file: goblin_follower.jpg
     sha256: d3b1beec72c83a9a1dffe7d08d55fa1d631a6162039ee46454e1916d89f231b1
+    dhash: b7cab13ab2d2b758a6dca6dc98eea18aa11ed998c14cf55cd4a4cf28f334eb30
+    art_dhash: 64d166d16f7d674a2ade4adc4ede4a5e44de12f612c6288b20dd6b4d422d456b
 - card_id: hida_zaiberu
   printing_id: the_coming_storm
   files:
   - role: front
     file: hida_zaiberu.jpg
     sha256: 515b79b85ae6816a4773d6947d201743a016796f9b28f213ba108c88e39c16cc
+    dhash: bac2ba72dcc0ccdccd4c9988ff10e31aa3bafd48f2f0f0b0f170e268f0e0e210
+    art_dhash: bc409cc0dccc9cdc8c9edd4e1d8c138435987918f739ee59ca5b628d439d47b6
 - card_id: hiruma_maiko
   printing_id: the_coming_storm
   files:
   - role: front
     file: hiruma_maiko.jpg
     sha256: 99e50dbb0e65f9cd3ca95fa3884fefa4917ac8ce7c7d44c9ba32782f5d31789b
+    dhash: 9e52bd12d6ae9f6ef146e0aac43ee28ecf2edf4ae2b8f278f178e070e8e8f210
+    art_dhash: a89726b73f3f3b6fab43d147c2a3c1abc1af81aeea2fcaefc2cbcaaf8e2f8e2f
 - card_id: hoteis_smile
   printing_id: the_coming_storm
   files:
   - role: front
     file: hoteis_smile.jpg
     sha256: 1d146f17f3cea13ba4008f48e4898e8fc14fc5ff6ca1603a91de4178b240514a
+    dhash: ba94e39afc62f9c0fc60b9449944ed589f26e320e378f0b0e9a0f120f320f2bc
+    art_dhash: 33f0686ce814f842f94071c078f0e970fb31fb43f150f14073403b463f4e98f8
 - card_id: house_of_disgrace
   printing_id: the_coming_storm
   files:
   - role: front
     file: house_of_disgrace.jpg
     sha256: 734d71de1c841e6ad30e368bad0b49416873c78da8a8e1e23883134493ea3db7
+    dhash: b664e69cc922dab0dae0fa40e2c0c58c9b26e320ead0e6d8d3d0e170f130f2b8
+    art_dhash: 171131113110351035d035d8f0d064f072e2f2e2ba62b2a2a4e0a6c201820986
 - card_id: ide_aragaki
   printing_id: the_coming_storm
   files:
   - role: front
     file: ide_aragaki.jpg
     sha256: 13f6597d9aecd12a8e001682f77dd313b488c66583d222f6b71485d89b58fbf7
+    dhash: 9ab3ba72ca82e99299c4fa70e0f8e368f9ecf968f2f0d0e8e1f8d1f4f8e8f210
+    art_dhash: 1a0b998bc98bcbd1b9d119d433779233e2b8daf8ccf8e2f8e26ce26cfaf4f2f6
 - card_id: ide_kosaka
   printing_id: the_coming_storm
   files:
   - role: front
     file: ide_kosaka.jpg
     sha256: 7d718788181e2756186622b1650bc3d6b451d7da7204c4aba672790360bb0a78
+    dhash: 9ab3baf2a138fb1aeb1ad63cf62cf29aea38e948f2f0d4e0d270e1f0e0e8f350
+    art_dhash: e9154b1d6b196b19db19db9adaba9ebe963ef63ed62dc6acf29ad2d0c610ca1c
 - card_id: ikoma_keisuke
   printing_id: the_coming_storm
   files:
   - role: front
     file: ikoma_keisuke.jpg
     sha256: c88fd929ad567ccc00dc331744732696068fa15435a513d6131f5c93eb85f046
+    dhash: 8ed3beb2e206e306e160f330e270f070feb0ed48f2f0c86ce838da74f0e0f210
+    art_dhash: c400e502e712e312c302e158e168e330e330e231e070e230f029e078f8e81e92
 - card_id: ikoma_shungo
   printing_id: the_coming_storm
   files:
   - role: front
     file: ikoma_shungo.jpg
     sha256: 0b6422a954ba004f3a669c35d028c728cbe29c13828f165b2e8dff917de953bc
+    dhash: 8ed3be12fc80fd20fa62f050f49ae9129932ed4cd2acf8f0d474e16ce0e0f310
+    art_dhash: fc08fc90f929d920e9316a53f24cf058e0b6e08da419c49bc95b4b3b39392494
 - card_id: inspired_leadership
   printing_id: the_coming_storm
   files:
   - role: front
     file: inspired_leadership.jpg
     sha256: c12543321acf39dfaaaae8188baa619a73f92b4946fa1a70b6c93c349b90482c
+    dhash: faace3acd8f4c67ee278e2e4806e982ebf0ac60ce698f620d694dab0fe806729
+    art_dhash: f330715394f39abf8c7d825c865cc678c6e8c26680468837187738373037b02f
 - card_id: interrupt_the_voids_flow
   printing_id: the_coming_storm
   files:
   - role: front
     file: interrupt_the_voids_flow.jpg
     sha256: f4b1799d94bafa3cb7c891e9f9a8e410537cdef46ffeec14a250c45ab711a7e7
+    dhash: b8d4ea92dcd2d9d8fa74f864ec24fa0ec51ac714f2ca94b6da84e920a4dae558
+    art_dhash: f9d9fcd9389dba9cf37eb2b9683af26bfcc7f962a1219d249c35be1efa079909
 - card_id: iron_and_stone
   printing_id: the_coming_storm
   files:
   - role: front
     file: iron_and_stone.jpg
     sha256: 8b35698466c0f201e36f92ca7a997998abdf1f5726b27d4801cef743b6d3ea47
+    dhash: f634f29cfb0cf91cd59cd34cf18cf878ef20f700c56cf9a0c664f140fe807b29
+    art_dhash: ff42ff46f706f316f95fe99e258ec64ef3473347a187c38ce1e27078582c5936
 - card_id: isawa_genma
   printing_id: the_coming_storm
   files:
   - role: front
     file: isawa_genma.jpg
     sha256: 75bba8ef8bbaf9da7c2a3028e1f0708d2df79eb336a7c6f7d9551925011d5e4f
+    dhash: bec3b332fbb2f330f23cec8cf81cd01cf81cf248e2d8f8b0d130f974f2f0f210
+    art_dhash: ffb1fd30e739f331f63ee63ce234f4a4d8c6ec5ef11ef01eb41de80cf81ee96e
 - card_id: isawa_kaname_advisor_to_the_ruby_champion_experienced
   printing_id: the_coming_storm
   files:
   - role: front
     file: isawa_kaname_advisor_to_the_ruby_champion_experienced.jpg
     sha256: 43ed601b15b3dcbfcba8c21dbc0f0bacafc19ca0b8b6a4bc4c92b58c1ac79fb2
+    dhash: b6b3b4d2f0f8c178e1b8e4b0f0e0a0d8e0d8c96cc2c8e3b8f330e934f850f210
+    art_dhash: e0fcc0f8c578c3788738c5b8c5b8e4b8e5b0746071e850886498684942ed405d
 - card_id: isawa_kido
   printing_id: the_coming_storm
   files:
   - role: front
     file: isawa_kido.jpg
     sha256: fdef40dbe966d203c45194020acb925702656cda48a6032fd73d9dc2fbb4d4de
+    dhash: ba73bb32e986ddcef8d6f562f890f662e3d6e948f2f0c1a8cab4e96ce9a8f2d0
+    art_dhash: 9992b282e4dfd9c73bd3f8d3d4c3b952782a6884f9d5edd4ec72ee61cf49e9da
 - card_id: isawa_muira
   printing_id: the_coming_storm
   files:
   - role: front
     file: isawa_muira.jpg
     sha256: 74f4d7c38f5255e70cb7ca7da68e999bb185c4bed3ac89fd91789b8df2d6a54f
+    dhash: bef3bb32923ed21cc218a89684f6c466a27ee2d8e2a8c9a0f8b0f9b0f0e0f210
+    art_dhash: 2632863f365ed21eda5c8219d21de89208ca14cb04ebccebc0670467227ea0ae
 - card_id: ivory_champion
   printing_id: the_coming_storm
   files:
   - role: front
     file: ivory_champion.jpg
     sha256: 7277861173b9618bc4e24257148187b05592585e66d4bcd319fe956ab5c77a59
+    dhash: 94d2b632994cd96cd0f0f1d0e1c6c1c6d2acd130c14cf27ce174d5acd440a4d2
+    art_dhash: b82e8b6e9966d2c4f0ccf0f0a5f2a156e9cae5caf1c29166d3a6956680eea4ae
 - card_id: jiramus_wakizashi
   printing_id: the_coming_storm
   files:
   - role: front
     file: jiramus_wakizashi.jpg
     sha256: bb061fd4dc97ef688441e6a92542cb7447812a110fe4458bf5b5435795154c30
+    dhash: 9ea29922c630c678c6189ddcc9dcc89cd30cc71cdabccf2ce6d0d514f0f0673d
+    art_dhash: 8db8ac38c438c4388c7cce5ccc9c99de31ce39ce99ce99de99dcb9de969c973e
 - card_id: kaiu_axe
   printing_id: the_coming_storm
   files:
   - role: front
     file: kaiu_axe.jpg
     sha256: 19888683e2fc36d3815762b1e120a22ed27a5a0cce5be64ceb6f0bc902c4b76e
+    dhash: 99a29cb2fe38f854fa68e18ecf06f904ef0ee72ccba8e6a8caacca84f0d0633d
+    art_dhash: fadd7e3cfe5af856d06e545cff34e064c9a3c34dcf0b97a3ed06f991fd07df07
 - card_id: kaiu_engineers
   printing_id: the_coming_storm
   files:
   - role: front
     file: kaiu_engineers.jpg
     sha256: f5e7367eb32ba76fbd09f60888f5487e69e1d3ab6d5001c249bbec551ed16ecf
+    dhash: b0e4f338fb98bf109e0c9f069fc2ff86bb22e320e1a8f8a0f0d0fb60f320f2bc
+    art_dhash: d384c38df28ff78bfd097b6c7a4e7e067e1a7e037f251ef11f657fecffcbff81
 - card_id: kakita_burei
   printing_id: the_coming_storm
   files:
   - role: front
     file: kakita_burei.jpg
     sha256: b86e9a963cd61cb746945ccae8c8167708d6424a27fd11f9181b445194aaa69c
+    dhash: bd53b132eb84efd4daccc6acc5ecc7c4c66ccd44d2e8c1f4e1d8f2d0e158f210
+    art_dhash: d0f4d786d7cad7ced2c6daded6c6d69c999cccbc85c682e687c686c686668ee7
 - card_id: kakita_jikeru
   printing_id: the_coming_storm
   files:
   - role: front
     file: kakita_jikeru.jpg
     sha256: 54ab28dc89c2c35cbcd80439ae6a5e4a21d24c7b9c38611a978e8ab25109b92e
+    dhash: bd73b712fa66d660dae0dd58cd8add9accb0cd68e2d8d9f0d9f4d9d4fa20f210
+    art_dhash: f9e6ae679a62ae60a2e1b2f0b1a3bec89d5c8dee9d89999999de9d5c98309ab2
 - card_id: kakita_mitohime
   printing_id: the_coming_storm
   files:
   - role: front
     file: kakita_mitohime.jpg
     sha256: 2ba60783caccee5a705376a553befca754874cbec92c6e06850ae8ef54d496fb
+    dhash: ba73b732ae9c8e5a9cc2aba8ceacc0d88358b950e2f8e2f8f150d154e5a8f210
+    art_dhash: 6e8c1cdc1c4c1c4d1c5498d24ec48ee449bc88bace8eccee44dc41ce894c3359
 - card_id: kharmic_threat
   printing_id: the_coming_storm
   files:
   - role: front
     file: kharmic_threat.jpg
     sha256: e80dc37bfb9dc103557bb24a166589583baf95bb08d34e2c982aaab26adf1608
+    dhash: f2ace08ccc92cf32cef0e3f8b9609bf29f24f5c0d524cec4eb48f278fe80772d
+    art_dhash: 90cb9899cd19cf319b118d999e98def8cff8d7f8736873607bfa73f937790f32
 - card_id: kiba
   printing_id: the_coming_storm
   files:
   - role: front
     file: kiba.jpg
     sha256: 4e34b750f0174ab7fd40037363dfc06e4df5886c0a230a56429b483e9800ac59
+    dhash: b7cab4c2b2d2b342e3c2a2869c0a9062a4c6fcd0c14cc2f8d4a4cf28f334f330
+    art_dhash: 64d166d15761374167e143e141c1544764872c0738253069353504e14cd378d9
 - card_id: kichis_shadow_badger
   printing_id: the_coming_storm
   files:
   - role: front
     file: kichis_shadow_badger.jpg
     sha256: adadb8f6ca8b65e001672afd0f09c0b0299ee2b951f7920d10b3d1664c362cb5
+    dhash: 94d2bdca996cf56ce778c35ccbcce2ccf34cd39cd9b4dad4cf2cc524d4c4a4d2
+    art_dhash: b82e8b6e9966e5e2e16ea37ca73c875e834e814ec3c646d642d642ee626ea3ce
 - card_id: kikko
   printing_id: the_coming_storm
   files:
   - role: front
     file: kikko.jpg
     sha256: ddc3a82fba5cce72ffaff77c5d80fa75fb194bffb1d7f6ea23fab637e0644f44
+    dhash: 9a529872f0faf2fac6f2e734c334c33cc338e1e8c2d8cea8ed68d4c4f0b06b3d
+    art_dhash: f3f9e4f4e47de4fde4b5c47184b9c7bbc73ace3a821ec7368db6abbe533c973c
 - card_id: kitsu_asato
   printing_id: the_coming_storm
   files:
   - role: front
     file: kitsu_asato.jpg
     sha256: 2f560941e99563800b4d770a55847cc5165f5ee62cedc98c83bdb0a10f46cd1f
+    dhash: 8b63b932ff1e870c8ed89a58d998db68f6f0ed40f2b0cce8e478d074e468e210
+    art_dhash: fb87fa1e3e6c8e8e0e0d0daccc5cb6783258f1987b98fa18eb684a6052f074b0
 - card_id: kitsu_leiko
   printing_id: the_coming_storm
   files:
   - role: front
     file: kitsu_leiko.jpg
     sha256: 45e4da33d865397f7532025e65a718f3cb96e685563a1ff642aec29056b83fac
+    dhash: 8aa3bbb2f434f666d400e880d0c2d05ad040e548f2b0cce8f830f070e8f0f210
+    art_dhash: cc16f434e422e650f444b4c4bca0d880d182f1c0b0e0d30991c9915ab244b240
 - card_id: kitsuki_kira
   printing_id: the_coming_storm
   files:
   - role: front
     file: kitsuki_kira.jpg
     sha256: 97b1548e3ccc1a66990e13fc1a011af088d9a4c3a07f223d7d1be57c2371b121
+    dhash: baf1b2b2b64e9a769172935293669ea68b36db40e2f8e568eab4c93ce1f8f210
+    art_dhash: 70e45e5f2e37367b3273313333333353374aa703a363a6e3aea3aaabab3b8b6b
 - card_id: kitsune_beiko
   printing_id: the_coming_storm
   files:
   - role: front
     file: kitsune_beiko.jpg
     sha256: 40b70cd3195d6e11fd703fc6cb66d7f01bbcdcb444f07052a49bfa0e40cc34fb
+    dhash: be72b512f8acf09ce2d8c2f8802c98e0ce30cd40f2b8dc68c43cd124e578e370
+    art_dhash: f42ce0acf15ce59ce49cc498c2e88298c2e8c2a610363034106199e1866898b9
 - card_id: kuni_shinoda_advisor_to_the_jade_champion_experienced_2
   printing_id: the_coming_storm
   files:
   - role: front
     file: kuni_shinoda_advisor_to_the_jade_champion_experienced_2.jpg
     sha256: 6c2aa26cddf5ab0f726035605fa00b3fa0841f5393e87a98dd9a4118fa141f39
+    dhash: 9ed2bd12ff00f1e0f19cf48ee0ccccb4e72ee540f2f0d130e138fa60f060f210
+    art_dhash: fb00bf80abc063e2e9b8e19cb19ee0c74787c3c4f0c418a7dcb6cc66e92aeb33
 - card_id: legacy_of_tadaka
   printing_id: the_coming_storm
   files:
   - role: front
     file: legacy_of_tadaka.jpg
     sha256: bfebd0f2b40837336af045b5d0c5e00d3e54fcf1bce5417375bbf65d5e37d4d9
+    dhash: b62cf3dcd980d1cad8cae84acf28d294855ae5589b86b2aac624ee08b4d2e55c
+    art_dhash: b168338069c4b185b3c593cdb1c9e8e972c9df5a9f0a1f088f99a69b72da4b55
 - card_id: light_follower
   printing_id: the_coming_storm
   files:
   - role: front
     file: light_follower.jpg
     sha256: 273426907ac2581f6c2e7322875b629c49ac11773a64087cbd3971ee33df9f3c
+    dhash: b7cab272b2d2bb12b12296baa2da93ca83aad4a8c14ce494c5c4cf28f334fb30
+    art_dhash: 64d166d16f217d9969316131707936ad6495645546cd94c513c527c507ad0fb9
 - card_id: lion_follower
   printing_id: the_coming_storm
   files:
   - role: front
     file: lion_follower.jpg
     sha256: a46af1743ef5f50c220b6d3bbfbe919b6337831cacc13e4d3f3c34ba9602d334
+    dhash: b7cab272b2d2970aee0eec6ea836a82ee06ec8acc14cc0b8d4a4cf28f334f330
+    art_dhash: 64d166d1334936050e15ca478847c82758275923582b781b403b12254067402b
 - card_id: little_elephant
   printing_id: the_coming_storm
   files:
   - role: front
     file: little_elephant.jpg
     sha256: 386d79c1922766217c6688ffc9e866ac835b5e8b72adaa51697e91d028e65443
+    dhash: b7cab252b2d2bb32aff08db6ad26b366bed0eff8c14cd49cea54d5b4f334eb30
+    art_dhash: 64d166d173357f3807b84ff84dba2dbc2db729b74a3364356332e60a77e17de8
 - card_id: look_into_the_soul
   printing_id: the_coming_storm
   files:
   - role: front
     file: look_into_the_soul.jpg
     sha256: e6ba21946986e021aa443e7527650e7528a923de678d87389270ff78bf31aae0
+    dhash: b1e4f2a4b8b0b85cb04c9470f518fc0cf516e558c4489722fb84eb40b4d2e558
+    art_dhash: f210b094f8cdd84ef04ef28e60e2606c606468706438c90cf81efc56c666f213
 - card_id: losing_favor
   printing_id: the_coming_storm
   files:
   - role: front
     file: losing_favor.jpg
     sha256: 4a44e141f4cd844db1866a9372ddf1d8f3bb9371795e7c0d95093d9a59aae975
+    dhash: fa74f898ff0aef02b798c93eb9a4f724be26e5c4caa8e498d564f6d0fe80672d
+    art_dhash: ff0dff09ff05df01ff013fa96b8c6f9c9593193f4bba4ba87112f516ad82e673
 - card_id: major_illusion
   printing_id: the_coming_storm
   files:
   - role: front
     file: major_illusion.jpg
     sha256: a6a0eb30a94e65a7347c734f0294c5029e43e8f03e98721b7593ee1365c3cf00
+    dhash: 94d2b172996cc92ee862f062d4e2c286c02ce46cc14cc29ccc94d5b4d440a4d2
+    art_dhash: b82e8b6e9966a18bd1bb8061d071b061f063e0a3a4c386c7c486d126806ec6ae
 - card_id: matsu_marii
   printing_id: the_coming_storm
   files:
   - role: front
     file: matsu_marii.jpg
     sha256: a8cd6708d8a281c587a24ab3e1903d6ecf6bdaf67a0bed573a421d3d1672d0f2
+    dhash: 8f53bd72f86298329e98b218b31283568730cd68f2e8e6f8e0b8e038f0e0f210
+    art_dhash: d020f0223a31b83138933c991e98369d361d6b19631ba6138b56c65286720e30
 - card_id: medium_cavalry_follower
   printing_id: the_coming_storm
   files:
   - role: front
     file: medium_cavalry_follower.jpg
     sha256: 9703c50211b8d917b9706b405e5541ef8cc6079a72e0a72b8b833158ff0171ee
+    dhash: b7caa65ab2d2bf5ab05a905e805aa0beb3beb75cc14cd4fcea54d5b4f334f330
+    art_dhash: 64d166d17f5578cb716f606d30e9300d214f204d006d40bd449f423f77bf7bbf
 - card_id: medium_follower
   printing_id: the_coming_storm
   files:
   - role: front
     file: medium_follower.jpg
     sha256: 8ab025841159743ce84fd6606c85e65768a8f720c690ea64dbf5c445bb3e81d5
+    dhash: b7caa3bab2d2a93689dab55aa62a9f42b742f352c14ce494c5c4cf28f334e330
+    art_dhash: 64d166d1437d49b219951bc7294b2c496c4d4c4d6e212f2b3ee32f453d437741
 - card_id: merciless_assault
   printing_id: the_coming_storm
   files:
   - role: front
     file: merciless_assault.jpg
     sha256: 53a13944860dbd2d2ebad1af3e89b34bcfd3e301cd028ac115966511eff8b2ee
+    dhash: f5a4e69ce6b2f492f0ce8126d8d8c8cc9b26e700d2a4cac4d420fb60fe806b2d
+    art_dhash: c679c699e519e59be4b9e4cc62e7ab670b330a919458b8d8386e984698ee32e7
 - card_id: minor_illusion
   printing_id: the_coming_storm
   files:
   - role: front
     file: minor_illusion.jpg
     sha256: 5fb91d27416bbd815118962c15ccde7121fb5e4998c2f8a3121ced153caca75a
+    dhash: 94d2b372996c9d6e8722a9369122885e88def2d8c37cd6bce558e2b0d454a4d2
+    art_dhash: ab6e9b66192f24e9273343315db14b33493b31391123356b046e146d047f144f
 - card_id: mirumoto_reiji
   printing_id: the_coming_storm
   files:
   - role: front
     file: mirumoto_reiji.jpg
     sha256: cbf8bf3f79e784a0de0a37a48ca8f73afbfbebfe708ae5f5a6921ebae05495c4
+    dhash: beb1b492cef8e870e87af05ef532f51af5defd4ce2d8d05cd26cd2a4f470f210
+    art_dhash: dcbddffcdc35c8f2c970cc39c35ad41ee55ea57aed3a6d3aad1eeb1ef9cf59cf
 - card_id: mirumoto_takanori
   printing_id: the_coming_storm
   files:
   - role: front
     file: mirumoto_takanori.jpg
     sha256: bc3d17b9b05b6e0f7375df5f3683168bb1ddc37b89045eb4a250bcb0c7b1bdd6
+    dhash: ad71ad12f166f8eee07ed33a92d2c33ee95ec950f2f8d46cd8f4c974f0e0f210
+    art_dhash: 7561f1e5f2ebf16ed5f5e575c46da71da31b12d8465b8258923bb33f917f91d7
 - card_id: mobile_troops
   printing_id: the_coming_storm
   files:
   - role: front
     file: mobile_troops.jpg
     sha256: 28fd7ceee14a1b370bf8ca9d4e79a5878cfd78dbb475eae72816bdea7c575a3f
+    dhash: 9a639a8ae360c4b0c4dcccdccee6c472eb30d320c238d674e818c5dcecd8e8d8
+    art_dhash: a266c93087b894b8ad6c905ec6decedb88fa98e3dcf3167b8c7980719918cd8a
 - card_id: moshi_raiko
   printing_id: the_coming_storm
   files:
   - role: front
     file: moshi_raiko.jpg
     sha256: 1e7a07dbce2d94bbeee0d97826bc53e4d79cb5a61f22abc7137086521bcc3827
+    dhash: bc62bd32f3f083f8927adfec8dfce7e0c7fceb58f2b0f268e8b8e13ce570f210
+    art_dhash: e1f9b3fc13fa05fc4f79a7cf367b93f65fe49dcc09daabf8cff68fe0e7fc879c
 - card_id: moto_erdene
   printing_id: the_coming_storm
   files:
   - role: front
     file: moto_erdene.jpg
     sha256: bcf9e60b2618c319fa1b38cc4aa0a712d8fb16c672ab46e6b696754a230a165a
+    dhash: 9ae3bb32fcc0ece0f8e0ef22ee64ce20f8e2fd60f2f0f0f0f2f8d9e4e0f8f210
+    art_dhash: fe60dcc0d8c05960dda0d8e4e961ea21da21ca22ca620e229d3059b079b1f1f1
 - card_id: moto_qorin
   printing_id: the_coming_storm
   files:
   - role: front
     file: moto_qorin.jpg
     sha256: b7f19c3742f52cbf243476ecf267a6a220b69dbd97336219401da383c8f88b2d
+    dhash: 9a63bb32f780f490e5d0a570ee98f8c8fe02ed68f2a0f8c8f1d0f1e0f8e0f210
+    art_dhash: f7c5ef40ac91ad8aadcac9ca45488558cd18cd184accf2c9f8c4fcc8f810fe00
 - card_id: nao
   printing_id: the_coming_storm
   files:
   - role: front
     file: nao.jpg
     sha256: 4868ace9bb8923e05d723eb79c1c0e07c203363c71f8fa2d7b24696cb6e97250
+    dhash: bdd3bcc2d98099e8e2d8ede0ecb0b700fe00fd60f2f0e938f050e8e8e560f251
+    art_dhash: b9003ba0396223ede3ede2d9e6dccde0c9f0d8b8ce90e548670ab78afe52df00
 - card_id: oneiyara
   printing_id: the_coming_storm
   files:
   - role: front
     file: oneiyara.jpg
     sha256: 86284fd199b0ca051b844a106ce73f8b6bf7e73d303fdeadaa8e36ed8c2e447a
+    dhash: bbd2b872fcf0e960b56cdc18c994c1dee04efd48e2b8f6b0feb0f6a0e330e210
+    art_dhash: fef0fce0d9e0cd6065306525bd609a389bd89ad4dd16cbdad1dec0cfe04fe04c
 - card_id: oni_hatchling
   printing_id: the_coming_storm
   files:
   - role: front
     file: oni_hatchling.jpg
     sha256: e0f6182952766e8595ee34e0beaa99d5cc67df9ecb3c523eb268a7b92045ec3b
+    dhash: 94d2b212996ccd4ed2caaa5aac76e1bac42ec494c14cc45cd424cf28d440a4d2
+    art_dhash: b82e8b6e9966c7cae0c7d2d152435a665a5a7c734d6274d6639cc97882aa9576
 - card_id: onyx_oni
   printing_id: the_coming_storm
   files:
   - role: front
     file: onyx_oni.jpg
     sha256: c195e9464cb68ae3b3b5ecaabbac4fd52419016238481aa35c9b98272526ccae
+    dhash: 94d2b122996c9906b702bb02bf02ad0ab732f6b0c14cc45cd424cf28d440a4d2
+    art_dhash: b82e8b6e196677837f036f036f437a437aa377237d135d437d097d097d117793
 - card_id: open_roads
   printing_id: the_coming_storm
   files:
   - role: front
     file: open_roads.jpg
     sha256: 88e1c3150f080e62f30004628cbf6d8d84c569cdcc804db36f97d0fdfe8771e2
+    dhash: fb54f198f792f718f812f082e1829b00bf00f480d264da94e968e568fea07729
+    art_dhash: ef89fef36b89e708e61cc659f308f8c370c1f042e081c181918123a033002b24
 - card_id: osano_wos_bow
   printing_id: the_coming_storm
   files:
   - role: front
     file: osano_wos_bow.jpg
     sha256: 6d518bc9f18ea9fe711e13bf2648a52ef7dd96034ad563ea899f84c33796372a
+    dhash: 9ad29922ecc0e942c16cc05ec2d8c5fce33cd52cd76cd2d4da24eac4e278733d
+    art_dhash: 78981c88cc40cd61c9230127006e8275804f80dfa05d82dc84be88dec976c136
 - card_id: parumbas_boar
   printing_id: the_coming_storm
   files:
   - role: front
     file: parumbas_boar.jpg
     sha256: fac8a1316eec9f3234843a24804db77bf6a9d4d1935390e9cf238e5e5b401dc2
+    dhash: bc42b1ba9946b964bcf8b1dcb59ce1fca5f8f3f8f168d4f4c96cd5f4f330b333
+    art_dhash: bbc26b40596576de7bf87ff838d830de339e639c65dc65dee5ecc1ec45fc59fc
 - card_id: patairaku_no_oni
   printing_id: the_coming_storm
   files:
   - role: front
     file: patairaku_no_oni.jpg
     sha256: 39c723c6bbf87c121043b7fdca9f5bf701ff87d5de6aae857167819543ae667c
+    dhash: bad2b782eba0d9e0d2e08360926093b884c6ed40f2b0f360ea18ea88e550fa10
+    art_dhash: f682f3a0f3e0d2e0d0e0e1e0a2e08360a3203430363036b0a7ba2a9e20cdaae3
 - card_id: peasant
   printing_id: the_coming_storm
   files:
   - role: front
     file: peasant.jpg
     sha256: 84a8d84efe10b7f41e59c5c10c307a4b970d4b950e84bc25f583f54e885a4390
+    dhash: b7cab062b2d2b648a6aa96aa95aaa5baa53af1b4c14cc558d4a4cf28f334e330
+    art_dhash: 64d166d1576976e646ad56a52d8525a564ad2ca509950d954db54d354a3d651d
 - card_id: personal_guard
   printing_id: the_coming_storm
   files:
   - role: front
     file: personal_guard.jpg
     sha256: 34699e6f565981fe415d6cd2b0755f2a68232d74ba7946413891375c116c5301
+    dhash: 9a339882b752c44a915ab1aef34ee956f154d720c0f8c154cab4e93ce8d8f0d8
+    art_dhash: 6d550e790d6988cd23cd335bfb4b72ab30c672c5a357cb4feb4ae9eaeb7ae92b
 - card_id: persuasive_tactics
   printing_id: the_coming_storm
   files:
   - role: front
     file: persuasive_tactics.jpg
     sha256: e9ddbde970d825ecd0308928b570f947dccc10b334cfee627229022f2bd05300
+    dhash: f6ace4ccde82fda2faa0f608fa2ad50eff26f700f060d52cf160f920fe80672d
+    art_dhash: be81bca1fcb139a1799172b8fa98f2eceea4e645f615d6117c076627a5278707
 - card_id: profiteer
   printing_id: the_coming_storm
   files:
   - role: front
     file: profiteer.jpg
     sha256: ba4076ea620ebeb9fa01ceac08127167116fe317c50d8da21d05407f528e5c95
+    dhash: 995398728480ccc290d4d1c88988c9ace9c2d30ac1f8d0f4c8fccc9ce8d8e0d8
+    art_dhash: 0580099188c118c131ca70ca71cc93cc11cd148c0594838493a49944d9c179cb
 - card_id: proper_equipment
   printing_id: the_coming_storm
   files:
   - role: front
     file: proper_equipment.jpg
     sha256: 8190d836e790a8a90caf7b6d4a09cac6843e21552f126e50903467733a7574ac
+    dhash: f664e31ce75e9ad6c7e2ce68ec9ce71cef0cf700fb40c964fe22fb40fe806b2d
+    art_dhash: 9f6fcf2f6f3b362b364b1ae19bf14fb1a7249c3c9c96cc9ec8d6c196cb0fce1f
 - card_id: punishing_blow
   printing_id: the_coming_storm
   files:
   - role: front
     file: punishing_blow.jpg
     sha256: 608bd8f20f3383206afb96b448d7b24a8f0a429307808e4304a197571c0b3eca
+    dhash: f294e0cc896a8d06864ac922cf42eb1aff04f700d520eab8dd60e110fe806b29
+    art_dhash: 08e3102c332d1d131f03a54d06450d6511319231dd51cf7196c0d7a8d72d872b
 - card_id: relentless
   printing_id: the_coming_storm
   files:
   - role: front
     file: relentless.jpg
     sha256: a608247f6d2c351aa300e9fa78e203ef41850cc6b31953780321affeb38e2b3f
+    dhash: f9f4e4f8e31af73e9dbeaa72d2309a38ae84c70cc924e6a8f150dd14fea07729
+    art_dhash: 8e6cc74dc31e63166b5f297f39bd75b37eb15a396a392670b630363c7a1cdcc0
 - card_id: relocating_the_court
   printing_id: the_coming_storm
   files:
   - role: front
     file: relocating_the_court.jpg
     sha256: bea458f848ad9dc7dc36833e0eb7cf3f20a1b74f54c69e028c6097946918aa73
+    dhash: ecd4e6a49ebc9fac9b309c3c8e7ace708f0cc70cc94cc4b4eac0e550fe806b29
+    art_dhash: 76d63eaa3eaf36b23f9634983a383a353c367c3c3e7d8e348e351e2c867086e6
 - card_id: samurai_lancers
   printing_id: the_coming_storm
   files:
   - role: front
     file: samurai_lancers.jpg
     sha256: b4be5567187c14612f870d89a7234bf145ab7d265d7a596afb882e7e6f2384c1
+    dhash: 9e63999285fe81e883dae752c79ac718e218d328c0f8dab0d5accd0ce4f8e0d8
+    art_dhash: 0dee09fc09f40bf60bf5035de35ec77dcf398d89c7cda78a8f4eee0c621c8638
 - card_id: scout_training
   printing_id: the_coming_storm
   files:
   - role: front
     file: scout_training.jpg
     sha256: 7abda9064279347a6ca793a2d670c0304cf609f8c1169f3620e29d05f8a5a9c6
+    dhash: f254f1089f84baccbf42b290bb70e446ef00f700e288f2b0d224f8a0fe807b2d
+    art_dhash: bd803c823780b745d6ce78e975517f736608f6a8729873106b29c8e3c8d7c841
 - card_id: seppun_teshan
   printing_id: the_coming_storm
   files:
   - role: front
     file: seppun_teshan.jpg
     sha256: 4009baa999ff85010d478470ba2c739deeb8ffb982ec0662f8ee991a98c9448f
+    dhash: b662b3128082a180eb00cf02dd0cdc7cf4d4f948f230c4a8e948f580f520e210
+    art_dhash: 04c10181430040807b00c3001b085f03cd018d06b5248d0c957c687ce8d6e8e0
 - card_id: shiba_kakei
   printing_id: the_coming_storm
   files:
   - role: front
     file: shiba_kakei.jpg
     sha256: 07d1545018a9ac97e3ff6f7c4a2b777432e114304c49c693cfa3d3f0bfe802d2
+    dhash: bbf3b332fc609cb0987893dae978e3ee99aedd4ae2a8d8b0eab8e0b8e860f010
+    art_dhash: fe61dc70dcb01cb099b01ab8325832d9135e5a6d4138c37cc3eed36311a7116d
 - card_id: shiba_yuuchi
   printing_id: the_coming_storm
   files:
   - role: front
     file: shiba_yuuchi.jpg
     sha256: 558db5f1baa1c0ebdeef1f74be66640c3adf138fa524c2893fea60fa63375698
+    dhash: bbd3b332f266f126b860f8a0de82dc16c598ed48f2f0e938eab8da34e178f310
+    art_dhash: d832f262f027b126792178607874788058a9daa15a842897bd13c913c919e990
 - card_id: shigekawas_court
   printing_id: the_coming_storm
   files:
   - role: front
     file: shigekawas_court.jpg
     sha256: 4c4c6342212d5fcd3b1c3460cfaa5e0f31d8ed9fdb6b776c2fab99951385a776
+    dhash: b594e3c4bf92f9d2f2f0f7ecf4b0f194bb22e330d16cd4e4e4b8d554f320f2b8
+    art_dhash: c3daef8adf9ad3cad1c0c9c8c3c8e6da85da85d28be2cbf2c9c6c9a8e188e18d
 - card_id: shinjo_ajasu_topaz_champion
   printing_id: the_coming_storm
   files:
   - role: front
     file: shinjo_ajasu_topaz_champion.jpg
     sha256: fa6fc68f5f9117875447fdc8194165272466788f0aa88b2c0cc5f54f510e38fa
+    dhash: 9373b932fe72fcfeccbc92fcc26de2c1e082c940f2f0f8f0f178e9a8f0c0f210
+    art_dhash: fef1fc74fcf97cdbbc9edc9e6cbe247c829c827482748274c2c4e3e1d4c9d389
 - card_id: shosuro_kayo
   printing_id: the_coming_storm
   files:
   - role: front
     file: shosuro_kayo.jpg
     sha256: 7a3f5e30a4cfe92031920688ca421cdca01da0e1dec9833a4d7ffe45ef126ece
+    dhash: 9e629d92b37ab35ab372ad6cad56891ac38ecdc0f2f0d968faf0f1a4e4a8e338
+    art_dhash: 717b76dd566f375d733373527378096c293669df495f091f8b199d1d878e8787
 - card_id: shosuro_sadao
   printing_id: the_coming_storm
   files:
   - role: front
     file: shosuro_sadao.jpg
     sha256: 0c896603433055e53d9e73a1eef5a1d1c216ff8401e6e88f18e5cbffe5b11728
+    dhash: 9e529d129074e8c2af30ced287c49bd4ba74ed64f2d0fba0f1b0f1a0f0e0f210
+    art_dhash: 20f020758cd5c4c1d9554d205730ded99e918f420dc536d536d6b312b2345676
 - card_id: signal_the_scouts
   printing_id: the_coming_storm
   files:
   - role: front
     file: signal_the_scouts.jpg
     sha256: 16805aa2eb4423ed0edb24cea73f4879632e6b022ecf7ccee4b8948cdca90905
+    dhash: f6ace3acecb0f528cc3a8cfab4f2ef24af22f304eb20c340c9a4e928fe80672d
+    art_dhash: 8b90cab8c8b0ecb0e554ad6d8c7196b090ba28e568ed7c795db0e532cb925b41
 - card_id: sinful_dreams
   printing_id: the_coming_storm
   files:
   - role: front
     file: sinful_dreams.jpg
     sha256: b11c64ed8d82b13d982bd41c6df7e414909a2452785ce5133caf71d85c801872
+    dhash: ba64f1888e608efc951cf3a6ab22cb28e658d75cd56cda64e5a8e538a4dae558
+    art_dhash: 36293c761d781cf61c9f1d0e189eed9766aad32355237531d12297289e2c4e68
 - card_id: singing_blade
   printing_id: the_coming_storm
   files:
   - role: front
     file: singing_blade.jpg
     sha256: 930edecb54ad5a61da274c9389651941b48bc0b7ad4e880675505bb37d61a2d9
+    dhash: 9ab39892f9a0da2cd532c31cccf2b180f520c71ccaace290eca0f960f0b0673d
+    art_dhash: d9a83b1153239eb4aab6a439a930a11aa30a8e668cb99cf059f173c0618081b2
 - card_id: small_holding
   printing_id: the_coming_storm
   files:
   - role: front
     file: small_holding.jpg
     sha256: cc5bc8f7603c0f1eadeb0aab378a7ec1327863bdfc508f2666f62a6eef2749e1
+    dhash: e718e51cf350b55ebc7ab87c907e989aa70ecf04c14cc1b8c464ddacff00bb30
+    art_dhash: 826dc34cf552b752655c4c4d585d585c427ef07f703f743f74e7646e606e74d9
 - card_id: soheis_ono
   printing_id: the_coming_storm
   files:
   - role: front
     file: soheis_ono.jpg
     sha256: 045f5f11488b934be73882473749acb6de238570310d89b795ded7ce02ce5b27
+    dhash: 9af398d2fc22f876e7a6eb86c51cdf1cdb0ee72cdabccf2cd4a4e730f0b06339
+    art_dhash: f221ec31f8b1f233704cdaf2efa3e6e3d9e7d481cf86d5d29c5cbb0cbb0eb687
 - card_id: sora
   printing_id: the_coming_storm
   files:
   - role: front
     file: sora.jpg
     sha256: 24f4c13dc41873ae0fe7a373f8f57a615ed2ebf14668fe20838ae532ff521123
+    dhash: bdd3bcc2e1acc690f198b1a0e6b4ccb0c8dcfd48f2f0e0b8f250ea28f4e0f211
+    art_dhash: e0a6e1b28b9a8e988498e598a19465d260a586b485b0cdb2ccb0cdb098d89acc
 - card_id: strength_in_subtlety
   printing_id: the_coming_storm
   files:
   - role: front
     file: strength_in_subtlety.jpg
     sha256: d9350cebe8198f8b43dffc7426681347e6752bb3fc2f3c8d21950717000cbf7b
+    dhash: f4ace504fbb6cf3a9d18bb1cd32afaaabbaaf5c0d14ce710f550f8e0fea07729
+    art_dhash: bde7cff2fa121390af993f1d3b1433167716571e370ed7967694f794d695d8d5
 - card_id: strike_as_the_earth
   printing_id: the_coming_storm
   files:
   - role: front
     file: strike_as_the_earth.jpg
     sha256: 24e60487807fe450bdb5b8abcdaa5ef7a86bb15d759ad6e93bf8c5571a0949f8
+    dhash: f254e68cf300e636e526e526f74ce50eff06f700fd68e558ea40e510fe80672d
+    art_dhash: bf0af7a0e613c653c65bc753cbabc927d535d41b47076b4e676e672eeb87eb0b
 - card_id: strike_as_the_wind
   printing_id: the_coming_storm
   files:
   - role: front
     file: strike_as_the_wind.jpg
     sha256: 16fb7f07ce39c7cefacc06acc1d11721fb3e02cb27141f029a6bbc744bb17d02
+    dhash: f244f294b8c88048d86488e4c864dcd0af0af700c518eb50e2b8f920fe80772d
+    art_dhash: 307cf8e27040804a846c1d349876786228e218a253245872986ba8cbacc8db44
 - card_id: sudden_storm
   printing_id: the_coming_storm
   files:
   - role: front
     file: sudden_storm.jpg
     sha256: 6bf41fee2781f6705365d5bcdb20b947a3386b069eae83d28a55ad773d32eb82
+    dhash: f2a4f298f728e538f538f23ef31cc8f89f24f480caa8ca48d4b2e6a0fea07729
+    art_dhash: 36e4a334eb38eb3ce93cc90ce928d62ad6add297e31be31cebbc8bcc18cc986a
 - card_id: suikihime_sensei
   printing_id: the_coming_storm
   files:
   - role: front
     file: suikihime_sensei.jpg
     sha256: 25827c35b2a7caf40f3fe2ec52241aa9d2a4d71dedf38d364d7cee15aac57229
+    dhash: f094f344cf64ce64da64cd2cc9c48d54ac58fa18de9cded4db64de48e6d872b9
+    art_dhash: c78ccf84cb84cd04cd84cd84cf84cf44ce64ce34ce7ccc7ccc5d665da74da769
 - card_id: summer_court
   printing_id: the_coming_storm
   files:
   - role: front
     file: summer_court.jpg
     sha256: 52d245c5a74eae88bc8a8449ae1527c2a9e28ec0238965635933e8d4bc41b766
+    dhash: b2a4f1c8a5f8af56ed06e980adb885a69b22e320f1b0cca8c8e4e364fb28f2b8
+    art_dhash: a974a9d84dce975cb9511a699e6999159b169b448b48db99d18ed9bd599b0990
 - card_id: susumu_mizuki
   printing_id: the_coming_storm
   files:
   - role: front
     file: susumu_mizuki.jpg
     sha256: 81f733eea139f92d1cb66adfe04b3d7696307dad43169f90f531ed1e85000774
+    dhash: be53b512cd24ab96a31ca93eb95eb95cb51cfd4cf2f0f238e058e0b8f5e0f339
+    art_dhash: 84a689269b065396539747164317439f69577157525f7a5e79de7156755e75a6
 - card_id: susumu_takuan
   printing_id: the_coming_storm
   files:
   - role: front
     file: susumu_takuan.jpg
     sha256: 02c9e11679fecca91cc6d64fd0765d59fac7ccdc9f07314ad3ddbd49f44f9010
+    dhash: be73b512b1e2e33ed6b8cae0e368b32e892ef948f2b0e138f0d0d4a4dad0f229
+    art_dhash: 39eb6169e36ac33ec21e84b8b6a892a09ae08aec676ce2acf3277b2c9b2599ee
 - card_id: swan_technique
   printing_id: the_coming_storm
   files:
   - role: front
     file: swan_technique.jpg
     sha256: c3b0c243f3de748e7d99e31af08143d140511dcfd7370339e8392dbb7e030df5
+    dhash: f2f4e10ce1c085d2b9a4d1c295ccd726df22f704ca50cb24d564f9a0fe806729
+    art_dhash: 8040c1a081c805c70dd92f895b82fbb0bbd5aac1abe26bc6ab26ab23ad30a9b1
 - card_id: taken_hostage
   printing_id: the_coming_storm
   files:
   - role: front
     file: taken_hostage.jpg
     sha256: 2b7039ddc635bf7d75b0820e6a89abd89dece982368776d0979612ab753a8160
+    dhash: f354f11c8c0ece868b18962a97269b729f00e700d620f6a0eb58e9e0fe806b2d
+    art_dhash: 881f1b06188f98878a870ac33b062f3ca53d6437273f37333733367117510f41
 - card_id: tamori_junya
   printing_id: the_coming_storm
   files:
   - role: front
     file: tamori_junya.jpg
     sha256: 146daf0defbf8436884fab01469fee46694304653e66de43fa9c5afb3ab32bf1
+    dhash: be51b312ff88fb80b8f0b0bad1a4eda4ed04cd4cf2b8c16cc96cd8b4f0e0f210
+    art_dhash: fe1af988d381f3c574cc68d0307930e930b9f2a9b9b2b9a6d9a299a2eda2eb04
 - card_id: tamori_touya
   printing_id: the_coming_storm
   files:
   - role: front
     file: tamori_touya.jpg
     sha256: 8479228a56d005bdfb25ba20bd8cbb23aa76f8964b930b1943a60e6c16ed8f5a
+    dhash: be51b9929cf2f742f3e8a3f0f1f6b35add38f144d2ecc96cdab4f134d1e0f210
+    art_dhash: 18f33c72be63f3416346676c67fc63f043f8a1f9e1f3dbd3735f6d588d38b17e
 - card_id: temple_of_serenity
   printing_id: the_coming_storm
   files:
   - role: front
     file: temple_of_serenity.jpg
     sha256: 3aaf7c96086ea4cd44102f419f4c59b1fa6d303c8c1edfee09bad8f9c9617644
+    dhash: b564f10cf7cce7c4cec0cf48fec0bf009b22e320e2b8f2f0faa0d934f320f2b8
+    art_dhash: ef46ef46cfc6cfc28fcb9fc99ac4bec43fe41de4ff6c7f60fe40fec8f5006f08
 - card_id: temple_of_the_heavenly_crab
   printing_id: the_coming_storm
   files:
   - role: front
     file: temple_of_the_heavenly_crab.jpg
     sha256: fe6d35a85f7277187d77e32c46158c776748ba663f2ff9d01cb3165900d5a24a
+    dhash: b144ed08ff02f790fe50efc0bf80bf089f22e320e8a0e4d0d128f0a0f320f2b8
+    art_dhash: ff30fea0ff40ef40ed88eec8be48bdca5e48dec0bfc0dfc0fb807b80fb21fba6
 - card_id: tested_blade
   printing_id: the_coming_storm
   files:
   - role: front
     file: tested_blade.jpg
     sha256: 0cb352c816b1274eaa82af0ac9abad9c18b30e908b76113c1debff6e00d9f9ff
+    dhash: 9a3398929fb2dfb0cbb88da89e689e62ff02c71cd69cdbd4ca54eb58e2b8773d
+    art_dhash: 3f993e993f9837b8b7b29f94b39419bc9bb038b43ef4be343a283e683e617ae1
 - card_id: the_blessing
   printing_id: the_coming_storm
   files:
   - role: front
     file: the_blessing.jpg
     sha256: 71bf174fe18516e02a796247793509c004046069e3490eff9aa6bb26d615aca6
+    dhash: bad4b11ef63af3badb709e44de60ec58f73cc69ac9aec5bec9a6c982c7d874dd
+    art_dhash: 6497ec384e38c2b9a3d7b6b8b73a7f585e621c443760bc68be70d868cc6e6c6b
 - card_id: the_dragons_breath
   printing_id: the_coming_storm
   files:
   - role: front
     file: the_dragons_breath.jpg
     sha256: c08a152f57b142c0a8a04e2e914825044fb03c85b2de5e13c982ea247fc7b284
+    dhash: ab92e4c6dfb09eb09b209ee2c1c684e4a55cf518bad2b462daa4e518a4dae55c
+    art_dhash: 3f582fb0a6b07cb835ba32ba32313b613ce1bac333c3938789c719e648e748e6
 - card_id: the_dragons_talon
   printing_id: the_coming_storm
   files:
   - role: front
     file: the_dragons_talon.jpg
     sha256: bcd79fd7d60497af2a7ae80bbf35eb66a9125065f01b055787db7f9935835263
+    dhash: ad94e466ef90f792ff44fe90dc64d878c558e518e2b8d6b0d754f520b4d2e558
+    art_dhash: 9b1095109790cb90ef93fd43ffa2fb03fa95fc80bcc4b834b83eb83a106c8ecc
 - card_id: the_eternal_chase
   printing_id: the_coming_storm
   files:
   - role: front
     file: the_eternal_chase.jpg
     sha256: 464e5f9af964eb3b10f62431c894eb34c7acd063300b653fc2f79d2a4a0b40c4
+    dhash: e59ce4cc96c2dd40f8e4b1e4e351e724ff06f700dba4d2a4f300ea24fe80732d
+    art_dhash: fdc236c134c07942b96038e078e0f0e665e273527b50e658c6d0c316e723c703
 - card_id: the_swell_of_the_storm
   printing_id: the_coming_storm
   files:
   - role: front
     file: the_swell_of_the_storm.jpg
     sha256: bb876406f4eb5c43f1e39f25d4049de191a1133f0370563ef840930abeeea49e
+    dhash: aaacea4ab080df70feb0d9c0c9e2c5a2a59ce518d784c570e950e520b4d2e55c
+    art_dhash: 780261886c802d40b970fa32d518a9e8b1c0b160b1e391a109b109b00ba30ba3
 - card_id: thousand_year_rivalry
   printing_id: the_coming_storm
   files:
   - role: front
     file: thousand_year_rivalry.jpg
     sha256: 91d69a665c1d7220486e0c6b29818937dd08634a5570458fd3136595d069f702
+    dhash: fad4e7a6aca0f46cc86ecc6ed2a4837aff04f220e458ce20e330e954ee886729
+    art_dhash: 3bc04cb1f8b0f060e4a6b866d06612530865c8669376e2a2249f037d06f9566e
 - card_id: togashi_yayoi
   printing_id: the_coming_storm
   files:
   - role: front
     file: togashi_yayoi.jpg
     sha256: 1a8004b718a21548a59386461d3c7f7833b61b90f9a1a7d12e9c3e686244f396
+    dhash: bed1b392fdb0f7709f90b300f7a2fac2b296e568f2b8f2e0e968eb3cf0e0f210
+    art_dhash: f2d8edb8cd78eb71bf303f913710772037c0b1b1f5a1b7417ac1fed332977296
 - card_id: toritaka_isai
   printing_id: the_coming_storm
   files:
   - role: front
     file: toritaka_isai.jpg
     sha256: 6161d00712dad253849c54c65fa82f63fc57182fe0282fd660d78a8acf12813f
+    dhash: 9db2bbb2dd00f92cf836b10ef098f484c162f948f2f0d870d170f974f160f210
+    art_dhash: 7f85b9019971f13cf026f85b705a7116622ea068e198ec9cec84ae42c74bd1e1
 - card_id: tower_guard
   printing_id: the_coming_storm
   files:
   - role: front
     file: tower_guard.jpg
     sha256: dd90f5addbebc6f54b05e613d6c9298ff4904956ddb3a82f825070d50aeca9c1
+    dhash: 94d2b132996cad6eb45cb758b66cbb3a9b2add28c14cc178d424cf28d440a4d2
+    art_dhash: b82e8b4e1966268e646e2c4e2c5c675c775c766e763e763a773a733a3b3abb3a
 - card_id: traveling_ronin_experienced
   printing_id: the_coming_storm
   files:
   - role: front
     file: traveling_ronin_experienced.jpg
     sha256: 6cc8b63e5df5867f3366e9301f0ac389c6cd09ec1d22bad431a84bffc7602bac
+    dhash: 9eb3984280148884c902c946cda6caaa84a8d32cc2f8cb4cda6ccd6ce4d8e0d8
+    art_dhash: 040a008a108210249009980b996299469949998b99039b21a8a5aca42ca404a5
 - card_id: tsumaros_illusion
   printing_id: the_coming_storm
   files:
   - role: front
     file: tsumaros_illusion.jpg
     sha256: db61e966fcca648f2b8e245c4b2e6b989b0e7c511ebd645e7b68a983ca5004cf
+    dhash: 94d2a33a996cc966c342ed82bd8aa742af86f900c14cc51cccecd5acd440b4d2
+    art_dhash: b82e8b6e9966d2b3cbb393e39f43ab03d8936d837d0b6d4b6f4b67034d035583
 - card_id: tsuruchi_hikari
   printing_id: the_coming_storm
   files:
   - role: front
     file: tsuruchi_hikari.jpg
     sha256: 74dc20e730e81c5ed5704387bfb7f42a5c19c7f968acd351c4036f6e2927f4bf
+    dhash: aea2beb28a108c2c8c24d5b4b1d09a80d678f170e2b8f678e4b8e934e4f8f210
+    art_dhash: c8384c5a1c4a5c24ccb41cb65f66e5a495b091d9614830e21e8017809de0f47c
 - card_id: tsuruchi_yashiro_defender_of_the_obsidian_blades_experienced
   printing_id: the_coming_storm
   files:
   - role: front
     file: tsuruchi_yashiro_defender_of_the_obsidian_blades_experienced.jpg
     sha256: 3f3693ec76c25e74dd266a6de0fa897d61fb8e56a46753fc486df17076dede99
+    dhash: a912bd52e4c8ed44c2c4907aac7ac3e49d60ed40f270fa60d8bcf128f0e0f010
+    art_dhash: d448d5c8d544c144c3c48ac29aea937a287b1cb96c7d86e58747b965b975b9e5
 - card_id: tunnel_network
   printing_id: the_coming_storm
   files:
   - role: front
     file: tunnel_network.jpg
     sha256: a57a6a799456f55c6b1dcc87d1390d3554842cad1157e25373f3b59d32d67b55
+    dhash: b6ecf14c9f00cf02fb08f308b1aaf9249b22e330eea8d6c0c534f130f320f2b8
+    art_dhash: 7e203e003e003e00be0037017745fb0def2ee606e70ee306e3a561b1e1a1e1a3
 - card_id: undead_champion
   printing_id: the_coming_storm
   files:
   - role: front
     file: undead_champion.jpg
     sha256: 299bda9504367ba363010083e39fb7bb32553d7f189395c01170c03261253d21
+    dhash: 94d2ab1a996cd960d238f674b654b872b4f2edc0c14cc5a4d424cf28d440b4d2
+    art_dhash: b82e8b6e9966a330b2b8e23ce63454746456645a7c727e5a7858713870f075f2
 - card_id: unexpected_weapon
   printing_id: the_coming_storm
   files:
   - role: front
     file: unexpected_weapon.jpg
     sha256: 3f973e6f226d8d48100c4a88fcbb3a6eb791771e3b483c98c454920251364a6f
+    dhash: b8e2ba9ab8e2b34eb31eb932b8628d2a86cacc08c1ccc4dce258d5b4d334b330
+    art_dhash: 3aa3786154cd43452347634e634e63197131716178a3386d1e551b2d2dad2ccd
 - card_id: unsanctioned_strike
   printing_id: the_coming_storm
   files:
   - role: front
     file: unsanctioned_strike.jpg
     sha256: 90d31d82186fa47452b18da8bc49a72d706919eb5ecaca6e8ab1484b9df32cb7
+    dhash: f894e6dc95d09f52bb32f198d88cd69cdf08f700dd40ee78d524e960fe806f29
+    art_dhash: 55c869d025c81dc83b70fb316b29ea99698d239cb076b0c3a8d6a4cea78c4b1c
 - card_id: untested_blade
   printing_id: the_coming_storm
   files:
   - role: front
     file: untested_blade.jpg
     sha256: 5b5c64681767b3306e445e4ebaffbf83e078cf9223c11b80cb5d745b2e278444
+    dhash: 98b3988afc04d8c88e6cf264ff08ff8cff0ce534c2bccb38ecc8ea50f0b0773d
+    art_dhash: fe06fc02f8c4f0e4b0d4147407240543e262f072fb1cff84ff85ff80ff867f8e
 - card_id: utaku_saiken
   printing_id: the_coming_storm
   files:
   - role: front
     file: utaku_saiken.jpg
     sha256: 750eb47c91843f106256ade1739189d779c3859c44277cd737a43673158ff62e
+    dhash: 9933b7129a3a8a1a8e42ae068e2ca836e1f2cdc0f2b8e0d0ebd8f1f0f8c0f210
+    art_dhash: 75b85214128506090e4b0c412c413e477e275c079c26ac2678765872545b4387
 - card_id: visions_of_darkness
   printing_id: the_coming_storm
   files:
   - role: front
     file: visions_of_darkness.jpg
     sha256: d7c3884abb934d6701b9ae85539d63469edd3888e09a849df1041a8405b2c684
+    dhash: b674e11ee698e610df4aaf6a9dacfb20c71ec51cda949946e662f130b4d2e558
+    art_dhash: d88c8adccc58cc58c398f604b665b66556644f29372b3a36e9a4f76c9710b721
 - card_id: voice_of_experience
   printing_id: the_coming_storm
   files:
   - role: front
     file: voice_of_experience.jpg
     sha256: 0695b093889e04beca016a37a02291db69eafb1c1d0b26d04b324e28b8effd83
+    dhash: bad4e2ace68ae2d2c7e2cfd2e9fae56a9b26e330e4b8f990f1b0f924f120e2bc
+    art_dhash: 46a466800ee4a6c402c806d806f806f087e09f802da80aec407cd3fca9b48da4
 - card_id: way_of_the_crab
   printing_id: the_coming_storm
   files:
   - role: front
     file: way_of_the_crab.jpg
     sha256: 763e3603aa30f39ffe013c96c5b0c5636e94ac4179cea60668157878579ad261
+    dhash: f2dce24ccb16add68326a1b6de929b188f8cc69cd230d244eac8ee48eea87729
+    art_dhash: 1a58bb5bab5b4fdb4dcb176b07531b93439b4bbb95992dab26b73236031c1384
 - card_id: way_of_the_crane
   printing_id: the_coming_storm
   files:
   - role: front
     file: way_of_the_crane.jpg
     sha256: 71ee11f43c293d857f5fd0b669c90a032a6145f306eb819ddb208021b1e29883
+    dhash: f2d4e66cc76cc422ce64ef84c4c0c390fb04e698c928caa4c954f760fea07329
+    art_dhash: 82768564856784638e719e309c22ca20ccc2cda215628cc8ccc88ac88bc0c3c0
 - card_id: way_of_the_dragon
   printing_id: the_coming_storm
   files:
   - role: front
     file: way_of_the_dragon.jpg
     sha256: bca5921f6f7f74db595bea8f67bfa6ad0e629cceb5a319e3c7cf9d035e11925e
+    dhash: fcb4e34c9af286d2863a8e2e8058bc7aaf28e708e928cb84e542f4c0fea07b29
+    art_dhash: 116136f927a94e694ed45e8d6e1c0e2b8a378b26172e0a5c3078647d585f635a
 - card_id: way_of_the_lion
   printing_id: the_coming_storm
   files:
   - role: front
     file: way_of_the_lion.jpg
     sha256: 025a365aca2b118dbe6b055535038cadf0dd33506763ae833650e26aee0d1899
+    dhash: f2d4f2cced448ccc859e85aec95c843c8aacc71ce210d424d954ed68fea06b29
+    art_dhash: eec0dd44dc668ce62cea28aa299f4f8d459f05960d3709771ad60a1e093e08fe
 - card_id: way_of_the_mantis
   printing_id: the_coming_storm
   files:
   - role: front
     file: way_of_the_mantis.jpg
     sha256: a205a4a92751314c9f6769a72f71564bdbfe5ed593db0a0aae25d9653ff19934
+    dhash: f6b4e6cc99c2e1c0e548cd24cc149c54df08f704e510d2a4e5a8e168fe806729
+    art_dhash: b98039c1514971c161c2d1caed4eed149f32ba559a339943384af8d679563b4c
 - card_id: way_of_the_phoenix
   printing_id: the_coming_storm
   files:
   - role: front
     file: way_of_the_phoenix.jpg
     sha256: 2125c4a368af646a8bfe52d1825cd898d13c6e4bbe1cd2f7e1854c2339fc0393
+    dhash: fcb4e3c49938e61ed9fcdbbad3e4e7c88f08e70ccb28d124d660ed30fea86f29
+    art_dhash: db617579351cdc1fce5d5c3c1bb239f631bdb3b933a2b3e4c3d4e7e4c74d87cc
 - card_id: way_of_the_scorpion
   printing_id: the_coming_storm
   files:
   - role: front
     file: way_of_the_scorpion.jpg
     sha256: 66718c2b93f65b9817e7e9695c135848456959199a6fffdeeb5aaa76f4408a51
+    dhash: fca4e48e9ba68d02bb6a9b7a8ff28ba29f24c70cc768dd14f960fa28fe806b29
+    art_dhash: fba2796b36d11f811a045901cf213f5d355d173d1f791df93df91fa99bab0b33
 - card_id: way_of_the_spider
   printing_id: the_coming_storm
   files:
   - role: front
     file: way_of_the_spider.jpg
     sha256: 5632cadea1d35c4a1f729e7c93440a1251dded6f3ff4477c233022152713fd4a
+    dhash: f6ece64cf196e1f8e3d6ef28cd32aee2af82d704e118f9e0dd54fb24fea06b29
+    art_dhash: cb0ba383f5cba9e8cbbcc1adc3a9cbcadaa6deac9f289b599bb18b614ec54ec1
 - card_id: way_of_the_unicorn
   printing_id: the_coming_storm
   files:
   - role: front
     file: way_of_the_unicorn.jpg
     sha256: 4d67d4c5738f1416c51eb53538f2fc39ef5e66c404cbc6b663c6c2099180f620
+    dhash: fcb4e264e2e4a670efe8fd8cc8a6c42aaf24e70cea28d524f524f6b0fe806b29
+    art_dhash: d66206d26a726a706e518db48bec5e54f5a7a9a798a21aa39aa98d118c4c42a4
 - card_id: yamazarus_monkey
   printing_id: the_coming_storm
   files:
   - role: front
     file: yamazarus_monkey.jpg
     sha256: de4fbbc394d3b95e02a04cb3d46ff99f7edb783d18afe96320d5e67f45fbe0a9
+    dhash: bc42bdaa9946d806ecc6e442e006c802ce0aced8dcccd8e4c964c574f330b333
+    art_dhash: bbc26b40596586878cc3c8c7c8c3cccba843ca47c207eb038a13980b9e0b9c0b
 - card_id: yasuki_aitoko
   printing_id: the_coming_storm
   files:
   - role: front
     file: yasuki_aitoko.jpg
     sha256: 4d4956e22007dcc36714b3700118e4cc1e4b7aac8636ccd588388e0802d1c421
+    dhash: 9d52b512e496ec86ced2e2d6caf0efc8cd98dd48f2d8ea70e178e178f540f210
+    art_dhash: e9e2cc9bcc95e497509b84d18ed556d74af2caf298b0d6f0c7c8dfc8d789978a
 - card_id: yasuki_shairei
   printing_id: the_coming_storm
   files:
   - role: front
     file: yasuki_shairei.jpg
     sha256: 9953fa2823ee5edfe050c09e92d48b23d417500d11477e6f779e28716ac4c02d
+    dhash: 9c62b67280ea8798c6c6c484ccb8c8748074ed40f2f0faf0f970e970e558e6b8
+    art_dhash: 807902ea45c3071986d886c70ce394c1c49990d99c999519913c107108540179
 - card_id: yomanri_archers
   printing_id: the_coming_storm
   files:
   - role: front
     file: yomanri_archers.jpg
     sha256: 4d2d54ab95fa3929902668dda1859d24e8678069cd2716d0f3b8102192212539
+    dhash: 9e339882ebb4f732b516b696bb26f222bb60df24c0f8cafcc92cfd8ce8d8f0d8
+    art_dhash: ffc1ffa3ef59e729ef59fd5b3d1bf6d2e793f332f233f253f695e27973617a60
 - card_id: yoritomo_shotsuo
   printing_id: the_coming_storm
   files:
   - role: front
     file: yoritomo_shotsuo.jpg
     sha256: 4d862a7281d44217d9ab8a398c3d2b688ee15dad1bbf8e84642725c8c3da711f
+    dhash: aa72bf12f724e364cbc0c1e4e320e270e67af568e2b8ea70f830f534e2e8f210
+    art_dhash: e604e624e724ed64c54096c011e291e693aca32ce320c264e6b0e632e43ae455
 - card_id: yoritomo_yusuke
   printing_id: the_coming_storm
   files:
   - role: front
     file: yoritomo_yusuke.jpg
     sha256: 7546372d8b31c20a82dd010ed89cb3d098fe2c3af21e1279fb83094d8a887646
+    dhash: aa52bd92c59cef3ef732f1f8f0d8e438c6d8cd48e2d8e6f8f0b0d934e4e8f210
+    art_dhash: cccc839e9796f71bef34f73cb138f1fcf1f8d0f8c0f8c078c438c428c69c82dc
 - card_id: zenathaar
   printing_id: the_coming_storm
   files:
   - role: front
     file: zenathaar.jpg
     sha256: c7ea31362df8b5790ac4959ef6027e5c1373ab5ee6f34a06389f01e6cb7866b6
+    dhash: bad2b962f8e0f860bd70d1fecaec9a6e9bc6fd48e2b8eaa0f5a0e3b8f2d0e330
+    art_dhash: f4b8f0f8f0b0f86079702d709170e0eeb16fb2ed92ed92662a6d336533c715c7
 - card_id: zlkyts_family
   printing_id: the_coming_storm
   files:
   - role: front
     file: zlkyts_family.jpg
     sha256: 430cbff0e0f14026e3f5b702508fcf5485d6a3c01fe4a3655d27bbd57d8e19d7
+    dhash: 9be39912c650c872c8328352ccb6fceefc6edb3cc3b8c95ccaaced2ce8d8e4d8
+    art_dhash: ca59ce599979d03991399239061a02cb03598a3bacbf88ebede7f8f7ac6fe86f
 - card_id: zombie
   printing_id: the_coming_storm
   files:
   - role: front
     file: zombie.jpg
     sha256: f86481cb5f99c781d44e83520d9fdef53102cc501083069bc08189f35cbc8c86
+    dhash: 94d2b162996cdd4cea24f134c4d8e7a8a198d3d8c14cd564d424cf28d44084d2
+    art_dhash: b82e8b6e9966a5ce869ecb36fa2efb36f0b6e4de94dac5ee66d4e3886598651a
 - card_id: gates_of_the_second_city__back
   printing_id: the_coming_storm
   files:
   - role: front
     file: gates_of_the_second_city__back.jpg
     sha256: 81ec3ddc9716123ddafc2e3e17163d870301e62d966160b5a8e3078c6c22fb6b
+    dhash: db44d95efcc4cce48cba940a966c9e2ab65cbeacb698e748e908eab8eea076a1
+    art_dhash: 7a3a463a463e4737ce06817603001b02030207286b1455965b929f921594db8d

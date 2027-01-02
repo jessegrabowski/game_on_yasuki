@@ -6,561 +6,749 @@ images:
   - role: front
     file: a_fallen_friend.jpg
     sha256: ab0b2dcb701f6cda55ef6c2181efe2bafc0350b99c9df80990073d98dcd0a0e9
+    dhash: c0ece1b8ff00e5c0c1e0c5e0cbe4cfe2def6b984ece4f16cf294e50ce4e074d1
+    art_dhash: e18adcc385e5a7848bf08bf18bf093e293e2175107e31fe87ff137c93e3354f3
 - card_id: a_wish_granted
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: a_wish_granted.jpg
     sha256: ac5b9151e4e3403c77a7162db94f93820eeb8c99981a1409e8c955174997aaea
+    dhash: 864ec1dcbf00e712f70af322de82cc92ec12bf06ece4ef14f66ce158e0f0baa0
+    art_dhash: cf1acd19af09b605f587e717471762116a113cc19ed1dccb3ac18c89f80adc11
 - card_id: another_hero_falls
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: another_hero_falls.jpg
     sha256: 3fc32cf5c72959308206a0d2b3b3611949d69a016e048006cbf7f07e292aad53
+    dhash: cd8ce2f8a9ceeb92e3ba9722acae9ca6953e8dbea930c154c96cc8cce9c87450
+    art_dhash: b3d88e9a539c829665186c0b26650facdeb7b6b142b23933a8d25d3a363668b5
 - card_id: aramoros_promise
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: aramoros_promise.jpg
     sha256: 0e4a041642854842c0d35dd0ec8d762fd24fa60091585d022337ab043a293679
+    dhash: c0ece358bf00b90cfa98f2b8d418f41af03af11cece4d76ce558f4cce4e078e1
+    art_dhash: fb26fa05f50df59df2dce2fce2dee29c581cec2cec44c44ce05dc01de11fe01f
 - card_id: asako_kinuye
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: asako_kinuye.jpg
     sha256: 0e7771907d71a262b7f5ee065a31d44149e53967a82ee0dcb555bcba8b2a922f
+    dhash: ae98b1708d04c44ec624a4a4a46ca84aa9669d44f4a8c59cc2acca8ceaa86aa1
+    art_dhash: 9c6f0c270c274c234cb1ccb5ccb5ecb16ea7c8a79947b466b864736543bb4333
 - card_id: ashalan_blade
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: ashalan_blade.jpg
     sha256: 87155e21f7555d715eb7a8dd191489519a7b682033f1e5a09435723c1befe609
+    dhash: a33af170cf84bd80fb90d738cdecdb1cb784e920e2b0d8d4c55cc92cf8f01cc5
+    art_dhash: ff40f5c4f9887348f351e63ca73c99dc8e7619f7551eb69a6e926c524982c387
 - card_id: ashura
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: ashura.jpg
     sha256: 076b3bde50b0bfd2b8f4e558016f4de5f4b2903495e48576fb6c772a9dc11bed
+    dhash: 88fcf0f0cc04a942b392ad4cab90b664be64fd40f4a0de74c8d4c1dcf2b034c1
+    art_dhash: d9285160d390e288c68c47b9736659ad529ccabcea28ee71be73fe7a7cf07a61
 - card_id: bayushi_aramoro_experiencedkyd
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: bayushi_aramoro_experiencedkyd.jpg
     sha256: dd6cf4ffa15b9275be226822d876ba3dfb7c655978083bcb8ffccb704052790b
+    dhash: 8eccf170c784c3a8c7f0e638ec78c5f4c6ece548e4a8d2e4daa4c29cf0b018a3
+    art_dhash: 838603f203e54bf50cfd8e5cce1cdc5e9c5c893c09390d7d0df906fb0ef299b4
 - card_id: birth_of_the_new_hantei
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: birth_of_the_new_hantei.jpg
     sha256: dca0a0e104a22b8325735976857c6befa4b7aa0e51f9f919edb7ff70d189d66d
+    dhash: cd0cd154998eb988db0edc06e5e2d0629e4a8be2a4f8c1dcc51ce89ca98a9844
+    art_dhash: d986ef869317e78736233e11f865e413fc4719f0c9b201106270da666c6a7e69
 - card_id: bloodspeakers_altar
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: bloodspeakers_altar.jpg
     sha256: 7c2de6486c2b1f6ddb25c84e53bf4c21f742279231928b4f5e5819286635cd1c
+    dhash: da5ccad8b386a2b2b856b4ca9cda97c28706929cd914dcecda64ce4cc32c74c1
+    art_dhash: 929cce99a259b359f06b68c768e668d6e84468dd28ec27a547c44f22074307c1
 - card_id: burial_mound
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: burial_mound.jpg
     sha256: 17fbea295c8c88c5bb8c4533aed11307a528bb7625411520dd1a6faae24237c6
+    dhash: da5ce178bf86ff80fa32f9b2f19ec56aa7a6923cd914c5dcc56cc1dcc32c74e1
+    art_dhash: ffc0ffa1ff11f271fa51f8d9f998f391d593e387eb0e89368ea2cea3c3816eb5
 - card_id: candas
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: candas.jpg
     sha256: 6c968adcc5523d08ba69cbecbaea98550a5edb6dc1a3c5739b243f055aa2e518
+    dhash: 9c04e0789f06b1e68fc68f3cbefca7e6957e890ef288ca54d594e8ecb1a0b0c1
+    art_dhash: a11bf0979a739b071dc1b643970a151fba6ffdc6b6f6d6d149f331d3295d0b5d
 - card_id: chamber_of_the_dark_council
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: chamber_of_the_dark_council.jpg
     sha256: e61101086ed3321dd8dc33c6644f804cc6e8df4f1c70b4e904eeff934a566f8b
+    dhash: da5cc56c9f169d9ed99ed11cc338ca76c14e9214d914c9ecd57cc54cc32c30e0
+    art_dhash: 694e398f39cd398d334f310f271e219f27bc063d0c3d10391773052d83c183df
 - card_id: child_of_fu_leng
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: child_of_fu_leng.jpg
     sha256: 5e9b7c735b9e903505fb213cd98612ebcbeac63ffabf5e92b755f0c7490d500b
+    dhash: 83baf2d0cf84bd50f906ea12c1bed90ac086c966e3b0e8ecc8bcc84cf8f09ce6
+    art_dhash: dda8db4cf319f383c3a6b22dea1d929da99fd1969024b144b1028083c8c991c1
 - card_id: chithith
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: chithith.jpg
     sha256: 8ed1efaa483bb17fb379b99ff195723e3b0bc36186a832abb66c480ced8f90b8
+    dhash: adccf070c784e78099909d30b60cfa8ae632bd44e5a0c5dcc16cc92ce4c87ac1
+    art_dhash: 8ec49e93ba583bdc5b98799c5a195d326e16ee16f604f685ba868c188e194e51
 - card_id: chuda_retainer
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: chuda_retainer.jpg
     sha256: 93143130cccaa35ed23a84bb11a81170f103fca11d9e5fc6f71689734b280707
+    dhash: da5ce0b8be26e66cce348b3495ae9d9e899e923cd914ccd4d57ccd6ccb2c30c1
+    art_dhash: c9320f579eaf1e53160b353b332b7f3c49d749a359ad399f3dcf368f330721cf
 - card_id: daidoji_uji_experienced_2
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: daidoji_uji_experienced_2.jpg
     sha256: b4095549c5e00f2cb0b868fc90390ef77bedb4fcc26668c6aa71f3cf6ef3b51b
+    dhash: ba60b0b08824b612a66286648636a6dab3329924e2a0e1bce35ce758eb4c9ad2
+    art_dhash: 74895605ac44ae72ae7216734e776c134e1b2e7b8eaa85aa87ccc66c471b6397
 - card_id: dark_emperors_blessing
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: dark_emperors_blessing.jpg
     sha256: 4a70e1db07f76e4a4f026f7d61554b01cce51177b52c567c13cec73805b0dd27
+    dhash: 813ef1a0cf84bbf0f9ecf8ecbc78be78976c9968e3b0e978c6bcce6cf8f09ca6
+    art_dhash: fbf8f37efb92fbd6b9f6c8f6faf2f874f83cbc3cdc1cd63cf73cf73376f32de5
 - card_id: dark_ring_of_air
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: dark_ring_of_air.jpg
     sha256: 5acdf4887060418023b96a847d1539c0523a5fad0910c2d9f2146ca9b73ca0f1
+    dhash: c0fce598fe80e3c8e8e4ee64cdacf9c8fe30ff68f4f0f55ce75cc79ce4f03ce3
+    art_dhash: d1a6c7d6a6669233d9a3d9b7de51ae5397579d96c597d7e6f9e2ecd9f63c7a34
 - card_id: dark_ring_of_earth
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: dark_ring_of_earth.jpg
     sha256: 2e8f54cfb354efb1c5b9fa63d7cc90e3366577c5c0d0b81867912d2f8abd64c9
+    dhash: c0fce5c8ff00f382e6d0a854eba4e7a8d17cf14cf4f0f55ceadcc59ce4f83ce3
+    art_dhash: f9c8f721add94ae95e535bcb516f7133d395d6b3d59787a7cea5e74db59b3067
 - card_id: dark_ring_of_fire
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: dark_ring_of_fire.jpg
     sha256: 4dcd38dc43f099c828d8282d853aa65e6eccbf5449b4580e41b7a1a5787a8e5b
+    dhash: c0fce598bf80df14dea4b794b452d5449d0cd748f4f0f15cf274cadce4f01ae3
+    art_dhash: 3689bf49bae33ab3ae93ef8bee8b6e8b6ca96c796d51653335533b437b473f16
 - card_id: dark_ring_of_the_void
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: dark_ring_of_the_void.jpg
     sha256: d231238fbef405a8f3d1add471c25774573ca352a1498343c93946efeded7be0
+    dhash: c0fccb2cbf00b782bdc2eaa2c966d29cc8fce134dcf4e6a4f6d4c6ece0e03ae3
+    art_dhash: a9c2f721ec95a9e1d3e1d7f3d6b1d695d6d3d2b7b59ba4dfb65fd217c82d66cf
 - card_id: dark_ring_of_water
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: dark_ring_of_water.jpg
     sha256: 05f2a99589535265c48bb92c04f175956c5bc65f6eff443eb762ba7a2a24703d
+    dhash: c0fcc558bf00ef80dcc0fe50fe94de08e990ef58e4f0e1b4f534c62ce4f01ae3
+    art_dhash: dba4d4d1ea8bb9e150c1dcc9fe49f84bfc8bd453eaa9ec55ba17b18bd5195ba7
 - card_id: dim_mak
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: dim_mak.jpg
     sha256: 46e418cfeaab7db669c122d7d7c6ec842f0ea986ff9b8d668ca4e88714eabc34
+    dhash: c27ce178bf04c366f082b1c6fb22aa62c1c4c354f298ef8cc4ace538c4fc74c1
+    art_dhash: 9f733261a3c9a3c1a4a1c8c3e48163817331733172307239d2e19b6189e30beb
 - card_id: everyone_dies
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: everyone_dies.jpg
     sha256: c875b0b35d97f87bb5069e47a8959983e95ff54c760fd59b1b12b15b9942e459
+    dhash: c5bcf0f09acea44a86a2e56ec5dcb1dabb0e9db6b1b0c55ccaace748a98a98a6
+    art_dhash: 556fac26aca6ac968cb18db5c932c96785af85b9a1cfe8ee6364b3c6b3975e0b
 - card_id: false_scroll
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: false_scroll.jpg
     sha256: 115207ace88343480fb21af2c4a8c7bf057a596609663c8658b54c0679818fa1
+    dhash: 813cf170de84f8c0cf44c7c6c642e412f0f6f126e330d1acc954e43cf8f094c5
+    art_dhash: f0c0b38093c28f439f018f810cc3c6658e218f4ccd08cd19ec58e459e06be1b1
 - card_id: gifts_and_favors
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: gifts_and_favors.jpg
     sha256: 574da32712e20b397b670e5b2eaa2077366a2ff8f91e8accd653687dc1987028
+    dhash: da5ce2f89f06bf06bf82a1e8c3ccc1fce1f8b230dd14cccccb7ce15cc32c34c1
+    art_dhash: 7611ff13ff81ff81e799c2bee3e79566856f05d70187016f00ee01fe21fdc4ec
 - card_id: goju_hitomi_experienced_3kyd
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: goju_hitomi_experienced_3kyd.jpg
     sha256: b65f1c986774646103722da588406a3c6d9b34b1af7e5440b281f059979d93c1
+    dhash: a920b1708b26b852b8aa9cb69736aa32b6668b66e4a0e96ce8a4db24e964a966
+    art_dhash: 7269d064b02ca472b0b230fb28db641b6d1b2b199b1aba389c30c4284b6a2e73
 - card_id: hakumei
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: hakumei.jpg
     sha256: b97bcf50e6986bec464663182de2be50faaa27755fb6e44fb6282cedbc509966
+    dhash: b860b0709704ba62b1c291449346a1a2aa729864e2a0d954d364c59ce5b8da50
+    art_dhash: da70e070e0e0e2e0e9606b617361616363636b2383a184f88bb4ce74d269221b
 - card_id: hantei_kachiko_experienced_3kyd
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: hantei_kachiko_experienced_3kyd.jpg
     sha256: ece7d489f01fb4ca8ee632fccf74b8cad357b54c97b550d4d1dc35571af76bcc
+    dhash: 8ec4f1b0cf0c8492c6c2c6c4cea4cc6288a69d44e6a0c0b4ccdcc9ecfa681ac7
+    art_dhash: 4ce90c890cc80cca0c630c438ec28c9b8d939a131c321c72183118d114933233
 - card_id: hantei_the_39th
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: hantei_the_39th.jpg
     sha256: 8108b097c20b5f4a1b26bc5b15adbf22423b81946210b1115cfec9e3c13cde80
+    dhash: 81bcf1b09754e1f4d7b0e130a590e958d63ced44f4a8cd6cc8ecc3bcd4943562
+    art_dhash: c2ba237b27b96d9c4c99c29ccb3ac95ac5daca4acb6a536d481f6a9e2c9e2f13
 - card_id: hellbeast
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: hellbeast.jpg
     sha256: d3db34f39cd68aa0607b75dfc50e084f4bff2b6487119b6545674e0c3642320f
+    dhash: 839ef1f0cf04f748e918c594c496e5da82b6db26e3b0c55cd19cc9ecf8f09cc1
+    art_dhash: cf2ec32c4b149b148b8e8d8e8989cccbcdcba1dbcdd5f345fccab46a4293039b
 - card_id: heroic_sacrifice
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: heroic_sacrifice.jpg
     sha256: 77aad7879d8e5c739ece33c0b4c1cc61df5287be56a1bbdd9688dcacbb1c3f7e
+    dhash: c26ce6b8bb00db48ac6cafcc9ec893d6a716b19cece4fcacf36cd69ce4e07ef0
+    art_dhash: 36347b0559ed7a25da31db2fd3c7aeceb2e67de779cb73cb66492f13c9ab8393
 - card_id: hida_yakamo_experienced_3kyd
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: hida_yakamo_experienced_3kyd.jpg
     sha256: 5abeea398adbd3d02c3d5989ac3252a6142ccc820320ea4634264234f67181ba
+    dhash: 8f8cf2709454e8e0d2e4e5e4e998fb70c334ae18f6a0ca64f85ccc5cf0d8b444
+    art_dhash: 98f6a0f223b144f14ab9c1fbc5b298d699ccf3ccd36d72ed7238273b869b269e
 - card_id: hitomis_choice
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: hitomis_choice.jpg
     sha256: 5eb3425fdaa57ce6bf82cd803fe582d96684efd4c6526249cf448228e5dc99e4
+    dhash: cd84e1388f068f02af0ea62e95aeaf1a9c1a9826b9a0c46cd5ace2b0a98a9c46
+    art_dhash: 1f021f046e875e065e07d707d706dc972c577cd367948f8c9f147d14789c3885
 - card_id: honzo
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: honzo.jpg
     sha256: 892211fcd3cb5c5e5c9ea2454475c31c13d203db7815f2d2fe85e61cc624ab71
+    dhash: a0f2b9d08b36be72b0baad26a93eb3929d8a9cccec8cdcdcc96ce1dce0c0b2f0
+    art_dhash: 763c4e78e67ce45cf5bc9538bd385951d99ec50ce54d655953d937d415c669c5
 - card_id: horiuchi_shoan_experienced
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: horiuchi_shoan_experienced.jpg
     sha256: e51e6d199bad8b8757015f8ce50f0201eeb86755b6ce5dc59cdc38a8eeaf6261
+    dhash: a1fcb570d714f9a0d1e4f8e8a8c8ce50c758fd48e4a0e2f8db54c534f1501462
+    art_dhash: d9d62adb22f362f161d1f1d8f8f4d0d4f2f4d2d4d64c56491d6d2d662d782d64
 - card_id: hoturi_the_heartless_experienced_3
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: hoturi_the_heartless_experienced_3.jpg
     sha256: 39a801d2af942e83f43b8dab8ea57e0450380008fdf9992a444104bae528d634
+    dhash: bc60b1508fc4b7e28f2a99968e26886ae0f2e468f4a0d2a4f2a4c64cea989e52
+    art_dhash: 65f1cf649f34bf26be4b1bcb5bcf5b834f273e97bc53b45294dcd0e8d07a843e
 - card_id: i_give_you_my_name
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: i_give_you_my_name.jpg
     sha256: 34dbde1f31e058232b19aff16621a08258fd4abdca652485016abbdb1ed1c2cd
+    dhash: c17ccd5cbe04bc66ec72c462e606be069e06de14f298e5e4f2c8fd74e4fcf8e1
+    art_dhash: fc317939542954698f71ac71a84298528c43c509e405e6037e077c03ec2b7c69
 - card_id: ikoma_ujiaki_experienced_2kyd
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: ikoma_ujiaki_experienced_2kyd.jpg
     sha256: 6425b61f2ac83fcf8634853c13918074840d23130d56df5cce51ef3c67ef9e14
+    dhash: bc24f1708a24ba12af229e248aa4bf2aba1c9c40f4a8c4acceecc53cf4ac9ee4
+    art_dhash: 6659d65d9694be32ba323ab33c333c3316b312f3bab2bb66f72c720c7a8b3a9e
 - card_id: importune_kami
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: importune_kami.jpg
     sha256: 3412f13517c28b847767702ba0b94c48e46cf5696cf7d2af561243f985d4a51c
+    dhash: 867ce098be04ec94d3c2d3a6b386c38ec194f110d29ceb6ce2bce5b8c4fcf880
+    art_dhash: 9c8ab159255a7262668567992795e717c7834781a7a587de4bc70f9a438b0301
 - card_id: isawa_tsuke_experienced_2
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: isawa_tsuke_experienced_2.jpg
     sha256: eb2daf2142d0902949cf5508a0aa91e8875bce32cc5c5106b375c7cc69548a02
+    dhash: ae9cb1308f448c62e662a268a334b18a89529d64f4a0c2acc9eccbace2d8aaa4
+    art_dhash: 5da11da08dac8d24cd30ca554234c6adc699c319d594c587e30693081349214b
 - card_id: ishada
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: ishada.jpg
     sha256: 49d064c669b86d8a7534f0da68f6749fccc37e9f1a1dc41339e9c694aa92f858
+    dhash: a398b1f08e04b1dab7b4bf78bde0ff0cdc0ced58e4a0c558ef28caace6acd8e0
+    art_dhash: e26ee1cdeb93bee91adb7a7cf67cf578f9f2f982f3005d476d4faa46ba029a0e
 - card_id: island_sanctuary
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: island_sanctuary.jpg
     sha256: c6e33e2d03ba275e9289ee57a0c174590f25709693188679b335c903fa9e7597
+    dhash: da5ce0b8bf06ac6ea0caa2a2d21ab116c5dcb378db14dcd4d4bcd2f4cb2c34c1
+    art_dhash: ba37596299e58cc7046d93c186b3169d440d00856007631b681963e539ee8bcf
 - card_id: kage_experienced_3kyd
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: kage_experienced_3kyd.jpg
     sha256: 8bca78f6bfbfa07cff628353e5108ddd839b6b570677cee99fcfe72dc311637c
+    dhash: 819ef0f0cc04bc12ba92fa30bb10fb92b9d2bd40f4a8dcc4c25cca9cc96c38e2
+    art_dhash: 78c9f508fd08f752f75af459f528fa10d208e34ce384f3c8f3c8d3c8e3c86165
 - card_id: kuni_osaku
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: kuni_osaku.jpg
     sha256: 7653cd99929874983f562ec1cea286712d9c0fe5fc9e956947a7f8f4e7c7a621
+    dhash: 8f8cf370c304e12cd8b4fcb0b460ae74a49ebcc4f7a0c3acdbacd0fce148bac1
+    art_dhash: 89a62137309b70ddf999f9b8e8d0ead05c78e9209c698e59ec55cc6cccc33cdb
 - card_id: kuni_yori_experienced_2kyd
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: kuni_yori_experienced_2kyd.jpg
     sha256: 88a9f83bf5f952b64762d21905cfbd8acbf63277e2ebc8e265d9d092ce67a08c
+    dhash: 85e0f170cf44be12ba829d0c9a4c908eb99ebd4cf4a0e4acddecd3acf148bae6
+    art_dhash: 6a095a84ee14bec0b79295291d262d663e4e346aa0c260d6e0d6f0a7f1cf70ca
 - card_id: kuruma_date
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: kuruma_date.jpg
     sha256: 615d2638a41f63f7b70e4ccba8b76e107814b58ffc3248550516a35a8bab310f
+    dhash: bce0b0b08a94bdd2beaeb26ab0ceb9c699d68c6cefcccb5cd25ce8dcf0ccfee0
+    art_dhash: f5f0b4c5bb2ae6d6725b2e36e6c2dada62e4eaf3f1e3d9b092e8b8ecb1780979
 - card_id: kuruma_seiro
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: kuruma_seiro.jpg
     sha256: 40b6771190fd8def4c37152e4c5a7d85204925eb46822cd231c59e2b06c6029e
+    dhash: bce2b1708644a242ba4abe62b5a6b6a6839285dceeccc95cd32cd3b4f0e4fae0
+    art_dhash: c621c2b0f2e4f2a6f425f431d430fd30e5a0cdd3f567d5b3a49aa19c858c0daf
 - card_id: lesser_of_two_evils
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: lesser_of_two_evils.jpg
     sha256: eaed0472490a152443cb7bdddd1ce9847a0dd7f2852fdbf5fa0b96ca2e26dec1
+    dhash: 86ccc16cff00b624f6a4d2a0f3c8e64ccf4a8e1cece4da24f52ce2d8e4f0baa0
+    art_dhash: 67124e33ecb3ccb3a6b3e4b2e492a4f4a788a4d4a6a74e274d6c15661f2c2ea5
 - card_id: matsu_masutaro
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: matsu_masutaro.jpg
     sha256: c613fc1d859e7994fef15246ec0263f3d0319790b38e694ed365bf3b1e3d5508
+    dhash: bc20b2f08e04bc62bc32b99cbab4b862bf229e44f4a0c6ace9dcd5e4f548d450
+    art_dhash: 7c61fc20fc30f938f908f18d7186730c70987894f8a4b460e930d734da112ad3
 - card_id: moto_kumari
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: moto_kumari.jpg
     sha256: c02aef970cac9d0ecdc0c6014d33c325040146f3ff30a1652c22d77778d35da9
+    dhash: 8dbcb2b0ce549f86a46c9aacb4acf24cf8ccbc48e2a8c55cd554c1dce358ba60
+    art_dhash: 736155819f35ccf7aa7bb49f359667966d92643ab4d6e62b6e49aa8fb443f445
 - card_id: mountain_of_shadows
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: mountain_of_shadows.jpg
     sha256: 299108eeb0477dd1e90ce2457fe0e8c41f663ea95939c4bf52840889b17ed732
+    dhash: b420c9bc9c04983ce3ecc19c8edc94b29a5ea01cf0d8c264c4dcf29cf378fac0
+    art_dhash: 7c0b741f14fe8bf7c377c767c58f85cf8acf9a5792f135912cdb744e554f772f
 - card_id: musha
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: musha.jpg
     sha256: 01e12f778bb62f153e151ffda54878c6f14331ed3da0e1b07648d994acde0309
+    dhash: 8b1cf170cf04b0ce9c8e8d8aba5aab36a4b2a966e330c954c174c46cf8e0bce0
+    art_dhash: 703b60e766532cc7a98799051b053a4c7b6cff2ccb2ccb1dc91cc89d4c9d4cb3
 - card_id: obsidian_and_jade
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: obsidian_and_jade.jpg
     sha256: 1de602f5b94e04db4cb35e88294e7778b0e5d5636a099e110242b86c2e17c824
+    dhash: 8eccc15cfe00bc06f282fa72b612bcd2acb68d34ece4cc1cff20faa4e0f0bae0
+    art_dhash: 7413f001f711b211e4d1bb59bb31ac25a4099519aa39b869f9c9da899a9558b3
 - card_id: obsidian_magistrate
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: obsidian_magistrate.jpg
     sha256: 30a9cbb129cbb9e54ce3bd3f25512062f9953ca89bbcd1f302d6936456522822
+    dhash: bce2b3708f849b0c8e7cac9c9996de34d43cec98eec8cb9cc9ecd5e4e0c4fee0
+    art_dhash: 7b443b05bb17be1b9e5f9c4fd9cf59cf51cf25590d5b1a5b2a7bac53f85bb8de
 - card_id: obsidian_mine
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: obsidian_mine.jpg
     sha256: 32fecf6a2e487103d09402b587d3a6703fe12884d71758b1ca567ceb50eb988e
+    dhash: 9a58c1b8b722ebc8d5e6c4e6d676cae4ecb2bb18d914e55cd978e35ccb2cb4c0
+    art_dhash: 9f56339ba1f3a8f3ab65a863a9a31db31671a45b215ab25332d39951cc919bdd
 - card_id: oracle_of_thunder_experiencedkyd
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: oracle_of_thunder_experiencedkyd.jpg
     sha256: 8048696dd5f62fa25bd522ca63743708aa176965359f28384f6d9ece547919e7
+    dhash: 9a58c278bea685aa861aaf16be26dcc2b6cab294db14c4dcd4b4d244cb2cb4c0
+    art_dhash: 85bb4bb34bb40a1f2e495e4dfa4b95b2fdb37eb1df633ba129a1ec64e4c5ccc5
 - card_id: otaku_kamoko_experienced_3kyd
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: otaku_kamoko_experienced_3kyd.jpg
     sha256: 6ff7ea6350462f8957a7f756dae1d57ca1c6202af1bef871fd6a1cc3deb9c324
+    dhash: 853cb190cbd4a3508358875c874c8f46a5f69d64e4a0d334e19cd97ced689566
+    art_dhash: 874c872b872b872d872c8f270f4f0f650e470ae32e639f658da54dd14dc925bb
 - card_id: parasitic_oni
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: parasitic_oni.jpg
     sha256: 9827699776ee74e9f9abf8c9721e557a63d79c0857ccc64e602e73b413227e22
+    dhash: bce2b0b08f04b642acc2aec2bd82ae869d068d8ceec8e958d16cc254e0c0fed0
+    art_dhash: e601a4a0dce0c8c89dc09248da88de40e940e980da00fac3ec42e941ed823d83
 - card_id: pick_your_battles
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: pick_your_battles.jpg
     sha256: eef2aa78c2a4e68a0efc9e8636d6f1e4018dfd31a3bbe5cd54f8e715855278a0
+    dhash: c65ce498ff40f644f2d4fb04ee28b51ceabcad1cece4f46cf644f274e4f0f6f0
+    art_dhash: ce42ee43c6c9e6d1f55b71535b23fa97b2b4dc369b2e6dbfed25cab7cc9d929f
 - card_id: pointless_sacrifice
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: pointless_sacrifice.jpg
     sha256: aeedb5bb177d73086b957df520d14c37981a4be1e577bdc99bff50e474490284
+    dhash: 86cec35cff00e458caecd7b8d4d8bc52be929f96ece4f4d4f2b0c25ce4f0f6f0
+    art_dhash: d84ccac8ee62d2a956a5971b2f9a24dca47c686c586dd86dfd197e3cfc9b76cb
 - card_id: radakast_experienced_2
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: radakast_experienced_2.jpg
     sha256: e6e859643bfa78737c40eddaa965b8824a14caee706a4dc321125d116562224f
+    dhash: b880b0f09c84a2d29cca878c924cbca2b21a9364f6a8d5b4d994cdacd6649cb2
+    art_dhash: e0e8c249ba643ce57c834d830b874ca777a7656feaf39cacf974435a46da664b
 - card_id: ray_of_hope
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: ray_of_hope.jpg
     sha256: b2f4fcc62c2bb28de99c9dca257360489a5531ebdc3e522a658b9d7d325b2755
+    dhash: 86ccc27cff00e610de50d420ca20cb48cb788fdcece4cc94e468e60ce4e0f6f0
+    art_dhash: ce0ac62fd62b74092c09c4053411f85198759ea192a192219365937c977c1e68
 - card_id: ruins_of_otosan_uchi
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: ruins_of_otosan_uchi.jpg
     sha256: 292c7d0da2052d350b4dfba3516392db9efe2dbb027c5e7de58b54efc816d4c5
+    dhash: b400c4acbd049a16ba52bc1cb80ab802b246a80cf8d8e8acda64e5acf460f0c0
+    art_dhash: e509b62c7c20f669f6aafecafd8df906e80cf004f102f444f024f600e3606261
 - card_id: seppun_matsuo
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: seppun_matsuo.jpg
     sha256: c5bed0f35e6169e04ffb4a2ee23a21f9b8ba1a620aa897d30baec97a880c6949
+    dhash: a30ab170d704f33ed53a8d549d94849aa55e9964f2a0c554d0ecd5a4d934fcc0
+    art_dhash: d31aa27ea11e691e491a19735853594959af798bad0bac8e9665de4dcc4f71ab
 - card_id: shahai_no_yokai
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: shahai_no_yokai.jpg
     sha256: cc842285314325fba115fa5cdedab899467dcf212aec67acffafb56b56daa744
+    dhash: bce2b1909704f078f138f5a2f542a1e2f3e2fd44eec8cd5ccd2cc94cf0c49ae4
+    art_dhash: e19cc27ed27ce93ceb98eb90eb92ead1ed41cd61c571c1f1e3f1e7e1b6e13fa1
 - card_id: sharp_sharp_stick
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: sharp_sharp_stick.jpg
     sha256: aef7af12a1da91649047c7db18f52aa184edc65a10dcf675c18d6d2bb17d8b6d
+    dhash: 8b1ef4d0cf04f870f0dcf0ccc6e0f8f0ec80e928e3b0d8ecd1a4f0a8f8f0bce0
+    art_dhash: f05ac9bee1b3f0c7b0ceb0efd457c671c67034b8f5bc94f098e09cc4d52ad05c
 - card_id: shashakar_experienced_2
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: shashakar_experienced_2.jpg
     sha256: 30a01f82a59fc627cfc84c643ee8d980ff7886b187481dd5f3e48a8524133c19
+    dhash: b180b1f09484b872c530a1b0b9b4b9bca33c9c6ce6a0d4dcd1b4c5aceaa898b2
+    art_dhash: f0d0735925392d3d19e953994999619971d9cd92b18ee9f9519d734e43264552
 - card_id: shiba_tsukune_experienced_2kyd
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: shiba_tsukune_experienced_2kyd.jpg
     sha256: 03bee71cb5cca439c3712919cc0252b8b6cb5052ff31ef889fecab317484a8d4
+    dhash: ae98b3308ba498e2cd7a8d468f06bb32b1929da6f4a0d2acccacc29ccaacaaa8
+    art_dhash: 6ee85c7419141938193811791d433de339233b13b713b71ae59ae589c9ac45a9
 - card_id: shosuro_nobukazo
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: shosuro_nobukazo.jpg
     sha256: 037fd1ca701d48d6bcdeee632310fdf7f10c78590c3bb33163d0c985e950b05d
+    dhash: b8c4f370d704f982dac8f8e8b150f3c0b8c0bd40e5a8ddacc8d4ccbce698ba42
+    art_dhash: d190b3a6b2c352c550c4d2c4c374d1b0e158c368e7ece3e4e3e1f5c075c17cc3
 - card_id: snak
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: snak.jpg
     sha256: 54ee47356435b95212677163da1090f41d5e40803299425f418aa834a883d5a6
+    dhash: a5c0f0f0cd84e112e0ea82d4893c83e8af149d6cf4a0e2b4ddcce934e8d0bac0
+    art_dhash: c309a195a165c8bac9ae4adb568755c3742e695ab4eea3d58715c6adcd4a7a1b
 - card_id: soul_of_the_grand_master
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: soul_of_the_grand_master.jpg
     sha256: 8ab6ca5877b8206abb584e0c16eb4d44581d5b515549c53a5e585aad39553a6e
+    dhash: 899ef8f0cf8485ce8786871e8f22bd2eba2cfd2ce3b0caacc4acc964f8e0bce0
+    art_dhash: 69e744c38beb8fa393050b252f2d0e8d4da34d324d326d1778b3faa374a374af
 - card_id: swallowed_by_the_sea
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: swallowed_by_the_sea.jpg
     sha256: 71f7c8aa4ef78a00c8566727d0cf5f19d5ce6c45217e223033e8ccf0d1150966
+    dhash: c15cc0acbe20cd18d68ccf58cb0ccb14c384ff30f298e5b8e4d8e278c4fcfce0
+    art_dhash: 194a3d142c866ec34ec11b211f082b4c2f073703178b130b030b078347c37792
 - card_id: tadakas_last_wish
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: tadakas_last_wish.jpg
     sha256: 3a1a269033aebcb3a11c89ae9917a0dc86fdd1a516ae665c213bb0b82cdc59ad
+    dhash: ae98b3408d04baa299e2b290a0f4acf0a532b174f6a0d734daa4d22ceb2caaa4
+    art_dhash: ec90e6d0bba2b3d03bd462a972cdb2d991dba0fab87898f05838983aca38c72d
 - card_id: tadakas_sacrifice
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: tadakas_sacrifice.jpg
     sha256: 1e108d96a5c77403da765572f67623bb6b4ffef3e929e8b052102177d2297de0
+    dhash: 84dcc35cbe04bc46bc02ec1ae472f452b8f0db38d29ce9acf0f8e558c4fcfce0
+    art_dhash: bc73bc64fc01f401f801d806dc1cd83c883ccc3ce60dea49e859b858f8b061fd
 - card_id: the_darkest_shadow
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: the_darkest_shadow.jpg
     sha256: c0c16fd1499b25cdd5a6364e551a48d792ad771d1ba8ff354ae68d8f15be0fdd
+    dhash: 82bcc9bcbf009e4ee1c2b85ab4d6b8c698c69db4ece4deccf664f6b4e4e0fec0
+    art_dhash: 2c476c4b9ac389abd3ade56df065f069d8cbe94bdc4bf943bae3f8e1b8a170ef
 - card_id: the_imperial_palace_of_fu_leng
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: the_imperial_palace_of_fu_leng.jpg
     sha256: 9e2582444012993859d1fdfc0ddec28d117a92af4456d71141b3982f3047dd4a
+    dhash: c2bcead0bf00e984de40fc60f8b2f0fce68cc18cd89cdc14ef04d864c32cdac0
+    art_dhash: 7f91ff117e9df8cefcdcfc6cf86ef8eff167f1b4f1b8c531cdc20f1224c21de0
 - card_id: the_jade_hand_experienced
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: the_jade_hand_experienced.jpg
     sha256: f0b85f7b74838bba0a7188cd825f6ac1d595f9747897717b9950706a0c6183e4
+    dhash: 811ef4b0cf04fe18c58cd5e4c8fae0e6c6b49924e3b0c1bcd9acc93cf8f094e6
+    art_dhash: ea5efa4ef0a7caa7abefaaebade3a5e388fd8aed816f92b782138e1b0ead5757
 - card_id: the_maw
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: the_maw.jpg
     sha256: 8fda1e7c11fce79f8fce08957b8e870456a18a1e3abe360bd278bc6d692bac6b
+    dhash: 8d9cf170cf04e692cf0ad9ec99ac99e29b029d44f4a8d564cc3cd4bcf170b2e2
+    art_dhash: ea829a8c3a4a2b2d59a4396731a6b1a679a679b7b9b3b9d03ba076205a0a2c83
 - card_id: the_thunders_fall
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: the_thunders_fall.jpg
     sha256: f14bfb7449e31763b634b8df5a1624ccf126908a89fc4fe4d36751cdcd585c15
+    dhash: bdc0e55ca5a6a7e69662b362bb4ea6868ce68c46b9aaca6cd624eaeca8aa9456
+    art_dhash: c7a94fb461b42e756429e735e751e726f32d9265da46cb0bc7819cb15ca11c63
 - card_id: togashi_mitsu_experienced_2kyd
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: togashi_mitsu_experienced_2kyd.jpg
     sha256: 19e505f5e255c5c5290a863dae099b92a15ae38987d0c0877b782f440c65c55e
+    dhash: a920b2b28ba6b712aeaab93ea39e80a2a17289b6e2a0cbb4ed54cb34e5b8a926
+    art_dhash: 6f094d85cf87aed4bc98399d731fc31d835b838d12cb24d09d90d95c51782599
 - card_id: togashi_shunsen
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: togashi_shunsen.jpg
     sha256: 4bbd9126f31ef5281c10136999246f82d6f7ab0af324e0693852154f83c4126a
+    dhash: a920b1728b26ac12a76296668396abaabb128966e4a0c9accdacc92cee5ce924
+    art_dhash: f559d808ef20c722cf6247716e5566d90a99061b971c97b4bbd4df9cd729255b
 - card_id: togashis_prison
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: togashis_prison.jpg
     sha256: 84a60e2aa032fd4d580524b9b44e8ca2db0becc80a4c52ae9bc8992b0b102eb8
+    dhash: 9a58c57cbe06bc7eb4beb58ea99e890e8b1eb31cdb14e4dcdd74d6cccb2cb4c0
+    art_dhash: 747eb57badddc9de8adfeb8be98be983a98ba58e958f970f97151713174f13cb
 - card_id: toku_experienced_2kyd
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: toku_experienced_2kyd.jpg
     sha256: d6378450ed47f336d7b73c58b7d4d9419b746f056375b24f37e4b97e89ec73ab
+    dhash: 819cf0f0d714ebc0d3e4eb68ab38c7b4c78ce568f6a8e2b8ca2cc4cce9e839e2
+    art_dhash: d3f4b7eb25e345f566f1d771d634d32cd2bed3bc92b80bbd4b9d0ddfa6e78bb6
 - card_id: tosekiki
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: tosekiki.jpg
     sha256: ccff30e3868a249d5108a0d23b562111e7d7a19e61bec7abd60933e23bd144c6
+    dhash: bc80b0f08f04bf82ba02bc62b9a2b35aa4e28ccceec8c954c9bce0fce0c0fae0
+    art_dhash: 7f90ff90fb84f620e6128d70d460f3907191f333e174f30c42a8ccf0c8e40cd5
 - card_id: toturi_experienced_3kyd
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: toturi_experienced_3kyd.jpg
     sha256: d059e1e81174f506d2e315358aab4dcdb3c2e9f3cbd4dea3817c32afbb660c14
+    dhash: bc22f0f08924a4dec6cce16cb8ecce6ac03aa444e6a0d354cd14d74ce24c9676
+    art_dhash: c86a48e66ce704a706668367c1b6e1665166d0f682c61e56343620348a2cdc1b
 - card_id: toturis_defeat
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: toturis_defeat.jpg
     sha256: cceff4fdbfbcce1303f3c84e5035945da72ea776d6e6ee51ce9da268f5ea2335
+    dhash: 864ec37cff00e404c092c012e61cd00ecda68516ece4d464f674d5d4e4f0bee0
+    art_dhash: cc6688239001889484c880998119901aec1fc60fc207a007a20b999195c106c7
 - card_id: toturis_grave
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: toturis_grave.jpg
     sha256: d511e5ce49c836d24d3e49a6e9f48f81c029f90db5232254b83f03243494df52
+    dhash: b400c17c9d44a5568792ac328c2ac30ac166a0ecb0d8e95cdbb4e2bce258f0c0
+    art_dhash: 452dd589c8c08e2453a8c388d81a981a983296249e048707a724a305933381bd
 - card_id: usagi_masashi
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: usagi_masashi.jpg
     sha256: f6c0ebbed78a050b693c0de60360f311ac66d46b3867a654c7ed0eca631d870a
+    dhash: 859ef150cd94b0f0b2d0a788a7c8e73cc626ed64f2a8cab4c27cd594e558b9e2
+    art_dhash: f4fc76cbe619c66c42c94fcd47ae47c64f4ecf4ec727479f4c1d4e9b8e718cb1
 - card_id: vengeful_kami
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: vengeful_kami.jpg
     sha256: d82d1914046d114a212b2da241aa5383ad3035a4e37431c1060c81b4d75c4520
+    dhash: bce2b0b08d84b6d28ed2ac6aac8ab31a9e269c4ceeccc9bcc55ce1bce0c4fef0
+    art_dhash: fef8eec88e489e6898f2983acc26dca6dcc6d8c6c986e30ee60afe1af8313c23
 - card_id: yogo_junzo_experienced_2
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: yogo_junzo_experienced_2.jpg
     sha256: 7c38850717257ab562f1324261c89dbb998e3dc35b254cc9d72fa27f27c52433
+    dhash: 81bef170d684ec60cc3ce838e2b8c84ce81ee46cf4a8c7eccddccd5ce2d4b8e2
+    art_dhash: dc649c72993b1a3d1c9d987ee85eca56c49ec4bcd875505350779106102bd81b
 - card_id: yoritomo_experienced_2kyd
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: yoritomo_experienced_2kyd.jpg
     sha256: d90df0bb980319bcaa17fd370ac62747d068c25090b7c1a81e65551338d29470
+    dhash: a318f0f08f04bda2d1e0e0e4e1d0fb62d1b2a5b0f2a0d76cda64c0bcf49498a2
+    art_dhash: fdb0f8d0e9d069b1237180fba5b280eac0eacaccf1d8d3646520a3d9a15ecd9d
 - card_id: zanshar
   printing_id: 1_000_years_of_darkness
   files:
   - role: front
     file: zanshar.jpg
     sha256: 358ba90c8057c48d424245a971420ad7816fd0727aa32fb76415aaf1b2170558
+    dhash: b980b1709e44acf289fe898ca314a59a8ace9d44e6a0cb9cd51ccd5cf1e8f890
+    art_dhash: d93408fc93f996ef99af198f11ab33132309c79dd99d4d9a0bcd12c496e627e3

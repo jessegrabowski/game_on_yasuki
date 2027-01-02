@@ -6,2433 +6,3245 @@ images:
   - role: front
     file: a_growing_rift.jpg
     sha256: 24d618e16db60c1bcf1b881dcaa64fc93bfc22fb85038d1f7dafdbbbb0ef814b
+    dhash: ea8ce448bc06fe069c88d68ada6af8cadb06f304d548cec0ecb0e570fe82c70a
+    art_dhash: 78053c14bc15fe03fa329cc61d8a9c889685b4d5b6259ae56ae5aa4db8c4b8c5
 - card_id: agasha_beiru
   printing_id: shattered_empire
   files:
   - role: front
     file: agasha_beiru.jpg
     sha256: 8c149b30a628930ecde0442bd350fce6645dc76d4c44a0e07861db87cc049957
+    dhash: bd72b392fc4af6cab8bed0eec4b894f08dc2cf40e0f0d120e2b8f130f1b0f2b8
+    art_dhash: 6925c64da6f1b4c9389fb8fe90f6e06ec288ccb08478907814f019b219430c91
 - card_id: agasha_gifu
   printing_id: shattered_empire
   files:
   - role: front
     file: agasha_gifu.jpg
     sha256: 726c07fb1d951c6f2c060b3e867dc10fd40288c5314e14c8d894b573c88867b8
+    dhash: b5b2bbb28efc9b7cb770ef74e6d4d7c4bb8afd48c2f4d960f8a8f8f0e4d0e298
+    art_dhash: 1cbe0a7e1e3e373d3e586d39ad79ef7dcaf6ced6c596d5d2d7d20dca17cb7b8b
 - card_id: agasha_kyoko_soul_of_isawa_miniko
   printing_id: shattered_empire
   files:
   - role: front
     file: agasha_kyoko_soul_of_isawa_miniko.jpg
     sha256: 5b3ba21668e598d65b4d2f5982d072a00084cb4c430ffe4c558222f1ae004bde
+    dhash: b552b3329c768fccced68c5aa5fcf370e1ece940e0f0f9b0f2d0f330e4b0f298
+    art_dhash: 1cb21e530fdccfe6aed4a8dabc5b3c5c2d4d2dace57af738f3f2fbeac3eae56c
 - card_id: aid_has_arrived
   printing_id: shattered_empire
   files:
   - role: front
     file: aid_has_arrived.jpg
     sha256: b07ab7a2b549a163b6a36d2a35cb7a3f6913afc60ff405c2e642e973496cff6a
+    dhash: e554e50c87fc8bb2fd9a9d9edd98f8bcdf2ef788ea48e868e650ed28fe82e70e
+    art_dhash: 376b17e60ffdcfb91591119dbdbfad9f2d8fbd9ded9fbd5cb498f2bcf2bf9bb7
 - card_id: akasha_legacy_of_the_naga_experienced_3
   printing_id: shattered_empire
   files:
   - role: front
     file: akasha_legacy_of_the_naga_experienced_3.jpg
     sha256: bf8a6c92310a47af210eaedeab836cd0d2f4848bc3bb9531bc8f91e161afe988
+    dhash: b971baf29dc8ddd2d5d2d71adc5ac996b298e940c2ece128f1d4fb30c954e298
+    art_dhash: 19cc0da515d795d199db955b931b9319b35b945bdc1dd9b3dd96c61d629872cb
 - card_id: akodo_eirasu_the_irredeemable_experienced_2
   printing_id: shattered_empire
   files:
   - role: front
     file: akodo_eirasu_the_irredeemable_experienced_2.jpg
     sha256: e836e710f1c3e58c1c49d6b5cdc70d38c4ca84fbbaf88fdb8c5829d9ce1bae28
+    dhash: ab52aab2accaaccaa4caa4ba811ae13a8330e258e2f0f8b0f970f074f450d290
+    art_dhash: e8cd68cd68cd6ced6ced6ce96cf96db9cd198119b099e13ce07cc7548754a619
 - card_id: akodo_kaiken
   printing_id: shattered_empire
   files:
   - role: front
     file: akodo_kaiken.jpg
     sha256: 911d734115f0fc07e47add8ecbe75b992659ebf44e1d8c269c4c92653fd080ea
+    dhash: 9d529952e538c9589e0eab78d6b4f0809306c31cd25cd2b4faa0db24f0a0c71a
+    art_dhash: 706da1296b48d25cc93a2c6b1e0f33464db2e26cce8eb732f09a726233939347
 - card_id: akodo_kano_clan_champion_experienced_3
   printing_id: shattered_empire
   files:
   - role: front
     file: akodo_kano_clan_champion_experienced_3.jpg
     sha256: f7437564e991c1c280b685c56b8781e1523a001791e9d85d25a7ee28886e4d13
+    dhash: ad72b972b18491c6d0c6c096cd12fc9af89ced48e2d8ec70f0f8f270f5d0e290
+    art_dhash: 5184e1c661c6b1c3b0c2d0cbd0c7409389334b535c53dc8d9cc9e88bf09ae48a
 - card_id: akodo_ketsu_soul_of_akodo_uehara
   printing_id: shattered_empire
   files:
   - role: front
     file: akodo_ketsu_soul_of_akodo_uehara.jpg
     sha256: e992ea102b76a204eccad0651699220d52b8a1eff3431abd22b995f4a8dc6105
+    dhash: ad32bf72c72ce37addf0cb70cd78c678c69cfd60f2f0e070e838e038e4f8e290
+    art_dhash: c72e872ec77be35af9d2d8d89c789f389b7899789d788c7c8e58a71cc6dcde64
 - card_id: akodo_motetsu_soul_of_akodo_moromao
   printing_id: shattered_empire
   files:
   - role: front
     file: akodo_motetsu_soul_of_akodo_moromao.jpg
     sha256: 288134304d3524d2364c08c7a28e3dcfe9df3aad8f5b044772cfb57618868528
+    dhash: 8d52ae92f37cfc78f66ce650f670f2c8f54cef44d2d4e060e8b8f030f0e0f290
+    art_dhash: f27cf97cf93c7cfcf4ec6666e674ce60de60f670f630f62874c3724ce8c4e304
 - card_id: akodo_saiko
   printing_id: shattered_empire
   files:
   - role: front
     file: akodo_saiko.jpg
     sha256: 919f54c06e1b3830cc9965d9180bb117ee60789a41cb9d82bf81357adaee7500
+    dhash: ad52bf52afc6e73c9efed3a2d2e6bc3ecbaeed48c2e8f470bc70fa30e4e0e290
+    art_dhash: 6fc6df8eef9eef3c7e7eb4de973bb2b35ba3e6e7bb6f1cba7d365b178bad0bae
 - card_id: akodo_tactical_school_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: akodo_tactical_school_experienced.jpg
     sha256: 273bf4c19fdeca809f24578fcbb3e52167d0117302a656207f7ac8aabcc54695
+    dhash: bad0e64abf00bb00eb04e396e4c2a5628b26eb08e478e5b0e430c54cf330eaba
+    art_dhash: 7f02770077207700d709d30ad70ac522cd81c315ccf1c8e34dc1546157515f4f
 - card_id: akodos_grave
   printing_id: shattered_empire
   files:
   - role: front
     file: akodos_grave.jpg
     sha256: 81fa4fcb2e068194899e6509aa057d22b7b7f430f9762d51524a441e98b696be
+    dhash: b5f0e11ae452a0b2f082fc14e0bcb81c9b26e320e5d8e4d8d0e0f364f320d2ba
+    art_dhash: cfd2cc53cc32489260b36183b0e3b099bc22d7bac2fae09ee024700ef55a7f47
 - card_id: aligned_with_the_elements
   printing_id: shattered_empire
   files:
   - role: front
     file: aligned_with_the_elements.jpg
     sha256: 04e415aa497375017e0bea7c17f65d0a4661ccd8ffb5393a262f985ee16941dd
+    dhash: e8cce6a6f126bba49be0d35093608744db84f704caa0c870f520ed28fea2ef0a
+    art_dhash: 7473e119f3b2730633843be419e012e053c89770e771276027604b4089409184
 - card_id: all_water_flows
   printing_id: shattered_empire
   files:
   - role: front
     file: all_water_flows.jpg
     sha256: 888c258ee9fced656b8a970bd8d6f210b56fd9bcd76af8f003a17f0d27b8e9bd
+    dhash: a6b4ecdcaa3892de8cb6c2baf86efe72f652e510ba28f160f8c0f560f4d4e5da
+    art_dhash: 5a395a395a3d12dfa2db4cf79cb69196ca99e459f0637a96ea39f650fc71fe30
 - card_id: alter_history
   printing_id: shattered_empire
   files:
   - role: front
     file: alter_history.jpg
     sha256: 036506e668973b66ed370037b87428b40f3e0ed4bbcf527b305900b9bf83eb58
+    dhash: b274b71ccf4ece66d672f2f2cc72ec30a710c4dacdaecdeeeddac1e2c69ae49a
+    art_dhash: f21f974fcf67ec67de63da72ea72f2f3f2f3f3f3d4f3dc71cc71d8307a307a18
 - card_id: ambush
   printing_id: shattered_empire
   files:
   - role: front
     file: ambush.jpg
     sha256: 9743b25cb8e98cf53cbc91f651239f78e52b3c79858fa8f379e592b2f754d813
+    dhash: f8a4f8e0d860d828ba6cb8d8ba48fc5cff2ae710ead0f6aaf8e0ed20fe829f0a
+    art_dhash: 78e1d8e0d860ba30b034ba6b7606744c70cc78dc72cc784c7cdc785ef95af91a
 - card_id: ancient_tome
   printing_id: shattered_empire
   files:
   - role: front
     file: ancient_tome.jpg
     sha256: b5a41a4e08c21f7dc50698fef1748a5cb87527fa653c3fed98180be804be2279
+    dhash: 9d729b929f069c409780f0c0fc0a9e0acf06c128e4d0f6e0e640f520ead8e71a
+    art_dhash: 8c819e02b182b8409e10bf0127c0e3c4f1c4f8e5f8617c093e093e030f078f03
 - card_id: aramoros_promise
   printing_id: shattered_empire
   files:
   - role: front
     file: aramoros_promise.jpg
     sha256: c25e708dc86faed040a7685ccfd967fc804839a54e29cf8ed8b98e1ae388510b
+    dhash: f86ce39c9468867a85728d149c349b66df26e680f528e258dda0f2a0faa2cf0a
+    art_dhash: 2e2335360c6c0eb9057907718db08d780d5a3aaa949ab41a5f1a5e939363b4f2
 - card_id: asako_utamuro_soul_of_isawa_toshiji
   printing_id: shattered_empire
   files:
   - role: front
     file: asako_utamuro_soul_of_isawa_toshiji.jpg
     sha256: d61616a648a40cd3d1bec391033dc34f2a891e5b42bebdf03af435057bdbd160
+    dhash: baf2b2b285908d90a58689caeb3e93129d14eb40c2d4f930fa70f2b8f0f0e298
+    art_dhash: 4c890d9909aa1d98658a618139c309d9990edb3e5b7e133b170305061d5ad232
 - card_id: ashigaru_fort
   printing_id: shattered_empire
   files:
   - role: front
     file: ashigaru_fort.jpg
     sha256: 61b546f9572655fae1dcda7d5313c2a8134635d69bf72076dc89b4ea04aece19
+    dhash: b3a8e19a8ea0f7808f08a34ef046c7029b26e320e898f4c0f970f510f130e2ba
+    art_dhash: 04c21cd017b06284a7816f008b180d4b6646c36e3863f00e4e1da429874bff43
 - card_id: ashigaru_spearmen
   printing_id: shattered_empire
   files:
   - role: front
     file: ashigaru_spearmen.jpg
     sha256: b3254f405dba90fe0a85f1eee856d79a2b0ddb4959e3d5ad9d7d13353875361c
+    dhash: 9b6299a2db18e9309c50a67080e2e04690089310c0f8e864e9e8e9dcc8dcc0d8
+    art_dhash: bb19d9097318986a4e451895ce7420688c3884b0c0c7f007c027900b00141314
 - card_id: balash_sensei
   printing_id: shattered_empire
   files:
   - role: front
     file: balash_sensei.jpg
     sha256: 44892d48f006d841d50a3661b2c9acd5df5c32fff6790a94dac5354120fdb3e4
+    dhash: e74cb13cbc9c989c999cda88da8cd39c8388fb30f970fd40f2d0deb0ee24e69a
+    art_dhash: ae328c328ab3a9716d305e306e64cca44cb25cb369b14b3a9cbbf0f18978a670
 - card_id: banish_all_doubt
   printing_id: shattered_empire
   files:
   - role: front
     file: banish_all_doubt.jpg
     sha256: 83adc00a68f231ea2b25b2bd9c3dde304fc1c3514ada5e79caecb448fd3add43
+    dhash: fa2ce6dcc560e2a0c1709332b29ab82abf22e710f520f2a0e952f558fe82cf0a
+    art_dhash: e468c5208b20caf0c2e2c132c0708318321a7319631926d9aa8c39ad38396cb9
 - card_id: basecamp
   printing_id: shattered_empire
   files:
   - role: front
     file: basecamp.jpg
     sha256: da2530d2156dec888646f0516dbac3fb19e3d1d8b37c3fa1aee8084fe96c88e8
+    dhash: b2f0f1325b36ee1cbf36b664e6a6eb869b26e120eae0d6a0f8b0e478f320d2ba
+    art_dhash: 37e6b667d63bce1ede4a3e1a3e137b326a626e62eee6eca6e596f7d7f7473f47
 - card_id: battlefield_of_shallow_graves
   printing_id: shattered_empire
   files:
   - role: front
     file: battlefield_of_shallow_graves.jpg
     sha256: 5bc546ff9a1d5806f564ae26b7ae2c8ad15a4396670202a6095a28273683f5fe
+    dhash: f274e6129c30bc30d270a4dceab8a26edf20f710f178f6e8f560f540fe82cf0a
+    art_dhash: 3e303c783c3838b85c3834389279866a4cae48ccf0cc56bd4abd46b76674aea4
 - card_id: bayushi_akane
   printing_id: shattered_empire
   files:
   - role: front
     file: bayushi_akane.jpg
     sha256: 067efc756052071b71342b5c1cfc3539d9ea91df438346ff8e20457ea2fe434a
+    dhash: 9d729d12c6a4ca10a660a6e490d0b04cf1e4f960f0f0c978e9e8e1a8e0d0f290
+    art_dhash: c43ac6928e948e31466a4645462586e5a4e4b4d91259706d754ef162e1e2f9e1
 - card_id: bayushi_fuyuko_experienced_2
   printing_id: shattered_empire
   files:
   - role: front
     file: bayushi_fuyuko_experienced_2.jpg
     sha256: dc0eeef4ec9a77cf2562cfb58daf3266bec9556a525652ab6a51a175c65e3746
+    dhash: 9d529f12fd8af99acb3cdba8ab94b790e7a0ed40e2f8f930bae0f9b0f2d0e290
+    art_dhash: d7899c9a999bdb16db3ed33ea274bb282bb02394b79ab5823792679467a46fa8
 - card_id: bayushi_kanihime_clan_champion_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: bayushi_kanihime_clan_champion_experienced.jpg
     sha256: 90b625174b6c6779fb57e5a5508dd673cf6920d149ac1510d5475e660acd8cb4
+    dhash: 9db29a72b2d6eb02eba6cb32e75aff2afb3aed48e698f160f9e0f9e0f0f0f290
+    art_dhash: 745366d3ee93db23dba393a39294ca35c753c75acf5aaf0cf66df6dad63e736d
 - card_id: bayushi_kotomuri
   printing_id: shattered_empire
   files:
   - role: front
     file: bayushi_kotomuri.jpg
     sha256: b118cdb758c6dcd5f72e9b3b7a68af8c4c0b741a06921d45a0bd0bc7d8217198
+    dhash: 9de29f52fee0f9c0f270e370f168e964e4d8fd48f290f1b0f9a0e1f8f4e0e290
+    art_dhash: fee1f8e0f1c1f1d8f270f2f0e270e270cb70ab78bb68eb60cb62c1eaede8ec58
 - card_id: bayushi_mei
   printing_id: shattered_empire
   files:
   - role: front
     file: bayushi_mei.jpg
     sha256: b252f920134aad3b2c301bb2778cd624acde28e980ea89bc2e5e5f6488371231
+    dhash: 9eb29ab2c34cdb38dd30d1bcd238c1bac3ced96cf2e0f930e2f8f1f0f5c0f290
+    art_dhash: b720c15e8711b938b524b5b8b9b2a5bea138a239a2fda13dc3bdc2ff82cf9765
 - card_id: bayushi_mikiko
   printing_id: shattered_empire
   files:
   - role: front
     file: bayushi_mikiko.jpg
     sha256: 646f3be7185502e4f7399dc43ddf5c04b48269e528bb4d7a0864c702d05149ba
+    dhash: 9d329f1281de95ec8ddee5f6a4e88af09570f168d2b4f170f9e0f1b0e9e8e290
+    art_dhash: 21ba03e709ed15e695aa1df76df7cdd6d4ea44e554d856d85a741a729578346a
 - card_id: bayushi_nomen_experienced_2
   printing_id: shattered_empire
   files:
   - role: front
     file: bayushi_nomen_experienced_2.jpg
     sha256: 2ac64e8a34af2a45e355576e4704cab26fce8d9c7dfb08e3f7c90b609435501d
+    dhash: 9d529f12e704c3a086e8a1c8fb1ae330f160fd40e2f8e970f1f0f9b0f0e0e290
+    art_dhash: ff048f0483a2848206a406e402c521c961e8f72ad299d718c631ebf0e350f141
 - card_id: beiko_sensei
   printing_id: shattered_empire
   files:
   - role: front
     file: beiko_sensei.jpg
     sha256: bd342fb0c6bc24db8a2ed8c74473601bf7914650a48da0f30af01de0a4f8d970
+    dhash: f5d4b53ce264ca648b4c81f8b0bc8d8cba98ff98f8f0de84dc8cfba0fe64c69a
+    art_dhash: 651ac59ec59ec52c85ac04d802bd026c846e20273036313432e005e437643468
 - card_id: berserker_rage
   printing_id: shattered_empire
   files:
   - role: front
     file: berserker_rage.jpg
     sha256: 63550674ddc507d386d2e3b0be214efe527b7a94f1429ea3506fd72136427ba1
+    dhash: eca4e298f1cad352b8a2aece9c2ebe26bf04f710f940e490f920faa0fe82ef0a
+    art_dhash: 769de9d5f1ed93c1a359755570b568c26c4a7ee76ca22c263c36351634523456
 - card_id: berserkers
   printing_id: shattered_empire
   files:
   - role: front
     file: berserkers.jpg
     sha256: 29fcc3359871f2f1c64cecc8ea689458a16a15076cecfe5db2c3f284bcb1b149
+    dhash: 9a729ab2d2f0b7f0c986dccc9b38d972d764d318c338fbd0ddaccddce8d8e0d8
+    art_dhash: a2d062e837d855e29181cdd2a4cad8dc9b3c1b5a3ab2b973b66da569ab639704
 - card_id: beset_from_all_sides
   printing_id: shattered_empire
   files:
   - role: front
     file: beset_from_all_sides.jpg
     sha256: a2714d30dd0d9656b0985bbedf82e6515ef387e4bbfcda8e96339bdd54adcf53
+    dhash: f234fd56b448b14cf344f3c2e28ae3a2df82f690f450f4b0eb20fb10fea2e70a
+    art_dhash: 3e9c3e4c648c718e7166a266a2616313a3c3e3c9e2c9e2c9e781e701e5c19ad1
 - card_id: binasa_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: binasa_experienced.jpg
     sha256: 81dfe7d924b2dac9fec44565e381fe2e7b98f2e9c06cf744b11de3807d430547
+    dhash: b9d0bcf2bd488d4ce73abb56cd0aa7eeb9f2fd40d2e0c8a0f1d0d174f070f298
+    art_dhash: 3b4c584c48e58344e7a8ce3d5a767b93bb119f25a989656d47874afb495b39e1
 - card_id: black_watch_sensei
   printing_id: shattered_empire
   files:
   - role: front
     file: black_watch_sensei.jpg
     sha256: 28c86a6b42f30ce4df951553c13740a5034196e02bddbaf1ccd6939fdb7a83f7
+    dhash: f9d0a55686c4a2c4b9fc82e8b9fca36ce4b8ebd8f9f0ee78fd48fda0fe64e69a
+    art_dhash: 01bc31bc723072f87eee3cbc10da10aad1aec53e6c2c702758af90dab09ca18e
 - card_id: blessed_sword
   printing_id: shattered_empire
   files:
   - role: front
     file: blessed_sword.jpg
     sha256: ace7e278f3ac3111ab4c62bf363ebe7c828863609f23ffaaca4babe5031dde4f
+    dhash: 9e629b92f0969a5ec66e8f2e92d4de34b70ac31cc26cf920e990f220e0c8ef1a
+    art_dhash: c891c293b2cb12cf1b5e8d4fc66d8a6d0b2c2db53a946b541ab4a656a61aa76a
 - card_id: bounty_of_the_beds
   printing_id: shattered_empire
   files:
   - role: front
     file: bounty_of_the_beds.jpg
     sha256: 093e049eb970cd2c8cd62589e9a49e8f50a7b6b4732f55c4ceb6b6c6c1dd5b11
+    dhash: ba5ce64cd11cd0dca156bf18da2ac8daf4dae518b150fda2ea82f260f4d4c5da
+    art_dhash: 7307b526b45eb05e10da91fb455bd75b15197b1cbb68be9ba63bcccb90fbf558
 - card_id: breach_of_etiquette
   printing_id: shattered_empire
   files:
   - role: front
     file: breach_of_etiquette.jpg
     sha256: 60fd556e53ade940fb09ff46b62e1e3c91ad61d93014705f43e2cc497cd0186b
+    dhash: faece71cebd8c3aad142df26ad6abd8ebf22e700e6e0ea20f9c0f920fe82cf0a
+    art_dhash: 37d3dbdc4bd8c3da93e983edabcaa9e3be229f225d325d655d657daf7fe77f31
 - card_id: brothers_in_arms
   printing_id: shattered_empire
   files:
   - role: front
     file: brothers_in_arms.jpg
     sha256: f748cd608dcd4da7252b35c46c206486c411cd14151498a973b1de894b419668
+    dhash: 9d529d82d6b0d798b61a8e549ec6b690c6709338f078d248e138e93ce0f8e0d8
+    art_dhash: be98b698b79c878827092e422c664e6f16d596d636d534956690d47294329318
 - card_id: brute_force
   printing_id: shattered_empire
   files:
   - role: front
     file: brute_force.jpg
     sha256: d3111332200441d11bc120a063c67bb3b6a1affa96761d4a330e80f4bb66cf6a
+    dhash: f654f138b98eb9dcb0e4b57295bea6deff38f700f2a0f520f2f0f540fe82d30a
+    art_dhash: 3b9c7bce6bb779d87bb760fe68c7746065696df12db92a9bbccf0cbf66ece37c
 - card_id: call_the_inferno
   printing_id: shattered_empire
   files:
   - role: front
     file: call_the_inferno.jpg
     sha256: dfa63ff01d0a4ee70909451fe4bc7e5ed0195415407f5fceb79b10bc5b5be6d4
+    dhash: 2156eb1cbcc6b8e2fab2fab2d13eb33cc71cc750ceace2a8f8a0f340b4d4c45a
+    art_dhash: 3f4f7cc77d833af178637279f2a3f2b972db92b981bba32ea32ea326a71ea70c
 - card_id: caritrikas_legion
   printing_id: shattered_empire
   files:
   - role: front
     file: caritrikas_legion.jpg
     sha256: 28f97c5eaa39a48881274463a4f5afef79246b154efa9765f9a89d2486400148
+    dhash: 98a29982a798b18eb1ceb2f691a691ceb3ced33cc1ccd934e8a8e9ace8d8e0d8
+    art_dhash: 67986d8b59ce618e21eb72d662d7eaf722ab23e769af238e318e6b8e23c7b316
 - card_id: chasing_osano_wo
   printing_id: shattered_empire
   files:
   - role: front
     file: chasing_osano_wo.jpg
     sha256: 71caa1c82084090e87846ceb8fa1adc2539075259a456a1fc965eb845d16a3e8
+    dhash: facce32cc718da108e6482488344f7ac9f00e700d928d564f110f4b0fe82ef0a
+    art_dhash: 06118712c718b30c1a291d301c7206ca0648026403640f64ef6cff44e1a40390
 - card_id: chuda_kayo
   printing_id: shattered_empire
   files:
   - role: front
     file: chuda_kayo.jpg
     sha256: e4e57325d949c4ddf172946f0ab5498c166fcb397f984f4b70ae5a4bd9660937
+    dhash: bb52b512ab48baf8b15ce55aa68e971c9376dd64e2f8e8b8fa50f0f4f060e390
+    art_dhash: 03cc466c3ad8b0f8737ef55ee5564d5a550957544696560c171e171e135a543e
 - card_id: chuda_michiru
   printing_id: shattered_empire
   files:
   - role: front
     file: chuda_michiru.jpg
     sha256: b686c5fcac6843d3625142299b11150900f5c07d2ad5033f90cdd7fc76b52b46
+    dhash: bcf2bb52f690e89ae15ab58a8c16ae18bc68fd48e2f8f870faf0f8b0f0e0e390
+    art_dhash: a6914fc2c872c88d4549611d6dcbad8eb7079c178d174e3a1e5d1d2a38647858
 - card_id: chuda_tairao_snake_clan_champion_experienced_2
   printing_id: shattered_empire
   files:
   - role: front
     file: chuda_tairao_snake_clan_champion_experienced_2.jpg
     sha256: c0f87c57e394c3ff433115f8d91572da7d5c3d75ec2398bfe2c84f654aded777
+    dhash: bbb2b3128e1ebd2ef526c706d916ed80e790ed48d2c8e970f0f0fab0f9d0d390
+    art_dhash: 0f3d1a0c3d2d7e277936ed36d70eeb06db06cb125b13d9964d86ce8847d8e758
 - card_id: collapsing_bridge
   printing_id: shattered_empire
   files:
   - role: front
     file: collapsing_bridge.jpg
     sha256: fa3838e478ff6427dd86f636665a93b310751c7e5883c8a9d88e10609ee07fee
+    dhash: a538e28af864cfc0d8b0c38c87b2ff309b26e320eee8e6b0e9a0fb28f320f2ba
+    art_dhash: e07af02cb8669ce28bc49281daf4d0fcc78483d3839129f1dfb8f838ed51ff47
 - card_id: colonial_farm
   printing_id: shattered_empire
   files:
   - role: front
     file: colonial_farm.jpg
     sha256: 69984b393b1ff7914b32a0221a9388856152675f77e7e3f671272f85db2b17b9
+    dhash: b272e29affc4cf00b104f90ac1b8cf2c9b26e320eac4d4c8e9e0e320f120e2ba
+    art_dhash: 3be67fe2bff2bf038f04cf023105300ef94ae145c1b0c3bc939696163d06ff4f
 - card_id: come_one_at_a_time
   printing_id: shattered_empire
   files:
   - role: front
     file: come_one_at_a_time.jpg
     sha256: dc5d1bc69a4f3194d3d630a1b0e6a1806242a356449dc2fe388512b47892795d
+    dhash: e8ace6b29e4a8f0c8d9ca9189a489136be0af700f5a0e6b0d570e528fe82c70a
+    art_dhash: 1f092ec81e410f0a35143d1d39842b9e5b8d5b4c526c546c116e533669196819
 - card_id: confront_your_truth
   printing_id: shattered_empire
   files:
   - role: front
     file: confront_your_truth.jpg
     sha256: 3bf0cbd8a52be452c49bbe293675daa28c428fc56628a3eb7fb42e94e0218ceb
+    dhash: e5d6a72694eabc6071e173f263f073c4e318c5dac5b6c5aec9eecd82c4dac6da
+    art_dhash: 569f1ded36fdb4793c717d75e3e0e1e1f2e2e373eb72c3f2e3f0a5c203d33a87
 - card_id: contemplate_the_void
   printing_id: shattered_empire
   files:
   - role: front
     file: contemplate_the_void.jpg
     sha256: 891a692b5c85ece295e84b9db6bbd269db65fade3aaf30c36755865f7609ac2e
+    dhash: b5d6e5a6f818f89cf940be56f654f4d0f518d55ceaa8f660d624f5a4f4d4c55a
+    art_dhash: f819f82cf81cf08cf08ef146f1676b6532630e73ae52ee52bc50ac50fcd4f904
 - card_id: contemplative_shrine
   printing_id: shattered_empire
   files:
   - role: front
     file: contemplative_shrine.jpg
     sha256: cc27d9cbcd05f8f62805ef651810c9528c70bf2961c4dfb1b2fc875c2bfb9084
+    dhash: b4b0e18a93f6f272b644f608dc989f369f26e320cad4e9c8ca24eb68f320e2ba
+    art_dhash: 35f221f32271a272e67366516646eea66b8df80899089c2c1615363b3f533f47
 - card_id: contentious_terrain
   printing_id: shattered_empire
   files:
   - role: front
     file: contentious_terrain.jpg
     sha256: 1203f12a5cd3df966bfffae66dc366f3d5efd366745eeafcea41b3161f6c9600
+    dhash: f534e684fe00fc00e920cd02ae90d664fb0cf600c3c8eb40fd12e630fe82c70e
+    art_dhash: 7e05fe40fc00fc82f810e814c920c9a089218c004e9a4a89ce3aaa72ea66f0cc
 - card_id: coronation_festival
   printing_id: shattered_empire
   files:
   - role: front
     file: coronation_festival.jpg
     sha256: 26eeaee6b2a98619b72c86c22930aaf145b28c188b1686748956f914815a2d66
+    dhash: b974a7ceaf00e942ef02ed0ce0a8f25ce738c7bac9f6c5a6e592e1fac69ac49a
+    art_dhash: 7e030e80cf015b435943d743df81df08dd02ca04e0ace19cf2a4f646e2d4eb24
 - card_id: costly_feud
   printing_id: shattered_empire
   files:
   - role: front
     file: costly_feud.jpg
     sha256: aae55ef7c5931d9a4d166878dfe70a96c7a1b68e33376090019a4ceab50f1fc2
+    dhash: f154f1bcf43698e6f1a6f9e894cc9626ab22e700fd48f950ec40f920fe82c70a
+    art_dhash: b00ff8b3f83338e3b8e330a3e1a7f1a0f1a811cc78cc2c6ca466263356526258
 - card_id: courage_beyond_question
   printing_id: shattered_empire
   files:
   - role: front
     file: courage_beyond_question.jpg
     sha256: 69b9b02637aa2655241d6c2c7af262527d8c7504f74c61f8a62901303b66adc9
+    dhash: f98ae224d988cd20e694e19ad28ae37a8f12f3a0d560e6d8c650f530fe82e70a
+    art_dhash: 36a59584910c9b64c8b42694ec94638ec3ca6589a599b6ddd6ebc37b43f942db
 - card_id: cowed_by_wisdom
   printing_id: shattered_empire
   files:
   - role: front
     file: cowed_by_wisdom.jpg
     sha256: 7f6a2f6ae64a8efb278bc23f876d19dac730ffc7b7ce5ba16c377221f46ec1d0
+    dhash: f954f74ce9ccf34cdd0c9f0cab1aa91eaf2af708ea40d524f550fb50fe82cf0a
+    art_dhash: 79cde9ccc9ccd34cf34c9926b986bd163616f206670c6f1d750d530d530f592f
 - card_id: daidoji_nio
   printing_id: shattered_empire
   files:
   - role: front
     file: daidoji_nio.jpg
     sha256: 0faa04e42f371917a23771fc9607cdc89255b47f3c4b6ab2792dfe9e82667c33
+    dhash: b5b2b192b992e1d2e9d2c9e8c4c0c3be92b4cd48e2b0daacf1d0f9a4ed78e298
+    art_dhash: 7399f189e3d1c9d0d1d0c155c964c9ecc8e4cac1c599c595530f52b28ab696bc
 - card_id: daidoji_senshi_governor_of_the_aerie
   printing_id: shattered_empire
   files:
   - role: front
     file: daidoji_senshi_governor_of_the_aerie.jpg
     sha256: 6b90221cb15f352c81397369e8fa911baf6ee7cc4c4adc17ddfbd90ae04f5dc0
+    dhash: ab50b132ef10f638a728a64aac90b988f0c8ed48c2d8c1b0f9d0fad0f170f498
+    art_dhash: d550df18d614e738673466202725664146c94d0db8945b0c518cf08ca2ccea4c
 - card_id: daidoji_tashiko
   printing_id: shattered_empire
   files:
   - role: front
     file: daidoji_tashiko.jpg
     sha256: eeb49485f9e00c01d4a386c0e084f80dc3ace275ad6956ffcd4d00a38cd11f50
+    dhash: bad2b51a8a068f028712c912ca06e626947efd48f2f0d0b0f1f8f8d0e170f498
+    art_dhash: 92020f200f011703063903518353d983981bda02c602d606e426642f345f957c
 - card_id: daidoji_yoshun_soul_of_daidoji_kagami
   printing_id: shattered_empire
   files:
   - role: front
     file: daidoji_yoshun_soul_of_daidoji_kagami.jpg
     sha256: 36d09b66a0b1da92a0be2455935c68617299aa58e980cd36fcc3fd48db4983ca
+    dhash: abb2b132ec30cd08dc32cc8ecc8ac952c948dda8c2cce8b0f1b4fae0e570e398
+    art_dhash: cc38ac32cd249d081c195831dc95dc8f9ca69cad98cdd94b9955d96dd94d5d8d
 - card_id: daidoji_yuji_soul_of_daidoji_yuki
   printing_id: shattered_empire
   files:
   - role: front
     file: daidoji_yuji_soul_of_daidoji_yuki.jpg
     sha256: 201edd6717144b1ce77409d503cae75490c4bbaf7f496c9d3a8070063a7e1776
+    dhash: b1b2b2b29d80ba80bea0cff0cf748f308eb0cd48c2f8d8b0f2d0f390f160e398
+    art_dhash: bd803d803280b6803c806eb02f70cff8cff8cf58cf5a8f3a873297b2969256ea
 - card_id: daigotsu_arakan_experienced_2
   printing_id: shattered_empire
   files:
   - role: front
     file: daigotsu_arakan_experienced_2.jpg
     sha256: 2386f4bee915f0784d286f676d75cadf58bc8f0ecb764a370edff4c15e0a5c76
+    dhash: bd52bb0adf8c8f8c9b1885ce83b6833e861ef968f2e0e0b0f0d0f8a0f4a0f390
+    art_dhash: 9f849f15dd865ea47b183a58892c94c903cd075b12f303bf167d424d048d389f
 - card_id: daigotsu_churo_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: daigotsu_churo_experienced.jpg
     sha256: 4825fee8f5a5eab586f767b82d3e5ace1de7a37f3733d88b77da56631d0ed142
+    dhash: bd32b29afcf6e8f2e3e6a64c8fba9f06bf1eee48f2a0d720f0f0f0a0e4f0e390
+    art_dhash: bce2f8f2e9b2c0f2c3e2e3e6c5ec46cc2e5d0e991f939f871f877f0f7f0fbe1e
 - card_id: daigotsu_fujio
   printing_id: shattered_empire
   files:
   - role: front
     file: daigotsu_fujio.jpg
     sha256: b2183a96d9c0737e88ae6fa7596018c01121cb79db5179fc11670dbc0a2586c0
+    dhash: beb2b392e376e1c6e2f8e2bce6b896b88a58cd48e288e1b0f450f0b0f050e390
+    art_dhash: e772c766e3c2f1e0e2cce5f6c5b0c3bcc6b6e6b0c6b89eb81e9c1efc9adc8b5c
 - card_id: daigotsu_geiko
   printing_id: shattered_empire
   files:
   - role: front
     file: daigotsu_geiko.jpg
     sha256: e2c75ae8cb22ea46a3320c1c3843f402e2247af436a3c2d167e5575fc0708d15
+    dhash: bd92b2928010806480c8e0c8c8c290c28198cd48f2b0f0a0f0f0fab0f160f390
+    art_dhash: 8050004a0064046400e880c880c8c4c8ccc388e310cb22cb22e130a881980198
 - card_id: daigotsu_hiromu
   printing_id: shattered_empire
   files:
   - role: front
     file: daigotsu_hiromu.jpg
     sha256: 9a58defcab47e613ec4920853cd7df05e99fb0f85208535909c9014bd0c52765
+    dhash: bd72bb1ace0cdaceac9eb37ec35eca28e238e568f2d0f910e0d8f2b0f0e0e390
+    art_dhash: dcc4fc049eeddacd9caf503f526f537e535e174fd36e53348a34ca70a2f8c330
 - card_id: daigotsu_konishi
   printing_id: shattered_empire
   files:
   - role: front
     file: daigotsu_konishi.jpg
     sha256: 8eda589e9d46d8d7727ec8d9c8186038b025ef3e5b6bdcf39a039435ef9fdf37
+    dhash: bd42bb0afe60ff98eccad89af1b0f6e0ece6ed40f2f0ee38f0f0f874f570f390
+    art_dhash: fe60bcf0fdb8fac8e4cdeccdddcdb419b299f392e3e3e6e1e6e4e4e448e3dac7
 - card_id: daigotsu_rin
   printing_id: shattered_empire
   files:
   - role: front
     file: daigotsu_rin.jpg
     sha256: f9a765a2cbe0cb0cda2ba7068e58cba89cb0b0eb1e8e4161a636a07309b5ac56
+    dhash: b6b2b192d73086788acc8a94c658d4b4c938fd40e2a0fb70f0d0e0b0f0e0e390
+    art_dhash: af38af182e3c21f29ae6baca0ace0e1a16588658965994a495bad438d928d52c
 - card_id: daigotsu_roburo
   printing_id: shattered_empire
   files:
   - role: front
     file: daigotsu_roburo.jpg
     sha256: e624eaeddd2389043ebb2ab575792b4f27701ffc7e31ba4044d9e2e9548e3d60
+    dhash: ad72b2b2fcf2f07ed0fec31ee31ec16ea04eed48f2b0f970f8f0f8f0f0e0f390
+    art_dhash: fcf1f47ef0fee01f917fb2f69297871fe31fc33fc32ba31f48364246c0c7602e
 - card_id: daigotsu_shaoru_clan_champion_experienced_2
   printing_id: shattered_empire
   files:
   - role: front
     file: daigotsu_shaoru_clan_champion_experienced_2.jpg
     sha256: dad50179ed43e599ec656f3204146bb4ea6c40d95b3f4127ee65bddc3d5fe0b3
+    dhash: ad72bb72fabcf976c2e2da7aae7ae73ac39cdd48f2a8f160f470f870e5d8e390
+    art_dhash: dab8f9b6db73e37822e0c265906d9179367d2e3b5e3b4e3bef3aa6dac9dc8b9c
 - card_id: daigotsu_shinobu
   printing_id: shattered_empire
   files:
   - role: front
     file: daigotsu_shinobu.jpg
     sha256: 6971ae5027ffa19ad4651837f842faf7545dbfdfe295e1d9a8afdf7237ceeb87
+    dhash: bd62b75af7c0e7c0c5e28ef29c529cc2ace4ed40e2b8f130f870fab0eca8e390
+    art_dhash: f5e0f7e0cfc295e495e1cde98de19eb11e5932783c4a3cea1cc26c82cce24ce2
 - card_id: deeds_not_words_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: deeds_not_words_experienced.jpg
     sha256: db91da6f83080d1d9e7f7da5285b930dc5111a4cc6957fddad3b8ef34dd8d9ea
+    dhash: ead4e6448fe08c808bc6899e901ebc3ebf2ee1a0c530f690ed02f760fe82df0a
+    art_dhash: 3ee61ce01f580e9808a40bc61bc30bcf1d0f158d349e215f741b34bb783b383f
 - card_id: deep_harbor
   printing_id: shattered_empire
   files:
   - role: front
     file: deep_harbor.jpg
     sha256: f90cafb12bd89377bf942ef6bf06d1e14544c9536aa0025d82aaea27403c3601
+    dhash: b6f0f152f0fae2f8a6f8a2e697c6c7d68b26e320c734e050e960e9b0f320e2ba
+    art_dhash: e06ef05df0fbe4f8e6fc43fcaafd0af32af36b7367f322c319d387d787478f4f
 - card_id: defensive_memorial
   printing_id: shattered_empire
   files:
   - role: front
     file: defensive_memorial.jpg
     sha256: 4fe03b641c2544e423b446940a88dd78eac3dba3d993b42c5537a756a97ace0c
+    dhash: bac0eb2ef670f076e874d878cc48cd6a9b26e320e2d0f4d0d154e328f320e2ba
+    art_dhash: 6472e478ac71e077e077e066c07ad038983890389468994c9d649d67cd45ff47
 - card_id: delving_into_history
   printing_id: shattered_empire
   files:
   - role: front
     file: delving_into_history.jpg
     sha256: 0df21c887d7898e081ab035deb6a0755a290a63c14c8fa037d64c29907079573
+    dhash: b4b4e29e93e083a0db08d980eb1489c0c558e718b9eaa6c2eb30fa08f4d4c5da
+    art_dhash: 02e5036063e003a047604f80576451c0510459a04d90c734d71495e5a5d0b540
 - card_id: demolisher
   printing_id: shattered_empire
   files:
   - role: front
     file: demolisher.jpg
     sha256: 53d32a614eb1e5e41ae694db8784b1ca7a365f170cb3c71ee7e50f6ba030351e
+    dhash: 9af298b29dfccdd4ddb0ff30ff30ef109f38c1a8c8ccd9a4f960e5d8e2b8c71a
+    art_dhash: 91ed1eec99d4d9d29976d9b4d93cdeb8fb38fb38ea30fa18cf186f195e38973d
 - card_id: deny_the_horde
   printing_id: shattered_empire
   files:
   - role: front
     file: deny_the_horde.jpg
     sha256: 9430fbea628252062d1837810557f249a50f7336e9ec283f1ee0b8e1d0fd46ec
+    dhash: edece298844a8766a2b6ed98b91aa844af04f700caeceb88f544f920fe82ef0e
+    art_dhash: 06030409a46c0c5603a342a946b3d296cd96cd9d69c338cbd347e81674666642
 - card_id: depths_of_the_shinomen_2
   printing_id: shattered_empire
   files:
   - role: front
     file: depths_of_the_shinomen_2.jpg
     sha256: 0dcadc6eb36e964c634beb54a6470214d46f7d458b3b6da0bf15c02ae076cf54
+    dhash: b5b0ee8ebe12be10fe00e704f784f7089f26cb28e5a4e4e0e960f8a0f320caba
+    art_dhash: 3c0a7c1936017402f628be18fb00ff047624c6a2c7a2f7867741d7449d4c3f4b
 - card_id: determined_challenge
   printing_id: shattered_empire
   files:
   - role: front
     file: determined_challenge.jpg
     sha256: 6145a4262224da667646e9dcd1554989469c777164de0d285be1b8882fe7bc82
+    dhash: fd2ce5daf248e662d932993a9d46f316df0edf04daa4e4a8fa90fd30fe82ef0a
+    art_dhash: 646c666cea69c62bc6e99e799813b913391a392d3d073d43cf0bc31b731ea817
 - card_id: developed_quarry
   printing_id: shattered_empire
   files:
   - role: front
     file: developed_quarry.jpg
     sha256: 5be43afaa1d6ed28ececcaceeba98b4f0fb32f47da7ff6f43d5a608ff605e5f4
+    dhash: aaa0e19ac1f8f08cf4c2e418ed12ff0a9f26e320cbc4d2f0d570fb24f320e2ba
+    art_dhash: 08be03b883f08aae618ce0c5ccd5ef26c65ada1d6b0949d1ec39f78df54fff47
 - card_id: directed_fire
   printing_id: shattered_empire
   files:
   - role: front
     file: directed_fire.jpg
     sha256: fd574138d3cd4ab211c290b87b91f435a25fc7c1352916a2a3980145ff108ae9
+    dhash: f634f2b8fa26b464e4a6e53ed3bed3bed326f694d944d1e0dda0f8e0fe82c70e
+    art_dhash: 7237f737fe7338704573c2f6c8f785a745b7e53dc3b5c3bdc39f67bfa77fa3ff
 - card_id: disciples_of_ganesh
   printing_id: shattered_empire
   files:
   - role: front
     file: disciples_of_ganesh.jpg
     sha256: aab8b4982c6110994390530bf90e23ff693d1deccb0c361eb9659a7a0dbfe3e0
+    dhash: 9ef299d2f330d3349a86b94abe5a9a569316d33cc0f8c0b8e1b8cd34e8d8e0d8
+    art_dhash: e334e314b2541315139510d72c432b2b68296e4934c3375b375a3713371b9716
 - card_id: discretionary_valor
   printing_id: shattered_empire
   files:
   - role: front
     file: discretionary_valor.jpg
     sha256: eaa215407e9be3908decf57779ef201f9b78ef4c56e86e60af924ee0780a6de7
+    dhash: f9ace4cccd86c634b374a994acd4ecd4ef24e298e158faa0f540f370eea29f0a
+    art_dhash: 2e438c838daf8d3cac3ca776236b512a319a389a4dd64dd54dda4cdac89cc9ba
 - card_id: divination_bowl
   printing_id: shattered_empire
   files:
   - role: front
     file: divination_bowl.jpg
     sha256: 9440ae553f84c69187884f74b77bdb91368e7cda77e8ea2247fd2a9c0b2ac292
+    dhash: 9e929d42ac2eacd68e649f369b30dd34ff16c328eb20fea8eb58e308f0b0c71a
+    art_dhash: 4f3f4dab4cd54c564cd74e4e8e3297319532b733b73bb7b59db2d94aea5ab74a
 - card_id: doji_aoi_soul_of_doji_chitose
   printing_id: shattered_empire
   files:
   - role: front
     file: doji_aoi_soul_of_doji_chitose.jpg
     sha256: 027b0e7faf0193a3ee6a8e9f167c9da849b5ade8546bcb973976d2956b0a8aa0
+    dhash: bb72b2b2ee8abea69326bcb68ee68e3cccdeed48e2d8d0f0e1b8eaa8cda0f398
+    art_dhash: dc9ace90eaa4b897393a333324b62ab23ab71c6716f716375f1b485fdcddbd33
 - card_id: doji_hoshihana
   printing_id: shattered_empire
   files:
   - role: front
     file: doji_hoshihana.jpg
     sha256: 769541180321978a80351975c33ce0f4a00587174039b43f70569aaa3c77942f
+    dhash: bb32b29acb3cdb66ee1abaccfaace4fcc5ace948f2d8f0e0dad8e390e158e398
+    art_dhash: 8bbcbb7ebb664f66cf3dccb78e886acaf3a6e2a66aa464ace4be85f6c1a4c32c
 - card_id: doji_kaishime_soul_of_doji_shikatsu
   printing_id: shattered_empire
   files:
   - role: front
     file: doji_kaishime_soul_of_doji_shikatsu.jpg
     sha256: fd13a5633e98aa7948548c5ec557e7660cbc15565ffdf96bb3b24a8a02f69ee1
+    dhash: b770b2b2f990f970f4f0e870f3d8d31cbe0ceb44e2f8f0f0fb50ead0c128e398
+    art_dhash: f998f9e8e970f9f0f5d0f4d0eaf0e850fa78d358d3dc971cb70c360c76245696
 - card_id: doji_maya
   printing_id: shattered_empire
   files:
   - role: front
     file: doji_maya.jpg
     sha256: 6145e13275c7181b02d354c6832026d72a3aac1c01d13bbfc1ab290d11b7fb54
+    dhash: bed0b132981ebe3e94bcee38ec6496d8b3e6edc8e2f0f1f0fb30e1b8d520f698
+    art_dhash: 381b381f383b7a33babe3cbeac38de28da52dc76cc7eac9ca65836f8b5d667a2
 - card_id: doji_meiji_regent_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: doji_meiji_regent_experienced.jpg
     sha256: 86ffd7551a5e0aed1395df82ee012b09effd8490291fb652c82dc4c93e9b7f8f
+    dhash: bb30b0f28608b41a96088c10c8ce989a9828f940f2b8e1b0f1d0e9a8c130f498
+    art_dhash: 870e1e1a6e38ac120c0c042434801900890480c690cf90db909910581104b824
 - card_id: doji_natsuyo
   printing_id: shattered_empire
   files:
   - role: front
     file: doji_natsuyo.jpg
     sha256: ec25cb0dd067cc544d5e7e4ce5e752ede1aed321ebc888bbd172377d9c661e13
+    dhash: b6d2b212f900f900f808e9e8e4e4d620cc98ed48e0f0e0f0f2f8fbb4c940e398
+    art_dhash: fb00f900f900fd01f902f08ce898c9e4c9e0c5b0ccf4e4309010dc909c98af9c
 - card_id: doji_yasuko_soul_of_doji_takeji
   printing_id: shattered_empire
   files:
   - role: front
     file: doji_yasuko_soul_of_doji_takeji.jpg
     sha256: 7ec30104ea3c4212d0cbf375db79dbb2c5fefc7f47016e29f83a35fdcfe6af93
+    dhash: b2b0b2b2c5c8efc4eea4ee8ced2cac98ac9cee48e0f0f1b0fbf0ea98eda8e390
+    art_dhash: 89c4cdedcf458f51ceb1eef5eea5ca85cd5dcd4ded8ded8d6c8d6c8d6c8d6c0d
 - card_id: dragon_elite_inkyo
   printing_id: shattered_empire
   files:
   - role: front
     file: dragon_elite_inkyo.jpg
     sha256: 31ac189ff98f0db2cac5f93be41d45c4cd3b08d65266e98730c04c9e31d8be38
+    dhash: 9e6299a2b2c09ac0d780b3809788978c9796d334c178cad8c8acc88ce8d8c0d8
+    art_dhash: 20c532c01ec1d582578257826b82a3802380b498b599b58c878cbf851f8b9714
 - card_id: draw_your_blade
   printing_id: shattered_empire
   files:
   - role: front
     file: draw_your_blade.jpg
     sha256: 66a485bc4764a3e9a838bf925e4053f51f29417f9b888c8d240cfcc8ea3f9181
+    dhash: f9bce4cce858ce68ce6ac62ac63aec38ef0ce700e578e6d8f970f550fe82cf0a
+    art_dhash: d080d850ca55de6dd86ddc25ce65c665c635c63d963dd62dca2eedbcfc3cd896
 - card_id: earths_unfettered_rage
   printing_id: shattered_empire
   files:
   - role: front
     file: earths_unfettered_rage.jpg
     sha256: a5249fd4cae3d3e25a7531b53979640ef4b1ca06cc9a6d2243ca61166b3a41b5
+    dhash: b564a4d2a5aec316a326cbe488f0acb0a51ae718e6d8e6d8fa90e178f4d4c55a
+    art_dhash: 638d63e76597e71b831b531b472747a78be583e092d00cd008d048b448a80928
 - card_id: encircled_terrain
   printing_id: shattered_empire
   files:
   - role: front
     file: encircled_terrain.jpg
     sha256: 52d1b8728c90b25d00850551e03d6c7c2cb5504b8a857c37b670bc9421a9a63e
+    dhash: e84ce58cd6c2afc68f04f140d102ed26fb06d78cfd60d350ed68f360fe82c70e
+    art_dhash: 95e394c197c296c356c393840d344e00a910a960a1c2b3019b27c926ed27ba47
 - card_id: endo_sensei
   printing_id: shattered_empire
   files:
   - role: front
     file: endo_sensei.jpg
     sha256: b12e5cc613901cbec1ba2360affcbeacd6682d60ae25798c637b17e98fe60fb6
+    dhash: f5d4b13ccdc4b3e4b5ccf598b19cb9acf9c8f918f9f0fa10f4d8ec48fe64e69a
+    art_dhash: dcfe93fc237c27de73da523c9360b170eb506850285038513ae5bce4bc629c6a
 - card_id: essence_of_pearl
   printing_id: shattered_empire
   files:
   - role: front
     file: essence_of_pearl.jpg
     sha256: 0a693838dc1a1978405037622eeb9becea3b62c9164b2f45e7792c78c1b5f219
+    dhash: aa2ceb4ebe02b602da1cfe9cf632c0f0c556d71ce8f8d6b4e2a8e568f4d4c55a
+    art_dhash: 7ac33e0136097601f609b609ba54fad4fec4a6d4a631f631c8f088f893e8836b
 - card_id: exquisite_nagamaki_of_the_fox_clan
   printing_id: shattered_empire
   files:
   - role: front
     file: exquisite_nagamaki_of_the_fox_clan.jpg
     sha256: d885fffd1227d440717d0589324eee09d1db11ffe29814acdfdf6831be992a0f
+    dhash: 995a9ab2817c8318932c92dacd80ec6c8764c31cc06cf160e74ce698f0b0c71a
+    art_dhash: 093e417e23f8a2bca698b33ab324934c92cd21d888c0c982cd0ecc7c2c748764
 - card_id: faith_in_my_clan
   printing_id: shattered_empire
   files:
   - role: front
     file: faith_in_my_clan.jpg
     sha256: faa33d0248a65c4e480d6c60f453128d6bf0d6705f414f1cec9f180d35faea78
+    dhash: eed4e54ceac88c1aef9aa5d2c3dac1c6b3a6e710fda0fca0eda2f160fe82d70e
+    art_dhash: 365ce7d2e8f64ccabd1acc99cc9d4396297269d9235ca6cca3e381e381c773e7
 - card_id: family_library
   printing_id: shattered_empire
   files:
   - role: front
     file: family_library.jpg
     sha256: 6206f2855d897f747cacf416e3fb15783a41e5345a48250a580fc6ff7e38040b
+    dhash: ad50e33ae51c9b0cf0e2f06cf89cfe289f26e320dad8dae4d5e4f130f720f2ba
+    art_dhash: 8c2ee61e49ce1bc63206b327e47564a6e264f044f0ce70acf858da3cdf08ff07
 - card_id: famous_bazaar
   printing_id: shattered_empire
   files:
   - role: front
     file: famous_bazaar.jpg
     sha256: e23026c615ceb463c8a6cbc6b2f518caad509a7756ec3914412308c84de5483e
+    dhash: ac50e31ab60aabaae4eacc44a6e4b56a9f26e320d4a4f8f0d2b4f370f320d2ba
+    art_dhash: 09ca7e0a6b254b276a86e2656ca5adc585679c6514766cb22ca32f656d616f43
 - card_id: fan_of_command
   printing_id: shattered_empire
   files:
   - role: front
     file: fan_of_command.jpg
     sha256: 4303e5433c4c4f370a76a6bc9a1111cde63ddd039ecc27274ed9fa9031aef72a
+    dhash: 9ec29a92c5ae819a8b9e9db28cf2f0f8fb02c31cc34ced88e510f470f0f0c71a
+    art_dhash: 529194a6a5aca5b4a19d518e339fbb9334bb35a139b38cf3e0fcf0f0fae29f46
 - card_id: fields_of_slaughter
   printing_id: shattered_empire
   files:
   - role: front
     file: fields_of_slaughter.jpg
     sha256: 8f52945d5e5ca6f4bd2c543c35538d71f10d57926a2d4689869725562ee61555
+    dhash: f55ce55cf0c6da449c56e158b84c8cc4cf84e700c868ea20f452f330fea2c70e
+    art_dhash: 60e3f0e3f0c2f4403466ba5734d99cdbc449718eb0ce784a34421cc219468c8a
 - card_id: final_sacrifice
   printing_id: shattered_empire
   files:
   - role: front
     file: final_sacrifice.jpg
     sha256: ca61d1348f7265e7d328395c3e039cbc5bc0846bf8c910e60f284da75b85a681
+    dhash: e5b4e2bcd0ecd0d8e9d89d18ca90cad2cf22e700eb28f2c0f5b0f920fe82c30a
+    art_dhash: 339280f6b0acb84cb0ccaadcc9e9e569b5282d249ca8c2b99ad99ad99ae18ef1
 - card_id: fine_silk_merchant
   printing_id: shattered_empire
   files:
   - role: front
     file: fine_silk_merchant.jpg
     sha256: 7d83e33f40a13ae927584731adaf8c48c6ea45edbdd2a1b49cf9956c72f9ffc2
+    dhash: b950e91edc48de60cc30c4a4c0e0e1749b26e330caa8dae4f970e968f320d2ba
+    art_dhash: ae4ebc6c9e6c9e659e74ae759819cc98cc948c9448f138e0c2f2c8f8d16eff47
 - card_id: flames_protection
   printing_id: shattered_empire
   files:
   - role: front
     file: flames_protection.jpg
     sha256: c3e201e22e4185e2fec4e796428f3ecd9139365f3dea966029df2e1b157cbdab
+    dhash: ba9ce62c9e4ef0ecb4f4b9f2f2f2f8e0c5dce718a8d8d296f370e938f4d4c5da
+    art_dhash: 7e7f3c4f38ef78e4d06468e6656b2cfa68f1e379e2f3e8f0f0d0b1b0d9e8b9ee
 - card_id: flashy_technique
   printing_id: shattered_empire
   files:
   - role: front
     file: flashy_technique.jpg
     sha256: a4b43ca8108a8871a273ce432759ce2946f54fa259857cc6a2fc1f6491a45ed8
+    dhash: eadce608dc1cee1ab608bd2e8c32860ce70ac724e968f970f820e610fe82ef0e
+    art_dhash: f661bc12fb1edf1db619661d2e0c2e0533272923483b1c5b9e994ece871bc71b
 - card_id: for_the_fallen
   printing_id: shattered_empire
   files:
   - role: front
     file: for_the_fallen.jpg
     sha256: 89317229bb8f7985dabfa1067e0b519fa76b8b7c2c9e3480ba9f7b75ee829c8a
+    dhash: f574e5b8e716c7089f868dc687028a6cbf0cf700dcd0e130fab0fb60fe82c70a
+    art_dhash: 7e1beb01ef8daf0daf8daf0d2f870f831de38dc10f210f011ae758ec566c726c
 - card_id: forged_documents
   printing_id: shattered_empire
   files:
   - role: front
     file: forged_documents.jpg
     sha256: 3753594962c85a04fd2115cf79cc085f4011136ec190bc361958b703bbf21604
+    dhash: f8cce22cc198819883a887a687dc8bfaef26e700f548f2d0e960f920fe82cf0a
+    art_dhash: 6393919e809d80cc09980db80d8503b40ba61fa31ff417d617de9bbd80f6c1b6
 - card_id: freezing_the_lifeblood
   printing_id: shattered_empire
   files:
   - role: front
     file: freezing_the_lifeblood.jpg
     sha256: 81cdd958ce310581ca759686353a004ac1780087a2a2874d10d2bd9370321a6c
+    dhash: eacce542bd64ad82bf40e58afb4ccf5eff26ef00f148ea90f990f360fe82e70a
+    art_dhash: 64b375663aac19a1dd836d96b640bce3648b9d89cf09d64e5a4e884dcc1d58f7
 - card_id: genshin_sensei
   printing_id: shattered_empire
   files:
   - role: front
     file: genshin_sensei.jpg
     sha256: 318ae809740242eecbf41ee593e0161df753744e65e53c67ae4ce30517d42b44
+    dhash: f56ca11cb96cca14de149e60cea49c9cdc48db18f9f8faa8d4d4fbb0ee64e69a
+    art_dhash: 141c84958d91cdd19ed19ede9ede969e969eda924d92c72256a256b35f315e69
 - card_id: glimpse_of_the_akasha
   printing_id: shattered_empire
   files:
   - role: front
     file: glimpse_of_the_akasha.jpg
     sha256: 19de19fbc9f20ddc45171e761e7ad47a9ea1ac6386a85622c17a17679fd2b2d8
+    dhash: aa5aa2c6a654a664a6e2e726ec6a8e80e458e512f522eaf0ec40f520f4d4c5de
+    art_dhash: 6e456e546e686e746e706e616ae1eaa7cb26ea27dc258c652e211a8286c0c640
 - card_id: goju_kaxt
   printing_id: shattered_empire
   files:
   - role: front
     file: goju_kaxt.jpg
     sha256: 027fca5209dd8353f2436ad642755b8624b888f06bc2f6c7baac57a6f03eee91
+    dhash: 9b529932f5bcbcbef9c6b544b618f112f214d338c0f8caf0c9ece96ce8d8e0d8
+    art_dhash: 2d9e6d3f7cbffdb7f9a3f9c7fd423552371864d865497b91f213a217d253971c
 - card_id: gold_and_steel
   printing_id: shattered_empire
   files:
   - role: front
     file: gold_and_steel.jpg
     sha256: c044afbd567921c6103efaa3d83c753716846714e7d294cddffc545f0064e1eb
+    dhash: f36ce29cacd29cce8c4cea9eb8c6d0c6ff8ef700cd20f520e070e968fe82cf0a
+    art_dhash: 2cdb6cdb6adb2ad73cc638c71c265435d4955c9568c729e7a5c7b0c7b087f9c7
 - card_id: gusai_gojiro_soul_of_yoritomo_bunmei
   printing_id: shattered_empire
   files:
   - role: front
     file: gusai_gojiro_soul_of_yoritomo_bunmei.jpg
     sha256: 79e53d9efecccacfff9b6a9d6271df286887668324da111b204af5662cbcfb28
+    dhash: bd32b7329f16b0d6c056885e883ccc78f038fd48e270f470f8b8e138f8f0e398
+    art_dhash: 9e1ab71bb29be0dec053886f985e904e10ae982cdc2cc83cc878e058b078e01a
 - card_id: gusai_natsuko_the_seas_bane_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: gusai_natsuko_the_seas_bane_experienced.jpg
     sha256: 5738e14e0350386d4e8f30b03b130c9f247994c15733a9e926f4155765bb79bb
+    dhash: aed2ba72c018c938d864e0f2d118cb108430ed48f278e070f4b0c93cf1f0c398
+    art_dhash: c019801cd93d993598759874c275e0f5a0c4b11cb3189a18b5191619ac709c8a
 - card_id: gusai_yoson_soul_of_yoritomo_kumita
   printing_id: shattered_empire
   files:
   - role: front
     file: gusai_yoson_soul_of_yoritomo_kumita.jpg
     sha256: de4350b3f55ba53df081c4170349ff2c677555f79d88233e0a5d571321c5307b
+    dhash: b8f2b792ce62be7e96748e66e086bc36b0e6cd68e270d570f4b0f130f1e0d398
+    art_dhash: 9e648a72f45a766c3c4f2e264e2b2d6280b7e887f0c778573e3b153124b608e6
 - card_id: gusai_yusuke_soul_of_tsuruchi_iyaken
   printing_id: shattered_empire
   files:
   - role: front
     file: gusai_yusuke_soul_of_tsuruchi_iyaken.jpg
     sha256: ffbb50c8ef68b56daa2eaab3b98444f883bdce5470fe8fa7b12e89477dc9685a
+    dhash: ba32beb2dcd8961c9f1c8e708e688f64a6c8cd40e270f070d8b8f9f0e5d8f398
+    art_dhash: 9d789adca6beb71c175d1b0a1a661c721e681e6c0ae40e66876a86290ced45c0
 - card_id: haramaki_do
   printing_id: shattered_empire
   files:
   - role: front
     file: haramaki_do.jpg
     sha256: b5e1324f90fb99745cdf1b6920ee081d52f94614ce84ab5a8be238076e07e4fe
+    dhash: 9e529ad299e09de08be88ee88ee28ce4cf02c1a8e8d8e178f9a0eda8e0b0e71a
+    art_dhash: 51f119f09bf09be809e809e80fe40ee41ce40eb10dd10ce20ce01ce0de639f40
 - card_id: hardy_infantry
   printing_id: shattered_empire
   files:
   - role: front
     file: hardy_infantry.jpg
     sha256: 22e1d831f89c9dc8c9887fc602944340777b83eb191d28acb7626ceb6c1e9de7
+    dhash: 9cd29d3295c4b4a4ee9cf9a49b3498f4c9b0d334e8b8ca50c96cc83ce8d8e0d8
+    art_dhash: 25e675c654ae63de66da988ca9b6592631243b2613b298f2a9b399b489329b10
 - card_id: hatya
   printing_id: shattered_empire
   files:
   - role: front
     file: hatya.jpg
     sha256: 0f01a5368df74835f64f6eaa6672a6eea837c4589819aab28b2fbecfd523a878
+    dhash: bdd0bc72cfc6c684e666b336b266f3649b228d40c2a8db30dab8d934e8f0e298
+    art_dhash: abc38dd08ca2aea2e6e3c52267326537662b66e67726f372f376f36219223b45
 - card_id: heavy_cavalry
   printing_id: shattered_empire
   files:
   - role: front
     file: heavy_cavalry.jpg
     sha256: 7cbf57daf1a523952619d2cb01792ce884ebb2cc281ace6abaa6afce0956e11b
+    dhash: 9e529d92e394b9d69896dd96b8b4b19c99acd32cc0f8d0b0c8b4e93ce8d8e0d8
+    art_dhash: a3d7a956b956b1d6b1da3adb995ab196b0a6f8ae3896799e319eb99dbbb49304
 - card_id: heavy_infantry
   printing_id: shattered_empire
   files:
   - role: front
     file: heavy_infantry.jpg
     sha256: 38ff06b53bb81a9f1b3134eac0c00ccd673708f6e7e978b7ecc705b00c378d09
+    dhash: 9ed29d32c144c966e152c0d6e0d6f0d0d298d314f0e8d0d0cb2ce9ace8d8f0d8
+    art_dhash: c546d5638b75cb55e15be0cb80e9d0cbe86be0d3c2b3e2cef2cdb0d8b2db931a
 - card_id: heedless_assault
   printing_id: shattered_empire
   files:
   - role: front
     file: heedless_assault.jpg
     sha256: 740abe3b33210c27a83eb8c7b6f2f7b0b7dcaca89f474d41732c3d2020c9310f
+    dhash: eb4ce35899d898ecac7abf78bc5c9e74be20f700e9a0f0f0e930f520faa2d70a
+    art_dhash: 36cb34cc39d439f518e518ff5c752d292e7a7a3c7d1cfc4e3cf23c763e7c7678
 - card_id: hida_genda_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: hida_genda_experienced.jpg
     sha256: 166325940222648fd3417a8bba1cf9a29c6287b575e29658f058fc8134cb74f7
+    dhash: 9bd2bb32b9de9d56a56ae3f2a270b2328c6ce968f2b8e870f930f160f060f390
+    art_dhash: 7bcf2dcf9dc39c7ece6eed6a4569e3a9c3b1c2f03679b63b303a6c262ca46924
 - card_id: hida_haikeru
   printing_id: shattered_empire
   files:
   - role: front
     file: hida_haikeru.jpg
     sha256: ce9d77c64bb67eba8fbc191db198d0a69bb46db0dfa4539d2d2d40990129dfa8
+    dhash: 9eb2be1285608472ba3efb3ef6aab872ac7aed48d2d4d960e9b0e170f0e0e390
+    art_dhash: 0da485728c73985cb22e7a2ddb3f9b3a922af6abece5e8519871b8acec9ac85e
 - card_id: hida_ryusei_unbroken_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: hida_ryusei_unbroken_experienced.jpg
     sha256: a53d7894214c2896c0b64eda552adf278abd5bb78e7ed9128ea90b727c72ee14
+    dhash: 9af2b8f2f23cc63cc23ce61ca658c4b8c89ced48d0e0d8f0f970e170e4d0f690
+    art_dhash: f22ef63ec63ecf2cde3ec6bcc31e462a4648465c465cc498c4dccc9e909e913c
 - card_id: hida_sanjiro
   printing_id: shattered_empire
   files:
   - role: front
     file: hida_sanjiro.jpg
     sha256: 561a2a7863207bd722aa23a3a7f978a71652c203340a3cf3d90175a3eaa0db24
+    dhash: 9eb2beb2cea0bd60f8d0e258d23cc17ae0bee548f0f0e8a8f970f870e4c0e390
+    art_dhash: de909e00bd40f960fcc0fa9cc24cc24cd27cd27ed29ad66ac36ee9aee29ee2ba
 - card_id: hida_shunsuke_soul_of_hida_tenshu
   printing_id: shattered_empire
   files:
   - role: front
     file: hida_shunsuke_soul_of_hida_tenshu.jpg
     sha256: 81464e67903f75ea2f5bea922e24981dbe9e065b5a072932f3ce13db474d77e0
+    dhash: 9cd2bab2958ac9c480e29c6caea8ab749764cd48f0f0f170f970f070f1e0e390
+    art_dhash: 9592918491cc89c688e690649064ad643cec5cb856b22b744b226b392f429322
 - card_id: hida_toraike
   printing_id: shattered_empire
   files:
   - role: front
     file: hida_toraike.jpg
     sha256: c77edd128476594b853912f9be9a8d60c9f3b93972abda32b341ccdfd14a4778
+    dhash: 9e92bf52b38af5dae4b6cccc8d8aad8eedeecd40f2b8f8f0f130e860f0e0e390
+    art_dhash: 67c5678de4e9655deb3dcdd59cd59cda8f6d1dcb1da39daa298d696cd9aeddac
 - card_id: hida_toranosuke
   printing_id: shattered_empire
   files:
   - role: front
     file: hida_toranosuke.jpg
     sha256: c320547fadc632ee75d36aca8bc25d544014e979c43b403f42b70e371bafc12d
+    dhash: 9dc2be82cfe0ce60eee0df08e3e0e65cb67efd48f0f0f2f0f170e970f170f390
+    art_dhash: 1ff09b609a648ea285d4ae547f449f15f7a0e7a18bc8c6dce95ef272f8dee61e
 - card_id: hida_toranosuke_clan_champion_experienced_3
   printing_id: shattered_empire
   files:
   - role: front
     file: hida_toranosuke_clan_champion_experienced_3.jpg
     sha256: ab81d4247faf1c204140e14b6a3d3c9c427e5ff8f37cb79f0e9204a667923421
+    dhash: 8dd2bc729cee93bef5089d4ccc6a9e4ec7eecd48e2e8f160f870d864e0d0f390
+    art_dhash: 3cc73dff53dff3bee18fad0c2d441c451d439a6f9b6fbf4fcec697c5a3ef85fd
 - card_id: hida_war_college_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: hida_war_college_experienced.jpg
     sha256: 41be6387ef5502f557dff2245ac4aec68c565b9901c14348033e816624f23576
+    dhash: a910a6caca10de0cdc04be14ad18ed989b26eb08e488ece8e160f330fba4eaba
+    art_dhash: 0a02c800ae0ab40cb404b406bc12b4027412741a751a5519559c598c790c7f0f
 - card_id: hida_yurike_soul_of_hida_rikyu
   printing_id: shattered_empire
   files:
   - role: front
     file: hida_yurike_soul_of_hida_rikyu.jpg
     sha256: bf7adb21195ca4a46bb922fc759a8de89c3a7fe31084285695fa22a0f9f82874
+    dhash: 9ab2bab2cf36b62a956cb724ee028e1aa786ed48f0f0d060e178e270e4d0e390
+    art_dhash: ef3345136631aee8b5a43164356527166d32d60bda0b9ed90f194bb725a767a7
 - card_id: hideyo_sensei
   printing_id: shattered_empire
   files:
   - role: front
     file: hideyo_sensei.jpg
     sha256: a92209ad3d13b3f79e0f750b8b763bc8187bbc653732e0960bb5968dfba27847
+    dhash: f64ca33cce1ce43ce0ecd058d05cd92cc828e810fab0fe90ded4fee0fe24e69a
+    art_dhash: c151d36cd122e923e536a018d0b9d1bad318da19da11884d8c4d9c6dd924c366
 - card_id: hired_killer
   printing_id: shattered_empire
   files:
   - role: front
     file: hired_killer.jpg
     sha256: 9bab7a2eced31c462584c3a906354657469414d8243f0fac22f1e2298d0132bf
+    dhash: f2b4f338a1e48af09b789b58b3da9738df28e540d720dd6cf560f940fe82c70a
+    art_dhash: 6cf82de4d1f213e01a5813bc32d833283358334937c9a7c967ca6714273cb72c
 - card_id: hiruma_misiko_soul_of_hiruma_sakimi
   printing_id: shattered_empire
   files:
   - role: front
     file: hiruma_misiko_soul_of_hiruma_sakimi.jpg
     sha256: 79d71668b7b993428c8e16c8009d359d3d17a15b8946edf1d53f92fbe1efaab3
+    dhash: 9d72bdb2c6ee837aa8d0cbf296e0a3e0ba0ceb60f2f0d870e178f970f0e0f390
+    art_dhash: 8d658be793360b7558d958fc1b71abf1a6f214f495b4c3f063eb230650af2426
 - card_id: hiruma_raitetsu
   printing_id: shattered_empire
   files:
   - role: front
     file: hiruma_raitetsu.jpg
     sha256: a69f42d1bb9d14abc7ec395039b152378e07f6318b6a3631215b780b6b9c9ded
+    dhash: 9ef2bd32dfbcd652a45ee40ac316833ac73afd40f2b8e9a8e878e978f0e0e390
+    art_dhash: 3fbcb73a9752d6d4cc4f454f6d4cec21e61da203c31a431b0b1b639ad7389770
 - card_id: hiruma_tsimuko
   printing_id: shattered_empire
   files:
   - role: front
     file: hiruma_tsimuko.jpg
     sha256: c5ce585113cb15b58eef5ce77209fb394fd67302db16a2027bb495f6639c0add
+    dhash: 9ed2bd12c47ee1b8c0f0e1f0ede0c9c0c9c2ed40f2b8eaf0e878e078f0e0f390
+    art_dhash: d45798bde5bce1b895b888f093e8c3f0c3e0cde0c9e0c9a4d9e4d9d4d0ea9152
 - card_id: hoji_eri
   printing_id: shattered_empire
   files:
   - role: front
     file: hoji_eri.jpg
     sha256: 2db17442958ad3f1924c8b831b4e53f3cb3a6fe85c74c5bd880b17bbeb35c8b1
+    dhash: b872b932a0a8858cc316c308c28cc4c48268cd48e2d8d460f8b0e138e0d8c398
+    art_dhash: a4ad85ac858e158e471a871ac39cc316cd2cca8f8bcec0c6c0e6c4e404741375
 - card_id: hoji_momiji_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: hoji_momiji_experienced.jpg
     sha256: 5b5ea6d4b7f3b9434b5c09b660efbda9020fdde8808b3386e54ecdff055dd067
+    dhash: b8d2be32d8dcd62c9cbc839ca788be4aff0ced48e6d8d468e8b8f934c0d0fa98
+    art_dhash: b1dcb26cf6eede369c362cf62396239627dc278c0f905d615ec92f4caf46af8e
 - card_id: house_of_suikihime_otomo_suikihime
   printing_id: shattered_empire
   files:
   - role: front
     file: house_of_suikihime_otomo_suikihime.jpg
     sha256: 3bf5c830fd1d3980106510df6ed05b583cc5138c7e5cd0e39c35111478ffe7d6
+    dhash: ea5ca37cbc3eb5bee4dce4dcc4fed47ed63ca69c811eb66aaa96a496e69ac69a
+    art_dhash: 3f1079947d9a7d187918798e739ef19ee18ee10ee10fe10fe98dc90b494b4b43
 - card_id: iaimiko_sensei
   printing_id: shattered_empire
   files:
   - role: front
     file: iaimiko_sensei.jpg
     sha256: aa16c98536e80588ddb00e866aa87d1a642621fdf75935f7e207b846e366bb83
+    dhash: e94cb33cf384e704ce4cdf68fb3cd21c9328fb18faa8fd3cdac4f2b0f6b4d69a
+    art_dhash: e3c8e3c1e3cde7d80fd91f89df085bc84ece6fc67cc77cc6d1b6c993d9d99cd5
 - card_id: ichigos_guard
   printing_id: shattered_empire
   files:
   - role: front
     file: ichigos_guard.jpg
     sha256: 618f863f22b694cc00134cd1daa65f11747f6a334834e81b697f57f898342515
+    dhash: 9ae29b12ffc0feb0ff329f90ced0cfa0ae86d338c338ecb8e9d0e65cecd8e0d8
+    art_dhash: ffc0ffb0fab2feb1df397f113f309fd19ed99fd09dd2dde04f226cc776869716
 - card_id: ichiro_yojimbo
   printing_id: shattered_empire
   files:
   - role: front
     file: ichiro_yojimbo.jpg
     sha256: d8c122d1ae2e85ac5f6d462c438da917ea91c7e492ffb9108336ea03447fbfde
+    dhash: 9ab29b32fe84fc86fc06fc96fc06bc0eea18d33cc0f8f968eaa8c0ace8d8e0d8
+    art_dhash: fe86fc82fc83fc63fc23f84bf88afc8afc22fc16f8067c0e681c7218c251d714
 - card_id: ikoma_haru_soul_of_ikoma_hagio
   printing_id: shattered_empire
   files:
   - role: front
     file: ikoma_haru_soul_of_ikoma_hagio.jpg
     sha256: 34ac98c698fab9a754862e293d54d0dce4738ae9f04f165aee6e16963ee6eb4b
+    dhash: 8cf2bab28780c79897b6a67ecaeccbb8dacced48f2f0ecf8e078f270f060f290
+    art_dhash: 8f8c8fd0cbcccf9c9594af9aee972ef98e2ea6a69ae8c9bc8e98965c96ce5bcc
 - card_id: ikoma_shika
   printing_id: shattered_empire
   files:
   - role: front
     file: ikoma_shika.jpg
     sha256: 992ea9dcb832790a2c715273a4dbfde09c5daf87b227953f19d1dcf3c3eddb67
+    dhash: 8e72bd32d186f1c4b8c8e8f0f0e0f860d0e0e540f2f0f460f870f830f0e0f290
+    art_dhash: b586e18671c2fac470c479e8d8f0e8f0e8f8f0e8f0f0f0627c62f161b0e0c160
 - card_id: impassable_waters
   printing_id: shattered_empire
   files:
   - role: front
     file: impassable_waters.jpg
     sha256: dde661e4bc8389d6f1f56adf636afacf7343ec0f78b085933e7b472850a4addb
+    dhash: b8f4e49ea26e927cd922cdc0cc80d860c558f518c5f0e258eab0e920f4d4e55a
+    art_dhash: 446b462b426f425a32783230b9a11d418dc09dc09c82dcc1bcd0b8e0da20db19
 - card_id: imperial_gift
   printing_id: shattered_empire
   files:
   - role: front
     file: imperial_gift.jpg
     sha256: fe7719e9cb521f03760b7695390a8bf64401d8aaf783cf8cd8fdc5334bc5c6f9
+    dhash: b494a294dd348ed4af24bb608dc0ddf2c7b0c7bacd9ec5aecda6edbac6dae49a
+    art_dhash: ce9b8c0a989a9b5aaecaaa5a2f992f206b70ab7029d0ad8199c09dd099b0b9d1
 - card_id: imperial_treasurers_outpost
   printing_id: shattered_empire
   files:
   - role: front
     file: imperial_treasurers_outpost.jpg
     sha256: bd1b4abe74981a8aeb9546a6c84347c9454d3f6cdf5c257534e75ca5b2fcc68f
+    dhash: a2f8f4d2ea84c0ecc3ac8d888272cb529b26e330e8e0e8f8f8e0f504f120eaba
+    art_dhash: d3a6c2a6d2a2d0aad16e92b293aa12ce13a21c8c5272067a8273806a0f4e7f4f
 - card_id: inexplicable_challenge
   printing_id: shattered_empire
   files:
   - role: front
     file: inexplicable_challenge.jpg
     sha256: 5d20231b14893b6376dbbbacaddcd91c276f68fa5549ab736f45e5c05c16fd26
+    dhash: f0ace586e688e4e48ed0a514a58cc98ceb2cc784cd54f4b0f260e170fe82d70a
+    art_dhash: f08bcc88cea4cce6ccea4cea8cf84edace1a4e1a4d0ac58f958ed18ed3ced3e4
 - card_id: infamous_strike
   printing_id: shattered_empire
   files:
   - role: front
     file: infamous_strike.jpg
     sha256: 5fd28f02af3a73c9cb33bf902bdf3fc275d110ad04da032c504def0834c7a364
+    dhash: f454e39cfaeefabaf23ad02ad44ef13cfb24f700f6a0f574f660f590faa2cf0a
+    art_dhash: 79d7f9dcf2acf6a8d2bbe25bf02bd22bb42fb57794678557f42ff51e613ef176
 - card_id: inheriting_an_heirloom
   printing_id: shattered_empire
   files:
   - role: front
     file: inheriting_an_heirloom.jpg
     sha256: c678c97be73e80e12b19d98e1a09c71bd04025ee8246b08d5538f4d9afb41501
+    dhash: baacad96bd40b9c0fcc0f9b0b510f590f738c4dacdbec59ae59acda2c6dac49a
+    art_dhash: 7cc37d40796079e079c07cc07cf07cf078b07390731077d075907590f4d87723
 - card_id: inspired_leadership
   printing_id: shattered_empire
   files:
   - role: front
     file: inspired_leadership.jpg
     sha256: f4e6478357bdcc98619b2a42f5203e5e95cfb208e19456ba5e61cc0131bb1d12
+    dhash: f5ace62cf920cef6e278e260a06e8c26bf2ae720f660f4a0f430f8a0eeaacf0a
+    art_dhash: f6c3fb20791218f2cab7c47fc31cc2fce2786264e04640671c771c37d027702d
 - card_id: intervening_spirit
   printing_id: shattered_empire
   files:
   - role: front
     file: intervening_spirit.jpg
     sha256: 1862ab73c403c4df802511102cf6a4a8a8cfd87999c51ab9ad792145848c8c8a
+    dhash: acace49c925eb59eb39cf84eb834fd3284d2e558f28292b2f520ec68f4d4d5da
+    art_dhash: 3aea225a6a8f551a359f358da78e360cec0f78477e9771267932793a4dbb1962
 - card_id: isawa_hinata_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: isawa_hinata_experienced.jpg
     sha256: 995790af55858a7c4193e131678a941eb24f265277647c05efe8cf5ea57e0cbd
+    dhash: be52b352a786a712b754de24bf04f518b3c8ed60e2f0e338f0b8f130f0f0e298
+    art_dhash: 67a30fd76f532f3d37537754ee841eb0bf25bf4a3d85ed1c665c62ec23ca27e4
 - card_id: isawa_ichimon_soul_of_isawa_takino
   printing_id: shattered_empire
   files:
   - role: front
     file: isawa_ichimon_soul_of_isawa_takino.jpg
     sha256: 0224b38628ba07270940de37adf9281d335cfd97cbcefe211bb983fc57be0eba
+    dhash: b6f2b2b285e4e144f260cb00d330e390fb08f940e0f0e1b8ebf8e1b8e5d8f298
+    art_dhash: 4de24d866544e660e260ea20fb26d288d620bb30f790e38ac394a308ab08bb00
 - card_id: isawa_kamiko
   printing_id: shattered_empire
   files:
   - role: front
     file: isawa_kamiko.jpg
     sha256: 21455d1afa69bc0f91a70a900449086a07724efac197804b297c31b66ed319d7
+    dhash: be92b6928c9ebcbe9dc09b4a9e508e20e61ad248e2f0f9b0eb38e8b8f0e0e298
+    art_dhash: 5c9a548a3c9a3df23de23fe23dc83b021f473e541e100e090e248e12e40dc64d
 - card_id: isawa_kiyoemon
   printing_id: shattered_empire
   files:
   - role: front
     file: isawa_kiyoemon.jpg
     sha256: 6e94b83178cdf09ae7f02275f12cb1d6818c7ae9b971364ec5980761f7e79b63
+    dhash: bcd2b612bcc0b930bd36f714f708bf88b320fd48e2f8f8b0fb30f170e570f698
+    art_dhash: 3cc03d287b3873397d337912f932f796f70cf70cf790b788ad4c336077306f28
 - card_id: isawa_koiso_leader_of_the_council_experienced_2
   printing_id: shattered_empire
   files:
   - role: front
     file: isawa_koiso_leader_of_the_council_experienced_2.jpg
     sha256: 6b46045760027edd6463ac347da5869cb538d86129e7e56b936209d979f6acee
+    dhash: b6b2b332b966bb40e784ad16bc76b932b0f6f95cc2e8f928f970f170f060d298
+    art_dhash: 3967396533401b00cb50efc6efc9ac766df36c77ee73791379bb58f330f33936
 - card_id: isawa_library
   printing_id: shattered_empire
   files:
   - role: front
     file: isawa_library.jpg
     sha256: 3ab06493bc739259b87f1af3b7c35913d9ff18bcb19617b5cc4eaffac333a351
+    dhash: b650f632f6dab6f2bc64f2d8e79cc9949b24e318ead8f6c0d964f168f320eaba
+    art_dhash: 76e6a6cdccd53cf36fc55e667c56f96276ace7cce7ccc58ec19e8b9ad91cef07
 - card_id: isawa_orinoko
   printing_id: shattered_empire
   files:
   - role: front
     file: isawa_orinoko.jpg
     sha256: 5e51f52e453d7fcd5cb31d029bc84aada733498a127d800f0edf5fe229fc7c6f
+    dhash: bcd2b632b1b2c3b290f6d838849893948394dd48e0f0f1a0ea70f160e4a8d298
+    art_dhash: 613261b5a198c332a05130ad782a923c1ab8259c549ca79a039ee39e8396419e
 - card_id: itmnn_soul_of_brnn
   printing_id: shattered_empire
   files:
   - role: front
     file: itmnn_soul_of_brnn.jpg
     sha256: f8ac1a3354ada6793f9d3cf0b2ca89307e2a6452d90e1d6df858e4f1b17a2623
+    dhash: b9d0bc72f092f0f0f3f0a1d6e1f680eeb3f0ed40c2f8d8a0e358e938f0e0e298
+    art_dhash: f69af89af0f8f2f0e670e3f8c59c64dd61d1e5d7e4f00cde126733a773617138
 - card_id: iwekos_shadow
   printing_id: shattered_empire
   files:
   - role: front
     file: iwekos_shadow.jpg
     sha256: b49fee9dbaa037fd419f6397878cf5e62bcf2a0ddb964d06816a31a80ab5f626
+    dhash: e54eb30cfc80f8c0fcc1e7c2cba6c706c636c69ec5b6e5e6c3bee592c4dac6da
+    art_dhash: 7a91f990f890f8d0f8d0f8d0f8d0ecc146c14783cf839f2397e757824f229e63
 - card_id: jade_bazaar
   printing_id: shattered_empire
   files:
   - role: front
     file: jade_bazaar.jpg
     sha256: 4ca8ef018e4a0a1dcef9eb159b4d6cf6da74b456108326e5ef73fe4a4f205bd0
+    dhash: b4d2f212950cb130f038c99cee1ca5508f2ee320e8e8fc60c96cf120f320c2ba
+    art_dhash: 2a161b0e150e3119305a6358eab8c0ba88aac9bacbabdc2acb08654aad41ef47
 - card_id: jade_works
   printing_id: shattered_empire
   files:
   - role: front
     file: jade_works.jpg
     sha256: 8e267abb5323151936594f09d2c04f1462abffd53e4f1977aff9a2cbd4fbea1c
+    dhash: b4f0f332e436e60ee24efa4ef54ca31c9b26e320eb68e4c8e4f0f120f320e2ba
+    art_dhash: c332e237ea37ce1fc647ce074e676e65ae476a477566e576e35c430e4d05ff47
 - card_id: jhara
   printing_id: shattered_empire
   files:
   - role: front
     file: jhara.jpg
     sha256: eef9504435ab5cb48c4f60ebe75546e35d633e2fb5583172a4169d3feeac9463
+    dhash: bdd0bcf293309e68879ce40ecd16e3148394cd48e2f8e0b8e2d8f330e8d8e298
+    art_dhash: 533236393e65bc4c5d9c479c962eac0b85538d138d93d313c71a97b283d22b14
 - card_id: jiramus_court
   printing_id: shattered_empire
   files:
   - role: front
     file: jiramus_court.jpg
     sha256: 8567523be7f32c36cf1ad9f4b1c32418594ea06c5b0f7fc55e780af0c92ddb29
+    dhash: a6a8e39afedadf9aff1aff1ae63a9d729b26e330e8e0fad0e8b0f120f320caba
+    art_dhash: 4ab66e8d87ed9f89db8dcf8dcf09ff0dff0dfb0dcf19007d17f539ee3d4c7f47
 - card_id: kagakos_second_lesson
   printing_id: shattered_empire
   files:
   - role: front
     file: kagakos_second_lesson.jpg
     sha256: caf9907fb5aba3032dd424db073fafb28f84dcade75500fd33b47635b60bdd76
+    dhash: fad8b6108d748ef48ab4aab0ee648664d640f908f870fd50ddc0dea8fe64e69a
+    art_dhash: 8e4f8e5e879f839f04a6c5b7c597a5b7a5b5e5bf47ade79cc39c439e839e878e
 - card_id: kaiu_denkaru
   printing_id: shattered_empire
   files:
   - role: front
     file: kaiu_denkaru.jpg
     sha256: c4c9980ecf61c71d2ec641726b181383cefc7ad2e04b81bf9c3d107939ce0382
+    dhash: 9cb2be52ce48d7429fa2b9c6997699e6d726cd40e2f8dab0f8b8f160f250e390
+    art_dhash: ca45d644d76097619fe31fa339c332ea38e23972396239e3b9e3a72687250ea7
 - card_id: kaiu_gairoa_soul_of_kaiu_genji
   printing_id: shattered_empire
   files:
   - role: front
     file: kaiu_gairoa_soul_of_kaiu_genji.jpg
     sha256: b583c340e1c571c13cc90a28877c265b39aa7aa1280aaef6925b4bf958b6b76b
+    dhash: 9eb2bab2fd82ddcefb1cf858f84cfc5cbc58fd48e2e8f970f878f070f2f0e390
+    art_dhash: f9cdf96799c6f9aeebaef32cf04cf04cf84dfc4ef866f854f858f8587858686c
 - card_id: kakita_aomi_soul_of_kakita_sadaka
   printing_id: shattered_empire
   files:
   - role: front
     file: kakita_aomi_soul_of_kakita_sadaka.jpg
     sha256: 1898cc65925d4099bea21f12655fbead05982903ab8f3782e77216fe9aaaf19f
+    dhash: b572b7b2e96295a4bd30bf22cf1e9f0abf44e948e2f0d3b0f0f4eaf0f170f398
+    art_dhash: cb61cb62a5ea36a075323d340f757765bfaa9f1f9f149f471f855b54bf46db5e
 - card_id: kakita_kenjutsu_school_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: kakita_kenjutsu_school_experienced.jpg
     sha256: dc7cec3c623fad75f12d1db480870b14fb670fb76e1d4cf3465dd0cb03c6e3ba
+    dhash: bad0e4cafa1cf9c8e1aaa4a8a724a3269f26eb08e4b8f2b0dd64f120f320eaba
+    art_dhash: fb0eda1ef26acd8ab948f92cc995c9954d9455d46696637462212727c7267f07
 - card_id: kakita_koutetsu_soul_of_doji_hayaku
   printing_id: shattered_empire
   files:
   - role: front
     file: kakita_koutetsu_soul_of_doji_hayaku.jpg
     sha256: 932f8eb0f4a94cf000dd9f43fc974a9b01f8260eaf6af90299e0491a0063cbd5
+    dhash: aa90b2f2bceeba68dadccf1ccdde98f4c87ee148e2f0e8f8f1f0fbb0f4c0f398
+    art_dhash: 2ce256e75aec7a617ad8bac6b64c9f5dc99dddcf99d6b9d638d4b0f5d4bfcf6e
 - card_id: kakita_ujirou_pathfinder_experienced_2
   printing_id: shattered_empire
   files:
   - role: front
     file: kakita_ujirou_pathfinder_experienced_2.jpg
     sha256: fc70cba72adc80f12b7e3320a096349845283b68fc6767141beee6dad468e7be
+    dhash: b130b452c3189f0cfd7af914fa548c78aa3afa48d2b4d0f4f1f8f9b0f570e398
+    art_dhash: 030b031c030c9f4c9d6cdd397d3a7936f295fa7cdc3c9c7c48365c576a216eab
 - card_id: kanos_alliance_akodo_kano
   printing_id: shattered_empire
   files:
   - role: front
     file: kanos_alliance_akodo_kano.jpg
     sha256: a74cb986c798fd3c4e7c5244e2b0b99c5a4377d299e0fe81227fe8f2a47775fd
+    dhash: ea7ca43cb9debbbeabfcaf3c8b3ec9feaf3ce79c83be8b5699748cbee69ae69a
+    art_dhash: 963e5e3c343d3c6c267d366f367e3717319732f37673567046302672a67aa66c
 - card_id: kitsu_hayako
   printing_id: shattered_empire
   files:
   - role: front
     file: kitsu_hayako.jpg
     sha256: 69582dffe18808d2d9d7f07e63d50645ed87a14f9789b381067c082baedb1d88
+    dhash: 8ed2bf52a0b2bab0ec90e390f61ef65ef04ee148f0f0f470f070f870f4f0e290
+    art_dhash: 489339917cb0bf90d890c898c198e3b0f210f43fbe3ee61ee41dd25dd04df06e
 - card_id: kitsu_hyun
   printing_id: shattered_empire
   files:
   - role: front
     file: kitsu_hyun.jpg
     sha256: 77207362e94e7a726be0e37de90a625cb68ed09a9c1f31c6869fa3975043a26c
+    dhash: 8b52bd32a9e0b8e094e2b766970c93e48270ed40f2f0d870e838e870e8f8d290
+    art_dhash: 21e071e070e0ece13ca1ade3a6632367676427142316a1942a54a26482749330
 - card_id: kitsu_kishimori_soul_of_kitsu_katsuko
   printing_id: shattered_empire
   files:
   - role: front
     file: kitsu_kishimori_soul_of_kitsu_katsuko.jpg
     sha256: 8e97b54572f9a90f1b7ff5681d46a2cf3811984b4defc75e40837b7097f900a1
+    dhash: 8c52aeb2b01cb01cb0dcf1b0f0f8bbe0f0b0ed48f0f0f860f838f834f860f290
+    art_dhash: 301c685c609c701c70dc709cf198a1f8e1d8e0dcfa787ae8f3e4f990f0b0e5e8
 - card_id: kitsu_nishi_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: kitsu_nishi_experienced.jpg
     sha256: 67332fe962585b4ebbc8c12e91f1b3516f4ed8ae205f73dde321cfd4a406a256
+    dhash: 8b72bdb2bc68e4a0f170e338e1b8cb70f0b6fb60d2e4e0b0f478e030e8f8e290
+    art_dhash: 7c741c68cf30e8b0e170f338e338e338d31cf13cc8b891a88372e272e0d27493
 - card_id: kitsu_shokka
   printing_id: shattered_empire
   files:
   - role: front
     file: kitsu_shokka.jpg
     sha256: 1718a03fbc3c13e5e6c4eb5a7a51ad0fad81007978fd27815bc848b1ea5ff270
+    dhash: 8ad2aeb2b5f0b3f0b3f0a3f0e4f8c6f8c3f8cd40f0f0f270f0f8f830f270f210
+    art_dhash: 29d029f273f0e270f2f065f066f062f069ececfcced0ce7086f887fc81fc8779
 - card_id: kitsune_kaemon_soul_of_kitsune_haruki
   printing_id: shattered_empire
   files:
   - role: front
     file: kitsune_kaemon_soul_of_kitsune_haruki.jpg
     sha256: 946809b4e2722213dcff54a1306e16ee9be0c7ee9b26b44523cf7b31234f7525
+    dhash: adb0a570c6e4c3a4c368e9ec97fce7ec87d4cd40e2f0f330fab8f130f4f0f298
+    art_dhash: c6e4c7e4839493d5c2e1c26d836ceb6c519c676c25dcaecccfe6879497dc95c8
 - card_id: kitsune_rokuko_soul_of_kitsune_tokoru
   printing_id: shattered_empire
   files:
   - role: front
     file: kitsune_rokuko_soul_of_kitsune_tokoru.jpg
     sha256: a8aba6122796999b79334793145218ad531fa11aa09a41574f2207704483df8c
+    dhash: acd2a7329a368e32a32eb192b0da92ccd06cc148e2f0fba0ead0eb30f8e0e298
+    art_dhash: 54121e339a3b0e3b073da337a3972395219920cd28cd22cca2eeb4cc906c906d
 - card_id: kitsune_sawako
   printing_id: shattered_empire
   files:
   - role: front
     file: kitsune_sawako.jpg
     sha256: cba87d81231e9110a0e94d9a3bf6d10bde5d7ed830454d43e1d0f0132797e40d
+    dhash: ae50af1abee2be60fcd6fdc6fd26e782beb2fd68c2c8f190f2d0e330f0f0e298
+    art_dhash: 7ef13c647e60fc72fcd6fcd6fdc7fdc7fd86fd36e536e592e793e2916a953c99
 - card_id: lane_of_immorality
   printing_id: shattered_empire
   files:
   - role: front
     file: lane_of_immorality.jpg
     sha256: 7adb7fbb72d65fa9c60f9d5501b9d2d9fd2d6bfb1e63f14396aa0f8800e40d15
+    dhash: b9c8e65ac0e8e7e6c6a2cceacccabb0a9b26e320e2b8e0e0e5f0f120f320caba
+    art_dhash: 82f680e885d8cda3cee7cfa1cee3a6838ca39ce59ce3986718af2229f34a7f4f
 - card_id: legacy_of_thunder
   printing_id: shattered_empire
   files:
   - role: front
     file: legacy_of_thunder.jpg
     sha256: 4f2dc2a6cef26b12dcb3f75944f60a5e96850bb945c9d6e0c954d9dcf58e21b4
+    dhash: a84ae69af832fd76d57ee4feb13cf33edb24f320ca44c8e4f1b0e9287320e69a
+    art_dhash: f462f230f015f9dbec7fdb7fa4778576a5ee64bfe97e63364337f335a5159f07
 - card_id: legion_of_the_khan
   printing_id: shattered_empire
   files:
   - role: front
     file: legion_of_the_khan.jpg
     sha256: 58bec0ecb9833a59c7533a786a38d88e3f31637e8511188691f621df8df15951
+    dhash: 9d529b82fb54ffb8efa4e70ae566fec2bb8cd33cc178e370e9e8ccace8d8c0d8
+    art_dhash: fb49eff0e9b8ef9ccfb2cb636f0def1dab35ed67ede0bec77fc33b867bac931c
 - card_id: lies_lies_lies_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: lies_lies_lies_experienced.jpg
     sha256: b5506219e729c1a805305c601b717c92223a93098884d852d396cbeeef045922
+    dhash: edb4e49cf8e6f8a4c5c4c9b0cc64dc2adf06f1a0d724f0e0ef50fb30fea2cf0a
+    art_dhash: 705bf067f8e7fc76c2b289b68546812291b219b919bc98265c279c25bc279c87
 - card_id: light_infantry
   printing_id: shattered_empire
   files:
   - role: front
     file: light_infantry.jpg
     sha256: 165422bf64d13124618bbb047417c3647934d52cc4270b685f1c7292f6a42e10
+    dhash: 98f29a52ddacddccbb44ba64a6e6a6d2b930d32cd0a0d8e8e8e8e9ace8d8f0d8
+    art_dhash: f684fdc675c674c67566756677665666566256e296e2a462af62192a7920b320
 - card_id: lonely_battlefield
   printing_id: shattered_empire
   files:
   - role: front
     file: lonely_battlefield.jpg
     sha256: 6925ec58a102a1a211b3ac5829692790ee9b94227f89ea791e0565b4089817e6
+    dhash: fadce61cd78a938a95709a148a94a8a6af22e61cd0d0cb6cec50f2b0fe82ef0a
+    art_dhash: 3705bf85b7c1b70912e937ca556a516a572a569a56b256d25ad25b9258b648c2
 - card_id: magnify
   printing_id: shattered_empire
   files:
   - role: front
     file: magnify.jpg
     sha256: 12e82e5f6f7abfc0ea441810b432fd5c12fd272182697755540053b590088536
+    dhash: fb64f8e8b90ead989bacf866b90cbc0c9e26f710e558c1a0d580e688fe82cf0e
+    art_dhash: 7e0773073d293d895b8c37ce13b633b6f1a2786ad08e512e7d057c163c1418c3
 - card_id: mahatsu_sensei
   printing_id: shattered_empire
   files:
   - role: front
     file: mahatsu_sensei.jpg
     sha256: be45cc076299c4609c80115d079c3a7c73504d2ef4f8bc4119daa409b4530199
+    dhash: eb6ca39cb0c4b4948494d29cc2dce544e8e0fb10fd70ebb8dec4ee40f2b4c29a
+    art_dhash: 3c32386239210b114613ad23892399a2d9b2d1b7e197f1b9e2a9eae8f266c44e
 - card_id: mahila
   printing_id: shattered_empire
   files:
   - role: front
     file: mahila.jpg
     sha256: 42bd33e5316e6e6199d31c13836114fea471f054df7df0645df96e8f6f3facdb
+    dhash: b952bc62bbd0ab7281f48ae88d88ce26e62eff40d2e0f930da54e138f0f0e298
+    art_dhash: 2bda3b741a71c2f221f5a3f41bf49ba40ae00bd10d8807828c33cc076e0b3628
 - card_id: majordomo
   printing_id: shattered_empire
   files:
   - role: front
     file: majordomo.jpg
     sha256: 676e882cbdc2079ff61b846d7b188f13b7059b43155e35b07cb8ec324c392c33
+    dhash: b350f1729a8a928ab49ab1c4887283199b26e320e8e0f8e0e9a0e238f320eaba
+    art_dhash: 238e3a8d3a8d32cd328f688d688d6c8de4cc71e4ca313871119c86986558e74f
 - card_id: marshal_the_ranks
   printing_id: shattered_empire
   files:
   - role: front
     file: marshal_the_ranks.jpg
     sha256: ecb4cab593283688d15b09a69098e185e6f4a307cecf9160ede827ad5b3084ec
+    dhash: faaceb4c99f0ba60bbd4ccd2d6f28bd08fa0f700c488d9b0ecd0eb90fe82cf0e
+    art_dhash: 7dd079f03bf83b786a68647031d85588cc9bccc0ccda1ca91a290ae809a81fb8
 - card_id: masatari_sensei
   printing_id: shattered_empire
   files:
   - role: front
     file: masatari_sensei.jpg
     sha256: 0f781202a5e73ee33d14c1492cda86ee0ca647df70a8dc464416e9edb350081f
+    dhash: ececa59cf1e4f1848ce48c789ad4bc3c99f09930f970ee24dd54e4a8eea4e69a
+    art_dhash: f2787a70f076e0660a7e0e1e06bc0e1e0b5a199e1d193b193e09340d3716071f
 - card_id: mask_of_the_oni
   printing_id: shattered_empire
   files:
   - role: front
     file: mask_of_the_oni.jpg
     sha256: c9232f35bbe1406c23b43ab1d7ec7c31a18d55f3e9547e12495ee8ca71734e64
+    dhash: 99429ba2dbe0db54b744f3609b18fdaaff02c328fa90eb58e430eb48f0b0ef1a
+    art_dhash: 9bd1aae8b3a8bb24ae4a5652776676e6f762b354b32c3b1c7da8eda9ede18d56
 - card_id: master_of_puppets
   printing_id: shattered_empire
   files:
   - role: front
     file: master_of_puppets.jpg
     sha256: 1461de1409d6f6588df717787db6532e9f119538b8a041cbdd52ca1ba8884b21
+    dhash: aa6ce69ce8fefc6ab7f2b0d8b18e987ec51ee718acd2a8b2ea98f6a0f4d4c5da
+    art_dhash: 737fe8ffecfbfc7d7c756ef16ff9771a54da719d719f718d72c53857995f9913
 - card_id: matsu_gonshiro_soul_of_matsu_shimei
   printing_id: shattered_empire
   files:
   - role: front
     file: matsu_gonshiro_soul_of_matsu_shimei.jpg
     sha256: b44fd11af729eabc69acf0e60764d8d993e48ed7232441a71d5bdefde3150902
+    dhash: ae92aeb28258844c804e890ac8cae04c92eeed48e2b8f270f830f830e848f290
+    art_dhash: 824c094c0d4e044600260047a10f810d409d80c9936b906d444e236e95eea4a4
 - card_id: matsu_rishou
   printing_id: shattered_empire
   files:
   - role: front
     file: matsu_rishou.jpg
     sha256: 3491e8458c51e7f2b165ebebc424f41870023122b42309e6859c1660a0887a0f
+    dhash: ae72af12f0c2f0e2f172e1d8d1b4db1ae072e968e2b8f0f0fc70ea20e4e8f290
+    art_dhash: 70c3e1e3e1f3e1f36173f170e9f9a2d9f1bdd172b1949305db19c139ca79ac7b
 - card_id: matsu_tayuko
   printing_id: shattered_empire
   files:
   - role: front
     file: matsu_tayuko.jpg
     sha256: 6fc71580f7cf153445e59e191072724fb3d986953f01ffa74cc177cc6bd4ec0f
+    dhash: ae92adb28c74e478843e9226805291ee82caed48f2f0e068f830da74f060f290
+    art_dhash: 8d76cc7ac479cc7c843d84bfa626a427a13302530d431366916682edc3cd81e9
 - card_id: medium_infantry
   printing_id: shattered_empire
   files:
   - role: front
     file: medium_infantry.jpg
     sha256: 0fcc6a93a94102a431efad85098c8c98ed800827958a46c360dc6c887c6af8d7
+    dhash: 99629892fe1af702fe12c610954cf7b0cf28d334f2d0fa50e9e8e9ace8d8f0d8
+    art_dhash: f41afa0b6e4b7e03be43af13c61a860a968d2544e7c1a3b127389f345f2cf710
 - card_id: militia_training_ground
   printing_id: shattered_empire
   files:
   - role: front
     file: militia_training_ground.jpg
     sha256: bfef33d9859ed0f34ee3e6fdd5d90319c0b4912983362d26cd9c843c6ff7eef6
+    dhash: aad0e64adf7c92489a6099689c28cf329f26e120e2b0de68e964f720f3209aba
+    art_dhash: 7f3a7f3eaf7ea77b326c2e60126433683b683b6c9c343c351d359e319f592f43
 - card_id: mirumoto_asakura_soul_of_mirumoto_kijima
   printing_id: shattered_empire
   files:
   - role: front
     file: mirumoto_asakura_soul_of_mirumoto_kijima.jpg
     sha256: 00e18c509cc6c99c5812b539fc14c1a11ae84231c1faa217d13bdde8b92164c7
+    dhash: ab58b692ae8aaeaabaaadc6ad748dcd4fdb4e940c2d8d550e078f130f2b0f398
+    art_dhash: ce8beeabee8b6eafab22baaba4a9926f9e2e9d44a7509cd25dd4f8906d92f190
 - card_id: mirumoto_ezunuki_soul_of_mirumoto_ezuno
   printing_id: shattered_empire
   files:
   - role: front
     file: mirumoto_ezunuki_soul_of_mirumoto_ezuno.jpg
     sha256: 88fbe7d048cda5530b34d41f5ca156aaa05bc051f02c37b7424ecb757f1bc591
+    dhash: ad48b7528bf687dc8368a170b390d1c8f18ee948c298f168fb70e930fcd0e398
+    art_dhash: 1bf30bf30ddc02dc01ec036c837ca3596164638423b4a1cc81ccf1ccf18de1ce
 - card_id: mirumoto_higashi
   printing_id: shattered_empire
   files:
   - role: front
     file: mirumoto_higashi.jpg
     sha256: c18a1713fd19268721539f8b4a6e259ed1de2f1e3b06bafe4da6b034a2374506
+    dhash: aea1ab9aeefefd3efa3cfe1cad1ce91a9b9ced48c2f8e968e378cb3cf4f0e398
+    art_dhash: faee5ebe7a3efc3afa14bb1cbe1cbc1c3e1c6f0e5a1ec81cd89db99fb9993a9c
 - card_id: mirumoto_hikuryo
   printing_id: shattered_empire
   files:
   - role: front
     file: mirumoto_hikuryo.jpg
     sha256: 2e53b5b1e4628305d3d44de2c0c6b918bfb00e8d3df865e6756903d2a0fb7134
+    dhash: acb0ab92e780cfe4cbecb4ce8846c96ea1b6e964c2f8f130e278f1a0e270f398
+    art_dhash: cf808730cfc4cde68b86cba6ccefc4ef304b926158679867996e498b613b31b6
 - card_id: mirumoto_masunobe
   printing_id: shattered_empire
   files:
   - role: front
     file: mirumoto_masunobe.jpg
     sha256: c49b58830a23a13e84efa84a4ae79739a76c20412a9bb97480654ec0d5a1668c
+    dhash: b840bf0abfc0bce2ace0fe52e652cd42cb42cd40c2d8b540e0f8e07cf0f0e398
+    art_dhash: 76c077e06ac04ce07ca07c687c507c58767aee40ce51dd41cb4bdb4adb499b51
 - card_id: mirumoto_niwa
   printing_id: shattered_empire
   files:
   - role: front
     file: mirumoto_niwa.jpg
     sha256: e7b03ecc6f4d71152a7c46615144adbdfb9a933f78ee5c73ae3fc77064a7c6c4
+    dhash: acb1b5b2b0b6d1f4d3f8d8dcaa9e99cacd80cdd0c278f950e838e92ce858f398
+    art_dhash: 79df71dbb56bb1eb8fed97fd92759cd5d2dd4e9d69d329c1b1cd99809dc79d81
 - card_id: mirumoto_nokkai
   printing_id: shattered_empire
   files:
   - role: front
     file: mirumoto_nokkai.jpg
     sha256: bf169be49a0d7d08061885a42ec850509cbd63e90e08b4559b87ef1e7046bf5c
+    dhash: aad9b792d4a6807ee17cbf4e9dce84ecc93ccd4cc2dccd68e158f934c120f398
+    art_dhash: b437b0e490fe917c84ecd1746d44351574cf3dce3ce6a8e5a4f59156d13e11be
 - card_id: mirumoto_nokkai_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: mirumoto_nokkai_experienced.jpg
     sha256: 65cc2f15339fe500a9974301f41f0a51f056f111fdcdad3684baa1e92bbb41ef
+    dhash: ae51a99aa930a6309c8298caf16efdb0b802f940c2dce260d9f4f130e8f0f698
+    art_dhash: 69302a300a342e10bc90bcc2bc8cb8ccb341b563e474c578b8b679037a117a20
 - card_id: momijis_chambers
   printing_id: shattered_empire
   files:
   - role: front
     file: momijis_chambers.jpg
     sha256: dbf1bb74488f5374eaafd596da27da38719688d07acef697fcd40570510581fc
+    dhash: bb50e31effa0f330f338f530e538ee389f26e320ceece2f8e8b8f330f330e2ba
+    art_dhash: de8afec0f5b0f730f730f714f710d710f732fd38cd18ed1cec18de18ff54ff47
 - card_id: moto_ajinai_harbinger_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: moto_ajinai_harbinger_experienced.jpg
     sha256: 23afefec14dbfb1ef001e29e36aa17e5eb6bf7173e6dd876c17aebf32031313d
+    dhash: 9b72bd52e63a906e945c8e5ab0e6bb1e9326d360d2e4d1e0ebc8f1f0ece0f690
+    art_dhash: 86bd6d3f706e72ec2c6c248e2a1eae5f8c532aa724e3334f3217b307b627b737
 - card_id: moto_batu
   printing_id: shattered_empire
   files:
   - role: front
     file: moto_batu.jpg
     sha256: 723289007fa685e66317a6c44cb28b798b6df01f1f374e4db0e85176cd8563bc
+    dhash: 9b72bb32faa0f528f028fcf6f516b596e196ed40d2f4f8f0f0f0f9f0f0e0e390
+    art_dhash: f390f6a8ff2cf558f068f034e0b4e87aed33e513f513b597f19381923192c91a
 - card_id: moto_buyan
   printing_id: shattered_empire
   files:
   - role: front
     file: moto_buyan.jpg
     sha256: ba191b662d2cf67d825594a46b48e8e8148b2bc6395519dbcfd2ea55c94097c1
+    dhash: 9ad2bb32b35ce3e6c3f4b3c4b3c0f820f9c2fd40f2e0f8f0e8f0f1e0f850f390
+    art_dhash: 634a317453e7c7a6a7a6a3d033c2eb4262c4ab6277807630f8a1f8e1f941f981
 - card_id: moto_chinua_the_ki_rins_rage_experienced_3
   printing_id: shattered_empire
   files:
   - role: front
     file: moto_chinua_the_ki_rins_rage_experienced_3.jpg
     sha256: ce05595bba8138598c0a078311c2f7c0aeacef45ad3e8fb4939067c24b50757c
+    dhash: 9372bab2ea0eeb0e98c68176ce5eec5cfb6ef940d2e8e8f0f0f0f9e0f8d0f610
+    art_dhash: d60ee306f38693078c6738e3517643e609768e575e4e6c5aac54ddb6db2a9966
 - card_id: moto_chizura
   printing_id: shattered_empire
   files:
   - role: front
     file: moto_chizura.jpg
     sha256: 7028ebf44b34234a8db0642342e96069515f6b3b128bbbd081efd37e3ae4659a
+    dhash: 9e52be52bc449f20fb20f120eb20f6d0f310fd50e2e0f0e0e9f8f9f0f0e0e390
+    art_dhash: 1c441ed47f22dd62ff22fb20eb28eb28d330db34ed64f6d0f6d8f698f718f710
 - card_id: moto_denji
   printing_id: shattered_empire
   files:
   - role: front
     file: moto_denji.jpg
     sha256: c922c82fdfe72a1eea8d84983ce8b93de3a031e28050ea5821b0b1b1f31b2213
+    dhash: 9a52bb32e10a95a4bce6cca4a6a8ab94e730ed48f2b0f0e0d870f1f0e0d0e390
+    art_dhash: d008c40acb96a5a2ade22cd68cb5d93254b474b46e345e1a5b94cb1a4d124e30
 - card_id: moto_jurgaghan_soul_of_moto_chai
   printing_id: shattered_empire
   files:
   - role: front
     file: moto_jurgaghan_soul_of_moto_chai.jpg
     sha256: 2fe8a9e1e0c8f8b77d49bef711261f6a5ba531ddad089e9190f47ce09ec1762d
+    dhash: 9ad2ba32e308e2d2c9028d36c23ecb2cb2defd48f2b0f1d0f168f8b0f8e0f390
+    art_dhash: e700e30cc0bac4cbc38389358d359d369c36d436c2369bae922e321636cc3d4e
 - card_id: moto_nasan
   printing_id: shattered_empire
   files:
   - role: front
     file: moto_nasan.jpg
     sha256: 68f01e99b90108a427d3c0f820310b90a4669c0182b7736748a2580e1f99c6e6
+    dhash: 9ad2bb12d67ed27ef27a9178d23af4baeec6ed48c2c8f0d0daf0e1f0f0f0e390
+    art_dhash: 763f167f926ec24ce2f8f075b075b17dbb1da22da6ab55b964ab6cc7cac7c4c7
 - card_id: moto_tsuneo_soul_of_moto_tsume
   printing_id: shattered_empire
   files:
   - role: front
     file: moto_tsuneo_soul_of_moto_tsume.jpg
     sha256: 94d07dd6b2b643090fd122911f378b60fbab5a52e6f1c0a25daebfaac0c59603
+    dhash: b2b2b232c69ec2a8a134e56cd2b0d096834ecd48e298e8a0f550f264f130f390
+    art_dhash: 860ac69ac6c4c6a0c5b2c152e154e56a85a8a595b468b2ea929694a7824f034f
 - card_id: moto_ugoro
   printing_id: shattered_empire
   files:
   - role: front
     file: moto_ugoro.jpg
     sha256: 67ee3015d5e7efc68bb1885905fe21386b634f46dcaed6f0101f51e3bb2d3066
+    dhash: 9ad2b932a2a092b2f7d4b304f2ac9b4496caed40f2e0f8e0e9e8f9b0f8f0f390
+    art_dhash: 6c6056a936a030eb949bc4d26b5227802746b4a6da163b66b306024a3fcd64a6
 - card_id: mountains_of_the_phoenix
   printing_id: shattered_empire
   files:
   - role: front
     file: mountains_of_the_phoenix.jpg
     sha256: 49811fde3cd6b6d73be648e380b9bcba79334a595b9029f119b70c244de362ab
+    dhash: fb2ce526df04d340de74d666de6cdd9cbf20f704fa20c4e8fb20f370fea2cf0a
+    art_dhash: 7603ab06b982b3c4b4007cc89c7296739e729676bf249e6a9c4e9c8ff91af890
 - card_id: natures_embrace
   printing_id: shattered_empire
   files:
   - role: front
     file: natures_embrace.jpg
     sha256: 9dd209b729e08c273ffa7a4947d38f1ae9c67b55d788f9663d28b7c67714b215
+    dhash: ad74e6beb1f2937a8a58ef82f584e724e71af518cf60b552f450f920f4d4e5da
+    art_dhash: 41fd71fd33f2279a4b512b4d9638eedad68bb7807384d592ed884e74a676ef33
 - card_id: new_years_celebration
   printing_id: shattered_empire
   files:
   - role: front
     file: new_years_celebration.jpg
     sha256: c587c2e525b9d706071edf089d925ef043aef2c315d6d76413349f84c2a7d210
+    dhash: baaaa95ab264cc26dc5cd614f228e53ac73ac7bacd9ecd9eedbaed82c6dac49a
+    art_dhash: 72d3b27322625536c9679466144f9666ee3bfe34c68cf625c639ac3989adab2d
 - card_id: ninube_donoran_soul_of_goju_bunoro
   printing_id: shattered_empire
   files:
   - role: front
     file: ninube_donoran_soul_of_goju_bunoro.jpg
     sha256: 2033515e203b4eb5278238526b05ce62139429c92ec45e292063cb1211491d4f
+    dhash: aad2b2b2bb5ebf7cf66ceab2daa6e264e4f2e548f2b0fd60faf0fa70f0e0f390
+    art_dhash: 32ef1a3b17787f3aace6ef64f27dee95d2b3d327d286d276c376cde5c0edccd1
 - card_id: no_hiding_place
   printing_id: shattered_empire
   files:
   - role: front
     file: no_hiding_place.jpg
     sha256: b01985e2676963d80d61210622aedbd43f8fdab45913e607da543b7032076dbf
+    dhash: e9bceccce0c4ed84e52ca516a5869672df22e700eb68e2a0f230f920fe82d70a
+    art_dhash: 7e43c0ca6cca4d966db2ed26ad27ad36472f45b74586450715e3147ba23ba233
 - card_id: ogre_bushi
   printing_id: shattered_empire
   files:
   - role: front
     file: ogre_bushi.jpg
     sha256: 67748afb7eded80d50c6f0a7487cd0ca30ced6999ca74b2362147967ff0c810b
+    dhash: b2d2b132c364c3a4c136e0f6e5fca3388b30dd68f2b0fa90f2b0ea50f960e390
+    art_dhash: c775c2a2c366c2b6c3bbc32a82f3c4f2c0fac5fec5bcc2982b384b3d92920291
 - card_id: okui
   printing_id: shattered_empire
   files:
   - role: front
     file: okui.jpg
     sha256: d220360f47b70dbb405435f50f1848896bc612d160b22cf5ac72afcc49764889
+    dhash: 98c29cd29cd498e494b4fcbceeb09de08e90d33cc2b8d2ece1b8c8ace0d8f4d8
+    art_dhash: 1cc21cc81c6814b834bab47adcfa4c5ecf975fbcd5f099e099c83ed82692d714
 - card_id: okura_is_released
   printing_id: shattered_empire
   files:
   - role: front
     file: okura_is_released.jpg
     sha256: 8d7baa767e7b9dd798bdf82e723e2e6637e0f00203d1ef0abe852aea7e30bce4
+    dhash: ec64f71e8076c0f4f0dcb258a326b178bf08e700ec68d520f6d0f920fe82d70a
+    art_dhash: 00e3217301b280f2b2d2d1d4e17ce02c729866584b73672f6134614ce04972e9
 - card_id: ongoing_division
   printing_id: shattered_empire
   files:
   - role: front
     file: ongoing_division.jpg
     sha256: f8290ad5928da25eb5c778b8fee0b7b9ae7c12b7ff29fa2670dca24fe71f10cf
+    dhash: ed7ce38cfc98ff1cdebade0acf32bf1efe22e710f550ea30fa50f350fe82cf0a
+    art_dhash: 72f0f0dcff9f5f1fdb1ebf92be89a688be049e25ce295f39d70b658b7403f481
 - card_id: oriole_imperial_vanguard
   printing_id: shattered_empire
   files:
   - role: front
     file: oriole_imperial_vanguard.jpg
     sha256: 9b2f23b3168db1e45139f1faa9ff166c03baea6cc49ba3c77cd6ecc380640d3f
+    dhash: 997298f2ccbc9fb89fd0bf8cdfecdafed77ed33cc0f8e0d8e1f8c9accccce0d8
+    art_dhash: 0cec1dbe1eb8335817589d883b8c7fc653a4d6f692fe92fe96fe95fe577e9734
 - card_id: palm_strike
   printing_id: shattered_empire
   files:
   - role: front
     file: palm_strike.jpg
     sha256: e3f457f6d1755fbe3ab3547e4fe471a8cbda30ff640ee3767ec9301dfd3c1142
+    dhash: f674f1309f089c4c9c4a925c912493d6bf0ee700ed90e298d534f920fe82c70e
+    art_dhash: 7ba0b7803d0b3d6a1e1a3c4b382b345d305b263e3326392223a317ea7953648e
 - card_id: patharodha
   printing_id: shattered_empire
   files:
   - role: front
     file: patharodha.jpg
     sha256: 7020e8d01b6e7fb23d696400de0406130263106f033ef8a590323f1fa707bf02
+    dhash: b5b0b5b28b4ae1f0f9e0f9f2b0b89a189948ed40e2d8f520f058eb38e4f0e298
+    art_dhash: 8b658a6bc1b9c169f9c4509178e1b1b170693278379d2a9c321c323d91c46788
 - card_id: perfect_alignment
   printing_id: shattered_empire
   files:
   - role: front
     file: perfect_alignment.jpg
     sha256: 03cd15d3511dd06e7b69bc1bd19e8d5d6cc98f6e6dcf9503bc90289de62dc851
+    dhash: bac4e61cd128d816ad00df00e714c710e716f530d8b0b4a2ba62f550f4d4c5da
+    art_dhash: 3201b021712cb20f980a5d486f2a99029b029e0aef0aeb9a8b12cd12c713d303
 - card_id: plain_library
   printing_id: shattered_empire
   files:
   - role: front
     file: plain_library.jpg
     sha256: 3fc32989f9f5e273fc6cd80d3e48bfa616204d9d6d5f753c3c0dbc8e96c60cbb
+    dhash: b650f312ff76d9f4d67ed99ed9e6f3589b26d330cbd4f4e0f050f120f320e2ba
+    art_dhash: 5c1a3c53f733b3b6b1fab49bb657b62bb39fb18eb3e7b1a3f369f368f3587f43
 - card_id: plains_of_otosan_uchi_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: plains_of_otosan_uchi_experienced.jpg
     sha256: b244580ad7ef18a99aff1f7fa2a30a7a80d7d932d2a578e2ac8b9aafced7d0a5
+    dhash: b8d0e65aff7efffacffed4f892f8db5a9b26cb28d148f8e0e1b8f170f330eaba
+    art_dhash: 4f36ef6fffdf1ffcfff9dff79ff31ffe9efe8cfc76dc33dc90f4d399f55c7f4f
 - card_id: political_standoff
   printing_id: shattered_empire
   files:
   - role: front
     file: political_standoff.jpg
     sha256: 54d9f776bc581e58c534fe542b152e6b3ae444021ecc018389be939100e9489a
+    dhash: aa4ca70ee300e700ee08ec04dc04de04e618c69acddae5a2ebd6e58ac4dac49a
+    art_dhash: f213d310d200f700d708f308f704c806d902d902d806de02dc02de02de02de00
 - card_id: poorly_placed_garden
   printing_id: shattered_empire
   files:
   - role: front
     file: poorly_placed_garden.jpg
     sha256: 25bd6f5133455c54512cfd2c0871b46fb423764b9fff4a615d4822a8d8217eb8
+    dhash: b596e6cafe18a6b8dab89e0e9f1abf0e9f22e320c2f0f2c4f8f0d1a4f320e2ba
+    art_dhash: e414fc1c77985e98649ce4acf4bcbd323e963e0b1e191e191f1f7b0f6d2bfd03
 - card_id: productive_mine
   printing_id: shattered_empire
   files:
   - role: front
     file: productive_mine.jpg
     sha256: dca20cb77f742ab12af5cd16ba3c427415c46621320a042921142846aed26638
+    dhash: aa92e29ab318f70cf38cb30cb3c687049b26e320e8f0e4b8f8f0f120f320d2ba
+    art_dhash: 754e770c7b0c730cf70cf70cf7867786770677077307736727c7cf064f242f4f
 - card_id: puritys_fist
   printing_id: shattered_empire
   files:
   - role: front
     file: puritys_fist.jpg
     sha256: e207da7f2457f65416bd2e8e79d60a1c83d5ce704eaf0cff322546776c88a497
+    dhash: 9db299929f78bcaefc46dc46a7c8c784b302e328e6a4f520f2b0e948f0b0e71a
+    art_dhash: 18f4395a1eac1ca6fa46de577c47ad079c7794d64bcaa788ce8235844d003326
 - card_id: qamars_legion
   printing_id: shattered_empire
   files:
   - role: front
     file: qamars_legion.jpg
     sha256: 56dfb73ec2f785045a5615a91d2f658d949b4c7868f29c3a40da0237c58f1bda
+    dhash: 9ea29b92ff98ee48e668f270b962acfab4d8db20c2f8c1f8e9b0edbce8d8e0d8
+    art_dhash: bf1cef10ec48ee48ee68e660e674b270727a7268f96959f94cd94cd174e8b328
 - card_id: radiant_bay
   printing_id: shattered_empire
   files:
   - role: front
     file: radiant_bay.jpg
     sha256: 944fe357146c05c26ba697f93f54805945fd1f0881e8864a9744ef24afef5f05
+    dhash: b530f4929f02bb029f0adf08b9a0df0e9b26e320e8b0f4a0e8a0f120f320eaba
+    art_dhash: 7f42bf413f833b017b017f0d3f0d3f859f8dff24fb207b203b849b87fb437f43
 - card_id: rani_sensei
   printing_id: shattered_empire
   files:
   - role: front
     file: rani_sensei.jpg
     sha256: c6e3fe5a58638de2750406a1399ad41c74a36caf0bccaf25fbbf0da810b102f2
+    dhash: f6d4b13c9f34edc4c98ce078c71cf37cca18f918fab0ed28fec8ded0ff64e69a
+    art_dhash: 1acc37d86d58f570ad70c868ca1c9223664b23cf83e242e0e1c2b14a6d15cd8d
 - card_id: refugees
   printing_id: shattered_empire
   files:
   - role: front
     file: refugees.jpg
     sha256: 320fb6c8c4c56a427812afc1dcd0ad2f30e95cb565f0bd1d6d8e1412df46f8eb
+    dhash: fbe4f0f0c196e78ae7d4cdc6ca5ab252bb24d704f520caa8fda0f890fe829f0a
+    art_dhash: 67838199a38ba78ac78bc7d26fc2cdc3cdc5cbd59a41da1cda5bda9963037374
 - card_id: relentless
   printing_id: shattered_empire
   files:
   - role: front
     file: relentless.jpg
     sha256: bed250548f3e130fee1412e57ace34e59d908c4c1bd0f753655b133394f01eb4
+    dhash: f374f2fcc758a33ebdbeb9a2aa329230bf28e600d548f6d0f140fa40fe82ef0a
+    art_dhash: 966dc66dc71de31e6316ab5fa97f39bd71b376b14a286a792631b630b634321c
 - card_id: remote_temple
   printing_id: shattered_empire
   files:
   - role: front
     file: remote_temple.jpg
     sha256: e49b7e1750513568ab2da11a4b59c84ff15c52500397a911b7c3e8ae55494ed0
+    dhash: ad58e31abe00ff00df88dfa4dfa4df029f26e320dfacd6e4f4e0f030f320e2ba
+    art_dhash: 6e226e00fe00ff10ef12bf86bf84ff847fa49f9497949f969e94bcc1bf417f4f
 - card_id: reprisal
   printing_id: shattered_empire
   files:
   - role: front
     file: reprisal.jpg
     sha256: 17f800d583364f6daffbad122c1525c24a34fe908f77989ef2452245c46ef522
+    dhash: fb24f0f4f606ecaed0d6c658b498b2189708f710eca0ee90ea52fb20fe82cf0a
+    art_dhash: 7657bc57e493dc8fcccee4d7e4d7f15dc6ccde4c5c4c548c560c460c273d2714
 - card_id: ring_of_air
   printing_id: shattered_empire
   files:
   - role: front
     file: ring_of_air.jpg
     sha256: 80b5f25b2e378b93851527dc0d02bc0cb2b040b32e2b835ed9b23ca5f855bb5d
+    dhash: f234f114ae80bda2f530f552bc92df64bdc2bc42fe00fe28fea0fc80faa2ef2a
+    art_dhash: 7e615ea25a803881fd25f63065346d116541fe41fa837cd07c90b6229b637dc3
 - card_id: ring_of_earth
   printing_id: shattered_empire
   files:
   - role: front
     file: ring_of_earth.jpg
     sha256: 56215bbeaa1653e3dc41c81d80eb52486ece8b29f8d2be175ae3a61892b25d28
+    dhash: e6d4e31c8f14be20fec0f880f9a0d8e49e06bc42f600fca0ecc8fc10faa2ef2a
+    art_dhash: 7f9b4f123f153d20ff207e40fee0fcc0fca0f180f3b0f9a07aa058e0bcc53e85
 - card_id: ring_of_fire
   printing_id: shattered_empire
   files:
   - role: front
     file: ring_of_fire.jpg
     sha256: cfe2300a1c86aad223414cfae5eca729e620440dca51f7771309c532dc994038
+    dhash: f274f19c9d4e9d82bdc2bd229a868e8e9f0ebc42fe00de00ef68ed00faa2ef2a
+    art_dhash: 1507374f3d251dc719a13dc139c179e1796379237ba33a83de87daa65e8f1f0d
 - card_id: ring_of_the_void
   printing_id: shattered_empire
   files:
   - role: front
     file: ring_of_the_void.jpg
     sha256: 61c9ae916320385ff73feb6c6153558fad94001e245b309a4d9e4f1338952d77
+    dhash: ecece348b270a608e8e0ca9cc696e324b2d6bc42fe00f0a8fc60fc00faa2ef2a
+    art_dhash: 703971f872186548ea8cc4c4c864db79c29c869e969bc79bc713c332e8a264c7
 - card_id: ring_of_water
   printing_id: shattered_empire
   files:
   - role: front
     file: ring_of_water.jpg
     sha256: b22e8088f7aadfef43706ad720e7b90c20c137f173ac142af2a9c8dc4977da74
+    dhash: e6d4e3589c00c7028f02ef00ff80ff80bf82bc42f680ff00fda0ec10faa2ef2a
+    art_dhash: 788178553e228b07ad4d1f495b015f41d740f501f590f591fb20fd40fe917d81
 - card_id: rise_corrupted
   printing_id: shattered_empire
   files:
   - role: front
     file: rise_corrupted.jpg
     sha256: af512668599b6f0181484a2abbf7edc5acc64eeeb533d59bfedbf427b50f5c49
+    dhash: a5cce63cc37ccafca28eb0d6e4c8aa90e718e5589ab0b242caa4f950f4d4e5da
+    art_dhash: 1bed837c866e82dc129e4e560296618370d370474d26c1e540d9d298d399d758
 - card_id: roaming_caravan
   printing_id: shattered_empire
   files:
   - role: front
     file: roaming_caravan.jpg
     sha256: 06fad730b3bf340be3702a9735999f572c4d8cc17a63f9a26c8e932e833346b9
+    dhash: a940e59a8a56e7bacbb6d2a4aaa0a96a8f26f320c354e8e0e9a0f1a0fb20f2ba
+    art_dhash: 74f25653145b26bbcfb7cfbb96d3d3f2b2e69ab262a27aa063e4696959494f43
 - card_id: sacrifices_for_our_future
   printing_id: shattered_empire
   files:
   - role: front
     file: sacrifices_for_our_future.jpg
     sha256: 427c4898ef661281c76c14cd2709b835a166751d43065f52f176a6e5ac3cda11
+    dhash: e2c6b752e4f0c6ac8f4e864a860c86a4a70cc4dac9bad58ae5f2c9cac4dac6da
+    art_dhash: 7633e67085f484e4cca4cfa60f672f470647860b860686068f268ea68fa60f26
 - card_id: sadamune_blade
   printing_id: shattered_empire
   files:
   - role: front
     file: sadamune_blade.jpg
     sha256: 7a57749b8b465d6b679dd3f9a3d4bf19c08256956794948bce90ed3d6a408f1f
+    dhash: 9d929c42f608944cd44e8650c630844ae732c31ccadccaa8ea50eb20f0b0e71a
+    art_dhash: 874d760cb44c9444844ec44ec44fc74e1648e639a631c675844c0d4800688172
 - card_id: sanctioned_duel
   printing_id: shattered_empire
   files:
   - role: front
     file: sanctioned_duel.jpg
     sha256: 0f881a67b5cfd362bbd10eb3bd476844c12a30ea09867510bb8f8df66ecfab92
+    dhash: e93ce0d8dab08686d2ca91c8b0c88e66db2ed700cb10ca40e450ecc8fe82cf0a
+    art_dhash: a0b9a2d09a121c924ec386cba24922cda1cc234c69d474e4a4e51aa31e62b867
 - card_id: sardara
   printing_id: shattered_empire
   files:
   - role: front
     file: sardara.jpg
     sha256: e0146b678dee32af752562c6aaa6386ec868741f5be17c0d5396d0b52ef724b5
+    dhash: baf0b872eedce3d4e5d0cdd0f3d0d7fa9fd6cdc8e2d8d8a0e338fb30d8e0e298
+    art_dhash: dad5eac4e2c6e3d2cdd2cdd86dd8ddc14f48e3c2f29ab39ab37ab7cb96cb1fcf
 - card_id: searing_siege
   printing_id: shattered_empire
   files:
   - role: front
     file: searing_siege.jpg
     sha256: 230d27f7f187bd7ab775e8f475e798c3c7cc0b5c6b577de2f9583f7afad033bd
+    dhash: b534e498f380f770f380f1d8f998ffb0f518e518abeab232a642f940f4d4e55a
+    art_dhash: 7910e3c4c7c8d75167616720e388f398e3fad18c509ce95ce3bcfb88ff30ff00
 - card_id: second_city_outpost
   printing_id: shattered_empire
   files:
   - role: front
     file: second_city_outpost.jpg
     sha256: 32f45d129c0800723f314914b023674c3198e62a9d78459947b96487a4adc59a
+    dhash: b9b0f69a9f2691f2d574db34feeae86a9f26e120ef54f248e1f0f570fb20ceba
+    art_dhash: 76c26b231731b2f931fd6332d97275325b36df38bcb0eaa97a69f0e9dd6bcf47
 - card_id: secrets_on_the_wind
   printing_id: shattered_empire
   files:
   - role: front
     file: secrets_on_the_wind.jpg
     sha256: 18b6843b44628543a734a2859cf3b8668d4c65af05b05632e0c183c667d2cff8
+    dhash: ba54fe549e52be44fb20f242d712d71cd71cd514ea28d690e690e250f4d4c5da
+    art_dhash: 4f1157505e535ed45e545e345b245361d643f643a753d752d78c8f1daf1caf16
 - card_id: senapati
   printing_id: shattered_empire
   files:
   - role: front
     file: senapati.jpg
     sha256: af72ffeebc71943c317ef1cef5dfe3257eb2b139b90a4d69daf8ecf7f7b0cd47
+    dhash: bbb0bae2d1c6b3c4f7c0d658f2c8f9d8c9f8d948e6f8f930fab0f970e868e298
+    art_dhash: f9cbb3c663c663c065c0e768f648b449f68cd26ce2ccebc8fbd8fbd883f8d1dc
 - card_id: seppun_blade
   printing_id: shattered_empire
   files:
   - role: front
     file: seppun_blade.jpg
     sha256: e439d582229d4a2bad2d58644090d53e9477b19e8ce3d7c309176bbfd99e7676
+    dhash: 9a229d92b8b8be70daf0fa42cae89b0c9b28c31cc24ccc94e230f130f0b0df1a
+    art_dhash: 613971bc6e986ef84c7956b996d9d2627a4892a3d2b48af4ba34bb8c3af6bb74
 - card_id: servitors_of_wind
   printing_id: shattered_empire
   files:
   - role: front
     file: servitors_of_wind.jpg
     sha256: 9455d6324f27725af95688eae4613cc1e33dcdbc5d1f7f811cd04c18b0f0cc72
+    dhash: aa54eb4c86d086d8ad90e4c0d5c8fbd0b4dce518e598a2b2f950f930f4dcc5da
+    art_dhash: 9f2d0cc8274846d481cc059b09d26ad0e9d0e8cde7c6add4f3c4fbd07b553366
 - card_id: shadowlands_ambassador
   printing_id: shattered_empire
   files:
   - role: front
     file: shadowlands_ambassador.jpg
     sha256: 8bd7cd80c0f4f4f4c8c1bb50f7884f111e72d6ac21f8a75abff8a6c9b373bab6
+    dhash: 9af29932e758ee18fd18b15a90cc869cf2bcd33cc0f8e2d8c92cc9ccc8e8e0d8
+    art_dhash: eb48ceb8ee98ae586d58fd1ab16b70df28cda4cd86cd0b8d069d449c5394d314
 - card_id: shiba_hiroyuki
   printing_id: shattered_empire
   files:
   - role: front
     file: shiba_hiroyuki.jpg
     sha256: 76a7a55fa593e3cfdf97769a85d6b20820d40638e35fe1939ee76c7f1690c00f
+    dhash: bed2b612be60be30bc6ab966d166e06ad1c8e940e2b8e138f970f1b0f170f498
+    art_dhash: 7e507e207e10ff787f6c7cad591d6b6613639261c1664146916bf1e193cd214d
 - card_id: shiba_kintaro_the_remembered
   printing_id: shattered_empire
   files:
   - role: front
     file: shiba_kintaro_the_remembered.jpg
     sha256: 2c4f83481f3234acf2dd8441299d4a20c5379712f5e988d12e842280d067ca0f
+    dhash: b2d2ba72f9fef3dcfbf0f9b2f9f2bbdcb9deed48f2f0f120f1b0f930f0e0e298
+    art_dhash: f9fff37ff3def3dcf3d8f3b9fb99f9b8ba79b9fb73db3fda3bde39df39cf79ef
 - card_id: shiba_kudome_council_guardian_experienced_2
   printing_id: shattered_empire
   files:
   - role: front
     file: shiba_kudome_council_guardian_experienced_2.jpg
     sha256: ade372ba2665e7ca43da62baaf7f04b36a45148cf1e0733b5e9fe472027e5e9a
+    dhash: b6b2bab2967ca262b2b2da30fd8cf0f8f19cf048c2c8c138f178dab4f0c0f698
+    art_dhash: 367526ee3ae26232aeb222b2f6b2f2b2fd3268ecf700acecf1b8758ce51ce216
 - card_id: shiba_kudotai
   printing_id: shattered_empire
   files:
   - role: front
     file: shiba_kudotai.jpg
     sha256: d6e08774f5a04e0bdafba745502a96502c24a204194f65c9a3b4c4e43079d410
+    dhash: bab2b712f606f824b172d332f716fa0eccc6f948e2b8e938f170f130f060fc98
+    art_dhash: f643f445e8a2f932f130b171b53aa334f32ff60f7f177b07f826ce878cc7b5c3
 - card_id: shiba_tamashii_clan_champion
   printing_id: shattered_empire
   files:
   - role: front
     file: shiba_tamashii_clan_champion.jpg
     sha256: 873089d1dc39e5c2a110d0d6c92fc53d8d4217f0319efc75b2a530bdcfcfdf6a
+    dhash: aed2ba32f208f320f380e388e398f184f388ed48e2f0f930f3b8f1b0f0b0f698
+    art_dhash: f604f216f222f321e1046384e384e38de30ce398e39cf394f5b4f58cf5c8c598
 - card_id: shigekawas_court
   printing_id: shattered_empire
   files:
   - role: front
     file: shigekawas_court.jpg
     sha256: c7dff879b7ba4bc2ab3adaf884f35b8c1601b6dbce55d100d44c96a5cfaffed7
+    dhash: aa50e6cae792f992e392e7e8e1e8e3909b26f322e258e6d8ed70f324f320f2ba
+    art_dhash: 4392e781ef91f391d1c1c9d9c391e4f5e5f5e5a4eba4c5a4c9b8e998e5187f4b
 - card_id: shinjo_kinto
   printing_id: shattered_empire
   files:
   - role: front
     file: shinjo_kinto.jpg
     sha256: 1a6e5a9a8c7b6aee49b689e33ac4d0c5341287ff8a3000b3bf1657d5205d79fd
+    dhash: 9b52b512c630a730e078c8b8caf8ea28e72cfd48e298f1e0e1d8f1f0f0f0f390
+    art_dhash: ead1a631e718627849746838493cc8bac8fa9adcca3cd26cd3248b25eb246f25
 - card_id: shinjo_mayuko_soul_of_shinjo_wei
   printing_id: shattered_empire
   files:
   - role: front
     file: shinjo_mayuko_soul_of_shinjo_wei.jpg
     sha256: fd340e7d18938b2b0eda9182dae5ef4355a4dce423b36d87c07242ec0d39d6c3
+    dhash: 9e52bab2e1bec93ad12ec962e172c2e28d92dd88e298e1d0f178e9e8f0e0e390
+    art_dhash: e13e813d991e813e8baaa1259163d123c973817be17bc46bc2ea8dd34d5989bb
 - card_id: shinjo_riding_stables_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: shinjo_riding_stables_experienced.jpg
     sha256: 67d5f597618f449648bd8afb2a33621350816459a75ddd5a0108d48841e7de54
+    dhash: b8b8e49afcd0f9d0f4c0ebcaf674a6349b26f320e5a4f2e0fce0f2e8f320eaba
+    art_dhash: 7ca2fcc0fdd0fbc8f5c2f5c0f4c0f5c4d354db49cb65e6726632667245667f47
 - card_id: shinjo_saeki_clan_champion_experienced_2
   printing_id: shattered_empire
   files:
   - role: front
     file: shinjo_saeki_clan_champion_experienced_2.jpg
     sha256: a54d26a7679e63e90b55f586b6d38a208d3468d36469ad9a570592ce5e39a6d1
+    dhash: 9752b972ce069f1e897e905e80ecc1ecc1acf168f6a8e0e0fad0f8e0f8e0e390
+    art_dhash: 8e039e0a1f1e1a8e18178b7e2176a0dea4ce496684a688c6e1eac92ac58ef0ee
 - card_id: shosuro_hojatsu_soul_of_shosuro_toson
   printing_id: shattered_empire
   files:
   - role: front
     file: shosuro_hojatsu_soul_of_shosuro_toson.jpg
     sha256: 4125cdb453b4f4956c55e70dc8227260c8e3a05b819b127cf18a5aea4ac80f15
+    dhash: 9f529fb2986ec8fe82be983a82fae372e172cd48e2b8d930f2f8f1f4f0e0f290
+    art_dhash: 946e9cee88ef906ea2be82ba1aba18b8053c84bcc2f9c279f379e171e179a17c
 - card_id: shosuro_mayako_soul_of_shosuro_maru
   printing_id: shattered_empire
   files:
   - role: front
     file: shosuro_mayako_soul_of_shosuro_maru.jpg
     sha256: bea8486fd29157c3fe53a79af8c11de6011245fc5e520d2bc8c60fa5743f80b8
+    dhash: 8d529bb2b946fb46fb86ab8eab0eab1eaa1efd48e2f8f9a0f9b0f1a0f0e0f290
+    art_dhash: eb4beb47e347bbc7bbc72ac6a2c6e386698e6b0fdfae630b6b1b631d620d6a8d
 - card_id: shosuro_takazaki
   printing_id: shattered_empire
   files:
   - role: front
     file: shosuro_takazaki.jpg
     sha256: 44a5056478217f7716ef1544f100faa326b139cc41fe88662bb5d6f55b7005e9
+    dhash: 9ce29f22f964fda4fe28fe90eb30e378e3a2ed48e2a8d970e8b8f1f0f8e0f290
+    art_dhash: bd36bd36fd26f4a2bea4fe24de90de98fd38d338e339eb78e170e3b0ebe1e9c9
 - card_id: shosuro_takumi_ryoko_owari_governor
   printing_id: shattered_empire
   files:
   - role: front
     file: shosuro_takumi_ryoko_owari_governor.jpg
     sha256: a3b35fb502c0c9d6649839e0d43a5709d828e28d09bcf8122dc3764b9f279d14
+    dhash: 9d729f12e188e598b688a0d0b8eaa8eab932fd40f2a0f8f0f1f0f9a0ead0fe90
+    art_dhash: e9a8e018e598659866995cc160c960d974d570cd50e578e579f9a9313b31b131
 - card_id: shosuro_uki_soul_of_shosuro_nishiko
   printing_id: shattered_empire
   files:
   - role: front
     file: shosuro_uki_soul_of_shosuro_nishiko.jpg
     sha256: c19836d6a2bd28ebc2360cf87d8776fe9a63a357afa8292f77d3e7153a7f5eb5
+    dhash: 96b29b92fc6a9daeabe689f69c56987a9c6afc48f2f0f120fab0e938f0e0e290
+    art_dhash: fcec7d671d879da754e64bb6195621d79d7b30ca7c6b5c4ba87bb8f398cd9e6c
 - card_id: show_of_power
   printing_id: shattered_empire
   files:
   - role: front
     file: show_of_power.jpg
     sha256: f72a9147c9263a6b1d7d5a0136646f4cb248e9188cc25c39b8fdac48e29c88b3
+    dhash: f664e298f300a7a0a7a0a7809710a718bf02e540d564e6a8cd48ed00fe82ef0a
+    art_dhash: 7103f300e320670065a067a0e5a0e6a06d04478427482719ab186b08655926d9
 - card_id: skeletal_troops
   printing_id: shattered_empire
   files:
   - role: front
     file: skeletal_troops.jpg
     sha256: 0336c728b21a14e087fee27b112c3b82789f2e4112ec1da14ace97895d60bbb2
+    dhash: 9d229e82fc94e634a46cb462b2d6ad76cb56933cc1b8d860e9e8dd94e8f8c0d8
+    art_dhash: f8dec666c61a540e4e6e7773736174f326d3a2cb45774573cd328a538b57b315
 - card_id: slanderer
   printing_id: shattered_empire
   files:
   - role: front
     file: slanderer.jpg
     sha256: faf961f673973c7f2a011f4a71ffd84d70fe28ca27532c41fe3395649657c464
+    dhash: bbf2e2f2f334f6cceec8cd9afb12cf1c9f2ce320edb0f4a0d0b4ea28f320eaba
+    art_dhash: c3b2e23ae37c654ce6ced48adcccb9cd998d9f1d711bf359d79a5b1e9f0f3f0f
 - card_id: sneak_attack
   printing_id: shattered_empire
   files:
   - role: front
     file: sneak_attack.jpg
     sha256: 39f2a38796f5edade5134bf26bd2393d973d8c145016752a7af7acf96c61bf46
+    dhash: f574e31ce9cab276ab52d1ca99929e14de04e700f968f160eaa0f920fe829f0a
+    art_dhash: 5ec1d94d59c3d2577677a253594ddb48a9cd21e525b75b2a9ecb361a7e12bad4
 - card_id: soban_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: soban_experienced.jpg
     sha256: eb54954fea644ea75c6981a5fb3321b0a785fbc8dd215be4deb576d160505a6d
+    dhash: b9d2bcf2bd9a9d3494a4cccee59edddcfcf8fde0f2d8d9e8d254f334d070f698
+    art_dhash: 7d9ba91ba97a39babeaa0cd28cd488cf286fa98e8d9ea5dedbd5d8ecf8b0f5e1
 - card_id: soshi_rei_obstructor_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: soshi_rei_obstructor_experienced.jpg
     sha256: e556c8af5a8b8153de3acd2b10d14470d0a11069c816e4aa532adfbb2e637c1f
+    dhash: 9a629972bb60b9a0f4b8b564a65ce5c2d6a6ed60f2b8f130f9f0f970f0f0f690
+    art_dhash: 33442b9071a8f1a966b87d8cdcdc3d62e76e3d68c64accdacb83c793b69552b1
 - card_id: spearmen_of_the_akasha
   printing_id: shattered_empire
   files:
   - role: front
     file: spearmen_of_the_akasha.jpg
     sha256: 4984c7320bd897ebd099ccbe06a61cda6645cb4791b9898e5eaca90741da122d
+    dhash: 92b29c52e3e6c71acff69eea8c4e9e8a8b92d338c99ce270caace9ece8d8c0d8
+    art_dhash: e3e687cfa71bc7b98fd51bc71ea914e91c051d451c871e851b8d9b91999b971c
 - card_id: stand_as_one
   printing_id: shattered_empire
   files:
   - role: front
     file: stand_as_one.jpg
     sha256: 643cab6f97715c2d67fc6f260069e90b6d49e465155010153602878e72441d2c
+    dhash: f5b4e5988ce4c4648854c944a1269126cb0ef714f520e948f4e0f950faa2e70a
+    art_dhash: 7c711ce01cf6846a845201621452118b816b8122613363332331a3338327c11f
 - card_id: stockpiled_weapon
   printing_id: shattered_empire
   files:
   - role: front
     file: stockpiled_weapon.jpg
     sha256: f0e0406ecd0d7d85153446c83ecd7a86363a990572b334ce03a64ba27d616e63
+    dhash: 9ab29982b924a524953499289d60d1c0c312c31cc74cd160f2b0f410e2d0e71a
+    art_dhash: 7ba47b3073a463300ea43b3436b01b24b3a4ad249d34993491e495c891909735
 - card_id: strategic_sacrifice
   printing_id: shattered_empire
   files:
   - role: front
     file: strategic_sacrifice.jpg
     sha256: 60be7ef9814fd68fc0194e1e23c09ef39e71723f7d08e9a2b9f4e6e4b964d3d9
+    dhash: fb4ce56ce65c867a8c8cbda0fe26f380b722e680cab4f648fa50f1a0fea2df0a
+    art_dhash: ecfacc76a654aedc0e3194978dc52c8c3cb47dd078f2f731ea80abc867267333
 - card_id: street_to_street
   printing_id: shattered_empire
   files:
   - role: front
     file: street_to_street.jpg
     sha256: b203d5626c96f1a6a81026a9b719073ebb45a35446c2b9c169e2ed435607bc82
+    dhash: e4ace6dcf46c8b9eb0bc98989c5e85ce8b0ee710e478fa80ed08e558fe82f30a
+    art_dhash: fe70ac642744119f078f46ae60baf13c109c18dc18cd385e287c19ee098f43cf
 - card_id: strength_remains
   printing_id: shattered_empire
   files:
   - role: front
     file: strength_remains.jpg
     sha256: 09275b74bd3e885bc02316ccb0c2ba7b782ec31f16c8f2be2c3594665921e804
+    dhash: fd4ce70ce702e2c0a364c260da6291e0af20e704ea20f6a0f320eb20fe82c70a
+    art_dhash: 6643a701e709e684066443646320e6608660c2689671b16190e1054227204390
 - card_id: suiteiru_no_oni
   printing_id: shattered_empire
   files:
   - role: front
     file: suiteiru_no_oni.jpg
     sha256: 3d4ea08149c429b3c53b96062a1351be62ed7121f8e3df090378306abf91fc0c
+    dhash: bb92b762f5acd44eea1ce12cb444f802e1a0fc60f2b0dea0fa38eaacf390f390
+    art_dhash: e4a5ed29f549d68fda0eea0af11ea92ec965945770027022fc4a8e10c3a5f0f1
 - card_id: summer_court
   printing_id: shattered_empire
   files:
   - role: front
     file: summer_court.jpg
     sha256: 1c034dd71e289deeaa1cc3e71d26cd0f5928010c23efe577b10be92df0e0fa90
+    dhash: a6a8e39aa5f8af56ed46eb8ae992ad249f26e320e4e0dca0d0e4f690f320e2ba
+    art_dhash: 59fad7f44ddc4f7b1d53de62deaadb17db94cb4ccb9adb96c8fd49a22d33ff03
 - card_id: surveying_the_field
   printing_id: shattered_empire
   files:
   - role: front
     file: surveying_the_field.jpg
     sha256: 09417aef96141d405b70fe6a7ece1dae453972c6f47e8f882764f035d686b2e3
+    dhash: f95ce6ccc70ae448ac58ed18d938fa18bf20f728ea48f120fda2e490fe82c70e
+    art_dhash: 36132e11cf0dc50ccd6cc86c4c54551c550cdd2c5b2cbba87a28f628f6287b20
 - card_id: suzume_nae_trusted_aide
   printing_id: shattered_empire
   files:
   - role: front
     file: suzume_nae_trusted_aide.jpg
     sha256: 31d87185e53fd1e334fd8dbf66d47051f2976c66421d2738568b3e157ad7acbd
+    dhash: b4b2b092819c91d8e3d8f9dcb3d8c758c7cae148f2f0e9e8f8f0f9a0f450e390
+    art_dhash: a18c01ce33c8534c83c8db8829cce1cad3cc63c827cc274ec74cc74ec7cacbcb
 - card_id: swan_technique
   printing_id: shattered_empire
   files:
   - role: front
     file: swan_technique.jpg
     sha256: 515c8b1b20386f3fec7e0c1426c2d0f30f012584b0432c5f74a20b82e99d73eb
+    dhash: e8d4e21ce0c081d28d80d982b5c4f7a4ff22f704ce50fd60fb30e558fe82cf0a
+    art_dhash: e203c0c0c1c141d885db05992da26984ab952bc186c255e65526572657b45535
 - card_id: tadakas_method
   printing_id: shattered_empire
   files:
   - role: front
     file: tadakas_method.jpg
     sha256: 390884908edea02e1447013d00ed8343fff0c389034fd32507f53704caa6e249
+    dhash: aa54e71c9e389e38c930e552e646f856e4dae518eb38e298f500f924f4dcc55a
+    art_dhash: 16191a183e783e189c7c9e349b24d95ced50e153c243c666e22ff03af86bdd61
 - card_id: tairao
   printing_id: shattered_empire
   files:
   - role: front
     file: tairao.jpg
     sha256: c9bb91305033cdb1eaa51dc4182222f914b00a42be8a9a36e9b1a915d9a0f59e
+    dhash: bbb2b332de8afac2f8c0f8a0f3a0f230f8c8ed48c2a8f570f858f230f0e0d390
+    art_dhash: ba883e42fa8aead2e8c4d8c4e9c4baa4f2a4f234f7b4f6b5a531a37070d0decc
 - card_id: tamori_tsushima
   printing_id: shattered_empire
   files:
   - role: front
     file: tamori_tsushima.jpg
     sha256: cf92e08b9f9ea1b9884fd95ea940e456aa018b34d0ecd583c8af0f23a0a36fa2
+    dhash: a8b0b70ab69ea61aab8ebbc6e534ac308932cd40c2f8f160b170f1b0d8a4e298
+    art_dhash: 76db669e561d6b0b6b0f438673c733e66b826d12ec10ee106e101c30d9314b13
 - card_id: tangens_i_lies_i_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: tangens_i_lies_i_experienced.jpg
     sha256: 7041b917d6024a0da557f7ba9c1488334ea2212c5c7e12ac8f416ddd57efff7f
+    dhash: b6b0f39acea2c43088788660c440e21c9b26e330e9c8e2f8eda8f570f330eaba
+    art_dhash: 0a928c918e11ca31ca10883828e804a8046806680468c248c648c68e655cff4b
 - card_id: tausha_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: tausha_experienced.jpg
     sha256: b96dc7b1d81e6cf5898e12febdfb54a0165a979c4bf632ba91855564611f213a
+    dhash: b952bce2f9a8a9c8a3e5e930b1c0be84fc8aed48e2f8e930fa90e330e4f0e298
+    art_dhash: f9a9fdc9d1cd49c563c5c2e541f2d122415861413dc06b827c067c85b68bf641
 - card_id: teardrop_island_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: teardrop_island_experienced.jpg
     sha256: 2950f2c811aa748af5f68ee58a16cc151b920e242e105abffe1cc545f2b906ae
+    dhash: ad68e29ad12ad060f7b2ececfccce7449b26eb28e4b8f1b0f1f0fa60f720ceba
+    art_dhash: 3626b310b138b189b024e520e795e6d5eae4eed4fc56fec3acc4ecf4ed526f47
 - card_id: temple_to_the_elements
   printing_id: shattered_empire
   files:
   - role: front
     file: temple_to_the_elements.jpg
     sha256: 12a992e3ba922630b908671bc69ef73e7342add98e63d8da4a0f38aedb42c893
+    dhash: b2a2e68ab9d0e9cce9d0a9e08f508b709b26e320eaf0e468f8f0f120f120caba
+    art_dhash: 7bd6f9d47bd4d9c4d9c4c9c4dbc8d3f06be06be02b382b982f682bdaeb52af4b
 - card_id: terrifying_visage
   printing_id: shattered_empire
   files:
   - role: front
     file: terrifying_visage.jpg
     sha256: 6fcf5dba3072e888fd3e5edcb610ae7f048d6daf329d686dc0be95389415bd91
+    dhash: a934e28a8b6881b8a590a6a8b1e0bd46e51ee5d8e1f8e670e590e2b0f4d4c55a
+    art_dhash: 3a351b3517342194ab98659444d0c798e4b466d064f469e565e475473945eb07
 - card_id: the_akasha_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: the_akasha_experienced.jpg
     sha256: 567e3ad42a6075413602adeae507686fb8b0a39aaa42ee6892be4ae636eb9069
+    dhash: f6f4f254ab58fa58e74ae74aaf5af4e2b9a2b452ee08ea80fa68fc80faa2ef2e
+    art_dhash: 93585b68566c527cd35cc74dcf4dca4dcd6d4f6d4f4d4f194e396471f1e279a9
 - card_id: the_ancient_castle_of_the_lion
   printing_id: shattered_empire
   files:
   - role: front
     file: the_ancient_castle_of_the_lion.jpg
     sha256: 19bdbd14cc2247499e1c28cc44698d1033708144ef24ab9609f9d59f1ee5e874
+    dhash: a5dcb1fcff0cce0cc00ac00ae228b60c910cd68c9498a90af818e018b69ac69e
+    art_dhash: 9fc5cf250b2581058185c08d40018801a001ec9054886082b380a38cbb09fa48
 - card_id: the_boundless_plains_of_the_unicorn
   printing_id: shattered_empire
   files:
   - role: front
     file: the_boundless_plains_of_the_unicorn.jpg
     sha256: e8a3e45384c7afcdbed0e03e99e0c726604de6c1157411c9f968e70faf425c3a
+    dhash: e0dcf37cfeccff0cfb8afb2af33cb21af58cf68cb6d8a4e2e3b8e0b8b692c69a
+    art_dhash: fac0ffa0e7403ce0fde0ff60ffe0f3e6f5c6edcee9c7f0c7f983a981b987fb97
 - card_id: the_crystal_tears
   printing_id: shattered_empire
   files:
   - role: front
     file: the_crystal_tears.jpg
     sha256: 901717c639adf6ae5cf30ee81e09b86b2a42760b1f1fbc890c06724fd5ac6c60
+    dhash: fab4e4ccab408b66d2668ec08bc2c3cace0ac794e9a8f1a0f920f350fe82ef0a
+    art_dhash: 5ec3dbc0d7418367236b226fb66b164296e08ec04f611be98ac98bcdb78d9e45
 - card_id: the_dark_capital_of_the_spider
   printing_id: shattered_empire
   files:
   - role: front
     file: the_dark_capital_of_the_spider.jpg
     sha256: e1e14bc118d5f01c76e76548dc1c42eaa52a8703adbbcd759f77240e22aad719
+    dhash: f594f13cf96ce96ce16ee23af1fccf6aafccb68cf318b568d96cf478f69ac69e
+    art_dhash: cccea45eb0cec84ee0cce0cee84ee887e896f1cff077d2df48dfcdcfcb9d67cc
 - card_id: the_desiccated
   printing_id: shattered_empire
   files:
   - role: front
     file: the_desiccated.jpg
     sha256: e3177a7e24bb88669763f656a956ecb99e21cf75f455816515ea8f850afdfb66
+    dhash: 9d429cb2d6d2de12de68f744f746f686ef06d33cc1b8e158ecb0d9bce8d8e0d8
+    art_dhash: b4b596588f0bfd321e7ab65ce624e726e74ee527c5a7c627e4a6cf074f169714
 - card_id: the_enlightened_path_of_the_dragon
   printing_id: shattered_empire
   files:
   - role: front
     file: the_enlightened_path_of_the_dragon.jpg
     sha256: 9b292ae6163554ada1efafb44e4692ad5bf01dde49b984594b68f4b78d80b105
+    dhash: a0dcf0acf24cf42cfc0afc0ab81af40af20cb69cb6b0b652ab3af558b69ac69e
+    art_dhash: f908fb44f344ec41f801eb01eb01cb05fb057d157c0178135243d40bd3839e83
 - card_id: the_eternal_well_of_the_akasha
   printing_id: shattered_empire
   files:
   - role: front
     file: the_eternal_well_of_the_akasha.jpg
     sha256: 972f3dc01264830e9a7f9b294fa52f63a29a9d66157587fd9da1ad3870c44666
+    dhash: b4d4b13cfc0cfc0cf98af8cabd6cf06ae24cc69ca698e448e6a8e618f69ac69e
+    art_dhash: f700ff087e206e206c607c60fc6afc79fe797e787f10bf5cde58e9dc701cb319
 - card_id: the_fearless
   printing_id: shattered_empire
   files:
   - role: front
     file: the_fearless.jpg
     sha256: c68c53e14ca656e6de789b7e3c462d632ba4980b079a64cc5ca671a18e8286bf
+    dhash: 95b29a5287b8a1b6c53cc3369266a432a41e9334c0f8c578daacd9ace0d8e0d8
+    art_dhash: 05bc55b0cabd21b6c0fe8d3e4337a13d2163126f88b389116a13621a300b1308
 - card_id: the_hidden_school_of_the_scorpion
   printing_id: shattered_empire
   files:
   - role: front
     file: the_hidden_school_of_the_scorpion.jpg
     sha256: 86d1934e1613f1f189eb7d39c658607c4d4d919138953985e3734d5e4a120413
+    dhash: f5bcf2bcf90cfc04f80efb0af30cb18c988caeacb718e5a8e3f8f098faa2c6ae
+    art_dhash: 7cc0fc80fd00ff00ff02fc02f980fd80f982f8c2f9c0f8c078c07c20b830b430
 - card_id: the_indomitable_fortress_of_the_crab
   printing_id: shattered_empire
   files:
   - role: front
     file: the_indomitable_fortress_of_the_crab.jpg
     sha256: dd78dc485e5ebe2c47c058c4a62be471bca3e485794892fbb868563763f49a8d
+    dhash: a9dcf1acc00c918c81ce858a834c870a870c8e8cb6d8e368cb38f438be82c68a
+    art_dhash: 902510379071807900784ce9c3580271016100e901e1016001e103c103d103c1
 - card_id: the_ivory_courtroom
   printing_id: shattered_empire
   files:
   - role: front
     file: the_ivory_courtroom.jpg
     sha256: 937e1cb3b1d6048bd9e53aa8800218040647c852104d0811c88545fa16a1cb89
+    dhash: beb0ea0af34cf168cb708860ad74ef4c9b26e330eba8d2f0f1f0f920f1a0e2ba
+    art_dhash: 5282734ce34ea365736c5228d370ca728a74097448e2496ac972cd4de5466f4f
 - card_id: the_kanpeki_dynasty_hantei_xl
   printing_id: shattered_empire
   files:
   - role: front
     file: the_kanpeki_dynasty_hantei_xl.jpg
     sha256: 2177c8c843da7668d489dda931da80489e3148b81484667e1eb28015c1e4cdfa
+    dhash: e6aca5fcf87ef87ef8fc8afcbbbef1fedb3ce79c929681fe9c6cacaee69ac69a
+    art_dhash: fe15fe1bfe03de0db709be1f743eb03e07cc06cc0e6c1e65166d3679743b5c1b
 - card_id: the_momentum_of_destiny
   printing_id: shattered_empire
   files:
   - role: front
     file: the_momentum_of_destiny.jpg
     sha256: 20cc9e4bd272bd70fdd8db66e253c60b710c725f8bc9eabc1826b131232617eb
+    dhash: fa4ae8d2f8c0b9789938d4ba861ac678cf08e694ed20f620fa22fd70f6a2cf0e
+    art_dhash: fcc1fcc070c870d83938193c393c381ca4da645d145f169d863c8e148e5c875d
 - card_id: the_palatial_estate_of_the_crane
   printing_id: shattered_empire
   files:
   - role: front
     file: the_palatial_estate_of_the_crane.jpg
     sha256: 23c9639df22b994818cda5880f1096fc9af78cacf07efd979ce508b2b19a84c7
+    dhash: e4dcf13cceccdf8cd74ad52adbb8bbbafb3cc6dce4d8e2c8eaa8f2a8f6dac4de
+    art_dhash: ceb0cfe299729f785df4bb6cba4cdaeeda64dd65dff2cde6edf62df63df25997
 - card_id: the_sacred_ground_of_the_phoenix
   printing_id: shattered_empire
   files:
   - role: front
     file: the_sacred_ground_of_the_phoenix.jpg
     sha256: 1c75fb65d99484bddecfbec83a8ffbd2789a633c3e1140eebaa149b320ac3878
+    dhash: e49cf37cff0cff04fc6ac19ae00cc0cac64cc68ca498a6c8f398f178b69ac69e
+    art_dhash: ffe0ffe0ffc0ff90fd88fe0ebe06d863c9f3c3c1f6ad98d1c511c129903a90f9
 - card_id: the_shattered_stormfront_of_the_mantis
   printing_id: shattered_empire
   files:
   - role: front
     file: the_shattered_stormfront_of_the_mantis.jpg
     sha256: 9c87120826a5feae82b4a2f8a35446439535941525c001c31c50d1cf5de800a4
+    dhash: a98cb16c8024b024a80aa10aa30c8f0ac3ece6ace6f8b028ea18f318b6b2c69e
+    art_dhash: 60066002b8057d213584320236423451384130c130c830881dc907c883889188
 - card_id: the_skys_barrier
   printing_id: shattered_empire
   files:
   - role: front
     file: the_skys_barrier.jpg
     sha256: 782e7ade46e03a5d5ffce1c09dbb1a9937c687aeab157d3d35e91207356ade97
+    dhash: bb6ceb9cb40ef0c6d8b0b9e0df6ce7209558d714dad4f2a0d6d0f920f4d4c5da
+    art_dhash: f80d7c07640d666bf0e3d0b0b9306a717973717233e4572cd728c6284ea03740
 - card_id: the_turtles_shell
   printing_id: shattered_empire
   files:
   - role: front
     file: the_turtles_shell.jpg
     sha256: 43f48a8d6855ff0f766e970688cde48de317d42df6b911e3d1df08e8ae4521d2
+    dhash: fad4e59c89f881ae936e925ad27c929c9f2ae700eb58ed58d564f920fe82e70a
+    art_dhash: 4bb808f819e619b617aa2326236f2369b369b2ed9267e27c729c6abe229b03bb
 - card_id: the_untethered_goat
   printing_id: shattered_empire
   files:
   - role: front
     file: the_untethered_goat.jpg
     sha256: 0b01f8f0889de7d2169611f22d17a78ea89eebad6e092ede556c7f4deee29bb5
+    dhash: 9dd29da2f3b8dc9eda9cbcdeb2deb318cb3cd33cc12ce0d0e8e8cdacc8c8e0d8
+    art_dhash: d7b959985cde9c9eba9e7a4e6cce3cde28d632c7368c23a8ab2cab2cab99971c
 - card_id: tides_of_the_battlefield
   printing_id: shattered_empire
   files:
   - role: front
     file: tides_of_the_battlefield.jpg
     sha256: 5b8c9f1959626e8656394663c2de0d277c88834ea24c22aec1b7e9e55b2a340d
+    dhash: fca6e696eed8979cccd4ee58d84cd14efb2ae540c524d6d4ed18e578fe82ef0e
+    art_dhash: 7edaeeda6eda675c775c97d5dad4ccf6d66ed14cb8cef046d545b14df2d5f2bd
 - card_id: togashi_higaru_clan_champion_experienced_3
   printing_id: shattered_empire
   files:
   - role: front
     file: togashi_higaru_clan_champion_experienced_3.jpg
     sha256: 1aee0bf471a7d256ab05beadc86b0fd00a2ae0e5a1664e95667f546e59c68f5d
+    dhash: a950bb32f114e582f380f1c0e8c0b05090d6fc48f2a0e170e170e5b8e4e0f498
+    art_dhash: e7546125e289e486e180f180f180e2c0e6c0e8c46ac06a40a35160d2b0d3b652
 - card_id: togashi_hiyoku
   printing_id: shattered_empire
   files:
   - role: front
     file: togashi_hiyoku.jpg
     sha256: 26128c52f8db8ce6fa9f209b311ddf8a472ed122af86126bd01d66d142ff17a5
+    dhash: ad50bb1a8f7cdaf2c356dd56f466fc64b850fd40c298e378fb78f1b0d494e398
+    art_dhash: 5f5e2f5e129b9a7b8e1286569b5a9d5add62c566f436fc76fc42f8d478d83860
 - card_id: togashi_korimi
   printing_id: shattered_empire
   files:
   - role: front
     file: togashi_korimi.jpg
     sha256: ff99f0d4c2f6662e8480a655b21160cac2ab9449304fb2e0cccf907f95d2bd30
+    dhash: a9b0ba52907c89d6c8bc983ea91aa18ae184cdc0c2b8c968e2d8f1b4f4f0f398
+    art_dhash: 3436282da98728c9a9b0dd3ab832242a9d255919431560864189438945864382
 - card_id: togashi_order_sensei
   printing_id: shattered_empire
   files:
   - role: front
     file: togashi_order_sensei.jpg
     sha256: ee9dad0dadb62ee8786eec48bb56f86df1049b7538af1d5eb1e926a18dad60e3
+    dhash: faa8a62ab8849894d9d4e8e0acd485648c60cb60f9b0fd48fca0f448f3a4e69a
+    art_dhash: 3c311ce196a9dcb19cb904586c64cc6ea836b33697193733166e3268c65c465c
 - card_id: togashi_shojiro_soul_of_hitomi_suguhara
   printing_id: shattered_empire
   files:
   - role: front
     file: togashi_shojiro_soul_of_hitomi_suguhara.jpg
     sha256: 63612b865d5be7e8f94ebecce8b98e03a4ae25662f3502dfd56f5b4cb44b4184
+    dhash: a951b7328f4c875eae8abcc2ecd8f964fcc4fd48c2b8dc60c97ce138f170e398
+    art_dhash: 7e444f6c09664f2eaeab4d8d5cc474e5fccaacdccd48f962b8c6b8e6bcc6bea6
 - card_id: togashi_toa_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: togashi_toa_experienced.jpg
     sha256: a7096c633655b2d09229b8435a2c6d80eb3f4683066378bc1eecdd19091acdf1
+    dhash: beb1b192bcc0be88ee00fec0f524f0f0f1f0e948e2f0f168aa38d574e4b8d698
+    art_dhash: 3cc43cc07e88de08de90ec40e680b6c0dd42d562e922e0a0e4f8e1f8f1f87138
 - card_id: togashi_toyonobu_soul_of_togashi_binya
   printing_id: shattered_empire
   files:
   - role: front
     file: togashi_toyonobu_soul_of_togashi_binya.jpg
     sha256: f4aa54bd76c088deb9b52a0d5d8f1f99245a7ebe6f23344013ad6762aaf3a58d
+    dhash: a998b712b0b2e04ee542b162f126f5acf398ed40c2b8caf8e278f1b8f0f0e398
+    art_dhash: 64f5519ec22ee460e54195e683603330f129e92bccb6cf356d8cf1dcf1987b4b
 - card_id: togashis_library
   printing_id: shattered_empire
   files:
   - role: front
     file: togashis_library.jpg
     sha256: 37632ffde7d91f8078fe930916db51f5bd26a540350a4e05dd9969bd891e5fc9
+    dhash: a930e50ac518dd0cff04fb0aaf18af1c9b26e330eab8e2f0e8e0f4c0f160eaba
+    art_dhash: 704aa41caf2cbf2c6d2edd2eff8aff0bff0ddb0d5f154f154e147f0c6d0cff0f
 - card_id: tosekiki
   printing_id: shattered_empire
   files:
   - role: front
     file: tosekiki.jpg
     sha256: bed4bc1b1c757be73137ca6f85b451e1863f5353126deabed887997a772b4881
+    dhash: 9b629872ff90fb84f750f860f990f154e2a8d334c2dcf0f0e9e8d4e4e8d8e0d8
+    art_dhash: 7d987dc2fb84f220e618ad72dc60f3b070907181f133e174f30c62acece8c714
 - card_id: touch_of_death
   printing_id: shattered_empire
   files:
   - role: front
     file: touch_of_death.jpg
     sha256: 2f25fe3bdd7f53d00180b2500c319a92abd074a9afaab15773f48a1982ccc535
+    dhash: ac6ce298f070f03ee61eb656b06c9878855cd718d268ea28e958f920f4d4c55a
+    art_dhash: f075b032f030e03ae01fc60fc61bc65bc65366736263306c307c306c393d3905
 - card_id: training_court
   printing_id: shattered_empire
   files:
   - role: front
     file: training_court.jpg
     sha256: f0f5c14e8049cedcb55c55d424d0bdfcde1b817e8e497959109bcad8e998fd4e
+    dhash: ad68e09a93e0f762fce0cceaff3cff249b26e330e378d0e0f0e0f120f330eaba
+    art_dhash: 3fda35f0b2f0d0e1e673ee60eee0fd60f5e58dbdb4eccb3cbe86fea1f9607f43
 - card_id: tremor
   printing_id: shattered_empire
   files:
   - role: front
     file: tremor.jpg
     sha256: 014a07ca49abeef88a2b6e2163d3777ebfe82aafa96467daad963a1f692f2f12
+    dhash: bbf4f070e262aa6ac4fee0feadeaadc2f51cd714c2b4b672fc92f520f4d4c55a
+    art_dhash: c031c229442154e54a7d48fd84efe5fec0ffca734b7d49ef59f559d96dd5ff14
 - card_id: truth_in_victory
   printing_id: shattered_empire
   files:
   - role: front
     file: truth_in_victory.jpg
     sha256: b0cfe8360397beae995b2c3f5b44d83e018ae377295365daaaffd541625ac9a7
+    dhash: eb74e2989660a7bcb4ecd8e8cccc9d4c9f0ce788e7a8d594c934f860fe82ef0e
+    art_dhash: 3ce33660b778e7340b9e21c674d6b8f034e4f0ecd8ee58e499cc19ee9b6e9564
 - card_id: tsuruchi_tohiro
   printing_id: shattered_empire
   files:
   - role: front
     file: tsuruchi_tohiro.jpg
     sha256: 745eb6b1dba373420798d9125e6c2ff9a8f68fb8825f20570257d9c98b9e2c0a
+    dhash: ae50b29af128a44ca416a19ea91eeccec48eed4ce2f0f070f9a4f1e0f1e0e3b8
+    art_dhash: 2b2e65ea4614c86c88168c1614175317518f481f498749c5488dcdcfc48786c7
 - card_id: uncertainty
   printing_id: shattered_empire
   files:
   - role: front
     file: uncertainty.jpg
     sha256: 690071f6312a6e448ac2f2520c0efc3a4f1eec2f0c3544aabf190ea1e86dfb3d
+    dhash: f2f4f334e038e318d714c20cd640d450de04e700d6c0fd60e650f920fe82cf0a
+    art_dhash: c633c03ce038e31ce31ca216a616a31a822a06268606a6d2845094548444b4d0
 - card_id: unexpected_allies
   printing_id: shattered_empire
   files:
   - role: front
     file: unexpected_allies.jpg
     sha256: e90ca22d6cfa25fef6e63d228fdb20dace46fd7f2e64963f188cb256920b1cc5
+    dhash: aa9ca78e8eaae7768666baa6b1f2b37ab71cc4dae9b6edc2eda6cdaac6dae4da
+    art_dhash: ced11785d69b867b6573ce73a47336e3daa37237720968fb6379637f337f7baf
 - card_id: unexpected_arrival
   printing_id: shattered_empire
   files:
   - role: front
     file: unexpected_arrival.jpg
     sha256: a68e76825af8d92d89ab74104b4a867ae8341a3b8d6a10c2d8774680204e920d
+    dhash: f924ea8cbf8abccef9ca8862c062f862fe20e700eaa0c670f970e1b8fe82e70a
+    art_dhash: 7e0b3f893fcd3dcebcc774877ac5996b586326610271c071e069d021f8e17860
 - card_id: unstoppable_power
   printing_id: shattered_empire
   files:
   - role: front
     file: unstoppable_power.jpg
     sha256: e13f0541af54e9147e28aec47f847bbdb2451eba1df07484b3a691c0bcdb3450
+    dhash: feb4e9ccf138f0e0ee60ebf0f6ccee60fe00f780eac0f0b0f2b0eec0fe82ef0a
+    art_dhash: 6811f038f33cf234f8e0f860ce60e670e252c358f2cce6c0cc66cc60fc70fc58
 - card_id: utaku_anzu_soul_of_utaku_tayoi
   printing_id: shattered_empire
   files:
   - role: front
     file: utaku_anzu_soul_of_utaku_tayoi.jpg
     sha256: c549479bca1a86017e0fd60b9bc35a6bec0569d47c10cb86683a46845153d1a3
+    dhash: 9b72bab2cc5eee2c9c5cd82eea3cd078b0accd4cf2e0f0e0f1d8f8f0e478f390
+    art_dhash: 8c0e8c4d6ca69c2c9e5c9e4c3c16d826f437dc3b4234827cb0d460f460ae988e
 - card_id: utaku_gorou_stablemaster
   printing_id: shattered_empire
   files:
   - role: front
     file: utaku_gorou_stablemaster.jpg
     sha256: b7180ea71ea352a0608cd4d62f0e37e8aba9b26bad3c010e37c16e11c970194c
+    dhash: 9532bd529e6080a2f0a6e1068b069b26b32ce148f2f0f8e0f9e0f0e0f0e0e390
+    art_dhash: de60386880f2c1a5a8a9e0b2b1a3cb0219421d3257324b229b2373c4632ca22c
 - card_id: utaku_isuka_soul_of_otaku_kamoko
   printing_id: shattered_empire
   files:
   - role: front
     file: utaku_isuka_soul_of_otaku_kamoko.jpg
     sha256: 7fd37881e8c1175ff08c4c7e262acdfba305468c0573ac78eecc81f92274ede1
+    dhash: 9b72b2b2fe6cfc5ef03ef07e86bcaa7ce054f9cce2b0f8e0e978e9f4f0e0f390
+    art_dhash: fc26fc6dfc5ef09ee4bed83aba7b747f827ac6baacdc6a58c37cc076e256d1ca
 - card_id: victory_through_deference
   printing_id: shattered_empire
   files:
   - role: front
     file: victory_through_deference.jpg
     sha256: 03d2fa7a48fa1ff51f270ddf92f40522b9815b4a4fe764eeffe8d75ad0d7f8ed
+    dhash: f99cec68c8cea3e6e6a0c6f08b4cc53afe32e688f140f6d0fca2f970fe82cf0a
+    art_dhash: 565a9e779bc5b3c756e346a146a887b8c6d846f452d6536edb1cd538d179543b
 - card_id: visions_of_darkness
   printing_id: shattered_empire
   files:
   - role: front
     file: visions_of_darkness.jpg
     sha256: 06241bccd55f9468a7b28fa7cb068ad872a9448d8b3e178aa46a14d8e6e6c20e
+    dhash: be54e72ce4d8e658eb04af609f2a95a8e758e558b2a09a4ae248e990f4d4e55a
+    art_dhash: 5c9dc8cce658c64aea08c788f700d635df6556642f21b7abafab6cb4f7a5db0a
 - card_id: walk_with_the_elements
   printing_id: shattered_empire
   files:
   - role: front
     file: walk_with_the_elements.jpg
     sha256: 2133f0568c183e6ae2a0472e61db647a1b20d9ec9e95e89057422fce98a4a567
+    dhash: e55ae566fd089d1cb5189f10a718fe05bf01e540d364f2b0e910fd407e82ef1a
+    art_dhash: 65a5fd09fd082d0c6d0c2d1ced1cad1c9f183f0a6f084f0cce04fe0654015704
 - card_id: walking_the_way
   printing_id: shattered_empire
   files:
   - role: front
     file: walking_the_way.jpg
     sha256: 551d4ed20281259a4f1fa5c3273e8d43bb9bb2c188e0dd22518b93c56fc5d7cc
+    dhash: aad4e94cbfa0b9e2cf84afc8dba09a109554d758d46ce968cb78f030f4d4d5da
+    art_dhash: 736365b05ed26192fcc43e249f124fca2b8cc7e4ddf2b30ad200b24122903932
 - card_id: wandering_caravan
   printing_id: shattered_empire
   files:
   - role: front
     file: wandering_caravan.jpg
     sha256: 78c5591485a429d220754d95e329f2774c2fd8bab61e415d9c4cb3f6477e8815
+    dhash: b950f79a8ec29866987098b2d91cc5849b26f320e5d8f6d0e1b0f320f320e2ba
+    art_dhash: 6e2a5b650ac198e51865526b3870389938b838c9f94db91e91a6cd8a8d4a7f47
 - card_id: watanabe_kokan_soul_of_yoritomo_sunagawa
   printing_id: shattered_empire
   files:
   - role: front
     file: watanabe_kokan_soul_of_yoritomo_sunagawa.jpg
     sha256: 44824e6d90cbbba3238143d6077f3133fc16f103580e47c36bb9e3b66a677b22
+    dhash: aad2bd929b8ab64cb9a8dcf0d8dc8618a148c940e2f0e078ecb8f130f0e0e398
+    art_dhash: 3b8a62aa26fb266c3bad31adb9f8d0e9cc8210dcf0d6061c0eaca0ed71494978
 - card_id: watanabe_masutaro_soul_of_yoritomo_ukyo
   printing_id: shattered_empire
   files:
   - role: front
     file: watanabe_masutaro_soul_of_yoritomo_ukyo.jpg
     sha256: 1f8256ac9c23c709ba6ee46279356e48ddb511c0577cc1e9528227dd66557802
+    dhash: 8d52bf32f318f26cc2bcc22ca07cb8eea52ce940e2f0ec78e8b8f130f4e0e398
+    art_dhash: e258e314e276e66c867e80b69226962e903f683c647c7c7ad8ee816eb524cc26
 - card_id: watanabe_yuki_soul_of_yoritomo_jera
   printing_id: shattered_empire
   files:
   - role: front
     file: watanabe_yuki_soul_of_yoritomo_jera.jpg
     sha256: c54a4e0e75a8f8a4931ca74dd6fd18c61fef100dc27fd9970072dbef5f951b91
+    dhash: aab2be929b02df129836883ece7eda36e8b4f550c2f8e478f8b0e938f0e0d398
+    art_dhash: b3039f539f129719b593303738ae92be944e966e9e369a3e9236b0b4f894e9d0
 - card_id: way_of_the_akasha
   printing_id: shattered_empire
   files:
   - role: front
     file: way_of_the_akasha.jpg
     sha256: 3bef3371bf3bd63665e971aa1dea6769146a67ccdfe89c6b059100e57b9a5e87
+    dhash: f9ace48c896e8f8699e29362a58aa70a9f06e230e658f4a0e490fba0fe82bf0a
+    art_dhash: 42df196f133717130fc311e153b111d1336956f55d954d856d956f0d072b376a
 - card_id: way_of_the_crab_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: way_of_the_crab_experienced.jpg
     sha256: 4a41d255c5322cb4cd02023d55d573a8e2792df6bc14a97e97bfbf79e3b325d6
+    dhash: ecace54cad8a93caa9e0e7e0d742c582df00c31cc168e528e530f520fe82bf0a
+    art_dhash: 268f4d9553dd4acd174569e15af152f0d2e2cfe1d761576957d28fa1a5a59ba1
 - card_id: way_of_the_crane_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: way_of_the_crane_experienced.jpg
     sha256: ba50f21ca550cf84ea48ebb8f6706912575621b13add72f5bfcd41255bdc7c37
+    dhash: fcb4ee8c9fa6bfa6bf50af5aaf9acbd2cf24e31cc560f2a0f0f0f920fe82bf0a
+    art_dhash: 3e9336aa35aa7fa57b897dda7dd03f507f6d5e295eaddfa9559985d1cbd14ae1
 - card_id: way_of_the_dragon_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: way_of_the_dragon_experienced.jpg
     sha256: 9ecc337da13cd7e12ca7523c9488d9c6012b007931947507cee8755874a7800f
+    dhash: f964e68c96ac97489b9aa32acd32ec72be22e31ce0a0faa0fd50f5b0fe82bf0a
+    art_dhash: 162f97aa4caa552e374d365d759d5315472546615771a9319463cc394c715c71
 - card_id: way_of_the_fallen
   printing_id: shattered_empire
   files:
   - role: front
     file: way_of_the_fallen.jpg
     sha256: a62e851150fcdd829ef40042083c94f573f892ef37fe60cb91f2a096a2fcb7c1
+    dhash: acb4ee9cf488f688f624cee2f240f012f41ee710fd50b562e988eb90f4d4c5da
+    art_dhash: 7c11fc00fc88b4c9a68eb414e616ea72aaa3aee3e642e249e24afa09f00af803
 - card_id: way_of_the_lion_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: way_of_the_lion_experienced.jpg
     sha256: 10d2d35f81a71cb67793b9aaf4ee4e532a3215a8303fa117d6f0a5a02f8659ae
+    dhash: ecf4e34cb32ae3c6ee64cec0e5c0d3c0df00e31ce578f2d0f892f960fea2bf0a
+    art_dhash: 326b2327f3ad7385d7a3cf23ce70de708ee08ee0e9c8e8d8caa0eac1b1c19d40
 - card_id: way_of_the_mantis_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: way_of_the_mantis_experienced.jpg
     sha256: f4569ab8c565de80c40f59e1a4315d073967acb048155f66ebb8dea15adb62cb
+    dhash: f9ace68cc98eebd6cdb0ef50c798d3a2bb20c31ce668ead0fcd0fba0fe82bf0a
+    art_dhash: 9ca7ad8aaba68bc5cb8b4965cdb13e91ce508d30a59ca7dccbd9d3c1f3a171a0
 - card_id: way_of_the_phoenix_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: way_of_the_phoenix_experienced.jpg
     sha256: 2313a1103a12904a3708993af53f50f1af6152d098454cd7bada99b1da601e7b
+    dhash: f9a4e69c96dabd74fb30bf20c3c0f0a2bb10c30cd2e0f2e0f610f320fea2bf0a
+    art_dhash: 26d527c535c97d5b551af5387b307b307f20372417c896d080a1d4a1d6a15391
 - card_id: way_of_the_scorpion_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: way_of_the_scorpion_experienced.jpg
     sha256: 0065caf23733d050e06085b0db2949ac723bbde93894ae5699894b59e7e91d9d
+    dhash: f96cfa8c9da2b6d0acd4be6c8e7edc24df20e31cc374d650f2b0f490fe82bf0a
+    art_dhash: 2db395d7169126516b55588c59c658ce5c667e2f4e341f57ae5e8c2e8c0adc29
 - card_id: way_of_the_spider_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: way_of_the_spider_experienced.jpg
     sha256: 04bc2f7f666202200b39702c60a8a4697849a71a30bce644f9ee8442a5f131d3
+    dhash: f9ace69c8b76a962e350ee88c58acb0acb28c31cc264c634de64f2b0fe82bf0a
+    art_dhash: 122b9ba53633495355714d45c31cc324c78ccec5d5cd55958495b71597249724
 - card_id: way_of_the_unicorn_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: way_of_the_unicorn_experienced.jpg
     sha256: 16fc4dfe70d4bbdfaaaea2069547cb48726f9cc4002ef6e0dc22e42c03b24f08
+    dhash: f9d4e68cd7b6afd29e2cbf2c96f4e114bf04c31cc2a4ee60f2d0f590fe82bf0a
+    art_dhash: 26a7a7a2a7838fd15dde5fce5ea77e2e3faa3f64367626d2c856c15461316b10
 - card_id: well_prepared
   printing_id: shattered_empire
   files:
   - role: front
     file: well_prepared.jpg
     sha256: e60dc9343f4888bce762af592d3799cd3de1435fa6eec70230b7c04da396b23b
+    dhash: f1cce6788f60af2e969cb774a7d4b5aaaf24e700dca0e4a8e988f920fe82ef0a
+    art_dhash: 6ef007e297322f2caf67569fa6fe36f6676c67e467ea4aace99d6dab25b645f2
 - card_id: wheels_within_wheels
   printing_id: shattered_empire
   files:
   - role: front
     file: wheels_within_wheels.jpg
     sha256: 6bbc17be3cbafdbce31633b585299f3fcf667242a9872541b2c9a101f5a2bcaa
+    dhash: facce64ec98ac98eec84f394cedc8294bf20f704d960e558ed00f610fe82cf0a
+    art_dhash: d3c7d265d381d283d39f9586aa865594638cf3dc6ad44ecc96c4ca9c22d423fa
 - card_id: will
   printing_id: shattered_empire
   files:
   - role: front
     file: will.jpg
     sha256: 79279eb1fb8eeb9a9f0ee7d88d8ffcecc0ca3b24430a7dd8610f0d9fce6d6f0c
+    dhash: f844f4dcab5cac5e996298e0a0f2a1ee8b26e320ea40f9a0e6d0fd50fe82cf0a
+    art_dhash: 7b1c5f4d6a4d6e4e7c5f59439b7539f939f130e444fd509b64b765cf21372137
 - card_id: wisdom_gained
   printing_id: shattered_empire
   files:
   - role: front
     file: wisdom_gained.jpg
     sha256: a5a78b8944c4c314cf115fb315ef91e2016c766a0526be7f58a49181e887abfe
+    dhash: a76ca31c8f068e0ed99edc9e9f4287708738c4dac58ed596c996e5dac6dac49a
+    art_dhash: c78a9b928f239e878c07784b919b9b9d9c9e9c1e1d4b1ec18f708f7dac799f2c
 - card_id: words_of_consecration
   printing_id: shattered_empire
   files:
   - role: front
     file: words_of_consecration.jpg
     sha256: acb2f7be38a3a9fb3902d1b4446ebdc20426ed3bc587fb98fcc0622ff1ff3fa2
+    dhash: b4c4af46f4bcf062f450f47cc0f082bea55ce558b254bad2f552fc50f4d4c5da
+    art_dhash: b593d496ec15e060d071d468e458725cb07c84fc08fa9072813a82ff409e417c
 - card_id: wounded_in_battle
   printing_id: shattered_empire
   files:
   - role: front
     file: wounded_in_battle.jpg
     sha256: f294044fab0b7612eed55a8529fa2644669e40c23f74d0675ea249c2537594fe
+    dhash: f8ace35cf11cd968d53ece7a84ce8be6bf04df04d2c4c550f380fca0fe82c70a
+    art_dhash: 60bfd58e691ed42c9b74a567a50f553cdc6b8a2e965e1cef09e78be20b4643c2
 - card_id: yamigatai_experienced
   printing_id: shattered_empire
   files:
   - role: front
     file: yamigatai_experienced.jpg
     sha256: 128b862fcf4900eb7b943fcbf4b14deed1af3e3c68e150a05520fc1486840974
+    dhash: 9ab29972fce0fb20f970dab2f0e0b6e2b706e328e568f660eb68fb60f0b0ef1a
+    art_dhash: 7921fce0f860f2f0f130d171fb30b279f3b0b1f2f071f4e276eab4d5b4c3b542
 - card_id: yasuki_ichibei_soul_of_yasuki_nokatsu
   printing_id: shattered_empire
   files:
   - role: front
     file: yasuki_ichibei_soul_of_yasuki_nokatsu.jpg
     sha256: 3048bb5016f1d048ba8d495e6c1fa9f3c402e22ebb4396cd0ff441d46cd2b6f0
+    dhash: 9db29f92e3c6f19ed1d881d6a73285b288e2fd40f2d0e9f0f970f260f0e0f390
+    art_dhash: a3a3ebcef192a19ea31ca1f0a3e681cb82998d11c631c79a81e72ab128d31277
 - card_id: yogo_ikinaru
   printing_id: shattered_empire
   files:
   - role: front
     file: yogo_ikinaru.jpg
     sha256: 0a89d412c1e5696f8b64ab50e59cd700c5fcf663240a7773eb47d346efd6bb49
+    dhash: 9ed29932ce32d43085bcc4ac9252ba588858fd4ce2b8f920f1b0f0f0e0e0e290
+    art_dhash: 9c138c15b431b8f4d99d51bc40ac44ae96ce1252165b52793a593a58184c1a4c
 - card_id: yogo_maboro
   printing_id: shattered_empire
   files:
   - role: front
     file: yogo_maboro.jpg
     sha256: 24e46bdb7436ecfbcaea146024c86733715b94073191ec182a5a264fd43ed1e7
+    dhash: 9ef292729b5885d28ce69d54855a9726e71eed48e2b8f920f5f0f1a0f060e3b0
+    art_dhash: 136817980da98d698ca108678846a94e2d2c0969215387679527c79fc71fa74e
 - card_id: yoritomo_aomi_soul_of_yoritomo_rui
   printing_id: shattered_empire
   files:
   - role: front
     file: yoritomo_aomi_soul_of_yoritomo_rui.jpg
     sha256: 17d3be83fbb47396300e94bfe6b7c078c0b18d39b353189239ce3cde99fc9417
+    dhash: aab2beb296e8b1a6e3bed136e5def1c689d8a3e8c2c8fc70f4b0f130f170e398
+    art_dhash: 962c21e361a2e9abcbab8bb6cb72b15ae19ac1dac1cfe1c3a3d485da99da33d8
 - card_id: yoritomo_minoko_clan_champion_experienced_3
   printing_id: shattered_empire
   files:
   - role: front
     file: yoritomo_minoko_clan_champion_experienced_3.jpg
     sha256: ab487ba132e9d5c841b49c3cf6b274173a16354608e49b55e52d58631a16875e
+    dhash: ab72b962f2e4f664c778863082588278c038e548ead8e870fcb0e820edf0e398
+    art_dhash: e1e066646664e670a77885788738c6388298825c885e8a58807ec40cc048c26c
 - card_id: yoritomo_murai
   printing_id: shattered_empire
   files:
   - role: front
     file: yoritomo_murai.jpg
     sha256: a2619d1f8d960552ca2cda4b5ea16ecd3481d3a702242c006bd189d6d2bb520a
+    dhash: aa62bcbaecf0ecb4e1b8c9fc907ccb9cd7d2cd48e2f0f570d4b0e938e4f0e398
+    art_dhash: deb8dcf4d9f4d9a4d9acc1b8cbd8957894bab27a3a7e7b3ecf8ddfd996d993e3
 - card_id: yoritomo_nintai
   printing_id: shattered_empire
   files:
   - role: front
     file: yoritomo_nintai_2.jpg
     sha256: cab9b1358144ba9c65c3c5ad4aa98377fa51154fedb39e9e8d429e04d0546d34
+    dhash: aa72bc9afe82bbba9172ca70ece2f1c0f8e8ed40e2f8e860e8b8f130f8a0e398
+    art_dhash: bcc2dba86b9976d97252b3129270da70c871cc61d9d2e3c2e248dae9dae8f960
 - card_id: yoritomo_shuji
   printing_id: shattered_empire
   files:
   - role: front
     file: yoritomo_shuji.jpg
     sha256: 5d11fb88a3ae4c4e0a97c87601190f7c19d6ddde25dc8ef725c21d243dc82cbf
+    dhash: ab22bf92e73e8c7cc9cecdae940ec09cfe94ed48e2f0e870b930f530e0b0f398
+    art_dhash: ecaecf2e6d7e986e10ce914e894e88af89872e4624ce839ec09cee9cfe941f14
 - card_id: yoritomo_torajiro_soul_of_kitsune_iwarou
   printing_id: shattered_empire
   files:
   - role: front
     file: yoritomo_torajiro_soul_of_kitsune_iwarou.jpg
     sha256: 4c54f77f0d710133f1ce876cc04b40e84f0764dd6d32925f0a8b7ae9c538a8cd
+    dhash: ab52bd12c7b2c6da91a8f134f3bce6f4e768e940e2b8dc60e8b8e178f0e0e398
+    art_dhash: c7acce9ecf5eece991b5a9a5b539f524b33fe7abe7be67f2e4b6c66cc62c9d00
 - card_id: your_hearts_enemy
   printing_id: shattered_empire
   files:
   - role: front
     file: your_hearts_enemy.jpg
     sha256: e245272d01997066809c9a0c94dede5b630951725d4ab8d66e15c01d3a2bb2de
+    dhash: ba54ed84c58a9eaa8e168c8cd50cc20cc4d8e5589db4ad0af360f920f4d4e5da
+    art_dhash: c70dcd2b89a180913e8d17172e070e93ac963c8695929d54cb2ca6aca6ccd96a
 - card_id: your_true_nature
   printing_id: shattered_empire
   files:
   - role: front
     file: your_true_nature.jpg
     sha256: d25291915dc4ad45f674b3a76d3e5bf1d71f6160d26e7b16163d5b64cc130cfd
+    dhash: f9b4e49cd378b3a6d7128f30c6b2e3d2df02f700eed0eae8fa50f4c0fe82ef0a
+    art_dhash: 65fca57ce67d337573a7f207b76b9633af981b299ebbd6bbcad9e259b711bf91
 - card_id: zenathaar
   printing_id: shattered_empire
   files:
   - role: front
     file: zenathaar.jpg
     sha256: 29f40b56d0bfc1222f3bb6798642deea94a5a7def1d3c01a210b7e69f90455c1
+    dhash: bab2b672f8e0f860fd70f1fecaeeda6a9bc6fd40d298eab0ebb8e128c5dcd298
+    art_dhash: fcf8f8e0f8f0f960bd30b570e9fcf1fff36da2ed8aec8a6eaa6d93c79bc717e1
 - card_id: weapon_artist
   printing_id: shattered_empire
   files:
   - role: front
     file: weapon_artist.jpg
     sha256: 753f2d11021f1a102e7e2f3fd000adfe118c3a689a56eead80688f827dc79d3a
+    dhash: a658e19a9d8a9d0cd334b368f562ff2a9b26e320eae8f198f130f9a0f520e2ba
+    art_dhash: 1d9a398935872d265ba637b6b712f334f2747376f773f514f52cff27bd453f47
 - card_id: black_riders
   printing_id: shattered_empire
   files:
   - role: front
     file: black_riders.jpg
     sha256: 56216b8f93fab2c2e0e4c015cbcca5cc424193ae6642fe5d5a8f746e44b331bd
+    dhash: 94729f32f278b8768278c47c8e72cd3cc376d33ac0f8d370ea28c99ce8d8e0d8
+    art_dhash: b258e2667072b8748efca2e888eacc6ace720e7a8e188d5c913ed37ae37b9313
 - card_id: a_paragons_strength
   printing_id: shattered_empire
   files:
   - role: front
     file: a_paragons_strength.jpg
     sha256: 38068a938c44ea88a9f9805c6b1c2ce28f5c35dd2270ebd3df442127e004907e
+    dhash: f658f0caf83ef02ce2ccd1189d3488629f22c72ce2b4faa0f5a4f630fea2cf0e
+    art_dhash: 64bbf12bf05ef41ef0a6f0c6c6c691079509919c17bc19aa3272187309712871
 - card_id: rend_the_soul
   printing_id: shattered_empire
   files:
   - role: front
     file: rend_the_soul.jpg
     sha256: b29d69e8868cf866fc73c5fe7a5043aa2e92f9482f4526c93156461a84bdbf23
+    dhash: e4ace698d14acf96d25a9b069226bc5aff24f700f260f4d0f120f5a0fea2c70a
+    art_dhash: 74e9a86d8763ae538b928ad3964d975316493a25323733333e933c5df967e136
 - card_id: the_ancient_castle_of_the_lion__back
   printing_id: shattered_empire
   files:
   - role: front
     file: the_ancient_castle_of_the_lion__back.jpg
     sha256: a853ec51674dfcdd6d7e8d726b5438c344e286b195ff729958fe7d695c4f940e
+    dhash: a5da31690b8d008d030b060b0089048d78ec568d649971594a0d6819369b16d9
+    art_dhash: 0494086a013203d28080a1a923c00181050206000040007a022e032207702f22
 - card_id: the_boundless_plains_of_the_unicorn__back
   printing_id: shattered_empire
   files:
   - role: front
     file: the_boundless_plains_of_the_unicorn__back.jpg
     sha256: 129a6773a63f2375bb8db094e910d1b1ab64012de5e07355d8250c3035dc0aac
+    dhash: 60da72721a0d080d0c0b0c4b0ecd2eab6aec768d36f9256923a962b936931699
+    art_dhash: 1c800c800c920e120e140e001f2496188e109870043807fc473c2fb45f967696
 - card_id: the_dark_capital_of_the_spider__back
   printing_id: shattered_empire
   files:
   - role: front
     file: the_dark_capital_of_the_spider__back.jpg
     sha256: 2c2b24a49ddbc668ce9da3bd0a3eed9fc9e436545d1c624c26651081a0d7107e
+    dhash: f590713a7c2d7c2d782f784b704d730b706c668d771970e9495d7479369b16d9
+    art_dhash: fe06fe0afa0efa065e0efe26fc16fc15dc18f818f819f108d1e1f0cdd0cef08e
 - card_id: the_enlightened_path_of_the_dragon__back
   printing_id: shattered_empire
   files:
   - role: front
     file: the_enlightened_path_of_the_dragon__back.jpg
     sha256: 1efd42e1aedc22a831dad1921347061c0bc03c1ba6dc41fb3f4b86fd651ba5a7
+    dhash: e4dc70b8742d7e65476b0fab1f2b1eab7aec669d373177216a396519369b0699
+    art_dhash: ff36bf8aab86f39ee3dec7dc476c67ea8e748ede1ed61fd60db60db637963d66
 - card_id: the_eternal_well_of_the_akasha__back
   printing_id: shattered_empire
   files:
   - role: front
     file: the_eternal_well_of_the_akasha__back.jpg
     sha256: 0b8ef685dcca7bc2e04959bd0c7f0f755ed205c3237eb9924e0c0179659d7dea
+    dhash: f450333c500d600d180b088b6ecd47cb7acc769d2699645966a96619369b16d9
+    art_dhash: 10232023e023a0c1cc808c818c008c808c202d20a338e7b0cdba8aba8378f178
 - card_id: the_hidden_school_of_the_scorpion__back
   printing_id: shattered_empire
   files:
   - role: front
     file: the_hidden_school_of_the_scorpion__back.jpg
     sha256: 7d2bcc0d9e54405e81730be79356afc5a0f4e9187dc7338f015928b3ff506de2
+    dhash: e5b072b27cad7c2d7c2f7c2b7c0d7c0d7e2c7ead753961a9237975993aa316a9
+    art_dhash: ff66ff26fd26f722ff22ff22ff26fd02fe02ede0fc18fe08fec0fe06fe06ff02
 - card_id: the_indomitable_fortress_of_the_crab__back
   printing_id: shattered_empire
   files:
   - role: front
     file: the_indomitable_fortress_of_the_crab__back.jpg
     sha256: 2c1dbe624bd605bc93aed6290a0c56da12b40ee16ef89895ef6156a01cf27a5b
+    dhash: e8d279a06d0d6f8d778b770b678d4d0b7ecc7e8d765961294a1d60b936831689
+    art_dhash: e7c0e7c0ffd0fff0f3f0f3e0fbc0fac0fbc0d3c0f2c2e2a2cab04e605242f302
 - card_id: the_palatial_estate_of_the_crane__back
   printing_id: shattered_empire
   files:
   - role: front
     file: the_palatial_estate_of_the_crane__back.jpg
     sha256: 48f554957333a601517d59116e9f10bb77526ee80628f6d642feee417f16fc6b
+    dhash: e4d2713c7bcd5b8d7c4b64eb3ef91deb73ec76dd24d9644d4b29624936db14d9
+    art_dhash: e4e8c9e0dd34dc387d78de58f65ef70ee7be3f3e3f1e3f6eceef4eff3d7f297f
 - card_id: the_sacred_ground_of_the_phoenix__back
   printing_id: shattered_empire
   files:
   - role: front
     file: the_sacred_ground_of_the_phoenix__back.jpg
     sha256: 1724f4c65587a9fc0454ea80bb068a17aa642a4572eb575e080b08d9fea89680
+    dhash: e59873787c0d7c0d7c0b784b70ad23eb67cc66cd249936492b197019369b16d9
+    art_dhash: bf003f007f00ff00ff007f00ff08fe28fc08fc88f034e0d6649f21d6a0d4e5f8
 - card_id: the_shattered_stormfront_of_the_mantis__back
   printing_id: shattered_empire
   files:
   - role: front
     file: the_shattered_stormfront_of_the_mantis__back.jpg
     sha256: 1a360bb6b2223ee8caa52dd09c74ff6b8707eaf42a9aa91fe9733bd3ed37f9e0
+    dhash: a9a87168238d578d5f8b1f8b1f8d5f8b7f8c068d223930292a19731936b31699
+    art_dhash: 61e0d3e0dbe0cee4dfe89bf09bf09ff09ff1bff05ff43fe8ffe9dcf1df61ffe1

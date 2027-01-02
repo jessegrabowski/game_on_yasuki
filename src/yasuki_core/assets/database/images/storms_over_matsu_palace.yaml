@@ -6,327 +6,437 @@ images:
   - role: front
     file: akodo_matoko.jpg
     sha256: fe4f9a4ef56e7252665ed93ac320a922ac3afb7867408528c45ddd23971a653f
+    dhash: a58eb1308f84edc8cf148c749d549f628be69d44e4a8e37ce2b4f5c8f5684e79
+    art_dhash: 8de49b079b0f1b091c099c395c6b7a6b7b2b3927bb2ebd301f3156b155b165a3
 - card_id: another_time
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: another_time.jpg
     sha256: a779f42a66d05bd2d647cc1a5bccf09a1d3f2920068f4f42658257d3ebb9fe47
+    dhash: c3bee198ff80cf5086e8e6f287e4ad7e88ae8516ececed2cf494e48cf0f04ef9
+    art_dhash: 9bc89f4a167236628eca8eb44ff8d75995b92db1559dcc5fdc53a273109b182b
 - card_id: block_supply_lines
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: block_supply_lines.jpg
     sha256: d68cbf52b9b6948bc0ffbe1e095e8cf7aa32745e2a17088cb17651910c90c3f2
+    dhash: c68ee95cfe40fec0f180f7e0b014f09ea5f2ef98ececeb3ce544e56cecf04ef9
+    art_dhash: f4f8cee0cdc2f1d1e8c5a6c8d5f1cac1e38af913fe0bf096e4bfcd9dcdb2db74
 - card_id: bloodstained_forest
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: bloodstained_forest.jpg
     sha256: 416b522e390820910d46643408e18e55eaab25da5578ba578382418d7e68dd13
+    dhash: c19ce8f8be809eb6bcdab1d2b56ab4aebd32cd1ce298eb28e1b8d628c4f84cf1
+    art_dhash: 5cfa2cd2acecacccb8eeb9ecd9cae2e873726876eda7d8d6e8d3cc69e81c390f
 - card_id: careful_planning
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: careful_planning.jpg
     sha256: 46e0d9d246959ac06a7f79d34c5a1c02e197e9c9053b9cb0db5dc3a7aaa4df59
+    dhash: c0fee118ff00e526eec2df52c4e2fa82fb02fd06ece8f878ed54f79cf0f04ef9
+    art_dhash: ed59cd13ccc09c509c429e29ab1aa84cacdc8cf496e1abe8b186bb84ea88e301
 - card_id: charge
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: charge.jpg
     sha256: 38f941f4d2dd555f03c8321dd8bdad9b64048a7740e453641727fc599f827937
+    dhash: c68ce0f8ff40ef10c9f49d6ce6f4e63ce73ca734ece4f568f650f65cece04ef9
+    art_dhash: f5e89f8a9f19997ba1fdd774fe7fbd567dbbcef5de3dce5fce5fce3b872b8f2b
 - card_id: copper_mine
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: copper_mine.jpg
     sha256: bd9a2b1f8fa2ad9c99b82d54aeb1c1bdef120aa22f2f0bdc439e3544e6001eba
+    dhash: d258e130bd10ba38dd66a6f8a6a2b5b0bcb4ba38db14cc8cd278c7dcc36c74e1
+    art_dhash: c23cb6593979b5653d2d39354ad6ccd6c4f184d1e695ca9dc991c895589b52ab
 - card_id: deadly_ground
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: deadly_ground.jpg
     sha256: b47968e6c8902d91a026a76b93fa7b479cb7bac4a66c7271e362643568e41c4c
+    dhash: c0bcf158bf00ec8ace02f32cc994b08e98caad04ececf65cf454e68cecf04ef9
+    art_dhash: 8c4dac859ec5ba059e21d232a3179396a1aaa9cbc5c9e085e4a5e4b078611977
 - card_id: diversionary_tactics
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: diversionary_tactics.jpg
     sha256: 542b8a33fa1e25a6e8a31bf20f50a1a9d655608607db25302751cfa34bae1865
+    dhash: c38ce998fc40f2e0d638e094c446e046f44af904ece4fed4f694e618f4e04ef9
+    art_dhash: f860e648e670a638b00d8c8dc48bf0439c43ac43b64b914b9845c845ea45ea27
 - card_id: entrapping_terrain
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: entrapping_terrain.jpg
     sha256: 3fdc63d975752cd80853b7a3d2f42527579f6eef11b3481f3735ce07c8ce23f0
+    dhash: c78ce1f8ff40ec62dc34b14cf30cc126e676bb04ccece658f650c39ce4e04ef9
+    art_dhash: d462dcb178a8aaaaf52bf127f6b7e565e507e397ab13c3b3a9bbc929ce336631
 - card_id: focus
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: focus.jpg
     sha256: 70c5c6ec0a80e74dd169cd956786ba2c358b2b7e8c96d97af25f78b442030e54
+    dhash: c69ce0f8ff40e678ee78ee78eb7cd72cd768b7f0ece4f76cf270d65ce4e04ef9
+    art_dhash: c774867c9639de3c9e3cdc3c9d3cdf3c973487362f361fb6aea22f2e2e742e71
 - card_id: fog
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: fog.jpg
     sha256: ce6dd57000bd3e80871c9dce1dbc4a9a70879866d7de7e04790a1e19bf0afd57
+    dhash: 878cc0f8ff40f5d0e5d4d1c8e0f8e078ce38ff28ece4e458f654e518e0e04ef9
+    art_dhash: f1a8a9c8a9ccc9a8e5f243a6e1e6a8cc91dcc8dce4f4c8f88b7c9b2c9abc9a5c
 - card_id: glimpse_of_the_unicorn
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: glimpse_of_the_unicorn.jpg
     sha256: 592620bfcbe64d798ac388d2fac88ec994bba6ebbcefdd9d9c12c91174c3e359
+    dhash: c1bcca5cbf00ff58f2f8f14cb886bc529cd28db6bdb8ea2ce57ce138b8a86e7b
+    art_dhash: ff2eebdee4dcf4fea4eeed6ff0a6f2a7f881f892f430f4a8f0a878e858c83999
 - card_id: hawks_and_falcons
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: hawks_and_falcons.jpg
     sha256: 6b280c130d801fc72672bfd6ef262e9b6cb87c3469e9d629369ecf54c28315e5
+    dhash: da58f2f8bf88bcf4d3e0e8f2ace2da30d826b274d914ecccdd7cf54ccb6c74d1
+    art_dhash: fcaa79fa23f227e637a49cb8d2b8d9b8e8f0b9f19b793c713a9cb3233b31b8b1
 - card_id: heart_of_the_inferno
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: heart_of_the_inferno.jpg
     sha256: a0087d1fc3814c7722e42502c2f1731adf2d5de886697c566341dcf4d1b5fb22
+    dhash: c58ee0b8fd00ca3cf478f470b260bac2f5c2f704f298f5acf5cce744e6dc6cf9
+    art_dhash: af2e142f4c2fec7eaa7cd278d078e470c670e270e2d0f2e0f340f5e0e5a0edc1
 - card_id: heavy_cavalry
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: heavy_cavalry.jpg
     sha256: ca92311a2d2150de90e65345be9c777bc400a3cbe6fedf7de6953fb6a0ebe164
+    dhash: e4c2f1509c80accaac94ac96a88ea99e8daea54cedccecdce17cf170f0c46ef9
+    art_dhash: 59e8d4ebd4ebd8cb58cbbc4b4c8b5aca54da55c6245a398e1dd51994c9f68277
 - card_id: heavy_infantry
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: heavy_infantry.jpg
     sha256: 61d9f786be24ceea96cf1d273938c1e744158b2090ec7fed0ea798bb7a84cbe4
+    dhash: a4aab170b944b162f166e0c6f0e6f8b2d95ebd4cee88e9f8e96ce0e0f8c05ef9
+    art_dhash: e160cc23c955e551e54bd0e9c0e3a06bf0d3e0bbf04df0cd92d3984be94b2147
 - card_id: higher_ground
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: higher_ground.jpg
     sha256: 181e3ed716a29a34ea11cf779e315a99c065097b4d237f7c44e1c424f29ac791
+    dhash: c0ace318ff00e0a0c4acc2a4e324d602cf22b734ecece65cf454f68ce4e04ef9
+    art_dhash: c4ec84cb8213c2978097c2b382b792b3d3b3cba3ca43220daa1b8a11f3417a79
 - card_id: horsebowmen
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: horsebowmen.jpg
     sha256: fbf9005dd546fb94e0a29c8399bb82e5f6cf5c63396f935f060c23ce824f76a3
+    dhash: e4d2b0f09e00bc32c8a6cde6a8dea6b695a685e4edccfed4d524e4bcf8c06ef9
+    art_dhash: ec0cb958d459d0d1999399b31da11563b54b42df4a9bc499a4bdadd921512159
 - card_id: hurricane
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: hurricane.jpg
     sha256: dd9b466e617a81a6d643e177d82796f464e96ee0c22a507710a31a036ff1ddd2
+    dhash: c58ce1f8bd44fb0e8f029fd2a77aab529b86b9a6b9a2cd5cc3bce1b8e99a4efb
+    art_dhash: d632370357479f0f5b91cd29df4d0ed8337e6a58ca2a3b6953897399d18774c7
 - card_id: iaijutsu_duel
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: iaijutsu_duel.jpg
     sha256: 938683c9fc7b27d9fe2ffd62541cc320685cb1e88702ec90a8cdb9be04a05f16
+    dhash: ce8ce378ff40f7b8d2f8f6ece7accc60cdd4efb0ece4ed34f574e548e0e04ef9
+    art_dhash: eedcebd6a8dee3cd64de0cdeace7e577e53bebd2d6d198751d2ed98b99cd5db4
 - card_id: ikoma_gunjin
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: ikoma_gunjin.jpg
     sha256: 360c95b7c2ee0c388a5958c606e75444187b31d00545f201fed7792fd7f52f15
+    dhash: a19eb1309794ed64c534b2ccb5bca46aa6b68c44f6a8db4cc55cc4acf5604efb
+    art_dhash: de229a230b2f4bbd4d39caaf72e674ba64f6619eeb079a6f946ddc2d4eb96e91
 - card_id: ikoma_technique
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: ikoma_technique.jpg
     sha256: b9239118dbd1dc1a109e8148a1fbb059415070e4c2d5229ef0d451cca5d45c68
+    dhash: c68ce278ff00dad4d998cdace12ccd56cc36eb14ece4f764f670d28ce4e04ef9
+    art_dhash: a4b074c921cd498d199d319791b789a7c1b7db73a35bda6b99919d19a519905b
 - card_id: ikoma_tsanuri
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: ikoma_tsanuri.jpg
     sha256: f0e2e6eadb04beb18df7e160e31d9bc7a07673ed574694069bbc7a24f99df163
+    dhash: a58ab1309d04ba82aaa291aca9e4a2e297a29d44f6a8d294d73cc25cf5604e7b
+    art_dhash: 7ac9f284d6d4d8d0c5d0658545a711a749d55171d3a386b286a0c4a4c6fc25db
 - card_id: iuchi_daiyu
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: iuchi_daiyu.jpg
     sha256: a312c7ce5382c2e4381688b06c771a0446c38d5e6f92f70ddcf7dd02d5866af5
+    dhash: a1baf9708f84b592b8dab0ec94e8b3f2f392f164e6a0e558d55cf290f3604efb
+    art_dhash: c390f9d8b1cce1cce9cc68c768a668f628d665e6e560e5f0a7b8a798b388d3d5
 - card_id: jade_works
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: jade_works.jpg
     sha256: 6ae1b4c4df1c17066113f97bfedfa8d7a953835577c329cb8bd98251e0596ef9
+    dhash: da58e170b700f038f30cd64ed54ef198dc36ba7cdd14ecccd178f4cccb2c76e1
+    art_dhash: e512e413e41be717670763076a25b6652a673d27e5b6b1be238ea9b771995c31
 - card_id: kabuki_theater_troupe
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: kabuki_theater_troupe.jpg
     sha256: 0b754d71c31d8d70465010a7f80f192b53b621df26267d2ac20f239cc1e9773d
+    dhash: ca5af2e8be0ab31eab4aa91af46abba2b63ebb3cf91cecd4d55cf548ebac76f1
+    art_dhash: c7ddc34ac3449745d74cc59cd39c9056a876c876cf36f69892a6ce5de65f679f
 - card_id: kitsu_okura
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: kitsu_okura.jpg
     sha256: 5d9b8175284e177c3e322750dbfd9a119565e5c7891c1d320c47d412d200257e
+    dhash: a58cb370d714e662c16ee34cab50b372a2728d4cf6a8d27cd51cc50cf5604ff9
+    art_dhash: ce258c3124b52161136787638f628f6a572e5768e568e759c769cf7cd270666b
 - card_id: large_farm
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: large_farm.jpg
     sha256: 7e7dcc7260491d4ffe740879b628f99f0e1409718bc5b5762f84fadb58856392
+    dhash: ca5ae178bc82b0f8f01abc5aff88dcfca83eba1ced14eccced3cf36ce3a472e1
+    art_dhash: c878e6bef09ee056e02ce33efd18f86cfe2ceed2b78df7afa8f1aabad23ce8df
 - card_id: light_infantry
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: light_infantry.jpg
     sha256: 51dec249f9c6f59cbf3f1d0832a5d2bef69a4a53968b4fee33db3544d3eb9409
+    dhash: a482b1709a849eca9ecc9b6683668df68da68d8cec88dd5cc53ce1c060c04ef8
+    art_dhash: 5e465ec636e63ae6baa33aa23b622b62ab6b8a6bd26baba9adb1bdb09ca3128b
 - card_id: matsu_ketsui
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: matsu_ketsui.jpg
     sha256: 0d2ae0aff31820a510a83e819cc722198080fd4e0e3ca18d3bbb29ac478e85e5
+    dhash: a1baf1709790e9b0d134a570a8e8e0e8e074ae48f6a8c69cc31cc13cf4e84f7b
+    art_dhash: d9beb9fab339535945d9c2d84d78493850fcd1e4d174c07bc279817a827a9274
 - card_id: matsu_morishigi
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: matsu_morishigi.jpg
     sha256: aebe28d32997a50bcf450ac5e8198a1daffc125ce929f614270fedd852f35644
+    dhash: a50eb2509710f8e0d174e3b8b370d0d4c5e4ad58f7a8c68cc69cc69cf7d84efb
+    art_dhash: d8e4b0f2255b417b433bc37a4cdc479c633c463ce86d30e5464b8a6a09f3c294
 - card_id: matsu_suhada
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: matsu_suhada.jpg
     sha256: cd114b35fe30223ffca19252d0828cacb933619eb597df8e6f6c29ed4b32a819
+    dhash: a1b8b3509c84a254c21ca8dcac74d0b8e3d8ad48e4a0e53cc1bce2e0756047fb
+    art_dhash: d05b8e4b865fa68fcc8bd42d12c6644e1a4fda738079c85d41dc83de875f836c
 - card_id: medium_cavalry
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: medium_cavalry.jpg
     sha256: 9c5803a8ef032f820d9b68e4c81cfc1704eac2d98790a4d8c1bff21d2475fd90
+    dhash: e4f2b1d09f00a4cac4cc938eb34e935e9b74af48edccecdce5ace0a4f0e06efb
+    art_dhash: 6cd48ce51cee0ce6a4b6a3cfa68566a76367e322a46fb1b76b63b34b9b592b3d
 - card_id: medium_infantry
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: medium_infantry.jpg
     sha256: 933314df40c789fc7347a6b709b5f5750a311eeb64c3cd6535936a0d48146b58
+    dhash: a4b2b1709c40f2e2e4b4e4b883729596968e9d0ceccccfacce4cdba8f0c04ef8
+    art_dhash: e6f0c6e88455acccd85b68174a9c547c2a6c4aea2ba97caa5e8bae876e867d87
 - card_id: moto_yesugai
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: moto_yesugai.jpg
     sha256: 92f251b24e5e13fc99d81745c68db940e62ba94d54ad47258654905a9ab5bddd
+    dhash: 858ef170d604fe4adc9cba9ca7d0dbb4db3ca538e4a8d5a4ecacc134e1584efb
+    art_dhash: dac4b427ab1f389bfc9b7cdb5a46660adecac6d8dbd93ad92359a333b63ad916
 - card_id: mounted_spearmen
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: mounted_spearmen.jpg
     sha256: 1a164576ae7272b52381bd040735f511537c753060bd564d337a9ed8802dd711
+    dhash: e4e2b1509ec0b7c0bfe0bfe0ac7e9e5e9f7c9fccedcce8d8d58ce36cf0c06ef9
+    art_dhash: eff0cee26af06ae0fbf0bbe0bff0ddfc7d7d9d5f1e6f3e6f324d3c2f7f33362f
 - card_id: new_years_celebration
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: new_years_celebration.jpg
     sha256: 45d884b98d195554a504cf6d4cfda3fa4890cabf134e3fc88a33e3dd2828f55a
+    dhash: c3acc92cbf069bcea45aae76b246b176937e89aebda0e2f8e258e078b8884e7a
+    art_dhash: 526413e4adaaac4c845cde4cf636d61af6cbe223f633c1bbb63ba6bfa526643b
 - card_id: otaku_kamoko
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: otaku_kamoko.jpg
     sha256: 9a687e7585ae343d7dac006c62c99ffcdbb82465e270f2b6305f4b5b910330cf
+    dhash: c58ef190d750ece0d0f4f0f8a640d0f8c074ad48e3a0e1dce68ce35cf0604e7b
+    art_dhash: daf490f2a0e9a0dd61d5c0d4c0fcc866cb604e60ced0ecbda0fda1f9817b91b6
 - card_id: retired_general
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: retired_general.jpg
     sha256: e4543508e210c7c2ade6fcdd8c9cb92456620e81ac25e4c82521e920ae20b799
+    dhash: ca5cf2b8b702970087848fc4abeca9e4a134bb7ced94ecc4f438f25cf3ac5ee9
+    art_dhash: 2600b600af036f035f831e811fd2bfe3b5a793b59375927199fbd33ed33e913b
 - card_id: shinjo_hanari
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: shinjo_hanari.jpg
     sha256: eaaa63fd88317e49aec78ecadd580172096d4f6ce033ebcba1bbf54166c8886b
+    dhash: a19ef1709704bd0ad58a84d4ab64ab62d08eaa6ce1a8c65cc3b4c25cf2f04e7b
+    art_dhash: c590d5d2a584a5c52ca52ced0cdb42b24ad25366d3641264da68a2c7888f5af3
 - card_id: shinjo_sadato
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: shinjo_sadato.jpg
     sha256: 90f64b5a3906df4c83d70c443b465d6e1961ea72d7da6754c3880a8e0d4e9880
+    dhash: 858ef170d514bc00bc449c4c9f1eaf56891eb96ce6a0c6ace298c094f1b04e7b
+    art_dhash: 7a04fc82fc63fc65fc677c6779273b0f3b0f7b2f8b2f9ed39b995b2fdb5a331b
 - card_id: shinjo_yasamura_experienced
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: shinjo_yasamura_experienced.jpg
     sha256: 84bb67fa3e56d615a8a37f0dfa5de8b00ee754a0803ab62475a8e30f0facbf7e
+    dhash: e0baf150df80e824dd90ecc8b2ccd3b0f364e638e9a8eab6e3aceb56e9c04ef9
+    art_dhash: d222b225b9d199c9d58ddaa6d8a6cee656e6d2c6d69b9599a795a7b95323c365
 - card_id: silk_works
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: silk_works.jpg
     sha256: 4313cb516b0559ef3aafb00022b126aad5aa7e21be2aa6e2068a6efa2d4555e6
+    dhash: ca5ae138af02c9d8cadace92e296b192b33abb5cf91cecccf4bcf46ceba476d1
+    art_dhash: 9bccb3e493ec92ca14ca24ca26d91699969d869be69bf2c9f1cd5294e23c638f
 - card_id: small_farm
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: small_farm.jpg
     sha256: c54692a4061a49d3ad68bddfbc5ddd185301a6fc855eef647a262e15f642d1bb
+    dhash: d250e170b600f300f506972af32ec688e6dcb238db14eccccd3ce5d8cb2c74c1
+    art_dhash: c564e321ce89ce436b092c2d2c75bf37fb37c70b27e5068505e704e9dead8fcd
 - card_id: spearmen
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: spearmen.jpg
     sha256: 1b8584d81559726c6411e25b4f030fbf419c8846b55b5465af65a5586728e1ed
+    dhash: a4b0b9f09b84b346d866d066f846c04cc12cad6ced88d6d4c334c35ce0c04ef8
+    art_dhash: e2628323d133f933b837fa63aa6be899f033b1679263946784468406e50bc532
 - card_id: stables
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: stables.jpg
     sha256: b21fd87d19cd671c307443d2af59f41ee35e7c4351bc98dfdb561fe74e75d6ed
+    dhash: da58e0f8b506a732e456b5a6a58cb764a3d4ba6cfd14e4d4e0fce5cce3ac76e9
+    art_dhash: 8704cb384b3c486dc8eb48a169a56983c98bcdc767afae49ae71a7eba75baed3
 - card_id: stifling_wind
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: stifling_wind.jpg
     sha256: 3d2d04de11d7327bcebbb4f8b3ef9ba063fad91e3c02dfe9c417cefdb362e9a3
+    dhash: c19ee1b8bd80f8f8f9cce98cd94ce854edbcf88cfa9ce5a8d2ace178e6fc4cf9
+    art_dhash: e8fee16ff36fa2afb187f2839383d127b127b3a3e9cbc06bd2abd91619a3d9a9
 - card_id: strength_of_purity
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: strength_of_purity.jpg
     sha256: 99c7f14763963ce2a4483b0f1adca74dae89a6895b0decadb5bcae761e3caa23
+    dhash: c78ce138fd40f2b0d634d078f0e8d0fce29cb334ece4f71ce648f618e4e04ef9
+    art_dhash: f458e4dac3fa9a38a6bc331c6456a0ecf0ec7164e1f820dfe03fe09ec6d794af
 - card_id: strike_at_the_tail
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: strike_at_the_tail.jpg
     sha256: 6c06716f1e01e37b4d39e4efd366c86fe35248629e4fdc4cb4544735d6d6f854
+    dhash: c3bee258ff00ff1cdc2aa8de9cccae76da74ad94fceced34e5d4e50ce4f04ef9
+    art_dhash: f73aff93bf1bbe47b564d0acdc6ad4cab4c735668ee96e7b1e3334aaa75acdb5
 - card_id: the_ancestral_home_of_the_lion
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: the_ancestral_home_of_the_lion.jpg
     sha256: 5fd0028a628afa19074c795423fea1abae3c0247cae168cc2f7b68040987654e
+    dhash: c19cd1dcbf1089d8c758ce4acb54d9a8d948fb28b5c8eda0ecacc2b4f1704ff1
+    art_dhash: 17cb97938b1917098d9d919dd11d591551cb547531b5bd3139392595b98deb8d
 - card_id: the_fires_that_cleanse
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: the_fires_that_cleanse.jpg
     sha256: ea7b5b2bc1dd829b096a7748237ddc7c681c34594b8951568dd6459844788a16
+    dhash: c58ccadcfe00f158cae6f244f706df0cdc5cf314f290e7e8f58ce510c4fc4cf1
+    art_dhash: a34c296c346b96e1d261c661e643ea1ce9226b422b832f439d463a4e3c054c49
 - card_id: the_provincial_estate_of_the_unicorn
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: the_provincial_estate_of_the_unicorn.jpg
     sha256: efd32cd25fe6775818063ff426019f5440c671acbdccac6ee9969dc85554e4c5
+    dhash: c58ec058bf00bfc4fb4ccbd2e5b0d27ce058e12cc6ecf388f34ce97cf1306e79
+    art_dhash: b999b989adab8d27ad67a44748d44b7de315818db10be20b8007f63682129904
 - card_id: unexpected_allies
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: unexpected_allies.jpg
     sha256: ff6dcbdfeed400cb2271994614b0ba2160328ea1c2aa5262829feb7bc77b54a4
+    dhash: c78ce198bf40e202e664c9e2d8e693749d9cb39ca52ac63cceb4e6d8e99a4efa
+    art_dhash: c684c61d267bcb734e73253328f0daa1723d71c169f96379337f7a7d698d2f8f
 - card_id: utaku_xieng_chi
   printing_id: storms_over_matsu_palace
   files:
   - role: front
     file: utaku_xieng_chi.jpg
     sha256: c5dd8cf33b53d6c030b575420da6edab097f64b70ba8ff34242f0236a1d7e273
+    dhash: e1baf240d580e130d0f485b08be8c5b0e744f748e6a0eacce0fcca54f3604efb
+    art_dhash: d382a31ba57de1f9c1b9cab81a9419f633d493f499b9cd5dec4da5d3964bd374

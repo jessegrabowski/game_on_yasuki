@@ -6,1161 +6,1549 @@ images:
   - role: front
     file: akodo_ginawa_experienced_4.jpg
     sha256: e3ee0b20921e5ec437f7d4b5172fccc6dd0ecc1d17012f6691a8cea0e5405cef
+    dhash: aa2cb1509704fe60c958a978ad70dc6a85d69d44f6a0c4accbacc5ccf44069a5
+    art_dhash: de74bc3a2169076d15b5953c9b3eb97e995a9a54aa5430ca297609ee09cb239b
 - card_id: akodo_ijiasu
   printing_id: spirit_wars
   files:
   - role: front
     file: akodo_ijiasu.jpg
     sha256: c38fe681f2dc2b6e7a02ef2a7741653a71a5d735d865c78fe4a9b332916994be
+    dhash: aa2cb3709704f8f0d2b4e238a2b8c2f4c666a540e7a8d52cd554c55ce46869a5
+    art_dhash: d1e4a19a24fb64b9563bd23ac63e96b4a69c96fc26b806bb0e77a675ce5b4f53
 - card_id: akodo_quehao
   printing_id: spirit_wars
   files:
   - role: front
     file: akodo_quehao.jpg
     sha256: a9457ddf84b59aa22351529438a23d3a646e7196b25fc79381c668fc94464a04
+    dhash: aa2cb1309750eb30f5b08ca89538d69c891a9f08f6a8c55cc56cc65cf76869a5
+    art_dhash: db36b312ab19ea95d9b01ca514963c362f12251aa58aacaaaa8a9b0eb38c331c
 - card_id: akodo_sensei
   printing_id: spirit_wars
   files:
   - role: front
     file: akodo_sensei.jpg
     sha256: fe4a8946600745c1d4a4d2f54de2c53cdcb979bfd0fad882b0413433c23e6f4a
+    dhash: ca2ce178bc80e518ad88cdc4e798e380ee10b210b900a138e61ca238b0e828a5
+    art_dhash: 633f2e4eb4a685138d33870fc70ec72fc7aac92e8928882b8c2fc5fee2fce3f0
 - card_id: amaterasus_furnace
   printing_id: spirit_wars
   files:
   - role: front
     file: amaterasus_furnace.jpg
     sha256: 38820bc67dfce2332909227604dc03b139bfdf8fe448e66f7f142cbcc1f0f783
+    dhash: 9a2cc158bd04b302b9808e64c7869d468ccea84cfcd8e25cc41cf07cfe8879a5
+    art_dhash: 8e61e305e2c7f38cf985bac85a6b8e3b8f1bb68933c3b363991bcc8588e31a67
 - card_id: ancestral_dictate
   printing_id: spirit_wars
   files:
   - role: front
     file: ancestral_dictate.jpg
     sha256: 5f4960306387757f0c8192a564eafc39cc6810264127153b0c5aaed32faebde2
+    dhash: caece5d8ff40b3f8bbd889b8cdb8cc76cca6edb4ec6cff74e770e25ce0e069a5
+    art_dhash: afa8efedf3edf3edb7edb1ad992d9d3dbdddad9d9d299d3998a989898cd188f3
 - card_id: ancestral_protection
   printing_id: spirit_wars
   files:
   - role: front
     file: ancestral_protection.jpg
     sha256: 4ea14e51e10a72dba3b0b6eb83a8f6b3366b98faaeeb6cee80dbba8fc1a97dde
+    dhash: caecc0acff00f428f418fe18ff38f318f336b7acdce4ed54f55cf61cf0f069a5
+    art_dhash: d9b4d8bdd32dfcadee8df51df69fdc1bdd1ddb0ddf99d30dc34d8751e5b3679d
 - card_id: ancient_knowledge
   printing_id: spirit_wars
   files:
   - role: front
     file: ancient_knowledge.jpg
     sha256: 10389f13a765aa745a207bdba943cb340fcabfd2e3120d1730b83597423cbca0
+    dhash: 822ce2d8bf049232b05a9162b1aaaec69966cb24f298e328e1bce688c4fc69a5
+    art_dhash: 6e53225db23974ba256da9756be177b9e5bdb5f52e954ee356ebb7a7b9713b73
 - card_id: arriving_at_the_imperial_gates
   printing_id: spirit_wars
   files:
   - role: front
     file: arriving_at_the_imperial_gates.jpg
     sha256: 5ceccbdad137ce48a7ed5e0a7dd5b58dc01dc5dac798c1268b22b5dd45e6b020
+    dhash: caacc554ff00f020e61ce490d0d8d1d4d0f2e5b4ccecef3cf270d54ce0e068a5
+    art_dhash: e49af028f075cdcdc739ce69cdc9d729a47d21e56747e5cbe2fba2d1b2d9aad9
 - card_id: asako_misao
   printing_id: spirit_wars
   files:
   - role: front
     file: asako_misao.jpg
     sha256: 078951bc5cd69edaa5ed36a1b8582781ffa8338a140f0612a237c0d2fc884239
+    dhash: aaacb17096d0fcc0dcc0a9a8bd588e4a86aebd40f2a0c4bcca8cc2bce27869a5
+    art_dhash: 94e434ab34e974e570f5f2d4fb34f92c592cf18495c33c66972544b70c9e9df6
 - card_id: asako_riders
   printing_id: spirit_wars
   files:
   - role: front
     file: asako_riders.jpg
     sha256: 930e7f25fa831f05e46c853b74931d3eb4b4cbeb08c1ce621f54009a5d1890cc
+    dhash: aae8b1709d04b9b0f9b0e992d262e1d2f2c69d4cec88e958d64ccd7ce0c068a4
+    art_dhash: c990b9bbf9bcf398f1cc91cc9188996882702633c1308158b1c8a5c8f4c02243
 - card_id: back_banner
   printing_id: spirit_wars
   files:
   - role: front
     file: back_banner.jpg
     sha256: e082505ea34a19bfa71f827eeae14fded932fde3aa80cb8ede9bac187c106495
+    dhash: cafcf170dec4f0c8d9c8e158eb78e4f8e0f8e568e3b8c96cd0b4e84cf8f069a5
+    art_dhash: e0eca1e6b1cfb166b146a14e854493648b6c8b6c8964ccecc4ece0edc4f4c47e
 - card_id: battle_at_white_shore_plain
   printing_id: spirit_wars
   files:
   - role: front
     file: battle_at_white_shore_plain.jpg
     sha256: 1e64690be2be14b563b8d7e6ae8cdfff6282f4ec58a85c42d775a509ce29d3fc
+    dhash: caacc8b4ff00ec70e470f8c0f0c0fcc0fd40fd00ecece51cf614e69ce4e078a5
+    art_dhash: cc829c39983dcc19e479a4d1b0d1f8e1e0c1e2c1f0c1b8e1dec0d9c1bb45f941
 - card_id: battle_of_drowned_honor
   printing_id: spirit_wars
   files:
   - role: front
     file: battle_of_drowned_honor.jpg
     sha256: c3f41be6cf8e5311f05d83fc3e567af8dadc3654f646fa091a3bb4cbe960f56d
+    dhash: caecc96cff00e048e0ccda64d944d5dcf8ecb534ccece728f2b0e698e4e069a5
+    art_dhash: c8c4c066e04ec2a6c2a3c273d263b6e3b563b94ba28b6d4d65cfa8d7f0b3653f
 - card_id: battle_of_quiet_winds
   printing_id: spirit_wars
   files:
   - role: front
     file: battle_of_quiet_winds.jpg
     sha256: 1c22ef1255bf806e9db3ade86a0250234cb42471a90497cb784103c9b5c4585b
+    dhash: 8aadc46cff80e194c198c79cd32c9d8e88caaf04ece4d694f564e22ce0e068a5
+    art_dhash: e318c39bc38ec99cc98c998e8d0d86056156a737a39f39a7cb97aa6558cd5887
 - card_id: battle_of_shallow_waters
   printing_id: spirit_wars
   files:
   - role: front
     file: battle_of_shallow_waters.jpg
     sha256: d730b5ef48937346b2b5e422155dfaab19ce27bcf12cc059d51cd459e0bfbd83
+    dhash: caacc84cff00eaa4d6b0d8e8f9d8f29cd78ceb28ece4eaa8f430f62ce4e068a5
+    art_dhash: f13ad57394b3adbba5d8b4d5d67594a5f2cdb365b649f3c5b6afa5a3e6afb7cb
 - card_id: bayushi_baku_experienced
   printing_id: spirit_wars
   files:
   - role: front
     file: bayushi_baku_experienced.jpg
     sha256: 410126c3a0c381b7ea928fcae1f7bfe162d6a80a7731adb6b2d1bf63b5ee3089
+    dhash: 8aacf0b0d714ff08dcb0fa28a268f39cf924ed48f528d56cd0bcccacd2742925
+    art_dhash: d6243d4a3d995cb97999f930e674f4a6cc24d448c6a0760d638de298b2339136
 - card_id: bayushi_paneki
   printing_id: spirit_wars
   files:
   - role: front
     file: bayushi_paneki.jpg
     sha256: 941d398a94a9f2873ff6857236aecc8dc496ab1f1ef00f9762e7627c50d61897
+    dhash: 82ecf550de04f87cfb30fd40ac40fb48f24ca548e4a8d1b4c9fcd0d4ead82ba5
+    art_dhash: 9caea16ba72bf72df529f54cf566dd62da62da6cdb6c53655d2d7e662666c364
 - card_id: bayushi_yojiro_experienced_2
   printing_id: spirit_wars
   files:
   - role: front
     file: bayushi_yojiro_experienced_2.jpg
     sha256: aabbbc18cf8044488fd5656c562f9a703a0da31afa09633acb2c72b594529f4c
+    dhash: 8afcf4b0d714fdc0d9d4e2d8e358d334f5646c58eca8dd54da54ceace8b83925
+    art_dhash: 99b4a1d2f1eb39c145ede5bcc6cac24c834cb738a31c2b1d4b5d695a4972d874
 - card_id: beginning_and_end
   printing_id: spirit_wars
   files:
   - role: front
     file: beginning_and_end.jpg
     sha256: 8df0e9a93502d5b6d155ab54b9aac7fd325eb631449d9a34e9670ccfae94c103
+    dhash: c2fce958ff00f248f9ccf4ccf068d866e8b0f238f2b8e924c28ceb0cc4f869a5
+    art_dhash: e632ae27f727b967a9e7a8e7c867e8e7c869e865a4457453d4599059b099b0bf
 - card_id: birth_of_the_anvil
   printing_id: spirit_wars
   files:
   - role: front
     file: birth_of_the_anvil.jpg
     sha256: 9bffeec721ecc9d04aed52875c1432ef1a2fd8e8fadbb6ac4626e249f48da886
+    dhash: 8aace298b966a53e938e878ecf8a879a938e81cebda0e5bcc2dcc5aca88869a4
+    art_dhash: c51a8b1dc58d65af37c70fc70fd70fd70f9717c417840fac1dac23af21a742e7
 - card_id: birth_of_the_sword
   printing_id: spirit_wars
   files:
   - role: front
     file: birth_of_the_sword.jpg
     sha256: dc207d01c5811bc43751ba1a6640d3c44af65f4b35af24cec8722797996a063f
+    dhash: caace0b8aac6e3829306b98ae086c6e2e4f6a8bab9a0e178c2bce2b8a8a869a4
+    art_dhash: 87849681b3816792f715e525f356d2da82d28ac288c7cce584d5c553c4b9586d
 - card_id: birth_of_the_wolf
   printing_id: spirit_wars
   files:
   - role: front
     file: birth_of_the_wolf.jpg
     sha256: 2c8cd06a35ab3e0ffa64b5b6a249aedff8c1c9a7adc3778e804913c7292ee96e
+    dhash: caace2f8be8aca88cacac4e2a5b2f412b8329d3cb9a2c25cc15ccacce98869a4
+    art_dhash: b4c69b5696c694e693769bb088e1ccf0cab8cb388d986559682c788d50997c1d
 - card_id: bitter
   printing_id: spirit_wars
   files:
   - role: front
     file: bitter.jpg
     sha256: 7b1b70bdd62984974d6ca1039d85cc8db02dd0ca29bdd536ba505f0752b88fc3
+    dhash: a23cf8d0dc04f410ca08ea32ee34d612d22cdb0ce710c0dcf294cc4cf8e069a5
+    art_dhash: ec29a61ca734d026da2ada19d63896399619965aad9aae91a63826562b13bb87
 - card_id: call_the_spirit
   printing_id: spirit_wars
   files:
   - role: front
     file: call_the_spirit.jpg
     sha256: 56b152d489d2a3dfbe17bc3cd400295f137f7039b55faca8114e9f1e3fe567e2
+    dhash: c27ce158bf40b7bca91aa714b31c9a9aea42db54f298fb90f994e158e6dc69a5
+    art_dhash: 8bb8cda7e32db32c9b0eceabc70dc71fc71fe30fe21b66ad34edb4e8d6e0662d
 - card_id: chou_sin
   printing_id: spirit_wars
   files:
   - role: front
     file: chou_sin.jpg
     sha256: e583a222ecd535d93d77031b10748e168828cdcb6f764db5bcfc1346fc26ac1c
+    dhash: aaacb970b750bf609d508b1ca8dcb972b2329d46e6a0e9ecca6ccaacf37069a4
+    art_dhash: fe36bf7ab97928ed696d33d5579b550f50ef50efd0fcd17cf278a24ca4da6c11
 - card_id: clay_soldiers
   printing_id: spirit_wars
   files:
   - role: front
     file: clay_soldiers.jpg
     sha256: daf199031985442369a065f535677e99431bbb94ca4997a8b90307c022fbb788
+    dhash: aae8b2b09e04be42b8aebdc29b4eb416ad129dccec88ed94ca8cc96ce0c068a5
+    art_dhash: f62a5e49aac9f897f59c79a2f966e945ab42ab4aaa9be8c9e80dc9ac5d89338b
 - card_id: cliffs_of_golden_tears
   printing_id: spirit_wars
   files:
   - role: front
     file: cliffs_of_golden_tears.jpg
     sha256: 1aa569168792d68ad1858e1e217376434c0956f162a8b24df3cdad3c7b530700
+    dhash: 9a2cce5c9e40ce689f5c8f009bf09bfc99ecaad8e448e258ca5ce2ace6b869a5
+    art_dhash: 9c729c73947bb665ffefaf0d8f85b7613ff812cab1f2b2bcb2afb17eb3f233ee
 - card_id: crab_tattoo
   printing_id: spirit_wars
   files:
   - role: front
     file: crab_tattoo.jpg
     sha256: a9a9c6231a934d49b6253b01b60efd43d7b42fe6515cc860ab6564c9ca6c6b0b
+    dhash: caace138ff00fc38f83aec06c9c6ccc6c666e704ececef54f654f50ce0f028a5
+    art_dhash: f81cf03df02df80dd81dd919981398039803934191e588e1a863ca738c538621
 - card_id: cursed_ground
   printing_id: spirit_wars
   files:
   - role: front
     file: cursed_ground.jpg
     sha256: 06dd89ddf4b8c8258432b55cb65370d4338387a0f207aa97b2d99ba074582e15
+    dhash: 8a6ce118b844e044c4d4c18cc6c2c812a006a806e058e1d8c57cd86cfcc069a5
+    art_dhash: 8072802b884d88cb882580659077854886a08de19ac0881a6208ac029040a483
 - card_id: daidoji_hachi
   printing_id: spirit_wars
   files:
   - role: front
     file: daidoji_hachi.jpg
     sha256: 78bc1e9fdf35971bf30fc89a481a0eb98a18af38bc290c5c76872f9fa28d3a23
+    dhash: aa2cb1509690ae329e8a898e9e86b1f2b1bcd9a8e2a0e1b8e234e6ccec0869a5
+    art_dhash: ee30961c9a55bc56ec86178f59a707874e837cfbf1f9e1f8f2d9e3da8bda2a9e
 - card_id: dark_secrets
   printing_id: spirit_wars
   files:
   - role: front
     file: dark_secrets.jpg
     sha256: f6621faf9fb1b4a8a1423deaec9deaae0fc4e76470e4d217574684e01647f248
+    dhash: caece1f8fd00ff50d634e5acc7e8eba4c52ced3cececf534e518f708e8f069a5
+    art_dhash: fd44bd0ba79dee3cae1a8a9ac99789e68fe7aef5a6d39ad3dbf38f3699368917
 - card_id: devastation_of_beiden_pass
   printing_id: spirit_wars
   files:
   - role: front
     file: devastation_of_beiden_pass.jpg
     sha256: 3a577c8d0eebc01e0bc8448f84fbbcde53646e0da140ebb3472c2264a0a5010e
+    dhash: c26cd258bf04eb2ad19af588ee8cd268d47cf718f290f4e0f298e92ce6fc68a5
+    art_dhash: d712158c279e23c1ab4cb1c6a191cd4d8f069ee736e626ec2672d43b343eae6d
 - card_id: doji_kurohito
   printing_id: spirit_wars
   files:
   - role: front
     file: doji_kurohito.jpg
     sha256: a2fff21a32030f2845b743d0a205fb192d69ba967b082ebcd4e3c73ddf676fd6
+    dhash: aa68b3309504a982dd62a5548d3c8d3a8fb68dcce2a0c32cc2a4c5ace93869a5
+    art_dhash: d1a09991b9e529304969585b295b69475d130f8f99791d9d9d8d9d9a1f9b7aa7
 - card_id: doji_meihu
   printing_id: spirit_wars
   files:
   - role: front
     file: doji_meihu.jpg
     sha256: 70019a084958ff44986cc61cbb6d4121fb6f663250163515c276b9272ef587c0
+    dhash: ba68b1309e04bf2ab9b0a6e0a5e0a762c3929504e6a0c3b4d4d4c69cee9c69a4
+    art_dhash: 7f14de12b192b590f5d06cb044f245f04df44df1dd30d6b083b087d88648272d
 - card_id: doji_reju_experienced_2
   printing_id: spirit_wars
   files:
   - role: front
     file: doji_reju_experienced_2.jpg
     sha256: 7d59fa73277b88c3f630549c8c67892956b9dc3846228b3e0ff46c1f434e1064
+    dhash: ba6cb9709524a232bad2b266b226b63aa67a94e4e6a0db74d694c68cee1869a5
+    art_dhash: d319b258a858f150d0d5605360334e3352536219a61da89acc145d54567a267b
 - card_id: dragon_dancers
   printing_id: spirit_wars
   files:
   - role: front
     file: dragon_dancers.jpg
     sha256: 6b2c5605274aa0dfde0511e81a858c59b6223ee35c8174b6427e4b6ec496b207
+    dhash: da6ce578bf82e478eb66ccacd068c7c8cf0eba18db14eccccd58e548cb2c70e5
+    art_dhash: 8a36493a1e76d7f3d523a3a51da719b730b664ac4ce40be62b8407861f868e03
 - card_id: earthquake_at_otosan_uchi
   printing_id: spirit_wars
   files:
   - role: front
     file: earthquake_at_otosan_uchi.jpg
     sha256: 1abf34bbcb2fc1f4e0c23ee9d37408c3bde70a7682ff4b926f8bb0479ae03054
+    dhash: caacca58bd02b9c2acc2a7ca93ce8cd68a3eadbebda0f9b4e9b4e498a8a869a4
+    art_dhash: d3ced2f2f878dc40bca0ddc0cfc58fc7c7c1a7c737cfb8cfacada6bf991d5d9f
 - card_id: east_wall_of_otosan_uchi_experienced
   printing_id: spirit_wars
   files:
   - role: front
     file: east_wall_of_otosan_uchi_experienced.jpg
     sha256: 0df9aee7eafa9e9a6f6bbacc78fba3a048fa9a8dd6efb58eb1539d3ada35e2fc
+    dhash: da6cd038be82e7f0e1f8dfd0f9b0ee50e4cabb7cd91cfd54cc6cf6c4ebac30e5
+    art_dhash: 8bde856949e6a4da83f2c7f85768eed8f3daf9b9edabddcad86d9cea8964c965
 - card_id: emperors_favor
   printing_id: spirit_wars
   files:
   - role: front
     file: emperors_favor.jpg
     sha256: f704d18a4bf08a09915a66e9e15891e6785ba723ecd93a81878e6ff06e30d349
+    dhash: 8aa8c1d8bf04ba06d70e91969926996eca1ea514b9b2e458ccccc4dce99869a5
+    art_dhash: f2007231b60fa7932b93639362c9ed99299b71537153735735571657520d4709
 - card_id: emperors_under_hand
   printing_id: spirit_wars
   files:
   - role: front
     file: emperors_under_hand.jpg
     sha256: 9fea9926f4afed918d475dc2dd17a6f168abb0113279d6a96ed5db352e78ce37
+    dhash: da7cca6cbf06a61ee40abc02f602e646cc4eba9cdb14f8e4dd7ce6dccb2c70e5
+    art_dhash: 9d0e8c0fcc2ecc27cc13cc21bc01f211f801cc25ac21dc638e63b363bc43dcc3
 - card_id: empresss_guard
   printing_id: spirit_wars
   files:
   - role: front
     file: empresss_guard.jpg
     sha256: 9df03248cefc2e1048febdce38ba4dbc23943e37c44d3aa96dc50b41e397d1f4
+    dhash: aaecb0b09f04bf62f9d8bcd4f8e6e8e2c8e69cc8cfccc91cc58cd454f0c06aa5
+    art_dhash: f530f738f773b9f6f8ecf5c9f8e9f8f9e8f1b9f191e2f2f3587188f328a11077
 - card_id: fall_of_the_alliance
   printing_id: spirit_wars
   files:
   - role: front
     file: fall_of_the_alliance.jpg
     sha256: 9527366991f3ed4e1e1f7ef37fbca0395452a781ea8fed5c3c5c7d92d2151d48
+    dhash: 8aace538bf44bec89f8eaf929de28f869c56ad36bda2cdbcc0fce9ece98869a4
+    art_dhash: ff467ea7f4979d874ec6cf8cf988b5e875633d703ce64be3df8398e3996a7c59
 - card_id: fall_on_your_knees
   printing_id: spirit_wars
   files:
   - role: front
     file: fall_on_your_knees.jpg
     sha256: 1430274e1ef62e51809d49306a909a707eeb7bae87a48ccbc1d2ace3a733c7f4
+    dhash: 8aace4b8fd00f310f570d174d960b862b8e4933cece4ce4cf260f4ece0e068a5
+    art_dhash: f30a7619665c6550655ab172a179a139b138bb70a872ba72e225e8e7d8eb74f7
 - card_id: fallen_ground
   printing_id: spirit_wars
   files:
   - role: front
     file: fallen_ground.jpg
     sha256: 6298d949bdb7cc35b5d44df0a373fe34fff0146f0e53f1e5ff8557528044f25a
+    dhash: caace378ff00f130e4a0f5a8ce08ea1cce66af14ccece678f650e20ce0e069a5
+    art_dhash: e818e9b4e340c896c9b289baa896ed35cc4d9e459ec597459e9d9b399cab7c87
 - card_id: fallen_legion
   printing_id: spirit_wars
   files:
   - role: front
     file: fallen_legion.jpg
     sha256: 058eaabfdcb017a8b76db5fce69e32bd5c9383e7d471dd7dcb2e7c332b4e8f85
+    dhash: aae8b1b09d04b32e8a1e9d5eae4eedaac9b4bcccddacdd0cc69ccd94e0c069a5
+    art_dhash: d113c7378307139f877f1d6f7967eec7d467d5a7ddaecd86c997c9d3e9956af1
 - card_id: fields_of_darkness
   printing_id: spirit_wars
   files:
   - role: front
     file: fields_of_darkness.jpg
     sha256: 18f8c845b19288a815c035fd54f5aad9d817326943dd7ccee2b0d6e4a9202b4e
+    dhash: caa4e2589e84b6f2bf12ae16bf06bf829f06ac0ea8cce05cea3ce5bcbe0c79a5
+    art_dhash: 66f87edc7edc7d0b751a561c1410360377023f8017827f807f807f803f803f01
 - card_id: fields_of_the_sun
   printing_id: spirit_wars
   files:
   - role: front
     file: fields_of_the_sun.jpg
     sha256: cc6a9ea60b349505067187552d544aae9ef7ad8ab3868596ec16b0e7dc0ba322
+    dhash: 9a2ce258b120f950dc18cda8d780fa8a9926a854fcd8e4fcc0b4f13cf23069a5
+    art_dhash: f178f008e815be059cacd8985ab8cf58a789ffc8a788bb94f4d4f114f5145559
 - card_id: fushiki_no_oni
   printing_id: spirit_wars
   files:
   - role: front
     file: fushiki_no_oni.jpg
     sha256: 19da91d3704168201f0c1838a67102daaad3b6bb2f6bb17cdbb3fc72c4c2fb66
+    dhash: 8aacf2d0ce04ec1adac4f3b0bb30ba389ce4bc4cf4a8cc44c6cce55cf0f029a4
+    art_dhash: ca0cba46b234aad1ebc9cbd0eb5c69b47334d31cd73df67db4bd98bb39fa7d01
 - card_id: giuniko
   printing_id: spirit_wars
   files:
   - role: front
     file: giuniko.jpg
     sha256: a13120bdbf53efc505f2f4c5c0fc6bec55d01df95c293dccb10cecfa5dd6a5bb
+    dhash: aaecb970be14bcc2c082a306ac669eaab4d69d66f6a8f9e0e378d490f3c069a4
+    art_dhash: 8c40314520c850c20f024607c62744234d337de3b4a6b7a2a4a0c4a44c29292b
 - card_id: great_crater
   printing_id: spirit_wars
   files:
   - role: front
     file: great_crater.jpg
     sha256: 40ee31c0544064cad5af9ef0dc759598cdc592d6e1ade480bdf3259188b65011
+    dhash: 9a2ce138bb00bbc0bfc2bc62b962b172be86aa2efcd8c8d4d95cc0b4fca069a5
+    art_dhash: fa80fbe0ebc1f7c2c740fd25fc617c7178e1b178e32ae34ab335ca64bce25e03
 - card_id: guard_the_house
   printing_id: spirit_wars
   files:
   - role: front
     file: guard_the_house.jpg
     sha256: 64b6019958bdb82713553279117829270b5a6d3f699c3046eb047e98ef9aee36
+    dhash: caace098ff00f708c7ccf29cf294f1b2b186b704ece4f48ce6b0f698e4e078a5
+    art_dhash: cf82cf464e868bc38b4fa2cdd68de68bc48de603e08b619920b9e3e32381618b
 - card_id: hantei_xvi
   printing_id: spirit_wars
   files:
   - role: front
     file: hantei_xvi.jpg
     sha256: 8dafe0659fb3313babf7b74068aa3ddaeaa51f24230040f77eff7f09df9faa15
+    dhash: 8aecf170df04b732b71aa798a694fcc4ddc4ed48d6a4cbd4ccb4c62ce16829a5
+    art_dhash: a79aa70aa79aee8ccf0cce4cce8ccd8cae4acc8a9ccafc41bc51b9c239c3d8e4
 - card_id: hesitation
   printing_id: spirit_wars
   files:
   - role: front
     file: hesitation.jpg
     sha256: 8c818706306870dba2f2b64f4a08e0f2cd107e701e660157f9449c7a48065371
+    dhash: caece0f8fd40e50ce678ce38d228c6b4c974e97cececed18e634f64ce0f068a5
+    art_dhash: d926cb165226567e4e365e4f5e374b354d7536958815849d86df059b117b077b
 - card_id: hida_hio
   printing_id: spirit_wars
   files:
   - role: front
     file: hida_hio.jpg
     sha256: 33e5ec99a45e8ab520b1667a1f0c65ad1ba8ba2aafab816f431e1532e9ecc521
+    dhash: 8aecf970dc94f6c2f8f2a958a9c8d0e8c862bc54e6a0e17cda4ce2b8f55039a5
+    art_dhash: c624b8d8a8e468dcd9e4d1bd513cd16cd3e6eaa2f9b662ac14bc1464316c90ad
 - card_id: hida_kuon
   printing_id: spirit_wars
   files:
   - role: front
     file: hida_kuon.jpg
     sha256: 641bcc586cb7d8c2cbae9f3dbb2027a95b7383cce859c40c78cac9e77c16f762
+    dhash: 8ab8f170df04b85afa48b24cb68cb24ab3c8b548f5a0c874c6ecc55cf2d86925
+    art_dhash: d864b075f0c5f255f245e66566566446e686a686eec7d655d64596cea58fe7f4
 - card_id: hida_kuroda
   printing_id: spirit_wars
   files:
   - role: front
     file: hida_kuroda.jpg
     sha256: 5ff8aecb1bdd5f1cbed5e5bb56527649b8e59fbf711b3096cb86e8a472a6798c
+    dhash: 8abcf0b0de04bc4299a09164b064a27c8ce4bdc8e5a0f4d4d834c48cf0d869a5
+    art_dhash: d870f863b1a3a3b5b2f433697176606264626162a269867b8e7d507215fa7cf6
 - card_id: hida_sukune_experienced_2
   printing_id: spirit_wars
   files:
   - role: front
     file: hida_sukune_experienced_2.jpg
     sha256: d8826a7f5a488e52070f6f67b1c2c4e84492ec2d9e30bd7a9f9292963636923b
+    dhash: a2ecf2f0df04e9e09b3cb338b134b6b2a516bd44f4a4dd24d2f4c6d4e2e869a5
+    art_dhash: 99f093b2b33bf3b7b7b7a32f631e433a6b3ae11bed9b6cdbced84ac94abb4d5b
 - card_id: hida_tsuneo
   printing_id: spirit_wars
   files:
   - role: front
     file: hida_tsuneo.jpg
     sha256: 75e618d8ec25d7b3cbfe7cb30ffd7d5288954fc26338bab1dda5555a507ffe46
+    dhash: 8abdb130d704fba0cd70f0b0a5b8d8f4da24bd78e4a0d66cc25cd5acfdd969a5
+    art_dhash: b2b4b7a28d8a1ced31b12333c2bac29cc918cfd4e3d4b0f9b0bd74393492b414
 - card_id: hitomis_glare
   printing_id: spirit_wars
   files:
   - role: front
     file: hitomis_glare.jpg
     sha256: cf367ca505fff025b8c7cf36d5d419c0efcdd0e3973febcce9f8dfd98d248daa
+    dhash: ca6ce1b8bf04bcc8f8e2f062f4e2bc4a9f16c714f298e920c92ce338e6fc69a5
+    art_dhash: fc4ef8e4f0e1f0f1f061e161e17160d9e0f1e972e969fce2f9467b0d6f914e8b
 - card_id: honorable
   printing_id: spirit_wars
   files:
   - role: front
     file: honorable.jpg
     sha256: b614d12b7feab9a218de51594b06ad271d4a7cc0287314622e18d7a96b4cbc38
+    dhash: 8a3cf970df04aba6edc6ea92f646bf0abb069b04e330c964c14ce0f4f8e079a4
+    art_dhash: 74c1d1d3dbd38d49db03d3adcec9eec9ee4bfe43dd05bf03bb03eb215a053605
 - card_id: ide_gokun
   printing_id: spirit_wars
   files:
   - role: front
     file: ide_gokun.jpg
     sha256: b95720335c579d25d1543606b5072c36de2d7e4b6f6ba33de9225e88147bb2cb
+    dhash: 8aacb2709d849d4ade8089d4a9e0ed729842bd4ce6a0c96cca6cc8bcf96069a4
+    art_dhash: b914bd46acc2ac823aca1beb13aa9bca9be25a72c97858582b703a703a6a3265
 - card_id: ikoma_tsai
   printing_id: spirit_wars
   files:
   - role: front
     file: ikoma_tsai.jpg
     sha256: 4147423f02e0a0e68f7d6dd7e5ebb51430cba133586577b42d867d3d3ebf3fe7
+    dhash: aa2cb9709f04be82bcc29ac49986baa2bce29d44e7a8c29cc2bcd2b4f54c69a5
+    art_dhash: de80fc80ecc1e4c0b544754176c36ae371a371a399a1b2a2b2b0f8a1f8f178e1
 - card_id: imperial_census
   printing_id: spirit_wars
   files:
   - role: front
     file: imperial_census.jpg
     sha256: 9427fe471d2eb0391a121a17b7eaaf63648c1508cb8a33de6cf20856a2b554a4
+    dhash: caace598be96aa22ae169c9e868eb28e9eda9c9aa538c2dcc4cce0ace99869a5
+    art_dhash: 5c3852a1d6019c2bbc6938ab9cb71c8e9e8bce2666876697f597ac85bcad3c6d
 - card_id: infantry_charge
   printing_id: spirit_wars
   files:
   - role: front
     file: infantry_charge.jpg
     sha256: 4a8c3cc11e3a0b7263832338a8c54cea6870165063060d6c54bf98d05e94fe80
+    dhash: 8aace178ff00ee8ee0aae0c4f9e0f898ed24bb14ccece5a8f450e33ce0e068a5
+    art_dhash: dd86de07dc9388b56095913388eaa1e2b0f2f5e1e1d5e298f19e8a5ab963c5d3
 - card_id: inkyo
   printing_id: spirit_wars
   files:
   - role: front
     file: inkyo.jpg
     sha256: 402bd3cc874374051c0b04f36edc499ff1698d53cc6924857cbdf8ab7c978218
+    dhash: a8ecb8d09c24b8a2c1b2e1bce1aec1aed13eb51ce4a8f8dcc6bcc1f4e0c068a5
+    art_dhash: cc109293a89688d681dac49ec596c196c99af9b285b6859693df939be59b211b
 - card_id: intelligence_agent
   printing_id: spirit_wars
   files:
   - role: front
     file: intelligence_agent.jpg
     sha256: 7cf57fa2ab92a0c63d16da4da43f61e90123eff510bc5d0765ddc957c27392fc
+    dhash: da7ce2b8bd309330aea8a35cab5cabdcaf4cbb3cd914ecd4dd78d74ccb2c38e5
+    art_dhash: b33a37b326b34eb3ceb5d7fdc36f9f279d67936f97cfd38fee4faf45d6651535
 - card_id: interruption
   printing_id: spirit_wars
   files:
   - role: front
     file: interruption.jpg
     sha256: bef67e9643a55ff4efb45df0bdd438026d41328e8fc8c7f51c81fced72307316
+    dhash: caecf2f8fe00e514c41ce398cbb4cb78d63cb734ececf6acf250f0c8e8e06925
+    art_dhash: c10ec1cbc94bc82dbc0dae8dc7874796479e55b515b53535b678b73a663f2d3b
 - card_id: iron_mempo
   printing_id: spirit_wars
   files:
   - role: front
     file: iron_mempo.jpg
     sha256: cce2eb6a85a8131b4c68fbb86e0b90dc92a1bd8b1c3e1af157372f9e1da7cf8f
+    dhash: 8a3cf2b0cf84f760fd38f130f6cce646f484e924e3b0e558c8a4f0b8f8f039a5
+    art_dhash: e7b2c7649db1ec94e91cf118e134fa17e44de447cf638e418c91e8c570a3b1e3
 - card_id: isawa_metigaru
   printing_id: spirit_wars
   files:
   - role: front
     file: isawa_metigaru.jpg
     sha256: 78bf84b321faa9179d8fe81f3ff4f471e262388c6778db80b5c55d44cee64559
+    dhash: aaa8b2709d54bde2bdf09cd4a976b1eaa3f68d64f4a0c6bcd2bcc2bceaa869a5
+    art_dhash: 7b50dbb2bdd0bdf8fc797cd978587b7b517bd0f9c0f1e2f6a3f487fc87eb26f3
 - card_id: isawa_nakamuro
   printing_id: spirit_wars
   files:
   - role: front
     file: isawa_nakamuro.jpg
     sha256: 9331b488122b474ba5106e5c1952e73fa254479152409a569f54e12f77ea96a3
+    dhash: aaacb6d096d0b8a0d9e0a1e0b9c0fcd0e724a44cf4a0c48cc6accea4eae869a5
+    art_dhash: dcd4b0f8b0a851e151f1d9f1e9a0e1a079e4f9c0f9e95cc9d9699db186ab8e46
 - card_id: kaiu_sensei
   printing_id: spirit_wars
   files:
   - role: front
     file: kaiu_sensei.jpg
     sha256: 421d8b87204c739e218c185f4d60dc2297268dd1c7d5211ec67206c77aaed1b4
+    dhash: ca2ce178be00bb90d918cb84ce98ac80f0d8a5d0a800b440e814aa20b0e068a5
+    art_dhash: 9adb865b86728e628b248b6489458ad796f397a2a766236a27237797760e3494
 - card_id: kakita_kaiten_experienced
   printing_id: spirit_wars
   files:
   - role: front
     file: kakita_kaiten_experienced.jpg
     sha256: 38fa3b233900c314f470e0e7d538beff9b87058262a16af727b0faeee25ca63d
+    dhash: aa6cb1309524b072d032ad34a09cc1baebb88928e2a0ddb4c274e2fced586ba5
+    art_dhash: e079a034a2102a3a69184911591bd84958cecbdfc19e435ccb9d8b9a939a5294
 - card_id: kamokos_constellation
   printing_id: spirit_wars
   files:
   - role: front
     file: kamokos_constellation.jpg
     sha256: e56a709fa0ef0d9dece469c3480006f7a1a9874a923d1165bd53076d8658b12d
+    dhash: caecc21cbd86a2eea43e961abc96852a8b268f26ad6ad754cd4ce378e8c869a5
+    art_dhash: 82e7c2f7c823cc31dc1c6b0eaa056c1dfc8bf899592f3f278930c3b091921709
 - card_id: kitsu_dejiko
   printing_id: spirit_wars
   files:
   - role: front
     file: kitsu_dejiko.jpg
     sha256: a64b23fc07e66f403d9d5771599b13aaf09153e974daf591d98b55bba44eced9
+    dhash: aaecb1309f24ee48e48aaccca1e4b34ab1d29550f6a8d12cc15ce8acf5dc69a5
+    art_dhash: d946bce6d67dcda4e4c4dcc5dac6d3cb4b53e366c364aacda2c5e1e171c066cf
 - card_id: kitsune
   printing_id: spirit_wars
   files:
   - role: front
     file: kitsune.jpg
     sha256: d009639fb0b11b22ed6cad59af2b08c6fb05cca6db7ce883ad1af7106eff0bb8
+    dhash: 8aacf1f0df44fa76d676ade4b1c4d502de32fd50f6a8f8d0f0b0e178f5b029a5
+    art_dhash: 94a125a934a924a90c291db175a274e3674369c3e5236b46dc50be383918d6a4
 - card_id: knowing_lands_and_giving_trees
   printing_id: spirit_wars
   files:
   - role: front
     file: knowing_lands_and_giving_trees.jpg
     sha256: cdc32c191237dc99a052d143e5a0264f9c868f1de83266bd026e3a6543b08ad3
+    dhash: 9a2cc93cbd00e408e02ec22e81f2a7b6bf06a81cbcd8e2bce03ce0bcfe8069a4
+    art_dhash: c034a026cc07fc23d027c0178a27826384fb95d8d79997bbc6d1c785be63f987
 - card_id: kohuri
   printing_id: spirit_wars
   files:
   - role: front
     file: kohuri.jpg
     sha256: 7e2eb2c00103b604bb28c422a240ece08f73255e0b693a7dbd805f820005704c
+    dhash: 8abcf9f0dd04fc30dd74f1b8b338d970e874ed58f7a8caeccabcc73cf1a029a5
+    art_dhash: f534383b38397d396939f5d8c1d8c398e3b8e33ce358315d3975317b143bd434
 - card_id: kuni_utagu_experienced
   printing_id: spirit_wars
   files:
   - role: front
     file: kuni_utagu_experienced.jpg
     sha256: c66012b64a0110566c977251d44cbf30d2b10bc7aa781185b3ccf1668a0a4834
+    dhash: 8aecf170df04bb32fe00f240b5e0f5e0b5e6bd44f5a0d124ca9cc7bcf8d06ba5
+    art_dhash: db105b993608fd04dac5c2e5ee62e668e8a0eabac9a8c9b1c9a1e9a169b15963
 - card_id: lady_of_the_forest_sensei
   printing_id: spirit_wars
   files:
   - role: front
     file: lady_of_the_forest_sensei.jpg
     sha256: f38f50b620b51719ed0df5e812f08df089368810559e7fc5aece02b623a958dd
+    dhash: ca2ccaecb680a698e388e384e598e280e1d0a290a800b968f864f068b0e868a5
+    art_dhash: 897c817c8878247d34ff84d7c397e75ee29c21b883ba816ee64fe727e527a637
 - card_id: lalesha
   printing_id: spirit_wars
   files:
   - role: front
     file: lalesha.jpg
     sha256: a3484afdff805cd3bc0d6a0ca452954d9bbad27dd1444d9fdeb5b7d036c15d93
+    dhash: aaacb8708b64a7c28dba9c349d66942ebd9e8dece6a8d2b4d9f4cd9ce95869a5
+    art_dhash: afc19dc49994b514b89c3c5b3d5e3b5b392539339c2baca6cdbcc584558c2d9b
 - card_id: last_gift
   printing_id: spirit_wars
   files:
   - role: front
     file: last_gift.jpg
     sha256: c28d9f149d550a93f39bf32c63addb679cf4787576be2754904a4e02342684fb
+    dhash: c26cf878ff60e134fa2cf96ce61c9e1cd87ab33cececeaecf6d0e69cfcf069a5
+    art_dhash: c53b81b3828bfa17da23db23f127d3b7c71fcc0f4c0fbc17b417bc59b47e247f
 - card_id: lay_the_blame
   printing_id: spirit_wars
   files:
   - role: front
     file: lay_the_blame.jpg
     sha256: 1c48b39abdc86a41876535f997c0868bbade0b506c308d4939b8ea0b4f4cd5c0
+    dhash: 8a2ce178ff00ddacc94cc90ecac4ee8aeccaa7ccece4eeccf268d65ce4e068a5
+    art_dhash: aff6fb529a5332473ac395079115954794971c8392a118a5de557d0dddc54ce7
 - card_id: let_the_spirit_move_you
   printing_id: spirit_wars
   files:
   - role: front
     file: let_the_spirit_move_you.jpg
     sha256: e4833baf19a7d19c35d0dc9f89159e90536842b497de9ac728903114fa67e0b4
+    dhash: c2ecd4bcbf00f930e324d2b0c16cd13cde1ccf38f298eb28e9ace970e6dc69a5
+    art_dhash: ee18d912d2128392d393b4b7a4b32751a067a577a337a333893f1caf1c0f3c97
 - card_id: lsinyuan
   printing_id: spirit_wars
   files:
   - role: front
     file: lsinyuan.jpg
     sha256: 8f6d9e15d50986d9956dd8e1c47c9ae51fbfaaa46d02af24f827654d4985eb29
+    dhash: 8aacf0f0d554ec60d574e8f0a070ccf0d9d4ed98f6a8f2b0c91ce4bcfdb029a5
+    art_dhash: d934985aa97bcd35d5b9d0f9d2e8d268d06ec872d86c58f538fd29dbb1ead9c6
 - card_id: luring_tactics
   printing_id: spirit_wars
   files:
   - role: front
     file: luring_tactics.jpg
     sha256: 2c0c537c6d6916c56d022817f19dec8c8613a666b62f8bfc2f293c15ae39bf91
+    dhash: caece1b8ff00ffc0c04ce6a88c8a8aa69fa6af34dce4e69cf270d6cce4e069a5
+    art_dhash: d7c0dd40fb42ea4a8487a3a5cea5c4b78597ba511a950ad30e911e933f9177b3
 - card_id: maras_farewell
   printing_id: spirit_wars
   files:
   - role: front
     file: maras_farewell.jpg
     sha256: ffc92b1df1c7d9907ae2b23e8cda021629a22cec71651c1f35f2590a8bec18d0
+    dhash: 8aace158ff00ee44ca3a9922bd8eb95e8d5e8f3cdce4d64cf2b4d694e4e868a5
+    art_dhash: ca62de6b9a69d2359e15331533357b27fb837a93fbeff35ffb1dd92bdd2f3cdf
 - card_id: master_smith_ascends
   printing_id: spirit_wars
   files:
   - role: front
     file: master_smith_ascends.jpg
     sha256: 6ca782fe55d64f4bb976fffadc857e6d8d2e327e5c13b936d86109f34bff3c6f
+    dhash: caacccfcff40bfc8bf9cffc4f7d0eed0a642e54cf298e334f59cf138e6fc68a5
+    art_dhash: ffc4fbc7bf83bf8abf8e7fafffa1ffe7efccee8ecfb0de9c9de8cf62ce704d55
 - card_id: mirumoto_ukira
   printing_id: spirit_wars
   files:
   - role: front
     file: mirumoto_ukira.jpg
     sha256: ce5cca88f5fb516770ecce4d1b78f3609cc261c22e63a5f6722b66ea7bf1fd72
+    dhash: aaa8b5b2b630ae329ada9a968d268322868289e4e2a0c96ce2bcc96ce97069a5
+    art_dhash: d258984ca8adbacab630369914c7725f59335a23b333a59294581ce5449529eb
 - card_id: mirumoto_uso_experienced
   printing_id: spirit_wars
   files:
   - role: front
     file: mirumoto_uso_experienced.jpg
     sha256: 95abf3e3c58e4ffe07804ba7d7fa07b42a703f69b1eefefa2cee439e4aa8702c
+    dhash: aa28b2b09ba4a7f2b7c296389a3c9ebeadbe8b46e2a0c534e16ce27ce92069a5
+    art_dhash: 8ff887e4c7e1e7e1e5f96739653c163e241e329f9a9b3abbaa9f9a1f998b3b83
 - card_id: miya_dosonu
   printing_id: spirit_wars
   files:
   - role: front
     file: miya_dosonu.jpg
     sha256: a79c509cfcf7cce522be6ebfe1c6f1197d82dd240519fcef06b141e6dfc58627
+    dhash: 8afcf2f0d704eda0c324ebd0e2f8d7d4cab4e474f4a8db54d27cd49ce15029a5
+    art_dhash: d9a4ada327b147151769a748b6aad68cd6dcc2dc42cd2fad3a4b159bb291d4b2
 - card_id: miya_sensei
   printing_id: spirit_wars
   files:
   - role: front
     file: miya_sensei.jpg
     sha256: 402ec8dd02e79852ecb42c88b88fee90d3742ce56e88fac99116c28ad08513c3
+    dhash: caade378bd80a310c790e304e990e980abd0cd90a900b960f448e238b0e068a5
+    art_dhash: 88b684acc1bcc97889e90eab0caf0cae086e8b2ccbb4cab70a930adb8e69ca5d
 - card_id: miya_yemi
   printing_id: spirit_wars
   files:
   - role: front
     file: miya_yemi.jpg
     sha256: cd780e7513ab586e9f574e7e14dbeeff83187b9e4bc7b19e2f076227f4a3ad30
+    dhash: 8afcf970d754c664c2a4e0b8e1b8c41cc09ced58f6a8e2dcd978c2b4f1b029a5
+    art_dhash: 046a962a16db549944b5c4b4c4b2c4bcc1bcd18cc89c4c1d4e152ccf928eda8e
 - card_id: mizuichi
   printing_id: spirit_wars
   files:
   - role: front
     file: mizuichi.jpg
     sha256: 7a1ec19af0273774613bd457210ba267e442dc5c374f65212cf90180e2316e0e
+    dhash: cafcf970cd049872ca8aa688b18cb71af8e0e56cf6a8e54cc55cc49cf17029a5
+    art_dhash: 7c7ef43fb455de45c68564e5dda463866685e307cd8e470eff0bbcd090e5c063
 - card_id: mokoto
   printing_id: spirit_wars
   files:
   - role: front
     file: mokoto.jpg
     sha256: 026f783fbe087a50b577d185241b627013570d16bdd1b2bf5af487b16e60badf
+    dhash: aafcf9f0d714e980d380f1c0a4f8fd60ecc4ec48f7a8d344ca3cc49cf1b029a5
+    art_dhash: d982b18221c061d16781e3c0d1e2c1e2e4beecbcfcf879e8fd653d20b883dab4
 - card_id: morito_experienced_2
   printing_id: spirit_wars
   files:
   - role: front
     file: morito_experienced_2.jpg
     sha256: e1751fa6da3813a534f9420df23e7eb4f59fe460a7f12e68c1a541d1f0229f34
+    dhash: a2fcf970cf04b752acca9cc4b1acb2da8ad4ed64f2a8ccbce55ce0b8f1b029a5
+    art_dhash: 4f0dcf2ccdacdcae74a1749334d235c275cae3a566acf64896cd54da105b927a
 - card_id: mortal_flesh
   printing_id: spirit_wars
   files:
   - role: front
     file: mortal_flesh.jpg
     sha256: b6c88290d1ef6b4324e935af73daf0d5ce7a2be3bcd254c3cf8ae84f05142957
+    dhash: caecf178bf20fdcccb44ddc4c4c6e396c21ee714f290eb20c53ce618c4fc69a5
+    art_dhash: fb34ddc3eec7d343970335c335c319c39cc18ae380cbc519c795c205422d0a4b
 - card_id: moshi_shanegon
   printing_id: spirit_wars
   files:
   - role: front
     file: moshi_shanegon.jpg
     sha256: 15c3a702d80dbd523e27c0e557280f4880fcf06431fe41bb5ec5fb542a68c308
+    dhash: a27cb250d654e9e0bca4ba58aa50f2d8da2cecc8f4a8c23ccf4cd4acf13049a5
+    art_dhash: 92e435b23da168b1cacdd2477676d66cf65cf2dcd6cd66cde2cdb6c9bd52b896
 - card_id: moto_hideyo
   printing_id: spirit_wars
   files:
   - role: front
     file: moto_hideyo.jpg
     sha256: fb078d01e4141fe8b2acc03e5a8a8c4f30a0c785be61e5db572b3ac38afeecc9
+    dhash: 8aacf1709e04b0c29bc2bdacbcc8b0e2b9b28544e2a0ce5cece4c2bcf1706925
+    art_dhash: f9f1d3cda5679bd532c97d85729669f26deedba6f1a4e4b9e4b570b171ba6753
 - card_id: moto_technique
   printing_id: spirit_wars
   files:
   - role: front
     file: moto_technique.jpg
     sha256: 876e1a818058701cb1cf659ec55a39e850c56c371bfee9c50b1c3b7ba69a12a3
+    dhash: caace2b8fdc0eba0fc5cfc8cfc0cf32ab4b8a594ece4fa6cf22ce75ce4e068a5
+    art_dhash: d3c0d7a13b11746ff827fc57bcd3ec87dc05fd45f717e315e384fcbde5a734dd
 - card_id: moto_vordu
   printing_id: spirit_wars
   files:
   - role: front
     file: moto_vordu.jpg
     sha256: 4727112ea9ed7735ce800facde5e1708561205e10fd95f52fc7c09a154931e15
+    dhash: aaecf130d710ecc0f874a078a5d8c358c33ce468f4a0c4dcd4dcfc74f16869a5
+    art_dhash: d8c4b8ea38f958fd513dc13cc1fcc0fce44cc9eccaec432d4a2d823f065f8b7e
 - card_id: moving_the_wind
   printing_id: spirit_wars
   files:
   - role: front
     file: moving_the_wind.jpg
     sha256: e766fe63efd4349dbf0dabe5712d3d2fc6de1069432e778fd9bf4e2fc15355f7
+    dhash: cafce1b8fd04ef06ce14e568d64c9f8cdf44ef20f298e530f494e758c4dc69a5
+    art_dhash: df829f839b43960bbe19ea2cd965ab24ae55ae65b667bd0ff797f62b2f615d66
 - card_id: nage_yari
   printing_id: spirit_wars
   files:
   - role: front
     file: nage_yari.jpg
     sha256: 7d0f7ee9a23f3ee6850cb98a77fde4c346fc30ceb5c8410fc0df15da14f0849e
+    dhash: 8a3cf9b0ce84fb80e2c8f218d278d170c3f8e968e330e8f0d8b4f06cf8f039a5
+    art_dhash: c590d392e3c6c2c6d646b64ee65e826eb27cb5fda179a139077d06dc8bbcc3ec
 - card_id: new_kimono
   printing_id: spirit_wars
   files:
   - role: front
     file: new_kimono.jpg
     sha256: 905d9fb6c3b317c128957799b068a5d104a4837c3d21998138ae0f5b47e970a7
+    dhash: 8a3cf270de84eee8ce6cd234e510eb94f6ccfd20e3b8e198c15cd8a8f8f029a5
+    art_dhash: def68ee69aa78cb3b62b36dbab5bdd5dd559d559d5a9cdadcac5a6e3e6e2e66a
 - card_id: nightmare
   printing_id: spirit_wars
   files:
   - role: front
     file: nightmare.jpg
     sha256: 91fa101b0ffa0739877c15148aae80eee677621bd86876f05001e8de40e53369
+    dhash: caece0f8ff40e448dcbcf51ceda4cc7ede9aa734ececed7ce4a8e64ce4e069a5
+    art_dhash: d4e8e4628c6b98abb9b66b2bf147e44fd51b94a5d9b9a46d8a4fb6afb69f3a8d
 - card_id: noekam
   printing_id: spirit_wars
   files:
   - role: front
     file: noekam.jpg
     sha256: a3a8b930fd36eed252ac1c649742f95cd78f9714aeca552e8ef7c3a3843ad70e
+    dhash: 8aacf0f0d524e828d044e450b64ce288d6ccf548f4a8cd2cc97cc1bcf2b029a5
+    art_dhash: d034b1b3216b60f94c53cc5ecc6aca6accaeec26e9cc46c5548726c6aec6a5c7
 - card_id: north_wall_of_otosan_uchi_experienced
   printing_id: spirit_wars
   files:
   - role: front
     file: north_wall_of_otosan_uchi_experienced.jpg
     sha256: e31bd552a8a3e1391143c19eea352ad2d2e38d810017d13e0fce0e673cd6ae0f
+    dhash: da7cc8b0bf22ee68f36cd264d85cee00e94ebb30db14ed54cd74f54ceb2c30e5
+    art_dhash: bc2a8d77d637933bc67665a38c7aa3f3b073b20ebb239b049c00df05b366cb53
 - card_id: obsidian_statues
   printing_id: spirit_wars
   files:
   - role: front
     file: obsidian_statues.jpg
     sha256: cfc4a52fa24e3b383c0663ce3fa3a0441c424b87fa48d0815619765cfa9f0430
+    dhash: 8a2ce178bd00b584af02a74287528e6a865ea85cf8d8e8f8c23ce138fe907925
+    art_dhash: adc8cf89ef21d721de018e11ee41eb25d5258f25ad3d8e773e737e6b6f694f6b
 - card_id: old_debts
   printing_id: spirit_wars
   files:
   - role: front
     file: old_debts.jpg
     sha256: d192c0d34ab1b80e8510b3cd9323aa3ac07ffe1ff901b20e29b9e3b54c40344e
+    dhash: aaecb1709984b952f1dcd5dccdbcccf29a70a4f8ecc8cddcc5bcc5acf0c468a5
+    art_dhash: f1e8e14ee1cee358f34ec3c92b9bb98fa99f9d1e9ebf94e819ec13f9133c26b8
 - card_id: oni_spawn
   printing_id: spirit_wars
   files:
   - role: front
     file: oni_spawn.jpg
     sha256: f64fcfe2a40c9d588847ad0505415e87c3ad2295b7dc9f3cd2a16739b572e8b5
+    dhash: aaecb0f09ae4af4abb8a9c5a9f82aca299ea95cceecce358c76ce2b4f0c468a5
+    art_dhash: cb64db46df82dbc9b285b84c5ccc7f263f02bfc2bd859e71dadc949c70e431e3
 - card_id: otomo_dsichi
   printing_id: spirit_wars
   files:
   - role: front
     file: otomo_dsichi.jpg
     sha256: 103fdf3d0be68276dff93eef5e1326cda9502ae91c03d96ef00786d2e752928e
+    dhash: cabcf150dd04fb80de04bae0bce8dcc0dea0ec48f3e8c2dcccace53cf9b029a5
+    art_dhash: 91d266a26f253651b651eaa4cae2faf2f0a2eca4ecacdce93cb13eb136f2b454
 - card_id: otomo_hoketuhime
   printing_id: spirit_wars
   files:
   - role: front
     file: otomo_hoketuhime.jpg
     sha256: 9f8aaca4fd18ca557b8802c477842525f445c4b599b9103408690250c76be16f
+    dhash: 8abcf250dd84aaccde84bb58bb70f280dce4fd48e6a8c6acc4f4c45ce2b829a5
+    art_dhash: b944924393a1b9a5fe6df72c732ef26ed718f3b8eaf1e795ee4dfedbfcf3d946
 - card_id: personal_sacrifice
   printing_id: spirit_wars
   files:
   - role: front
     file: personal_sacrifice.jpg
     sha256: c6b9fbd3ec0b85617c4d9d5c93128de485cf0c041482cd84ed73b2b68acffde7
+    dhash: caace158ff00e918f49ce1ccd15cd86cf3ccf1ccece4f6a8f650d454e4e069a5
+    art_dhash: ee3cd52ed08fe90de5af8cd7d397816fa16ea3ed326e3b37b81fb0ceb3cfe263
 - card_id: poorly_placed_garden
   printing_id: spirit_wars
   files:
   - role: front
     file: poorly_placed_garden.jpg
     sha256: d35e608a66db5198df8ed61259cff2d3ee90e43fafb9c24c028bbf43dc4a7fa8
+    dhash: 9a78b5d8be20f830bfb2baf08e349f3cbd2cb23cdb14ccccd978c5dcc36c6965
+    art_dhash: e038f43c7e9977b967bde4b9f4b53d693e4f3e1b3e1b1f2b5b1f6dabf5b377b7
 - card_id: quiet_tombs
   printing_id: spirit_wars
   files:
   - role: front
     file: quiet_tombs.jpg
     sha256: 77cfecf8f64ee08088b269832caf80be35fa7fb6bd5ac63ff7c7c5ce500d7eaa
+    dhash: 982ce1b8be80aea0b8e68a4697c2a5e29bd6a91cfcc8e178d524c25cfa8869a5
+    art_dhash: 9bf0dcd8cc90d29ba8e39d23b629d36196c2a6686d9149d195d2ee6936cb115d
 - card_id: ratling_scroungers
   printing_id: spirit_wars
   files:
   - role: front
     file: ratling_scroungers.jpg
     sha256: d683ffd1e3134ddf9de1cff314b3e78ad09532b2fbd171e3c7e7d63a80a7b10a
+    dhash: a8e8ba908f84afe2971acf0ece96899ad68eacc8eec8c97cd06ccacce0c478a4
+    art_dhash: 8ee0cfdcfbd8e71da727bf059f138f25a48bbe88bc8995c5e386eecaeec54ec7
 - card_id: return_for_training
   printing_id: spirit_wars
   files:
   - role: front
     file: return_for_training.jpg
     sha256: 0628eacd7c076cadc4ac0603dc69ff8f288ad8343d52536877c6aee9782616b1
+    dhash: caace958fd00f150f180f140f9d8f15ce4d2e31cece4f634f564e69ce4f06aa5
+    art_dhash: a968a149a5a9a1ebf387e1e3e163b1c9f1c9f1c9b16feb6fe27becb1c9e5c58d
 - card_id: revealing_the_bastard
   printing_id: spirit_wars
   files:
   - role: front
     file: revealing_the_bastard.jpg
     sha256: f6fe5a1c135e2eb7befbe611c6338ace2b529da7791a1d12d16ccc871157c035
+    dhash: 8aaccabcbd06fce6e142f062f8e2e8c2d84ea96cb9a2d5dccdacc4ece99869a4
+    art_dhash: f8a2c8b6c07295608560c160e078f062b870f850e050d25594e530659c673067
 - card_id: revering_the_past
   printing_id: spirit_wars
   files:
   - role: front
     file: revering_the_past.jpg
     sha256: cc187ce5f9db500399ea423c139469255485c9ce1a233c00adaa23aed8cdfeb6
+    dhash: caace1589ea69062846a8d8e9cc69e1e8bba81b6ad2ac37cc1dcc96ce88869a5
+    art_dhash: 20b16071c2348c3695b28d771de54985a98d68657a437e5f6f1e1d9e179c03bd
 - card_id: right_to_rule
   printing_id: spirit_wars
   files:
   - role: front
     file: right_to_rule.jpg
     sha256: cad62f4b379bda3a61a5a07fe531762f0245625f96b56e035030e49781ddae45
+    dhash: caace1b8bf06b10aaa86eb0ad56acd46d546b544b1a2db34c97cca2ce9b86ba5
+    art_dhash: e904e242d2d5eac5d8659205db04532462a421262925b3a552858685c5452d61
 - card_id: roshungi_experienced
   printing_id: spirit_wars
   files:
   - role: front
     file: roshungi_experienced.jpg
     sha256: 1b1309e1cbf6c54c7372030816ac47d12bb0bb8349d5fe20cb75790c0851f8d5
+    dhash: aaacb8f09924b0d2a6ca9e1e9e3cbe2aac328da6e4a8c9acd8a4c6dcf0e869a5
+    art_dhash: 607944ccc4e48aca968e1ecd2c9f3e3e76367636f636dc37dcb7fcbcdc552ed1
 - card_id: ruin_and_devastation
   printing_id: spirit_wars
   files:
   - role: front
     file: ruin_and_devastation.jpg
     sha256: bcb1400e3931ad9e190a0177cd7935aeec866f1f3f6baf8444beb3dbff9f8641
+    dhash: cafcccdcff00ed40d514ffc4efa4ff24d8fce330f298d724fabced54c4fc69a5
+    art_dhash: 9fa8d7aa5bab2f2d67197fe3bfc2dfc3ff139d9bdf1bcf13aa95fa3ffaf171e3
 - card_id: saigorei_experienced
   printing_id: spirit_wars
   files:
   - role: front
     file: saigorei_experienced.jpg
     sha256: 99d968869b1e798ed65fa0d34750557a8fde2fdccb59043413ada5f4fa55a0e6
+    dhash: 8abcf9f0ded4e1d0d4f0ecb8b8e8d874d0f4ed48f5a8e1b8ccaccd9cf3b02ba5
+    art_dhash: c5d4a1da21da68fc667dcc9ccc9cd59cf0ece074607a216b39672ada205ba557
 - card_id: scaring_the_masses
   printing_id: spirit_wars
   files:
   - role: front
     file: scaring_the_masses.jpg
     sha256: d163f9bfbaefce69fd873dd000a1612193b98120732a0539f21820acf076fa1b
+    dhash: caeceab8fd00fcb8dea0d070f3b0f2f2dd3ab9f0ece4ee9cf454f328e0e068a5
+    art_dhash: e878f49478b27cb434b004adcaa871397492cd19e25de8d2e2539399ac2cb46c
 - card_id: scholarship
   printing_id: spirit_wars
   files:
   - role: front
     file: scholarship.jpg
     sha256: db9cb4910585d6ad5435614842715b34f7917142ab1ad5a48ae85d1874158415
+    dhash: caece0b8ff00fb08c308f714e44ce24cf45cb11cececfd4ce54cf338e8e869a5
+    art_dhash: ff4af607f307c38c952c2515cf8fc64bda6be86bea43c643c66fc66fa42f242f
 - card_id: shasyahkar_experienced
   printing_id: spirit_wars
   files:
   - role: front
     file: shasyahkar_experienced.jpg
     sha256: 432e33994bdd602fc4136274176927d6282271539e72c706cb5ba841a202574b
+    dhash: aaa8b3709384b366a5c28b948e348e3aac7ea16ce6a8c5b4ca8ccb9cf92869a5
+    art_dhash: 52735279abe18d6217c3539b539b359d3c9b141f9e5db62c9c3d5d37717d414f
 - card_id: shaunasea
   printing_id: spirit_wars
   files:
   - role: front
     file: shaunasea.jpg
     sha256: b2e96fe2242d69c384009676ef1cf794e8b78c07d2f35efda7c119763197ee0c
+    dhash: aaa8b9f09b04b69ab74e9b1ca7a6950e990e9d4ce6a8d1acc56cc53cf92869a5
+    art_dhash: 6a4d4e45e945f647d547536b570f759b4eab4957eb67a3064717573673a93b27
 - card_id: shiba_aikune
   printing_id: spirit_wars
   files:
   - role: front
     file: shiba_aikune.jpg
     sha256: ee9dcf87798cfb6ea8a2e2292861aeade5e6b12c7c565b3443b66302aedc9fdd
+    dhash: aab8b1709794f902d912b2d4b344f988d8c8bc48f6a8c2b8cabcc2bceaa86ba5
+    art_dhash: d1c13109311d715b4c99e4dba6cec341e321e524f554718771252546b4f2d464
 - card_id: shiba_ningen_experienced
   printing_id: spirit_wars
   files:
   - role: front
     file: shiba_ningen_experienced.jpg
     sha256: 584bfb8d8dd25a91eafe0c1a53ae4f33e2599dd6dbacb8d1a7db792ffc84236e
+    dhash: aabcb1709f04b1c284ca96c893d489b287168d66d3acd3bcc22ccabceaac69a5
+    art_dhash: d5c565e564658d649de41ced64e625cc35ed37f993f49192919a171a0e59259b
 - card_id: shinjo_shono_experienced
   printing_id: spirit_wars
   files:
   - role: front
     file: shinjo_shono_experienced.jpg
     sha256: 83f8acc79745a239d50af67ab14ee23be770715961578fe4a7d00cb90940dfb9
+    dhash: aabcf370d714fd00f1c4e1d0a30ca626ae64cd68f6a4d55cca2cca3cf36069a5
+    art_dhash: d536b51a21e162e1eae5c1c9c3d0c382c703c7076133cd33b633da735e332f35
 - card_id: shiryo_no_chi
   printing_id: spirit_wars
   files:
   - role: front
     file: shiryo_no_chi.jpg
     sha256: 3bf05adb722346c345f9de0eb2dfadcef98a7d0f40baceb2fd2cb31dbf26b0a7
+    dhash: aaacb3d0cf04b4c2bd629932b13aba78f8e0add8eccccd5ccd2ce178e0c46aa5
+    art_dhash: dc41ed73f975a9219919f129b135e13de99deb8cd69af26efa68f8a878e039da
 - card_id: shiryo_no_hotei
   printing_id: spirit_wars
   files:
   - role: front
     file: shiryo_no_hotei.jpg
     sha256: 14c6aab04bb16e271bab86302344282227fbff2628174b0e4b4539da5aac2006
+    dhash: aaecf3b09f04b662fa50f19cff1cbc1edb1cad4ceeccc6dcc94cc1ace0c46aa5
+    art_dhash: ea70ec71e679ca61cb5df39de39fe21fed0f9d1fb94f7a4fda0fd20ff29f1f07
 - card_id: shiryo_no_nyoko
   printing_id: spirit_wars
   files:
   - role: front
     file: shiryo_no_nyoko.jpg
     sha256: 70e45ee3f8f341133b9fbfae4ba73f98e6f9ce78a2fa6690fe995705fe749471
+    dhash: aae8b6909c04bc16b91abb32ae869d429f529d4cec88e6dcd5acc95ce0c46aa5
+    art_dhash: f41bec19f90df983f38df319f311dc959c859e8b9ccd9965b349b5413c99300e
 - card_id: shiryo_no_shoju
   printing_id: spirit_wars
   files:
   - role: front
     file: shiryo_no_shoju.jpg
     sha256: b72526ded6e6ed64300e11076844a1adbfa7cf3b5f765bd187c810b4992989e7
+    dhash: 8aecf1b09d74baf0f9f0d9f0f8c2c2a2da06bf08e6cccd5cc34cd1e4f0c468a5
+    art_dhash: f870f26cfbfaf3cac3c881e8b9f8fce9f0e2e4e480e582b1f289f28bb2673257
 - card_id: shiryo_no_taisa
   printing_id: spirit_wars
   files:
   - role: front
     file: shiryo_no_taisa.jpg
     sha256: 4793cec4cc011e47a6a9093313aebe8f12663f21b16b0fc41542f54e2e9c9ff9
+    dhash: aaecb3909d009c12dc5ad29edb94d91cd4dcb448ee8ce69cc38ce1f8e0c469a5
+    art_dhash: fc183e5a7c5e7c56784e60cf62cde2c9f2cbf3cbe34bfb17e9dce8dda86fa8fe
 - card_id: shiryo_no_ujik_hai
   printing_id: spirit_wars
   files:
   - role: front
     file: shiryo_no_ujik_hai.jpg
     sha256: abed4976ea2623f8f49688d07b096952dd37bed876a7fa61b535b3ea124c816e
+    dhash: aa6cf2a08fa0ba3ab3c4e7c4c7aeb4d2c7c2a54cecc8cfdccb4ce1f0e0c468a4
+    art_dhash: fe6cf694f7d6f6c2c762c7e2cdc2cd9685b22fc669ccacc888d00ec023c88a45
 - card_id: shosuro_chian_experienced
   printing_id: spirit_wars
   files:
   - role: front
     file: shosuro_chian_experienced.jpg
     sha256: ebef56ff4f645b85093cc08094cd94984b96032f081ed0668efa0e25de40d116
+    dhash: aaacb1b09514b7128f1287168704a78aa5fe997ce4a8c134d954f160eadc69a4
+    art_dhash: 6fe0de0cdf0cbf189f022f0b4e0f4f170f030f034f07cf02cff5cafd4b3d2b1f
 - card_id: shrine_of_the_evening_star
   printing_id: spirit_wars
   files:
   - role: front
     file: shrine_of_the_evening_star.jpg
     sha256: 1d2ceb58f180b2f084dbf08d3c68163632582f0f414b253fd0836ce47b32b13f
+    dhash: da6cc914bd06e306c74acaa6ee96a6a6a66eba74c91cecccd93ce1ccebac30e4
+    art_dhash: f71ac753cf438b290b9e96b33a96aaa592ad96cb8c8bdcd1da99ce99aa7b4ee3
 - card_id: shrine_of_the_spirits
   printing_id: spirit_wars
   files:
   - role: front
     file: shrine_of_the_spirits.jpg
     sha256: 4a155c7a36993f0a42aa801b7a06101207296715531bc88da7699deb24b80c3f
+    dhash: faacca9c8918863abc08be0abe1c9f1a9b0cbf28b7009fc4b76c89b0d35469a4
+    art_dhash: f9c1ebc1790169a16c8b6f12fa22bb16bb925f8679c4b9b4f3b8e784f585b5c5
 - card_id: shuriken
   printing_id: spirit_wars
   files:
   - role: front
     file: shuriken.jpg
     sha256: d94d614426614c32fcc4ad80777dd7c9993372f011bf658f663c86e69340d7a6
+    dhash: 8aacf170df04e470e4dcc6fcc7fcc69ce2fce338e330c9eccaccd2b4f8e079a5
+    art_dhash: ec38cc3accbeccf6ccebccdf8cff85ff86fe859f879f869f84cfc4ffc6fec7be
 - card_id: sign_of_weakness
   printing_id: spirit_wars
   files:
   - role: front
     file: sign_of_weakness.jpg
     sha256: a8ee2af3fdc9b0705d45d9be174e4785e329f6ca708192a6de71b61ed1d4ebfc
+    dhash: caece4b8ed00e5e8e0e8e6f8e730f278da6cbb5cccecfd2cf634d694e4e868a5
+    art_dhash: cdb4c9b28deba5eca4d194d5ce7eaf35cf3bee3de675e66cf63de676f666374e
 - card_id: signal_corps
   printing_id: spirit_wars
   files:
   - role: front
     file: signal_corps.jpg
     sha256: 4cbe9dfb90564e30771afceb13e791b2b91f6c381f0fdb708d59c8f63f783b0b
+    dhash: aae8b1b09f00ac4cc46cc56cca74dc1ccc1cad48e688cb9ccb1cc484e0c069a5
+    art_dhash: d8e8b9679d67ad3728b79db682a685339539964bb84fbd0fb4af992f950f909e
 - card_id: simple_huts
   printing_id: spirit_wars
   files:
   - role: front
     file: simple_huts.jpg
     sha256: 4b288e8a72455ad7afbb555c9a34d1f59cb006367c5f38098796e62e578241b6
+    dhash: da7ce0b8bd02cf80db42f8b2eaa2dbc2f242b330d91cecccd178f5d4cb2c78e5
+    art_dhash: 9d8835860fc077493313d0a0f20df0d0c4d194d1b4b452a457516661e660ab29
 - card_id: snow_crane_tattoo
   printing_id: spirit_wars
   files:
   - role: front
     file: snow_crane_tattoo.jpg
     sha256: ac8d5cb1e85ae20ee2aa66af10d51d9201feaba7608dd9673fcffb55757b2315
+    dhash: caececd8ff40e6c0d8f4e4ccf0d8cc74d630eb34ccecfd2cf460f304e4e069a5
+    art_dhash: cee2eee18469e4bdb85d8a57d8c5c8d3b1ddecd7dc6f9c6b9c39ec35ae3d1659
 - card_id: sodegarami
   printing_id: spirit_wars
   files:
   - role: front
     file: sodegarami.jpg
     sha256: 8f4d810273cfbddf5df87e614a4f6276a827b054f235641028fb5904a40276ad
+    dhash: ca3cf9f0de84fc4cdb4ceb6ccde6c9acc5e4d548e330d8dcc1ace45cf8f029a5
+    art_dhash: fcc69a2a331b525b66762777d96f9cf98a6389b159b31536a1a78b7fcaf36dee
 - card_id: soshi_angai
   printing_id: spirit_wars
   files:
   - role: front
     file: soshi_angai.jpg
     sha256: eed553bbf5ea8bc8bfa957b2e8a16d4cfc0046f05fab2b6c1fae17e3874cfc94
+    dhash: 0aacf170d604eee0d270e070b318d71cc79ca548e5a8e6c8cbacc2d8ead029a5
+    art_dhash: dc64a662a6f3127d593dd478c87cc9bcc39ce38ceb844f8f4f07af8ba68e97a4
 - card_id: soul_sword
   printing_id: spirit_wars
   files:
   - role: front
     file: soul_sword.jpg
     sha256: 5cc8658a545d90628cba3c9b6adff0f517118b3c29b12c4b44c33e8f18761a8c
+    dhash: caece178bf80e7e0f862f8a6d9ccf358d5a6cd20f29cf548f4bce52ce6fc69a5
+    art_dhash: cf704f7ccd709670b6b0b6b1f1a1b9e335c375c2770e736c636c6b194b910b93
 - card_id: south_wall_of_otosan_uchi_experienced
   printing_id: spirit_wars
   files:
   - role: front
     file: south_wall_of_otosan_uchi_experienced.jpg
     sha256: 43811c805244002b58585a1414828577dd1c80531694c8cae7c321c43c3fadcf
+    dhash: da7cf968be40efc8e7d2c714f334eaa0e17cba70db14dc44d52ce558cb2c30e5
+    art_dhash: d8e61fe6df04dee0c9cd8f19261f271fa35bed4d5295da958c18a56ddb278b69
 - card_id: spirit_bells
   printing_id: spirit_wars
   files:
   - role: front
     file: spirit_bells.jpg
     sha256: 33ea96b1ecdbcfd1c4b45735c9828631a336793a0317807e9defc5d1629eca9e
+    dhash: da7ce178b646b256bba2be829e869c469c86ba30d914fcd4c45cf55ccb2c38e5
+    art_dhash: e44be6cbf72ad4a27291d693be52be113e813dc13dc339e33883388278817a81
 - card_id: spirit_hounds
   printing_id: spirit_wars
   files:
   - role: front
     file: spirit_hounds.jpg
     sha256: cc31641410ad96a283eb902d507262776c3ea37632ae1ba54eb17cd0bcb13899
+    dhash: aae8b1508e44acdaaf1aaf029572b666ba6cdd48ec88dcdccf74c3dce0c068a4
+    art_dhash: 9cc69cae9da49f8e9e4a9f0a9d8a5da42d2cd1596559b453d653d277ba73526d
 - card_id: star_filled_steel
   printing_id: spirit_wars
   files:
   - role: front
     file: star_filled_steel.jpg
     sha256: 7c20c50b667f58263ced85fb6a2accc05689e2b414a5efebd63ea32641c6a1e5
+    dhash: cafce4b8bf00b1dac316c7129d22b9e2d3e6f334f298e5a8f078f650e4fc69a5
+    art_dhash: a1cec759874bd389572e068a07ac8d2ca5a83f207b30b9f0f1f0f1f0e3f02239
 - card_id: sumai_match
   printing_id: spirit_wars
   files:
   - role: front
     file: sumai_match.jpg
     sha256: ebebc06abec18ef9bbe895e777842a933911511e20c1e2f063ec4765c53926ad
+    dhash: 8aace178bca6983ad78adea2d8daec7a8c3689babda2d2bcc8cce59ce99869a4
+    art_dhash: f334707c31bc35cc2f840fd276902cccb9ac50e6b43edc3ed8bfb85b303a189f
 - card_id: suzume_roshi
   printing_id: spirit_wars
   files:
   - role: front
     file: suzume_roshi.jpg
     sha256: 52457a0b414fa20911a33bde5edfd09d8e4a85b45781ee7e990661a5fbc7240d
+    dhash: 8afcf0d0dd44bec0d750bb58b990f890bc94fd40f6a8f330cd54c594f1b029a5
+    art_dhash: f5245ce39ecb6f6d566dd30df38ef3cef198f988f988f899fa99b68998cb596d
 - card_id: suzume_sensei
   printing_id: spirit_wars
   files:
   - role: front
     file: suzume_sensei.jpg
     sha256: b0f78fdb525ac7d6c27f4bf2a15af5805995e8d34e3a8d9c2028b19e36a52a01
+    dhash: caace578be00e710ab98e784ee909b0089d09e90b800ab60f86ce058b0e868a5
+    art_dhash: cb13d69bdc9bdd9bca73c772cd724ce62de62dcc27dc2eb83671a7329f8cca6a
 - card_id: taikon
   printing_id: spirit_wars
   files:
   - role: front
     file: taikon.jpg
     sha256: 0da8ff3bb3ef8d9084ca1eb9db96b495c1b7949e63eca5a481baeeb64dc0fa6a
+    dhash: 8abcf8f0d584f860d430f4a8e9a8e902fc36fd4cf4a8e1b0e4d8e4a8f5f039a5
+    art_dhash: d260b2338d184d194d9ccd1ee996f082d982d992d9925912e825a811d9197855
 - card_id: tamori_chosai
   printing_id: spirit_wars
   files:
   - role: front
     file: tamori_chosai.jpg
     sha256: 8a823712668cb90344794bb0508cc923c24b4e094596a34df6ede93c482d1c6f
+    dhash: aa68b1929410bcf2d0a6a0e4b564952a9632932ce2a0e370e238eda8e96069a5
+    art_dhash: d86818a9a0a160e140f140f340e34161592969b3c1b1711169056a1566596519
 - card_id: tamori_shaitung
   printing_id: spirit_wars
   files:
   - role: front
     file: tamori_shaitung.jpg
     sha256: b41efa3bb4b6dec56ec3ff438395ce7ec0b34a691712e98f89b407df5ee1ae6a
+    dhash: aa2cb152b490b872b2e296768e569cb6b73c9b68e4a8d374cd2cc93ce97869a5
+    art_dhash: d834b0fae0f1a7b3a63644356e2d4e6b1e7b1cff3add19d9b09de79aceba263e
 - card_id: temptation
   printing_id: spirit_wars
   files:
   - role: front
     file: temptation.jpg
     sha256: 96c0eb3bea44b4e2ce3dffdb1239d0ff103588cd07c651e383e84db1124e4df0
+    dhash: 8aade078ff00fba2f902f11ae58ce98ed3b2f33cececfc58ed54f608e0e068a5
+    art_dhash: e7b0a393b385a321b909f209f92dc52dc527c927d8c7dac6d3c7a34be21b2389
 - card_id: tetikkir
   printing_id: spirit_wars
   files:
   - role: front
     file: tetikkir.jpg
     sha256: d72ed595580a78cb3ff8353c7ebdf7503dcadc2b5a19e5eb20939dbcb6fc5579
+    dhash: 8abcf8f0df04bbc2f258b248b608b598d6e0ed44f4a8c29cd4b4c54cf1f029a5
+    art_dhash: fce1717a7698666ce44ce16c7646e5c6652e6546eb06e38462dc6e7a15f09de1
 - card_id: the_noble_halls_of_the_akodo
   printing_id: spirit_wars
   files:
   - role: front
     file: the_noble_halls_of_the_akodo.jpg
     sha256: d1dae72ffa2c83b5e37afe9a02813936b77f0b44647bee62eaf3d9b0d4333dfd
+    dhash: caecc92cbcc2f0e4f4e0f072eb30fcf0bab0aa8ca9ccebc4d244c4ecf13069a5
+    art_dhash: a4bc611fc81ff2df338f04dfd187f5225e7adefeb0fa5f26730a9a45cb55c915
 - card_id: three_stone_river
   printing_id: spirit_wars
   files:
   - role: front
     file: three_stone_river.jpg
     sha256: 11cb76d62fb93f9731a1d03e1d15ae544618133b69a7560131afd65c80e248c7
+    dhash: caace0d8ff00e1ccd9c8f068d260f5c8d4cced94ecece7bce46cf378e0f068a5
+    art_dhash: e556994291a9b1a5b1e9a161e065f4656679a73191a1c9b7cde6e4c6edc73647
 - card_id: through_the_flames
   printing_id: spirit_wars
   files:
   - role: front
     file: through_the_flames.jpg
     sha256: 9f29575ec237c1423f3a5931eae13391b7e8bbf2180ec8a352d067a9afcda32a
+    dhash: caece1b8fd409c6c9c84cc94e696bb1eb7169f1cdce4fe54f694f458e4f068a5
+    art_dhash: 39e7f9e6ea17b883b9d3d8db38d94c8d6e8d96994a83e24db30fee0bc30b3619
 - card_id: togashi_mio
   printing_id: spirit_wars
   files:
   - role: front
     file: togashi_mio.jpg
     sha256: 32df34a6eb3d41eeec2ea3084884cfef361117552ab3a96e2843becad15f66bc
+    dhash: aa2cb0b09960b1e283e2875ea336cea2bb8691a6e2a0e59ce754cd54e93069a4
+    art_dhash: c1f0c1708370a7d0abdc1d6d2a67468b453755f5849b9ea21d6053c573897693
 - card_id: torii_arch
   printing_id: spirit_wars
   files:
   - role: front
     file: torii_arch.jpg
     sha256: 4a264e67aa66b174971e068251a8b7da2dcfbc7d7909897f21424203380d8281
+    dhash: da7ce178b782d198d1fcd070cb94cd54d554bb78d914fcd4c87cf6ccc3ac38a5
+    art_dhash: f6cc618d418f41f661ff617969714cf552a5552b55ea5b2b492b6d2a692a6d6b
 - card_id: torii_tattoo
   printing_id: spirit_wars
   files:
   - role: front
     file: torii_tattoo.jpg
     sha256: 3c16b8c046786747689ed5e4279330882ed277fdab51fc8637e5ccd4e93fa809
+    dhash: caece178fcc0e5ccefcccb4ceb88c324da36b904ececee54f634d6a4e4f878a5
+    art_dhash: c8d2cad78dc795c78d4787c79d4f934fd2ddcbc5c6c3c713a613b45b9a1b7087
 - card_id: towers_of_the_asako
   printing_id: spirit_wars
   files:
   - role: front
     file: towers_of_the_asako.jpg
     sha256: 353020cd74b5ec5c59695444a88d3af4da072acd59c3dc0176ed2459861c9af6
+    dhash: 8abccac8bbe0e720ce10d7329380cf90cbe0c364e7a0eee4fd449954f13469a5
+    art_dhash: b3011707338eb7fe97f82be061e123c30be72b732be62b3d2b990bd893fc53dc
 - card_id: treaty
   printing_id: spirit_wars
   files:
   - role: front
     file: treaty.jpg
     sha256: c8e14f59bf4917a68c115578af59e2c860b57c6c8061f9eefe5afd288974f278
+    dhash: aa78f150de84f8a0e630c724c518e318e318f928e210c2bcc89ce85cf8e079a5
+    art_dhash: d4b2d8b2f09ac4b8ce318e138f12c9170c9a871cc32cf32c8dadc7ace72ae1a6
 - card_id: tsuko_sensei
   printing_id: spirit_wars
   files:
   - role: front
     file: tsuko_sensei.jpg
     sha256: cdeb47e2789b208f883302d09ead1ce265c6e013df4c3a845bb8bedf7dbd9a77
+    dhash: ca6cf178af00cc90cb90e780c598cd80ecd0e710a920a118dc4ce828f0c069a5
+    art_dhash: 84aea4ee84ee91aec3accb2c1b1d331f22f711fea0bcb19a9d134e2b0e130653
 - card_id: tsukos_heart
   printing_id: spirit_wars
   files:
   - role: front
     file: tsukos_heart.jpg
     sha256: 8c8bdb18b43db23328af55f66171562b1f0e4c8d3c90c04dd313d51a75f97f7d
+    dhash: a8e8b1709d04bbf2a8baa2daf2d4f55cb46cadc8ed88ff5ccf6ccba4e0c069a5
+    art_dhash: e3f0f2e4d2c9f199dabeca4ec66ee2cce249b2ddcb2fe96bed37ed37eca76ca7
 - card_id: tsuruchi_okame
   printing_id: spirit_wars
   files:
   - role: front
     file: tsuruchi_okame.jpg
     sha256: 6e1e0301f29e3da465b366139304fa378e5635488f1a43d6376c5c5348734e66
+    dhash: aa7cf090df848906c93e8f248e748f2a86468d64f6a8c76ccb3cd50cf92869a5
+    art_dhash: 59831b17990f1b1e1b361f33165316732e33343eb13e373e9f145c204d412513
 - card_id: turn_of_fate
   printing_id: spirit_wars
   files:
   - role: front
     file: turn_of_fate.jpg
     sha256: 6e3dd127ac5f41c9e430f6538a9a1782ec05b4b758e2a4f5082665e0cc4153c0
+    dhash: ca3ce1b8ffc0bfd0f594c14cc4dae696fd1cef18f298e968c9bcee24c4fc69a5
+    art_dhash: bdee9de97fc96bcbac8c9927ba676163496e888e8eccace98535e11db91d5845
 - card_id: uidori
   printing_id: spirit_wars
   files:
   - role: front
     file: uidori.jpg
     sha256: dd1f7344d5263bb4cc863489d8ccf44d3e509df33fa6ca024d750c3181f0a6ba
+    dhash: aae8b0d09712e6f8c5dcaf68aee49c8698c6b14cf6a0f1b8e1b8f5b0f7c069a4
+    art_dhash: 88d6073e0ead49ed4b6d5364cd76125658d35e33ac8b5d893ba55aa36aa36157
 - card_id: undead_legion
   printing_id: spirit_wars
   files:
   - role: front
     file: undead_legion.jpg
     sha256: 97e099ea98af85668729135f4a94abedf978921a3f31473e149172f2d36c6791
+    dhash: aaecb1908f04a766b492b78ab8cab60a971e8dcceec8c98ccea4e574f0c468a5
+    art_dhash: 4f37ca72e8daec0ceca4ac84eb866f83f8e2e8e6e8d6f646ef02ce05ee8a3693
 - card_id: uona_sensei
   printing_id: spirit_wars
   files:
   - role: front
     file: uona_sensei.jpg
     sha256: cf773d83a8048b14e8e7ef6ddd61cbc13a3ae51c1ece472c06e75977c31faf2e
+    dhash: ca6ce178b980a318e780e780e398e580a710e310a8a0aa28ee0ca278b0e028a5
+    art_dhash: 92df83aec3aec2dee78ce5cc675d265d865f8a56e45ce5accb180b1b8b5e8b5c
 - card_id: usagi_gohei
   printing_id: spirit_wars
   files:
   - role: front
     file: usagi_gohei.jpg
     sha256: 9829ad71f9dd6a63c530f971634ea40e3982708fab05599d4f373db50ed1410a
+    dhash: 8afcf130cd84b1c2b1f2b1b0aee4d0e2c564ed48f6a8c6ace0bce558f1f029a5
+    art_dhash: e149c5c1e9e1d8b9f1b9612dc1acd1b0dcb2c6b142b14cfbf2c9a9618d839996
 - card_id: utaku_yu_pan
   printing_id: spirit_wars
   files:
   - role: front
     file: utaku_yu_pan.jpg
     sha256: 1ae7f77af8faf5e1a7e18eff465979019d49ebba386a0e6dd27985c3f0d7544d
+    dhash: aafcb390d690e9a0d868e848a5b8f4cccb6ce540f6a0d0ace1bcc8b4f12069a5
+    art_dhash: 99d6bb3b3831647551649263986698dacc9ce9bce98dccd77633377368b68676
 - card_id: wall_of_bones
   printing_id: spirit_wars
   files:
   - role: front
     file: wall_of_bones.jpg
     sha256: 4bbb3cce0014a54939e84320c8d48c211fd443e1c92247783f37e34181648935
+    dhash: da7ce178bb86b34ad742e79ae062d8cad642bb50d91ceaccdd38fbcccb2c68e5
+    art_dhash: e36546c7872d6b68bd20fd858e85a21989308a65b060a1c5b1862514ad41e649
 - card_id: war_paints
   printing_id: spirit_wars
   files:
   - role: front
     file: war_paints.jpg
     sha256: b4e12c52b240776c35072f2b1fdc295da211b530b06e93cdbc9b028876ed4e16
+    dhash: c2ece138bf04ee48d4d8ecd8e4f8e9f0eef0e338f2b0db34e138f130c4f869a5
+    art_dhash: bd04be6dcf296d494cedc8ccc89eedff8c4ec4fcf0fcc8f9d1d89cf1b6b98efe
 - card_id: warriors_of_the_great_climb
   printing_id: spirit_wars
   files:
   - role: front
     file: warriors_of_the_great_climb.jpg
     sha256: c0b89e2c540a26ee2557d9fc4e7c0834c1e543a9f5c1b9f0e80cd8bd9c734626
+    dhash: aae8b9409f06bb32bb2ae8b2b6da989ad9a6bdc8cd8ccdbcc61cc12ce0e06ba5
+    art_dhash: d394d310db50bb14bb58da98d898d0cd6e6c6e665b4c748c58d55ad2794532c7
 - card_id: wasp_sensei
   printing_id: spirit_wars
   files:
   - role: front
     file: wasp_sensei.jpg
     sha256: 58d8a6fca9eefaac50785382047a371b08d0550ed1e334c180a0240d10192f03
+    dhash: caade178bd80ee10ea98a684a3509540a590ab10b800a968f24ce428a0f868a5
+    art_dhash: 6cc6ccc6cd92cdd2d9d2d8cad95ed656dc91c94b593cd2929294aa2cb355598e
 - card_id: weapons_cache
   printing_id: spirit_wars
   files:
   - role: front
     file: weapons_cache.jpg
     sha256: 41b41efefd68b0b64578994ae53f5b6d6b2cb1c151185052a17deecf164db965
+    dhash: caace198fd00e8b0d9c2e89af194f71ae52ef9b4ece4f5d4f660f70ce0e068a5
+    art_dhash: b0d2d8d99871b86bb2c3b2d392a9dd2dd1c7618be73de715c68b8667c99be0c7
 - card_id: west_wall_of_otosan_uchi_experienced
   printing_id: spirit_wars
   files:
   - role: front
     file: west_wall_of_otosan_uchi_experienced.jpg
     sha256: 9b4b02e26f2fce186ee41cd5bda33f117f7f400a2d5c9a1f1910576cf8d0232d
+    dhash: da7cd138b7c2b9f8e3beede4cfe2fcc0dac0bb18db1ccc54d96cf6ccc32c79a5
+    art_dhash: f3fc19df81dfc79f43a959631df381e21fe080f84b81db48b8c93cc8726973e5
 - card_id: where_tsanuri_fell
   printing_id: spirit_wars
   files:
   - role: front
     file: where_tsanuri_fell.jpg
     sha256: 2d1d3c81fbc8aed699038d5dd8eb9925ec82e5e91f63b7f0bad7fe5f75b80ac6
+    dhash: 8aade268ff00fd80dcc4ec8cc7bcd5b8d69cfd2ccce4d7b4f694d15ce0e068a5
+    art_dhash: d9a0f380ff207d62fca19dc39e879acf8e9ecf5fcf95fd93ac9dae8f8cd35697
 - card_id: witch_hunt
   printing_id: spirit_wars
   files:
   - role: front
     file: witch_hunt.jpg
     sha256: 44efe1d73b0237c07fd8f58d8f543f3ff186027ebcab5bf43b2668625a6686c9
+    dhash: caace178ff00fa58ded4bfc4df0ecd96c4debf34ececfdacf628e60ce0f068a5
+    art_dhash: ea12f221f64ddaeda9c9ecc3ffc3ff211f25b78533993b890bc989cba2ad28b7
 - card_id: witch_hunters_accusation
   printing_id: spirit_wars
   files:
   - role: front
     file: witch_hunters_accusation.jpg
     sha256: e64c3e5e4da0f8853f6862e2b750cd6b2e51c738fd2aa97e88bbf48165d482de
+    dhash: caacc9bcff00eb98e874e9bcc2f4d4eef4f6b524fce4eeacf644d68ce4e06aa5
+    art_dhash: d2dc9bced3599a59d8bbd39dd1bf82ae94e9a4ada4afa4e7e4f7e4d3e4db64ed
 - card_id: wutho
   printing_id: spirit_wars
   files:
   - role: front
     file: wutho.jpg
     sha256: eb42813da8aec9f3f7210f4cd45a7b9d4785bcccf10930d5f28edb9b433ed6f3
+    dhash: 8abcf8f0d704d642ce44fc44bc68d852f6b0ed48f4a8cd6cd864e538f5f039a5
+    art_dhash: d6603cf12df34e625c62e852f43af46cf424fd26fc90744a754c24d8a511de36
 - card_id: yakamos_smile
   printing_id: spirit_wars
   files:
   - role: front
     file: yakamos_smile.jpg
     sha256: 76370a911ef233282f009a0b47c03ee5421308d9f12d4586c348fdab335ff883
+    dhash: cafce1b8ff00fe80f8e0f8e0fdc0f960f730f718d6b8d528daace528c4f879a5
+    art_dhash: fe80fec0fca1f0e1f0e1f961f4f1f4d9f0c1f960f960f120f9617781f711570e
 - card_id: yamaso_no_oni
   printing_id: spirit_wars
   files:
   - role: front
     file: yamaso_no_oni.jpg
     sha256: 7d117b9220512d4445666a8da96c3b18ba2148c30c5ee66fc6a14c02bc38ae61
+    dhash: ca6cf338be46b2e2b7c2b38af34af602b686bb1cd914e4d4cd5cf6ccc32c79a5
+    art_dhash: e6e2e5b286b24f62e9a1c9a1c7a4e7a6e724d564ce48cc0864205631d4014d89
 - card_id: yeiseo
   printing_id: spirit_wars
   files:
   - role: front
     file: yeiseo.jpg
     sha256: 39c0fdb6f87cb6a90c30bbd93c97662365ab67962aceb0ae5dfde3f75a5d0852
+    dhash: 8abcf0f0df84ff02f642b4849280bf04b344f548f6a8daa4c92cc868f1b039a5
+    art_dhash: b704b70366c3ea65e8606ce36da2ac92a690a622f247eb03eb11ea02ea62d326
 - card_id: yoeetrr
   printing_id: spirit_wars
   files:
   - role: front
     file: yoeetrr.jpg
     sha256: c896f13976cdbd848752946e536ab058e14fdb17114fb7943c255a1e5df0e7d4
+    dhash: 8abcf0f0dd44cf8cc59cf058a748dae4d8bce948f4a8d0a8c96ce4d8f1b039a5
+    art_dhash: 6f043d433d4f1e8d438de366b15a98ce8d0e8d66bcc634f321f928bb38aad2f4
 - card_id: yokai_no_mizushai
   printing_id: spirit_wars
   files:
   - role: front
     file: yokai_no_mizushai.jpg
     sha256: fa9064fdbb7313c9afe25b8b734cf6d82785dfa54fd4c9f38a3c8b3e5f98f429
+    dhash: a8ecf3508d94bd98b7a4cd70ccd0e6a0cc34ad4ce68cc7dcc78cc1f4e0c469a5
+    art_dhash: fd6cedabee9aead26eb19b739a6599b9b9ec9cc99ec187b9d653983b38179c07
 - card_id: yoritomo_aramasu_experienced_3
   printing_id: spirit_wars
   files:
   - role: front
     file: yoritomo_aramasu_experienced_3.jpg
     sha256: 086a1c1d6f0cd036390db02056d8cccba6e1d4fb9bcc8a448f0d9319946a733d
+    dhash: a29cb1509f14bd88f9c4bbf0b170f0f0b9bcac68f2a8cdacdaacd52ce56869a5
+    art_dhash: d944e152f99371e572ed676cf2b8da786ad86278e1b8c2bdf139a1bae1ba53d6
 - card_id: yoritomo_kitao
   printing_id: spirit_wars
   files:
   - role: front
     file: yoritomo_kitao.jpg
     sha256: 7cb18d4a86bf3632b65a6366fbec6617570d64dc587009b4ab14f4c70c1a007f
+    dhash: aa7cb1b09f04be72d6bcac78b138f318c9b4a1a8f6a8cb54d15ce17cf13069a5
+    art_dhash: d4643e2b36334eb546bddc9ddc7ec95ce954c594e39c620d662d891b139bd0b6
 - card_id: yoritomo_yukue_experienced
   printing_id: spirit_wars
   files:
   - role: front
     file: yoritomo_yukue_experienced.jpg
     sha256: 67353146e678522ac985a7a7a975be355ecd279b2f375ea4470e98e5c8a28600
+    dhash: 8a8cb1b09654b3c896b2a2b8abb0ca30c1b4ed18f2a0d774db34c954f13069a5
+    art_dhash: e794a6f7a49d24bd44b54dad4eca535a535a52d8d3d85e593a3928db26da91d6

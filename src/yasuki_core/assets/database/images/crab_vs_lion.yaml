@@ -6,9 +6,13 @@ images:
   - role: front
     file: the_ancestral_home_of_the_lion.jpg
     sha256: 4abe219f8ebd597b422c7d261cfe3b53271bc892803f44d62745721a8c0b4276
+    dhash: c03cd15cbd14e9c4cf08c76ce972d9c4d910ff2cf744f70ccd7cc1bcf170f330
+    art_dhash: 9b934f1c938c859999ddd19e999a50e7507210babcb83ca83982b886b68cb944
 - card_id: the_war_fortress_of_the_crab
   printing_id: crab_vs_lion
   files:
   - role: front
     file: the_war_fortress_of_the_crab.jpg
     sha256: 30a9b545fa3bcfa40417d7186b087e66e796bc1112540b99d48e03bdd2908cb7
+    dhash: 85acc0f8ff04b6e4f670c5f0c7b2d9f49f70b8ccc904ffc4d6e4d274e398f220
+    art_dhash: 26ff663fc63b88bf85ff47e78f0f2c5f31de34ee3aee778f3f3e9c3e78fcf071

@@ -6,759 +6,1013 @@ images:
   - role: front
     file: a_samurais_soul.jpg
     sha256: 6787b7940c4fb87f8608d5539ba7773f5cd3cac0f7d82b6d039cfb9fcb9bb8cc
+    dhash: 9b9298e285e4f8f0c47085d0c470e1b0c338c168c2a8f490f6d0f920f0b07339
+    art_dhash: c1f20df27ce0f0f0f0b09578a57845b8353887c88e48c82891f8d1f8d1b093b4
 - card_id: a_warriors_wisdom
   printing_id: war_of_honor
   files:
   - role: front
     file: a_warriors_wisdom.jpg
     sha256: dc8add4549567eca6f4f3a3a7196d6c24c7aca1efce07cccdf469190421770c7
+    dhash: fad4e98eba8cb90a851eb106c00e8a4e9b06e700d654e558f6a0f5c0fe807339
+    art_dhash: beaebaa572667824f18561172d0f8c9740a3b12322a7c02780474a2f1263326b
 - card_id: acrobat_troupe
   printing_id: war_of_honor
   files:
   - role: front
     file: acrobat_troupe.jpg
     sha256: 9c865e75bbba5cd4c682ce2890b0aac39ab24eeed2814e39ef0f1691beca80cc
+    dhash: b274f08cf0e0df64ca30c9288f38b512ab26e320ecc8e2f8f1b0e120eb38f2b4
+    art_dhash: e070e034e0b2ca322e323e319a789ab8d6981594159495129d388d2c4acc4a8d
 - card_id: agasha_asai
   printing_id: war_of_honor
   files:
   - role: front
     file: agasha_asai.jpg
     sha256: 9cbc8faa26308a6bcee20d3de563a9c11efa672e4936ce79850dfa962d5ee971
+    dhash: bed3b292e754a7e8a3c0ef68b758f40ca154ed68c2d8d970fb38d0a4e0f0e310
+    art_dhash: c6cece52ef52e6ac26e847c87320de6149f1675cbecafd8cf40ae458e8526b6a
 - card_id: agasha_gifu
   printing_id: war_of_honor
   files:
   - role: front
     file: agasha_gifu.jpg
     sha256: c8cb74ffe7540620fb17dc5dd77af5b920ebaa2a8288958d0866d1c7e8b7a8ef
+    dhash: bab3bab28cfcbe7afe72ee6ae5a8d5c4bf96e9c8f2b0db68da30e8a8e278f370
+    art_dhash: 19fe4d6c9e7c76797eb1ee71af59ee72dee5cfa4c9a585e5a7e55fd637126e9b
 - card_id: akodo_dosei
   printing_id: war_of_honor
   files:
   - role: front
     file: akodo_dosei.jpg
     sha256: 52a7379564c27070c4e8248a9606fc8a3bc3a8ad973d34866eedd3f9cfb77c52
+    dhash: 8a53bb32909881c48b468846914ec8daec18f360f2f0d068f034d074f0f0f310
+    art_dhash: 7988218c01e601e613aa138202460a46404a618a314a28cba8db985acc38e198
 - card_id: akodo_regulars
   printing_id: war_of_honor
   files:
   - role: front
     file: akodo_regulars.jpg
     sha256: c7ff8616f3a5a46cb32f01b002de112ed17e3f130d89c588c25687a2a87b3046
+    dhash: 9a53b92299c69e529c5ee6d6cd7eb8e299ead96cf2f0d9b4eae8c9ace8d8e0d8
+    art_dhash: 38c331472a5b2edb3cd33d6b9ed3cee7ec5f8d1bd96fd9f570f771e571e5a934
 - card_id: allegations
   printing_id: war_of_honor
   files:
   - role: front
     file: allegations.jpg
     sha256: 2b54db3c5c0da26c7b123602f5f66ec58456982b211596cae23e3d8d31796b00
+    dhash: f9f4e45c874ec928d92ed926992cd0929f02e540cf28d534d3a4f3b0fe807b3d
+    art_dhash: 0d6707459305832c9136b12eb936a931a133b5333126313e32bf328da8b9ac99
 - card_id: asako_hoshimi
   printing_id: war_of_honor
   files:
   - role: front
     file: asako_hoshimi.jpg
     sha256: 9ab39358d407e9ee4ef9f7405a87f09a364ca25d0d43bcccb34c4354f743c26b
+    dhash: bce3b112a37a9d42c73cc558e9d0de08b9c6cd60e2b8c138e9b8ebb0f0e0f310
+    art_dhash: 42fe637977633d439d028f16c33cc73cc96cd964d9c89dd8b60c3f0639c27162
 - card_id: asako_meisuru
   printing_id: war_of_honor
   files:
   - role: front
     file: asako_meisuru.jpg
     sha256: 7bc28e67d0ee5224debf0ea0871af78a51eb5b8956ceb63bdf23b49b0ced5ce1
+    dhash: bcf3b712d2ccc978d8c8fce8fcccd8a0ee50f298d2d8f128f2b0f1b0f0e0f310
+    art_dhash: 848ea464b97459309978b14898e4f9a8f8e4f8ccf8c438ccb880f2a8ea58ce58
 - card_id: ashigaru_conscripts
   printing_id: war_of_honor
   files:
   - role: front
     file: ashigaru_conscripts.jpg
     sha256: 9562562a87360808814ee251cbf13dc2ef894f7bbefeff9e8356b6651e3b15f4
+    dhash: 9a43b98290f09b30bf60a6c6bc96d65cb664d968c1f8c2b0ed58cdacc8fce0d8
+    art_dhash: 225811b053f0be4c9b387ba178c66ca72ccb3c835899aa9aaa2e6a5e4972255a
 - card_id: bamboo_harvesters
   printing_id: war_of_honor
   files:
   - role: front
     file: bamboo_harvesters.jpg
     sha256: ddb99dc8fbd1995efd11493a0b7f21a5b65ce2472f0c116e5d399231c36bb2dc
+    dhash: ad44e54c97a4bb46935eb3f2bae69f4a9b26e320e0b8e4d0e968f920f320f2b8
+    art_dhash: 7ca40fb365b371a3b363e363397b366b678e43ecd7d8d5f8f5f06e6376e11f65
 - card_id: bayushi_hikoko
   printing_id: war_of_honor
   files:
   - role: front
     file: bayushi_hikoko.jpg
     sha256: 9cbf5653400c960601567bf40f3ed6f8dd932a23a0b0dfb964ba2d785c87cbb0
+    dhash: bc729332f3b0e350c6b09a60f1c8f5c8fb60ed48f2d0c978f9f0f1a0e0f0f310
+    art_dhash: f3b0f390f310e750c6d08eb02ab0aaa0ab60a95aa9c4aba8a589cdd1a3e9f361
 - card_id: bayushi_hirose
   printing_id: war_of_honor
   files:
   - role: front
     file: bayushi_hirose.jpg
     sha256: b3c913320472e11df3d154c2d39825c86e67ed2e7bd4ec021b1c900b7ad6d43f
+    dhash: bcf29812e03ce4e680e484548cbaf0c6c0728f60f2d0f1b0e9d8e9b4f2e0f310
+    art_dhash: e30ee43ce5f2c4e180ee08640cf50cd32c7e0c2919993183648ec4c384710979
 - card_id: bayushi_jutsushi
   printing_id: war_of_honor
   files:
   - role: front
     file: bayushi_jutsushi.jpg
     sha256: ca250d1ef12bbdbc8f2fd30c43a1dd7e328708596ec860e750c38a1d4cd54da1
+    dhash: bcc29d5298c0e078e4f0e8b09158f20c9064fd40f2d0cb68fbe8d1a4f0f0fb10
+    art_dhash: bc4018c0d0e8c47ce0f8c4d2e078d0f8dd983518d548944c6206644210e29066
 - card_id: bayushi_maemi
   printing_id: war_of_honor
   files:
   - role: front
     file: bayushi_maemi.jpg
     sha256: 5313ee594484e61ddcbab99d22c56de09ccec99fb7b54fde4242005bfe01b329
+    dhash: bc429f12c61ccf1cc71cc71cf42cf2e6c38ced48f2e0e330fbb8e1e8e8a0f310
+    art_dhash: 920c860c860c870c872c872c8e0c8f0ccd0cd63ce53ce136d4ead68aa30d858e
 - card_id: bayushi_saka
   printing_id: war_of_honor
   files:
   - role: front
     file: bayushi_saka.jpg
     sha256: d6ba8a45531e851de880d114fcddbca1ae5628e7c4a87d603064a90e1c59ac4d
+    dhash: bcd29d92f8a49ad2c382a7c0b7c8f1e2e770fd40f2d0c128f0a8f9a4e8f0fb10
+    art_dhash: e8a4f23afaaa2e91b7d1a3c995a44dc04fc037cd55c177e0e5d2eb62e972c33c
 - card_id: bayushi_shigeo
   printing_id: war_of_honor
   files:
   - role: front
     file: bayushi_shigeo.jpg
     sha256: 3bdcf65e1bf1b6d9a0b34c8827bf74b3512e6e3c20a49b6af937d86bd870b3c7
+    dhash: bc729f12fcc0f95cb11cc6dc97c895e0ccd0fd40e2b8c978f0b0e1b8e870f310
+    art_dhash: e8c0f960f95a795cf25c214c218e0cce844ed70c13c821e005f025c80dd69cf3
 - card_id: bayushi_sorii
   printing_id: war_of_honor
   files:
   - role: front
     file: bayushi_sorii.jpg
     sha256: 1998149207e8eaddbe290e30a7c23b72d0d061ebe03053c6a2e551619e0666f0
+    dhash: bed29a92c278c79ee69e935a9d328e76832eed68f2d0db30f9f0e1b0f0e0f310
+    art_dhash: c368c2bcc75cc79ec69f869ea6de455d13591b1a2d313ca21cf18a4b972c062f
 - card_id: begone_fool
   printing_id: war_of_honor
   files:
   - role: front
     file: begone_fool.jpg
     sha256: e6d988122d437000c900f1c8e28ee2083223f7e2e847cd0e9064f5630a53967f
+    dhash: f2acf9989e408e40e562e930b13089628b00e540ca28e998e450fd20fe807b39
+    art_dhash: bb0037005e421a609e60cc5509714120d0b0d930f1b8313933313135194310e0
 - card_id: birth_of_the_sword
   printing_id: war_of_honor
   files:
   - role: front
     file: birth_of_the_sword.jpg
     sha256: a102ff3af50f4bf55787d87305a5c3f167f0a28f30d875e8680f359b7f738541
+    dhash: b2d4a2c4c966f8f2e9aadae69b268526f734c6dac5eed5b6cd9eed82c4da64dd
+    art_dhash: a9639332d0f3f2f9f2d9b179dbabf1cd31e132632b752b352bb34b3325237db6
 - card_id: black_and_white
   printing_id: war_of_honor
   files:
   - role: front
     file: black_and_white.jpg
     sha256: b4e4cca7b3913a89bdd22323ea78c24dc80e2824373ab5f08405c883e8e4e5e0
+    dhash: f75cf74cf234e23ae738a698b242cba2cf82e71cdd64c6a8c380e120fe804f3d
+    art_dhash: ee6be2b3c2bec28dd29dc619cd3ccf1cc69c4e9a6ed266633a21322193a18f81
 - card_id: blades_of_the_fallen_phoenix
   printing_id: war_of_honor
   files:
   - role: front
     file: blades_of_the_fallen_phoenix.jpg
     sha256: 593838655c51987195ef2a5d4c5fac07332d549d5668b5b917730e8dea58b66d
+    dhash: 99b29952cfe0ef80ff00fc62f0c4b1b0f30cc168e238e6a8cb48dd44f2e07739
+    art_dhash: 7fe09fe08fe0cfc0ef80f784f708fd08fa21f121e0d6b166b0a2619463b6e366
 - card_id: block_supply_lines
   printing_id: war_of_honor
   files:
   - role: front
     file: block_supply_lines.jpg
     sha256: 8639600ead4eee800099249834b241891a50c5115106273704b82e0d3a66e991
+    dhash: e69ce664cf80e3aae7e2e114f496cd3adf20e700ca28e6d0d490f160fe806b39
+    art_dhash: 2cc89cc2d3c1e3adc0844b89abb1d541c50ac11adc2be0d3ed969d9d993d4b72
 - card_id: border_keep
   printing_id: war_of_honor
   files:
   - role: front
     file: border_keep.jpg
     sha256: bcf5cd5b2e0d2907b99c5038d3f655c2f9d0b3831bdc90205e18e938b96763e0
+    dhash: bab4f2bcdce698fe99dead94fc24fe289b22e320ecc8fca0e9f0d8a0fb30f2b8
+    art_dhash: 33f12cf319c36dcff0e770fd134f22cfb06cb8ad9d89ed93e9b1fcb2f4b7fcb5
 - card_id: border_village
   printing_id: war_of_honor
   files:
   - role: front
     file: border_village.jpg
     sha256: e28340b4ddf6d6845c347d5ca30a58a33f7406e16d90eff9a27165711920db0f
+    dhash: b2b4e29cf4e09e3ade5ebf60b570d558db22e320ecc8e848e9c8e328eb30f2b8
+    art_dhash: 5ba64974b1d1ecd57c1d7c1e665f71ef3ce17e73df344caac9b8c97c623d6474
 - card_id: changing_paths
   printing_id: war_of_honor
   files:
   - role: front
     file: changing_paths.jpg
     sha256: f640ede9a6a48f6f3a3bfb1af2a205098cf32e29c22e5234344528fb62d2f063
+    dhash: f2bce4dc995ee54ec716e18cb478cc1cab06e780d698d264d254daa0ea887339
+    art_dhash: 9d4f32e7732dcf2531a7c0eb076a3d0fe9aee19e757ec87c323d8e5c9d1e631f
 - card_id: charge
   printing_id: war_of_honor
   files:
   - role: front
     file: charge.jpg
     sha256: 551ac7dd9ca7c316625b393ec8a7947ab67a4bff97d755eb7abef5ce83008c44
+    dhash: f8d4fc24cf20e970f162b9a0bcb0b9b29b26e700de20e4d0c944e930fe806739
+    art_dhash: bec0bfa0dd605970c95ce972e160f3a1f1b029b275b424b8b8b2799879bc59f5
 - card_id: chasing_osano_wo
   printing_id: war_of_honor
   files:
   - role: front
     file: chasing_osano_wo.jpg
     sha256: 1ee855e434064f242102667cc0bfb2c9f58af4aa1f9b033206472025332d875f
+    dhash: f444e1b4ee4ad88ceb5eab82d992b59cfb0ce320e920d264c228e648fe807739
+    art_dhash: 5b1bc6098ac5aa4e0a8e914e834f4bb9539953c513a19b49f14aed9c6587e0ce
 - card_id: chokehold
   printing_id: war_of_honor
   files:
   - role: front
     file: chokehold.jpg
     sha256: 89b20c500e9ec106aff1a0536e306a4979090ba7a9fa0b81c1d3f45fca4bee7c
+    dhash: f9d4e0f481e2826e9e6083089160ca52cb06e700f560c454e108f570fe807b39
+    art_dhash: 83fb02e9016c026606672e6136706ebc573c432e6144415120aa96a80ac98351
 - card_id: city_of_tears_gote
   printing_id: war_of_honor
   files:
   - role: front
     file: city_of_tears_gote.jpg
     sha256: c9a914ffdc185883887c55d8e5ad5686c969565ff506f7dcac61bd2f8117aaea
+    dhash: b254f3bcdfe49fc4bf8abf8ade68bc6a99cce69cf338e358e128e218b698e6d8
+    art_dhash: 9ffe1ffc1ff897f057f07fc21bf8bf603bba39d65dd6458e679e771e5b1c993c
 - card_id: cold_hands_stone_heart
   printing_id: war_of_honor
   files:
   - role: front
     file: cold_hands_stone_heart.jpg
     sha256: 95ea9e3a7663c3095216fab4ca8b346fe1f5cb56820366d756335e68975a973f
+    dhash: f6a4edb6cc68e668cccac4e6c4e280e28f22e780f4a8f6c8f530eab0fe805b39
+    art_dhash: 982a9c2a8c2c0c6544654e698aed898789e78da780b384b130f130f110f219f8
 - card_id: consumed_by_five_fires
   printing_id: war_of_honor
   files:
   - role: front
     file: consumed_by_five_fires.jpg
     sha256: c88ca79f07c03233afbc02c4b55f437a50d24eae24a96490aaecb6fdc99b9186
+    dhash: a8a4f352fb06f984f0c4b0c4f086f806c51ee490cb4cc5a8eaa8e150f4d0e558
+    art_dhash: 730bf327f312f30ae3a0f0b4e8d668c660c664d268e270a33083f003e0058103
 - card_id: copper_mine
   printing_id: war_of_honor
   files:
   - role: front
     file: copper_mine.jpg
     sha256: 30ee985967f41560782eb2422a22907b411b062cf5a9e1394b57f7bbcac808cf
+    dhash: bab4e09cc630c4f0cbf0cbf0cbf0cf189b20e320d0dcec48e078f160f320f2b8
+    art_dhash: 91ff8f028c58987e0afc1af85af857f817f057fc177817f817fc17f813bc3bce
 - card_id: courtesy
   printing_id: war_of_honor
   files:
   - role: front
     file: courtesy.jpg
     sha256: 611845109b4c3cc653da49d10f5df06725e16dcde2a4928555f45ec5e5918a56
+    dhash: f954e4b4c5b4c3bc86ba83bcb4eea4aeef24e320da6ceac0d564ed60fe807339
+    art_dhash: 09aa3d8a89be8aac039e02bd0a8d071e4e7a09bb28ad6ca5e9b5c8e5ea8bd4ba
 - card_id: dance_of_the_void
   printing_id: war_of_honor
   files:
   - role: front
     file: dance_of_the_void.jpg
     sha256: f910664caf111e96f336b1f1ee2190398f3821250fa2de701df1162fc2bc6980
+    dhash: f454f32c8d008f028d428942c642f84aeb08e140cc50d760e950faa0fe806b39
+    art_dhash: 1520152015a01520152014a155211c6119411340864109401c40b8517859d04c
 - card_id: deathseeker_troop
   printing_id: war_of_honor
   files:
   - role: front
     file: deathseeker_troop.jpg
     sha256: 00356c3998875b0b6a60121b70a572c691fc017ab9147bf2efcdfec05c14707d
+    dhash: 99d39dc2ed5cc712c5b2abb6a916811cb15cd964f2f0dad4cadcc9ace8d8e0d8
+    art_dhash: d976cd57ce51a71907c889a10fb1459373573339529b519b111f527e30ea6d5d
 - card_id: desperate_mediation
   printing_id: war_of_honor
   files:
   - role: front
     file: desperate_mediation.jpg
     sha256: 9c5b382464fd078f4274ab57e09a9bc5ffd6c159993f6d375715e51f1771878b
+    dhash: e8dce29eb6a2f914e972ec42e548e78aff0ae540daa8c5c4ca70e230fe806b39
+    art_dhash: 26856e9432b59bdbf54bd119d319d4b1fce11c61dd65cd65ed0ccdc9cfc1c789
 - card_id: diamond_mine
   printing_id: war_of_honor
   files:
   - role: front
     file: diamond_mine.jpg
     sha256: e6faeb1f3d5d0b28bfb025b5d3740941508b15eb8416d5746af2004fae17cabe
+    dhash: b254f1d8f1c0f3f0ab62cad0dee89ea88b22e320ecc8c860e070f160f320e2b8
+    art_dhash: cd94cddae3e2e7f8e5e66572b778b7723560656855c667e475e47cd076a676a4
 - card_id: disreputable_house
   printing_id: war_of_honor
   files:
   - role: front
     file: disreputable_house.jpg
     sha256: 4f81e9e3a249696bfe3b975c2fc939cd8088ffb2f60b6d47fe81dacc2117f312
+    dhash: a454e35eeb16c706e216a536c532cd788b22e320e868d2c0e8d0f4e0f320fab8
+    art_dhash: d63db661963d27021e034f07cc89828d8a09ab9549114d994d1d4519b475b8f8
 - card_id: embracing_virtue
   printing_id: war_of_honor
   files:
   - role: front
     file: embracing_virtue.jpg
     sha256: d624b49f3dc0b9915a8a00dca6cc742be869aeabd5c1e73262375f94116a10af
+    dhash: f69cf24cf980ff00bcb09d38b07ee114cb14e710ecd8e918e350f920fe80633d
+    art_dhash: e9c0f180f9a0fd20fe50fe907c907d903d183b6e1b4e326fe06fe15feb1a9bda
 - card_id: emissary_of_the_ivory_kingdoms
   printing_id: war_of_honor
   files:
   - role: front
     file: emissary_of_the_ivory_kingdoms.jpg
     sha256: f58dd78c6ba6d5f8a809a09bb38465fb3110a92fb5754f0e9da7b97d3cf60188
+    dhash: b8c4bca6fee6a2fed74ee626ec22ecf8f73cc6dac5cecda6cbd6cdc2c4da64dd
+    art_dhash: fc70fed3fe53d9f7667f1d9fef2deb27c6ab0da11c31dc41dcb5d434a9ecad66
 - card_id: enlistment
   printing_id: war_of_honor
   files:
   - role: front
     file: enlistment.jpg
     sha256: 27ebb43db816a3b9405ba0ce39fc54dd5e5cafc8ce5e52ae572c4308bac6689a
+    dhash: b8d4b0f4e9968d74aab489e4a0b8a1bac798c6dacddec5a6cdaeedcac4da64dd
+    art_dhash: 5babf1ab49dbcd7c4e241e964ab24db219501bf449fc48b44abc4bb90396899c
 - card_id: expendable_resources
   printing_id: war_of_honor
   files:
   - role: front
     file: expendable_resources.jpg
     sha256: c648b2a187230aaf8ac29ad9461cc6833203b480bd5bc56fda291d5a024f539e
+    dhash: a8f4e6ae9d58b85abd58b84cb99cab06ab22e320ecc8eca8f150e3a8f320f2b8
+    art_dhash: ea51296db9d6997bf155f05ca80cfa5df55c305d70d5f01d70cd71c97187d327
 - card_id: family_library
   printing_id: war_of_honor
   files:
   - role: front
     file: family_library.jpg
     sha256: 04f976b588baafd493a9de9b2070a5b095bda8c544e87b6282bac030f2206051
+    dhash: b2b4f1bcbd9ed90cb068f818bc30b60ebb2ae320ed48dae4c8b4e2b8f320f2b8
+    art_dhash: d31ce21e19c23ac6a22e9b23647462267264704c704e78acdc58da3d5a29ec97
 - card_id: fist_and_blade
   printing_id: war_of_honor
   files:
   - role: front
     file: fist_and_blade.jpg
     sha256: f22c0430d67bdc7f98199656368244dca79bd661ad4161206eb1eea20c5d3800
+    dhash: f32cf09894728e608e00f616bae0fec2ff06e700daa8d134d720fca0fe807339
+    art_dhash: e4f924789c79cc7c1a203a101e101e11ae19f4ab751376b036a4de6b5e60ff83
 - card_id: fortuitous_alliance
   printing_id: war_of_honor
   files:
   - role: front
     file: fortuitous_alliance.jpg
     sha256: 0e76b639596f938f68f9ad1776af07282b28958fead625a954017e46736e5309
+    dhash: f994e28cd6f092d09cd29e548e148f0a9f00e700dc28d544d5a0f920fe806b2d
+    art_dhash: ae21ae702cf029f826e834f9aca43cc83c4a3c4a1e6fdd499d8e1f8f9f543f28
 - card_id: from_every_side
   printing_id: war_of_honor
   files:
   - role: front
     file: from_every_side.jpg
     sha256: 7acc10136475640328ed20b4b18f4ce50b4133d4b4b362942ce99eec0c95f958
+    dhash: f4cce35cf9c4e3e8b398db5ccb3ceb38db08d704cc48e5d0db14f350fa806f29
+    art_dhash: 5d6078eab5aad2fad3ec63ec65ace59db71ceb6a932ed334999eeb3cc3bc91a8
 - card_id: fury_of_the_sea
   printing_id: war_of_honor
   files:
   - role: front
     file: fury_of_the_sea.jpg
     sha256: 15b9817634862203bad2268b93dcedd5fd0c3365e3567d338e5c533c7eb9e455
+    dhash: b254f09ec21ee6c6e30ec32ea21ac238c758e550d498d6b4c2c4ed60f4d0e558
+    art_dhash: 12c3021f827bc2b3cce7c3cfc28fa21ba13716274a85663d861c8e74063c170c
 - card_id: game_of_sincerity
   printing_id: war_of_honor
   files:
   - role: front
     file: game_of_sincerity.jpg
     sha256: c51a53ea794a8ce2eb89cc79620195dab460e3255dacf07b64d0070d044d0e40
+    dhash: f4ece29cd5acd6d894329c30fa70bc78bf3ae540f258c6acea48f9a0fe807329
+    art_dhash: 6598a3a7a39fa6de24cd2dde2d1b3c39383c743c743afa3abafc7b5c585d689d
 - card_id: geisha_house
   printing_id: war_of_honor
   files:
   - role: front
     file: geisha_house.jpg
     sha256: 7ab44aeb6fe0c25823f801a223e8a5d002784576964bf7437db9f03260bd4e45
+    dhash: baf4f09cf188b9f0e8f0c130e0649834bb26e320d0dcfac0d040f360f320f2b8
+    art_dhash: a0cd31d58394f3d1f3b07bd8f0f898dc8758637883b84330ca33c473407b306b
 - card_id: glorious_path_to_victory
   printing_id: war_of_honor
   files:
   - role: front
     file: glorious_path_to_victory.jpg
     sha256: e3596ce2b8f9dc745a7c36eb12a4de2e5f39562701cef78d2b55dd0a821c63e5
+    dhash: f8cce262bc789e6497c6fa06fd00ed0aff0ce320d6b8ca60caacf290fe806b29
+    art_dhash: f07e787c7c783c623e4237d327e346624662fa03fa29fd08ed80cd11fd1dccde
 - card_id: gold_mine
   printing_id: war_of_honor
   files:
   - role: front
     file: gold_mine.jpg
     sha256: c60c40daa618861b0809fae356d1339eb383a02c658b0790df3b566cdfdb1384
+    dhash: b8f4f89cde1cd69ed69cc64caec2a6c29b26e320d0dcdcc0c8a0f2c0f320f2b8
+    art_dhash: 784d7c4f7e4f6ecfaecf2ecf2e8f0caf4cab5c671c655ce55ee0dcc8dcc94cc8
 - card_id: groves_of_stone
   printing_id: war_of_honor
   files:
   - role: front
     file: groves_of_stone.jpg
     sha256: 0179dc5ef05ffcc00601a76178719afee44d1b260292d1a09ab03445d18e030e
+    dhash: b254e14cc7d0fa2ed2aaf2b2a670c15ea55ce550baa8bd22e954e488f4d0e55c
+    art_dhash: 45ec8f981eb34a2bf2af264d2aa5a6b18698e691ee582a59cb70c36f334f500b
 - card_id: heavens_tears
   printing_id: war_of_honor
   files:
   - role: front
     file: heavens_tears.jpg
     sha256: df443aa1826b479bac50e8d33f19242ac6543568d100a662744b9c38e7717091
+    dhash: b234f1ccec50b0d8f348f3c2e1dc850e851ae550d1b09562da54f280f4d0e558
+    art_dhash: b44cdc50d978faa864e8c35ed34ef7c5f662b3e9f1d2c2dec3cf0b4d2fc74d23
 - card_id: hired_legion
   printing_id: war_of_honor
   files:
   - role: front
     file: hired_legion.jpg
     sha256: 3bad5a64dcac391946f51933bf4f8d4289e5f4f27072bf6f656fb8599ed7fd48
+    dhash: 9ad399b2905ca0d6d9c6ab34f936cae6cd06d968c0f8c92ce9a8e9ace8d8e0d8
+    art_dhash: 20c71abf6263e0cb91c3a0e2f96b11364912b3337326559344a592e38d029d13
 - card_id: ikoma_toraji
   printing_id: war_of_honor
   files:
   - role: front
     file: ikoma_toraji.jpg
     sha256: c803531e0aa32a75b9047949a4f3ddf117397d023d8908ceaeb845191ad167ff
+    dhash: 8ed3a9b2c044e084a0a0c038e6b8f732c5c6cf40f2f0f060f030f870f0e0f010
+    art_dhash: 00c6826ac292c454e19c01b07061d0ed84348630c4b8e5a8e33166d945874dd6
 - card_id: imperial_ambassadorship
   printing_id: war_of_honor
   files:
   - role: front
     file: imperial_ambassadorship.jpg
     sha256: 56a7de3da2bd8799ad55ee3bdbd3d00a44f36e1dceace1902aedd5876ccb9b21
+    dhash: bac6aa5aba9ee87ab8989f389e3c80388738c7fac5aec5aecdf6cdcac4d864dd
+    art_dhash: 331ef21e609dc935f8b3fcd8789da08d3f1c7e1c3e1e381a211a3e3e00383e1e
 - card_id: isawa_akihiro
   printing_id: war_of_honor
   files:
   - role: front
     file: isawa_akihiro.jpg
     sha256: 615dc037e9546b8b606f081178f2ff6caf61677f32fecc9aeb6fb7c74d6dda3a
+    dhash: bcf3b232de6cfb0cf906f9e4cfa0c630c270e170e2a8c928eb78e168f0e0f310
+    art_dhash: be46be26b624f326d10edb046304f3c6d1e0dda2dea28f908c308670c770c4f0
 - card_id: isawa_kyoko
   printing_id: war_of_honor
   files:
   - role: front
     file: isawa_kyoko.jpg
     sha256: 89f198cdc0c4045a002b24c0400e979f43b87f46bbc2a5e54519147616f395df
+    dhash: bcf2bb32d6d8ce58f578f8b0eb22c942fcc0f1c0e2a8caa8e838f930f0e0f310
+    art_dhash: 7ec8b44885688c68ed48f528f178fab2eaeaeaa0db30db1599459dc1fdc0b8d0
 - card_id: isawa_kyoko_experienced
   printing_id: war_of_honor
   files:
   - role: front
     file: isawa_kyoko_experienced.jpg
     sha256: ef43634aaf5eee14699727d642776954cbc0a13139485021bfc9068de9e75ad3
+    dhash: bcf3bb32bafee574926a85baf4dcca88a560e560e2b8cbb8d134e92ce558f310
+    art_dhash: 36ee3cfa4d7ced76a6721270136905394db124db74ce9697828acba06bd08d68
 - card_id: isawa_naki
   printing_id: war_of_honor
   files:
   - role: front
     file: isawa_naki.jpg
     sha256: 578f36139527d10d9c8836332ccc6e76a76d43bc7518d466fb2b0c41e478d952
+    dhash: ba73bb3296d6dc729c72d8e2f0e0a478c67ad948f2f0c128f2b0f8a0f0e0f310
+    art_dhash: 16c314f37273dc7b582b0a7348cbd2e3d0f3f0e0f0e0f070287c4c7c4679067b
 - card_id: large_farm
   printing_id: war_of_honor
   files:
   - role: front
     file: large_farm.jpg
     sha256: 7dfb5897a93df0bf033fa7133604be7485656454725eddbf03c68bfe8a57772f
+    dhash: ba74f09cd7d8fe72ee78ce74dcf0a5469b22e320ecc8e6e8e958f360f320fab8
+    art_dhash: adcd4dea676ef5ec8e2876d9bedabcfe9a5f577a1e3a1e38caacdcf949bbcdb2
 - card_id: magistrates_accusation
   printing_id: war_of_honor
   files:
   - role: front
     file: magistrates_accusation.jpg
     sha256: 79aa85e0509120052be408a9af6f5b4ab54c8deb0ddf08ae01d8c99fa456726d
+    dhash: fab4e79ae758f61ab65a865eb23aab2a9b2ae700f560d494fa60e6a0fe807b29
+    art_dhash: bf0dce4ce60dca1dfc1dfc4d2eed4e7c8e6f2ec5665df75db2297311573567b5
 - card_id: matsu_fumiyo
   printing_id: war_of_honor
   files:
   - role: front
     file: matsu_fumiyo.jpg
     sha256: 93e94b043ac57a3495fff81249a55910f5b7e19228a1e6ca30dc0c7eaeb7877b
+    dhash: 8ef3bdb2ca74fae499b6a1ec89b8a0f0e37aed48f2f0e478d434f024c8e8f250
+    art_dhash: 9af2f672f6f2f6d0bab3b9b221ee63f683f593fc15b818b00abda5dde17dd37b
 - card_id: matsu_mansaiko
   printing_id: war_of_honor
   files:
   - role: front
     file: matsu_mansaiko.jpg
     sha256: 4d2318d246f55c251ff610999c1719c4993d0a79aad903665785869415a541b6
+    dhash: 8ed3ae52fa308df08ea8e7d0e6709650a60aed48e2d8d830fc34e070f4e0f310
+    art_dhash: fa10963437f01db00cb01ee88f8887c84748467cce559665165926492649a589
 - card_id: matsu_miyahara
   printing_id: war_of_honor
   files:
   - role: front
     file: matsu_miyahara.jpg
     sha256: ea5a5a0c70f93c21afc18ed0a83e7c6428d3457b557f649d7774df6fbe4b153d
+    dhash: aef3aed2e8f892be91d6d892aa84cfca8696fd48f2f0e468e878e070f0e0f310
+    art_dhash: d0e0f1b871b132bf23c623b591d3b0d56a9364db5786d5859bcd4f510e914c96
 - card_id: matsu_nishijo
   printing_id: war_of_honor
   files:
   - role: front
     file: matsu_nishijo.jpg
     sha256: 4f0c11ebfc7387e27adedc7b74e780e7c0d38642ddc0db5728bbe2536a3a8883
+    dhash: 8e53bd12fc2ef026c036c076c1a4c71ce6cee368f2e0e068cc38e82ce8e8fb10
+    art_dhash: f80ef837e873d037d0b5d037a073a073a073a8f1a1b6838c833c0766c6ef3e63
 - card_id: matsu_sakaki
   printing_id: war_of_honor
   files:
   - role: front
     file: matsu_sakaki.jpg
     sha256: 0d0f9b8da45b2030bcbe5a2470a9691cf9c7d7ae0ec4031d9c6aa5b73d898878
+    dhash: ae53bf12b19281cce37c8bac87aea4bed8f6e158e2d8d4e0f438c034e4e8f110
+    art_dhash: 6d0b2192139e01ce8165e35ce37c8b6e12ae07af0bab4cf361bf49efd9f7b8f6
 - card_id: matsu_yosa
   printing_id: war_of_honor
   files:
   - role: front
     file: matsu_yosa.jpg
     sha256: afd76c9b5f3c20532fbff3494c9c57670bc74d8f9b4166b5d6a4bd2e6a4b7845
+    dhash: 8b53bb32f8c0f8c4f0c2f8e898c8d1c0e2fccd68e2d8e6f0dc78f028f860f310
+    art_dhash: 7b90f8c478c47ac2dae3e4c1f041707578f478cc71c0b1c0c1cad27006fcc5fc
 - card_id: military_alliance
   printing_id: war_of_honor
   files:
   - role: front
     file: military_alliance.jpg
     sha256: 7842f863405bcf0b4ad10a2acadfd7f29ecd31cba1700674eda64ed65f733829
+    dhash: b3b4b3acee8cce9cd9a8bcd8aca2df86c71ec6dac5ded5b6cbc6cd8ac4d864dd
+    art_dhash: cfae8f0e5e8e8e8e8ece88bdbbbd12be64de38c849e8eca5bca7bf973f133f17
 - card_id: my_enemys_mercy
   printing_id: war_of_honor
   files:
   - role: front
     file: my_enemys_mercy.jpg
     sha256: 99bc89bc5170bba3941792ec6741c7557f0ae2f478ed092214e81e68a590c50d
+    dhash: f9d4e4dcd9c8bb38a3248d8cdb42c692cf02e718d568d9a0caa0f160fe807b29
+    art_dhash: 9b543144b9d46914731853384b3223a633c619c70f0923719a499e98ce198f09
 - card_id: paths_of_honor_and_glory
   printing_id: war_of_honor
   files:
   - role: front
     file: paths_of_honor_and_glory.jpg
     sha256: 4412604017e26b8c23a56bb4d308e6535a26653bdb5b828eb31d13bc335c8e39
+    dhash: f5d4e516e188f044e142e340e390e3189f08e71cd498e378e850fa40fe807b29
+    art_dhash: c18be14dc02ce046c062e053e2638261c361c360e74043c88188c308c6082c5c
 - card_id: permanent_encampment
   printing_id: war_of_honor
   files:
   - role: front
     file: permanent_encampment.jpg
     sha256: 736b98d3c92685c97390cd446033706f8f3ae3750cc218f1ecdb7803de06d20e
+    dhash: b850e50efc00fc22e5f8d510f340e100bb22f320cad8cab8d1a4fb20f7a8f2b8
+    art_dhash: f841d800f808f80cbc39f875db5dc8f7673c6b2b9998e618e1840141c513c004
 - card_id: prideful_allies
   printing_id: war_of_honor
   files:
   - role: front
     file: prideful_allies.jpg
     sha256: 95e4b876f8fc0a642eb4e19b3f8849fbd04e6981cac35cfe20127530f7a9d4b0
+    dhash: f1d4f08cd38e918eab46e3d2cca2ee409f02e320cf28d4a4fa50fb20fe807b29
+    art_dhash: c3a6d3a727c7258365c753c35343e343434307c90d990c909c31dc20eec03e41
 - card_id: ramifications
   printing_id: war_of_honor
   files:
   - role: front
     file: ramifications.jpg
     sha256: d263199138558456fbf41fd911ce69423c164e7466b92ab041862cd9193bf4e8
+    dhash: fab4e29cc9f09c64b466ac52ec30ec34bf0ee540ca28c694dca0f920fe804f2d
+    art_dhash: 96369bb219f838f43872386e6a6f6a6b7879d8d97859cd19dd329d327c7e6e7f
 - card_id: relentless_conviction
   printing_id: war_of_honor
   files:
   - role: front
     file: relentless_conviction.jpg
     sha256: b361ad553f8d5a19586e57aecd1ab86ad430ee4efc46cfc931587e5d166bc215
+    dhash: ed44e396a530e0b8e062cc689cf0ce52db06e540e548e570ea28f920fe807b29
+    art_dhash: 47504d304c98c49c851cc27ac425e0e518a7182c387c38786c70ccf19e59b74b
 - card_id: restoring_order
   printing_id: war_of_honor
   files:
   - role: front
     file: restoring_order.jpg
     sha256: 3b04551d8bdce81ee2f813875040da1a32a3f9c8af5ddcec3f56b0064651ace9
+    dhash: f4acf74cbb8af74c91668864e46ce4caef04e540cf28d534da94ea28fe807329
+    art_dhash: bb45764c66c5e646e766a76b257335b2316158628c66cc7f067c88ecc4ecc9c3
 - card_id: rich_coffers
   printing_id: war_of_honor
   files:
   - role: front
     file: rich_coffers.jpg
     sha256: a736df57445c37a355733ff878a2c3e4daba8ec18789ce30203c9a87e9eda877
+    dhash: ba74eabeef46e726badafc22ed26971a9f22e320e8a8e4d0e9e8e968f320f2b8
+    art_dhash: 92e19e418f418f498a190b3176ca76cef42af022f828dd13bd939b998f184f1c
 - card_id: ring_of_air
   printing_id: war_of_honor
   files:
   - role: front
     file: ring_of_air.jpg
     sha256: d7e5cc8861cd3b81d9957114da6f52492efb4ab17b482b18201ef5dd39547236
+    dhash: fb74f8d4ee80fd62b522fd52bc80db46b682b962f680fd00ce40fd10faa07329
+    art_dhash: be60dea0da80b981f924ea31e9306d117561fe41ea43fc907c9036629b416dc3
 - card_id: ring_of_earth
   printing_id: war_of_honor
   files:
   - role: front
     file: ring_of_earth.jpg
     sha256: 6376f796331f02b602483b0d1e621b247ea420b740a21a9fd531d01e043e5a83
+    dhash: f36cfb5cbd24fe60fcc0f180f3e0b8e4be06bb62fe00ea88fd60fe40faa07329
+    art_dhash: 9f2a7c127d30fd20fd60fcc0fce0fca0f9a0e3c0e330f33073b0b0e078e27d82
 - card_id: ring_of_flame
   printing_id: war_of_honor
   files:
   - role: front
     file: ring_of_flame.jpg
     sha256: c49af1d30c7c2caca50b42af042e99137f43d4abb101013e1e9236d512d39164
+    dhash: f374f39c9d0e9d86bdc2bd62ba86dece9f1eb862fe40fe40dc60ee50faa07329
+    art_dhash: 350735473d47392519c779a1794179c179e1792179a37aa33a839ea79eae9cce
 - card_id: ring_of_the_void
   printing_id: war_of_honor
   files:
   - role: front
     file: ring_of_the_void.jpg
     sha256: 7695c46a08979f09a316d6362fed944dcecc0daf5e289e1d7203755ab808e607
+    dhash: f254f0dcf2b0e408c8e0c29cc696e324f3c6b062fe00daa8fc40fe10eaa87329
+    art_dhash: f178f1e8e498cb2cc68cd8e4c8e49279969c849ea69b859bc513d712ca32e8c6
 - card_id: ring_of_water
   printing_id: war_of_honor
   files:
   - role: front
     file: ring_of_water.jpg
     sha256: 57f99788ea759bd1cc6dedfc6ff98df6f4641b5e5e71c81e7d28d64e7b604691
+    dhash: f274f11898008f028f42ff00ffa0ff02bf02bb22f600ed60dc40fc00faa07329
+    art_dhash: fac078312f021e864f483f495b031d40d740d700f550f591f700fb60f691bb01
 - card_id: ronin_brotherhood
   printing_id: war_of_honor
   files:
   - role: front
     file: ronin_brotherhood.jpg
     sha256: 43ea8e1f1f08b7019b7e895cf1062c0aa81e3ccae9a307affe685a03095efdcb
+    dhash: 9ed3be9290c294e284e084f884f0aab8c29ed960c0f8e690ec98c9bcc8dce0d8
+    art_dhash: a1c1a0c5a8e52ce02ce0246000f8019c029c24d820da449a14bcd4bd84bd04a6
 - card_id: seeking_the_guilty
   printing_id: war_of_honor
   files:
   - role: front
     file: seeking_the_guilty.jpg
     sha256: 22702557229fc0117ea14b63282413737bf45c6f3ebea10e2f63f08785a7df56
+    dhash: f54ce74cdf0ede3ece1ecc6edce6dc66ff06e540d568d954dd94f540fe806729
+    art_dhash: bfc72e9f2f0f2f3f2e3f1e5f1e1b1e1b1933017324e728e738e33873b823b8a3
 - card_id: settling_the_homeless
   printing_id: war_of_honor
   files:
   - role: front
     file: settling_the_homeless.jpg
     sha256: e71bf267eca26011edcdc393bf3fcb6783fe8c8b903766b3df498497d7963083
+    dhash: faace99eebd8daa49fc8a9ecaafa9568ef22e700d960eb44cb40f350fe805329
+    art_dhash: c83cf68871a3d2ae9e82b6a03fc837c64dc67b36d91358a518ad357d7438c4a9
 - card_id: seven_stings_keep
   printing_id: war_of_honor
   files:
   - role: front
     file: seven_stings_keep.jpg
     sha256: 86a6199c59d5767af2f9e8ddf39a0cb47653291ac2af049dd37cf490a0470efc
+    dhash: f8d4ee4cdbfcf384f78ab6eac6fce13c8d1c9eacf538e7a8e9b8e4b8baa07aa9
+    art_dhash: fce6f9c0f1d0f3f0d3f2a17021fc3b1dab94c357d312cb9ce19fd043f0201632
 - card_id: shameful_death
   printing_id: war_of_honor
   files:
   - role: front
     file: shameful_death.jpg
     sha256: 30270b7f9e45fb6d72f5fa9d7467015d3c8fb533e7c051fc6432d4acd1305d08
+    dhash: f2acf0dcb492f4d0e458f298d9cae2f8fb00e700d560f8e0f570f8e0fe806b29
+    art_dhash: ee28ee5968c9caa8e438cc48e89cec5ce29d609d204c39450aed82ede2d8e3f8
 - card_id: shameful_rebuke
   printing_id: war_of_honor
   files:
   - role: front
     file: shameful_rebuke.jpg
     sha256: 19794b71b79678f7a6472c301c05a50d790b2b5f391c64a41de96516a4dfe831
+    dhash: f6bce6accffcb5ccd9cccdcacd92c5d8cf08e540daa8f810ed60fa20fe807b29
+    art_dhash: dbe2dc7c9fb85de66be633c6334519441945194d99c98d898dc989cb8bcc9f6c
 - card_id: shielded_by_tempest
   printing_id: war_of_honor
   files:
   - role: front
     file: shielded_by_tempest.jpg
     sha256: 0eafcccf7a1cef8988499a858b46d07d14d4ad1283f35cf5d54995a810dd2e8b
+    dhash: b5b2e74ee692e3b0e59ae32ee324e350e55ae490eda8d470da30f550e4d8e558
+    art_dhash: e688ee9986e3c791d6b8ce0ac99ac51dc315cf16cf16c716c632d2568778c565
 - card_id: shinseis_tomb
   printing_id: war_of_honor
   files:
   - role: front
     file: shinseis_tomb.jpg
     sha256: 6dbb866b98d34b9a05e4383d7c1b84c9f5e7a2122946cdc7e549e796acf5bdea
+    dhash: b2acf28ebf62b812bc02b8a2bb62bc429b22e320e0d8f8d0e970e560f730f2b8
+    art_dhash: 7e30de00fe18ff08700c700870287c807c0070987190713077307c30787078c0
 - card_id: shrine_to_fukurokujin
   printing_id: war_of_honor
   files:
   - role: front
     file: shrine_to_fukurokujin.jpg
     sha256: 186d814ec7e0cb47652d4713568c136db37dbfc2a12a778c29a85016b78a21cd
+    dhash: aa64ef26f0f8c1388718a55a817abd449b20e330e968fce0e970f634f920f2b8
+    art_dhash: f3b4807020fe03bcc33f455d054cc70f8b2e8b2e055d854e055c6179e0f378c4
 - card_id: silver_mine
   printing_id: war_of_honor
   files:
   - role: front
     file: silver_mine.jpg
     sha256: bc21d8276c95662b1626fc9fcd2a777b696598522566bd7eb60bca00e944d8bd
+    dhash: b9d4a9988d609d608d288f28e9c0e1e09b22e320d0dcd2c4d174f9a0f320f2b8
+    art_dhash: 192039201922192239223932193219320d32573206285348b3ccfbe0d1f019f0
 - card_id: simple_men
   printing_id: war_of_honor
   files:
   - role: front
     file: simple_men.jpg
     sha256: 18e32b33be3a247e123b2a94b38f791673d4369fb08e374b921ecdf12c79eee6
+    dhash: bbf4b89cbdf2f1ecd79adeaa9dea9f329f22e320c2bcf2d0c0a4ed68f320f2b8
+    art_dhash: ffa4f9b9dbd8e3fac37ac96769ceab8c9cad3ea43cb439b479b5797ebd2c2d59
 - card_id: small_farm
   printing_id: war_of_honor
   files:
   - role: front
     file: small_farm.jpg
     sha256: 5df5c3c585f99cb93d83d8adee1d2e3ab1a2580d3a426c16232d0b756df591e6
+    dhash: ba74f0dcb700f508cfb6bb84c244e76c9b22e320ecc8ec68f8e0f160f320f2b8
+    art_dhash: e3b4ebc4ce90cd20698e2e16373baf9bff99d20bfd92064b06d336eb2e66db4f
 - card_id: soshi_idaurin
   printing_id: war_of_honor
   files:
   - role: front
     file: soshi_idaurin.jpg
     sha256: 31c996b0fb256a8ad27d189d8db809eb3b4c65016f8d1b602aee24813a180315
+    dhash: bcd29b72bfdcbfcc9c6adb2adf0aff0e8f8eed48f2f0d330e9e8e1b8e130f230
+    art_dhash: b76c7bcc7edc2fce30eb3c610e348326b22ebf0ebf33ff26ff0fcf0a8f8a0f8a
 - card_id: soshi_tabito_experienced
   printing_id: war_of_honor
   files:
   - role: front
     file: soshi_tabito_experienced.jpg
     sha256: 1addb7f38c591323ca913b27d0dad1112695ff7d9dba3d834d7d23d4ebabd626
+    dhash: b8b29b32c988f3c8c5c88389c38d871da70cd548f2b8c330f1d8e9f8d070e310
+    art_dhash: 999cc38c73c4e7c0c7c187dd05c50785838587a5878406cc8f1cdf0e4f0c6f8c
 - card_id: spinning_heel_kick
   printing_id: war_of_honor
   files:
   - role: front
     file: spinning_heel_kick.jpg
     sha256: e8aa014bbb732bdba84e14204f7602ef74cf0ed387b6e07f6ac4a4e74706179a
+    dhash: f154e5b48e92beb6ecb8a430fa30de20bf00e540d608d520eb64f150fe806b29
+    art_dhash: 1fda1ed91e991e196ebbfa98b598ec986c7cca74ea30f730f43194369c107850
 - card_id: stagnation
   printing_id: war_of_honor
   files:
   - role: front
     file: stagnation.jpg
     sha256: 76ebd9e88773097ae24db1054308dc4b758657a0ef089fed17ccb9713fb92621
+    dhash: f9b4e0b0bbc0fe40e3d4c9d8ae189648df08e780d698c934e410ed50fe806b29
+    art_dhash: c7d067c037607e62fc60f4c8d382c3899bcc99ec992e5c396e4c264d36ec3aec
 - card_id: striking_through_the_void
   printing_id: war_of_honor
   files:
   - role: front
     file: striking_through_the_void.jpg
     sha256: 34a6af3603a76befe37667de1f5a16797171af8336f85f97e0e1253bf4b14614
+    dhash: f580e6aabd269e32999ead8aa692c2a29b00e160c608e670f860fd20fe806b29
+    art_dhash: 79a57526dd259c343e333e7f71de53c95be7498c4dc8669945b3847284b70391
 - card_id: tempest_of_flame
   printing_id: war_of_honor
   files:
   - role: front
     file: tempest_of_flame.jpg
     sha256: b4fc21c939495b6790f1fbb661b3d5f14b900c104ddf8a1f4914b06d7b7fef53
+    dhash: b694e18cc588c7d8afeeede8baf09bf8c7d8e550e258e6d8b9b0e518f4d0e558
+    art_dhash: 8f1893858b8c8f8cb6c997ffbde74fe4ddccdd7c6e706ef077bc33e833e837c8
 - card_id: temple_of_harmony
   printing_id: war_of_honor
   files:
   - role: front
     file: temple_of_harmony.jpg
     sha256: 7236c503568929f4f9d1be80c056c0b2a1484b7de605e93fb83619fed6610587
+    dhash: ad74e11cad66f0f2b312f3b0bf10f3389b20e320c4c8e4d8e138f160f320f2b8
+    art_dhash: c929893bb332e9f9e0e5e35c978aea88e79cc71c2398bf167b08f4cce37cc35c
 - card_id: temple_to_shinsei
   printing_id: war_of_honor
   files:
   - role: front
     file: temple_to_shinsei.jpg
     sha256: f3c9bb4f74644ae10b35c98cfc714107fbcf5566261bce0f0312242772d5aed4
+    dhash: b594f1bcf072d03282c2829e916e825ebb22e320ecc8fc40f870e964f320f2b8
+    art_dhash: 937cc27cc079a1bec2194cb14a880ad1029c22ce2acb33d161472157a02f22cf
 - card_id: temple_to_the_ancestors
   printing_id: war_of_honor
   files:
   - role: front
     file: temple_to_the_ancestors.jpg
     sha256: 5368948fa01ffd54ee6c7b60d6a6cb57f1aa4786675eada3512f62a9529c04c0
+    dhash: bab4f6d2fe40fc60fc60dd60fda4ff429b26e320ecc8dca0d5a4f9a0f320f2b4
+    art_dhash: fae0fc44fe41fc6178787930fc30b8713f11795839d039d17933a791b722b728
 - card_id: tetsu_kama_mura
   printing_id: war_of_honor
   files:
   - role: front
     file: tetsu_kama_mura.jpg
     sha256: e0152efb7bef660acadaa308b049e1dd918a9363a380b5e8279b037fb3e34cf9
+    dhash: a994e4ccf0c4f594db6af97aad7aa6faf6fcf69cd638e768ed38e118b698e698
+    art_dhash: d032d233913915385d2a5d2f554f754fad4f2e4f6f7f665f477f611d4b2f532f
 - card_id: the_lions_charge
   printing_id: war_of_honor
   files:
   - role: front
     file: the_lions_charge.jpg
     sha256: 98fb27438c0e71bf79d009ebd85b836f794839a6d4b5ef45bf823a62d64a4c35
+    dhash: f514e4ccf460f178fc76e2c2f986e206ff04e700fc60d8a0d4a0f890fe807329
+    art_dhash: ce60ec60e9e4a4e4f1397159b85789638269c4c9d1cbf183f3839603c413cc06
 - card_id: the_seekers_temple
   printing_id: war_of_honor
   files:
   - role: front
     file: the_seekers_temple.jpg
     sha256: f8a1480f1980e87284129ea38d8ec7276571285a3a81c406573ee0c3a6fcd5dd
+    dhash: a894e4c6981eec9ef936fb96b6368f129b22e320e968dc60c8d4f160f320f2b8
+    art_dhash: 41ef704e701d180f998bf197f35bf33af1dbf39b72dfc7da6a5a7d5b7ad80d58
 - card_id: the_storm_within
   printing_id: war_of_honor
   files:
   - role: front
     file: the_storm_within.jpg
     sha256: 7d275489faeb2cb65b30614cd38486706063afd8a32dc63ffad25f728a9adcec
+    dhash: b58cf4c4fa0caf0eae0cdd0ea88e961ec61ae490d58c9166eb02e270f4d0e558
+    art_dhash: f1b6f0468e0c4f1f5b175e465e265ca7ac87bb076307dac3d8893c8f241f063d
 - card_id: the_wrath_of_osano_wo
   printing_id: war_of_honor
   files:
   - role: front
     file: the_wrath_of_osano_wo.jpg
     sha256: a8ce3fdf25e5293fe9dc916e1041e5af987e5fb627591afbba9d0e61bcf8ce95
+    dhash: f134e91ae14ae06ede34e536cdf0dcf2bf22e320cd6ce290fad0fb40fe806729
+    art_dhash: 836be06dd0edb4f5c277fa7abdb9af9ebe1b4d33cc3989ba99fa98f0b8f53c99
 - card_id: togashi_akagi
   printing_id: war_of_honor
   files:
   - role: front
     file: togashi_akagi.jpg
     sha256: 3ff6cc15c453772e86dcf919f734e4ac9f9cb2c791b06711207fd739c088bf50
+    dhash: bcf3bb92fb80fd88f994f9d6f994d5e4b6c4fe6af2e0ca68e178f930f0e0f310
+    art_dhash: 9ac0bba0fd907988fb8cfb84fb96f9d2f9d2d996f1a6d1b6a5b2a8e466e4eee5
 - card_id: togashi_chiko
   printing_id: war_of_honor
   files:
   - role: front
     file: togashi_chiko.jpg
     sha256: 3a6a0227f2a50c1fe013d753278c91c47124c7f8bda476376f09888ab1c3a9fe
+    dhash: bcf3bb92cdf0f73cf1cae8d2a0ccf0d8b0e2cd68d2fcf168d974e17ce1d0e310
+    art_dhash: cfb0d978de7ef73e678df1cd78a3d8d1d8dbc9ce61ce64cc7058f23171f1a0cb
 - card_id: togashi_gato
   printing_id: war_of_honor
   files:
   - role: front
     file: togashi_gato.jpg
     sha256: 5b09c33413fedb5bf6a3aa330d0f5092dcf32ac2119729dcd18bb8ab1d0bc0e8
+    dhash: bef3b9b29326833ebb84fb30bb94d3f0b398fd48f2e0cb68e278d96cc158f310
+    art_dhash: 2317a72fc73dc73a0796bb8e7330b338f3385b983386a3328bf07390778a27ca
 - card_id: togashi_kanmu
   printing_id: war_of_honor
   files:
   - role: front
     file: togashi_kanmu.jpg
     sha256: 908c9bf2022edc7c8606f4ce0dfcfc75ebc06c896ba25afa10f8fd10a06d1c06
+    dhash: bc53b312db989bd888588cd8ccbc946ca1ece96cf0a8ca6cdb74d574d560f310
+    art_dhash: bbc8db985b9833d9265c4a2c18fc0c7c88dc98bc89bc8d7c946cb0ec29ac41ec
 - card_id: togashi_nakahara
   printing_id: war_of_honor
   files:
   - role: front
     file: togashi_nakahara.jpg
     sha256: 6f5000b07ee3be892cc8753b8906b8bd37f78cd4f1e6dd3125f3d398b007ca78
+    dhash: a9d3b71acd0ee1b6e1e6a8fce87cf87cf036f2b0f2d0db74d07cd174d4ace2d8
+    art_dhash: 8c068b0ee11ae3b68333d1f261f288f678de783ec876d87ef87c705ef216d062
 - card_id: togashi_oki
   printing_id: war_of_honor
   files:
   - role: front
     file: togashi_oki.jpg
     sha256: 37e040010307c55b72a625873593f0331e19f20534cc90900065a0e2e5be626b
+    dhash: beb3b9b2907c8996c9b4981ea90aa18ac184cdc4d2fcc078e258d164f0d0f310
+    art_dhash: b075247d392f29d628a98db1913a247b1c0c191a530d4016610a438947054386
 - card_id: togashi_shiori
   printing_id: war_of_honor
   files:
   - role: front
     file: togashi_shiori.jpg
     sha256: cfd77a18ead30b077a682301cc78172fd8f7d1cbb733881f9f4203e0a6e4bc08
+    dhash: bce3b3529e14ee5c975ae8d2acbc963691e4c96cd2fccb6ce258e0b8f0e0f310
+    art_dhash: 3e983d0cde5a5e4d374d25596e69cec5ebd568de68bc6d343e55247225e6926d
 - card_id: togashi_taro
   printing_id: war_of_honor
   files:
   - role: front
     file: togashi_taro.jpg
     sha256: 3830d8b415278c12354bd0f2b894751a1d21cfbe600438af13baa2d5805ade52
+    dhash: be73f592f730fd30fd38e4d8e568e4aae46eef68d2fcd378ea70f930f0e0f310
+    art_dhash: efd16f396d386d301d389d3c6c34685c8cdcc448c569c155e4b5e4a2ec76cb56
 - card_id: traveling_peddler
   printing_id: war_of_honor
   files:
   - role: front
     file: traveling_peddler.jpg
     sha256: 601d6b7be2556e589e8e809075c5884dae7f2ffcbd6c01aa8b238c6e52b26c66
+    dhash: b4acf08cf0a0e1f0e0b0f0e0f8c0fac0bb22e320ecc8e2d8e550f5a0f320f2b8
+    art_dhash: f080f380eaf0e0f0c278c6f884d8c49cc0dce1d0c1e0f160f1c0f4c076e0f6e0
 - card_id: unpredictable_strategy
   printing_id: war_of_honor
   files:
   - role: front
     file: unpredictable_strategy.jpg
     sha256: 7a4e957359c848c27b7aa2e47122378bc6f90a62c0666b54808a005e78f8843a
+    dhash: f9d4e446bc78b8e2b8e292a69f869ae4df04e700da10caa0fd50fae0fe805329
+    art_dhash: 3c36783878e168e37cb178a894e070e162e729a6b11bb7a7475432d6b3d2b4e2
 - card_id: unstoppable_power
   printing_id: war_of_honor
   files:
   - role: front
     file: unstoppable_power.jpg
     sha256: 9cf5ff8ae22e798e2ab517241632d25e89c1eb03808e054c8fe9a43211b2dea2
+    dhash: fa54e0ccf078f8e0ee60f2f0e4c8fca0bf00f710f648f820fa40f920fe806329
+    art_dhash: e170f078e23cf2e0fae0de60c670c2b0d2d8e6ccccc4cce6fc647cd0fcd0ba88
 - card_id: venerable_plains_of_the_ikoma
   printing_id: war_of_honor
   files:
   - role: front
     file: venerable_plains_of_the_ikoma.jpg
     sha256: 8b408afd9f569ec80b4ca1a17815bd597b3720387747088b7efa890fff5ab9fa
+    dhash: b194b49286e48f74db7adefac3fa8cfcdeccf69cb438f5b8eb1ce838b698e698
+    art_dhash: cfcd8de78bce9efe98e7dccfdd1ed59f8f9fc39f43db98bf8f578f570f130f9a
 - card_id: viper_tattoo
   printing_id: war_of_honor
   files:
   - role: front
     file: viper_tattoo.jpg
     sha256: c3f83c92a9ae4de7daf2bc847c0ff8b8c487ad9688a4ff7ed580d713bd61e1e3
+    dhash: fb54f998f786f396e7e8a59ee770e7b4a780e540fa40d9a0d410fd30fe807b29
+    art_dhash: bbe08fc8e5c7f697f69ba7ccdb66ae417bd349aecf1ce679c6f9c798c38363fa
 - card_id: wall_of_honor
   printing_id: war_of_honor
   files:
   - role: front
     file: wall_of_honor.jpg
     sha256: e89d13fcbb3996debd0cae8886ddd37cd0aca84abb97e825adb16dbdf7de693f
+    dhash: f174f35cbe08dd90ef80e760e508e550ef00e700de40e950d524e9d0fe807329
+    art_dhash: fe62fc247d047d80bd98bb88dfa0dfa0cf61ebb8e980c9a5d148e5488d48cf00
 - card_id: war_encampment
   printing_id: war_of_honor
   files:
   - role: front
     file: war_encampment.jpg
     sha256: 507132df4b8f8ba1d94b7d6589c88babf08ef663eda1fa76fd3d405ffc2de2f5
+    dhash: b2d4f61cfdd8fcd4daa69e26ac0ef90a9b26e320dcd0c4c8e8b0f160f320e2b8
+    art_dhash: 75cc71ccfbceddcefccb79c969d936b1a691ae9136173e07d8039882914631c2
 - card_id: welcome_home
   printing_id: war_of_honor
   files:
   - role: front
     file: welcome_home.jpg
     sha256: 23e0839b829ebdf4a0aae321397bf365f05b2cfcc9ccb38084bc134d7796157a
+    dhash: b1b4a09cd838e158f2f8e4e8f676f830eb30c6dac1fec5ceed8aed82c4da64dd
+    art_dhash: dd36d4341b3ccf38c1dce3ec672ef2ecd4c4ccb404d5e551e65af419f111d238
 - card_id: wisdom_gained
   printing_id: war_of_honor
   files:
   - role: front
     file: wisdom_gained.jpg
     sha256: a14b40c67eaf9a3fd47e90d87c775c8e8742f5f906ccaff88c0759bd33d43af3
+    dhash: b3b4b09ce738e670e66ac848c7cce70ce29cc6dac5becdb6cdaec9a296d864dd
+    art_dhash: 870ccf1c8f18ce48e664c6b1ca751a64886c9a6c9cc68f46cf04cd8ccd8ec296

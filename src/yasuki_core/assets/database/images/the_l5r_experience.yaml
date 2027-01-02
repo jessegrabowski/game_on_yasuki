@@ -6,363 +6,485 @@ images:
   - role: front
     file: archers.jpg
     sha256: 1478372db1e8c8939353cfa5357bdf35facbae50bd31fc1952e522a8c07a1c5f
+    dhash: bce2b0f09b04be088e8e8c9c8a4ccebccf2c9d48ecccdd9ccbb4eb54f0c4bac8
+    art_dhash: fe56cc4dbd159d4f5a8f1f8b9cdbd6d3d29394a794d71e97389b8d1f9cb71db7
 - card_id: armory
   printing_id: the_l5r_experience
   files:
   - role: front
     file: armory.jpg
     sha256: 2cca9803acbf5e093078e07738e496783b56a1ed772bef0c846e7aeab9c71959
+    dhash: da58e1f09f06bb02db2299e299e299c69be6933cdb14cc94d46cc54ccb2c34c0
+    art_dhash: e70167897305732173117138b3d3ab713bf573d555e359eb72dd33e373e66b37
 - card_id: asahina_handen
   printing_id: the_l5r_experience
   files:
   - role: front
     file: asahina_handen.jpg
     sha256: 10527f4f7b7801de825aa489a0d97aa6e62b5fae7bf30b160195488a6f11df88
+    dhash: b860b1508f10ac76ad32ad348b74ad66ad6a9de4e6a0cacccae4c3ace9788901
+    art_dhash: d834993999b8d91ad91bd91a589b58ba173e3331d5735b735b6c5b1a5b325955
 - card_id: asahina_kimita
   printing_id: the_l5r_experience
   files:
   - role: front
     file: asahina_kimita.jpg
     sha256: e66507d596599c8dc9bbcd3a04eaa0e7826f0c24f1e0bfb5c858cf6165383979
+    dhash: bc60b1708b84b6b2b25a964c9e4cc8ccc8c4e1ece2a0e958e724c64ce7088cd9
+    art_dhash: 6ef8de9dc4dce646e64c664667264666466278c2d06732e7b3c7b1e790ebd1eb
 - card_id: ashigaru_archers
   printing_id: the_l5r_experience
   files:
   - role: front
     file: ashigaru_archers.jpg
     sha256: 1ff30d43f3d30dc95edef1e09a5ef08b8d1603108b7bf4d5a8643c09de54c2e0
+    dhash: bce2b3709f04f2d0e33cd53cf31ce52c80a6adccecccef9cca5cc64cf0c4bac0
+    art_dhash: f64af24ac35be25af336c496c5aae51ac33eb31dc51fecb7c525c545ec5b12d3
 - card_id: bayushi_churai
   printing_id: the_l5r_experience
   files:
   - role: front
     file: bayushi_churai.jpg
     sha256: 49256de512c251cdbd399f77320f290a557eaacbf2179827aa3f8f216e8504b8
+    dhash: 9ae6f170c614f988d2c4e2a4bee0eef0f360bd40e5a8cd4cc91ccbace52c1e42
+    art_dhash: d184b192b55374514ec3e6a1c5b2ccc2d658e8f0b2b05eb1ceb9eb70a570d0e4
 - card_id: bayushi_kwanchai
   printing_id: the_l5r_experience
   files:
   - role: front
     file: bayushi_kwanchai.jpg
     sha256: 40b2583b86235e93525c1f66ba2ef103327a63daa6a30fe5c706717eb3a276ac
+    dhash: 88e6f130cf04bf42bd42bd70b9309d52af64b548e4a0d52cc0f4eaaceab81a23
+    art_dhash: ff01fe40f840ed40d960cb697d5874bc71587958b958b958be589f68da725a71
 - card_id: bayushi_paneki
   printing_id: the_l5r_experience
   files:
   - role: front
     file: bayushi_paneki.jpg
     sha256: 3f551248c402c9ea3389fa5029bf118752adc3e13b9d0aa0569cf43be7663663
+    dhash: 8ac6f150ce04e8dcfb74b950bc40db58d24cb548e4a0d594d554d524ed501cc6
+    art_dhash: daaebcaaab6beb2deb29e929e54afd66cc6ada68da6cd36d776d366e3662c364
 - card_id: bayushi_shixiang
   printing_id: the_l5r_experience
   files:
   - role: front
     file: bayushi_shixiang.jpg
     sha256: a1e55c5518a043c189969f0f544081e7059c523089a7aae14f09273480bae649
+    dhash: 8eccf170cd0cc9cccbcceac8a4d8d350d2d4a448e5a0c2bcc6eccaace2b81823
+    art_dhash: 91c613c617c713c514c59667864686468c4ec95ec7f8672d632925e924fb84f4
 - card_id: bayushi_tai
   printing_id: the_l5r_experience
   files:
   - role: front
     file: bayushi_tai.jpg
     sha256: 642671a7d6a75f26d10cdaaabd285f6877de771e9fa65f29c93b94931c80a3fb
+    dhash: 8ee4f2b0d404f818f05cf074a8acf82cf8ecb548e4a0d2bcc1ccc17cf1701923
+    art_dhash: d206a0cbe4cb653d6535e03be07af25ae4b6d4a6d09778b3f867b9b5b9b5d1a6
 - card_id: block_supply_lines
   printing_id: the_l5r_experience
   files:
   - role: front
     file: block_supply_lines.jpg
     sha256: 719d6a83c420ce4aa9b385083f67edb09133e4ee00f80e6d78fa1118cf3d22f5
+    dhash: 96bcc558ff80f1c4e954f534e0f4e3d4cdccaf34fce4ea68e4f8d28ce0e0bac1
+    art_dhash: cac2a2c2b0e390dbd86bcd7be5bbe59be1b384fbc37bc2fa93c719e398979edb
 - card_id: charge
   printing_id: the_l5r_experience
   files:
   - role: front
     file: charge.jpg
     sha256: 88fcb56bca9b6672fa34b1b89ea420eb14633cc39338f014de99c8bcd7d5ee25
+    dhash: c68ec0fcff40fac0f9e0f930d8b4e8dacb26958cecece758f334e21ce0f0bac0
+    art_dhash: efe0dbe0f1f0f4c2f9e0d930f958b1f0b8f0f8f3aadbd8cfd9f499b39b3b6797
 - card_id: contentious_terrain
   printing_id: the_l5r_experience
   files:
   - role: front
     file: contentious_terrain.jpg
     sha256: 783f871e5a63c3d750992844e450740ed0e7995b1bd035209c7a48eba113c7eb
+    dhash: 868cc1f8ff0085709e48ece4ae8893c2e526f43cfce4f968eab8c71ce4e01ac1
+    art_dhash: 2d720d790f6daf4d6f129d9798935ce154d55d94794f63c50f9b0b33edbf64b1
 - card_id: dai_tsuchi
   printing_id: the_l5r_experience
   files:
   - role: front
     file: dai_tsuchi.jpg
     sha256: 17b8c4c031082cf776ecfbf08dcdf7213689d4c025294e54b310c9c9e83a0391
+    dhash: 8b1cf370cf04ff10f8e4f0c4f8cefa32f874e964e370c0ecdc54f4b4f8e014e3
+    art_dhash: ff1af84afb53f051f6c9e4a3f1a3f1e3f147f24ffa1de230f072f0b3f229c069
 - card_id: daidoji_enai
   printing_id: the_l5r_experience
   files:
   - role: front
     file: daidoji_enai.jpg
     sha256: 35123ec1d5a7170d656a5a546bc7ef6b06b931c3b9352e8c7d80828658d4034b
+    dhash: b860b1f08b94b0cabce6a17493349aaea96e8d6cf4a0c274c4bce138e6988c41
+    art_dhash: c0e4f0f674f2fcf2d9f24d73617b473b473b6333a337b2b72271593559373137
 - card_id: daidoji_gudeta
   printing_id: the_l5r_experience
   files:
   - role: front
     file: daidoji_gudeta.jpg
     sha256: 5a43677627669760f5b56f0251797203ad331ffbe4ffac6d9c7ede761dbdc3e2
+    dhash: b860b1309514b462b63a9e968ca69422d2729964e6a0d374d12cc52ced488929
+    art_dhash: 7831e830ee24ce3cee4c3e8b3dab391b1d9b1c93bd13a9326430a2b07439713d
 - card_id: diversionary_tactics
   printing_id: the_l5r_experience
   files:
   - role: front
     file: diversionary_tactics.jpg
     sha256: 2bfed32c2f7d6c4a58531a2e46b23d86d9a1557b403793b1fc46d12e1302adf1
+    dhash: 868cc9b8fc40f2e0d638e014cc46e046f44afd04ece4f6b0e678e558e0e0bcc1
+    art_dhash: e860e660c6702638250da48dcc89e0439843cc43a64bd04988c1c865e805ea27
 - card_id: doji_nagori
   printing_id: the_l5r_experience
   files:
   - role: front
     file: doji_nagori.jpg
     sha256: 4f476a8d93ec97cef359b0d36fa7d980710d08fd47293357f76d13449d71e884
+    dhash: b860b0709750ebc0bba0aad4b346b262b3729524e2a0db54c2b4c68ce5188c59
+    art_dhash: d554b5e273b371b1549846f956694e2967616741f371637064f8653863387311
 - card_id: doji_yasuyo
   printing_id: the_l5r_experience
   files:
   - role: front
     file: doji_yasuyo.jpg
     sha256: e239193db8fca3eca33410b00d29e8b3bda5fe7c6ffd2729be32ad2826a40905
+    dhash: b860b17090b4a636c6bca494973ca53c82768864e6a0c324d254c5a4eaf89c61
+    art_dhash: c638863b861d4e5d569d4c9d4c9d6f1f4e9e4d1f8d3b8d198d1d427f467b245b
 - card_id: dragons_claw_katana
   printing_id: the_l5r_experience
   files:
   - role: front
     file: dragons_claw_katana.jpg
     sha256: dc7f9a04d5f28e2d7982dfc13c1c22977a744c55322ab77052bceba36e8387d4
+    dhash: 831cf2f0cf04f710c714e710c51cc178e69ceba0e330c8d4cacccaacf8f09ce5
+    art_dhash: ff10e7d8e7598d1fe799e619e65dc57c951ec69ba4d8833d833c845cc49ec7dd
 - card_id: duty_to_the_clan
   printing_id: the_l5r_experience
   files:
   - role: front
     file: duty_to_the_clan.jpg
     sha256: 351f0ec55b6e284d19640c0bab6e702c9b1446644f39e2623a1f83c6a5e4723d
+    dhash: c2bce2d8ff00e918f93cc92cf2acd29cd39ea58cece4ee0cf6b4f75ce4e0bac8
+    art_dhash: c30c908eec0df19fc13f9b0f89af8337c417e497e587c48fa4d7a4cfa4cd73d9
 - card_id: elite_spearmen
   printing_id: the_l5r_experience
   files:
   - role: front
     file: elite_spearmen.jpg
     sha256: 04796e5068c9e90875b37bb774a044c40230fa216403a2567120018d4c5d1062
+    dhash: bce2b2b09e04b0128b62db7895728cf28de69dccecccde9ccf5cf4d0f0c4b8e1
+    art_dhash: fc2ce1289c30dba89330b5bca376333cad782b685b6d58b29cbf99e9b5713967
 - card_id: encircled_terrain
   printing_id: the_l5r_experience
   files:
   - role: front
     file: encircled_terrain.jpg
     sha256: afd224c37b282bcf26081c4af1a2eb1104b8c037ff925f063c4dd1cc2dabb05d
+    dhash: c29ce138bfa0b4a4bcac9d8cde389d38afb0ea7cece4f97cf378e70ce0f0bac1
+    art_dhash: fcb2ec93e5936cb374a775a735af2c562c3db55d351dbd1e74f9bfb9d591d539
 - card_id: entrapping_terrain
   printing_id: the_l5r_experience
   files:
   - role: front
     file: entrapping_terrain.jpg
     sha256: ca7ba2b7bf8be877668061a80e9080d68d4d711a498d78a59d8a2ec0e598e925
+    dhash: c60ee0fcbf00ec62de24b96ef30cd116e636b516ecece97ce768e54ce0f0b8c5
+    art_dhash: 5462dca178e4aaa8b519f527f6b3e562e583e387a3138313a9b3c8a9ce316639
 - card_id: geisha_house
   printing_id: the_l5r_experience
   files:
   - role: front
     file: geisha_house.jpg
     sha256: fbe364bedf4357a1ae4335ee57b8eda210263f5e3652188edcb83e5a93a5a4a3
+    dhash: da58e170bf06bf8eea8ad70ef70ae26e8916bb34d914cc94c8bce35ccb2c34c0
+    art_dhash: ff84fb87ddd6d4d6d6c637462f466796e706fe27863e167686328aa29b131307
 - card_id: glimpse_of_the_unicorn
   printing_id: the_l5r_experience
   files:
   - role: front
     file: glimpse_of_the_unicorn.jpg
     sha256: 8abc0b45c4f78a9d6fa8fe07b79b2bfbd70c4065391bc667ec469a36a961b170
+    dhash: dc84c5bc9d86b286ba32ba86bfa6bbc29ca69926bd20e4d0c6bccd84a988b848
+    art_dhash: e2a3f4aaf0bbf299f210f643f68970c9ff99fdbbfedb7b0155e356613cd15ca3
 - card_id: heavy_infantry
   printing_id: the_l5r_experience
   files:
   - role: front
     file: heavy_infantry.jpg
     sha256: c743dca42c2e2f94ad2da8c30eb7a732236bb18eea389e249bd118047ab3f5dd
+    dhash: b4f2b3709d44b14af12ef0cef0eef8b6d95ebc4ceeccfa9cc3f4e1e0f0c4bce0
+    art_dhash: e144d962e937e155e55fe0cbc0e7e073f0e3e097f04df2c9d2d390dbc9592947
 - card_id: high_morale
   printing_id: the_l5r_experience
   files:
   - role: front
     file: high_morale.jpg
     sha256: dc7b570fd67c8b4a54889f86d2341cf1d79ac4ec66a984f84184e303ae02901a
+    dhash: 8e8cc07cff00f248d198c98cceb8cd9aa9ae99a4ece4f6d4e648e298e0e0bae1
+    art_dhash: f45ea2657121c329a18db9c7b2c393b78dad5cbd1b9d13cca8cde395d3965993
 - card_id: hitsu_do
   printing_id: the_l5r_experience
   files:
   - role: front
     file: hitsu_do.jpg
     sha256: b0242e27a240a2ed65205080d81c3a54a8f651ab75371a4d009e8287b076dc1e
+    dhash: 86dcc1fcfe00db92d862de72d992de8af488f318f298e7acf134e628e6dcb8c1
+    art_dhash: f3a8b5c9b341b941b47137311c313e3978d933993bb1bca58c85cc8decc938c5
 - card_id: iaijutsu_challenge
   printing_id: the_l5r_experience
   files:
   - role: front
     file: iaijutsu_challenge.jpg
     sha256: c54e9e229179874027d6777a6b5a8da2b3380085d525fef053c7aa14f081a751
+    dhash: 861cc278ff00f6c8d718eb1cc32cd50ceb2ceb2cececfd74e6ace33ce0f89ac1
+    art_dhash: e6e4af6eaf0daf4e8e4ecb0f931793279b27c73795172d57a9976bb752b7d3b6
 - card_id: iaijutsu_duel
   printing_id: the_l5r_experience
   files:
   - role: front
     file: iaijutsu_duel.jpg
     sha256: 408ba3005a0539db6e1d51f61d7a8b375ae778c51f5758a9c22bbfce52867ccd
+    dhash: 823ce178ff00f6d8e69cfb1cca6cd30ce18ce19cece4d6d4e44ce758e4e03ac1
+    art_dhash: e670a6a68e8a8cca8bcaf38ea31e333ed237421796574607ab155b934587c387
 - card_id: in_time_of_war
   printing_id: the_l5r_experience
   files:
   - role: front
     file: in_time_of_war.jpg
     sha256: b22665c8bfaa0abaeb8db8173ff94dc16ffc6151ddfb7827c19c88e3c3a5a9bf
+    dhash: cd84e1388e0ea8ba84dc82ba92aa9282c3a285a6ada8c13cc8cce1bca9989840
+    art_dhash: 549e529f52e752e642ef4aee4ade4a9e42954a956ad56ac46bc40b8493b81eb9
 - card_id: jade_bow
   printing_id: the_l5r_experience
   files:
   - role: front
     file: jade_bow.jpg
     sha256: f21710355cf96c8a38f3e2361f13cbb3df7a882e3caa4dd83cc1b873b4f05d07
+    dhash: 813ef170df04f360cd4cfb20d4d0d4fcc5f4d920e3b0d8d4d2b4e6b8f8f09ce5
+    art_dhash: e738b2f2b06b9d5acd11fb41f713b961eaf9a8e9a555b48eb5bbc93b1afb3bde
 - card_id: jade_works
   printing_id: the_l5r_experience
   files:
   - role: front
     file: jade_works.jpg
     sha256: 915166d9c19174f64ab4e29371db0a5d3e9b0bfd750247a6fe3ae9df9a676b49
+    dhash: da58e1b0bf26f030f30cd64ed54cf198dc36ba5cd914eeccdd3cd5ccc32c30c1
+    art_dhash: e412e41be41be71767076b276a65be6569473d27e7bea38c2386293378895c33
 - card_id: kabuki_theater_troupe
   printing_id: the_l5r_experience
   files:
   - role: front
     file: kabuki_theater_troupe.jpg
     sha256: 3174d0e0caa33846bc755ba3644a08735264897a09ff68b06b97ed40cf7cf89d
+    dhash: da5ce5d8bf00ef30c732cb14db14f3b4e1c6b37cdb14ccdcc178e75cc32c34c1
+    art_dhash: bda8b51da9199b158a99da99db0b331b330b331b7399e3b9a3a983a98ba1a5e1
 - card_id: kaze_do
   printing_id: the_l5r_experience
   files:
   - role: front
     file: kaze_do.jpg
     sha256: 0cdd8da21bc2237179f2fe6d715406f585308d47f50eb69f6a653e252a90a355
+    dhash: 85dec1fcff00e7e0f9ccdb8cce8ccb0cc9cce91cf298e5ace788ed78c6dc3cc0
+    art_dhash: e7fccff2ddb3f5a6db6de70fa7c7b9279ecf8c879a179327e36751e799e71947
 - card_id: kolat_assassin
   printing_id: the_l5r_experience
   files:
   - role: front
     file: kolat_assassin.jpg
     sha256: 1e3d9e5ff656812c7ebebf6989ac8ab8b23dc0fe14986842e2c37e4ede2ee93b
+    dhash: 868ec27cff00fc20e564cd62d9e4d8e6dd3a9b9cece4f474e6e8e598e0e0bce0
+    art_dhash: d8329a21bc319c218d228d2a993199f139f939e331f335e33531b335c91bf30d
 - card_id: kosaten_shiro
   printing_id: the_l5r_experience
   files:
   - role: front
     file: kosaten_shiro.jpg
     sha256: df7fb1553cb0f354798705581d983f62e7f71853b50dc70f77ae1e842e976956
+    dhash: c074e1789d90b0a2e1cad2a8928aaa88e58898dc82b09a34f56cccdce0b08cc1
+    art_dhash: a458a879a66931c93629a649b38159319923dba3d2a3c5ab544a4d6b3869771b
 - card_id: light_infantry
   printing_id: the_l5r_experience
   files:
   - role: front
     file: light_infantry.jpg
     sha256: 223c2af36a5c751d380bc24130c05877bb2d92044a4024ae53d98fe20de8e0b3
+    dhash: b8e0b2f09e94bd98d9c8da48dac8d546cd46dd1cecc8c958c57ce1f0e0c05ae1
+    art_dhash: ddac5d8c5dc479c67b463b663a66326726e6a6e2b642a972bd2399a199a7570b
 - card_id: marketplace
   printing_id: the_l5r_experience
   files:
   - role: front
     file: marketplace.jpg
     sha256: b866547d5d41ad51b310f111373b61c73a9f7c19050ba320cee2d4b47ae75ecb
+    dhash: da5ce170bf06be18f286d7c6f722bb1a9c16923cd914cdd4c53ce558c32c34e1
+    art_dhash: fdceed0fec4fe5cb63c3a7c387c3f953cf63c713e713771d3915680d1c0d4909
 - card_id: medium_infantry
   printing_id: the_l5r_experience
   files:
   - role: front
     file: medium_infantry.jpg
     sha256: 0c70fe3ab01cf600005ac4606cb5da9dd85daa750d33a7acc073770abed52f55
+    dhash: bce2b1708f04bf84f186e9f2c9ce97ca9e2e9c0cececefdcc37ce1e8f0c49c65
+    art_dhash: df8073c2e983c3c1c9c18929915871dc596689e645a625e63b565b30fa333a13
 - card_id: port
   printing_id: the_l5r_experience
   files:
   - role: front
     file: port.jpg
     sha256: 2929b5938a00ede174b4e782a41c578b7933436222c3ab85b23d35a5e031aa82
+    dhash: da58e0f0bf86b862d872dc3ad93cdd2cf85cbb3cd914ec5cc47ce0dcc32c30c1
+    art_dhash: b7f0347038792478303c643e3d2c311d315d3157795730075d216926132df46f
 - card_id: provision_storehouse
   printing_id: the_l5r_experience
   files:
   - role: front
     file: provision_storehouse.jpg
     sha256: eb4733f0cfe6535340dc285009ef82a1e8f76d613daf3128bef2cc6b6aed9a37
+    dhash: da5cc258bf06bf82fd4af0caf23ac45a8966bb54d914ecdcd53ce64cc3ac30e1
+    art_dhash: bfc0dfc23fc8b866d94ed1caf461c0edca6cb61c2a3caa3d692d0a3198b77761
 - card_id: purity_of_spirit
   printing_id: the_l5r_experience
   files:
   - role: front
     file: purity_of_spirit.jpg
     sha256: 4a8e49e4d9fba89fb8cec6f59bba17c705d828443104bdc17d8d4bd335a74f38
+    dhash: 847ce2b8bf44fe62dc62f862d8f2c274da7cf338cab8e924c578e6b8c4b87cc0
+    art_dhash: fe62b831fe31f035f8f1fa6178f1f971f479b279b369923bb273327f307d32fe
 - card_id: rallying_cry
   printing_id: the_l5r_experience
   files:
   - role: front
     file: rallying_cry.jpg
     sha256: a8adb82564db2fba12905c0cbbdfbdd2e1928aef4ba5e56c8648517f03cbddcd
+    dhash: 868cc1fcff00fe24cf14c71aeb06e322f15ab9d4ece4ea58e4d8e68ce4e0bac0
+    art_dhash: ff18e423de039e139f1a8f088d0d972dd3a3f2a3f221d35161a2616f952d686d
 - card_id: remember_the_mountain
   printing_id: the_l5r_experience
   files:
   - role: front
     file: remember_the_mountain.jpg
     sha256: 7da2e53d62098691683764545ad1666b81f250fddc118659751d586df4468fbd
+    dhash: c07cd2bcbf00cec0de9cce0cdf2cb986c4c6c754f29ce524c93ced2cc6fcb8a0
+    art_dhash: 9ed0be413e4b1ccd3c8d3e2b2f171ec62e2e53b6d941f9e9d983d8a3a4b31753
 - card_id: sanctified_temple
   printing_id: the_l5r_experience
   files:
   - role: front
     file: sanctified_temple.jpg
     sha256: 916630e2da22fd47866ae86b194def665818037a1edab8fd8fb7526449c36bb9
+    dhash: 9a58b198bf06aea8cb8ac24eeeeecd8cd9b0bb38db14e4dcc478e55ccb2cb4c0
+    art_dhash: fd9214afb584b5465eab0625a6a3a436e6f7de9392939cc3ab963b9eab9a3b15
 - card_id: silk_works
   printing_id: the_l5r_experience
   files:
   - role: front
     file: silk_works.jpg
     sha256: 42a8ac161deb206650f38a9c64102d4dbf1bcd9b3131a83e828cbe1eefa77581
+    dhash: da58e2b8b506a4d2c65ec7e6c6f8e6ccf6deba1cd914ecc4cd34f548c32c38c1
+    art_dhash: 8c8a1acdcc292c4b8d670e4f0fb607fb46fc8d7624fe04e1c0c7c0cbc6cf6e49
 - card_id: slander
   printing_id: the_l5r_experience
   files:
   - role: front
     file: slander.jpg
     sha256: 682a20be5e8654ea4bba85b2082498e19199b534e558dba18ea991e7500fcca2
+    dhash: c29ce17cbf00d54ef462ef8acc0acc0acc628d04ece4cdacf4b4e21ce4e0bce0
+    art_dhash: ed476d4b8d65e171f461fe39d9a68964980d98099c0d9c099c1d9c3598cd3749
 - card_id: small_farm
   printing_id: the_l5r_experience
   files:
   - role: front
     file: small_farm.jpg
     sha256: 1392659645de8da2049634db79b8b35933b11c253d24f3a27441479b984dad78
+    dhash: da5ce170bf00f9a0da82ab94f996e144f37cb23cdb14ccd4dd7ce7dccb2c34c1
+    art_dhash: e2ba71946744a793d4c5d70b9a19e7cbed892b439aebc323136b9373c527c76f
 - card_id: soshi_angai
   printing_id: the_l5r_experience
   files:
   - role: front
     file: soshi_angai.jpg
     sha256: f4e2a6c2d0d9f712bfc6515edecb73b014922dda28e44670d0164c9335d76c63
+    dhash: 8cc4f170d684f568d550e4d0a240ecaad4a0ad40e7a0fa90ccccc95cf9c01843
+    art_dhash: 9566a93b294b6b596b8deaeceac8c2c8c758d964e8a4489068942ad02a9e9ab4
 - card_id: spearmen
   printing_id: the_l5r_experience
   files:
   - role: front
     file: spearmen.jpg
     sha256: 108f4d23699745c7082d21f1ced34e81649feb838d4afa0811a7a185b29b4efd
+    dhash: bce2b1709f84f346d864d066f046c04ce12ced6cecc8db94c55ce1acf0c09ce1
+    art_dhash: e2c28323d133f933b837ba63aa63e09bf233f167926394678446c486a51bc536
 - card_id: strength_of_my_ancestors
   printing_id: the_l5r_experience
   files:
   - role: front
     file: strength_of_my_ancestors.jpg
     sha256: c3cdfdce7dbb17e26193524d843e35339bb4a1f5d4dfd2bb0aee0791c5eca3e4
+    dhash: 877cc4bcfe04ba26ba06bb0e384e3c4ebc46ce14c2b0c6b8e178c658c4b854c1
+    art_dhash: 725bfc13f227724372037403f507f507f205f02778657c6368637a6378495acb
 - card_id: test_of_might
   printing_id: the_l5r_experience
   files:
   - role: front
     file: test_of_might.jpg
     sha256: 3bd91b9e645ab24085a62450f5449a39631f9d2726906d5bdc8042b82d351b57
+    dhash: 8e8ec27cf900f9a8dcc2cecac9c0d9e8d4eaa748ece4d964e548ee08e0e098c0
+    art_dhash: f906b9a5b9e538c9be43be213e559cc599c1d1a1d5aaddaaba74ed64acf46e75
 - card_id: the_hiruma_dojo
   printing_id: the_l5r_experience
   files:
   - role: front
     file: the_hiruma_dojo.jpg
     sha256: 0d852944344d82a4df899902bee6f4f85e0d61ed63a7aba4c21df559070a3812
+    dhash: da5ce558bf06af58b76ab43ee76ef552ca2ab27cdb14cc9ccc7ce558cb2c34c1
+    art_dhash: bfacb34d7c56eae5d6e5cc856895c617a61386258d65e1a569493351b2a52625
 - card_id: the_towers_of_the_yogo
   printing_id: the_l5r_experience
   files:
   - role: front
     file: the_towers_of_the_yogo.jpg
     sha256: 58e237a5e28d3b714cdc442396c62e51ce75fde1150b7bfd898748dbe6bdb874
+    dhash: 80fcd12cff08fc64ddf4f8bcf8f0f0f4e874f704ce54e840c598c1cce2305ac9
+    art_dhash: 2c5dfacf74f5ba6df8a7e62db83ef27a72324876c2749e1ff2cc981cf1d0c670
 - card_id: toturi_sezaru
   printing_id: the_l5r_experience
   files:
   - role: front
     file: toturi_sezaru.jpg
     sha256: 86065316e618d0b6a7dcd8fcd47373ebc43fa1cd56aeae2acf413a2a00539826
+    dhash: c61ce17887a09aa8ab28d748e364f2c4aa448b24a3a0ab28f034ea10b0389821
+    art_dhash: 7590674c254c2d1c455445367526572365c877136713571b0b1b9b198f118711
 - card_id: wakizashi
   printing_id: the_l5r_experience
   files:
   - role: front
     file: wakizashi.jpg
     sha256: 1f04327b8b19314429836705cde4e479b7d489bead21c1e20d618d8dc9e7d527
+    dhash: 8b1cb370df04f8b0f4b0f2b0f60cf844e434eb44e370c0f4c0e8c28cf8e018c3
+    art_dhash: da90dc94980ce01cf49ca4bd56b8d781a607e63dcf27e881fa61c4b9c996c51a
 - card_id: yasuki_hachi
   printing_id: the_l5r_experience
   files:
   - role: front
     file: yasuki_hachi.jpg
     sha256: 97930c886b1b9cbbc2001636332b3a2fb75b59e2011117bba00caf98f0f09464
+    dhash: b060b1709794b6629eba891c978cb9f2b3b0dba8e6a0d1a4c334c554e1388a91
+    art_dhash: d7202e39160d3a4d7c875c8f530f59a7478f6e83fdebf168e3c9e2d9e39a829e
 - card_id: you_are_the_crane_clan
   printing_id: the_l5r_experience
   files:
   - role: front
     file: you_are_the_crane_clan.jpg
     sha256: 9de5c35621fd1a5dd27670558bbcff88193b1a89ea322e3b1967ffbeed794272
+    dhash: bdcaec769a3c9a1a9c76e2beb2fe9260b372846684b2877486e0a48ab3429220
+    art_dhash: a72c392d3a5a5a3a58da6adb4affc2b5825de8eb46de647226b0357063f852b1
 - card_id: you_are_the_scorpion_clan
   printing_id: the_l5r_experience
   files:
   - role: front
     file: you_are_the_scorpion_clan.jpg
     sha256: ef3d437dda207718e04f9780de1765207b813ba72de18056603e0bc5307370a8
+    dhash: adcac8f294d8945a9656e67eb4fe92e0b152846686da932684f8a48ab3429220
+    art_dhash: ad6c0c6a5c6a6c3a646a462b462fc47d80d5e86b44de607226b07570e1f85359

@@ -6,297 +6,397 @@ images:
   - role: front
     file: a_vision_of_truth.jpg
     sha256: e9dba2d83f4bec000158aafa0bdcc209b50c28c65c17c1d9a48ce233e1433b7f
+    dhash: e64edf4abf42a3c0b3d0e7c0cdc09ff0d3f0d974a078ed58bde8b33893183de1
+    art_dhash: e7c0e7c0e3c0e788e748e748cfc4cfc09be2bbe82bf02af02afc2efc27f82be1
 - card_id: agasha_nabe
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: agasha_nabe.jpg
     sha256: dafad2212a62e2fabbf364c065017b74d1d58584b0964ada29374645596b6165
+    dhash: ac9aa71a8e6eb716a73e973c9d46bd629f469f14b692a27aaceaa06894c60ced
+    art_dhash: 6b094f8dc79da71ba71727172f372f3b3b533963bd61ed63dd615f417a433a13
 - card_id: arrival_of_the_unicorns
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: arrival_of_the_unicorns.jpg
     sha256: 348587ab75fba51e174dca6110e7d70030af3868c34c3ccf59514b0c6fc435e4
+    dhash: e6ccd952bd56acf0e0eae7b6a5b2c112c052e274a078f5e8b8f8b53893283ce1
+    art_dhash: d87ac069c0b5c8b585b486be8453cd998199899d059c811c922d8aad912d4273
 - card_id: asahina_uojin
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: asahina_uojin.jpg
     sha256: 322e5ba1b14fe2806319f1f9226483e7b783ed37ee028233a42838b03a49f580
+    dhash: a06aa79a866ab632a73ab68cbc86b292b462b264b692b338a158a968b4d20ce5
+    art_dhash: e439df25c52da73aa79b270f6cc74c835c835dcbf2c8e62adcaae4696c6334e3
 - card_id: bayushi_dairu
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: bayushi_dairu.jpg
     sha256: 7d9a7ea1e0995b365af833616f9495514447474b515fc2dad6e7d1fb8850c387
+    dhash: b4bbe538c648f4f0d8f4f8e8a0c8883691f6f232b690b370f830e6e8f4c00ced
+    art_dhash: e9a8d8aab87a38c978d9f8ecb8f2f8e6c0c658e2b8bb9299837b51cd43992533
 - card_id: bayushi_house_guard
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: bayushi_house_guard.jpg
     sha256: 351f5122279f11635dd78a3897a2bcda89b867e57c48c31d76f0f62f17996789
+    dhash: b6d286fe867eb2d6b736b326a552894a9372d354b6d0a928bcf0b4a8b5580ced
+    art_dhash: f8f8c2abef69a97aa32ae7aaf333bb7acb682a5c1955305c3b6c9b6c8f4c2e39
 - card_id: bayushi_kyono
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: bayushi_kyono.jpg
     sha256: 8aa0e2766d07550e0bd77958e2edb5493f68ab2ff3369c5e656aee245f7ee660
+    dhash: b4fbe7bce2ccb3e4c7e69ee89958b87cc9bca352b290ab20b978e370c0680ce7
+    art_dhash: e7d6c7e723a387a3aeb9adb69ee66eee724e715cb41d347d715f19de99dfd996
 - card_id: bayushi_yojiro
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: bayushi_yojiro.jpg
     sha256: 2a51b5c04e2373342a3418454cd5bca365e04203f0a7a1a26af89c770a120c24
+    dhash: b4fbe7b4ca38bdf4f174f1a8a8c8d3a8f68ab2d2b680ab60b878e1e8d4e00ccf
+    art_dhash: 795a5ddae57be153e149e794e5b4d9c4f0a45964c1e4b2a4a7a4a595cc9de8c5
 - card_id: defenders_of_the_realm
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: defenders_of_the_realm.jpg
     sha256: eec9257ca0e869c8c7d0fa13a9905fff2754a7999077f0f353e7e7eb82e3682d
+    dhash: e6ccde4abf06ec30ee18a718c69cc29cd2d0f57ca0f8f378b1fab37893083dc9
+    art_dhash: edb89d3ad039dc2bc54feb4dc35dda1dce1d854eb6afa52f81efc2e9e6a965ad
 - card_id: disloyalty
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: disloyalty.jpg
     sha256: cd482393f9000b57e7e3be391a4dfbb76fa440c62319c0c3f9224531f51acba4
+    dhash: e64edbb29f069866b936b926bcc6b4e6b276db2ca278f568b1b8b33893083cc1
+    art_dhash: 1ce35973535a7353715b7b137b767ad174d274e179317bd36263f6f4606c3207
 - card_id: doji_satsume
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: doji_satsume.jpg
     sha256: 4f740fc00094d1e4c85917f4155a186d11a30c79c57f381e1f8cac0de5e221e5
+    dhash: a06aa69aa64aa5d2925294ec916ca25ab232b17cb292a108ab18a3b8b4d21ce5
+    art_dhash: cdcac5cba351a443347535b729d768b7233710efd2b4a46adcb8c6b466197152
 - card_id: dragon_pearl
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: dragon_pearl.jpg
     sha256: 0b775a5e46835086a16b84571e80ee7f113a89daf3e3670183578a31cea5f3f9
+    dhash: 8cf28ca488ecaf02df829fa2bec6bf1ab132b8aeb8e2b8f2b752b5d2ba623cc5
+    art_dhash: df818f00adc01da03fa23f817f117fb17da1fca15c427d8c7e0ce718e3997199
 - card_id: fury_of_the_earth
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: fury_of_the_earth.jpg
     sha256: 6135854ef3c6c912d443a3a6d6afe314834016ce7ae696ef2c25118279a8e312
+    dhash: e6cccd4ca4e6f69aed98da1ae258e11af058b87cd8e0d544dee0dbe0ce609dd2
+    art_dhash: ecc9ea96e98cdddf978fb695751cfb5db64dc62cca2ccb1de1a5e32c826dd8ec
 - card_id: gift_of_fealty
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: gift_of_fealty.jpg
     sha256: 1bb8521d865244b2597ed845b6469d76c86d7a82f15200a6ca08540abb510595
+    dhash: c6ccd752bf06bfc6b8c6ba4cba3cf1f8e1b8f17ce0f8e778b1f8b17893583dc9
+    art_dhash: ff82ff63fcc3f8c5fa43f247f667f257fa7fea1fe9bdc19de1bdc1bdc19d61db
 - card_id: hasagawa
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: hasagawa.jpg
     sha256: 5b174002fd27808d03b276b56159df141abddc21f2f495e9d2cef3275eac17f0
+    dhash: a4b2cba8c66ce9ccc354a538a738a730aea4b7b4b690a3b8a6b8a9a8b4d00c65
+    art_dhash: dac6cb53cf59c369d5bb9daac72ecdbccbbcdb3cce7d9f3dedb9dcb34c934c92
 - card_id: hida_matyu
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: hida_matyu.jpg
     sha256: a7f707374f5850519d120cf66b1681725e59a6b5f2c406dbd45b992e4f3546d9
+    dhash: a16383348e4ebb42bbb0b348a738bf909bd4bb70b392ac30ae70a670b6600c45
+    art_dhash: 7b40f3ebf5b9b6a9a7c9ef446664477c473c5d3c36bd578d57c937e6376a5b12
 - card_id: hojatsus_blade
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: hojatsus_blade.jpg
     sha256: f98746b059c34ec260bc091b7b6cdda37cd79483d0a80f9565b9914c89b5fd0b
+    dhash: 88f6aeb4896699569b529d5299528e469e24d660b162bc4adc52b1aa9b721cc7
+    art_dhash: 714f5b59b348b3486b491b487b58394859687b58bae239931661398336fb7d11
 - card_id: iaijutsu_art
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: iaijutsu_art.jpg
     sha256: aaf32d3e81449fd03caa413a392da23115bc91a737ba83527677d9af7d7ba35d
+    dhash: e64eda92bf02edc8e81cb836e916dc16b696c774a068e968bb70b4f893283ce1
+    art_dhash: c8a49b0f990e9a8f6235a055b11b9999981bb92bb00b998b6acb6bdb6e9b4e03
 - card_id: isawa_sze
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: isawa_sze.jpg
     sha256: cbb8e92a36aba879b68d6ef49f42eed83b84d7e326db9a1422aa11638ddef681
+    dhash: a613a3a88628a9a0d1c0b6b0bc68bde4bfe0b390b692aaa8adf8a59884da046d
+    art_dhash: db54a5d3a181a5f16569ccf1eccaecec765c5874ea74bb7368d177a2bbf216e4
 - card_id: kappa
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: kappa.jpg
     sha256: 92e21927d4628ffb5e901ebd8943795acec63777c9bbe6cbb411fc341a3332e2
+    dhash: a0b3cdf2c66ca694a436a49cac5a9cb29ab2bbf0b690b1b0a5b0a9b0b4d004e7
+    art_dhash: 6c8bccebcc3acc1ac85bc81ac88ed0e3dc2cd52c99bc34f454cd79c998d938d9
 - card_id: kuroshins_prayer
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: kuroshins_prayer.jpg
     sha256: 703beb37fedb0bf54f1034c466da53d4ff2c3f1f1a5738b0131874b98ab9c8a4
+    dhash: 85cce918acb0c1a8f2a8e6bce774fe62d2d4b818bce8bbc8dca8dfc0dee03c4d
+    art_dhash: 90d951665a8d4a94aa9dc294c0b3cd9d4e3dcabacadccf364c3659349a496743
 - card_id: led_from_the_true_path
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: led_from_the_true_path.jpg
     sha256: d631ed62b064551251f8ea393cd241b4bf281d3404d8ab0679d22cc8427acdae
+    dhash: c6ccf5a48f0cbb86b8c2ba26f076e856d884b878bce0d7489f409b40dee01ced
+    art_dhash: cd83f383f2c1f2c1f2c1f393d293e215ea5de879d861d86bb19b309b30c7f0dc
 - card_id: lieutenant_daini
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: lieutenant_daini.jpg
     sha256: 659d82349fb3cb7e2180b362afefc89471219a43c62dac1685ce2c379ce55424
+    dhash: b69286be8daee968c6bce6bccf36e664c27cf030b690eb28b430a238b5500ced
+    art_dhash: 9966556794a74cb68ebb8ebf4cbbdd999d991fb38e32ce3a663b477f263d121e
 - card_id: lieutenant_uji
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: lieutenant_uji.jpg
     sha256: 5ba483a4d63e03121d4983f78cc122ef6615397abe56abbdcb902a065a733597
+    dhash: b6d284d6866eb152c122e72acb5e899e8696d758b6d0a928a038a4b8b5580ce5
+    art_dhash: eb59c3489324a532a158cb34cb968a2a9b2eb32e130b1b83198d8c8d868906cb
 - card_id: matsu_hokitare
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: matsu_hokitare.jpg
     sha256: 0c1347c8d476e50dca4c8b1c45b1928cd40317274310f12b51f01237ad9a684e
+    dhash: ad52a73aa63ab716b39a93f4929683b690e6903cb292a0a2a7daa6d894d20c4d
+    art_dhash: ed0eef2ced28e6dc539d317b37eb74ca34ca3689b6d99397433348fa68f378f3
 - card_id: matsu_tsuko_inexperienced
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: matsu_tsuko_inexperienced.jpg
     sha256: cde79175bf3ca1073e18f7c63273e357b304a093e393bbc05e8d3e240f9e9646
+    dhash: ad52a73aa64ab3e6907290cca0f8949c95e684e4b692a2baa7daa6da94d60c4d
+    art_dhash: ebe394e524616079a15b2047604e215e42f240dc839dac8d69e569e305f328f3
 - card_id: monk_advisors
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: monk_advisors.jpg
     sha256: de54524ce63281624c17266413a09e0cac03e58b8205e2f5ad97d0a911ebfa05
+    dhash: b69286f6c6ce94869732b332a3a2b6aa9ce6d714b6d0a338a838a228b5580ced
+    art_dhash: 6cc12cb2752c6f2a6318e71ac758c658c3d2d3b2da10e694e8e4f461b4e91af5
 - card_id: my_enemys_weakness
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: my_enemys_weakness.jpg
     sha256: b9122b6d7d25a08515554e946195d5d7f221ee8a9c3605fbb7a0835add930b49
+    dhash: a50aab5a8686a6cab382ad92b3dab726978aa596a178b240a438a068a452ac6c
+    art_dhash: eec28ee48fc4a5c1f6c9d5889d6cb6ecf76f61ce63f565c1ef9577866684179d
 - card_id: ninja_shapeshifter_inexperienced
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: ninja_shapeshifter_inexperienced.jpg
     sha256: 5212c6bcf6c80122061566ff9bf81b5afc6e5831bf83e4ff9accf359386fbfc9
+    dhash: a0b7c798c66cee48b7c4a980afe8ccb0c5acb310b690a5a8a6b8aac8b0f02d6d
+    art_dhash: dc469ee7ead3ab439b4b9b12d982dd88d1e6de34999d2c793f991d934b96cf06
 - card_id: north_wall_of_otosan_uchi
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: north_wall_of_otosan_uchi.jpg
     sha256: f2aad19d09faef3444af80e9f27296cf5c45cee178e42e2575e411c95116a66c
+    dhash: aa69ab58bb30ae32eb12c592cbdc93acd364bb08da40fa70f32ce9b8f5300c6d
+    art_dhash: 261c9e0ccb0c344133408990968cc7862f67634d0ce7f3968cc566920e455d3a
 - card_id: one_mans_honor
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: one_mans_honor.jpg
     sha256: f9668357db20a77bd6554f7bffc932bea63f90bac2aa82895d3549ab4110be84
+    dhash: a42aa9b8b48ae398d3189198831a861e8e1ea4e6a578a988a238a018a45a2c6d
+    art_dhash: c34e838e934eb76ea786ad87918691069386838db68ece0ede0d9c4f16130a7d
 - card_id: piercing_the_soul
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: piercing_the_soul.jpg
     sha256: e489be1c43f19b71705e1f7a03a1aaea7999da173e09072cf0f586c63ff975d9
+    dhash: e6cee958b804ed8c98cc9ad893a2b2e6f144b87cdce0db68dea8df60ce601ce7
+    art_dhash: a9dbd9d7d86470c770ce7a4cd26cb3f161d26391633362f2e8a5b0eb8172c8f4
 - card_id: plain_of_fast_troubles
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: plain_of_fast_troubles.jpg
     sha256: 63dfbbc4cae094db97066d2ce0c310e91645f53ed4fce259a392d28a289d9ffe
+    dhash: ad039ba89ffebfb89cb498ecb974b7fc87fc9f94b0e2b662b2a2b9b2b5220ccd
+    art_dhash: fbdef79f6fbf7cad39bb3afb51a762edf36fd27367b3efb7edffe6feb7fe1fe9
 - card_id: ranbe
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: ranbe.jpg
     sha256: a39c560d15469a0d16f7db95125f049437bfce2e151dc1142c04c1bc38a5c371
+    dhash: a4b39d688e6ca574d130e938bcb0a712d716a330b690f3b0a5bae1a8f4d00d6d
+    art_dhash: 212d89fba13a6339c939c934d934f0bc7838d8a9e8c9da29af51eb890f2b9f86
 - card_id: rear_guard
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: rear_guard.jpg
     sha256: dd982ba1f5e4298814ec9cbacf93bb5f283692a8c48d9e0cc57156369d301200
+    dhash: c6ccd6129734b734b696a7a2b92a8daa858c9ddce0f8e368b158a17893001ccd
+    art_dhash: 7a9d67956615ea89cd4de7a1c795f7d5bf94b1369bb48d95ad97b717099b18cb
 - card_id: ruby_of_iuchiban
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: ruby_of_iuchiban.jpg
     sha256: 44ac5512c7e049f3951a4f834130d0420c3747f7645da95c567611d4bf2ff421
+    dhash: 8cf28ae4886c92bab49ab54ab212bcf28c969688b0e2bd5abcd2b58abb723cc5
+    art_dhash: 629e6ea5ecb6e9aeedaaf9a6e9a4ef64e64df699da31d878fcd89cd81c8b7e87
 - card_id: shazaar
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: shazaar.jpg
     sha256: e5ab057ac540cf9b6edfb58ea422e925e4fdc532908c26096758e9dd0b72283c
+    dhash: b4728b64a60cbcc2dc4a9c6cb878b16ac936b110b690b498ad88a198b4482ccd
+    art_dhash: db8db8c1b869f86578637866396679587870582cf165e161b125b331911bd193
 - card_id: shinjo_goshi
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: shinjo_goshi.jpg
     sha256: 3c08c92958de25ba1d4ea4e4080e70909c3f2f9f8aa3e791875ad08c178c25f9
+    dhash: a39aa316a70eecc4b5f094709e58897a9656b230b712b558aa20b170d6520cc5
+    art_dhash: db62b8e2e8d9c9f1a939aa582ab86a7c7a6c3c7d957d9353799d5c4b4f2b2437
 - card_id: shojus_armor
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: shojus_armor.jpg
     sha256: ad791f4110586c437dd8bbdcfa94fb78a38ca26eb9501fcc6b1eda910e1e398e
+    dhash: a4f29762896ea900e30cca6ec83cc32ccb84c7a0b8e2b8e2a5f2b542ba62b8e0
+    art_dhash: e41095029b1f9b2f872794a78535393d353f111f1a339b37870f8f0391039381
 - card_id: soshis_curse
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: soshis_curse.jpg
     sha256: ac66cc76ae6ad901f4bda12cfa6c5ccd4431e2ccf4c916b80af4bfdcf108d74a
+    dhash: e5ccf5509c249c6ab3d683d2a9c2b72acb5cfc5cd4e8d980d540df40ce601c47
+    art_dhash: 3e353a723474b47db5c9f7c9c7cac3d812a683615384f1e0ed956d327637175f
 - card_id: the_face_of_my_enemy
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: the_face_of_my_enemy.jpg
     sha256: b02a6ffc29f7dda43213b3fd3327109b6ea8ba8189f6b032a3594015b1a59466
+    dhash: e6cede42bf06a5f8c55ccd38b53cb55cc70ec95ca078e7f8b3aab9f893083de9
+    art_dhash: d9eccdd38de7cd4fcd9dc92dd92dc917c93bc94be54f6d432d4bb5538d436787
 - card_id: the_fair_voice_of_lies
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: the_fair_voice_of_lies.jpg
     sha256: 9d8e9a5db106b950c0acfa65090e0b5ac881cc1127d6d03cceab376c236d912f
+    dhash: a52aaae8b39693929aca82ca82eaa0da81d6b1f6a178a140a258a038a45a0c6d
+    art_dhash: 33cc33cc23a632d42a4d0642cad28ef006f290f2d8e248eec0ecc1cc29ed71ad
 - card_id: the_kharmic_wheel_spins
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: the_kharmic_wheel_spins.jpg
     sha256: cf4ed871fe0adacdde93bfe2681f867f7635ada8a970609401bf74c83fd85ff0
+    dhash: a5aab55c91ce9186b9dab872b162ae029b8696c6a978a888a848a0b8a4520c6d
+    art_dhash: e3c371d0abf2d8ccd86cf028e27ae3363174f450dc38df29cf8ab1d1b26166b5
 - card_id: the_moment_before_the_strike
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: the_moment_before_the_strike.jpg
     sha256: 23c81841ade33de9d3b11d97af0c0d5ad6de6c634006e37500d2939dbfd90b78
+    dhash: e64edabab962f6d8f8dce074d0e0d242c0c0e978a078e3d8bbfab37893283dc1
+    art_dhash: cfc0f008e84fe8cef14de159d2598232a471a040b4d0b4e4bb70924584d050d5
 - card_id: the_purity_of_kitsu
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: the_purity_of_kitsu.jpg
     sha256: cbb2aae731c76e0471cf668d0ed10860985318adddd7340dec8f10305a0f85a7
+    dhash: a5cdca9cbbe0a7d0a7e0b2c4b716b51edc6cf458d4f8dae0dd80da40cee01c67
+    art_dhash: d3f0b3e8c6e9cfd9cff0cce0e761e2d1ee91ee11f505e50fc90fc92de9255875
 - card_id: the_true_lands
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: the_true_lands.jpg
     sha256: 0640e41c6304e6b9728f98f7c14202ac95ec807bb20373e03a7fc299e945246a
+    dhash: e6cce598bb06b5828706dd02dc82dc86e294b878dae8dd40dac8dfe8cee01ced
+    art_dhash: abd09342c703af839d41b989b731b8b1b591ba89ba91b8c39b87860ba2abd8bc
 - card_id: touching_the_soul
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: touching_the_soul.jpg
     sha256: 871547e38af0d29ebebb04a665aee6c7712efed35fd347b11fee98aeae569f51
+    dhash: e6cce95cb0ceb8e2b4f2bc62f8b2a712d658b87cdee0dda8dd98da60ce601cc7
+    art_dhash: d8e1f8f0c8d8ced93eb0ed70dc71dcf0dcd0f198f398ef28ee4ca68dad2ddc6c
 - card_id: trading_port
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: trading_port.jpg
     sha256: dbc696f1af699aafe51536dd6e94b6633e4cce7bdecd4bf384bfd0187791250e
+    dhash: aa48e9b8bd44e042c126c024dc8cd98ce10cfb48fac0f230faf4f934f5702c6d
+    art_dhash: 82600420013001100530059005b0457470a252a5c09271b251a2c34b813b015b
 - card_id: west_wall_of_otosan_uchi
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: west_wall_of_otosan_uchi.jpg
     sha256: c9b8f5f0969ce469bbd518d2f5a0117a36390de5e248361c7101804baa2a4c7e
+    dhash: aa68aa589ce48c669772e0a2e386b3a4d5849948da40f254f36ce1b0f5b00c45
+    art_dhash: 183d3c313e647a3ccb306183a29c0cd892c58e8467c0a7530d8cc61c08d9d904
 - card_id: when_men_stand_divided
   printing_id: scorpion_clan_coup_scroll_2
   files:
   - role: front
     file: when_men_stand_divided.jpg
     sha256: d2720dffcb3f5d76c06e6190d7e1a8f13cb75cdce38730117209bf63fd3cbab0
+    dhash: e6cedcd2bd46ec8ce49a8e1abcb2b496d216d174a078e338b9daa37893083dc9
+    art_dhash: cc86d49f9da78cadcc8d9c84be2c9d1d5cd975996999ec89ec8bcc9be61b671b

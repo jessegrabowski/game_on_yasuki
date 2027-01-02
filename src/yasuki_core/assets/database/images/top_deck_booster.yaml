@@ -6,117 +6,157 @@ images:
   - role: front
     file: arrows_from_the_woods.jpg
     sha256: d4028978e4f766f692f75c7e76dcf82d873909bbb1782d56e600453d2a8929bc
+    dhash: 8eecc15cfb00cf48f8cce874cc78c396cd169914ece4f668f644f654e4e06cb9
+    art_dhash: bf444e664c63e957b0cf355bd373c67794798c6ab43e2aab8aab9189bb1bab4f
 - card_id: careful_planning
   printing_id: top_deck_booster
   files:
   - role: front
     file: careful_planning.jpg
     sha256: 1241e78a2f229e2f085a1d709db3f03a471da770a6d95f823ec26708131e2b70
+    dhash: 4aeee1f8fd00e522ecc2de52c4e2fa82fb02f906ececfdd0f6c4f72ce0f07cd3
+    art_dhash: cd19cd11cdc3dcc09c429c41ba1aab4ca4d4acf090e196e8b904bb84ea80e309
 - card_id: charge
   printing_id: top_deck_booster
   files:
   - role: front
     file: charge.jpg
     sha256: e777795fafd18111c015f9b5af692321f87db1c20204e9d24bd06a4d1cdaa2ab
+    dhash: 8eafe0f8ff40ef90c9f09d6cf67ce63ce73ce734ececfea4f4e4e64ce0e07ebd
+    art_dhash: f5e4cf8a9f1d997ba1fdb774ee7dfd5675b3cefdce7dca5fce57ce3bc72f8f0b
 - card_id: contentious_terrain
   printing_id: top_deck_booster
   files:
   - role: front
     file: contentious_terrain.jpg
     sha256: d3305660882511aa0860201e087127103bf2343184e6cd21e83ee13266429ff8
+    dhash: ce4ee1bcff00f450e68cf2a6fa42f2cab30abd18ececfcd4f550f454e0f078dd
+    art_dhash: e428ec48e4cdb397ec1fee85ea93e693f565d545b661eae5b2a5a525e7847345
 - card_id: deadly_ground
   printing_id: top_deck_booster
   files:
   - role: front
     file: deadly_ground.jpg
     sha256: 6c03fb71cd82dcc5eb2bc893f4fa5abdd0ad52c57999c85f68baf1cce85bff3a
+    dhash: cecee158ff40f3e8e6f4d4f4b4f4a23aacb2f592ececfcd4f56ce12ce0e87ce1
+    art_dhash: f6f4f2d3e34bcdf3c6fbaa75cad95cf66cdbcef8eab1a55a562c5b98d988cea0
 - card_id: diversionary_tactics
   printing_id: top_deck_booster
   files:
   - role: front
     file: diversionary_tactics.jpg
     sha256: f78febf48b369599e16cbef27f93348719e78c0582335239958851d4e0042c2c
+    dhash: 8a9cc9bcff509970d9e4d29cd37cc19cf98eb526fcecfd94ecacf68cece0749f
+    art_dhash: 38b81b703172b5e335b336d3b6cb94df256e2a5f929f9a9fc8dff9ad9185e9d1
 - card_id: doji_kuwanan
   printing_id: top_deck_booster
   files:
   - role: front
     file: doji_kuwanan.jpg
     sha256: 878712ff9a70e58bfa983c2480125cfb62a3b47587a77678978f6d884f8e86a9
+    dhash: a068b2b09584a31ab25a9a14873ca53a84669cc4e2a0c364ca4cc588ed185bbf
+    art_dhash: c724bb25b225a3a7c259661b370a562a273dc39faa3b0f3acb24092f4ca52cab
 - card_id: fist_of_the_earth
   printing_id: top_deck_booster
   files:
   - role: front
     file: fist_of_the_earth.jpg
     sha256: 6866d1371a3b3486d1c5b3bf4877c653dafd5a85b1f030a437c599a6859d8655
+    dhash: c0fce098ffa0c7e0ca40c5a0d1b2c8e2da74ea30f298e4e8f4bce6b8e6dc74a5
+    art_dhash: 8d700de10e619261b0e190aacbb4eda9e5a991999bb199b1b8b9bc79b67bb0fb
 - card_id: hida_tampako
   printing_id: top_deck_booster
   files:
   - role: front
     file: hida_tampako.jpg
     sha256: 0683e0aa432d743d0ee712919bc37980eed8855a4d8fae0e47d55c2d3c42c386
+    dhash: 859cf2f0d610f9e0d1f4e1f8b858f1dcd3dcbd58e4a0f364d06cd564f0c031ef
+    art_dhash: b3f461fa337b59fd21fd8bfcc27ce0fcdd74f56ce5cc69ed676d67cb235bc5de
 - card_id: hitomi_dajan
   printing_id: top_deck_booster
   files:
   - role: front
     file: hitomi_dajan.jpg
     sha256: 7e095ec631c1b14f2a8c4ce7612358ba1fe51ba3ab52b8adc3929b4137cc3e97
+    dhash: a932b3709aa0b292a35a86b696de8e2a823e9b6ce2a0e1b4e96ce964eb386b3e
+    art_dhash: e259c3ce4752932a9d26163b249f2e8b364f2e4f8e36bb569e36ca16463b263b
 - card_id: iaijutsu_duel
   printing_id: top_deck_booster
   files:
   - role: front
     file: iaijutsu_duel.jpg
     sha256: e9edc62eceaca09972090c301a0908a2ceaed0f62bed4603065c6f5b11215d4f
+    dhash: 0c0cc178fb00f7b8d2b8f6e8e52ccc60cdd4efb0ececff30f558f55ce4f07ebd
+    art_dhash: eedcebd629dee3dd64de0cdeade76557e93feb9aded1b8751d2ed98bb9cd59b4
 - card_id: isawa_sze
   printing_id: top_deck_booster
   files:
   - role: front
     file: isawa_sze.jpg
     sha256: a4188766a5595f7de567edac140dca9342b7aacfdc7e141ace9ae208190739a4
+    dhash: a69eb9709700a9e2d5e296b49c68bde4b7e49dc0f6a0d2bcd2b4e0eceaa868ad
+    art_dhash: db50a5d021b045f0656a4cd36ccb64ea76565876e976ab73ead1cca2cff22af5
 - card_id: matsu_ketsui
   printing_id: top_deck_booster
   files:
   - role: front
     file: matsu_ketsui.jpg
     sha256: 8062af6caaf051bb827340a29e52ea24ac408ef199c397ffa0cf811cd6c27f64
+    dhash: 846eb1b09714edb0d9b4a1f0a9f8e0e8e1f4aa68f4a8d68ce170e0ece4c847b7
+    art_dhash: dbe499bab9fb533d5359c5d9c2d8cd78c938d0fcd0e4d1f7c0fba2fa817a8274
 - card_id: otaku_kamoko
   printing_id: top_deck_booster
   files:
   - role: front
     file: otaku_kamoko.jpg
     sha256: 85677878b54bb31960d91a5d1983802b587b4fa65fc9430ab7604f767aea4ad8
+    dhash: 4d7ef170d750fce0d8d8f0f8b560f0eae0f4eec8f1c0e258e974eaa4f1406043
+    art_dhash: ead4d0f3b0e5a1eda1d5e0cac0eaca72c9704e60cec2ac9da0eda0fd80eb91a7
 - card_id: outflank
   printing_id: top_deck_booster
   files:
   - role: front
     file: outflank.jpg
     sha256: ce42c6a7386629dff95a597552273ef3fec4910d3e33b7cd47c49d8786ee7fd5
+    dhash: 84fce0f8fec0e270f898ee04f314e4d2e4d6b584ece4f668f4d4f600e4e044b5
+    art_dhash: c8f24e7a673bb2cd705794c7de578d3be70beb0b4b41086ba8c9a94dc84918c3
 - card_id: shosuro_yudoka
   printing_id: top_deck_booster
   files:
   - role: front
     file: shosuro_yudoka.jpg
     sha256: 38fd82d2c255ce35b4dd1198b1f76b282112ba4f83f14abbb64a36db13ffe6d0
+    dhash: 82aff170df04ec80dcf0a4e8b8e8bcc29864ad48e4e0f9a8edc8d964ed700e1f
+    art_dhash: da94995aa85ab8f5d8b1cc61cce6c4f2f07af0f4d8e0f8e0f9e1f9617862d0f7
 - card_id: strength_of_my_ancestors
   printing_id: top_deck_booster
   files:
   - role: front
     file: strength_of_my_ancestors.jpg
     sha256: d9f417c28911f3b4e39b74c0d611c0b8b704150b2033ddb315a44a5ab13bbddb
+    dhash: 462fc17cfd04e46cc56ecf1ade18fc64d476f11cf298e4e8f0cce698e6dc6cad
+    art_dhash: c236c43acd63a9738d558d558f159713b61bbe4c5e675c737cf368794c712c53
 - card_id: strength_of_purity
   printing_id: top_deck_booster
   files:
   - role: front
     file: strength_of_purity.jpg
     sha256: f05db9356f4be006ce0778b842ece58ef17fba1e7c3e7ed422471560ad2ecd29
+    dhash: c2dee5b8ff00f040e064dc70ea60eb8aee56bf94ece8fcd4e7d4f318ecf074d7
+    art_dhash: cc60e860c4e7c4e3c273cad2aefa3ef09c689562d2acd78a4aa49d15ce4c96c3
 - card_id: the_wrath_of_osano_wo
   printing_id: top_deck_booster
   files:
   - role: front
     file: the_wrath_of_osano_wo.jpg
     sha256: 4f428c7b427b7c14b4cf0d3214f5ab8808b7e241eca100c8814e2825d2dcf948
+    dhash: c27ed594be04f824fc06f506eb0af61add1ac314f298f8c8f2b8e258e2dc68ed
+    art_dhash: f032f812fa07f80ffc09ac0bf103f302bb03d701d705ecccee0cfd8c778c3b19
 - card_id: wounded_in_battle
   printing_id: top_deck_booster
   files:
   - role: front
     file: wounded_in_battle.jpg
     sha256: 1d337781d6afd79685d88881f7f83643e00426d22af2acdcf417077e4771644e
+    dhash: c68ee1b8ff00e3c4e3ccf214a368b58699c6ed2cececf728f4c0d744e8e07c9d
+    art_dhash: dbe0d3c2c3c3c3e7c3e7eb83ea03e25946d54b755b7548cda3cbabebb5e32167

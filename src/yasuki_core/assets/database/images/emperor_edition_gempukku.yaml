@@ -6,99 +6,133 @@ images:
   - role: front
     file: buried_treasures.jpg
     sha256: 8d499272e28e6b60a4d8fc496b5f53a26ac222b2488bb572773d14fc8c6693cc
+    dhash: b4d4f71ccd0ae52cdee6dab8df30ff229b22e338ecc8cc50c5f0dd64fb20f2b4
+    art_dhash: 7a2f2ae05b259b26db72cb7339237d2376c072a466b46e5cae1c9e1c3f30e640
 - card_id: daigotsu_negishi_experienced
   printing_id: emperor_edition_gempukku
   files:
   - role: front
     file: daigotsu_negishi_experienced.jpg
     sha256: 35e742a0598fb3f2b592934be2b8096a0472883087109459ab379fe8218de8cb
+    dhash: bd53b35af27894b881389a1a827ef8f8f0fcfd70f2a0eab8f050fab0d4a0f010
+    art_dhash: 5478f4bc30fcb4bcb138033801b912b9324f560f543e507c50fa50faf0ec70fa
 - card_id: doji_dainagon_experienced
   printing_id: emperor_edition_gempukku
   files:
   - role: front
     file: doji_dainagon_experienced.jpg
     sha256: 570e4c5ddd95338130aca78534a0361491ed34df8e9febca6ee34b10deeeb1c3
+    dhash: bdd3b2b298c08d48cda0e1e0a39081b881c6e148d2f8d2b8d2d0fa90f160f110
+    art_dhash: 20d039e82948090c0d248da09da0c9a26ae6e6944685479901740185158504f6
 - card_id: hida_yamadera_experienced
   printing_id: emperor_edition_gempukku
   files:
   - role: front
     file: hida_yamadera_experienced.jpg
     sha256: ac14bae8f4349a2385d83c23ffb35a1565ed3f855b6faaf86f75e525971937b5
+    dhash: bdb2bf32cc98acded856e59adc1af82cb892f540d2d8d860f070fa60f140f110
+    art_dhash: dc1c9cdcb8ca78d5b4cab9534a5776d9c59dae0cbc08d86af0b4e8dd38d37191
 - card_id: jades_roar_experienced
   printing_id: emperor_edition_gempukku
   files:
   - role: front
     file: jades_roar_experienced.jpg
     sha256: 8db347d7e989441fdb8ceba97a71d03450e8a5d08bee0f1fd7b0a8fd9980712a
+    dhash: af53a932b88c984aace485208e18a8a2a16cf548f6b8ec60f838fa70f5d0d050
+    art_dhash: 78945a8472cd5a485a48d06204e60cb4053006d88c195a1658a332715168216e
 - card_id: kunji_experienced
   printing_id: emperor_edition_gempukku
   files:
   - role: front
     file: kunji_experienced.jpg
     sha256: cfbb368295d4c98c4558df89d0ce29c3fd6333b2cfce42e3bf44c226df667795
+    dhash: bd53bcd2fff0ffe8fffcff9affb0f7009e00fd60f2b0c928e938e970e0e0f010
+    art_dhash: ffa8ffe87fe8ffe8ffb8ff7cfffeff1e7f9abfbaaf328fa83700ce009e083c00
 - card_id: moshi_madoka_experienced
   printing_id: emperor_edition_gempukku
   files:
   - role: front
     file: moshi_madoka_experienced.jpg
     sha256: c9cb316822a3aa3fa4e753ffd4ec569a4fc587e74b77872eb68d7d171cc698b2
+    dhash: bdd2bf129a86d90ec766c766e666e676e23ee140f2b0e678e138f170edf0f010
+    art_dhash: 3686bad6aa86bb069f478f738b738b67cf57ce47c675c677c477c63fc63bc13b
 - card_id: shinjo_byung_experienced
   printing_id: emperor_edition_gempukku
   files:
   - role: front
     file: shinjo_byung_experienced.jpg
     sha256: 3b79068175c1c2b9773cb098d8fca41a499471b440e16b366d68dbc15b4e0af0
+    dhash: 9b52b1129ff6bb92dfcecf0e9e6699d6e1b2f962d0c8e1e8e978e1e4e060f110
+    art_dhash: fff02fd233ba7d827fc2afe6aff48fc6ce071e2330f733e511cd197b71b3eab3
 - card_id: shosuro_hawado_experienced_2
   printing_id: emperor_edition_gempukku
   files:
   - role: front
     file: shosuro_hawado_experienced_2.jpg
     sha256: 304b980040f0a7b28d030764131f91311c464458fcd1f7c0deacdf72f62631c4
+    dhash: bc429f12c766ab34ad9ac91acce4918e8fcefd48f2b0c178f9e0f8f4f0e0f210
+    art_dhash: 8d6ea673273453364b135996598e9c2aa3aa9db6dcf248e62bc6358e9f478b07
 - card_id: tattoos_and_trinkets
   printing_id: emperor_edition_gempukku
   files:
   - role: front
     file: tattoos_and_trinkets.jpg
     sha256: b6171b63768492ed50f6d8ae6284fa79d9d1c65e28c381f256c6f21eada41efe
+    dhash: b224f79cbe9aaeceb45ef6d6eb4a8bd08b2ae338ecc8cc50d150db64efa8fab4
+    art_dhash: aa8dac8dfca5aca5dce5dca7cc675c4eeccfe6c146c9cc28b666d66cb74cb6cc
 - card_id: the_daidoji_marketplace
   printing_id: emperor_edition_gempukku
   files:
   - role: front
     file: the_daidoji_marketplace.jpg
     sha256: 4ea34c4c3ebbfaef13c95d9cd1645dee8b20be10dda59d889a1948394a95b4da
+    dhash: b4d4e896dd94ff10bf88f632ff1ccd949f20e338ecc8cc50c964eba0fb20f2b4
+    art_dhash: 3aca388b3b8a3b067d0dee09ee96ffa6bfacae18ee60ee02fd8edd46550e3dcb
 - card_id: the_ide_caravan
   printing_id: emperor_edition_gempukku
   files:
   - role: front
     file: the_ide_caravan.jpg
     sha256: cdfbf99a064bca67ec385fc41b1d05cc6c9fb751f948e1b9c5a14cd00d00b7c8
+    dhash: b6d4f29cb3c4b1e0b0c8d5c4f2c0fb409f22e338ecc8cc50c560d364fb28f2b4
+    art_dhash: b779e768e7e16ee0e1e0a3e0e1f0e8e423e48be367c255c461d2e6c2c662f6e2
 - card_id: the_merchants_district
   printing_id: emperor_edition_gempukku
   files:
   - role: front
     file: the_merchants_district.jpg
     sha256: 3031153847b8acffd78feabbdc917b920c211a18ea75501b9a49ef7ad13770e8
+    dhash: ba9aeae28fc49e809f8ebf84f796cb089b02e338ecc8cc50d168f560f740f2b4
+    art_dhash: 3de33fd3bf087e09beca2ec22d825d4a4f176e83f781ed89cfd9ad493f0c978c
 - card_id: the_mystical_merchant
   printing_id: emperor_edition_gempukku
   files:
   - role: front
     file: the_mystical_merchant.jpg
     sha256: 47d756db7a3a8ca71906bc34ee7795e8577243838a4c5efb6dc0204ed89a0ddc
+    dhash: baf4e8d6c4a0c190e282e2eae06ac36a9b22e338ecc8cc50c570f160fb40f2b4
+    art_dhash: 0cb01ca019a245e651cc85d895d5e6d5c6dcc2f8c3f4c6f4c57441fc51f401f2
 - card_id: the_quartermasters_depot
   printing_id: emperor_edition_gempukku
   files:
   - role: front
     file: the_quartermasters_depot.jpg
     sha256: 5cb071ca8e477c872496334882ac081b8a69cb29aec25f71e7b77b1086ada24c
+    dhash: b5c4bb62de62d990c860e938e998be989b2ae338ecc8dc50c974f960f330f2b4
+    art_dhash: 776a35282d38223a238a1b88b1c4b4b2b43aab2cb4b4b6b2f4b0b58cb58cbc8c
 - card_id: the_yasuki_peddler
   printing_id: emperor_edition_gempukku
   files:
   - role: front
     file: the_yasuki_peddler.jpg
     sha256: 8d04ad39fbb7f4de26f2645b8b4fffc9bed41d8d6dbf944943b7e6e704cbf659
+    dhash: af6ce4cccf0e8b36862e8faa87accb469b2ee338ecc8dc50c974f560f728f2b4
+    art_dhash: 47c91ec33e0e371b36733a1b1d3f2d36ceb63a969b96ab96aba72b63a763a663
 - card_id: togashi_korimi_experienced_2
   printing_id: emperor_edition_gempukku
   files:
   - role: front
     file: togashi_korimi_experienced_2.jpg
     sha256: 1c04a7e7bb3873d73c72a3b3c0c9e9b7fa5331d1441f361dfc530834a47d9089
+    dhash: bc43b35290729132923a9b1af332ca70ec34ee40c2ccc178da74caacf0e0f110
+    art_dhash: 34713171313133193319323926393b39771b3319ab29763bd638de50dc50dc16

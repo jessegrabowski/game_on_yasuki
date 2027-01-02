@@ -6,987 +6,1317 @@ images:
   - role: front
     file: a_collision_of_wills.jpg
     sha256: aa5a11d397016c73f2a1361afee3b4a470746af6aa46bc057d5eb49b694aaf65
+    dhash: f38cea9483cccf329cce99b28e6699c6bf0ef540c060f0f0e150f940fe82bf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: a_terrible_glory
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: a_terrible_glory.jpg
     sha256: 9e3ca9c6d3d1939d39c8a939f584b16ed62841c4d9cd532318e99a9fbcc5cc68
+    dhash: e6d4e9cc83cccf329cce99b28e6699c6bf0ee718e960f230ed60f920fe82bf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: abandoned_farm
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: abandoned_farm.jpg
     sha256: ae55b31c4b2dd1775a6c8a2ed7b9ab333db56943f6f2db8b2c7ec3ebbe190d2c
+    dhash: ad30e2caffa0fef0b0f083baa3cee74e9f26e330f8a8ec40d8a4e130f320caba
+    art_dhash: 7ff2ffb5ffb0ffd07670f4f1f1b251fa51a907ac13cfd3ef45eececfc75e7f4f
 - card_id: absence_of_authority
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: absence_of_authority.jpg
     sha256: 5ce743f4b76a5026584efd845132e99142809a2a52e3e96c63c58786e34daf3d
+    dhash: f894e28e83cccf329cce99b28e6699c6bf0ef540d520d464e8a0f530fe82bf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: agasha_seiji
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: agasha_seiji.jpg
     sha256: a37daceaafba927d4253df4752d785e9d174a867dea234a112b40f874ad2d23e
+    dhash: bc92b292dc66bcd2e992b8b2a56a8d56cabee948e2f8e138d998ea68f2f0f298
+    art_dhash: 547276ca74ca55d96d95db955af168b9637966691a69bd6a9b529cd79aa5cb7d
 - card_id: ahuja
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: ahuja.jpg
     sha256: 84297d224d2c1b6629d7bc0cc6cf5131ae512dd2278bf965fe841a743b189a90
+    dhash: bdd2bc72ceccda86b0e2b4b2ad128d368e7eed48e2f0e230faa8f130f0e8f398
+    art_dhash: 4ee45c96dd8ab6ca30c3337772f7249529112f153e07ad0bad3a9d3d9275cb6c
 - card_id: akodo_atsutane
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: akodo_atsutane.jpg
     sha256: f8ad115528570a820145d0231919fca3c4cf33a2189329c590ccc369df684cbe
+    dhash: 8cd2af1acb6cca38ca7cc85e8f46d756c9d2c950e2b0e4b8f870f270f9a0e298
+    art_dhash: 536c526d562c563c563cd67cdc5cd85f5a6619661d465543174baf5bc9dbc9cb
 - card_id: akodo_sojuro
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: akodo_sojuro.jpg
     sha256: b273dc88c7a27b227dc8b7ca745cc3638d94cfa4b394a2e9471de3bcc1fc102f
+    dhash: ad72af32c25cdc9c983ebb74e752c72c87d8cf40f2d4faf0f870f870f0e0e298
+    art_dhash: c27dc0bf99bebcdbb89a583e303433747764e659c72bc736c7ac476d06ce2398
 - card_id: arrogant_posture
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: arrogant_posture.jpg
     sha256: 59181c9943a17569a94220c796a79f43d713b6e82b277843527fb5620856a347
+    dhash: ea54e38c83cccf329cce99b28e6699c6bf0ef540c128f5a0fc90f5a0fe82bf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: barrier_of_purity
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: barrier_of_purity.jpg
     sha256: 665c2883eecbe7a6ea0cf8660424bd1aeab02698b0266cc010aa0d5b27606c67
+    dhash: ab6ce70ed9b6aa72e058e318e0b8b050b4d8e518bd1ab862f9f0fb50b4d4a55e
+    art_dhash: 4d07989333b30ae946596ce8494cd34ce30ce4d8e4f8401863f8727839d939f9
 - card_id: bayushi_geboku
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: bayushi_geboku.jpg
     sha256: af842558a2c7290284264c726b66a7e1cd1a36b9d9b468845ecb248567270102
+    dhash: 9d529b9a800ca086808e9096c29683a481e4cd48f2e0d9b0f9f0f9f0f960f3b0
+    art_dhash: 148c882e48976486028f0087188790af328a42d3949715a4038503c701f501e9
 - card_id: bayushi_norimasa_blade_of_the_black_cabal
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: bayushi_norimasa_blade_of_the_black_cabal.jpg
     sha256: 08452b9db900b5ae65d6121078487bbb4b4ee49ebb53b1e6ce71ab51f71ac311
+    dhash: 99a29f528b8e929aa6caaed88c2a99ca8fd6e148c2b8f920f9b8f1a0f5f0f290
+    art_dhash: db969b96978aa6c926c92ecd0ccc3c480e782e4d2ead2d4db0ca9f8b9f53c9e5
 - card_id: blade_of_truths_experienced
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: blade_of_truths_experienced.jpg
     sha256: 1ac54d2f0bc437662dfecc9286452b5176cdbde602f4fb21a0ff5d22cff7c0b5
+    dhash: 9b229952c8dc83c891b2ebbecd8c8d42cb12c32cc33cfb48fdd0f8e0f0b0c71a
+    art_dhash: 8dceccdc12e413cc0fc193913393939ad3be9d145fa9dd151e429d419dd19b19
 - card_id: blood_of_fu_leng
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: blood_of_fu_leng.jpg
     sha256: 01280d543679da524a5b70d1c8d329a7df9152f9bb883bedb7092982a581e6e6
+    dhash: eae4e3ace3cccf32dcce99b28e6699c6bf0ef540e154ec50fa20f920fea2bf0a
+    art_dhash: 63e783cfc3ccc7988d319c639c6fb8cf399b193b136b96eb8de3996733c7638d
 - card_id: bracing_ground
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: bracing_ground.jpg
     sha256: 2c94353e94bbb63d6cf540063c83e50d8e6ff3cd11e1c02f9bfbe79ed9b8d3d4
+    dhash: e94ce18c83cccf329cce99b28e6699c6bf0ef540c4a8f0b0e2b0e560fea2bf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: break_ranks
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: break_ranks.jpg
     sha256: a819a8045589f2329892d24384d97e77d06353acf62004fce96d81f516537fbe
+    dhash: f454f33483cccf329cce99b28e6699c6bf0ef540cba8fa60fe20f130fea2bf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: brutal_lesson
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: brutal_lesson.jpg
     sha256: a9e73b64841f5aa92f3f9f8334321b02854e6938fccd05158d4ddd5e5a0efe50
+    dhash: f4d4e39c8e648e768d6689ee8cae89b69a86e700e540fa90f3b0f5a0fea2ef0a
+    art_dhash: ccf61c771e761e77147915731d731967196d19e70aae0c9f09ff09b31aa33acf
 - card_id: burn_the_mind
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: burn_the_mind.jpg
     sha256: 95f9148025403c3d3159cf7975957ff7c978ed049617c17c4dd74e9fa6a313d7
+    dhash: acace69ed9b6aa72e058e318e0b8b050b4d8e518e430f2f0e618f260b4d4a55a
+    art_dhash: 4d07989333b30ae946596ce8494cd34ce30ce4d8e4f8401863f8727839d939f9
 - card_id: chuda_kuri
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: chuda_kuri.jpg
     sha256: d46073c4b5bf7adf79a19c79acfe28f3128ffbfd1bd52aedd0ab28fe809547d7
+    dhash: bad2b0b2c3f6f7b6b672b674d47a9cd69feced48c2acfca0fad0f870f8e0f390
+    art_dhash: d7f14fd4b7b5b7356d3b6a3a76ba6c796c71b472c46a1c6a3cdab9b2bfe5beec
 - card_id: combined_will
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: combined_will.jpg
     sha256: d1c634e09b8ed51260f506630aad7cccf5bee4eb0fd49b7eec46823d510596a9
+    dhash: f50ce39c83cccf329cce99b28e6699c6bf0ef700e950c6c0dd44f130fe82bf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: come_then
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: come_then.jpg
     sha256: 2529671c4a687c0da1465597c6b7e9df501c352146a918a961ef9e68fe17a043
+    dhash: f274f13483cccf329cce99b28e6699c6bf0ef540e2e8f6a0e168f110fea2bf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: confront_your_truth
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: confront_your_truth.jpg
     sha256: 9e08d8dc18271514cd5938a271e0ba8c5ae2b9d64cf07d7245703f4a7c42e229
+    dhash: b4d6a72694eabc60f1e0f3f2e3f0f3c4e71cc5dac5b6c5aec9aecd82c6dac49a
+    art_dhash: 769b1ded36fdb4783c707d75e3e0e1e0f2e2e373eb72c3f2e3f0a5c283d3bb17
 - card_id: crippling_toll
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: crippling_toll.jpg
     sha256: 2ed9a0d7f073677ae514e073f861551bd618e3c748b35a4b08e3ec9ec20c9675
+    dhash: f6bce3dc83cccf329cce99b28e6699c6bf0ef540dd48faa0e930fd60faa2bf0e
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: daidoji_akeha_iron_crane_experienced
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: daidoji_akeha_iron_crane_experienced.jpg
     sha256: 19a0dd48efe44e88a44c47fa16828d5444616538a41b72ca3258a1bccfa44cb6
+    dhash: bd50b552a79ee5bce5b8b178f558f1ece0f4e940f2f0c0f0f3d0f990f530f398
+    art_dhash: 6f1e9f9cc7ce4dbcad9cc5b86538717c615c415ce054e1e4e0e4e0f4e2b4c0b2
 - card_id: daidoji_harrier
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: daidoji_harrier.jpg
     sha256: fc961ddd4681543c112fdc19ef4ec7f859917620f6db41568348d3359230b643
+    dhash: 94e298a291b6a39aa2eaeacca14cb9e29d86d32cc55cebf0e9e8c92ce4d8e0d8
+    art_dhash: 35b2259b751962c942ed52dd6ae56bcd626d6b6f796d79e1397139939dc79f06
 - card_id: daidoji_nerishma_topaz_champion
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: daidoji_nerishma_topaz_champion.jpg
     sha256: 449294ec631f8a509f7ffb7cd77b0483a80a108305d2ac5e993cf1c0af753e24
+    dhash: aabab2aad45ce75ab592a1e4b1e4eb62cb86eb40f2a8f8a8f1b8f1b0e130f498
+    art_dhash: dcddc65ee74fefed53c9779a31b541f545e6736665e569e3cb23cf83c2c3d547
 - card_id: daidoji_sakuzou
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: daidoji_sakuzou.jpg
     sha256: 08d031e1141f474fe2a72b020df2c4d8d9beadd3d51f02eae13cbbe801ee6ba7
+    dhash: a9a2b75a9c84bc92acd2ba52adb29df68d4ee548c2d8e0f8f2f0fb90f0f0f398
+    art_dhash: dea4b892f58a649a6c955cd5dc595cdb561b67bb2ddb29739dd29cd78d65cd4c
 - card_id: daigotsu_aneko
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: daigotsu_aneko.jpg
     sha256: 071c869af722845f00ecaa0099925f63c7690388d09a7fca266323eba3375ab6
+    dhash: bd52b29acd6cd112b0f2a1faab6a9d56ca8eed48f2b0f9b0f2d0e8b8e0f0f390
+    art_dhash: dd64dba6ebaaad4ba6d9615179612b996b692b6926fbb553955294d78e87cf0c
 - card_id: daigotsu_hashibei_experienced
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: daigotsu_hashibei_experienced.jpg
     sha256: 11c89961a880247dcf9d0ee3c31531fbe493aa7fc2ada213dcec9741510a4c02
+    dhash: bd52b71acd6cd112b0f2a1faab6a9d56ca8eed48f2b8eeb0f0f8e0b8e4d8f390
+    art_dhash: dd64dba6ebaaad4ba6d9615179612b996b692b6926fbb553955294d78e87cf0c
 - card_id: daigotsu_shion
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: daigotsu_shion.jpg
     sha256: 823fbe137a0670a74efd4f91327fe19c8a8908dfc7e021f18b7f85c7b2f95f9d
+    dhash: bd32b29acd6cd112b0f2a1faab6a9d56ca8eed48f2f0e0b0fa50e370e870f390
+    art_dhash: dd64dba6ebaaad4ba6d9615179612b996b692b6926fbb553955294d78e87cf0c
 - card_id: doji_saomi
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: doji_saomi.jpg
     sha256: f74ef2c913ecc02382e5131d4fddbca913a06dfdf97bc22cb3f094fcd9be348a
+    dhash: b6d2b2b283308300811ac3808288d19c8498e148e2f0f8b0f3d0e3d8f160f498
+    art_dhash: 033803380388430043150b158b90838c82c88394c21cd18cc18cc48cc48c44c8
 - card_id: domination
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: domination.jpg
     sha256: dcf60b66ce4d0617d6b1c5873d4158ce15580a12557f98a1e84614bb09c06c69
+    dhash: f2f4f1f483cccf329cce99b28e6699c6bf0ee718e528e6a0fb20fd60fea2bf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: draw_strength_from_your_oaths
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: draw_strength_from_your_oaths.jpg
     sha256: b0efaa0c4fcb4f47f06986a00ebfce482e8e035dc2db0cba0764b7dab317b927
+    dhash: e45cf16483cccf329cce99b28e6699c6bf0ef540c4a8f230f562f260fe82bf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: earths_yearning_clasp
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: earths_yearning_clasp.jpg
     sha256: 9e71233ff6787bbbd283eaa147ce68e63890cf984d0726c6c124135a178e8f73
+    dhash: b5a4ec1a99b6aa72e058e318e0b8b050b4d8b718f7a4bd22f2a0f9a0b4d4a55a
+    art_dhash: 4d07989333b38ae946596ce8494cd34ce30ce4d8e4f8401863f8727839d939f9
 - card_id: elder_veteran
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: elder_veteran.jpg
     sha256: 38ac85d9646e964fad643363908f272f14e7d7632f6dc1fb39ffd08b11345964
+    dhash: b250e31a81ee973cb63487328834e27e9b26e320e940e9a0e950f2a0f5a8c2ba
+    art_dhash: 31f221f700e7672a263227366e3662920ab52b37a1b48b362a3eca7f635f7f4f
 - card_id: embrace_the_mountain
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: embrace_the_mountain.jpg
     sha256: 45c98abdaf552bbf976697698339eaad8b8e7de7fc66f047ff02bdb900d0aa01
+    dhash: f496e74ee3cccf329cce99b28e6699c6bf0ef540c1a4fea0e4a0ed60ee82bf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b96eb8de3996733c7638d
 - card_id: enervation
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: enervation.jpg
     sha256: c8d9975a5eff788ff6f9aac944cbc0e230449124c0dec7670271d2977d36c166
+    dhash: b274e43ed9b6aa72e058e318e0b8b050b4d8e718c244cbd8e8e0e4d8b4d4a55e
+    art_dhash: 4d07989333b30ae946596ce8494cd34ce30ce4d8e4f8401863f8727839d939f9
 - card_id: face_your_destruction
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: face_your_destruction.jpg
     sha256: e3db256ef47834a08bafa11583d9d4d9ad0a93533affc65e688a8ce6eb059c2c
+    dhash: fb54eb9683cccf329cce99b28e6699c6bf0ef540e2a0dcd4fab0ed48fe82bf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: forgotten_mine
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: forgotten_mine.jpg
     sha256: 8ac938e1cd3fa0acfdcd155a4e5c338025de73e3d00fafe12338a9b8db71b65c
+    dhash: acb0e29af7c0d7c0ff80fbc0bd7eff129f26e320d2acd570e9b0fa20e538caba
+    art_dhash: 579ad788ffcaafc0a7c0a780ef806bc073c0f3c86a66693bbb38f6a3fd513f4f
 - card_id: fusako_sensei
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: fusako_sensei.jpg
     sha256: d8decbe2bfb5b8a3efc1e4a4476a2caf1466dc8ab19a01a8289f794103240d05
+    dhash: ed4ca13ca264b674b734b3188f4ccd6cd5289d08eeb8de2ceec8fa90fd64c69a
+    art_dhash: 319e7389ab4ddb4659c629c7bbc352c33ce198cd0fc9968aa74c2b9ccad5cb66
 - card_id: gusai_mercenary
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: gusai_mercenary.jpg
     sha256: fb2c84457a7edcb63d4c416366dd453ce2c8960bfd87258b060e629e2490bcd7
+    dhash: 9cc29b5291b6a39aa2eaeacca14cb9e29d86d32cc2b8d8b4c92ce17ce8d8e0d8
+    art_dhash: 35b2259b751962c942ed52dd6ae56bcd626d6b6f796d79e1397139939dc79f06
 - card_id: hard_choices
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: hard_choices.jpg
     sha256: 4e0af536b962fba22377477604e3930b95a96818c8c4d540e4d11b55eb24a8ac
+    dhash: f4f4e31c83cccf329cce99b28e6699c6bf0ee70cec28eaa8e450e568fe82bf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: harvested_land
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: harvested_land.jpg
     sha256: bf0a249b1f0536cbb6e031bbeaed590cc7606d3b061d285cecade40b39dbd501
+    dhash: aee8e79aa326d346d9b2c736c726cf249b26e320cbd8e8ece8f0e158f320caba
+    art_dhash: 4372433743334313d393b3fda9b38ba38f330f37cb32ce235e2255a3b542bf43
 - card_id: hawk_riders_experienced
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: hawk_riders_experienced.jpg
     sha256: c36bf5345b0facf2359a32398eb207186a9abba0095c95cdd36666ffe6cea8a8
+    dhash: 9c729b3291b6a39aa2eaeacca14cb9e29d86d32cc2ecd2c4e8a8e1fce0f8e0d8
+    art_dhash: 35b2259b751962c942ed52dd6ae56bcd626d6b6f796d79e1397139939dc79f06
 - card_id: hayameru_ruins
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: hayameru_ruins.jpg
     sha256: 33d700b163840e480fd605e5cde1df492d91f5a4bb9b8b557d81a528bd58332b
+    dhash: aeb0e59afffcdffeff3cbff4b5eec7d89b26fb20fa50f450f0b0f920f324caba
+    art_dhash: 47fedffebbf79fffbbfefa3ef71e57165bd65bf621cff7efc7deafdaaf683f43
 - card_id: heart_of_honor
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: heart_of_honor.jpg
     sha256: a069351f389c0cb394a48485eb1597d0d7a96aa306ebad7238b2f50c1a89d3eb
+    dhash: fcf4e298bcc0f878e936e236e476d8769f26f540f560f960fae0f2a0fe828f0a
+    art_dhash: 34687d547ce8fc58f961f377f232f333e23bc23be4bbe4d7c9329973b86a38eb
 - card_id: heichi_tochiko_experienced
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: heichi_tochiko_experienced.jpg
     sha256: d0fb9912761357992ac668c10515c3f26fac928a0305530fb30ff59f53a2be2a
+    dhash: b892b132c71cdc869cd2bdfa9e6a99d08f8ce150d2a0e0e0f9d0e0f0e858f398
+    art_dhash: 871ccd8e9d869cd2bcd2aaf3bdc334d93e69be6838e81de899541d948d8c8718
 - card_id: hida_elite_guard
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: hida_elite_guard.jpg
     sha256: 97be55d3d59c1490c8614117d153d998c67a58381bcd727d0c87c8b2862b52e0
+    dhash: 9ad29b5291b6a39aa2eaeacca14cb9e29d86d32cc178f9d0eaacd92cc8c8e0d8
+    art_dhash: 35b2259b710962c942ed52d56ae56bcd624d696f792d79e13951b9939dc79706
 - card_id: hida_izo
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: hida_izo.jpg
     sha256: 17f6bb1a7a308b42072971e74b6a4fe576b00b45f03a424f49dd29432698ae33
+    dhash: 99d2b8f29cec891ea6c2aac2a76695728d5eed48e2b8e8f8f030eb60f0e0f390
+    art_dhash: d2a499a6ad9ab34b26d36ec36ae54dd343734e67256b236b2dda99779f4dcd2c
 - card_id: hida_zaiberu_experienced
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: hida_zaiberu_experienced.jpg
     sha256: 3a55bb27b68ae0321a38768658b2e0978d95e5de21291ab33458f111782949c6
+    dhash: 9eb2be12e672fdc8ad3aa56a9d6cfc9ebeb8ec48d0c8f0f0f870f960e8a0e390
+    art_dhash: c471e0e8e9ec35e4db352d39a4356d684d6e3d66fd6cdd0efc8df89d6eb56e59
 - card_id: hideyo_sensei
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: hideyo_sensei.jpg
     sha256: 875f819d730ba22c4b682dddb4965113ee3af8a23eb577ddc127b757fca1e325
+    dhash: f64ca33cce1ce43ce0ecd058d05cd92cc828e810fab0fe94f5b0fc50fe24e69a
+    art_dhash: c151d36cd122e923e536a018d0b9d1bad318da19da11884d8c4d9c6dd924c366
 - card_id: hikarou_sensei
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: hikarou_sensei.jpg
     sha256: 4a88c724c904685afbec471f69059d354d0f2b292879e177c6a89dd8ea525977
+    dhash: e76ca71cb3ccb78cf48ce438b47cc27cc250d110fab0fe4cfc48f470f6a4c69a
+    art_dhash: 38f87bf0fb70ff70f570f13a732af307b2473a453acfba8cd28cc116c0aec0cb
 - card_id: hiruma_redoubt
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: hiruma_redoubt.jpg
     sha256: b18966d66aa273a20ff4312706b2199179199b83e305a1ce1a26b338527eb2d7
+    dhash: a6e8e53a81f099b0b120a78ad398831c9b26eb28eca4f4c0f2e0fba0f320caba
+    art_dhash: 41aec1d410f013f0229051b069906716cf14439d879da39d239c4a9c475c7f47
 - card_id: hiruma_tetsuya_secret_heart
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: hiruma_tetsuya_secret_heart.jpg
     sha256: fb075988d51415ba945e08dc8383685e88a5616b901dc01263e62f5abef35b32
+    dhash: 9eb2b9729cec891ea6c2aac2a76695728d5eed48f2e8f070f830f370f550f390
+    art_dhash: d2a499a6ad9ab34b26d36ec36ae54dd343734e67256b236b2dda99779f4dcd2c
 - card_id: hold_the_way
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: hold_the_way.jpg
     sha256: cce74af997503b3494e898d3d0688678829cb5152edc05e5d7f4131eece2e17d
+    dhash: b5f4e69e99b6aa72e058e318e0b8b050b4d8e718e1b89f2aeb60f8e0b4d4a55a
+    art_dhash: 4d07989333b38ae946596ce8494cd34ce30ce4d8e4f8401863f8727839d939f9
 - card_id: i_do_not_forget
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: i_do_not_forget.jpg
     sha256: adb5810ef2b538be0c1e5c890b5c5fe9e88f8e2e6859db901b535c7317d2150b
+    dhash: e56ce49c82cc82e08aa49aaa9e9cfe38fb2ae5c0c560f290e550f340fe82c70a
+    art_dhash: 82eb42e40ac402c086d0129356925eb15ab172ad3a8e6e4e764ebe38c635e37d
 - card_id: ijathilu_adherent
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: ijathilu_adherent.jpg
     sha256: 709ced68a497d77d932b8c806cf7ca94682a139f5ac801f459daf891887068be
+    dhash: 9b329d2291b6a39aa2eaeacca14cb9e29d86d32cc2f8d550caacc5fce8d8e0d8
+    art_dhash: 35b2259b751962c942ed52dd6ae56bcd626d6b6f796d79e1397139939dc79f06
 - card_id: ikoma_masaru
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: ikoma_masaru.jpg
     sha256: b03ba8e0f96efe48c08106b9a757a4a58a6c29a91238730b3584b12d623458da
+    dhash: 8ed2ae52ca46bb86e6c2e4d2a47ab6ee8ddee948e2b8f0f0f830f070f1e0f298
+    art_dhash: da44b1b67382538a5587ecd94c514af549c16859626926eb2beba9729b558d9d
 - card_id: impressment
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: impressment.jpg
     sha256: 7bdb6657a5cc24c113f1011eb796215b57c6b0816f90c19298bda7e96185a999
+    dhash: b4d4b378f3cccad6d6dad59ad4cadace979cc7decdb6cda6cdcecda2e6dac49a
+    art_dhash: 73dde75d63c59ae98a8dcadac6dace9b9d9b8d9bcc8af4eb96cb5acb1cca1ec6
 - card_id: inner_spirit
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: inner_spirit.jpg
     sha256: a2a6355a1e8dcde1f5b9b57114088d3f423c529ee1e71af91b2bae7f19e806eb
+    dhash: f4d4f37483cccf329cce99b28e6699c6bf0ef540c768f920f8c0db24fe82bf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: iron_foot_kata
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: iron_foot_kata.jpg
     sha256: eff848cfbde4306920ed0545b470a13e4e79c01a2ed18cb1158beceecd0e9e68
+    dhash: f974e69c83cccf329cce99b28e6699c6bf0ee708e4d0fa60f482fa20fea2bf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: isawa_hyosuke
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: isawa_hyosuke.jpg
     sha256: 8c32e9b4491b4098106f2c214a0ebfb13efa6b08ee1c17fa15097d4972030003
+    dhash: bed2b652dc66fcd2a992b8b2a56a8d56cabee948e270e920b338f170fcf0f298
+    art_dhash: d47276caf4cad5d96d955b955af168b9637966691a69bd6a9b529cd79aa5cb7d
 - card_id: isawa_kioko
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: isawa_kioko.jpg
     sha256: 3545fd36a3ae16140b11e3f2ad9efb25770a5f57f642f298fce76361bb9ff368
+    dhash: be72b332b980ba98b6f0cfb48fe8ced8e3d8e960e2f0d130daacf9a0f2e0f698
+    art_dhash: 39803b987a98da8ccfcc66f03fb09eb0ceb6cea28ecc8eb88f5cd8fccbb8e2de
 - card_id: isawa_nomura_experienced
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: isawa_nomura_experienced.jpg
     sha256: 3cff38b9ce0703c331e1d546295c69c87bd05a1a88074cf87d5e9511a9b8671d
+    dhash: bed2b632bb66da4ecc6cce6ce46cb1cc82cccd48e2f8f120f170f8f0fae0f298
+    art_dhash: 336333e7ba479a6f9e6c986c8c788e6c9e6cd42ce1ad214e22cf92c742c681ec
 - card_id: isawa_taisho
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: isawa_taisho.jpg
     sha256: 94aab999eddd9e53c1dae597e223c618c2c5a1ec52784e76e43d93e6084298fa
+    dhash: beb2b332dc66fcd2a992b8b2a56a8d56cabee948e270e028f2b0f170f160f298
+    art_dhash: 547276caf4cad5d96d955b955af168b9637966691a69bd6a9b529cd79aa5cb7d
 - card_id: jade_legion
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: jade_legion.jpg
     sha256: 61aec146ccbf96c7daf17f85cb315b8475dfd5993fbbf7e48d15c379ef80f7bb
+    dhash: 9cb29b3291b6a39aa2eaeacca14cb9e29d86d32cf0e0e2b0caace9ace8d8e0d8
+    art_dhash: 35b2259b751962c942ed52dd6ae56bcd626d6b6f796d79e1397139939dc79f06
 - card_id: jade_legion_ono
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: jade_legion_ono.jpg
     sha256: 71cd314553b9aaac0e0b78a429eb3df6113e7da6862fc0925b142160ea9e2ba2
+    dhash: 9ec29a228e9ea55aa058df248cca8aaec92ee328e334f548faa0ee50f0b07f1a
+    art_dhash: 0f1f0ece0ccb2c4965796459455d42fc59021b2b08eb0ccd0ecd08a54bb589e6
 - card_id: kagami_sensei
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: kagami_sensei.jpg
     sha256: 8e65efdabd5c1502d44813baf6b6c6a73b69c6c72afa224a1013aec3706695d3
+    dhash: ec4ca35cf7d4db44a7cc8fccdaccade4ca68cd40f9f0df54f1b0da40f664e69a
+    art_dhash: b9f0ddd1cfd967d8679839e851f85b780738af389db0d5304d78665c365c5a8c
 - card_id: kakita_haturo
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: kakita_haturo.jpg
     sha256: 95de399f31622d235da7d85dc0a49ee10ac7ebe78456a64e90dcb27ca6ae444a
+    dhash: b9f2b7929c84bc92acd2ba52adb29df68d4eed48e2b8e8a8f1d8f1b0f560f390
+    art_dhash: dca4b892f58be49b6cd55cd5dc5958d9521947bb2ddba95395d39cd78d65cd4d
 - card_id: kakita_takara
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: kakita_takara.jpg
     sha256: a53c8b436f60e03482185a023721a0dc464d5de51219ca78c99fa33716e2801f
+    dhash: b8f0b7329c84bc92acd2ba52adb29df68d4eed48c2dcf8f0f1d0f0b0f160f398
+    art_dhash: dea4b892f58a649a6c955cd5dc595cdb561b67bb2ddb29739dd29cd78d65cd4c
 - card_id: kanos_march
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: kanos_march.jpg
     sha256: c8a6f748bb6d863e152f487d531591fd2886b732678dbb1d10459884d9d29202
+    dhash: fd54e33c83cccf329cce99b28e6699c6bf0ef540d1a8f5a0ead0f4a0fe82bf0e
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: kayo_sensei
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: kayo_sensei.jpg
     sha256: 43ebde47bd1681ae2ac57ea2a84848dbfe3328bf3d10a0c730f17b69a2318945
+    dhash: f6d4b1b4f9f4f374b3acf3b8e1bca99ced28c998f9b0dad0cb4ceec8ff24c69a
+    art_dhash: 78cc79cc69ce69e6397219b651f770f37876685768f7aa4784772433a635e435
 - card_id: khurana
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: khurana.jpg
     sha256: 4b7f9cbdc8c6724a4823740392351dcc9f383292a7f85e499c33b5e121f2f462
+    dhash: b9f0b8f2ceccda86b0e2b4b2ad128d368e7ee948d2e0e4b8f288fb20d4f0f298
+    art_dhash: 4ee45c96dd8ab6ca30c3337772f7249529112f153e07ad0bad3a9d3d9275cb6c
 - card_id: kitsu_miro_experienced
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: kitsu_miro_experienced.jpg
     sha256: 7528e1bb18a915f2f8be23625c1737308b559e33375f6f16c6e8df0884854a10
+    dhash: 8b72b972b430ae3cea1e96dee59cf51cb4f4f564f2f0dce0f470e078f4f0f298
+    art_dhash: 74712f346e3a7e3e601fca1ff61f51cf81df419fed9ce51ed15675d6e4d66c76
 - card_id: kitsu_nishi
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: kitsu_nishi.jpg
     sha256: 217780dd7b911482c7045390559ea897b731672e1a8e675604c72f032b886ad1
+    dhash: 8b72bf328bc2b3c4b142b942b1a0b30aba1efd40f0f0fc70f038e0b0e468f618
+    art_dhash: 13c315c345c363c17343756171637b0071a073807380f7037719f61d7a8e7916
 - card_id: kolat_oyabun_experienced
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: kolat_oyabun_experienced.jpg
     sha256: fa72b913802538d159675102edb9ddebaa3958f7df0eb87120ddd0353173c2d8
+    dhash: b2f0e33ac6d4cd6ccd3cb71c961c9b1a9f26cb30eb4cfaa0f0f0f160f324d2ba
+    art_dhash: 5e822a73aecb8be9c9ead93edd96a81e6b1c671e2216051c395ebadca707bf07
 - card_id: kuni_seifukusha_experienced
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: kuni_seifukusha_experienced.jpg
     sha256: 6b643dbc6948d8ce702568d5c163942ebe89f2fae3f5f7c41dace95d9713606a
+    dhash: 9952bc5adcecc91ea6c2aac2a76695728d5eed48f2c0f870f930f870f0f0f390
+    art_dhash: 52a459a6ad9a334b26d36ec36ae54dd343734e67256b236b2dda99779f4dcd2c
 - card_id: last_full_measure
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: last_full_measure.jpg
     sha256: ab8490f11f7013287ce6cb09659e220ad684cad0837d5e207fce9579afbe0fc4
+    dhash: f254e50c83cccf329cce99b28e6699c6bf0ef540c34cf2a0f554ff20ee8abf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: lay_siege
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: lay_siege.jpg
     sha256: ad8bb1f63ecd21113e9ecda08e4cc6f3db7b198ea0d44da2ff0d0cdb247f7802
+    dhash: f2d4f33483cccf329cce99b28e6699c6bf0ef540e4a0d170f130fa50ee82bf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: makeshift_fortifications
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: makeshift_fortifications.jpg
     sha256: adbfcbb6759a1723e299dc380e57e835c279572465abf4cd89e604c313c18ac4
+    dhash: b8b0ee0a9866b132b072a73a892699669b26e320eaa0d5a4f9e0eb48ed28faba
+    art_dhash: 186e98673073313b733b633970757831646d4f1d4f2f03271973997319739f47
 - card_id: massacre_grounds
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: massacre_grounds.jpg
     sha256: 213bf7bc04778ec5c8c4d5b2fb90339fd7fe7dd401292b8dfc5a26e07e71aa57
+    dhash: f86ce30c83cccf329cce99b28e6699c6bf0ef710f5d0d6e0f690f470fe82bf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: mirumoto_harada
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: mirumoto_harada.jpg
     sha256: 44d1fef6306bf61d52216ae6f27bdbf81572284cf8bfe86de792c51e9d3712ac
+    dhash: aee0ab8adec8ae92aed2a3aaae669d768efee948c2d8f650d370f130f4f0f398
+    art_dhash: d4c4b6c6e580aca8c4e94e51d0d9678966636f631cbbbd62b55695959e75cd7c
 - card_id: mirumoto_himeka
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: mirumoto_himeka.jpg
     sha256: 0fef31dcc91555efd7d614015329ef3d228f95692f954292b58a1935fe1bebda
+    dhash: aea0ab9adec8ae92aed2a3aaae669d768efee948c29cf160f250c8bce478f398
+    art_dhash: d4c4b6c6e580aca8c4e94e51d0d9678966636f631cbbbd62b55695959e75cd7c
 - card_id: mirumoto_utzuki
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: mirumoto_utzuki.jpg
     sha256: fd31cd0ce7a7f1fc9e025ea2c7ea6c956735bc5b62a46980470148ceb626648a
+    dhash: aea0af8adec8ae92aed2a3aaae669d768efee948c2e4fa68eaf0f928e5b0f398
+    art_dhash: d4c4b6c6e580aca8c4e94e51d0d9678966636f631cbbbd62b55695959e75cd7c
 - card_id: mishime_sensei
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: mishime_sensei.jpg
     sha256: a82b39937d18b349ffc0fe3e4c178c0b31d4186f363add232db4a5a103e08003
+    dhash: e76ca71cbb24adb4b7b4af9c99b49734db80dbb0f9f0ed98fe28fe40fe64c69a
+    art_dhash: 2b66777a26e22cd33af333d236d236f2a2f27ae339d38c6798e799c7bb426da2
 - card_id: modest_farm
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: modest_farm.jpg
     sha256: 975abd7bee320cc66bfdf1af7bbb6903d10e9caeb75e1678955833198f703119
+    dhash: b570e39a8c569f48d3489f18f93cb1b89b26e320e7b0f4f0e4e8e328f320caba
+    art_dhash: 586a9c613d521d08be683368f36cb3ac3b8c5c2db12ebd3a7996619c955c3f43
 - card_id: moshi_durucho
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: moshi_durucho.jpg
     sha256: 31181dcdb8a8d1d9a07221767ac0d257fed78e416b47eac40f498a1c7fcc7314
+    dhash: bcd2b332c71cdc869cd2bdfa9e6a99d08f8ce550e2f0d8f0f930e128f0f0f390
+    art_dhash: c71ccd8e9d869cd2bcd2aaf3bdc334d93e69be6838e81de899541d948d8c8718
 - card_id: moto_khasar
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: moto_khasar.jpg
     sha256: 3c3f2ad5f8c9b3bdb9d31b44a2a2177fe74e59f3d758a0598fa2ad20c0279064
+    dhash: 9c52bb1288e4d2b28cd88af894ca9d6a8696e148d2f4e9f0f3f0f9f0f4f0f390
+    art_dhash: d8d4d6b6d7bab4daacd8acccbefda8d9b66d26c51addbd69996b99938e97c76c
 - card_id: moto_khedai
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: moto_khedai.jpg
     sha256: 2c7df550ec49b165ec0501516a95c2d42bf79fee55273145fe778753365a0f85
+    dhash: 9a52b352c8e4d2b28cd88af894ca9d6a8696ed48f2f0e0f0f8d0f9e0e8f0f390
+    art_dhash: 58d456b6d7bab4daacd8acccbefda8d9b66d26c51addbd69996b99938e97c76c
 - card_id: moto_maral
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: moto_maral.jpg
     sha256: 3767e49fb9dd5d0b28cc8e10de3dde551e34ebcdc55ca49bb249b3676f12b582
+    dhash: 9ad2b132a538b580a700b344e728b72cba3cfd48f2d0f0e0f1f0f1f0e9e0e188
+    art_dhash: 61384f9c2b806780475057105768a744a2029720f364572eb72477367a3efa3a
 - card_id: moto_qatun
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: moto_qatun.jpg
     sha256: 1e4720adbd6b8966d8ca67912f5b8e606e329ee8a87a842154584b49a3430c49
+    dhash: 9a72b31288e4d2b28cd88af894ca9d6a8696e148e2d8f1e0f8d0f9e0f0f0f390
+    art_dhash: d8d4d6b6d7bab4daacd8acccbefda8d9b66d26c51addbd69996b99938e97c76c
 - card_id: nanashi_defenders
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: nanashi_defenders.jpg
     sha256: 89e19e88a62de18838e1474a2756e373704cec7237790958596fa43c434ca206
+    dhash: 9e629ba291b6a39aa2eaeacca14cb9e29d86d32cc278d124e9e8e13ce8d8e0d8
+    art_dhash: 35b2259b751962c942ed52dd6ae56bcd626d6b6f796d79e1397139939dc79f06
 - card_id: necessary_tactics
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: necessary_tactics.jpg
     sha256: 64ba4eef2612d3f1d5d16bc37a7cd2e955350d73ab1e4ec14fac2a7e9ec8b140
+    dhash: ea5ce38c83cccf329cce99b28e6699c6bf0ee300f0e0fa40f510ed60fea2bf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: ninube_kaede
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: ninube_kaede.jpg
     sha256: 233f3c745163222b5f38f312c4b34e2db09929bcaccd8786b04201eaf7023486
+    dhash: b552b312cd6cd112f0f2a1faab6a9d56ca8eed48e2b8f2b0f0f0e970f440f390
+    art_dhash: dd64dba6ebaaad4b66d9e15179612b996b692b6926fbb553955294d78e87cf0c
 - card_id: olyah_sensei
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: olyah_sensei.jpg
     sha256: afa184e5ad7a90f3926ca9a647fba3071c835503c38d6a9d9e8cbc8c7ca59765
+    dhash: f754b15c9564ad44f6c4a2c8f1c49b34b1a0fd80f9f8c68cd5b8dcd0fe60c69e
+    art_dhash: 064c66ca3a647ea8d9a8bb12ba907290b498b778f1b878d83cd418c498e6b8e6
 - card_id: outlaw_band
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: outlaw_band.jpg
     sha256: 4e69f35c408c889de48bef17c989d1c354df5f6f8f19c848d2135bb048d44f5a
+    dhash: 99629ab291b6a39aa2eaeacca14cb9e29d86d32cc378e948e9a8ed6ce0f8e0d8
+    art_dhash: 35b2259b751962c942ed52dd6ae56bcd626d6b6f796d79e1397139939dc79f06
 - card_id: political_division
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: political_division.jpg
     sha256: c7cff612dc6600e4da2369752bee4b1fed8a273af32dc99b708028331ff595c0
+    dhash: ea7ce30c83cccf329cce99b28e6699c6bf0ef5c0c560f8c0e130f940fe82bf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: push_through
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: push_through.jpg
     sha256: 78fc48946a1b86381ff5b9f20e865bb53874f390de66c3a25b00f5de61853cd5
+    dhash: eadce25c83cccf329cce99b28e6699c6bf0ef540c5b0f130f250f8f0fea2bf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: radakast_experienced_3
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: radakast_experienced_3.jpg
     sha256: f8b19686384df8e9416dbea5a07f24defd58c0326c5a5ac3d06dbed02685cd6b
+    dhash: baf0bab280f4d0f0b1b8a2b0cd40834ecd3ced60d2c8e070e258f330d844e298
+    art_dhash: 80fad1f8c4fae0b8e318b4f8e3b866700922a96a9d488943072e992e9d1e8d34
 - card_id: resilient_armor
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: resilient_armor.jpg
     sha256: b5161f246117aefb7fe6213ac6ca1e6382b4bf7a3b7eacf3e2d629d56d183f69
+    dhash: 9db29e828e9ea55aa058df248cca8aaec92ec338c930f360f740f860f0b07f1a
+    art_dhash: 0f1f8ece8ccb2c4965796459455d42fc59021b2b08eb0ccd0ecd08a54bb589e6
 - card_id: resplendent_pearl_cache
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: resplendent_pearl_cache.jpg
     sha256: e6818b55fa7d28533173bd61a997c0d422dc4859a305f66fa03460cc855e87fc
+    dhash: b2d8eb4e8cc2ac18fcc4fea4f6a0e7589f26e320e4b0e828e8a8d4d4eb28caba
+    art_dhash: 19e619d11ee14c10e81cc0ccb0c1dce0ccd4fc94eea4ec24ef48ee78ed08ff4b
 - card_id: retreating_salvo
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: retreating_salvo.jpg
     sha256: c6ae4a1536dc18cdb24d2289ec7b51c1d1f0c5044958ce2f074d3f17a538169d
+    dhash: ecb4ebac83cccf329cce99b28e6699c6bf0ed704e258faa2f060fd20faa2bf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: rise_air
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: rise_air.jpg
     sha256: 0042b4de409a0f9b9d4250c43a2f86fb53c1911bc363aee4ec55c795a33260c3
+    dhash: b374eb3e99b6aa72e058e318e0b8b050b4d8e710e0b0bca2e530f170b4d4a55e
+    art_dhash: 4d07989333b30ae946596ce8494cd34ce30ce4d8e4f8401863f8727839d939f9
 - card_id: roll_of_the_waves
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: roll_of_the_waves.jpg
     sha256: 1228634e8cb4d2ab2b54d3216e7e49704ab8a75edbb9048307ed3ae7e9237268
+    dhash: adf4e68e99b6aa72e058e318e0b8b050b4d8e718e3a8e438e490f030b4d4a55e
+    art_dhash: 4d07989333b30ae946596ce8494cd34ce30ce4d8e4f8401863f8727839d939f9
 - card_id: ronin_recruits
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: ronin_recruits.jpg
     sha256: eda512346d516b7c7869f903965d728d4453b166fceeedaa794a473a51ac34a8
+    dhash: 94c29f2a91b6a39aa2eaeacca14cb9e29d86d32cc2b8ebd0e9b8c93ce8d8e0d8
+    art_dhash: 35b2259b751962c942ed52dd6ae56bcd626d6b6f796d79e1397139939dc79f06
 - card_id: rural_market
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: rural_market.jpg
     sha256: 7af4574a55cd66ef7d526a71be8f585f91940609bde7d010959a87f5d7b3bf23
+    dhash: a4e8e73aee4cb566cc4ed424da069b0e9b26e320cbacf0e0c534e128f7a8faba
+    art_dhash: 1f66de24de06e3472c636d4a5cc78c46cc162c36ae23aa233206330d334e3f47
 - card_id: rustic_estate
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: rustic_estate.jpg
     sha256: c4bd6987a35c616bd124ef2a70117b05510f10515f779f51a1ebaf519c575d75
+    dhash: b552f79299e69ce0986c9ee6cf06ed1c9f26e320dab4d894f050f120f130caba
+    art_dhash: 39f219e119f339f338f23c4a3c6c747654739ea28fe3ad83dc0dd89e5f013f47
 - card_id: sapphire_mine
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: sapphire_mine.jpg
     sha256: d9da884a8a8115df06353e5a7cb7b953d998332112f769e6e50ae256672b5dd1
+    dhash: a5b0e39acca8f4a8f266d272d632f73a9f26e330e868eaf0e0f0f960f320caba
+    art_dhash: 9c969db0cd35cd0de6faf44ef6a2b673b673b639b239b239753de6397d5a7f47
 - card_id: seven_heavens_strike
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: seven_heavens_strike.jpg
     sha256: 05a7eedc791e5cc38cabeeff6ed57199c30cc413ac2a446f862878b076593874
+    dhash: f9c6e566e3cccf329cce99b28e6699c6bf0ee608e350ed22f752f960fe82bf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b96eb8de3996733c7638d
 - card_id: shadows_of_the_shinomen
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: shadows_of_the_shinomen.jpg
     sha256: 7d68ea63799a9339d44cabb397581aafdb766c12fd3b2fec4ec3bcd5ed01363e
+    dhash: f9e4f2b483cccf329cce99b28e6699c6bf0ef480e290fd12f450f3a0fea2bf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: shiba_etsuya
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: shiba_etsuya.jpg
     sha256: b19227d846fe9c9f3ab2e4c113c4cc0e64b25b9158a4b288b24611d02f7afe00
+    dhash: bb52b5b2bcec98f8f1fee318e59cc2deab1ccd40e2b8f130f178f8f0ecb0e298
+    art_dhash: b4ee3cfc18fca1fca9f2e1f7e33ee33cc69cc79ec11fc0dec0dfc3ee434c2b39
 - card_id: shinjo_archers_experienced
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: shinjo_archers_experienced.jpg
     sha256: f5d6f77d577a866a72baed9dee308cf55ddf0b5d3ed69660a4f1da06f1437166
+    dhash: 9b529d5293b4d1dcc19891b88190e19cc9ccd334c19ce8d8c0bce4bce0d8e0d8
+    art_dhash: 3332b19c91cccddc23dcb39c93ad51b81190019a259ac5cac18ad18ec0ce9314
 - card_id: shinjo_fields
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: shinjo_fields.jpg
     sha256: 9376b7e6a73d121a2f00f058b7bfc1f95db70f56ffed26660b323cc46de11607
+    dhash: b370e5129866b132b072a73a892699669b26e320d6b4ccccf2b0f440fb20faba
+    art_dhash: 186e98673073313b733b633970757831646d4f1d4f2f03271973997319739f47
 - card_id: shinjo_nobunaga_experienced
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: shinjo_nobunaga_experienced.jpg
     sha256: f7f9f831609acf56b5f38a9af974349ce94705397061a6a5d2a8dfdf9fa8f76a
+    dhash: 9ec29a0a8f8e813ebb9c97589e6eae5eac66ed68f2b0d1f0faf0f1f0f8d0e390
+    art_dhash: 9e8e870f9305613a729c739c719cb74cbe6e96669a4616c656d63a7768774c67
 - card_id: shokansuru_experienced
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: shokansuru_experienced.jpg
     sha256: af2f36054f1f738ad8615e33c401d120add2276c3dd147d4c39f894c9ece8cb9
+    dhash: bbd2b372b310eb28da949aaa996ac73adc4ead48e2b8f4b0f858f8f0f8e0e390
+    art_dhash: f6527710b712bb62ae12b694baa5b2a8332db8ed9969d719cb29caaeaaae296b
 - card_id: shosuro_miiko
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: shosuro_miiko.jpg
     sha256: c3c4ea3b3a678c7493a355cbcb2730c85ed6ce14d1abd9e51a44165b97b11a40
+    dhash: 9c129e92a866a944e3e0c17cc75cc3dcaf4aed48e2b8f930f9f0f9e0f960f690
+    art_dhash: 68e739437944cb448b70c6e0cba6c134c4fec71ec718c7dcc7cc84ed0e4d45cd
 - card_id: shosuro_riiko
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: shosuro_riiko.jpg
     sha256: 1efb345b4dc66337673b4498ee4c1de443173550ed24fd5c8e868e511a3b344f
+    dhash: 9e329f92858099c291ce8782e66cc674c778fd48e2b8f960f9f0f0b0f4f0f290
+    art_dhash: 058009c019c199c1918f91e78681a71147e2e4eac67ec6f4c6f4957c875ca718
 - card_id: soban
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: soban.jpg
     sha256: cab862fe692fcd3cb11515783ff723ca4c82e8acfbd34c8781f354e43978b640
+    dhash: b9d0bcf28ecc9a86b0e2b4b2ad128d368e7ee948e2d8e1b0fa58c93cf470f298
+    art_dhash: 8ee49c96dd8ab6ca30c3337732f7249529112f153e072d0bad3a9d3d9275cb6c
 - card_id: soshi_kitaiko_experienced
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: soshi_kitaiko_experienced.jpg
     sha256: e45f5a3f1e44fffe29c34a734bb36f71c997f7d923394d7d9f1dc680d58bc45b
+    dhash: 9d529f329df68d1cd8be983cbcb2ccc89ef0fc60e2c8d170fbe8f3a0ece0f290
+    art_dhash: 29f31cdf1d0d585cd8bf9a9d9e3c183b343d6cb51c8338cdcec51ef87ef9feb0
 - card_id: spear_of_the_shahadet
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: spear_of_the_shahadet.jpg
     sha256: 4db025ae53cf2c5e99a8bcf4006c9719aadcfeeb327f63b958324fc643061b53
+    dhash: 992299728e9ea55aa058df248cca8aaec92ec32cc59cecf0e510f5a8f0b07f1a
+    art_dhash: 0f1f8ece0ccb2c4965796459455d42fc59021b2b08eb0ccd0ecd08a54bb589e6
 - card_id: stand_up_eight
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: stand_up_eight.jpg
     sha256: a775ddd554b9876a03a0b6e458bfb4aa2850544a4c60f7e8751cbfe512cfe207
+    dhash: ecace29c83cccf329cce99b28e6699c6bf0ef540c920fa50f6a0f9e0fea2bf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: sugimoto_sensei
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: sugimoto_sensei.jpg
     sha256: e10cfad67450f3deb36fa966664f90fa22c42fc6b0a120cf8e6289176913f382
+    dhash: eaacafac93b48bb49f34ef70f8f4fcbcff30fa30e618c99cfe50d160fa64d69a
+    art_dhash: 51b64cd6cdd6cdb79ba63b967bd6eddeefcfddf2b6b76c2b5eb7df1bbb12b6d2
 - card_id: swallow_the_soul
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: swallow_the_soul.jpg
     sha256: c06cfbca7d353a88c2398349d2d5212c93a2a0e8b9c790ed27c51a63e57731de
+    dhash: aad4ef4ed9b6ea72e058e318e0b8b050b4d8d514b8aaaae6e248f330b4d4a5da
+    art_dhash: 4d079893b3b38ae9c659ece8c94cd34ce30ce4d8e4f8401863f8727839d939f9
 - card_id: symbol_of_fire
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: symbol_of_fire.jpg
     sha256: e9030f061bff570617a06cbfe6ef6b5f945bafc5e38cfd4b96c483ca93e5197c
+    dhash: b4b4e75e99b6aa72e058e318e0b8b050b4d8e518b8b4ac72e530f330b4d4a55a
+    art_dhash: 4d07989333b38ae946596ce8c94cd34ce30ce4d8e4f8401863f8727839d939f9
 - card_id: take_the_body
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: take_the_body.jpg
     sha256: fabd562e5f376135394d5ba73c1039c2ab14729abbe76b12d96e101c5b38e833
+    dhash: a674e69ed9b6ea72e058e318e0b8b050b4d8b510eb088b42e4b0f150b4d4a55a
+    art_dhash: 4d079893b3b38ae9c659ece8c94cd34ce30ce4d8e4f8401863f8727839d939f9
 - card_id: tamori_reisa
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: tamori_reisa.jpg
     sha256: a55b075f1538c94d39dcc2c307fa4e0dc5419a21c84edaa4b3cc503656255468
+    dhash: bc70b312dec8ee92eed2a3aaae669d768efee948c2dcd36cd974d934e5d8f398
+    art_dhash: 54c476c6e580aca844e9ce51d0d9678966636f631cbbbd62b55695959e75cd7c
 - card_id: temple_of_the_endless_sky
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: temple_of_the_endless_sky.jpg
     sha256: fc09393f9dc3ec2b5e30d06993c9f1e68b60ae459814e21a1fcec034244627cc
+    dhash: bbb0e1b29866b132b072a73a892699669b26e330d3d4d8d4f1b0e358f330faba
+    art_dhash: 186e98673073313b733b633970757831646d4f1d4f2f03271973997319739f47
 - card_id: temples_of_gisei_toshi
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: temples_of_gisei_toshi.jpg
     sha256: ce33a1764a5d25483ad081ec7ade9f0283947d589074e16e854870600c2a6f57
+    dhash: a552e76ad6a4d325a23cd62cc2dc9b0e9b24f330edb0f460e1a0fa907160f69a
+    art_dhash: 8d92a6b6a1b6a336a3342b3462362a3c2a3eae2694aac6eb0aecb68e770b8f4f
 - card_id: the_crimson_mountain_oni_experienced
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: the_crimson_mountain_oni_experienced.jpg
     sha256: e6d14978a1ea8fb69381040948b97a04ae8b48cc96ae8eff18f4715c57553200
+    dhash: bb72b2b2e8c6d0c6c068e07cf3de8f0e8e78cd70f2b0f4c0ff20f6d0e260e390
+    art_dhash: c0c7d4e7b0e330c3a4698238806cc37fe278e55ce68e530f8c0f0e0c1c581e70
 - card_id: the_culled
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: the_culled.jpg
     sha256: 31ae8e467aea07d5e31652b41c76cd9d882324c2d572e88039e16e23c620bb6d
+    dhash: 9af29a72d1b6a39aa2eaeacca14cb9e29d86d32cc09cc268c9eccd7ce8d8e0d8
+    art_dhash: b5b2a59b751962c942ed52dd6ae56bcd626d6b6f796d79e1397139939dc79f06
 - card_id: the_deathseekers_oath
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: the_deathseekers_oath.jpg
     sha256: 260e59eb2d91013c38b66ddcf155e0d66c4237bd859075bbb59b3fb0584e709e
+    dhash: faa4a8b0ac34ccb4b27cbc1cfca497acf070cb30f970fe40ed50fa50f624c69a
+    art_dhash: 46137cb75f139387b12a399d372d76113d31db33eb366c7c293492a4375dc8c7
 - card_id: the_essence_of_honor
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: the_essence_of_honor.jpg
     sha256: 82baf5da166e3bfebd44da4c5c07c11d156af73f8323f8c0a6251a98cd1cca23
+    dhash: facce0c683cccf329cce99b28e6699c6bf0ef5c0cb60e520eb10f330faa2bf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: the_last_sons_of_the_storm
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: the_last_sons_of_the_storm.jpg
     sha256: 11ec5823a8b59caa5e34a741957d6a29b816dca84192524eb2e23aff20df7fbe
+    dhash: 9ab29972d1b6a39aa2eaeacca14cb9e29d86d32cc0f8ea54c8a8e96ce8d8e0d8
+    art_dhash: b5b2a59b751962c942ed52dd6ae56bcd626d6b6f796d79e1397139939dc79f06
 - card_id: the_realms_merge
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: the_realms_merge.jpg
     sha256: d42137d1012d5173f5ed47b744169decad7dc922e691d3176c71331ac70b6c1d
+    dhash: ba94aa9eccce98c6bcceb206b30e931ed33cc4dac5aec5e6b5c2ade2c4dac49a
+    art_dhash: 463b8ccc98c69987b0c7b8c73c673c072c07220727072707a70fa70fb30f932f
 - card_id: the_western_wastes
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: the_western_wastes.jpg
     sha256: 3285a3160af92b527652c5462fb508e39f189637b6b584e051b05b5495ee2952
+    dhash: fa94ebc6e3cccf329cce99b28e6699c6bf0ef694fde0f722f3b0dba8fe82bf0a
+    art_dhash: 63e783cfc3ccc7988d319c639c6fb8cf399b193b136b96eb8de3996733c7638d
 - card_id: tide_from_beyond
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: tide_from_beyond.jpg
     sha256: 976a0efb8e6886250a3a5b63b675d06ad91528b6213ef059ec7012becdc64387
+    dhash: ab64e49e99b6aa72e058e318e0b8b050b4d8e51cf0e0d644cd14f238b4d4a55a
+    art_dhash: 4d07989333b30ae946596ce8494cd34ce30ce4d8e4f8401863f8727839d939f9
 - card_id: togashi_shao_experienced
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: togashi_shao_experienced.jpg
     sha256: 432e044aafe4291b27280a319586c52746618ab336306c8eff0f9a5fa306016c
+    dhash: bcb1b392d4def1dec9f099f28df0d79ec9e0cd58e2b8e250fb70f130f0f0e398
+    art_dhash: f5d6f1def9dea1de51ded1f839e099f299f88db88df88e5c978e8be39be85df6
 - card_id: togashi_uki
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: togashi_uki.jpg
     sha256: bc2590e6d29aa131e8b85126ae9a369045301e73c36141d9f3779a4abf02c277
+    dhash: be90b192ccc2d686ae52aadaa7629d768fb6eb48c2f4f974e958f0b4e1b8f398
+    art_dhash: 4c4854c4f6c6e5a0aca8c4595ed1d1d9e7a9676347631cbbbd72b55695959e75
 - card_id: touch_of_airs_grace
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: touch_of_airs_grace.jpg
     sha256: d92338f2e375a9eb8bbe260734723547a8a43b828e8242dcab4a13cf34bf48b7
+    dhash: b96ae54e99b6aa72e058e318e0b8b050b4d8c518ac50b692fb30e948b4d4a55a
+    art_dhash: 4d07989333b30ae946596ce8494cd34ce30ce4d8e4f8401863f8727839d939f9
 - card_id: transpose_the_infinite
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: transpose_the_infinite.jpg
     sha256: 8e23f1638d93707c05e9876286fa35db4d67d1eb3c8b29cd274dbdfeb3916f95
+    dhash: ba54e74ed9b6aa72e058e318e0b8b050b4d8f71ab9b2baa2f622e568b4d4a55a
+    art_dhash: 4d079893b3b38ae946596ce8494cd34ce30ce4d8e4f8401863f8727839d939f9
 - card_id: tsuruchi_kinuyo_experienced
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: tsuruchi_kinuyo_experienced.jpg
     sha256: d9a55b0cd14743ed2a0f53b1fe302d5b88c71a975eed446528d8e8c82dc33d61
+    dhash: a8f0b79a8ee88ef88e788ff0a3928ddcc8fac968d2e8f0e0f1b0f1b0e8d0e398
+    art_dhash: 8eec0efc9efc1efc0f580e780e780ef807b2659813d219c60dcc44dac878c9ed
 - card_id: tsuruchi_yurio
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: tsuruchi_yurio.jpg
     sha256: 0b80e8a13c226a5acc4aef42584f7e1ecd07bf71858f7d97e68f18eaac328b92
+    dhash: aed0b2bac71cdc869cd2bdfa9e6a99d08f8ce550e2d0e068f1b8f9a0f0e0f398
+    art_dhash: 871ccd8e9d869cd2bcd2aaf3bdc334d93e69be6838e81de899541d948d8c8718
 - card_id: unbalanced_by_nothingness
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: unbalanced_by_nothingness.jpg
     sha256: 3bcd02f891ace2801753fe0004e4105f86a4f5086fc24e6ef13791fb5a05cc23
+    dhash: f0b4f1e4e3cccf329cce99b28e6699c6bf0ef540f2a0f650f560eb18fe82bf0a
+    art_dhash: 63e783cfc3ccc7988d319c639c6fb8cf399b193b136b96eb8de3996733c7638d
 - card_id: utaku_yukino
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: utaku_yukino.jpg
     sha256: f66f8165c65cff1163131bb711feb96106043812d14dd6e02b607e099e80bd2f
+    dhash: 9cb2b512a0bee46ccd468e6eee3e865c867add40f2b0f8e0f9d0f9f0e8d0e390
+    art_dhash: e19ee4fee46e8c66895b8d47ce6f0e6bce356c394c3ec67e865e86d989292479
 - card_id: varajita
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: varajita.jpg
     sha256: 96da076bdc8663f7f35f4520a10776fb59a67d3e759dce6ea5e03846d35adf34
+    dhash: 9b42987291b6a39aa2eaeacca14cb9e29d86d32cc170eb90e8b8e968e8dce0d8
+    art_dhash: 35b2259b751962c942ed52dd6ae56bcd626d6b6f796d79e1397139939dc79f06
 - card_id: vayla
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: vayla.jpg
     sha256: cc812ebbb9c5bed57af51b37b58cd255726723ca7091046b4ff38dde76436c84
+    dhash: bd52bcd2ceccda86b0e2b4b2ad128d368e7eed48c2f4d9b0ca10e934f0f0f298
+    art_dhash: 4ee45c96dd8ab6ca30c3337772f7249529112f153e07ad0bad3a9d3d9275cb6c
 - card_id: versatile_commander
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: versatile_commander.jpg
     sha256: fe11540351b16a33b15035c1ded98198ad464b788ec0d05d88ef7555e5bb51d7
+    dhash: fbc4e3a683cccf329cce99b28e6699c6bf0ed710c8a0fac0e730ea60ee8abf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: wall_armor
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: wall_armor.jpg
     sha256: ed4ab41bfc7d48800458cd20a2b685df8d6059f7e442bd8b0027f01d11978ef1
+    dhash: 9dd29f328e9ea55aa058df248cca8aaec92ec32ce4e8e750fba4e968f0b07f1a
+    art_dhash: 0f1f8ece8ccb2c4965796459455d42fc59021b2b08eb0ccd0ecd08a54bb589e6
 - card_id: ward_of_shelter
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: ward_of_shelter.jpg
     sha256: 734ecb0cf00429fcb615d743c918d7b29ad75c242c2af25eb1773b4d4afb102d
+    dhash: ac5cee4e99b6aa72e058e318e0b8b050b4d8e718ab58da64f930e318b4d4a55a
+    art_dhash: 4d07989333b30ae946596ce8494cd34ce30ce4d8e4f8401863f8727839d939f9
 - card_id: ward_of_supplication
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: ward_of_supplication.jpg
     sha256: 65474621880b22ceeb6f0fb5fb3a5e239f12d48fe04fc9141e293d42b76a460c
+    dhash: b5ace44e99b6aa72e058e318e0b8b050b4d8e538c564e5d0eb58f330b4d4a5da
+    art_dhash: 4d07989333b30ae946596ce8494cd34ce30ce4d8e4f8401863f8727839d939f9
 - card_id: wardog_trainee
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: wardog_trainee.jpg
     sha256: 0979e1abd4b261aea332794312b271e5b58d33b18fb7860f54187fe007a848dc
+    dhash: 9d529c9291b6a39aa2eaeacca14cb9e29d86d32cc124c96caee8e83ce8d8e0d8
+    art_dhash: 35b2259b751962c942ed52dd6ae56bcd626d6b6f796d79e1397139939dc79f06
 - card_id: wasureta
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: wasureta.jpg
     sha256: 203c6ae60ba686d132c77b789e24d82e2f9c0e39d6e9585960baf9c1825d5090
+    dhash: 8ba2bab2f0c4f0c4e166f3b6e0ccf0e2b0e4fd40d2d4d8b0e468f870e4f0f298
+    art_dhash: e5d4e4c6e5c661c66166c363f37a72b6629843eee4e6a3f360f0a0f460f472e4
 - card_id: wataru_sensei
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: wataru_sensei.jpg
     sha256: 2641b5bbe9be650722d9021dc34c20b6da1eaf90636931d0700ffa8dafe5dc29
+    dhash: e24ca35ce66cb36c926cc378e27cc33ce690fb90fab8eea8dec4fe48f274c69a
+    art_dhash: 73c671ceb1ce98ae98ae99ae4ace48ce484ec0dee19ee09e809ec0dec1a6c3a3
 - card_id: well_forged_blade
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: well_forged_blade.jpg
     sha256: 4af40abacc41dea1ff73323b4f3fe4ba8a4fe0fe6a11529e64d8ace4d88a0829
+    dhash: 99929e428e9ea55aa058df248cca8aaec92ec31cc24ce298e380fb20f0b07f1a
+    art_dhash: 0f1f8ece8ccb2c4965796459455d42fc59021b2b08eb0ccd0ecd08a54bb589e6
 - card_id: well_tested_tactics
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: well_tested_tactics.jpg
     sha256: b6b2801fd05469fd9072dc905c4ec699595f84933b481cac3cab536e98665d1e
+    dhash: f2acf0c483cccf329cce99b28e6699c6bf0ef700fea0f540fa60f960fe82bf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: withered_soils
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: withered_soils.jpg
     sha256: 4fb705ae2e9cfb51b174527417af43bbee6f9eadd7cb32568b7c9540f1d55bc5
+    dhash: a250e39adeda9f9a97f2a9e2e6b6f3369b26e320d46cdac4e1f0f120f320caba
+    art_dhash: 7caefc7bbeab3f99ef992bd11bf94dfb38e3e993eeb3e633e537f57777567f4f
 - card_id: worn_jingasa
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: worn_jingasa.jpg
     sha256: cabb5bc7c55ea4cdb1f9e84da0ca1015fb8d4149eeac2ca1b741803e958782fd
+    dhash: 9e529f328e9ea55aa058df248cca8aaec92ec128e8e8dee0e930e1b8f0b07f1e
+    art_dhash: 0f1f8ece8ccb2c4965796459455d42fc59021b2b08eb0ccd0ecd08a54bb589e6
 - card_id: yaheiko_sensei
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: yaheiko_sensei.jpg
     sha256: dccee04f0b0412d70fc046a681eb854566ed86727a5604064c7d240ca5445beb
+    dhash: e96ca35c89f4f434ae348d788d74c64cd4a8f1e8f970e77cf350c968faa4e69a
+    art_dhash: 3ccf6b07d30797063707278f27cf66cf2ecf2ecf8e4f86cfc7dec39ac3d2a396
 - card_id: yasuki_umi_ushi_first_magistrate
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: yasuki_umi_ushi_first_magistrate.jpg
     sha256: 269245822ecab63308c4f97393a7e6517bbc3a8417faf3c10f385abb0e58597b
+    dhash: 8bcabae29cec891ea6c2aac2a76695728d5eed48f2f0f870f8f8eb70f070f390
+    art_dhash: d2a499a6ad9ab34b26d36ec36ae54dd343734e67256b236b2dda99779f4dcd2c
 - card_id: yobanjin_raids
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: yobanjin_raids.jpg
     sha256: 58a64ebf4c8ce8ad0e3faeb4bb9de6cfe65b9a4cda7d2c64ff7c03ec452eb87b
+    dhash: ea54e19c83cccf329cce99b28e6699c6bf0ee710ecb0d150f2a2f240fe82bf0a
+    art_dhash: 63e783cf43ccc7988d319c639c6fb8cf399b193b136b16eb8de3996733c7638d
 - card_id: yogo_ayuri
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: yogo_ayuri.jpg
     sha256: abfe2dec98a67a68eca9a17e3c7bf62dd624403ecefc60993aba139a6aecbf0d
+    dhash: 9f529d32dbfcd9fcd9d8db98db3c9b14d710fd40e2d8f970f1b0e9f8f0a0f290
+    art_dhash: 137c32fc31fc32fc33d833d813d83b9c1abc133c121c32183f1c371c371c1738
 - card_id: yoritomo_minoko_experienced
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: yoritomo_minoko_experienced.jpg
     sha256: c1679bf4dfcd752b4fd8211794e72ac4fc1526f46990771e2be0cb4bee19ae7a
+    dhash: ba20ad1a8ecc9a86b0e2b4b2ad128d368e7eed48f2e0e830b230eb28e0d8f298
+    art_dhash: 8ee49c96dd8ab6ca30c3337732f7249529112f153e072d0bad3a9d3d9275cb6c
 - card_id: zaiberus_trinket
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: zaiberus_trinket.jpg
     sha256: daf22494111a5c36177184043155330eaf0357113d53fe6c0730aa6d89af4c3b
+    dhash: 9f229f928e9ea55aa058df248cca8aaec92ec128c168e4d8eb60fd20f0f47f1e
+    art_dhash: 0f1f8ece8ccb2c4965796459455d42fc59021b2b08eb0ccd0ecd08a54bb589e6
 - card_id: zansatsu
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: zansatsu.jpg
     sha256: 1729d361fc5b0db21e9d3ef87bbf43bc8150e2e8a45f0a321d6122af7be0a6f6
+    dhash: 9b629ab28e9ea55aa058df248cca8aaec92ec338c158fa70db50fd50f0f07f1e
+    art_dhash: 0f1f8ece8ccb2c4965796459455d42fc59021b2b08eb0ccd0ecd08a54bb589e6
 - card_id: zugaikotsu_ro
   printing_id: rise_of_jigoku
   files:
   - role: front
     file: zugaikotsu_ro.jpg
     sha256: 2b3f7a9aa219cea4b5b228a2203a8d1406f2927f1cf65bb596cfaeee0153e7b2
+    dhash: 9ed299a2d1b6a39aa2eaeacca14cb9e29d86d32cc2dcc868cbacc99cecd8e0d8
+    art_dhash: b5b2a59b751962c942ed52dd6ae56bcd626d6b6f796d79e1397139939dc79f06

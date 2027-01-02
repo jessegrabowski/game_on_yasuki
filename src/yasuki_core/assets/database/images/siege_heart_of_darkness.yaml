@@ -6,261 +6,349 @@ images:
   - role: front
     file: artisan_district.jpg
     sha256: 5ba797f203e1ba7d5a2355c5d8b2d8cc381a9ed1fbc8a29980a7789703f443c0
+    dhash: d254e3bcbd9a3b882b4a349c3c9c390c31ae38cef2d4b1ce95ded574c6acfa12
+    art_dhash: dcb375f035e093c29f663f34b7981d59de98a5c1a9e2d264848c9906c3131798
 - card_id: askett
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: askett.jpg
     sha256: ecb1ecf44e1360116fbd35d0c2e00566233be35ea3389b4fd6b90c3fd18ec104
+    dhash: bdf2bcf2e398839c80fcf0d894d884768c3acd4cf2f0e938fa58f130c8e0f250
+    art_dhash: d39cd39e2396259e031f04de84dee1bce1d874f804da446d2c6f88db089b18af
 - card_id: asp_spear
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: asp_spear.jpg
     sha256: 1f83eb000dda625c6daa45ed5b2322ba39fbb6360c3207abd763263f1178ebe5
+    dhash: 99529832b990bc90ded0cfc88f089c40fd02c334e268e598cb48e158e0b85315
+    art_dhash: 5590618839c479db7d9aac99ecd8aec0fdcc9ec4df841e0d3ecc3c605c603860
 - card_id: asp_warrior
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: asp_warrior.jpg
     sha256: da594a5633c252ca673cfcab9d2c8fcf211f376df620c5732d97ed8c24a1e051
+    dhash: 94d2b2b2996cc96cc41ac826f10ae10ad098f878c4ccc8bcc968cce8d44094d2
+    art_dhash: b82e8b6e9966821a804e88ce8d9e8a32944a944ea326e326d344d19ca19cb49c
 - card_id: baseless_rage
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: baseless_rage.jpg
     sha256: 10d443849c8d7c11fb0122d68e079e407803042f95a43ecbcd781eeae3efe78d
+    dhash: f2b4f19cbc40b8f6b44cac7890f2b2a4ff26ce0cc378e2d8e570e350faa05b35
+    art_dhash: 692130c03550787378d671cb74564c4e4c7e4c3d1479127064d064d36472b0b2
 - card_id: breeding_grounds
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: breeding_grounds.jpg
     sha256: 0879af2a5447c9f959c197a5b9bca81d1b6d4c577b3ba7a9543f2a4fc713a63e
+    dhash: b5b4e58cfd54f9c0ecd8b4d2f8d0fa609b22e320dce8d6ace4a8f320f320f2b0
+    art_dhash: fb2af948d948f941b140d3ccd184dcc44dc8ccd8ccc8b4e9b0e9e8ecf0e6f2f1
 - card_id: brutal_strike
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: brutal_strike.jpg
     sha256: d85e509cf3ac402a7721a430ab6a16956966a87170bc95b28de081f171661354
+    dhash: f294e19cb180b3c0e4c889849d96bee6fb26e750c770ca28ed48eca4fe805b35
+    art_dhash: ad81618050c462c2e7c0e4c4c4c5884459c63996b9b12d957dab55e3d6e3f7e7
 - card_id: clutch_of_eggs
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: clutch_of_eggs.jpg
     sha256: d00780adaa73e46f6eacffbcd55ac34fab08ce3d3b3a71921e69083038895ab3
+    dhash: baf4f148e380fe80baa0b964ff40d7189b22e320e2f8d4b0e4b8f520f320f2b0
+    art_dhash: c7a0c780c784dfd8fcc0fec176c372d8f2d9f131b131bb43bf044f100fc3cdcf
 - card_id: corrupted_wildlife
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: corrupted_wildlife.jpg
     sha256: 5aeb2eaf6516c78f5203b5fc1eff5edf31281f0ef40317a54c4c88ae41acd056
+    dhash: 9e839882b110ef28c222e2c4e5c4c3a4d1d0d328c2b4e298caaccd9ce8d8f0d0
+    art_dhash: 75289318ca20cd058f218e3132414ec2c2b6c5d0c344b732cf82a0e9e0eaab01
 - card_id: cursed_resolve
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: cursed_resolve.jpg
     sha256: 1793fc69a1621f1211f405c810dfcb5fe216d4eff5e8b9d9fa54389a16fa47e5
+    dhash: f254f098f8b0f830f848fc18fa18e8909f20cf2ccde8ea20fb52f520fe805b31
+    art_dhash: b334b1b0f4b8fab0f910f248f04cf825e80ce80cf01cf42cf20cd84ae290b430
 - card_id: gathering
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: gathering.jpg
     sha256: 367b7a62965be23cc2a18e0896d1b33def68dc1e55d89046125afb3708a26f6a
+    dhash: f9a4f0bce27ec768da60dc609a62db228f02df14d370db94ce44eca4ee885b31
+    art_dhash: e36cca6bc26e8a6c0d64dce8f550b430a420b4e018e1b2313351a3312b319f21
 - card_id: hour_of_the_boar
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: hour_of_the_boar.jpg
     sha256: 959e0999cf4b3c6de9880db69c1cc3d5d888931907fafd87e3b8faaea391766b
+    dhash: d2d4e2bcb6f48e889d7c9678dc9cfc189e9ab232b1b29366b35e86aa98ee4a5e
+    art_dhash: 5a5778b3993ab9e1f905eebbed3ff31f9e4d3c0d705ce48ce4e46e82a582f002
 - card_id: hour_of_the_dog
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: hour_of_the_dog.jpg
     sha256: 3aadb2fd7e4d486522e78051603cd0a9b544617611703c1aa414c71c1e4d22a2
+    dhash: d2d4e2bc90a49988da18fb18fb309b12b346b332b3f2e1b481eec2f2e2f24a5e
+    art_dhash: 495718f247c4c5c21b8c386c1ccc6a01cf835b931b039a0396039637ce10cc30
 - card_id: hour_of_the_dragon
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: hour_of_the_dragon.jpg
     sha256: 53fda9d399f3533cd8e61e65d1e8dc71b7de7e691dde6ca14298936d956f3550
+    dhash: d2d4e57cc5b28182c384872ed13efa9c955ab272b0f2a364d268cc9a8c9a4a5e
+    art_dhash: d6a7f8b3994513c4a7440f6005e44dd39c962aacaac5c2971a3518e7ca42d394
 - card_id: hour_of_the_goat
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: hour_of_the_goat.jpg
     sha256: e9224f68f77361ba33c8300aab1451e786c63866609c33d50584323720d7497d
+    dhash: d2d4e2bcfdaace9aee8ae682e62eb27ab9e2b0f2f172c05cc2dcc8f2c29e4a5e
+    art_dhash: 5a4bd8b3c64e6d60f543a0e2dcc6dce0cef0c4f0f4a2bc84989858920b338aaf
 - card_id: hour_of_the_hare
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: hour_of_the_hare.jpg
     sha256: 150a1e9d92b1fc70890fc79503d98923a0bb1086cb1cf2f66668f6bebe40db77
+    dhash: d2d4e2bce540b320e5e4c944ccecece6e2b4f272b372e3b4966a8a46895e4a5e
+    art_dhash: 4a43f8b2f51cd9322b462ec726d2a39bdb9a8653ce79c665a2c4b8fbb953aa6a
 - card_id: hour_of_the_horse
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: hour_of_the_horse.jpg
     sha256: c070cfbc7ccf52a0eed0bc027161207590203409648131b6697082f9ae67f18c
+    dhash: d2d4e2bce216e132f132f31ad2f4b052b0cef372f1f2e0f6b35a80f29cd64a5e
+    art_dhash: 6aa37991981dac1c070827071b477b264f220f230c274d63c8fb967136732633
 - card_id: hour_of_the_monkey
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: hour_of_the_monkey.jpg
     sha256: 6ee5974c54794e37f6bba39be9457a583f35c827785a4f1003d7692dcda29e76
+    dhash: d2d4e53cc7bceabeebf29178c56ef5f6d4e6f272f1f2aa76a96e8996e2724a5e
+    art_dhash: d45178a6392a352e99ee9cef8ef7867315f415294679763c3b3f69d763d7e0d9
 - card_id: hour_of_the_ox
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: hour_of_the_ox.jpg
     sha256: 07dc27a56651179f3055a377ead4fe2e3e31f008dd56698c027cd9fd6f825004
+    dhash: d2d4e2ececacfc788b989a5090629c62b476b272b1d292eac0488d7292d64a5e
+    art_dhash: 952768b3662e663fe267c1068658f65bc453147b14bbe2ae0a2e312fc81f605f
 - card_id: hour_of_the_rat
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: hour_of_the_rat.jpg
     sha256: d4de850ddf27996df87ef1bede2bc6fc8e7957322bf4120297a7af1b0012ec6a
+    dhash: d2d4e2acf68696ac891cd9aeb0cc9cbc8e3af232b3b2914c8a7e86d6a4b24a5e
+    art_dhash: 496fb8e174cd39cd31cd3d0d730cea48a3adc2ad23a601b2a06c41e619e6fe44
 - card_id: hour_of_the_rooster
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: hour_of_the_rooster.jpg
     sha256: 7ed0eed92ddda572c6a9b8a8647286dcc389d343a4199814d80189c6c0d3eb69
+    dhash: d2d4e57cecbeb0fe90fae5b8e1dcb89e989af032b372b12ad66ec13a853a4a5e
+    art_dhash: f4b338a3928b20f5216b896a096a2953697bcb6e03af81b321d381e101a382b4
 - card_id: hour_of_the_serpent
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: hour_of_the_serpent.jpg
     sha256: b6b25bac29a96fdd6b5d0952225af5aa8325d02bbc3884e5063947f115234ae3
+    dhash: d2d4e57ccb2acb5ac90ec9ec91e481d8a1d2b132b1f2a546925e95368a5e4a5e
+    art_dhash: d427eda59d4cb53ab36293629b6e9364b1b6b3cc3377b3ffa3fea67327c927fb
 - card_id: hour_of_the_tiger
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: hour_of_the_tiger.jpg
     sha256: 86c88bfa8e87b108b88cc8f9722d3d5356da8227327cebb8da236d2337aaed81
+    dhash: d2d4e2bce71ee610e830b270d894b2f0a6a6b232f3f2e2bcc2f8816aa2724a5e
+    art_dhash: 4ac778b34d083c0835c51406dc26936b14ef4837999351c966e389db4c756de6
 - card_id: imperial_district
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: imperial_district.jpg
     sha256: 86684adc7f4bf724ce8c7ce30ae02020f6cdec29fb3058d40f812e0f992c10d5
+    dhash: d6d4e29cfe8a3c883c8a588c158c391c389eb81e92168146b5d685369496fa12
+    art_dhash: ccb3e881f1c1f1c820e020c8e0ccc464e1e6cce042e06364c324099c2b0c0190
 - card_id: inevitability
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: inevitability.jpg
     sha256: 0f3104cb893f53bce63ee0f541ec3017a881fc19b031578c6334f13ee85e3107
+    dhash: fab4f914f198d8e0e2b2e3acbde0f9b2fb22e700e2b8fdb0e644e328fe805b31
+    art_dhash: 339a71c8e1cdb9c5b9b4d091d291c21bc392d6ae4b2659b074b071b1f93bf3bb
 - card_id: knot_of_serpents
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: knot_of_serpents.jpg
     sha256: 1fb770b14e561064fe751b42a18d7111998e5f19a3907029b3ced29b6d526431
+    dhash: e8cce4bcb0cc986c80eac16a916cd50cc94cee8cb698accaf7aaf698eea05ea1
+    art_dhash: 1c1c143c0d0c0c0c002c051c863ea486804e89c6910c90488a649a2cca6c664c
 - card_id: malevolence
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: malevolence.jpg
     sha256: 80a729e69598e093408ee37e753312cfdddbe1bd815da89511b4995781ccf874
+    dhash: faa4f094b464a670ae70acf2aed28e0eab0af320cbe0e7b0f630e968ee885b31
+    art_dhash: fc123c6164626f6b56541c70de38de724a595cf84cd95a495ecd7e0e2b0f538d
 - card_id: merchant_district
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: merchant_district.jpg
     sha256: ce591676be7418e0251b5b864b0b7028fd3bcc55851b5e703f1b8dc2703cc773
+    dhash: eb54dd2eff0a584c1cce144c146c36ec2ccedcaed412c59cdadcad7292f6fa12
+    art_dhash: 4cb33b893fa9a619a81d82346174785670b36431e470d2987cd8f55df4d971ec
 - card_id: military_district
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: military_district.jpg
     sha256: 9a1a7ae9d243ed3f970a73597866091cd120f667171313f0d9afe450ef64e6c5
+    dhash: fad4cace9cca1c8c1e8e0b4c2bbc24fc24ced4eed412c58c90769a76cabcfa12
+    art_dhash: 74b7c9ad8bf9d9e1b8e0b26438429c5b9e7bae191a0852531ee395f5b9ad31ed
 - card_id: pearl_cache
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: pearl_cache.jpg
     sha256: 03c6cefa303d599256dcca1aec4294616512e2c0f5b6dbb1194ecaad9fa734df
+    dhash: bad4f09cfe1afe18ff18d780cf00a74a9f26e320caa8d4a0e9a0e928f738f2b0
+    art_dhash: eccdf81dd41edf0efe1ede16dd0cdd4cff427fc067882724bd421f15dba4df42
 - card_id: peasant_district
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: peasant_district.jpg
     sha256: 5b0cf9387d76d7c930727bd41d67015329310b4ad02711b9c9c853bc5dedc36c
+    dhash: d654e13cfa8a7ec85c8a448c4d2c4c2c4d6eff8ed552cccccb2cca5c8cdefa12
+    art_dhash: dcb354e08ce8c6a47da8eca0c8f0c8dccac8c2cce18cd3afe787e893f45be633
 - card_id: serpent_tunnels
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: serpent_tunnels.jpg
     sha256: d3618698963f509c417bc3e919be18825c29d2cad491eb494f042ff3008b7832
+    dhash: f66cf09cfae0c8e08d10e5c8ed689ae0df20e78ceb40d460ea90f920fe805b31
+    art_dhash: de41eac8b2f0ca70f2e09aa949964d1089e4cbe4cd620d642ae436e51ae493f2
 - card_id: temple_district
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: temple_district.jpg
     sha256: e75525d98c6848e809bf05aac0c8785340990ca67f6fc87653ddbec4b61a4a30
+    dhash: d4d4e13cb99a3d883c9a7c9c3e9c3f1c372ef70ef11295b6c2cc835e9ad6fa12
+    art_dhash: d4b3a7c0c7c0e3c06321e2a05193e1c060e3f072b0623468b865d923bb2b3b48
 - card_id: the_akasha
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: the_akasha.jpg
     sha256: 22d1e7413af40893c9ef0332716e29b9781dabf6eb82d31b242309f02a9febae
+    dhash: fb54f11cff84db30f3b8f5b0d738f670bfc2af0aee48cea8cec8fe10bea05b25
+    art_dhash: af8b6f82fa20b1bcba38739ae3dce658ed98e91aeb962b16873cc73864717160
 - card_id: the_dark_naga_the_heart_of_darkness_experienced_2
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: the_dark_naga_the_heart_of_darkness_experienced_2.jpg
     sha256: cbc563a9dc29da56f79ee9428901af735be874922dd0cbc503b50c3ef2e7ce9c
+    dhash: bcb2b552d3c884c28cb09cd882c4b264b132fd60d2f0f3b0fa90d134e8e8f350
+    art_dhash: 93c117c005c004e64c5a0cba0cf019d034cc2ace02c664e276763273333171b1
 - card_id: the_niskara
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: the_niskara.jpg
     sha256: 13156b1085f7104f682489311444403f67ed5d8f49f936ddec5e547dee1264e9
+    dhash: bed2bc32e138c372aee6a6dce6b4cb64cdf2ed40e2f8e2b0fa98fb30f460e258
+    art_dhash: eb30c738c739927192634ee24ce64cce47d946dadfb24e64d7b49b549be29d99
 - card_id: the_qeltash
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: the_qeltash.jpg
     sha256: b5bf7f9db17091be4707f6269e0d8304988977da5f86703a683f9a433dae03bd
+    dhash: bed2be32b2489ce8bc78bc68f86af828e48eed40f2f8f130ead8f130e0f0f210
+    art_dhash: 76c8674834c85c6c2c6c2c544c2c7c7c7c647868f265f028da3af84ed48be487
 - card_id: the_quelsa_the_forbidden_jakla_experienced
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: the_quelsa_the_forbidden_jakla_experienced.jpg
     sha256: 917c18246e3005c34cc2f175826fe86364398aa483c648643d2b16f5e88a598b
+    dhash: bab2beb2bbf88ee2c964a306e386c506c63eed48dac8d1b0f258e130e8f8f210
+    art_dhash: 679873eacae254619961d960c102430a632243c7e3c7e1058523cc43c6d3462e
 - card_id: the_riddiqesh
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: the_riddiqesh.jpg
     sha256: 2a19acbadb8effadcd4063182e6b27f0d585e62aaa92bf074f20e441a7deb169
+    dhash: bd52ba728cc0ad44ce0ebf0ea74e8f86ebbaed48f2e0f9b8ea58e130e8f0f210
+    art_dhash: 5848d8e05d345c42dec27e8fdf1577479f4f734a474b579d1716db52dbf5c718
 - card_id: the_shakash_the_will_of_the_knot_experienced_2
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: the_shakash_the_will_of_the_knot_experienced_2.jpg
     sha256: 379f0ddda66acf3d19d08ef37ef9b1e2b2554d88e5271a4d51d083a5e45212f4
+    dhash: b2d2bd32fee0ea70b95c8946c6c2f382f70efd48d2c8e8b8fad0f330f070f310
+    art_dhash: fce4f2a0f6e07a706b38635f714e39c60b67865586d16591e301d281f283ff14
 - card_id: the_sleepless_one_keeper_of_the_pearl_experienced
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: the_sleepless_one_keeper_of_the_pearl_experienced.jpg
     sha256: e2c6e1be087bb9a5db48a544a0b077f1fc6ccf6a31b82686830be07fc3eb8892
+    dhash: bad2baf28c7c8a6c85888ada9aaad566fd66fd48f2d8f8b0f250f930e078f310
+    art_dhash: 183c2c260e2e166606ec01ac04ab4ed95ad91a2918a9b127b1273927f973f967
 - card_id: the_teskath
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: the_teskath.jpg
     sha256: 0662dbcd1881e61c0b9be33ebb3618131aec359399e79c8e51dc48ffdbbcd389
+    dhash: bed2be32e852c49a8064949c8a549396c39acd40f2f8d338fa98f938e068f210
+    art_dhash: aa331453c4d98c8940c908e521242296259c0c561a501292559a530b839b8e9d
 - card_id: treacherous_growth
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: treacherous_growth.jpg
     sha256: d5b29f8f659639c628d842e42d244929a849c4aaa39a4cea947c731439777bcc
+    dhash: a9d4e146ec00b906bd00dc92fe60ff14bf22e320d2acd350f4b0f980f320f2b0
+    art_dhash: 3844f8049a053303f9837c83fa42f308e90972806c89bc9afd665dc9d6d3758d
 - card_id: warlords_command
   printing_id: siege_heart_of_darkness
   files:
   - role: front
     file: warlords_command.jpg
     sha256: 2bd76c79514a1356acc2954511e06c4404db4f48db436deb14e10258de9578b0
+    dhash: faa0e79efbaef952ab04af48c246b018be08d90cf1b0c6d4c524f950fe805b31
+    art_dhash: 77e477d7f396f34af2495b095a029302d7625e442b258b438265ea09789a6a0e

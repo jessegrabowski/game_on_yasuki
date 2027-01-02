@@ -17,7 +17,7 @@ Image **bytes** are the one thing never committed. They live in the R2 bucket (d
 |------|------|----------|------|
 | Card data (per set) | `src/yasuki_core/assets/database/sets/<slug>.yaml` | Yes (git) | Titles, text, stats, keywords, per-printing fields |
 | Documents (per source) | `src/yasuki_core/assets/database/documents/<name>.yaml` | Yes (git) | **Errata**: one file per published source, one entry per card it changes |
-| Image manifests (per set) | `src/yasuki_core/assets/database/images/<slug>.yaml` | Yes (git) | Maps `(card_id, printing_id)` -> image files + sha256 |
+| Image manifests (per set) | `src/yasuki_core/assets/database/images/<slug>.yaml` | Yes (git) | Maps `(card_id, printing_id)` -> image files + sha256 + dhash + art_dhash |
 | Set metadata | `src/yasuki_core/assets/database/set_info.yaml` | Yes (git) | Set names, codes, release dates, arcs |
 | Schema | `src/yasuki_core/assets/database/schema.sql` | Yes (git) | The Postgres schema |
 | Local image cache | `sets/<slug>/<file>.jpg` | No (gitignored) | Image **bytes**, served locally |
@@ -181,6 +181,15 @@ An errata render is just a card image, so it lives in `sets/` and R2 like every 
 2. For an errata, name it to match the document entry's `art:` field (which becomes
    `card_revisions.image_path`, e.g. `sets/chaos_reigns_part_iii/what_have_you_done__errata_2026_07.jpg`).
 3. Push to R2 so it serves in production and survives a `sets/` wipe (below).
+4. For a new manifest entry, fill in its perceptual hashes with
+   `pixi run python -m yasuki_core.install.hash_images sets`. It adds the `dhash` and `art_dhash`
+   lines to every manifest entry that lacks either and whose image is in `sets/`. The deck
+   builder's PDF import identifies card images by `dhash` and the source of borrowed art by
+   `art_dhash`, so a printing without them cannot be imported that way. The art hash covers the
+   art window of the card's layout, which the tool reads from the card's types in the set YAML
+   and its set's date in `set_info.yaml`. Changing an art rect in `art_layout.json`, or replacing
+   an image under the same file name, leaves stored hashes stale: run the tool with `--rehash`,
+   which hashes every image again and rewrites the lines that changed.
 
 There is no separate tracked source directory: the JPEG in `sets/` + R2 is the canonical copy, exactly
 as for archive-materialized cards.

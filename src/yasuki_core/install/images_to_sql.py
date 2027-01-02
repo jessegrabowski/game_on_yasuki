@@ -63,14 +63,17 @@ def load_print_images(images_dir: Path, cur: psycopg.Cursor) -> None:
                         file_info["role"],
                         "master",
                         file_info["sha256"],
+                        file_info.get("dhash"),
+                        file_info.get("art_dhash"),
                         f"sets/{set_slug}/{file_info['file']}",
                     )
                 )
 
     cur.executemany(
         """
-        INSERT INTO print_images (print_id, image_index, role, size, sha256, path)
-        VALUES (%s, %s, %s, %s, %s, %s)
+        INSERT INTO print_images
+            (print_id, image_index, role, size, sha256, dhash, art_dhash, path)
+        VALUES (%s, %s, %s, %s, %s, ('x' || %s)::bit(256), ('x' || %s)::bit(256), %s)
         ON CONFLICT (print_id, image_index, size) DO NOTHING
         """,
         rows,

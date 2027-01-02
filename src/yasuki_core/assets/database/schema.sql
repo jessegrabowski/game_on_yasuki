@@ -305,13 +305,18 @@ CREATE TABLE print_keywords (
 );
 
 -- Every image a printing carries, in source order. `role` is front / back / alt; `sha256` is the
--- image's content hash; `path` is its sets/<set_slug>/<file> location.
+-- image's content hash; `dhash` is its perceptual hash (yasuki_core.image_hash), which a render of
+-- the same card from another source sits within a few bits of; `art_dhash` is the same hash of
+-- its art window alone (yasuki_core.card_art.art_hash_box), which names the card whose art another
+-- card's frame carries; `path` is its sets/<set_slug>/<file> location.
 CREATE TABLE print_images (
   print_id    INTEGER NOT NULL REFERENCES prints(print_id) ON DELETE CASCADE,
   image_index INTEGER NOT NULL,
   role        TEXT NOT NULL DEFAULT 'front',
   size        TEXT NOT NULL DEFAULT 'master',
   sha256      TEXT,
+  dhash       BIT(256),
+  art_dhash   BIT(256),
   source_url  TEXT,
   path        TEXT,
   PRIMARY KEY (print_id, image_index, size)
