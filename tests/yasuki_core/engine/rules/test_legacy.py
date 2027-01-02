@@ -16,6 +16,7 @@ from yasuki_core.game_pieces.prints import (
 )
 from yasuki_core.engine.rules.abilities.model import Interrupt, Interruption
 from yasuki_core.engine.rules.abilities.registry import register_interrupt
+from yasuki_core.engine.rules.action_record import is_printed_action
 from yasuki_core.engine.rules.board.queries import rulebook_proxy
 from yasuki_core.engine.rules.vocabulary.actions import ActivateAbility, Pass, PlayInterrupt
 from yasuki_core.engine.rules.vocabulary.decisions import ChooseCards, DecisionResponse
@@ -531,22 +532,10 @@ def test_an_arc_without_legacy_deals_no_legacy_proxy():
     assert legality.legacy_search_pool(session.game, PlayerId.P1) == []
 
 
-def test_legacy_resolves_as_a_rulebook_ability(reacting):
-    resolved = []
-
-    def record_resolved(ctx) -> list:
-        resolved.append(ctx.event)
-        return []
-
-    reacting(ActionResolved, "legacy_probe", record_resolved)
+def test_legacy_is_no_printed_action():
     session = _dynasty_session(legacy_in="deck")
-    put_in_play(session.game, holding("P1-eyes", owner=PlayerId.P1, printed_id="legacy_probe"))
-    session.act(PlayerId.P1, _legacy(session.game))
-    session.submit(PlayerId.P1, DecisionResponse(("P1-h0",)))
-    session.submit(PlayerId.P1, DecisionResponse(("P1-leg",)))
-    session.submit(PlayerId.P1, DecisionResponse(("P1-pv1",)))
 
-    assert [event.printed for event in resolved] == [False]
+    assert not is_printed_action(session.game, _legacy(session.game))
 
 
 register_interrupt(

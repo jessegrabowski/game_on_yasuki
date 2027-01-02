@@ -1236,9 +1236,7 @@ def test_an_action_announces_its_resolution_once():
 
     session.act(PlayerId.P1, ActivateAbility("probe"))
 
-    assert _resolutions(session.game) == [
-        ActionResolved(PlayerId.P1, "probe", favor=False, printed=True)
-    ]
+    assert _resolutions(session.game) == [ActionResolved(PlayerId.P1, "probe", favor=False)]
 
 
 def test_a_declared_attack_announces_its_resolution_as_it_is_declared_and_only_once():
@@ -1248,7 +1246,7 @@ def test_a_declared_attack_announces_its_resolution_as_it_is_declared_and_only_o
     put_in_play(state, personality("raider"))
     session = EngineSession.start(state, PlayerId.P1, ruleset=ruleset.SHATTERED_EMPIRE)
     end_phase(session)
-    declared = [ActionResolved(PlayerId.P1, None, favor=False, printed=False)]
+    declared = [ActionResolved(PlayerId.P1, None, favor=False)]
 
     session.act(PlayerId.P1, DeclareAttack())
     assert _resolutions(session.game) == declared
@@ -1299,9 +1297,7 @@ def test_a_favor_action_that_paused_for_a_choice_is_announced_once_as_a_favor_ac
     assert _resolutions(game) == []
     submit(game, DecisionResponse(choices=("first",)))
 
-    assert _resolutions(game) == [
-        ActionResolved(PlayerId.P1, favor.card_id, favor=True, printed=False)
-    ]
+    assert _resolutions(game) == [ActionResolved(PlayerId.P1, favor.card_id, favor=True)]
     assert favor_actions_this_turn(game, PlayerId.P1) == 1
     assert favor_actions_this_turn(game, PlayerId.P2) == 0
 
