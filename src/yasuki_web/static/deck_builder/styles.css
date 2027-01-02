@@ -677,6 +677,58 @@ body {
   padding: 12px 16px;
   border-top: 1px solid var(--line);
 }
+.import-report-summary {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.import-report-rows {
+  overflow-y: auto;
+  padding: 4px 16px;
+}
+.import-report-row {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.import-report-open,
+.import-report-closed {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.import-report-open.hidden,
+.import-report-closed.hidden { display: none; }
+.import-report-buttons { display: flex; gap: 8px; }
+.import-report-decision { font-weight: 600; color: var(--accent-ink); }
+.import-report-closed .btn-small { margin-left: auto; }
+.import-report-reminder { margin-right: auto; align-self: center; color: var(--muted); font-size: 0.85rem; }
+.import-report-row:last-child { border-bottom: none; }
+.import-report-figure {
+  margin: 0;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.import-report-image {
+  display: block;
+  width: 150px;
+  height: auto;
+  border-radius: 6px;
+  margin-bottom: 4px;
+}
+.import-report-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.import-report-guess { color: var(--muted); }
+.import-progress { width: min(420px, 92vw); }
+.import-progress-body { padding: 16px; }
+.import-progress-body progress { display: block; width: 100%; accent-color: var(--accent); }
+.import-progress-body progress.hidden { display: none; }
+.import-progress-step { margin-top: 8px; height: 8px; }
+.import-progress-label { margin-top: 8px; min-height: 1.2em; color: var(--muted); font-size: 0.85rem; }
 .deck-item.custom > span:last-child,
 .deck-sub-item.custom > span:last-child { color: var(--accent-ink); font-style: italic; }
 

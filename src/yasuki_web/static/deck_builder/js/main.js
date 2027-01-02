@@ -1,4 +1,4 @@
-import { $, debounce, scrollToSelected, lookupKey, stripUnique } from './helpers.js';
+import { $, debounce, deckSide, scrollToSelected, lookupKey, stripUnique } from './helpers.js';
 import { fetchJSON } from './api.js';
 import {
   addCard,
@@ -21,6 +21,9 @@ import {
 import { buildCompositeDataURL, customPrintId, loadArtLayout } from './art.js';
 import { openBorrowArt } from './borrow-art.js';
 import { printDeck } from './print.js';
+import { ADDING_STARTS, deckYamlFromPdf, importFailureMessage } from './pdf-import.js';
+import { openImportReport } from './import-report.js';
+import { openImportProgress } from './import-progress.js';
 import { addSelectedToDeck } from './deck-actions.js';
 import {
   initCardList,
@@ -136,7 +139,8 @@ async function init() {
   $('importFileInput').addEventListener('change', (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    file.text().then((text) => doImportDeck(text));
+    if (/\.pdf$/i.test(file.name)) doImportPdf(file);
+    else file.text().then((text) => doImportDeck(text));
     e.target.value = '';
   });
 
@@ -456,6 +460,9 @@ function doExportDeck() {
   URL.revokeObjectURL(url);
 }
 
+// Replace the deck with the one a decklist YAML describes. Resolves to the number of card copies
+// added, or to null when the deck was left as it was: the list names no cards, or the card database
+// could not be reached, which is alerted here.
 async function doImportDeck(text, { silent = false } = {}) {
   const parsed = parseDeckYaml(text);
 
@@ -468,7 +475,7 @@ async function doImportDeck(text, { silent = false } = {}) {
       lines.set(lookupKey(e.art.donorName, e.art.donorSet), [stripUnique(e.art.donorName), e.art.donorSet || '']);
     }
   });
-  if (lines.size === 0) return;
+  if (lines.size === 0) return null;
 
   const params = new URLSearchParams();
   lines.forEach(([name, setName]) => {
@@ -483,7 +490,7 @@ async function doImportDeck(text, { silent = false } = {}) {
   } catch (e) {
     console.error('Import lookup failed:', e);
     alert('Import failed: could not reach the card database.');
-    return;
+    return null;
   }
 
   clearDeck();
@@ -491,6 +498,7 @@ async function doImportDeck(text, { silent = false } = {}) {
 
   const SIDE_MAP = { pre_game: 'PRE_GAME', dynasty: 'DYNASTY', fate: 'FATE' };
   const unresolved = [];
+  let copies = 0;
 
   for (const [section, entries] of Object.entries({
     pre_game: parsed.pre_game,
@@ -511,6 +519,7 @@ async function doImportDeck(text, { silent = false } = {}) {
       const printId = matchedPrint ? matchedPrint.print_id : 0;
       const setName = matchedPrint ? matchedPrint.set_name : '';
 
+      copies += entry.count;
       if (entry.art && (await addImportedCustom(side, card, matchedPrint, entry, cardsByName, unresolved))) {
         continue;
       }
@@ -529,6 +538,86 @@ async function doImportDeck(text, { silent = false } = {}) {
   if (unresolved.length > 0 && !silent) {
     alert(`Import complete.\n\nCould not find ${unresolved.length} card(s):\n${unresolved.join('\n')}`);
   }
+  return copies;
+}
+
+async function doImportPdf(file) {
+  const cancelling = new AbortController();
+  const progress = openImportProgress({ container: document.body, onCancel: () => cancelling.abort() });
+  let result;
+  try {
+    result = await deckYamlFromPdf(file, API, { onProgress: progress.update, signal: cancelling.signal });
+  } catch (e) {
+    progress.close();
+    if (e.name === 'AbortError') return;
+    console.error('PDF import failed:', e);
+    alert(importFailureMessage(e));
+    return;
+  }
+  if (!result) {
+    progress.close();
+    alert('Import failed: that PDF holds no card images.');
+    return;
+  }
+
+  progress.disableCancel();
+  progress.update(ADDING_STARTS, 'Adding cards to the deck');
+  // With no card identified there is no decklist to import, and the cards the user accepts from
+  // the report still belong in a deck of their own.
+  let imported;
+  try {
+    imported = result.identified > 0 ? await doImportDeck(result.yaml) : startDeck(result.name);
+  } catch (e) {
+    progress.close();
+    console.error('PDF import failed:', e);
+    alert('Import failed: could not add the cards to the deck.');
+    return;
+  }
+  progress.close();
+
+  if (imported !== null && result.unidentified.length > 0) {
+    openImportReport({ imported, unidentified: result.unidentified, imgBase: IMG, onAccept: addMatchedPrint });
+  }
+}
+
+// Replace the deck with an empty one of the given name. Returns the number of copies in it, 0.
+function startDeck(name) {
+  clearDeck();
+  setSelectedDeckCard(null);
+  $('deckNameInput').value = name;
+  $('deckAuthorInput').value = '';
+  refreshDeck();
+  return 0;
+}
+
+function refreshDeck() {
+  renderDeckLists();
+  renderCardList();
+  persistDeck();
+}
+
+// Add `count` copies of the printing an image match names. Resolves to a function that takes them
+// out again, or to null when the card could not be added.
+async function addMatchedPrint(match, count) {
+  const name = match.extended_title || match.name;
+  const params = new URLSearchParams({ name: stripUnique(name), set: match.set_name });
+  let card;
+  try {
+    const data = await fetchJSON(`${API}/cards/lookup?${params}`);
+    card = (data.cards || {})[lookupKey(name, match.set_name)];
+  } catch (e) {
+    console.error('Card lookup failed:', e);
+  }
+  if (!card) return null;
+
+  const side = deckSide(card);
+  for (let i = 0; i < count; i++) addCard(card.card_id, side, card, match.print_id, match.set_name);
+  refreshDeck();
+
+  return () => {
+    for (let i = 0; i < count; i++) removeCard(card.card_id, side, match.print_id);
+    refreshDeck();
+  };
 }
 
 // Re-create a custom (art-swap) print from an imported {art:} entry: resolve the donor, fetch both
