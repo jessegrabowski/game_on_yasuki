@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 
 from yasuki_core.card_art import art_rect
 from yasuki_core.database import get_db_connection
@@ -104,6 +105,7 @@ def stored_hashes(column: str, card_ids: list[str], printing_id: str) -> dict[st
         return {(row["card_id"], row["role"]): row for row in cur.fetchall()}
 
 
+@pytest.mark.db
 def test_match_image_hashes_finds_the_printing_a_few_bits_away():
     stored = stored_hashes("dhash", ["bamboo_harvesters"], "three_dynasties")[
         ("bamboo_harvesters", "front")
@@ -120,6 +122,7 @@ def test_match_image_hashes_finds_the_printing_a_few_bits_away():
     assert match["frame"]["art_distance"] <= 3
 
 
+@pytest.mark.db
 def test_match_image_hashes_names_the_frame_of_an_art_swap():
     stored = stored_hashes("dhash", ["fujin", "suzaku"], "three_dynasties")
     fujin = int(stored[("fujin", "front")]["digest"], 16)
@@ -136,6 +139,7 @@ def test_match_image_hashes_names_the_frame_of_an_art_swap():
     assert frame["art_rect"] == art_rect(("2016+", "Personality"))
 
 
+@pytest.mark.db
 def test_match_image_hashes_answers_in_the_order_asked():
     stored = stored_hashes("dhash", ["fujin", "suzaku"], "three_dynasties")
     digests = [stored[("fujin", "front")]["digest"], stored[("suzaku", "front")]["digest"]]
@@ -144,6 +148,7 @@ def test_match_image_hashes_answers_in_the_order_asked():
     assert [match["card_id"] for match in match_image_hashes(digests[::-1])] == ["suzaku", "fujin"]
 
 
+@pytest.mark.db
 def test_match_image_hashes_reports_two_cards_that_share_one_image_hash():
     stored = stored_hashes("dhash", ["earthen_armor_3f", "earthen_armor_4f"], "empire_at_war")
     assert len({row["digest"] for row in stored.values()}) == 1
@@ -153,6 +158,7 @@ def test_match_image_hashes_reports_two_cards_that_share_one_image_hash():
     assert (match["distance"], match["runner_up_distance"]) == (0, 0)
 
 
+@pytest.mark.db
 def test_match_art_hashes_finds_the_printing_with_that_art_and_the_nearest_other_card():
     digest = stored_hashes("art_dhash", ["fujin"], "three_dynasties")[("fujin", "front")]["digest"]
     two_bits_off = f"{int(digest, 16) ^ 0b11:064x}"
@@ -163,6 +169,7 @@ def test_match_art_hashes_finds_the_printing_with_that_art_and_the_nearest_other
     assert match["runner_up_distance"] > 40
 
 
+@pytest.mark.db
 def test_match_image_hashes_marks_the_back_image_of_a_double_faced_printing():
     stored = stored_hashes("dhash", ["eternal_halls_of_the_shiba"], "soul_of_the_empire")
     back = stored[("eternal_halls_of_the_shiba", "back")]
