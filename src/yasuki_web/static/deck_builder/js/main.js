@@ -1,4 +1,4 @@
-import { $, debounce, deckSide, scrollToSelected, lookupKey, stripUnique } from './helpers.js';
+import { $, concurrencyLimit, debounce, deckSide, scrollToSelected, lookupKey, stripUnique } from './helpers.js';
 import { fetchJSON } from './api.js';
 import {
   addCard,
@@ -460,6 +460,8 @@ function doExportDeck() {
   URL.revokeObjectURL(url);
 }
 
+const MAX_CUSTOM_PRINTS_COMPOSING = 6;
+
 // Replace the deck with the one a decklist YAML describes. Resolves to the number of card copies
 // added, or to null when the deck was left as it was: the list names no cards, or the card database
 // could not be reached, which is alerted here. `onEntry(done, total)` runs after each line of the
@@ -499,10 +501,13 @@ async function doImportDeck(text, { silent = false, onEntry = () => {} } = {}) {
 
   const SIDE_MAP = { pre_game: 'PRE_GAME', dynasty: 'DYNASTY', fate: 'FATE' };
   const unresolved = [];
-  let copies = 0;
   let entriesDone = 0;
   const entryDone = () => onEntry(++entriesDone, allEntries.length);
 
+  // Custom prints are composed a few at a time, since each holds two decoded card images and a
+  // canvas, and the deck is filled in decklist order afterward.
+  const composing = concurrencyLimit(MAX_CUSTOM_PRINTS_COMPOSING);
+  const additions = [];
   for (const [section, entries] of Object.entries({
     pre_game: parsed.pre_game,
     dynasty: parsed.dynasty,
@@ -520,18 +525,20 @@ async function doImportDeck(text, { silent = false, onEntry = () => {} } = {}) {
       const matchedPrint = entry.setName
         ? (prints.find((p) => p.set_name === entry.setName) ?? prints[0])
         : prints[0];
-      const printId = matchedPrint ? matchedPrint.print_id : 0;
-      const setName = matchedPrint ? matchedPrint.set_name : '';
+      const custom = entry.art
+        ? composing(() => importedCustomPrint(card, matchedPrint, entry, cardsByName, unresolved))
+        : null;
+      additions.push({ side, entry, card, matchedPrint, custom: Promise.resolve(custom).finally(entryDone) });
+    }
+  }
 
-      copies += entry.count;
-      if (entry.art && (await addImportedCustom(side, card, matchedPrint, entry, cardsByName, unresolved))) {
-        entryDone();
-        continue;
-      }
-      for (let i = 0; i < entry.count; i++) {
-        addCard(card.card_id, side, card, printId, setName);
-      }
-      entryDone();
+  let copies = 0;
+  for (const { side, entry, card, matchedPrint, custom } of additions) {
+    const customPrint = await custom;
+    copies += entry.count;
+    for (let i = 0; i < entry.count; i++) {
+      if (customPrint) addCustomPrint(side, card, customPrint.printId, customPrint.printData);
+      else addCard(card.card_id, side, card, matchedPrint?.print_id ?? 0, matchedPrint?.set_name ?? '');
     }
   }
 
@@ -634,14 +641,14 @@ async function addMatchedPrint(match, count) {
   };
 }
 
-// Re-create a custom (art-swap) print from an imported {art:} entry: resolve the donor, fetch both
-// prints' era/layout, recompose the art client-side. Returns true on success, false to fall back to
-// a plain print.
-async function addImportedCustom(side, recipientCard, recipientPrint, entry, cardsByName, unresolved) {
+// The custom (art-swap) print an imported {art:} entry describes, as { printId, printData }: the
+// recipient print with the donor print's art, recomposed client-side. Resolves to null when it
+// cannot be made, and the entry falls back to the plain print.
+async function importedCustomPrint(recipientCard, recipientPrint, entry, cardsByName, unresolved) {
   const donorCard = cardsByName[lookupKey(entry.art.donorName || '', entry.art.donorSet)];
   if (!recipientPrint || !donorCard) {
     unresolved.push(entry.art.donorName || '(art donor)');
-    return false;
+    return null;
   }
   const donorPrints = donorCard.prints || [];
   const donorPrint = entry.art.donorSet
@@ -649,47 +656,35 @@ async function addImportedCustom(side, recipientCard, recipientPrint, entry, car
     : donorPrints[0];
   if (!donorPrint) {
     unresolved.push(entry.art.donorName);
-    return false;
+    return null;
   }
-
-  let rDetail, dDetail;
-  try {
-    [rDetail, dDetail] = await Promise.all([
-      fetchJSON(`${API}/cards/${recipientCard.card_id}`),
-      fetchJSON(`${API}/cards/${donorCard.card_id}`),
-    ]);
-  } catch (_) {
-    return false;
-  }
-  const rp = (rDetail.prints || []).find((p) => p.print_id === recipientPrint.print_id);
-  const dp = (dDetail.prints || []).find((p) => p.print_id === donorPrint.print_id);
-  if (!rp?.image_path || !dp?.image_path) return false;
+  if (!recipientPrint.image_path || !donorPrint.image_path) return null;
 
   let dataUrl;
   try {
     dataUrl = await buildCompositeDataURL(
       {
-        recipientImagePath: rp.image_path,
-        recipientEra: rp.era,
-        recipientLayout: rp.layout_type,
+        recipientImagePath: recipientPrint.image_path,
+        recipientEra: recipientPrint.era,
+        recipientLayout: recipientPrint.layout_type,
         recipientKeywords: recipientCard.keywords,
-        donorImagePath: dp.image_path,
-        donorEra: dp.era,
-        donorLayout: dp.layout_type,
+        donorImagePath: donorPrint.image_path,
+        donorEra: donorPrint.era,
+        donorLayout: donorPrint.layout_type,
       },
       IMG,
     );
   } catch (_) {
-    return false;
+    return null;
   }
 
-  const recipe = { recipientPrintId: rp.print_id, donorCardId: donorCard.card_id, donorPrintId: dp.print_id };
-  const printData = { set_name: rp.set_name || '', isCustom: true, art: entry.art, recipe, dataUrl };
-  const printId = customPrintId(recipe);
-  for (let i = 0; i < entry.count; i++) {
-    addCustomPrint(side, recipientCard, printId, printData);
-  }
-  return true;
+  const recipe = {
+    recipientPrintId: recipientPrint.print_id,
+    donorCardId: donorCard.card_id,
+    donorPrintId: donorPrint.print_id,
+  };
+  const printData = { set_name: recipientPrint.set_name || '', isCustom: true, art: entry.art, recipe, dataUrl };
+  return { printId: customPrintId(recipe), printData };
 }
 
 // Keyboard navigation
