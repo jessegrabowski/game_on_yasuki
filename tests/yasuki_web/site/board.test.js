@@ -28,6 +28,7 @@ import {
   unpeekIntent,
   drawIntent,
   honorIntent,
+  setHonorIntent,
   initBoardInteractions,
   targetMessage,
   initPanelHonor,
@@ -766,9 +767,10 @@ describe('message builders', () => {
     });
   });
 
-  it('wraps a signed SET_HONOR delta', () => {
+  it('wraps a signed SET_HONOR delta, or a value to set', () => {
     assert.deepEqual(honorIntent(1), { type: 'INTENT', intent: { op: 'SET_HONOR', delta: 1 } });
     assert.deepEqual(honorIntent(-1), { type: 'INTENT', intent: { op: 'SET_HONOR', delta: -1 } });
+    assert.deepEqual(setHonorIntent(-10), { type: 'INTENT', intent: { op: 'SET_HONOR', value: -10 } });
   });
 
   it('builds a REMOVE_CARD intent', () => {
@@ -3115,6 +3117,152 @@ describe('initPanelHonor', () => {
   it('ignores clicks away from the honor span', () => {
     panel._emit('click', { target: { closest: () => null }, preventDefault() {} });
     assert.equal(sent.length, 0);
+  });
+
+  const type = (key, target = { tagName: 'DIV' }, modifiers = {}) =>
+    document._emit('keydown', { key, target, preventDefault() {}, ...modifiers });
+
+  it('sets the hovered honor to the number typed, once the typing settles', (t) => {
+    panel._emit('pointerover', onHonor());
+    type('2');
+    type('5');
+    assert.equal(honorEl.textContent, '25');
+
+    t.mock.timers.tick(STEP_SETTLE_MS - 1);
+    assert.deepEqual(sent, []);
+    t.mock.timers.tick(1);
+    assert.deepEqual(sent.map((m) => m.intent), [{ op: 'SET_HONOR', value: 25 }]);
+  });
+
+  it('takes a leading minus as a negative honor, and no minus after it', (t) => {
+    panel._emit('pointerover', onHonor());
+    type('-');
+    assert.equal(honorEl.textContent, '-');
+    type('1');
+    type('-');
+    type('0');
+    assert.equal(honorEl.textContent, '-10');
+
+    t.mock.timers.tick(STEP_SETTLE_MS);
+    assert.deepEqual(sent.map((m) => m.intent), [{ op: 'SET_HONOR', value: -10 }]);
+  });
+
+  it('holds a minus for its first digit however long that takes', (t) => {
+    panel._emit('pointerover', onHonor());
+    type('-');
+    t.mock.timers.tick(STEP_SETTLE_MS * 10);
+    assert.equal(honorEl.textContent, '-');
+    type('1');
+    type('0');
+
+    t.mock.timers.tick(STEP_SETTLE_MS);
+    assert.deepEqual(sent.map((m) => m.intent), [{ op: 'SET_HONOR', value: -10 }]);
+  });
+
+  it('drops a minus alone and shows the honor again once the pointer leaves it', (t) => {
+    panel._emit('pointerover', onHonor());
+    type('-');
+    panel._emit('pointerleave', {});
+    assert.equal(honorEl.textContent, '10');
+
+    panel._emit('pointerover', onHonor());
+    type('-');
+    panel._emit('pointerover', { target: { closest: () => null } });
+    assert.equal(honorEl.textContent, '10');
+
+    panel._emit('pointerover', onHonor());
+    type('5');
+    t.mock.timers.tick(STEP_SETTLE_MS);
+    assert.deepEqual(sent.map((m) => m.intent), [{ op: 'SET_HONOR', value: 5 }]);
+  });
+
+  it('leaves a redrawn honor alone when a minus is dropped', () => {
+    panel._emit('pointerover', onHonor());
+    type('-');
+    renderPanel(panel, { name: 'Ada', honor: 12 }, { editable: true });
+    honorEl = panel.children[1].children[1];
+    panel._emit('pointerleave', {});
+    assert.equal(honorEl.textContent, '12');
+  });
+
+  it('carries typing across a snapshot that redraws the panel', (t) => {
+    panel._emit('pointerover', onHonor());
+    type('2');
+    renderPanel(panel, { name: 'Ada', honor: 10 }, { editable: true });
+    honorEl = panel.children[1].children[1];
+    type('5');
+    assert.equal(honorEl.textContent, '25');
+
+    t.mock.timers.tick(STEP_SETTLE_MS);
+    assert.deepEqual(sent.map((m) => m.intent), [{ op: 'SET_HONOR', value: 25 }]);
+  });
+
+  it('takes four digits whatever the sign', (t) => {
+    panel._emit('pointerover', onHonor());
+    for (const key of '-12345') type(key);
+    assert.equal(honorEl.textContent, '-1234');
+
+    t.mock.timers.tick(STEP_SETTLE_MS);
+    assert.deepEqual(sent.map((m) => m.intent), [{ op: 'SET_HONOR', value: -1234 }]);
+  });
+
+  it('drops a minus alone when a step follows it', (t) => {
+    panel._emit('pointerover', onHonor());
+    type('-');
+    panel._emit('click', onHonor());
+    assert.equal(honorEl.textContent, '11');
+
+    t.mock.timers.tick(STEP_SETTLE_MS);
+    assert.deepEqual(sent.map((m) => m.intent), [{ op: 'SET_HONOR', delta: 1 }]);
+  });
+
+  it('ignores keys over a read-only honor', (t) => {
+    renderPanel(panel, { name: 'Ada', honor: 10 }, { editable: false });
+    honorEl = panel.children[1].children[1];
+    panel._emit('pointerover', onHonor());
+    type('-');
+    type('5');
+    t.mock.timers.tick(STEP_SETTLE_MS);
+
+    assert.deepEqual(sent, []);
+    assert.equal(honorEl.textContent, '10');
+  });
+
+  it('replaces an unsent step streak with the typed honor', (t) => {
+    panel._emit('click', onHonor());
+    panel._emit('pointerover', onHonor());
+    type('7');
+    t.mock.timers.tick(STEP_SETTLE_MS);
+    assert.deepEqual(sent.map((m) => m.intent), [{ op: 'SET_HONOR', value: 7 }]);
+  });
+
+  it('sends the typed honor before a step that follows it', (t) => {
+    panel._emit('pointerover', onHonor());
+    type('7');
+    panel._emit('click', onHonor());
+    assert.equal(honorEl.textContent, '8');
+
+    t.mock.timers.tick(STEP_SETTLE_MS);
+    assert.deepEqual(
+      sent.map((m) => m.intent),
+      [
+        { op: 'SET_HONOR', value: 7 },
+        { op: 'SET_HONOR', delta: 1 },
+      ],
+    );
+  });
+
+  it('ignores keys off the honor, with a modifier held, and while typing into a field', (t) => {
+    type('3');
+    panel._emit('pointerover', onHonor());
+    type('3', { tagName: 'INPUT' });
+    type('3', undefined, { ctrlKey: true });
+    panel._emit('pointerleave', {});
+    type('3');
+    t.mock.timers.tick(STEP_SETTLE_MS);
+
+    assert.deepEqual(sent, []);
+    assert.equal(honorEl.textContent, '10');
   });
 
   it('leaves a read-only opponent panel inert (no handlers wired)', () => {
