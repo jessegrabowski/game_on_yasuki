@@ -60,6 +60,25 @@ export function debounce(fn, ms) {
   };
 }
 
+// A function that runs async tasks no more than `limit` at a time, in the order they are given:
+// `run(task)` resolves or rejects as `task()` does.
+export function concurrencyLimit(limit) {
+  const waiting = [];
+  let running = 0;
+
+  return async (task) => {
+    if (running < limit) running++;
+    else await new Promise((resolve) => waiting.push(resolve));
+    try {
+      return await task();
+    } finally {
+      // A waiting task takes this one's place, so the count stays as it is.
+      if (waiting.length) waiting.shift()();
+      else running--;
+    }
+  };
+}
+
 export function titleCase(s) {
   return s
     .toLowerCase()

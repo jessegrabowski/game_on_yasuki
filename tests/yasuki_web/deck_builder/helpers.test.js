@@ -2,6 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
+  concurrencyLimit,
   displayName,
   pluralize,
   titleCase,
@@ -113,5 +114,44 @@ describe('primaryDeck', () => {
 
   it('returns empty string when there are no decks', () => {
     assert.equal(primaryDeck({}), '');
+  });
+});
+
+describe('concurrencyLimit', () => {
+  it('runs tasks in the order given, no more at once than its limit, and resolves each as its task does', async () => {
+    const run = concurrencyLimit(2);
+    const releases = [];
+    let running = 0;
+    let most = 0;
+    const started = [];
+    const task = (value) => async () => {
+      started.push(value);
+      most = Math.max(most, ++running);
+      await new Promise((resolve) => releases.push(resolve));
+      running--;
+      return value;
+    };
+
+    const results = Promise.all([1, 2, 3, 4, 5].map((value) => run(task(value))));
+    while (releases.length) {
+      releases.shift()();
+      await new Promise((resolve) => setImmediate(resolve));
+    }
+
+    assert.deepEqual(await results, [1, 2, 3, 4, 5]);
+    assert.deepEqual(started, [1, 2, 3, 4, 5]);
+    assert.equal(most, 2);
+  });
+
+  it('starts the next task after one fails', async () => {
+    const run = concurrencyLimit(1);
+
+    const failed = run(async () => {
+      throw new Error('no');
+    });
+    const next = run(async () => 'ran');
+
+    await assert.rejects(failed, { message: 'no' });
+    assert.equal(await next, 'ran');
   });
 });
