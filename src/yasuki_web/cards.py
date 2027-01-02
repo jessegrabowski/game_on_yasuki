@@ -176,15 +176,16 @@ async def lookup_cards_by_name(
 
     Resolves each name as :func:`~yasuki_core.card_identity.resolve_name` does, the set its line
     gives telling apart cards that share a title, and returns the card it names with its full list
-    of prints. A card is keyed by its name lowercased, followed by `` [Set]`` when a set was given.
-    A name no card answers to is absent.
+    of prints, each with the ``era`` and ``layout_type`` of its art window. A card is keyed by its
+    name lowercased, followed by `` [Set]`` when a set was given. A name no card answers to is
+    absent.
     """
     if len(name) > 200:
         raise HTTPException(status_code=400, detail="Too many names (max 200)")
     if set_name and len(set_name) != len(name):
         raise HTTPException(status_code=400, detail="Give one set per name, or none")
     try:
-        cards = await to_thread(get_cards_by_names, name)
+        cards = await to_thread(_cards_with_layout, name)
         index = name_index(cards)
         by_name = {}
         for requested, requested_set in zip(name, set_name or [""] * len(name)):
@@ -247,10 +248,9 @@ async def match_card_art(request: Request, hashes: ImageHashes):
         raise HTTPException(status_code=500, detail="Failed to match card art")
 
 
-def _prints_with_layout(card: dict, card_id: str) -> list[dict]:
-    """Prints for a card, each annotated with its art-swap (era, layout_type) so the browser canvas
-    can look up the art rect without reimplementing era classification."""
-    prints = get_prints_by_card_id(card_id)
+def _annotate_layout(card: dict, prints: list[dict]) -> list[dict]:
+    """Annotate a card's prints with their art-swap (era, layout_type) so the browser canvas can
+    look up the art rect without reimplementing era classification."""
     for print_info in prints:
         set_name = print_info.get("set_name", "")
         era, layout_type = classify(card, set_name)
@@ -258,6 +258,17 @@ def _prints_with_layout(card: dict, card_id: str) -> list[dict]:
         print_info["layout_type"] = layout_type
         print_info["back_era"] = back_era_for_set(set_name)
     return prints
+
+
+def _prints_with_layout(card: dict, card_id: str) -> list[dict]:
+    return _annotate_layout(card, get_prints_by_card_id(card_id))
+
+
+def _cards_with_layout(names: list[str]) -> list[dict]:
+    cards = get_cards_by_names(names)
+    for card in cards:
+        _annotate_layout(card, card["prints"])
+    return cards
 
 
 def _keywords_by_revision(revisions: list[dict]) -> list[list[str]]:
