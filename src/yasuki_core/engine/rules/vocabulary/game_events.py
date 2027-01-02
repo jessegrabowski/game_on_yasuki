@@ -465,15 +465,11 @@ class ActionResolved:
     favor : bool
         Whether it was a Favor action (ShE datasheet, The Favor Icon), read as it resolved, which
         is the last moment that is settled.
-    printed : bool
-        Whether it was a printed action from a card, as against a rulebook action such as a
-        Recruit, a trait, or an ability another card grants.
     """
 
     seat: PlayerId
     card_id: str | None
     favor: bool
-    printed: bool
 
 
 @dataclass(frozen=True, slots=True)

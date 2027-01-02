@@ -5,11 +5,12 @@ from yasuki_core.engine import ops
 from yasuki_core.engine.players import PlayerId
 from yasuki_core.engine.rules import legality
 from yasuki_core.engine.rules.abilities.registry import ability_for, ability_label
+from yasuki_core.engine.rules.action_record import is_printed_action
 from yasuki_core.engine.rules.board.queries import rulebook_proxy
 from yasuki_core.engine.rules.rulebook.cycle import CYCLE
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming, ActivateAbility
 from yasuki_core.engine.rules.vocabulary.decisions import ChooseCards, DecisionResponse
-from yasuki_core.engine.rules.vocabulary.game_events import ActionResolved, Revealed
+from yasuki_core.engine.rules.vocabulary.game_events import Revealed
 from yasuki_core.engine.session import EngineSession
 from yasuki_core.engine.table import DeckKey, TableState, ZoneRole
 from yasuki_core.game_pieces.constants import CYCLE_PROXY_ID, Side
@@ -268,21 +269,10 @@ def test_an_arc_without_cycle_deals_no_cycle_proxy():
     assert rulebook_proxy(session.game, P1, CYCLE_PROXY_ID) is None
 
 
-def test_cycle_resolves_as_a_rulebook_ability(reacting):
-    resolved = []
-
-    def record_resolved(ctx) -> list:
-        resolved.append(ctx.event)
-        return []
-
-    reacting(ActionResolved, "cycle_probe", record_resolved)
+def test_cycle_is_no_printed_action():
     session = _session()
-    put_in_play(session.game, holding("P1-eyes", owner=P1, printed_id="cycle_probe"))
-    session.act(P1, _cycle(session))
 
-    session.submit(P1, DecisionResponse(("P1-pv0",)))
-
-    assert [event.printed for event in resolved] == [False]
+    assert not is_printed_action(session.game, _cycle(session))
 
 
 def test_cancelling_the_pick_leaves_cycle_unspent():

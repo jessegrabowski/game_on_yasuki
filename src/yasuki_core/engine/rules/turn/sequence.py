@@ -9,7 +9,6 @@ from yasuki_core.engine.players import PlayerId, Rulebook
 from yasuki_core.engine.rules import state_based_actions, triggers
 from yasuki_core.engine.rules.rulebook import proxies
 from yasuki_core.engine.rules.abilities.registry import may_stay_bowed
-from yasuki_core.engine.rules.action_record import is_printed_action
 from yasuki_core.engine.rules.rulebook.favor_payment import is_favor_action
 from yasuki_core.engine.rules.vocabulary.actions import ActionTiming
 from yasuki_core.engine.rules.battle import resolution
@@ -528,7 +527,6 @@ def announce_action_resolution(game: GameState) -> None:
         seat=record.seat,
         card_id=getattr(record.action, "card_id", None),
         favor=is_favor_action(game, node),
-        printed=is_printed_action(game, record.action),
     )
     triggers.fire(game, resolved)
 
