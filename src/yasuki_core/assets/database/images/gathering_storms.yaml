@@ -6,321 +6,429 @@ images:
   - role: front
     file: anahita.jpg
     sha256: 87383e17a6508243597bf01b627f7c3e23ad32b0b426c7b1bd3110cfe7698f5b
+    dhash: b950bcf28eccda86b0e2b4b2ad128d368e7ee948e2b8f3b0dab0e330e0f8f298
+    art_dhash: 4ee45c96dd8ab6ca30c3337772f7249529112f153e07ad0bad3a9d3d9275cb6c
 - card_id: ancestral_estate
   printing_id: gathering_storms
   files:
   - role: front
     file: ancestral_estate.jpg
     sha256: 2b4204207df48441f88d85e85e2589b0351c5e802a609149d71a7b759a753fc7
+    dhash: a958e59aff30e7f0f668fd78b9d8bf489f26e318ec50d5d4f1f0f120f724faba
+    art_dhash: df12ff18ef10cea0cff8cfb8ef70fe747c34f928715c78d83f887fc86d6c7f4f
 - card_id: arrows_from_the_woods
   printing_id: gathering_storms
   files:
   - role: front
     file: arrows_from_the_woods.jpg
     sha256: d6147a47d7daed35ca77d82475958f6a3bcf236f4c27e3439478f40dc7ab4a69
+    dhash: f9acea6aa8e4c968e732a97ab69eebbe9b34e700f1f8e1b8e998f130fe82c70a
+    art_dhash: 531a958a1072997a9968875583394b295b79aa69aa976ebfcd8ecbb6539d127a
 - card_id: asako_kensaku
   printing_id: gathering_storms
   files:
   - role: front
     file: asako_kensaku.jpg
     sha256: 800009e0217f3bd49e9ac49638b02a3a3b1f8c8e38b59512e089c2ba7458477f
+    dhash: bad2b61ab48ce644dea4bf4eaf5eabc69dd6db40c2d4f328fa30f170f050e298
+    art_dhash: 7485441ccc65eec554e5dab53b2672460ecd4f4ece57edc6abcaaacb2cca3942
 - card_id: brotherhood_of_the_waves
   printing_id: gathering_storms
   files:
   - role: front
     file: brotherhood_of_the_waves.jpg
     sha256: 736107aeac5d61fe6316f7316a59b3fc20c9ebac11e4f60e2849fd0bae65fab5
+    dhash: 99f29af2e6cca664cdd6ecb6ee32e9b0e14cd33cc0f8d874e96cc49ce8d8f0d8
+    art_dhash: 8d5ace6206624c93888b89c7d9b2543a4e8eeeb2ecb0e99269b8c56ce154f714
 - card_id: daidoji_omezo
   printing_id: gathering_storms
   files:
   - role: front
     file: daidoji_omezo.jpg
     sha256: 699505aa8024e051f09b5cf85ffc951e7e2e37177d8f72ad3d2e70e0a8168d1c
+    dhash: bd52b1b2d864d84ac84a9ea8c3c0cad0ba4cf940c2dcd9f4f070e1d8eb48e398
+    art_dhash: 98649866a845b255b855d8c798493ca4173083408bc08a82aac8724c736431ea
 - card_id: defeat_the_reserves
   printing_id: gathering_storms
   files:
   - role: front
     file: defeat_the_reserves.jpg
     sha256: 3abdcdf0756df4dccbd500e2ca060b527184c39fcc5b854d1af5c867ef453eab
+    dhash: eca4ee8e9f9297629356c25cc66eeee6bb22f680f2a0f6e0f630e248fe82c70a
+    art_dhash: 7fe53f992e992e752d692b6b0d3a365a826e965caeef2735866046ebceb372c1
 - card_id: dockside_market
   printing_id: gathering_storms
   files:
   - role: front
     file: dockside_market.jpg
     sha256: 31f20ef8a8166977339e85a05e2df3249e2c6c2ce63dfa99f16eb354fd587536
+    dhash: a958e52ac3268daae222f622963291069b26e320ec60d554f8a0f970f320c2ba
+    art_dhash: 323ac23383228d95159515099669c4065632961b962b961b152b30f3211b6f4f
 - card_id: enlistment
   printing_id: gathering_storms
   files:
   - role: front
     file: enlistment.jpg
     sha256: 4da4906f93b2e82995bc888d4466116c4ff7af9a759adbdb7a7287780067e9b6
+    dhash: b9d4b17ae99acc34aab489d4e0bca1bcc7bcc4dac5a6c5a6edcacdaac6dac4da
+    art_dhash: 729bd3abc9cacd36ce2a1eb64ab24fb219521bb049fc48f448bc4bbc43968b94
 - card_id: from_every_side
   printing_id: gathering_storms
   files:
   - role: front
     file: from_every_side.jpg
     sha256: 96323cf7822389cfab2fb14fdd47a4d17bdca0a9c2dd06cb7e445b19a3ee8fa5
+    dhash: e9dce44cf9f0f3e8b798f75cdb7cc9bceb28f704d240e6c0fb20f960fe82cf0a
+    art_dhash: 78eba5aad2fad3ece3ec63cc65ac659cf69cbb6eb74a932cd1b69b9ec91ce32c
 - card_id: goju_takemi
   printing_id: gathering_storms
   files:
   - role: front
     file: goju_takemi.jpg
     sha256: d96992884b0dde4549f70f965f7260b7d3cb12a665921f07161f77ab5d41bedd
+    dhash: bed2b312e248a668cfaed632cc9aec88ec28cd48c2a8da90e858e0b8f0e0fa90
+    art_dhash: e620e264ea6c626d86a5972d8633a691b691a498cc98cc8ce82c686df02d483d
 - card_id: gusai_kuniken_experienced
   printing_id: gathering_storms
   files:
   - role: front
     file: gusai_kuniken_experienced.jpg
     sha256: f8347a51a20ca5cf0bbb45d278764b0388a690a6d317438ae1a7d96775a12d2b
+    dhash: acb2beb2e564a17489de891e955eab5eb366f164f2e0ea78f0b0f130c8e4f398
+    art_dhash: c5a4e576a77c537bd1ce894e8b06091e095e095e2d532d5b6b5f2b1e63a6f372
 - card_id: gusai_mikka
   printing_id: gathering_storms
   files:
   - role: front
     file: gusai_mikka.jpg
     sha256: cf78ccb029104d38ad33545fee597ecb3503c31ae835e7c688654ecf766d6346
+    dhash: bc32bf12b0e6a3f0bea6b536b118f18c9086cd48d2ecd670d0b4f974e4b0e398
+    art_dhash: a096a3e093fc93f017c73ab628b6403627322319234cf1cea19e38e38b838693
 - card_id: gusai_natsuko
   printing_id: gathering_storms
   files:
   - role: front
     file: gusai_natsuko.jpg
     sha256: 0dcb37043bbc974619879cfa305aca6b8324d860ef8732391e633dcc432948f0
+    dhash: ac92be32b1d0a2c0a260cb6289e2d364e660cd60d2acd864f0b0f930d8e0eb98
+    art_dhash: a1c823e862e242e84260226007308bf0cbea81e291e28162e662c4604670ce60
 - card_id: gusai_runa
   printing_id: gathering_storms
   files:
   - role: front
     file: gusai_runa.jpg
     sha256: 17fe40b7757290b82c326ff2f61651a14e66df90632479af52a84e53786ddd7d
+    dhash: ba52bb32c382c1eee1dce3fcf3f8e3748074e578e2f8d670ecb8f970f0b0f398
+    art_dhash: c38081ca81e7c1ecc3fcc3dcc3cce3ecf378e3f8e5f8e570eb74c1721074c3f4
 - card_id: harsh_choices
   printing_id: gathering_storms
   files:
   - role: front
     file: harsh_choices.jpg
     sha256: 885d086a329222e044b36c1d992e1dfd431c79d56ffb685b15fb942d6054c795
+    dhash: a574a31ce2869732e526f896aca6cb86d73ac4dacd9ad5aaa996cdc2c6dae4da
+    art_dhash: e2c3e0c3e282a790b713b533e823d813e892f8937c3355812fa1cb469e5ffd27
 - card_id: hoji_ejiro
   printing_id: gathering_storms
   files:
   - role: front
     file: hoji_ejiro.jpg
     sha256: de146085b4b597e063ed32066b9543755556af8d0f20fa74445ec4c52520465b
+    dhash: bb72b932fc60fd40f2c0c660c738d53ce73cdd68d2d4f870f0b0f134e8f8e398
+    art_dhash: fc60fd60fce0fd40f8e0f2c0e6c0ce64cf3c9f38873c8f1c9b0c8b2cc734ab34
 - card_id: house_of_high_waters
   printing_id: gathering_storms
   files:
   - role: front
     file: house_of_high_waters.jpg
     sha256: 3736a9d55c16cd953899dc8c64ba60920143f894e3308488e046a02080be1023
+    dhash: b8b0e68ad49a911ab91a9a90d9ba9b289b26e320c8ccc46ce070f330f320faba
+    art_dhash: 2e92ac99914991492a59b39d3b399b8e12987e90b988b1a9b3ad1bb5ab0c7f07
 - card_id: ichiba_district
   printing_id: gathering_storms
   files:
   - role: front
     file: ichiba_district.jpg
     sha256: 02f530b4e865506f63afa0c1f54592d73175e084744e3a4da3970a993ce6266b
+    dhash: b2d0e352e75cae04b6c6b520b71cc7089b26e320c3e4d954f8f0db24f320deba
+    art_dhash: 4616a24f757c9f12640176836e477d436b202b122e146f4e4f4e4bca9f427f43
 - card_id: ichido_allegiance
   printing_id: gathering_storms
   files:
   - role: front
     file: ichido_allegiance.jpg
     sha256: c12e583b8d96f60028ce7f9b5b846888cfe4ac5366877c3b4b8fe94b7c132dae
+    dhash: e2eca21c85c4ccc49b4c9ad8855ca26cc8e0f980f8f8ef14d6d4feb0fe64e69a
+    art_dhash: c338e53045741c701cd41a9018905cd8151d922ba2dca45bb095b156b14eb06a
 - card_id: ide_hideshi_experienced
   printing_id: gathering_storms
   files:
   - role: front
     file: ide_hideshi_experienced.jpg
     sha256: e1de585f9c2f58d4f08d205faeae5a08ae65eb2cf1b69ec3b007fa3be4e001f8
+    dhash: 9af2ba3288e4d2b28cd88af894ca9d6a8696e148f2a0f9e0fbf0f1f0f8e0f390
+    art_dhash: d8d4d6b6d7bab4daacd8acccbefda8d9b66d26c51addbd69996b99938e97c76c
 - card_id: ikoma_kunisada
   printing_id: gathering_storms
   files:
   - role: front
     file: ikoma_kunisada.jpg
     sha256: 4eb8fec1ffefbd75c874fbf067026cc06ed0a001d14fb7a2f2b9bc3a74eb602a
+    dhash: 8c92ae52f404e694e6c0bdccd18cf1a8f894fd48c2d8e870e838fa30f070f610
+    art_dhash: f400ec04ce80ec80e6c466c049c435c4b965b1c6b186f184f990f090f896b896
 - card_id: ill_gotten_gains
   printing_id: gathering_storms
   files:
   - role: front
     file: ill_gotten_gains.jpg
     sha256: 1fb929fa60baab5a7575ee275cb9ed19d10e1cadb0ce0e8bde6c019e129195c3
+    dhash: e9b4e8dc9a689c78cb1a82aa9a9ea8ee9b2ef704da80e5a0eb50f230fea2df0a
+    art_dhash: 646e327ab66aa8f8183899384b9d9b1503ad529d72cf688e90ea706668d62a87
 - card_id: incendiary_archers
   printing_id: gathering_storms
   files:
   - role: front
     file: incendiary_archers.jpg
     sha256: 49369aefb97c37321079abacd7eecea0d08982ec41f970e0320d9f55f9ff7a8d
+    dhash: 9db29b92fd50edd2daacd2aed2eadacadadcd328f1e0e170e978e5a8c8dcc0d8
+    art_dhash: f9515de9f9e1aede9266b4a696afcaa7ca73b5e3b2cb92c9d357d2de99fe9714
 - card_id: kaizoku
   printing_id: gathering_storms
   files:
   - role: front
     file: kaizoku.jpg
     sha256: 7af0afd589e725f09e55eb33b077dc76bb57bae37f39b7f0891fd1556e6756c5
+    dhash: 9b429972fee493e4a1c69b8e9b9e8b6ce760db3cc0f8dae0cba8c91ce8d8e0d8
+    art_dhash: fccaf2e21be5b2e2e1c319c71a873d9f3b0f1a9a3db11f262b2bef33eb609704
 - card_id: machinations
   printing_id: gathering_storms
   files:
   - role: front
     file: machinations.jpg
     sha256: eccd8f97275456eb80c2ae8277f4d3b46c9611635d16ab62fe5ea6009fcc0fc2
+    dhash: f3f4f2d4cd1cdd56fc4cf738c334d75efe22e680e8b0f2e0f920fb60ee82df0a
+    art_dhash: 36139d3e8d1ecd1ad95a995c7924d866df28d7aed22a82378a57a65a661af279
 - card_id: mantis_kama
   printing_id: gathering_storms
   files:
   - role: front
     file: mantis_kama.jpg
     sha256: 99088b0e77775aa6f6d650c83e001082e73ed90047c55bd6b8c40e62e7b6eed7
+    dhash: 9af299929b228d908698f308f658f808cd3ac31ccb4cd730c840f9b0f0b0cf1a
+    art_dhash: 9a9b0b2abb36abb28d982b8822c8a64aa32c271c4c5c762cd61c50c898f09d18
 - card_id: minoko_allegiance
   printing_id: gathering_storms
   files:
   - role: front
     file: minoko_allegiance.jpg
     sha256: de1dbd3a40111238e1bd3ad74bcdb71b0b85918e4dec44a75174e9e99b4c139b
+    dhash: fa54a62cdee4dd64cc749cc899e49bc4f2d0d310fa78dd2cfda8d680f774c69a
+    art_dhash: 9f1e1e4e9c4e9e5fcc2e7d1a36580e280e383a5c1a5c1cde285c8b565cd858e8
 - card_id: my_fathers_weapon
   printing_id: gathering_storms
   files:
   - role: front
     file: my_fathers_weapon.jpg
     sha256: 60754bc51371a16bf048735015a4914f459a19b66f4e84a808bc409a46ea8ba3
+    dhash: 98b29c82e70eba668bc2b6b0b9acfc6ae37ac31cc22cfc80faa0f920f0b0cf1a
+    art_dhash: d14bc707b637fe379a6593814b938ae234f472b8732cf8aef665fc29f0ba8569
 - card_id: otokoshi_district
   printing_id: gathering_storms
   files:
   - role: front
     file: otokoshi_district.jpg
     sha256: 18c4e6eb4418e8e73a885548ae0d8d60cd024062a03188fc77186b70de3fba02
+    dhash: aa68e3aad7b0c9249f2096a09f8a972e9b26e320d7a8f468e8b0f360f520f2ba
+    art_dhash: 9e3627babfdcb104f44215139620965096928510b19536153e15e62f3747bf4f
 - card_id: overwhelmed
   printing_id: gathering_storms
   files:
   - role: front
     file: overwhelmed.jpg
     sha256: 34971f4c237dbb1c491dea54f555c43919ceb9e1eab97df3e0f7399ebe21402b
+    dhash: f6d4f2988670f73aab0ae98ccc3ae1b8df08e700f6a0fd50f640f960fe82cf0a
+    art_dhash: 0cf90cf88e79e739a75db31d53499345a1c5d99e351c9829ab3903bc419cc55d
 - card_id: overwhelming_numbers
   printing_id: gathering_storms
   files:
   - role: front
     file: overwhelming_numbers.jpg
     sha256: 9fc602c21c30029a84599615316be001605724683c2be1312b2329af715d2325
+    dhash: fbd4f6669868f662b64af24cfc8af9b2ff82d700caa4cca8f960f240fea2e70a
+    art_dhash: 37373964b460ac60ae21a621e725b64af64cf75eff0df88df8b1fb91fb81f9a9
 - card_id: questionable_market
   printing_id: gathering_storms
   files:
   - role: front
     file: questionable_market.jpg
     sha256: 82108d5f0d0c601acf83f55b9d3a1db0fbb7eead85eb81d2fa998444f384235b
+    dhash: baa0ed9ecd32b536d4a6d1a6ca8ec72e9f26e320ea78e458e170f120f320e2ba
+    art_dhash: 29168d118d136d1360b2e4b3b4b3b0b3b5b7b5bb96ab968b95a685a68d0f6f4f
 - card_id: questionable_vassal
   printing_id: gathering_storms
   files:
   - role: front
     file: questionable_vassal.jpg
     sha256: d7ea6745ac2600a2b5d8c001553009b2d740e07875219f18bc159944081cccef
+    dhash: 9d529ec2f65ce046e334ca1c9e5edd10dcdcd338c2d8e2d0e9e8c944e8d8e0d8
+    art_dhash: 644bcc463446c4e6d136cf36a216be563e5c3c56bc169d58991d9a1adddeb714
 - card_id: rout
   printing_id: gathering_storms
   files:
   - role: front
     file: rout.jpg
     sha256: db17d03a1a13152b0bf5cc47088ec3b949f4cc08a910047b1668c2fd15b17a3c
+    dhash: f9c4fc5cb03cb0b0f138fd36ae26ca06ea24e700d6c4f2f0ed22f920fe82c70a
+    art_dhash: 581f601e70bc70bc7090c198e39c793d7d355d32f5336a329e53da0ad212d622
 - card_id: shosuro_eiko
   printing_id: gathering_storms
   files:
   - role: front
     file: shosuro_eiko.jpg
     sha256: 168bed6cf5c4e9b868a1753135f3ff31cd52ee490024a511bba732c7967e028e
+    dhash: 9eb29ad2fc28d648f72cda02de5ed20ccdcedd60f2f0fb70f8b0f1b0f8d0fa90
+    art_dhash: bd1cdc319614ce4dd74d672ddb25daab964f964d9e1f960e961ed6c69dc69d42
 - card_id: stand_against_the_waves
   printing_id: gathering_storms
   files:
   - role: front
     file: stand_against_the_waves.jpg
     sha256: 41a82e3904e7556173e77440ff5646f048400dd9ae65b1ea43a15cf457f17aeb
+    dhash: f9a4e452e74689d2892e8daaae2ae1dadb90f710d2e8fac0ed62f960fe82ef0a
+    art_dhash: 6e5bed57ab572b331cd758a72b33194f35ab4bab4ea551754c6dadc8a1d9b1dc
 - card_id: superior_defense
   printing_id: gathering_storms
   files:
   - role: front
     file: superior_defense.jpg
     sha256: c3654a73dc72548e1aa8bcd198b594b684a94187f5a149d6158f5cceeb7ac24f
+    dhash: e974e72cd690ff08fe80b698b692b690ee80f700f150fc50f650f1b0fe82c70a
+    art_dhash: 6aab7695b514d70cef04ff08fec04ed1f4dc749db6ad728d769d669d6699c690
 - card_id: the_battle_of_broken_wave_city
   printing_id: gathering_storms
   files:
   - role: front
     file: the_battle_of_broken_wave_city.jpg
     sha256: a02dd7f186414648c634beebb8c171b9e3abe330015c41bb2d13bb84d2229b4e
+    dhash: ea56a6dce230b92ceb26eb12bd1ae50cb618c4dad5a6d5aecddeada284dac4d8
+    art_dhash: 761be218e99c8cbc734fe925ef69ed93c393c9195d18790d6d9b530e662a7e25
 - card_id: the_height_of_courage
   printing_id: gathering_storms
   files:
   - role: front
     file: the_height_of_courage.jpg
     sha256: e3efc9115ffa514638d8717e951da6e76469fbd7c9ceda32fb5c61942455fb6e
+    dhash: fa94e8aabd769c32dc16aa20f260e6b0ee22c704cd48d5acf640f450fe82cf0a
+    art_dhash: 7e337d3279527c53bcb3bc939c5b191755306630e460e2e1e6e0c6b8c4b1e671
 - card_id: the_shattered_stormfront_of_the_mantis
   printing_id: gathering_storms
   files:
   - role: front
     file: the_shattered_stormfront_of_the_mantis.jpg
     sha256: 9eb57b66061c7413331c47f8497198dad97845aa3417cde56ee5c5ef6df4fa2b
+    dhash: aa74af94b994fd84ff0aff2afb3cf43aed2ca6ace6f8f028ea18f318b6b2d69a
+    art_dhash: bc61fe60eea0ffc0eec0efc0fdc0ffc5ffc7ffc5fdc7fcc6fe66f246f306f346
 - card_id: togashi_ogai
   printing_id: gathering_storms
   files:
   - role: front
     file: togashi_ogai.jpg
     sha256: 034ca611ee01d9bf5abd893d8212e732a69b6861261fdba89cae5bfc9fe9c24a
+    dhash: beb0b2929ec8ee92aed2a3aaae669d768efee948f2b0c174c854d934d4ccf398
+    art_dhash: 54c476c6e580aca8c4e94e51d0d9678966636f631cbbbd62b55695959e75cd7c
 - card_id: traveling_ronin
   printing_id: gathering_storms
   files:
   - role: front
     file: traveling_ronin.jpg
     sha256: d16990a44a76b993a92f70af74306dde74dc03535e80170977de50d97a93b042
+    dhash: 9ca298c2b236f306c4ceb6cefab2d8b6fa36db30c0f8c9e0ca6ce95cc8c8e0d8
+    art_dhash: e446e636f227e4c6a546a4c6e4cf666de6eaeaf2d199a88bb8a67a33fa32d310
 - card_id: watanabe_maki_first_mate
   printing_id: gathering_storms
   files:
   - role: front
     file: watanabe_maki_first_mate.jpg
     sha256: 9095fce2c06fac18251382216ff8166f3d53bd32e7d8fc17feec4ba425d5114d
+    dhash: aab2bdd28ccce1968496a2daa67aaad68b1ee948c2b0e678ec38e978e860f398
+    art_dhash: ccc4c9d6cb96ead2ec8fcd9722c3e6e96599466b4d6b0e6baada925f9117cb0c
 - card_id: weigh_the_cost
   printing_id: gathering_storms
   files:
   - role: front
     file: weigh_the_cost.jpg
     sha256: aad608ab97692c99964fec31811f3f5cc4c1ea704e95eb9884ebe0995ecdb7cc
+    dhash: f0ace35cf810f490e594e59ce498f09abb8ae704fd20f620f430f960fe82e70a
+    art_dhash: 72137210f018f89ae898c894c594af14ebdeeddacd98c99c68bb68db68d970dd
 - card_id: yasuki_hageshi
   printing_id: gathering_storms
   files:
   - role: front
     file: yasuki_hageshi.jpg
     sha256: e13b6b8f3fac1edce353ea7ba92a6e28adfa0bb89c6bc33f1ee71cf9985ca209
+    dhash: 9dd2bb32a582e602cd08cd08e928ec28eeccec48f2f0f160e978f870f4e0e390
+    art_dhash: a580e7a1a621ad65ad00ad25892cd905f901d939d824d82ccc2cc8cadeaede4e
 - card_id: yoritomo_bunrakuken
   printing_id: gathering_storms
   files:
   - role: front
     file: yoritomo_bunrakuken.jpg
     sha256: 9cc36e896a57eb7e10be5f1f86368e486df8691992601ef4e842edd4f16df573
+    dhash: bcd29e52ad0eac4a8cc889a081a2c4b0a418ed48e2b0ec78e8b8f034f0e0d398
+    art_dhash: 6b066b20aa084c08444508a41a4c19a0012201b281b0859094b894d8446e24be
 - card_id: yoritomo_saika
   printing_id: gathering_storms
   files:
   - role: front
     file: yoritomo_saika.jpg
     sha256: 83633029ae0d66bea16bafe1c4db24d42e6d320ddcd0addd97bef293b4711f9e
+    dhash: aa12be929fc295a2e0a2fb62e160b2e682cced48e2d8ec78d0b4e138e558e398
+    art_dhash: 19c93e092722adb0e4b0e2b3f377f363e360c172a16472a272e6e6e2a56689ae
 - card_id: yoritomo_sumiteru
   printing_id: gathering_storms
   files:
   - role: front
     file: yoritomo_sumiteru.jpg
     sha256: 631cc2754ce07478654ace687a0e15381d9ead94e4631021e6fbfa5b1ec291e9
+    dhash: ba529d1299d299d893948ff88bfc8bfe83f0dd48c2cce478d0b0e93cd1b0f398
+    art_dhash: b95a31d139d9b9983392b3d0a7d08bdc8bbc9bdc99dc9bde99de89be83f987d4
 - card_id: yoritomo_tatsuki
   printing_id: gathering_storms
   files:
   - role: front
     file: yoritomo_tatsuki.jpg
     sha256: fc998807c4f939a6c2222ed452de3f9b6d36a8c21ce700e94b5c72cdb3a19f87
+    dhash: aa62adaa8ccce1968496a2daa67aaad68b1eed48c2c8d270f870f9b0e4b8f298
+    art_dhash: ccc4c9d6cb96ead2ec8fcd9722c3e6e96599466b4d6b0e6baada925f9117cb0c
 - card_id: yoritomo_waito_the_salty_dog_experienced
   printing_id: gathering_storms
   files:
   - role: front
     file: yoritomo_waito_the_salty_dog_experienced.jpg
     sha256: 8c6416cc59f1c51b6c619e24c51c5c222ed86bc2af02a5ce59df01ed4ee23075
+    dhash: ab52bdb28de69ad6bee0bb7090e0fcf8f47cf948d2e0f470dc70e938e1d8d398
+    art_dhash: 95f216be1ae73cd87ce47ed8767837583a6272e370f038f8f8ecec76e43e727e
 - card_id: yoritomo_wakuni
   printing_id: gathering_storms
   files:
   - role: front
     file: yoritomo_wakuni.jpg
     sha256: e271b2f583070c916486b3789ca76af7ddf2a1b62e52e318177a6b89e8fd1be4
+    dhash: aa52ad528ccce1968496a2daa67aaad68b1eed48f2f0fa70d4bce538daa8f398
+    art_dhash: ccc4c9d6cb96ead2ec8fcd9722c3e6e96599466b4d6b0e6baada925f9117cb0c
 - card_id: yoritomo_yusako_hiromis_legacy_captain
   printing_id: gathering_storms
   files:
   - role: front
     file: yoritomo_yusako_hiromis_legacy_captain.jpg
     sha256: 2b1ec538f56d88002e919ce49a8db255bd779727a84df2281429155256889c8d
+    dhash: ab52be12f4e0fd48f170f170f0f0e5d8c8f8e960c2b0d470f8b0f034f0e0e398
+    art_dhash: a4c0b970b978f968f960f370f370f370f330f2b0e458e4d8edd8c8f8c8ecc868
 - card_id: the_shattered_stormfront_of_the_mantis__back
   printing_id: gathering_storms
   files:
   - role: front
     file: the_shattered_stormfront_of_the_mantis__back.jpg
     sha256: ec4f95a5f4486a777d61948b01ea6468e89d59989cad527a0e87430139a1f116
+    dhash: aa702f9139957d857f0b7f2b7b2d742b6d2c26ad2239622939597a3916b3069b
+    art_dhash: bc60fe60eea0ffc0eec0efc0fdc0ffc4ffc7ffc5fdc6fcc6fe66f246f306f346

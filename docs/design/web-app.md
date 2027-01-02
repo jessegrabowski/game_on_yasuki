@@ -14,6 +14,8 @@ management, and configuration are plain REST. Live gameplay runs over the WebSoc
 | `GET` | `/api/cards` | List/search cards (supports Scryfall-style syntax) |
 | `GET` | `/api/cards/{card_id}` | Get card details with all print variations |
 | `GET` | `/api/cards/random/{count}` | Get random cards |
+| `POST` | `/api/cards/match-images` | Find the printing nearest each perceptual image hash, for importing a deck from a PDF sheet of card images |
+| `POST` | `/api/cards/match-art` | Find the printing whose art window is nearest each art hash, for rebuilding an art swap found in an imported sheet |
 | `GET` | `/api/sets` | List all card sets |
 | `GET` | `/api/formats` | List game formats in chronological order |
 | `GET` | `/api/decks` | List deck types (Dynasty, Fate) |

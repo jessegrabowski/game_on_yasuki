@@ -6,927 +6,1237 @@ images:
   - role: front
     file: agasha_ueda.jpg
     sha256: 67e5331475e79df644d30a65adfac3963a4f022721b3e84b30474fec17a4d3cc
+    dhash: bcd2b2b2e630f130f910f268e07ca138b130f240e2d8cab0f970f130f0e0f330
+    art_dhash: 8694e431e930e110f098b1983375f264e070e054c03ae13ce33c631061106530
 - card_id: akodo_kage_experienced
   printing_id: celestial_edition_15
   files:
   - role: front
     file: akodo_kage_experienced.jpg
     sha256: bddb94569f57ac84905a877711d02b7a7be4b14ab728df6911e82a3871883ec9
+    dhash: aa53ab32e298eab8eb2cea2ce97c99d4ea4eed48f2c8f4f0f030d864d4d0f310
+    art_dhash: c3c8e2dae29aeedade6ec92cc92ccb2cca3cc23ccb2c535832da80c6ca4e4a4d
 - card_id: akodo_seiichi
   printing_id: celestial_edition_15
   files:
   - role: front
     file: akodo_seiichi.jpg
     sha256: c57d1f738d77072b9cb4efd29914e56ad117a32fa788a70f67b496a70757bf7c
+    dhash: 8d53bd52bfa0bf70b1ecc6e693d2b6588678cd78e2e8c0f8e478e834e4e8f310
+    art_dhash: 7fe07fa07f107e587d68b16ca2e686e6ccf39af123d9275cd75c0e381e780cf8
 - card_id: another_time
   printing_id: celestial_edition_15
   files:
   - role: front
     file: another_time.jpg
     sha256: ab2e285b6513084a836909256c1a9af4b44993ae100a3036d1cdc986332c3307
+    dhash: fab4f1d89f5896e48ef8c572cdaace6edb26e700fcc0f2b0fa50f7a0fe806739
+    art_dhash: 33cc354c3e4a2e723ee65cfc1eb48e708d5a95786d3995b58914981dba57e6b3
 - card_id: avoid_fate
   printing_id: celestial_edition_15
   files:
   - role: front
     file: avoid_fate.jpg
     sha256: 57508cd9d0d5554bb4c7576c4b49e9f56034db4fd3b5de0ceebb0d40696c4d3b
+    dhash: f974e09ca99ce38ea60ec31cc93cdcf8bb00d704cca4ce8cc960e750fe80673d
+    art_dhash: 4cef5d9f511ec39f878fc747c55f264cb64e978e973e8b1e98bc98de3adc3b59
 - card_id: bayushi_aramoro
   printing_id: celestial_edition_15
   files:
   - role: front
     file: bayushi_aramoro.jpg
     sha256: 671c0bda6a9bbe17de3f55f417e4de04e25e944d83a271f9fc17666b36c3c0ce
+    dhash: bdd29d328c3c9534e8f6db72d726a1e2898eed48e2e8d330f8b0e9e4f0e0f350
+    art_dhash: 7c941c76159ca32695f664f6db789b71b2315621a73c0cbce5f152e70b869d1e
 - card_id: bayushi_eisaku_experienced
   printing_id: celestial_edition_15
   files:
   - role: front
     file: bayushi_eisaku_experienced.jpg
     sha256: ecaa6d09ffbaf9f80742e48f6cc58e10be953e95a2ac338e9dd02a835b06aae5
+    dhash: 9c529f32e528c19e891ed28ce2e6d246d664ed60d2e8f970e9f0e1b8f0e0f130
+    art_dhash: c528a12a811e2517579f099e991c558f94cce6af4e6786a7a6d76692a652aa63
 - card_id: bayushi_kachiko_inexperienced
   printing_id: celestial_edition_15
   files:
   - role: front
     file: bayushi_kachiko_inexperienced.jpg
     sha256: 7540cf05f8b2161e00368c45618f472049f0655f6e0d4e8f2f89444c12abe616
+    dhash: bcd29b129386828e82c68372837699e6eed0f568f0c0f160f9b0f1a0f5e0f310
+    art_dhash: 338b3387068b068b028302c306430663237b037b037b07a31be2a9f0ccc06cf8
 - card_id: bayushi_kaukatsu
   printing_id: celestial_edition_15
   files:
   - role: front
     file: bayushi_kaukatsu.jpg
     sha256: 529f4a5386577870bb12e5f80505f31e38b06b14ed5d0a99115a5f2298a6f6ef
+    dhash: bdf29d12bc98b8789850bb34d23ac43e843cfd68e2d8db60e0e8f9f4d0b0f310
+    art_dhash: fc18fcd8f8d858f87a783858b8585162d235d639563a141a841d053d053c043c
 - card_id: bayushi_saya
   printing_id: celestial_edition_15
   files:
   - role: front
     file: bayushi_saya.jpg
     sha256: 1b477e7786ed66b8efb546105999a212007cac1c8a0b3a4c6ce5326c38c0fa3f
+    dhash: bef29a92e204c9c0c482cb40cf30f19abac8fd68f2d0d320f8f0e9a0e0f0fb10
+    art_dhash: c404ea40c9c2d2c087c095808c908ac09b608f58cd12cfa8a599309932cc6a6c
 - card_id: besieged_borderland
   printing_id: celestial_edition_15
   files:
   - role: front
     file: besieged_borderland.jpg
     sha256: 7405276a48f47fafa5b1c2140a29df6f253b649298be85c7e88e8ddf63b2302e
+    dhash: ea58a556d8a0d8dcf9f0edc2fc86fe82ffc2fdc0fe00cec0eea8fe00f600e2b8
+    art_dhash: 99d3b32692d8f8ce99cef0ead93cf9bbf9d1d9c2fcd2fcc7fcc3fec1fe81fe81
 - card_id: black_hearts_red_blades
   printing_id: celestial_edition_15
   files:
   - role: front
     file: black_hearts_red_blades.jpg
     sha256: 3fe6bb5d02ceed15df587ca8c84454d064adfebd2fcbba0aee95ac96cf90fe89
+    dhash: f2a4f996ac10ad14bc869e1ebe1aae2caf0ce680cd28ed28db70e278fe806b2d
+    art_dhash: 639958185c195d09582a588778533897ba15bc1b381b7c4d5a4d58065ae64c6e
 - card_id: black_market
   printing_id: celestial_edition_15
   files:
   - role: front
     file: black_market.jpg
     sha256: a03724ea7bde3b83467268187a3d9c6fdbe4ba0a16b951a2ca50a1c7450a51fa
+    dhash: b2d4e33cd05ef37a82f4e5d6f186b4609b22e320ea98e6d8e4e0f920f320fabc
+    art_dhash: 019ea156646ee15ee23462368ab2a77b87db04eb99a9a9a56997f0cbf1e068d0
 - card_id: bloodsword
   printing_id: celestial_edition_15
   files:
   - role: front
     file: bloodsword.jpg
     sha256: de31d4809ce1b1677b52233f8bc6cd156a37d333375017a6bfabf068ccfc128f
+    dhash: 99529892e586f906b8b08e9ed1eadcecfb12c168d154eaa8d624f920f0b07b3d
+    art_dhash: c60bcb81cd873911f947f09eb07062c11c0ff85f8a77b2ed7885fee6237b60ed
 - card_id: bountiful_harvest
   printing_id: celestial_edition_15
   files:
   - role: front
     file: bountiful_harvest.jpg
     sha256: 6cd5f96bf42bee3fd3007147c801cd275ff37a3d81c936d924cb783288634d8d
+    dhash: f4f4e69cbc30d1b0c9609b56c718cb1ecf06e700f240fa40e278f920fe807339
+    art_dhash: 9cb0393274509190a5b07968997433251b61b253e31b07582b5e6bdfb3498560
 - card_id: breach_of_etiquette
   printing_id: celestial_edition_15
   files:
   - role: front
     file: breach_of_etiquette.jpg
     sha256: 87047f416937490899e340ac7278295b4991ddc7123d5a05d0d2bcafb06d253d
+    dhash: fd24e1dc9de0edeaf1dab766dd64bb16bb24e700ce88e6d8e430f960fe80633d
+    art_dhash: 19e48dea59e8d5edd9e4c9ccd1d5e3d527f713730d769d77bf32760bb707336a
 - card_id: brothers_in_arms
   printing_id: celestial_edition_15
   files:
   - role: front
     file: brothers_in_arms.jpg
     sha256: 75818117d03d085228c227fafad226e91716b231bd3794d0a4aea5629e83014c
+    dhash: 9d53bd82d6b0d7989650965e9ecae6a0ca729968d364c8d0eeecd55cccd8e0d8
+    art_dhash: 3e95b798bb988788270926422c664e4d1ed5bec636c56495c694d47296720a79
 - card_id: brutal_confrontation
   printing_id: celestial_edition_15
   files:
   - role: front
     file: brutal_confrontation.jpg
     sha256: 54bb0dbb83299cd3ec5b89ca619f634ce58107e482c0eeb9fd3ae338342b6813
+    dhash: e8c4e716cd90cc86d3d4b75ee6a49aa6ff26d700d854cb68f530cd44fa807b39
+    art_dhash: 8d098f88b9e11acbca958d6bb3cdc3ca714b076de615e6b796a614a573b65d37
 - card_id: celestial_mempo_of_the_crab_clan
   printing_id: celestial_edition_15
   files:
   - role: front
     file: celestial_mempo_of_the_crab_clan.jpg
     sha256: 6db4636ebea398974653ec83206bd7fc022eaf1c38ec345f8c5439b4d896c97d
+    dhash: 99329cb2acc8ab2aa25ad712996698c6bb0ec168e2accea8e4b8e358f0b05f1d
+    art_dhash: 66e058c45d645165d51d455d40f9e689a699b551357310e31963396334c17207
 - card_id: celestial_mempo_of_the_crane_clan
   printing_id: celestial_edition_15
   files:
   - role: front
     file: celestial_mempo_of_the_crane_clan.jpg
     sha256: d0a9c31836c65dd4b6953c3d6036827332955b6f87140f953079786180fee991
+    dhash: 99329cb2ccce8b2ea31e9696896e84cedb0ec168e628d4a0d554e738e2a87b1d
+    art_dhash: 48b918e591655165d51d4d5f42bb2e8b24db35d7157719e728e72d6725cf1307
 - card_id: celestial_mempo_of_the_dragon_clan
   printing_id: celestial_edition_15
   files:
   - role: front
     file: celestial_mempo_of_the_dragon_clan.jpg
     sha256: d35ed01ebfc91e062d9b95020e0895155053f0eef31600f30f40c40a069d4878
+    dhash: 993298b2eccae928e178f710f960fcc4fb0ac168e2a8ce28e518e9a8f0b07b1d
+    art_dhash: ea98d8c5d965d164c51cc55ce2b8e698e61af550f571f9e0f8e2fd60fd40f305
 - card_id: celestial_mempo_of_the_lion_clan
   printing_id: celestial_edition_15
   files:
   - role: front
     file: celestial_mempo_of_the_lion_clan.jpg
     sha256: dd7261dee1e4fe6b7459726a152f08eb0a7b023138592eeb6c56b31d42527298
+    dhash: 99329cb29cccab2e8e18871e897a80c88b08c168c2bccd28e3b8e564e0a87b1d
+    art_dhash: 36cb3cc65d45512655970d4d969c0e1e061d071f013f18fd19fd896c05cc1344
 - card_id: celestial_mempo_of_the_mantis_clan
   printing_id: celestial_edition_15
   files:
   - role: front
     file: celestial_mempo_of_the_mantis_clan.jpg
     sha256: fc5a0dde5e443d56b23ce0f5d34c55445b672848b6594c886f29c11adbbfa639
+    dhash: 993299b2ecc8c928e138f710f960fcc0fb0ac168e6e8fa60d690f240f0b07b1d
+    art_dhash: e298dcc4dd64d164d71de558e2b4e788e79cf550fd70e9f0e8e0ed60fd41f605
 - card_id: celestial_mempo_of_the_phoenix_clan
   printing_id: celestial_edition_15
   files:
   - role: front
     file: celestial_mempo_of_the_phoenix_clan.jpg
     sha256: 3de9be5d42e629e3b90ab7c2fd36a6bb7639000cfe57a3e014f7060cb5462dbd
+    dhash: 99329932e2b09ba8fb849c849ccecf1ef30ac168e178e650ccb4e290e8d07b1d
+    art_dhash: 62b0d290d5545134b594ed9ae2922e8a30d21e923c0638c73dc79d0f1f1fe3ad
 - card_id: celestial_mempo_of_the_scorpion_clan
   printing_id: celestial_edition_15
   files:
   - role: front
     file: celestial_mempo_of_the_scorpion_clan.jpg
     sha256: 40d32bdb232bb023ac47ef06e312bab46da56ad3138d9a5b0ddbef325ecf594e
+    dhash: 993299b2f2e8ab2ab358b714f966fdc2fb0ac168e178e250fb50f560e0b87b1d
+    art_dhash: 3738f2b4d9645134655d6d5c3458271a77927516f176f061f869f969f5c5f20d
 - card_id: celestial_mempo_of_the_unicorn_clan
   printing_id: celestial_edition_15
   files:
   - role: front
     file: celestial_mempo_of_the_unicorn_clan.jpg
     sha256: 687d249a6d569f6992b94aaeab15e0165a94b27af158a9d3804ac8e3ed5025f9
+    dhash: 993299b2acc8cb2ae37ef714d96098f8fb0cc168e178e650c4ace140e0b87b1d
+    art_dhash: 62991ce51d659165d51dc55dc2bb6e8be71ad71ad170b1e03964396c35d91306
 - card_id: central_castle
   printing_id: celestial_edition_15
   files:
   - role: front
     file: central_castle.jpg
     sha256: c647414b71e9fc0e0ab2d85c5fafce2592ede49814edcd4fa1bb2fb37c905b33
+    dhash: b4d4b39cab4ce994e69afa2ae2faf38cfffcf69cac38f02cea38e838b698f498
+    art_dhash: 66cbe6f3e3b7e6f6c333e3b3f716fcc6fce678b1e93be93fe1bff0fcf1707cf0
 - card_id: chuda_hiroe
   printing_id: celestial_edition_15
   files:
   - role: front
     file: chuda_hiroe.jpg
     sha256: 35f89b789c5cb5b5b598b64792f494c648fb9803ef2a4170089143ac203e60ad
+    dhash: bb73b132f780f1a0dd80dcc4b39ecf86cd0ecd44f2a0d0a0f050f8b0f0e0f130
+    art_dhash: f2c0f740f722f1a0f520fd21bd8699c69946470ee38eb99b9f269b879b0f9c26
 - card_id: clan_estate
   printing_id: celestial_edition_15
   files:
   - role: front
     file: clan_estate.jpg
     sha256: 2863d3d2abf6dbe91c267d5cc705a8a192d5bea46d2c8b39bc64d7412a8b5763
+    dhash: b954f09cc49eb21eb99c89948c8e931c8b22e320fda0e2c8f460fb24f320fab8
+    art_dhash: e88720dc0ad34c47e25fe55c539a7197159f3199319b319a9c191c928d4f659b
 - card_id: come_one_at_a_time
   printing_id: celestial_edition_15
   files:
   - role: front
     file: come_one_at_a_time.jpg
     sha256: 26bf6174a6b05ecf0170b69e8caeb1665b951f88074a191f00ca5b99385a8bc7
+    dhash: f88ce2a6f050d8f89f36d5368db6b1aadb0ad704ed20dca0f442f1b0fa806b39
+    art_dhash: e018f458c0d8b9dcb19cbb1a3b1b1b1dad1375b369db1d93d3b421b565b7a1ad
 - card_id: confusion_at_court
   printing_id: celestial_edition_15
   files:
   - role: front
     file: confusion_at_court.jpg
     sha256: 990159b0cbefdbd79f87de15e9dd1defa4fef95d1161434375a34c27d3806812
+    dhash: f294fa6cb154b362f97adb8cddcadcbabf2ae700de60d950da90f5a0fe807b39
+    art_dhash: 235e695a6d5acd504554e979d569f12f734e3b8abbca3bcdb94dacb9ac563c9c
 - card_id: counterattack
   printing_id: celestial_edition_15
   files:
   - role: front
     file: counterattack.jpg
     sha256: 7de108230dc5f97e5829af2099063f1757e4abdbf414215d6eff08d8a7508939
+    dhash: faacf098fe3aee92ebccbbb0afb88fc8df0af700dc24ca94ed28fb20fe807339
+    art_dhash: fe21fb14fe35de09da034ac893ceafa6ff98bff0cfd95fdc139c97a415cd0dc5
 - card_id: crushing_attack
   printing_id: celestial_edition_15
   files:
   - role: front
     file: crushing_attack.jpg
     sha256: 0440f526e02abf4bb19b9c3bccd1287699cb4af033306a10c417a7dc5b574d6b
+    dhash: f59ce08cf16c9d16f906fbc6cfe6a1a2dfa2e700fac0faa0d950eb50fe807339
+    art_dhash: d133e366a5ce4869393b719b7323f333db63d3c192d196a395d2493942a06ca5
 - card_id: daidoji_uji
   printing_id: celestial_edition_15
   files:
   - role: front
     file: daidoji_uji.jpg
     sha256: 6b535bb51503e7c1242b5dc54a9731080eac9f60ad248932e003be5d52382a5f
+    dhash: baf3b0b281dac99ac4fcf494b714b244b366f760f2f0d0b8f1d0f390f160f310
+    art_dhash: 015c81d8599a8998c8beacfaa65ae4dae49a6f3a6e1a3e255746d25355747661
 - card_id: daigotsu
   printing_id: celestial_edition_15
   files:
   - role: front
     file: daigotsu.jpg
     sha256: 239435b977b97b7876184527ea160b4d4bc6dd397da3e9a459b74e39f36ecf24
+    dhash: bbd2b0f2af00bf22a9eaa96ae968e968e968ed68f2d0d2d0e198e650f310f550
+    art_dhash: 7f057f013e817e815b25e9e16961396579645964e96ae96cc964e96cc96cd964
 - card_id: dark_lords_favor
   printing_id: celestial_edition_15
   files:
   - role: front
     file: dark_lords_favor.jpg
     sha256: 027d12e4276d97cb9be78c5e271fdf2053f54a55e5428ecc2dee1d1365092213
+    dhash: f954e34cff02ff02dd0ee198e192c0d48f06d704c268f860f950e730fe806b39
+    art_dhash: 9b83f701ef03fb83fb0bf71935033b26912cc198c598d19991d880ea90ca18d3
 - card_id: deadly_ground
   printing_id: celestial_edition_15
   files:
   - role: front
     file: deadly_ground.jpg
     sha256: 21f26cea8df4c742c16923e936cd0167e38f1059ba4ccd825f91ba7fcd3324b1
+    dhash: f6ecf19cc5d2ae78acf8eeb0f738d898eb08e320d268e6d4d384e5a0fe807739
+    art_dhash: 6335ad65969b6a749e545ad5dcbadafecefecad0456cb636b71cb38c98a68ac0
 - card_id: deeds_not_words
   printing_id: celestial_edition_15
   files:
   - role: front
     file: deeds_not_words.jpg
     sha256: 6008f8ac8ba2aa3cf6c79af1c6ba09f5a3df8cd1c8e956bbd76261bb334ae6f0
+    dhash: ecb4e34cde86fce0b8e0fcc2f962fac2fb02d700f420f290cb34f6a8faa06b3d
+    art_dhash: be813cc3bf03bcc0f87078d078f0f0c0f4e0b0c0b450bae1f162d2e592c1a2c3
 - card_id: doji_armor
   printing_id: celestial_edition_15
   files:
   - role: front
     file: doji_armor.jpg
     sha256: 47e92407dfc46bf7be63174c89c86e72834f6512013223ea745122ab71028ad0
+    dhash: 9b5299328e34c534aeb4ee32ec34aa36ab3cc168e2d8f250fa10f920f0b07339
+    art_dhash: 561b061a951a8b1a8a9a4a9a4c1b4c9bc894ce1bca1a8c3e491e4b3b4a3a4a37
 - card_id: doji_hoturi_experienced
   printing_id: celestial_edition_15
   files:
   - role: front
     file: doji_hoturi_experienced.jpg
     sha256: 050a46c62f7436990055666fc5ad471dfe3aee0ecd47e1f6e122d33e38f18e7c
+    dhash: bad3b172918a9070d8e4d8c899828e92f26ce560e2b0e0b8f8d0ea90f570f310
+    art_dhash: 8786718db8f9a8630872b8e2f8e0b0c6f04cb285390a58a90e90365a666de766
 - card_id: doji_reju
   printing_id: celestial_edition_15
   files:
   - role: front
     file: doji_reju.jpg
     sha256: 29258c412830a2f4a5dcc884ed0539970dea9a81122952d60e70f350c1f9c4b3
+    dhash: baf3b932ffa6d634b5ecb3aee34ebd46968efb48f2f0e0b8f0d0e890f160f310
+    art_dhash: 75267ca2bc126d564d2459ad69ac73e3e6abc71fc56649466d677d9256ae169a
 - card_id: doom_of_the_dark_lord
   printing_id: celestial_edition_15
   files:
   - role: front
     file: doom_of_the_dark_lord.jpg
     sha256: df60ea5c3791e30534e8a44dfd414b32d2b5e6f182e3a03b71a449603eb91b96
+    dhash: b8daa69af406e00ef890f4e0f4d6f18ee31cc69acdb6a5cacde6c9cac49864dd
+    art_dhash: e407e603f023e027c40fd019d0c0f870f8f8e8a4ed73ece3acc9c1afe19ec32e
 - card_id: doomed_intentions
   printing_id: celestial_edition_15
   files:
   - role: front
     file: doomed_intentions.jpg
     sha256: 8b9a6d109be4c98f1534e57de59f32af5be6c144ae9a6ef30e9af1532034fe36
+    dhash: f4d4f30cbe1c8b068920c822bc74ac38cf28ef1cca58ead8dad0f580fe806339
+    art_dhash: fc08fc0b7c0e5a0313231b091b1019121911d011d833fc6b7c6a5c3cdc3c9c3c
 - card_id: dragons_guard_city
   printing_id: celestial_edition_15
   files:
   - role: front
     file: dragons_guard_city.jpg
     sha256: 03134083efffc830197ce42f0760afcb35afb52334a061556a5ee04812518565
+    dhash: b8cce674cfe49ca4d57ae4bade3888fad0dcb6acf638f688e948f938b6b07699
+    art_dhash: 0f9c1fc43b362a3fca5fd9cfe2cf721f729751d749c397838e9f4c3f807fcae9
 - card_id: emperors_peace
   printing_id: celestial_edition_15
   files:
   - role: front
     file: emperors_peace.jpg
     sha256: 550ed5f8eca707c7e8e171b209b8b1e9664eb7105a519dbf0e16aa8d6ce9a150
+    dhash: b4b4b3ccb702b932b1a2a51aa8aad30e831ac69acd9ac5e6c9a6c982c4d864dd
+    art_dhash: e7288e11650173397731712960b144d145094d0d4aa553a35253b30f2a173115
 - card_id: entrapping_terrain
   printing_id: celestial_edition_15
   files:
   - role: front
     file: entrapping_terrain.jpg
     sha256: 08322e2f22feda5b594b5e583911ed3410b813e3dc4005693abe12be6ae60d86
+    dhash: f2b4e1ccad84dd329966ec6c92e8925aff02e320c568e418e468f920fe806b3d
+    art_dhash: 5b4e518a5b369c19b119313339234ba3dc76ccf664e424ae322833ad3bada6ad
 - card_id: evil_feeds_upon_itself
   printing_id: celestial_edition_15
   files:
   - role: front
     file: evil_feeds_upon_itself.jpg
     sha256: 7f05ddfcf20fd11c4d0c5176e26ee25c3d2b7855e7f215aad0c35f8d1ab22d2b
+    dhash: aaeaa496d7e287849926f2bef186f3e2e29cc69acdaec5decfa6e9e2c4d864dd
+    art_dhash: e78b2de4e7a30fa62f823b903913b2bbc5aee6a7e6e7e385e3c5e3e1e671e6ca
 - card_id: evil_portents
   printing_id: celestial_edition_15
   files:
   - role: front
     file: evil_portents.jpg
     sha256: 07d3975cc80223acde35469c3ecae810ec7dbbc285b5b4094b7aa8c25544e6c5
+    dhash: f8d4f11cf264f684fa10e570e6e4f5c0df22e700f860f290e8a2f920fe80733d
+    art_dhash: f712f672e640ecc0e686d6aad6899552817049f040e656e7d5e3d5c2ddc4a765
 - card_id: fall_on_your_knees
   printing_id: celestial_edition_15
   files:
   - role: front
     file: fall_on_your_knees.jpg
     sha256: 4c205bdea436af35808f0192dc2b267f4ba1cdcec90a8642dbcf1ac05c4c1a42
+    dhash: f294e54ce618e570b1729170f8f0e2e4eb22e700db60e4d8dd14e580fe80733d
+    art_dhash: a709e409cc5ccd58cd5acd796969617953382b3a537270f27af0e2b2c272d0e3
 - card_id: fields_of_the_dead_ce
   printing_id: celestial_edition_15
   files:
   - role: front
     file: fields_of_the_dead_ce.jpg
     sha256: dc518bd97829a308913a2d2a178a8947639ea0088ac1059905106cc151e251de
+    dhash: eaace65cb03cb27cba3ab01af23cd81ad41cd69cf718f968aa28e278b698f4d8
+    art_dhash: 7b0b798b798b7d25764737822d90ba239821b824b923b887a886d901da03da01
 - card_id: flanked_by_nightmares
   printing_id: celestial_edition_15
   files:
   - role: front
     file: flanked_by_nightmares.jpg
     sha256: 289a30ee696e9efb01d0daeb738390ab5c5db5d5038438d3290e4cd723b34579
+    dhash: e954e2aefd7694b2f4a8f5e0f3f0f9c0db20e700daa0d4a4c348f620fe806f29
+    art_dhash: 713d5d51d9d32ed52c9be4d9e4b4edd4ed56e6c4e7b0e3d0f3d0f9c0f1c0a9e0
 - card_id: focus
   printing_id: celestial_edition_15
   files:
   - role: front
     file: focus.jpg
     sha256: ae10d6d6f5caeaaf766c5c882b573b1c93fddf69a9e020e8334add9dad723de6
+    dhash: f8d4e6748678de3cdd3ccf36af368f6aaf24e700f060f6e0fe20f920fe80633d
+    art_dhash: 1e7e1e3ebe3c3e3e3e3ebcbfb53eb53f973f553b963b77331ea30dad8f355e70
 - card_id: for_the_empire
   printing_id: celestial_edition_15
   files:
   - role: front
     file: for_the_empire.jpg
     sha256: b159f1a6e73eeb435d1ff1c57915961652e97a28f0bc8a6e2f18fb482d7a47f4
+    dhash: f2d4f29c91d8ac728726964e868694a68f06c704db04d524d2a4f700fe806b3d
+    art_dhash: 8be843f831ccd8a9cca91629072b0c0d2e452e452e472ee22cb32eb32cb30ca3
 - card_id: gakku
   printing_id: celestial_edition_15
   files:
   - role: front
     file: gakku.jpg
     sha256: 1cb941934244bba2ea994cf5296221c0303c590d3d9a55d929e959ab247cd4b6
+    dhash: bdd3bdf2c7ace26eaace87e6abe4cf6ac6f8fd48e2b8e0f8f078e8acf8e0f310
+    art_dhash: a1be03a6466ee6664a474ac71ed78dc303e347e646e44be4cf6d8ceb8cf6aeed
 - card_id: geisha_assassin
   printing_id: celestial_edition_15
   files:
   - role: front
     file: geisha_assassin.jpg
     sha256: b3fdc148fffec4b56e9f6145cd78e16a3a0467795e58e89dc60ba1ada8aa5bd3
+    dhash: f34ce35cdfc0b3c0bae0b9e4dbc0c730df08e700cc54ea50eca8e158fe807b3d
+    art_dhash: 1bd899d02cc82fd277e872f072c072f271e271e0d9c2b380a7b0cf308f99994c
 - card_id: ginawa
   printing_id: celestial_edition_15
   files:
   - role: front
     file: ginawa.jpg
     sha256: c3694a37ca93b305db27d7e71b66b45e381adf2b68c8b56e94d41056c9757120
+    dhash: b9d2b0f2dd0ede1e8c968f16871cef9af818fc60f2f0e248fc20f920f180f110
+    art_dhash: f91ebd0ebd063c461e921d171c923c1b0e970733278c1f1bdfcbdf187c18b398
 - card_id: hida_kisada_imperial
   printing_id: celestial_edition_15
   files:
   - role: front
     file: hida_kisada_imperial.jpg
     sha256: ff345e2c1e98fc291112d19623a65bb5668fd7067da3bb0e4507075e99f5038d
+    dhash: baf2b9b2e710a142f29a952af1cea9c2f578f540f0f0e878f970fa60eae0f310
+    art_dhash: e710e7292b0e2b34aa40a69938aa35191169c555e1e859eb59cb6b5de97de5b9
 - card_id: hida_kuon_experienced_6
   printing_id: celestial_edition_15
   files:
   - role: front
     file: hida_kuon_experienced_6.jpg
     sha256: fef4bdf98de48d59a1dee963aa7711eb0e2d4ba8aa5b94d7008d4ce8b3c0166a
+    dhash: 9bd2b9329660db92b9c2b1e0f472ee32af2aee48f2e0f0e0f870fa60f9d0f250
+    art_dhash: 22e0b430b771fa996b8969c029e029e2a5f2e87070723c72ff3a6e3bcb2bdf29
 - card_id: hida_masatari
   printing_id: celestial_edition_15
   files:
   - role: front
     file: hida_masatari.jpg
     sha256: d6f01e7e064b2394ca524e903cdd1b24697910f57342b1b7894c4fc22651b3a3
+    dhash: beb2beb2946a9b4ec37ae390b132cc30d088fd48e2d8f870f170fa70f0e0f310
+    art_dhash: 2c7b2e6dbbc79247225c2358c2fcc298733833593119fd20ccea9c8a5488b2c8
 - card_id: hida_war_drums
   printing_id: celestial_edition_15
   files:
   - role: front
     file: hida_war_drums.jpg
     sha256: 40ec042849dee392a0c98ff08d9b61cc93386a37a5e450dff15e8cfbbee8f99f
+    dhash: 9eb29e42ecbec6dca79cf914fa368dd8bb08c328eaa8e050c46ce988e0907b39
+    art_dhash: 6c3fdcfedcffe46a868dcf0e469e5286a54ab12cc333b2b6bcb91de915ae738c
 - card_id: hida_yakamo_hero
   printing_id: celestial_edition_15
   files:
   - role: front
     file: hida_yakamo_hero.jpg
     sha256: e9fd07d1e498a9ff8cd371f177cb7430d8788b262a83b8374bf4211738da6aac
+    dhash: bad2ba328e4c89f4bb648674c3f4a59cbb3cf968f2e0f170e978ea68f0e0f310
+    art_dhash: 9f5c3e5e597636f459e07b742e765eb26cb6dbb697c6c5ce659467a8770e697c
 - card_id: hida_yakamo_oni
   printing_id: celestial_edition_15
   files:
   - role: front
     file: hida_yakamo_oni.jpg
     sha256: 65deae0b6fdd437a1f78aadf8dba55ab46b83d9113aa2f554cd8ea9c213dc788
+    dhash: bad2bab2cb8ae1e682c6b7c68ccc97be878ccd58f0e0f0f0f860f860fd60f250
+    art_dhash: 99c5838ad1c5d2e36ee706c6b3c73ac727b74dc65c6cb95f2abe49ee178e17de
 - card_id: hired_killer
   printing_id: celestial_edition_15
   files:
   - role: front
     file: hired_killer.jpg
     sha256: 586b93736edfdd3fe920d285fde0100473bd0991def38d6f4fdebe3158e627d4
+    dhash: f9b4f898a1e08af09b709b92b7109370cb0ce700dd40caa8ed88e530fe806b3d
+    art_dhash: 78e86de4d3e212c012f833d833783378375937c9a7c12713a73ca778a36c033c
 - card_id: hiruma_aki_experienced
   printing_id: celestial_edition_15
   files:
   - role: front
     file: hiruma_aki_experienced.jpg
     sha256: 1cb70c47b5168be6851209837af20af06d4293a95d8b156cd940b0272920a27f
+    dhash: bab2b8b28c58ca7cae18ea0c8d0cef1ef41cf568f2b0f070f970d064f5c0f410
+    art_dhash: 087c68cac87e0a3c8e1c0e2c0eee462c8b4c9c0e0a0c1f47ef16ea1eec0ee52e
 - card_id: his_most_favored
   printing_id: celestial_edition_15
   files:
   - role: front
     file: his_most_favored.jpg
     sha256: b59f00c3807c7b10363aac865956ba6b8b430e90d1c9a47e09b8213773cc7817
+    dhash: f534e58cc582d8cedc4ed3b2bc72bc66bb26e540caa8caecd6c4f560fe80673d
+    art_dhash: cdb08d95ab4538d229571ccb386da94eb6b9277136e37d73787972675837dc27
 - card_id: i_give_you_my_name
   printing_id: celestial_edition_15
   files:
   - role: front
     file: i_give_you_my_name.jpg
     sha256: 29ee2397a247bfed585977f99b4a5831cb2615b3ccbdc0d01699d4df6c0091da
+    dhash: b5ace2a6fc72846a8c70dc44e402fe06f41ed718f950b6a2fd42fa60e4d8e558
+    art_dhash: fe61fc31f279a828886889310d70505238523a438c01c401cc05e403de05fc83
 - card_id: iaijutsu_challenge
   printing_id: celestial_edition_15
   files:
   - role: front
     file: iaijutsu_challenge.jpg
     sha256: 797426bcd16a63b005238663846a1bb16363e9f1a3e17ea4b38c539f8125d5ac
+    dhash: f354f3acfa08f038e974e2a8b760bc82ef04e700ff68f530ecd4e230fe80733d
+    art_dhash: 9186f02ce00c620ce158d17ad56ad542942ca2a46aaddf352f46566175a8d990
 - card_id: iaijutsu_duel
   printing_id: celestial_edition_15
   files:
   - role: front
     file: iaijutsu_duel.jpg
     sha256: 22a4f80d9e50dd546b5997ac37cddbaf4a329b3f465f0c3fe7905dbd666a5516
+    dhash: f9ace1bc93a8da42bc0efc1af80aea52d700e700cb20ed28e370f350fe806b3d
+    art_dhash: 5b1673919325b6553637fc076caf2c4dbc49f80d781df96df92de9695661a451
 - card_id: imperial_gift
   printing_id: celestial_edition_15
   files:
   - role: front
     file: imperial_gift.jpg
     sha256: 88becbebbb735ae76a1a3197348a3b50ae02c6bf038d4d544578186d2e8d0713
+    dhash: bad4a1dcc654cdb4b7c49d60ddc0ddf0d390c69ac596c5d6cdd6cd8ac4d864dd
+    art_dhash: 8e6b8e8a8c4a9aba3ada2aca2b9a6fa26a70a97029d089a09dd099b0b9d0a9c0
 - card_id: inheritance
   printing_id: celestial_edition_15
   files:
   - role: front
     file: inheritance.jpg
     sha256: ecad7d303cf3b49bf468386e47b4536f8162f6674419100128596a6caa7d052f
+    dhash: bb54b174b366e966ed62a868ad6894d6c7b8c69acdaacdbecdaecd82c4d864dd
+    art_dhash: 47714773277345735d73597359755c70587459755975497548e134d134d319a6
 - card_id: into_the_darkness
   printing_id: celestial_edition_15
   files:
   - role: front
     file: into_the_darkness.jpg
     sha256: 87bd5a779c9e28feffe920c4a29f266025bc0aeefd58c72c23c727b501371134
+    dhash: f154f55cef70fb8cf38eea80f2a6f61cbf06e700d4a0c274cca4e920fe80633d
+    art_dhash: 7d709c38cf90fb8aeb87e38fe385e787cbc0d28cd6eaa6e3e6a9e66ee61d6687
 - card_id: iris_festival
   printing_id: celestial_edition_15
   files:
   - role: front
     file: iris_festival.jpg
     sha256: 94044a78c252ddcbedcd321be4cabffb654ef8796badf1ff41e5d6c42e4c21ee
+    dhash: bab4a934a936a9d08adc8994b394a3d0a398c69acdb2c5a6c9aeed82c4d864dd
+    art_dhash: 533211115513555a71e052c852ca12ca938a938acb8a739a631a433a42e852c8
 - card_id: isawa_sezaru
   printing_id: celestial_edition_15
   files:
   - role: front
     file: isawa_sezaru.jpg
     sha256: fbc43e438321929af1de800f8646a072c21aa3332a93b4ce21ea19a84df54419
+    dhash: bcd2b232e9b8fd31fd33f9339327fb06f306cd48f2d0e930f170e1b8e5f8f250
+    art_dhash: d06859b8f939e3395b11d511d531d1337313732a5362d162d3467306f306f106
 - card_id: isawa_tadaka
   printing_id: celestial_edition_15
   files:
   - role: front
     file: isawa_tadaka.jpg
     sha256: 98d20a0b56ec03de5e8b0fdd5dbb6778648b8b6e268648268accf6a6420d6d1b
+    dhash: bcb3b3328e628b62a2dab1cc9b4cbc86cc6acec8f2b0e3a8f2b0e974e160f310
+    art_dhash: 0e3e3d743e6313664adb46dbb4f823c428ce3716396ceacc7b973cad1cac8b65
 - card_id: isawa_tsuke
   printing_id: celestial_edition_15
   files:
   - role: front
     file: isawa_tsuke.jpg
     sha256: fdea1151022f91e854bceb07651e540ad212577c1c3a3630189de23ef87f9654
+    dhash: bcf2b932e95ed356f8f0fca4f550d3989d1cba4cf2f0d1b0f338c874e2f8f310
+    art_dhash: 8b676347d44d334a91d0d270b4d8f046ffa675607750e2599359aa9aa9ae1b0e
 - card_id: kaiu_taru
   printing_id: celestial_edition_15
   files:
   - role: front
     file: kaiu_taru.jpg
     sha256: ee4ae0a92b7cb12730d7338f7d51a814452c35941764a5404796211122bb37fb
+    dhash: bad2b932c6d2c70ce9ce8976cc7c85cada0aef68f2d0f8f0d930c864f170f110
+    art_dhash: c6d9d6d996d9d6247364d14f94c71b72897690549475a8748c63558dba0dbaa9
 - card_id: kakita_toshimoko_experienced
   printing_id: celestial_edition_15
   files:
   - role: front
     file: kakita_toshimoko_experienced.jpg
     sha256: 0abdad94e9d3f2071c62d8b5e0a58f74619905e82b63aa2be8fab9ddf1f8df53
+    dhash: bad3b63add70f8b8e93ce57cc62cc32ae3baf970d264c1b0e2d8f190fd70f2d0
+    art_dhash: 7f70b950f8f0f0bcf9bcf13cc324c134c86c846ca6a4a625932dc93de6b9d33a
 - card_id: kaneka
   printing_id: celestial_edition_15
   files:
   - role: front
     file: kaneka.jpg
     sha256: b76c619a667e097bcd1f3bbefe072e38be9200f3b0ce2367c034cff505e896db
+    dhash: b953bce28e1ef016885c851cc1debc1aab3afd40c2d8f3a0fa30d334d0a0e238
+    art_dhash: 8d1b2e1ee60ef087705909545856959a852ac55ead5e639b6d137c9b76175a17
 - card_id: kanokticheck_experienced
   printing_id: celestial_edition_15
   files:
   - role: front
     file: kanokticheck_experienced.jpg
     sha256: 402a2401af77a918bafb06f91d651149039c38d3fc66b71041f9a9ac59f8a2c6
+    dhash: b4d2b1b2e8f2e4d8ce7c9b30b770e6c8df60eae0f2a8daa0faa8e2c8c580f310
+    art_dhash: 32f2cb3accdcd1fac8781cf69e5413b833347570ad583720e6ccceb8cf7056e0
 - card_id: kata_of_the_north_wind
   printing_id: celestial_edition_15
   files:
   - role: front
     file: kata_of_the_north_wind.jpg
     sha256: 7c18b5830cc4c61b596087b233f02335e61c7bedd3a4c756556f3489f9683f53
+    dhash: f954ee72d1c095c2c9c0b350e41ce05e9b02e700cc50c124d954ea58fa807329
+    art_dhash: ba40e9c3afd44550b6d11782cbc029460368674865d6ce2ea44ee45f100b0149
 - card_id: keen_blade
   printing_id: celestial_edition_15
   files:
   - role: front
     file: keen_blade.jpg
     sha256: 6502a756dbcae1ac66f141c518d817085e2609d4e2bd6ffc0e70bf27cd8f36f5
+    dhash: 9b529992f1c8f860dcc0edc8fd54fe10fb00c168ef18d524c734f920f0b06739
+    art_dhash: 2bc223a4d060f070e870b878d9609ce0dde4ebc4d96cfd4afe22fe18fec8f36c
 - card_id: kharmic_strike
   printing_id: celestial_edition_15
   files:
   - role: front
     file: kharmic_strike.jpg
     sha256: c7d995de8d450ec4ff02a35f5ca895451f62a4930deeed38b869370736c70029
+    dhash: f2bcf288f710e73ad138d8b8e070e330eb20e700f4a0f420f540fe80fe806b39
+    art_dhash: f510f508cf1cce13c32de358ab5cb91c3038b9bc88b8c058e098c3b8c330d360
 - card_id: kitsuki_taiko
   printing_id: celestial_edition_15
   files:
   - role: front
     file: kitsuki_taiko.jpg
     sha256: 2d6b473d385002826953881268012ee2c3c432de065319b76c8a12bed69047b7
+    dhash: ba73b5b2d990da88d380c670c4b0ce28c928f968d2d4c968f250f970f0e0f310
+    art_dhash: b350a388b288a2b0b280a384a3a4a664a6708da89db0943196249a389b201928
 - card_id: kitsuki_taiko_experienced
   printing_id: celestial_edition_15
   files:
   - role: front
     file: kitsuki_taiko_experienced.jpg
     sha256: 88128537147e77cc5b10c22b553f0be9244e195a7df3cc10b521bb92db876557
+    dhash: ba73b572f4f0f4beadb4a93c8598e32e8d1ecd6cd290c97cf974d124cce8f310
+    art_dhash: 4a70b0be74bef5bed5325d3249b6872a4b370899251dd52d830fd70f2b1b082b
 - card_id: knife_in_the_darkness
   printing_id: celestial_edition_15
   files:
   - role: front
     file: knife_in_the_darkness.jpg
     sha256: b04770a8836ab5bddc60796440d1584e05ec2b2e03db3962f634bbfe360b29c9
+    dhash: faace48e99caaa42d6cef4ccd370a2f2df06e680da2cd6b4daa8fd50fe807b29
+    art_dhash: ba5038c539453a49b261c641b4d5a4e724cb6868e268a338aaa84ab05271a2f1
 - card_id: kolat_assassin
   printing_id: celestial_edition_15
   files:
   - role: front
     file: kolat_assassin.jpg
     sha256: b3802650414ef16d589b3d67ce98ebe7cefadaad2b7e2f57dccdec2638d4a38a
+    dhash: f14cf31c84d886f0ced0c3588b148286cb06e700d650e2a8e2b0e520fe807739
+    art_dhash: 8cda0cec04d804b816f194e89ee89ee8123d864403421d8a078a078b86cb954b
 - card_id: kolat_master
   printing_id: celestial_edition_15
   files:
   - role: front
     file: kolat_master.jpg
     sha256: c95c03eb06d710cb2cae7357eeeedd1b2e026ebcdd061226725c780702910217
+    dhash: fb54f31cbf86f1acb13cc4ac8c869f82db22ff00f120eaa0d950e960fa806b39
+    art_dhash: 67896ce271a0e5bca9b2d19a6138c51ccc8c8cae9c2338911dc41c901b921b30
 - card_id: kuni_yori_experienced
   printing_id: celestial_edition_15
   files:
   - role: front
     file: kuni_yori_experienced.jpg
     sha256: ac9648237ea5d9be7bdf700d4ba5b0045dbb7ae0ad3487790eff262ff7bb39b7
+    dhash: baf2bb72cf1eef0ecf4ecd98e710f340e9c0e6a0f2b0d230f130f174f8d0f310
+    art_dhash: 971ddd1fdf0edf0edf0e9f4ead4cad9abd94ddd4cf304788d378f3c4dbc4f8c0
 - card_id: kyuden_hida
   printing_id: celestial_edition_15
   files:
   - role: front
     file: kyuden_hida.jpg
     sha256: bd4e4ddc1ce6d596b06bb6e1860450f7fcdf7f63990d18e8cf6e8fd065b3fc47
+    dhash: b1b4f1bcc30c8704959ad1fad0e8bfbabf3cbe8cf658eb68ea58f438be807689
+    art_dhash: 82c106c012c01271127120636061500f547a553e550cb508af18abf7abf7abd7
 - card_id: marries_a_barbarian
   printing_id: celestial_edition_15
   files:
   - role: front
     file: marries_a_barbarian.jpg
     sha256: 266420bd399b23b533af3116eca541486cfeed87e3f9ab144b8bf1481ddf2add
+    dhash: fd54e496be1ab9dc9a6888669ed6b788af04e700f060dc90fb60f920fe806339
+    art_dhash: 4c497e197a0de30c72ce7a5e34741024986518c33ad33cda66da7e886de54fa7
 - card_id: matsu_agetoki
   printing_id: celestial_edition_15
   files:
   - role: front
     file: matsu_agetoki.jpg
     sha256: e1c4b4c7dc2d41f94da6523796d424b4c6a9b6b93bfb8b95033365f0ff17cec2
+    dhash: aed3bf5294fa86fe967e8a7eaebea6d6ef46ee4ce2e8e0a8f030f060f0d0f110
+    art_dhash: 1df614f81cfa0cfe26fe2a7e0e7e0c7f1a7e1c7e5abf61d36ac764c747475e47
 - card_id: matsu_gohei
   printing_id: celestial_edition_15
   files:
   - role: front
     file: matsu_gohei.jpg
     sha256: 4f261b1b2263b006cfa404590ce54ad4dca4b2fedae28f95013beff8684f92f0
+    dhash: af53bdb2d4e0f46cb4f890f8a1e8c3f8c252cd40f2f0c868f470f868f0e0f310
+    art_dhash: b8a0ecf0646364e4a4ec24ec54f8b0f1307962e6616ac57447d462d0a4d28660
 - card_id: merchant_caravan
   printing_id: celestial_edition_15
   files:
   - role: front
     file: merchant_caravan.jpg
     sha256: a39081fb1cce2e256237939a44357e96e421744ddec3db308d789fc6ccbfa5d3
+    dhash: b5b4e4d6b8b2b462a8729c1a94769b6c9b22d320ca14e8e0d130f124e928f2bc
+    art_dhash: d289f49db4b9b438a46a68fac2ca316ad46af84a780e7c8ddc59ad557415b137
 - card_id: mirumoto_hitomi
   printing_id: celestial_edition_15
   files:
   - role: front
     file: mirumoto_hitomi.jpg
     sha256: 5d8308c76673b0bfd4c1240d4becdb25ccd75760c0fb078f04477ce82cfc99ce
+    dhash: bca3bd9afcf0a8f0fb2ce29ea65cc3dcc258dd78f6b0d378f2f0f930f0e0f310
+    art_dhash: f850ddb869b07af04b31b12ed12ec49f638fe65664d66054828c86dc915d905c
 - card_id: moto_akikazu
   printing_id: celestial_edition_15
   files:
   - role: front
     file: moto_akikazu.jpg
     sha256: b6817c0f379ec1369b3bd7efc793db22bb27cf59fcdbbac0396f54bec7cdd023
+    dhash: 9af3be128e868d46cececb26c916c13ef658f6d0f2e0f8e0f1e0e9f0f0d0fa50
+    art_dhash: 9f869cc69dc69d469d669cc69e268e269b3699269316873e833ec47ce698fc40
 - card_id: moto_chagatai_experienced_4
   printing_id: celestial_edition_15
   files:
   - role: front
     file: moto_chagatai_experienced_4.jpg
     sha256: 94f4cf24cf59e00ce9df1ea91709f08b8f95d89f20d1cbc258a8d4acd4328feb
+    dhash: 9ec2b732f7bea7fecebe975eb696e7d4e69cdd48f2e8c9e8f9f0d9f0d4e0f330
+    art_dhash: 479e47be47be4ffe8fbf8ebe8efeaf5f275f662f679667d2cfd2d784d59ed59e
 - card_id: moto_gaheris_experienced
   printing_id: celestial_edition_15
   files:
   - role: front
     file: moto_gaheris_experienced.jpg
     sha256: 527c385e0b01a2442ff34a5e4a03176f3a4185df101dad2ca0967691bce5e191
+    dhash: 9ad2bb728dc0d1c888c698fa9ae291ccd7d4fdf0f2b0d0f0f150d9f4f070f330
+    art_dhash: 19e001801588b1cdf1c11ac31bd714ed917ab931bae030c8b1c3338997dbe796
 - card_id: moto_tsume
   printing_id: celestial_edition_15
   files:
   - role: front
     file: moto_tsume.jpg
     sha256: 81fcf8cb0f2f58083380d723d69133daeab1bd8a0128972e21105faff06963a0
+    dhash: b2d2b33286dcc720e1e4a510b2d682ce8130ed40f2b0f6e8f490f164d8a0f310
+    art_dhash: 0e8a86d6862c8730c152c974e9ea0d0c6511a4eaa3d220970ccd0249a138a930
 - card_id: musume_mura
   printing_id: celestial_edition_15
   files:
   - role: front
     file: musume_mura.jpg
     sha256: ea36dfe36bd1f56f0e54513be48990693a5c279454b7aa1ec3d69be1dffde2ea
+    dhash: f2b4b38eb5cab586ad82e702ae82e1b8c560fdc0fcc0dea0fc20fc80f870e2b8
+    art_dhash: 878775cce9c969db75e779cda989cb254b314fcd4f057e806da0f9dec0bc81f0
 - card_id: naga_abomination
   printing_id: celestial_edition_15
   files:
   - role: front
     file: naga_abomination.jpg
     sha256: bad1264ebdd9a6bbdbedb93f724d5a1b41bd191525e33de09f2f106cb4244e2a
+    dhash: b992ba528b5ca31eb55c9dec8cc8965ad68ad368f2b0eeb0ef68e6d8e9a8f310
+    art_dhash: 135cb35ea71f631f635f64cd2d4c3de4bd669de66cdd264d32795d50849593d6
 - card_id: night_medallion
   printing_id: celestial_edition_15
   files:
   - role: front
     file: night_medallion.jpg
     sha256: 0bf4877b715e93af4e7d9259a2b8b276e0aa9963ae9cb1d2d29295ca5082f98f
+    dhash: b9d29912b0ba84ba8b7a8e5ea556cd3a9116c168c0accaaccca8caa4f0b0733d
+    art_dhash: 616d54bdc5bbddb62ead1429356c1c371e5e4a8f4eab4daf0d29095d11de212f
 - card_id: ninja_kidnapper
   printing_id: celestial_edition_15
   files:
   - role: front
     file: ninja_kidnapper.jpg
     sha256: 0e807827b3edb05607207134257664de3f0035d038e84f776169836871b474a7
+    dhash: f274f11ccce498b6b47cf03cf138e71aef22db04cc64ca60d2a4d724fe806b39
+    art_dhash: 94aaacaa99fa30ba303b683b6c7668fce03ee03ce03ce33ce71ce628c609cf11
 - card_id: ninja_shapeshifter
   printing_id: celestial_edition_15
   files:
   - role: front
     file: ninja_shapeshifter.jpg
     sha256: 91b3b0f63c0a348516e3d58360bc89d2442521a183beff7f2042facb19718272
+    dhash: b992b45294b08e7ac3c4f3fad3f4b4bab4e4fde8eaa8dad0f950eb20e320f310
+    art_dhash: 64b835f21a720e79992d93d6024a416ae1bde38e95f254f96c97243574bc4cf6
 - card_id: ninja_spy
   printing_id: celestial_edition_15
   files:
   - role: front
     file: ninja_spy.jpg
     sha256: 697b9f936052536f5cd5838d2e034ad922b147fc3b875067278cf525c53fb3de
+    dhash: bb52b332f7a0f4e2e8e2eaf8eb70c5c8ca8cd968ea98eeb8f510ed74f660f310
+    art_dhash: 7f90e6b1ace1ede1e8c36bc2e8766ab4eb98db70db68d968d154d5ccda86d895
 - card_id: oni_no_akuma
   printing_id: celestial_edition_15
   files:
   - role: front
     file: oni_no_akuma.jpg
     sha256: f06a343c068427d783501bc5a5550f935b75e60e2509fd20df524ed8c42d3ac0
+    dhash: b652b312b3e8eef8dcf0add8c798c4d0cc62c280d2a0f0e0fb20f350f180f110
+    art_dhash: 71f077ece7f0dad8bef8ecf0aafe4dfc4d9ccf988d98c598ccd09ce18c610d14
 - card_id: ordered_retreat
   printing_id: celestial_edition_15
   files:
   - role: front
     file: ordered_retreat.jpg
     sha256: e46d1d9505a18683e29938038640c4f12648ffe7b1a530993eec6a2e3322a323
+    dhash: f174f18c8f0e8f06cb0edb36cb8a84d49f28e700dd40db80da84f360fe80733d
+    art_dhash: cb054a8f3e0f16b10da39b139355cf058f1b3f1a9215a2951ba54ac55ed23e34
 - card_id: otaku_kamoko
   printing_id: celestial_edition_15
   files:
   - role: front
     file: otaku_kamoko.jpg
     sha256: db09dbf42bc346b8678da86ccf8eafe77bfd08348dad7a1390244ce1d973f14f
+    dhash: 9ed2b912c0ee80fe81becaeacac2e0fc817ef298e2b8d1f0f0f0e1e8f0e0f310
+    art_dhash: 85fe81ee00ee00de41de11de00be42e69a6182618ac2d8bec1fcc17e017e016e
 - card_id: overwhelmed
   printing_id: celestial_edition_15
   files:
   - role: front
     file: overwhelmed.jpg
     sha256: aa45790ba41108299b8afd4f79136409cca079902bdc5daaf9d64e1d15681ce8
+    dhash: fb6ce038c672d33ae94acd18c1b8951a9b0ee710daa4d480cd64f120fe807b39
+    art_dhash: 0cf80cf9ae79e779b33dd3099345a1c5f99e1c19883903bec19cc15dab0b3727
 - card_id: poisoned_weapon
   printing_id: celestial_edition_15
   files:
   - role: front
     file: poisoned_weapon.jpg
     sha256: e8cde87121e10490f51dd0646922883b3cf20eda2191daa7994c20eb73f338fc
+    dhash: f674f28cb6c0be82fc8afd26b5b0b4aebf2ee700fd40fa40f550f530fe80733d
+    art_dhash: 8ccc36a064c07290b5103a90f58ccc84fee4b52465226b126d986c8c6d6725af
 - card_id: rallying_cry
   printing_id: celestial_edition_15
   files:
   - role: front
     file: rallying_cry.jpg
     sha256: 4f61308bf454e3412eddf7a1debed17e88bb17ed75753a37e049f567553535b1
+    dhash: fa94e858abb8a94e8b7283dc8edc8efedb2ee700fda0daa0d744fb60fe806b39
+    art_dhash: caf85bac536c5156555795671579123013d693ca9ace98fa08d91afe0adfb4fb
 - card_id: sanctified_temple
   printing_id: celestial_edition_15
   files:
   - role: front
     file: sanctified_temple.jpg
     sha256: a9709bf29aea7371dd041025360d6594290a138545a731fc1c29a6c151743f1a
+    dhash: b4a4e68c9700e780c7828786e5e696669b22e320f8a0e490e2b0e820f320f2bc
+    art_dhash: 7f066d024d829f828f828f8093808f81c7c1874365830ee3ade3a97144e21cb2
 - card_id: scroll_cache
   printing_id: celestial_edition_15
   files:
   - role: front
     file: scroll_cache.jpg
     sha256: f31732eea64b525e4ec0a6dedec691616e07cffe0dd877237364eaf0d7429bb2
+    dhash: fad4e89ec19ac0bac02e883a873a8f78cf20f700c52ccca4daa0f4d0fe80732d
+    art_dhash: 8103ad95a11d899cd4f990ab8c27810f10b9005d9abf4539343d947c953ccf3c
 - card_id: secrets_on_the_wind
   printing_id: celestial_edition_15
   files:
   - role: front
     file: secrets_on_the_wind.jpg
     sha256: dc590bcd2a2d8b1b607c3bab30cc72478baae75d8cc4335bd57f85edda6b7553
+    dhash: b5b2e526f938ed38de7ae61cc818c11ce51af718c6dce368e6d8f6b0f4d0e558
+    art_dhash: f938f13eb1399978cb7cab1eb8719accce2d8ccb980c982c9c1db10f841e841c
 - card_id: seven_fold_palace
   printing_id: celestial_edition_15
   files:
   - role: front
     file: seven_fold_palace.jpg
     sha256: f2f438100fd6c86571d07a38bd8b41d0f28142102c437b4e08a2cea3c70a2498
+    dhash: f9b4ca9cf334c26491aab95abe38d21a821ca6dcf658e748eb28e288b6d8f4dc
+    art_dhash: d99ef1d8c0dc1af69d7a992a74c85c69ad89ad836f033b073986dd818d81c186
 - card_id: shame
   printing_id: celestial_edition_15
   files:
   - role: front
     file: shame.jpg
     sha256: 0825c498b917b7ec3dbdb6abba0af5f210f74c2831629695027bfe30660c9008
+    dhash: f8d4e4f490f2a2a2af22e74ae4cc9920db22e700dc80caa0e210e9a8fe807b29
+    art_dhash: 98e020f164f124f36491cf914a914b716961c766cfcdcdc74ce635a3b370f1d4
 - card_id: shameful_tactics
   printing_id: celestial_edition_15
   files:
   - role: front
     file: shameful_tactics.jpg
     sha256: ae863fc3c463b8868cd805b7b81104c2703b29005092f509411d6ee0b726c2a8
+    dhash: f6ace5dcc558d66ad2c4cca4edc8c944db06e700dd28ed48f230f920fe807b29
+    art_dhash: 855b8554950c376d164558e3b256b2eaccd6aad3989dc9d4f3563b221b4bb5c7
 - card_id: shiba_morihiko
   printing_id: celestial_edition_15
   files:
   - role: front
     file: shiba_morihiko.jpg
     sha256: 0c16b25cbca61801b25d663aa1f197ae8c166e2ad03d1c7afdcbe9836097d950
+    dhash: be92b652dbcae30882e296eea8fcc2b0c6facd48d2c8d8b0f3b8f130f0e0f330
+    art_dhash: d3ccb384934653049380b6c04cb3b5e22e4e3dbc18ac68c82bc8ca988bd886fa
 - card_id: shikibu_no_oni_experienced
   printing_id: celestial_edition_15
   files:
   - role: front
     file: shikibu_no_oni_experienced.jpg
     sha256: 1d888ed9a3405b71257ddd8daf4db4721d06ecc84fd69083fed45819baaa8f4d
+    dhash: b392b352a712b70a8744e2d8a1629216fa16e540f6e8f4c0fab0fc60f4a0e330
+    art_dhash: ad19a64da70db64a9f748d56cf56e6c8a2cca1a989738b322612320e6a26e9b8
 - card_id: shinseis_crow
   printing_id: celestial_edition_15
   files:
   - role: front
     file: shinseis_crow.jpg
     sha256: 77e0d4c059ccd657f41b566caafa66c6eb81caf648217c9b62e9174708e7a8b1
+    dhash: 9ab39a92d23ad138f070a0fca6feb09eea4ed968c0f8d8ccb948e93cecd8e0d8
+    art_dhash: b63d683c253cb93cd1b84070c4fc61fc61f6657f66ffe4ff608e782f42572667
 - card_id: shinseis_shrine
   printing_id: celestial_edition_15
   files:
   - role: front
     file: shinseis_shrine.jpg
     sha256: 7d57972b2819be2ca28a60f168d40e0396ecee63215558beff4e7cb2943e1a22
+    dhash: f2bca38cbbf88a30b242a3f2a168b64c9e6af8e0f2a0f6c0dd20fe80fc50e2b8
+    art_dhash: dbce71fc1bd8ae1827533611265327e026e967f965d5457d51ac656627461767
 - card_id: shiro_daidoji
   printing_id: celestial_edition_15
   files:
   - role: front
     file: shiro_daidoji.jpg
     sha256: 8d070922c1b4ae92c987ecca0b5949d499914c8897bc4325095ec2a649c827bb
+    dhash: f294c71c8f048b54effa9e3acf98fcfae31cc4dcf658e768abaaf298a6d8f4d8
+    art_dhash: 0dc10fe98ddfc8f76a3be35b6d9329930937097fc963c5e9ddf1ce76771ff185
 - card_id: show_of_good_faith
   printing_id: celestial_edition_15
   files:
   - role: front
     file: show_of_good_faith.jpg
     sha256: 5fa7ab753f7192488f8e38aa8c39910f26b3f306f65db4bf54affbc29d027eee
+    dhash: f4d4e3b69392969abb0eb316f9c69be49b0acf04eb20ca40cc64f550fe80532d
+    art_dhash: 770136817799259d348d714d7f076b07fb0ae709c6cbf1e3f3e171e333b223c6
 - card_id: stand_against_the_waves
   printing_id: celestial_edition_15
   files:
   - role: front
     file: stand_against_the_waves.jpg
     sha256: c1540c7b680ed248c0f7f939c696b4dae1793657300fe957846947b2dffa23c0
+    dhash: f0a4f556b65e9d6e8d2e8da6e45ad1b0cf10f720f2c8c960fa50fba0fe80772d
+    art_dhash: a74e6e5a6e57ab2729531cd73a23394f358b49ab5b254c65adc8b3d8a19ec5ba
 - card_id: stay_your_blade
   printing_id: celestial_edition_15
   files:
   - role: front
     file: stay_your_blade.jpg
     sha256: 406b4ae2a134c0142e76c9c743146c7bcc41b173618ebef2fe89156d2584482f
+    dhash: f49ce64cae66c766c346a346e8f29830bb02e700d4b0ca28c954ed20fe80772d
+    art_dhash: d97f5e7346338f618b690b612763c76b6341d3e3d8ebd86b1018101810355331
 - card_id: storm_heart
   printing_id: celestial_edition_15
   files:
   - role: front
     file: storm_heart.jpg
     sha256: d750ae360fefd1593035c0806deee3be630c981d023976b675486a6334780658
+    dhash: fb6cf29cd3c6b9a6fde89dc0f4a2f3a2cf2ad704c6a8db54da54e310fa807b2d
+    art_dhash: b366b7e7f7e769b27bcbb3a069b49d659dca196c64f6e4d0e8b7b1a36330a6dd
 - card_id: superior_tactics
   printing_id: celestial_edition_15
   files:
   - role: front
     file: superior_tactics.jpg
     sha256: 8c0e34ca1c1da140644a12f7834e9e79b8cb860c4fa42c75fa87f37f0f14ff3f
+    dhash: f6ace39ca2e2aba2f9e4d268cbe8fb64ef08e700d764ee48cb64ff40fe80732d
+    art_dhash: 5771d6f1e6f1c2f152b151bcfaf2d3769374b27492e593add32ec32e7372d9e8
 - card_id: tamago
   printing_id: celestial_edition_15
   files:
   - role: front
     file: tamago.jpg
     sha256: 7eadf2bab3e6017927e05ac0c6edd5056210e11e716167c032b75768a2c76028
+    dhash: a9d3ac628f808b86cbb0d1c0d4d2f2d8ddcee148f2f0e470f430f824f4e0f310
+    art_dhash: 0f002f840d849b819a828ab4a2b00ac1f1c1a4d1f4d9a2d8b2dce246bcdcad46
 - card_id: tao_of_fu_leng
   printing_id: celestial_edition_15
   files:
   - role: front
     file: tao_of_fu_leng.jpg
     sha256: 670f32e695ff36a8eed1fbbb720a0e97f9223f3502d68d6b46546b482b70e52c
+    dhash: 9e629a0aefc0ee9acf829896b262df30d318c718e23ce458cd50cd28f4a8733d
+    art_dhash: ff016fc0cffcc4ffdf0dcfc29c789b879adb3a1b747b7761f331b3989f302184
 - card_id: tell_the_tale
   printing_id: celestial_edition_15
   files:
   - role: front
     file: tell_the_tale.jpg
     sha256: b6b40152ffaf7d1281a2dcc20d2dfdd3ea318cde3c0740c61621ad85b60c25dd
+    dhash: fab4f954c6068722e616e516e630b9b89f00e700f060e250f370f920fe807b29
+    art_dhash: b802bc0b5601ce212729d629d61be41aed33e2dbe85ce258ea18e198d9bc195c
 - card_id: the_egg_of_pan_ku
   printing_id: celestial_edition_15
   files:
   - role: front
     file: the_egg_of_pan_ku.jpg
     sha256: a9624c9b6064bc20db0caf78132533e1bdc6aeb24a21a31af91d70b380a42c5e
+    dhash: bd239cd291809958b30cb306a70cd1a0d102c168c9a8f650ea50f484f0a0733d
+    art_dhash: 3988b58025885b4c38cc39276727660a670b670b670b4f0ecb06a924a9e0a930
 - card_id: the_field_of_the_winds
   printing_id: celestial_edition_15
   files:
   - role: front
     file: the_field_of_the_winds.jpg
     sha256: 8aff659c18ff0db5394521974c79f3d1d8c08aa83790ef5342ec67febbb70b14
+    dhash: f1c4e8dcec1cf2348e2a870a93fca73ae13ca68cf6d8e560e338e3b8b69076b9
+    art_dhash: f867dcc3b986358ae7020b8311c80dc155920cd10c3b191f21af258d22a6a3b6
 - card_id: the_jade_hand_imp
   printing_id: celestial_edition_15
   files:
   - role: front
     file: the_jade_hand.jpg
     sha256: ed58e747394bdd285694716377241b32e0fd2f4811d411490268d4f7c4dbb94e
+    dhash: 9ec29ac2ceb0caf8d578d7b0c4f8c4e6d94cc1e8c2acc8b8c224ea20f0b0773d
+    art_dhash: cfa8cea89e589e5897f48554252c25a827b8a538857884e88ca58ae390e3b0e6
 - card_id: the_peoples_champion
   printing_id: celestial_edition_15
   files:
   - role: front
     file: the_peoples_champion.jpg
     sha256: 4c0f2bdf8f87adff9f172a40da9048071ad10d94d36618aebc659b88dfb20f84
+    dhash: fa94e98ee746c54cd6dcb4b4b0d2b942bf02ef14c864d8c0fb90f530fa80772d
+    art_dhash: e5a6cf25cf47cd4e0b8e2a8e98ce66ee9cb2453224db35f9f4e9716df1157518
 - card_id: the_twelve_ronin
   printing_id: celestial_edition_15
   files:
   - role: front
     file: the_twelve_ronin.jpg
     sha256: 4d29c3890849f97824a146b3b7f12f191a67ba51b2de06dc09899cc036fa68c3
+    dhash: 9d139ec2caf2e9cacd64d4f08e32d604d54ad968c178e578daaccd2ce8d8e0d8
+    art_dhash: baf19ad9dad9993589a4ca76a43bb4bc8c741e3016537a15a696a4d2a527a94d
 - card_id: the_utaku_plains
   printing_id: celestial_edition_15
   files:
   - role: front
     file: the_utaku_plains.jpg
     sha256: 40839386d0b48df297919749f9360917544f9424819fb8104f26a2d92941c958
+    dhash: e8b4e58c8e64974497ea8f6ac78c8dcae7fca68cf6d8e360e5b8c5b8b69876b9
+    art_dhash: a5c4fa1892e033a0137e13660fcc8f2e87c245f846f0c2e0c2f86675867a073a
 - card_id: to_do_what_we_must
   printing_id: celestial_edition_15
   files:
   - role: front
     file: to_do_what_we_must.jpg
     sha256: ba6eca5f8cf4f2b730baeeed5c4ed49f89a96c2e331f9cdd6cf85ddc84b5fe2a
+    dhash: f4a4e352b6c0f758d6dcfd58d8d8dcd8df2af700d550f6a0f682f230fe807b2d
+    art_dhash: 0f127282ecccdd46ad32ae2c8c4aab8a6d4c594cd35cb2e8b9d8bdc8a8ec2a66
 - card_id: togashi_mitsu
   printing_id: celestial_edition_15
   files:
   - role: front
     file: togashi_mitsu.jpg
     sha256: 7b42f777f8ef9f5aec9abadaa75201661c0c3b15faa8ffb99305065c33c6343a
+    dhash: bcb3bbb2e79ad782cdc0f9c0b9b8bb8ea1c6e1a0f2a8d274ca54d974cd6cf354
+    art_dhash: cf88e78bc78bd7a3dbe1ddc0ddc0d9c065e0efb07b98f99c329f6b4753e749e7
 - card_id: togashi_satsu_experienced
   printing_id: celestial_edition_15
   files:
   - role: front
     file: togashi_satsu_experienced.jpg
     sha256: c6a09aa58aff6737922d8742a9702867494ade798497f0a39c176f20445ccc32
+    dhash: bcf3bb12fe10f890f1d0d270e76ee646d2dae26cf2d0c178f2d4fb30e9e8e658
+    art_dhash: eb08dac8d890b899f0d0b0f0b158d268927a8b3d4f2fc64fee47e663a2d9d3d9
 - card_id: togashi_yokuni_experienced
   printing_id: celestial_edition_15
   files:
   - role: front
     file: togashi_yokuni_experienced.jpg
     sha256: 6eea4f3a7e0eac7aa7bf7bc1ce3d7daa2c26e197bdf2157dcd2f748a06958a48
+    dhash: bc63b312ed4685a8b6a6f6b6a278a1daf1fef540f2d8d068fb70e934d920d0d4
+    art_dhash: 09574dcfad2aa7a426a334a72696eea9e7bbe639627a627cf17d61cbe59af3a6
 - card_id: toku
   printing_id: celestial_edition_15
   files:
   - role: front
     file: toku.jpg
     sha256: d20ca0c2fd840b91cf321b71de386d1e45dce7dadb3a8f1f57106fe010a0198d
+    dhash: b9d2bc52f8bcfa38937e98ee896e897ab8cefd40f2f0e2f8fc10f920f180f310
+    art_dhash: fc8cf5b0fbbcba587239436b91ef996e2cac18e619771374137d0389354e69c6
 - card_id: toturi
   printing_id: celestial_edition_15
   files:
   - role: front
     file: toturi.jpg
     sha256: 766b7c0a4d05ea62223ed1d31e87d9034ca6beb8419f6a87d33eb1fca9785f0b
+    dhash: af53b912811e80bec10ea64692868d46a426e660f2d0d470f830d074f8d0f310
+    art_dhash: 052e48560096151f801f88ad451b46496ee32a833683a3530b470c7744274433
 - card_id: tsuruchi
   printing_id: celestial_edition_15
   files:
   - role: front
     file: tsuruchi.jpg
     sha256: 814ea66525f0807c27e47f331baa4918365b324c92a209425c49547d83a06c56
+    dhash: bb72bcf2a9ce8cd88de495fe93feacbab006fa40f2e8cc70f8b0e534cc68f350
+    art_dhash: f77c099658a418d80cda1d6619e6396a28fe19fe36de553dacb36c8a638a7014
 - card_id: tsuruchi_etsui_experienced
   printing_id: celestial_edition_15
   files:
   - role: front
     file: tsuruchi_etsui_experienced.jpg
     sha256: 9551b4284cbf902d3964fd15b40c473359336da4b240bd365d0518fcf1756d83
+    dhash: bcb2ba92fb02b9808cd09c74d9649330b290fa48f2b8d270f834e938f0f0f330
+    art_dhash: f402f303f3c1738078981cda1cda38d258669064b074f0783324323076987298
 - card_id: unexpected_intimidation
   printing_id: celestial_edition_15
   files:
   - role: front
     file: unexpected_intimidation.jpg
     sha256: c175132895e7093bb85c66bc734d89abf67d9b684ba4ebefa127a6577df19a1d
+    dhash: f864e28aed28af28e824f12afccad5b6db04e700fad0ca50c968fb50fe807f29
+    art_dhash: db04dd24dd041d945f147ab6b8aad920c935e9b5f9a579d4e0eca1b329932a9a
 - card_id: unstoppable_force
   printing_id: celestial_edition_15
   files:
   - role: front
     file: unstoppable_force.jpg
     sha256: 5a2dcb75c8e4c8e2a95c7db2c383323e8472e539e5428cae5fd138df066af1c3
+    dhash: f254e24cbcae9162e2a2f1b293269bc0df02e700da40d664c9b8e910fe806b29
+    art_dhash: eb2ebca77d672b75a571e2f1cab5e181e5dd61b13a3b262a3226336232c11589
 - card_id: venerable_plains_of_the_ikoma
   printing_id: celestial_edition_15
   files:
   - role: front
     file: venerable_plains_of_the_ikoma.jpg
     sha256: d4cf27432f03a3b0af2d90142835afea3bd05453253fc4ace57a027b463fc9a5
+    dhash: b194b49286e48f74db7adefac3fa9cfcdecce69cf418f938ea18e818b698f498
+    art_dhash: cfcd8de78bce9efe98e7dccfdd1ed59f8f9fc39f43db98bf8f578f570f130f9a
 - card_id: void_dragon
   printing_id: celestial_edition_15
   files:
   - role: front
     file: void_dragon.jpg
     sha256: c8d659c5dd718e98e97e196e6b83c64f643d0b5696fe4d98eb78c09abe1ebb19
+    dhash: b0d2b032a054a0bedd8ebdc4b4ce8dc0dee8fd48f2a0dac0fd30f930e1c8f310
+    art_dhash: c251443a60b8e5cfa0e799872987388a6cca6cc678ce79c611a085f85668b4e8
 - card_id: wandering_budoka
   printing_id: celestial_edition_15
   files:
   - role: front
     file: wandering_budoka.jpg
     sha256: f9e59fff12c9efdb31de19637cd5e0e5aea018c379ccbcc5221a62bda30d5e49
+    dhash: 9db3ba92cb74c71aab8c9256e364e248ed289960e9a0cae4c1acc8acccd8e0d8
+    art_dhash: 9b76b3a887118b575a2653463356b255e6e3e772e766c264ea6cc918e9b4cb2c
 - card_id: wedge
   printing_id: celestial_edition_15
   files:
   - role: front
     file: wedge.jpg
     sha256: bbca7b0cae0d594703df98a9404f2a47554d62ab96190147cf63cc92ed61c33b
+    dhash: f8d4f43cdcb0a53ce5bcf09aa88ea0cafb0ee700de20dd20f510eb58fe807329
+    art_dhash: 7857b098dc8e8ed64b2cc92e89bef9b6f0dde2cd4addcad7d9cf61cddac5f4e7
 - card_id: wisdom_gained
   printing_id: celestial_edition_15
   files:
   - role: front
     file: wisdom_gained.jpg
     sha256: e7bfec54c853fde72f4d335396255efdf404922e9386315d94f9ac9e4e5703a6
+    dhash: b3b4b09ce738e670e66ac848c7cce70ce29cc69ac9bed5a6cd9689c2d69864d9
+    art_dhash: 872ccf3ccf18ce48ee64c6b1ca751a64886c986c98c68f46cf04cd8ccd8ec296
 - card_id: wisdom_of_the_keepers
   printing_id: celestial_edition_15
   files:
   - role: front
     file: wisdom_of_the_keepers.jpg
     sha256: 37e6eca77c4c81922eb8a6b62ad357918a776ebb7724a1aa9fc9929741bcec51
+    dhash: bad4aa5ee5b0af60fe4afbb2bf06ff0ee318c69acdbae5bacdc2cdc2c79864d9
+    art_dhash: cf78cdb0cbb04fb81f20ed457e4dfb8dda9cf3117b236f03de0bfe8de16573f9
 - card_id: yogo_junzo
   printing_id: celestial_edition_15
   files:
   - role: front
     file: yogo_junzo.jpg
     sha256: cbca7d71dfb9db60ce4f1cc16a7dfddd85e65d6269e9928fe7bf88b413f02ca0
+    dhash: b2d2b1329d8ccd82d380f3a0c868d460ad58f28ce2b8e0f0f9f0e914e330f310
+    art_dhash: 7b8e3d8a198293c88ba0a3c8638aa31091a48240b14ca864986076606d48cd8e
 - card_id: yoritomo_experienced_2
   printing_id: celestial_edition_15
   files:
   - role: front
     file: yoritomo_experienced_2.jpg
     sha256: 682884458a4de50fe7a03db6bf65c1b2a00f3f3c9712e8773d58219213f5b4d5
+    dhash: bad2b872fb40e738e6b8f4b0e1389716837ce948d2e8f070f8b0f130f9c0f250
+    art_dhash: fb20f140a53c473ae738e5b8e4b8e4b8e2a8e128e958eb3b0cd2927e427c037c
 - card_id: yoritomo_saburo
   printing_id: celestial_edition_15
   files:
   - role: front
     file: yoritomo_saburo.jpg
     sha256: 0040cbca0938d7d6aeaf262813b554bcf311dbdf2dcfed132791e788a7825013
+    dhash: ba72bd12b952d1e6b34aa138f170eacac93eed60f2a0e078e0b8f130f0e0f130
+    art_dhash: 3958796979e0b3b2a6a3ab51634e691c613c6179e372ea54f2c9e49bcb37187f
 - card_id: yoritomo_utemaro
   printing_id: celestial_edition_15
   files:
   - role: front
     file: yoritomo_utemaro.jpg
     sha256: 56ef96ef092f39c333846d17b89e52740543195c4e48025bcacba0b9fb8da3c4
+    dhash: aa72bd129338f130878e92e4acd2ccf8aca2ede0e2d8cc70d5b0e930f4e0f310
+    art_dhash: 3378353865b0e51a658e058f07e526e42dd46cda2cda2ce8adfcadb9acb1a8b5

@@ -6,351 +6,469 @@ images:
   - role: front
     file: a_samurais_soul.jpg
     sha256: 86763970f8d0f1e5b4d2200a57dc799b921dbaa51f2b8bbfad448496f5aa1803
+    dhash: 99a39ce281e4b8f0e2708290a470b8f0f330c71cc6ecd544da94f920f0b0633d
+    art_dhash: f3f285e21ee07af0f8f0f078e438e4b8a5a887c88548e428e0f871f0e1f04398
 - card_id: a_warriors_brutality
   printing_id: the_currency_of_war
   files:
   - role: front
     file: a_warriors_brutality.jpg
     sha256: 4bf578b04a26a5a4ded6e0808fc01f6183b06b93fe668beb868df824add499f8
+    dhash: fab4e8cef8c6f8f0b9bab198e9dcb1f2ab2cf700ee58e2d8c420ed28fe807b29
+    art_dhash: c5c7b0f748d12cec70faf1fdd33d51b450d4658e69ccd1caf1de21d761b051b6
 - card_id: advance_warning
   printing_id: the_currency_of_war
   files:
   - role: front
     file: advance_warning.jpg
     sha256: 8f3b73c624acaf87c0f553ab2f77c222a210cf05d64782900cb5616ccd8648f3
+    dhash: f26ce58cfeccf9ccd9cc98e4bab2b4f09fa4f700da44ea98e610ea28fe806b29
+    art_dhash: bcdeeccef766e1e6e9c6b9ee39ae58ec70d270f632c373b1767164f16d792d92
 - card_id: akodo_kaiken
   printing_id: the_currency_of_war
   files:
   - role: front
     file: akodo_kaiken.jpg
     sha256: 06ba4e9e3b736725627433db3d6a5cd116471f8025660338d20704e79836a4a4
+    dhash: 9ad39a9af138c9589e0ce7f8f6b49282c306c31cc6ecdb64e9b8d964f0b07b2d
+    art_dhash: f26ea9684bcc924c893b0c3d3f0d73a6ce59f2a48452b6b8f8c9f220369383e3
 - card_id: allied_efforts
   printing_id: the_currency_of_war
   files:
   - role: front
     file: allied_efforts.jpg
     sha256: a3f1450870c835b212991b82bc5ec5747af01b0d27a5efe6118c99f5938642e4
+    dhash: f934f13cde24b6a8b56a9346dcf2ce74cf02f700daa8e538cb40fd20fe807b29
+    art_dhash: 6b30ae723cb276cc6eace438e16d672d270f932354b3b1d138d11e5b8e7a9e69
 - card_id: another_time
   printing_id: the_currency_of_war
   files:
   - role: front
     file: another_time.jpg
     sha256: 3818b38d2feb66d665048177f6765c968690aa9a3be97bf9a15e553264dc249d
+    dhash: fab4f1d89b589ee4aef8c7f28daacc6ed3a6e710d554d864eaa8e540fe805729
+    art_dhash: 33cc358c3f4a3eb236f64efc4eb4cef08d5a956845b99fb58d16985dba77a6b3
 - card_id: ashigaru_archers
   printing_id: the_currency_of_war
   files:
   - role: front
     file: ashigaru_archers.jpg
     sha256: e94c9ca168aa369f80f4a98a28305897120c274e0d12e9d974a7a2014fc3ed3c
+    dhash: 9bb39982b696e2b6e53c837ee23ee4caeca4d324c1f8d374c4fcc8bcc8d8f0d8
+    art_dhash: e69ae6d3869be63ec726c92e897ec21c162de63baa2bcaa74a45cd9ad4a2f697
 - card_id: back_to_the_front
   printing_id: the_currency_of_war
   files:
   - role: front
     file: back_to_the_front.jpg
     sha256: 96b7f51f4e4ff57e6bbfd49674b6ebea1699423feee2b4a29020ccace242009d
+    dhash: f554f64cbc7ae472bc1a8b52e656e2c0db22f700caa4cd68e558e5a8fe806b21
+    art_dhash: 7e7c6c7decbdcdf1cc334e995d0c3928b8284f08cf594663469b86c640c0b0b1
 - card_id: block_supply_lines
   printing_id: the_currency_of_war
   files:
   - role: front
     file: block_supply_lines.jpg
     sha256: bbd5a734d20a6a63b2828103239366b41a5b1d503c320a92a03162ca2f930aa7
+    dhash: ee9ce66c91c2ed4ae5b2c0fae3fa99a69e8ef700dd24d6e4cd44fb60fe807321
+    art_dhash: e2c132c13065d8c5d929cca9c5b9d499e1c9a0fd867de365b1ef1b8119d31c87
 - card_id: breaking_the_rhythm
   printing_id: the_currency_of_war
   files:
   - role: front
     file: breaking_the_rhythm.jpg
     sha256: 4f2e9f3b98657a5f7a228cd0e6c0c944eb2624399c72de61bf6f0b729886b9f9
+    dhash: eb54e156e124e2b0f44cfecabcb6d71ecf0ec704d4d0d5a4d290e930fea07729
+    art_dhash: 8061c143e33ae418c22c8eaa9c6ee64ed1ed1ced74db6cbb523fa73b2b0d4b8f
 - card_id: contested_market
   printing_id: the_currency_of_war
   files:
   - role: front
     file: contested_market.jpg
     sha256: 98dba1b1eb920f0fb253312e88ad446533ed252427ef42f7fa89c6cf8a20725a
+    dhash: b4e4e29cd39486b4c7c693069e98cd189b22e320e2f8f0a0e8f0d974f320f2a0
+    art_dhash: 66e866c806d80e990dbb0db9ada117c107e9778967435e8771c76e0c5e45398e
 - card_id: counting_house
   printing_id: the_currency_of_war
   files:
   - role: front
     file: counting_house.jpg
     sha256: 8227db0ede40fafd0979d0179919b8f8b5fb5a50b3d93d39f2cfd3a07428020b
+    dhash: b2b4e1088f80f370dc3cf776f39ae7629b22e320e098f4b0cca4e964fb30e2a0
+    art_dhash: 9f042f885b92e790c8e0ea38fb3a1a3c5cb7ab71ac29a6a5abcce3cea59cad74
 - card_id: daidoji_kinta
   printing_id: the_currency_of_war
   files:
   - role: front
     file: daidoji_kinta.jpg
     sha256: 6b9f7a0cd6f4b7c4dec30e60836df5be2ce3c6f37f2033a77db46161df0724f0
+    dhash: bcd3b252f42cb90cc4ecb6dcb74c9752ba32f946f0f0c9f0cad4eb9ce538f250
+    art_dhash: cc7ce81d324cb32cc96cddecb4cc36dc679c451445044668475b6f3b6a3b7a2b
 - card_id: daidoji_taenaru
   printing_id: the_currency_of_war
   files:
   - role: front
     file: daidoji_taenaru.jpg
     sha256: 887da1a83e4edba3e59a10e28b18ab58ec9ff8971705682b78d910b586ee02d3
+    dhash: bad3b312cb02c04af04acc9ac4b4e280e790f950f0f0d0e8c9d4ea9cd450f250
+    art_dhash: 1081c243c945a649e345e148e05188bb8c99a93cca34c6b4e4e3e589e758ee91
 - card_id: daidoji_tametaka
   printing_id: the_currency_of_war
   files:
   - role: front
     file: daidoji_tametaka.jpg
     sha256: 914d67e583a7e0fd53f14f25a164af6d0302c5e493a772555c0eb80cbfab62d3
+    dhash: bad3b75aeebabe40bd22af3caf3c99fc8ddeed58f2d0d9f0dad4e2bce538f250
+    art_dhash: ceefecbe7a14be502c62a9204f3a4c1a2f380f304f3c357e38de79de2bde8ddf
 - card_id: daidoji_tanshi
   printing_id: the_currency_of_war
   files:
   - role: front
     file: daidoji_tanshi.jpg
     sha256: 4688eaf142c3e0154fe4ce2f4d2fbb67992d4a5d9e26a21333fd6cf2ea644e07
+    dhash: bcd3b512b2f0bc74886e8842aa60cb48828ced40f2f0e9b0f170fb90f160f250
+    art_dhash: 527362f038f068751462386a906b8c63384158617b6013408a08920ca28c8294
 - card_id: destiny_has_no_secrets
   printing_id: the_currency_of_war
   files:
   - role: front
     file: destiny_has_no_secrets.jpg
     sha256: d88363efb655a84a49fcf90748937955fb4fb25ab5f943bd670080e09281ccea
+    dhash: f548ee9a8d1c991ef33a8338e11af370de14f700fa50fa40d554f960fe805b29
+    art_dhash: 931b1b3b1f2c3b3f631f721de33de73dc71e1a9ea9b8d12de10df715f674849a
 - card_id: discretionary_valor
   printing_id: the_currency_of_war
   files:
   - role: front
     file: discretionary_valor.jpg
     sha256: 1f88a909cf33257c86b357e0ede428f9e59af12176b6c7781f534a7efc2fb10b
+    dhash: ecdce6e4cc86c63c9b74ad94acd4ecd4bf22f700fa28faa0eaa8e6a8fe804f21
+    art_dhash: 0c678c838dab8da88cbe677e732b513a5b9a7dda5ddb4dd44cdbc8dac99ac8bb
 - card_id: doji_shimada
   printing_id: the_currency_of_war
   files:
   - role: front
     file: doji_shimada.jpg
     sha256: 9e3b86a6455e5f0ebde40c54214a4131a4757e25a4a9f42d1724da4a86fbb535
+    dhash: bcd3b252bc808a508608c72ac18ee188b8c8f2d8f2f0c8f4e2d8fb90f160f250
+    art_dhash: 768815c896789958164c1618962c87388323c386c18ec38fe38ea188b0ccb0b8
 - card_id: drawing_first_blood
   printing_id: the_currency_of_war
   files:
   - role: front
     file: drawing_first_blood.jpg
     sha256: 8f9b7c7a3c9e20a28dbd834209e79cd53e9189fb28ae971ff38277db51207e62
+    dhash: e858e5aede76b71e8ccac9d68d968d96af26e610f260d470f4a2e618ee807721
+    art_dhash: 99d6947af6386719e58fa4c75a719b4c9963999319cb1bcf9997998f5b934b13
 - card_id: fall_back
   printing_id: the_currency_of_war
   files:
   - role: front
     file: fall_back.jpg
     sha256: 3e12a4097ab790253ea57debb315ce0eff720d125367125e829967c842c5d2d8
+    dhash: fad4e93c959eb5b6c274c6aca6348a208f20f700ccc8cea8ea28e1b0fe807b29
+    art_dhash: 1d9fa99f258f65b7d3bbe6da946aa72ba6a68ca68cb2ea2a533e533418341c92
 - card_id: family_library
   printing_id: the_currency_of_war
   files:
   - role: front
     file: family_library.jpg
     sha256: c1ccfff8111e216830612e3ce1164c1048d25b4519026c0fa61a203d40363f88
+    dhash: b2a4e19cbd3edb1cb068b898bc70ae1abb2ae320f0b0caa4c4ece928f3b0f2a0
+    art_dhash: 992ce61e51873bc7622eb36ef0b7e4a4e264e2cce09ef08cf89cf878da29dc8e
 - card_id: farmers_market
   printing_id: the_currency_of_war
   files:
   - role: front
     file: farmers_market.jpg
     sha256: 7d7e5f37848d44bdf92671a6b8fdfa471fb751e90a6ff58df5249e783efb4cf0
+    dhash: b6a4f1ac9c38eb88cd00e930ede2e742ab22e320c4f8f0b0f8e0eb60f320f2a0
+    art_dhash: 32f6327c5832d58e95c6b7421102492a48ea99aad338b3b89af88f3087628e08
 - card_id: fortified_docks
   printing_id: the_currency_of_war
   files:
   - role: front
     file: fortified_docks.jpg
     sha256: 7b5c266078e9df4f73df7138dfadaeec8fbf1186cd25fc4a2f8400c8dac5b430
+    dhash: b0ace08cc5ecb3c29320b286d3a2b1569b22e320e0b8f6f0e9d4e524e928f2a0
+    art_dhash: 011f11ff0ff2a7e0d7c56ec476206a3063a8edaba4a1e0b1e49165a463b41045
 - card_id: frontline_encampment
   printing_id: the_currency_of_war
   files:
   - role: front
     file: frontline_encampment.jpg
     sha256: 03d210a3bb98ad1c88cc797d8d7ac81c3bdc13a67b34b2b7115f1e4a9813538a
+    dhash: aa40e10ee788e1ce81e8a6d6cb5ed71c9f0ae320f3b0d474e0ace158f320caa0
+    art_dhash: cb868b866b8141c6e1c68ac119f603f60fe98dc988cd88e517aa366e276b2f26
 - card_id: house_of_exotic_goods
   printing_id: the_currency_of_war
   files:
   - role: front
     file: house_of_exotic_goods.jpg
     sha256: 4b2e5264c1768af76bbf7d4d300d2e0f45ef8da2398db4cec570b048d1d42f28
+    dhash: b8aae526a408cd38dc14d430d146db40bb22e320f1b0dcd0f860f920f920f2a0
+    art_dhash: c044c8048c1f9c129412b0192811b959684b6810e8196179714b214327e031e0
 - card_id: incapacitated
   printing_id: the_currency_of_war
   files:
   - role: front
     file: incapacitated.jpg
     sha256: 25d482215a7eceadfc76967e3281f209e1efd5716a6cfd2c675f6d9a0f266f6b
+    dhash: fa2cf09cdd4c9812ba6cb46ec4b6e094fb8cf700e558e0b0d264f160fe807b29
+    art_dhash: b9cefd46b576b3173831f04c30d74a564277e4b6a8ba8cb94c9bc49882cac0ca
 - card_id: kabuki_theater_troupe
   printing_id: the_currency_of_war
   files:
   - role: front
     file: kabuki_theater_troupe.jpg
     sha256: 4f5498748b676c3ea371aeec53c2828d3f995fefbb14d58f8554b9f1e36cf8e4
+    dhash: b1dcea62dd32cf32ab36b336f336c3c6ab22e320faa0e1b0e1b8eb40f320f2a0
+    art_dhash: 3b2c2b5d631813151f111d19b719170b6719671b661be719c711071123810381
 - card_id: kakita_ibara
   printing_id: the_currency_of_war
   files:
   - role: front
     file: kakita_ibara.jpg
     sha256: 43a552423499d4add9644fb8b02c6d00d51f8d5383789cf7b1eb6dd2dabd976e
+    dhash: bd53b1329c12fe36f8b6cac2dd42cfcab866fb40f278d1f0d2d4eb6ce528f2d0
+    art_dhash: 39193c1a7e137e32f8b3f0f2b0a2969092c1b2c4bd45a783cfc9c947b06378f2
 - card_id: kakita_izumiko
   printing_id: the_currency_of_war
   files:
   - role: front
     file: kakita_izumiko.jpg
     sha256: cf044e499c99222eb3cf39440871cb8ebf76dcf45080583a3f81173a448bcfd1
+    dhash: bd93b732b250949c88389b20eb98b21adc30f358f270d1e8d170d914f160f250
+    art_dhash: 627164d834d23c960c882a39123113347364c78efb9863197a197c3afc38b93a
 - card_id: kakita_mitohime
   printing_id: the_currency_of_war
   files:
   - role: front
     file: kakita_mitohime.jpg
     sha256: 96cab418fd1ce6f551146e2131a83a464410b1c2bdb74913b047c6e3415803f1
+    dhash: ba73b7128e9c8e4acecaada8c6aca1dc91589974e2f8e2f8f1d4d26cf160f250
+    art_dhash: 2e9c0cdd1c4d1e549cd79ad64ec48bac49bc8abacecee4fc01ccc1cea3cd3358
 - card_id: kobune_port
   printing_id: the_currency_of_war
   files:
   - role: front
     file: kobune_port.jpg
     sha256: bc07030d9852f20c19b65ee2bda0728ce0c8838415eca39f7e448e68da612bd2
+    dhash: bba4e2dca012b802961291229722c362bb22e320e8a8e4d8e4a8f330f320f2a4
+    art_dhash: 03d9081ac00ce00c72547a9064886c88688061006110631033900f1007102310
 - card_id: marketplace
   printing_id: the_currency_of_war
   files:
   - role: front
     file: marketplace.jpg
     sha256: a04725550af6fb3971f88c2a724c7c24e3a1e2f745318b977c7cac284a998a06
+    dhash: baf4e0bcb7849eec827ad330b32ca358ab28e320e8e8e2d8e570f330f320f2a0
+    art_dhash: c1e5e3c46e817ec77ca474b2d27c463546145778665a62aa8626e337ae76864d
 - card_id: medium_infantry
   printing_id: the_currency_of_war
   files:
   - role: front
     file: medium_infantry.jpg
     sha256: f3e018e66fbd5b2120f7baffdaa074e421b62f7840ef94e53044eae05d6ad790
+    dhash: 99639892fa14be16f612c61af1c08b38b488db28f2e0d294c92cd92ce8d8e8d8
+    art_dhash: f41afa0b6e0b7a03be03ef11c61a960b144d2544e3e1a7310f345f207d22b4d4
 - card_id: planned_departure
   printing_id: the_currency_of_war
   files:
   - role: front
     file: planned_departure.jpg
     sha256: 7d9b9a60f74ed38e30cea557d47a7dda53167940f512a76254024c8113061fe5
+    dhash: f64ce32cf020c120c11cc250ca10e048db00f700ca4cc88cc954eb20fe804f21
+    art_dhash: f926c824803482348130213c202e80488248864822499408540844284144914c
 - card_id: reinforced_parangu
   printing_id: the_currency_of_war
   files:
   - role: front
     file: reinforced_parangu.jpg
     sha256: 9e0a00867f759ff2b5eace744834a088fa8b539c3d3a9b48bc9ea4a18bdac6c1
+    dhash: 99229982d878f98ab802981af762e3ceeb1ec71cc6eccea8ed68e530f0b07309
+    art_dhash: 700e901cd064d0c573017201380138019003301da579e573c6e7c247cb87d39f
 - card_id: ritual_preparation
   printing_id: the_currency_of_war
   files:
   - role: front
     file: ritual_preparation.jpg
     sha256: 092d84b859583641937509910b45cb3218bc0c5e1e197877849e984a10c3f36a
+    dhash: f4cce3bc99e2dbb6cf32bd22fe06fc02df20f700fa60f650f4d2f920fe806b29
+    art_dhash: b2c8336131a19b91b39b971d8f1c1f133d1b7d296f89ee0afc03fc09d9a5a469
 - card_id: ruthless_determination
   printing_id: the_currency_of_war
   files:
   - role: front
     file: ruthless_determination.jpg
     sha256: 01ae90c20a62adf84d0ba8ec648cd729458dfffe076815765a092f42300c9988
+    dhash: fad4e7c2df20dcf0ee60e308ee38f978df08f320c148d2a8db24f484fe804f29
+    art_dhash: ffe0afa0ff10bd98fd58fc78fc74cee58f04430cbcb4debcd628743479743d4c
 - card_id: second_city_harbor
   printing_id: the_currency_of_war
   files:
   - role: front
     file: second_city_harbor.jpg
     sha256: e128037416fb07dc5ddef573433b3df3be86ae5c065835b508299bf7478d4041
+    dhash: b84ce30ce606a07a8d7c9c54c3cec736bb22e320e2b8f0b0d8e4c168fb20f2a0
+    art_dhash: c725e6a7cd819903a17d1a6c1d1a0b857a72786b792f0aef4ee103e98e1fb43d
 - card_id: singing_blade
   printing_id: the_currency_of_war
   files:
   - role: front
     file: singing_blade.jpg
     sha256: 50fd6b8f32bbec4e718e15a9fd7142883ac0cf54a8db3cba2f3b2a5e1cd76661
+    dhash: 9ab39892f9a0da2cf532c31ccce2b180f520c71cc6eceaa8ca94ed58f0b06725
+    art_dhash: d9a83b1151229e34aea6a43aa931a112a30a8e6e8cb89cf05bd153c4618481b2
 - card_id: small_library
   printing_id: the_currency_of_war
   files:
   - role: front
     file: small_library.jpg
     sha256: d4c54e176d3999fde1cbedc46e614cd605e566b43e88f12deec2495dd43fa361
+    dhash: bab4f1b8be3ed328c29cab88ab488f448b22e320daa0d350e0b0e2b8f320f2a4
+    art_dhash: f096ee1e1fda876d43b55336a6ba07ad53a5b79443ce13ce93ce9b661ce21fe3
 - card_id: sons_of_gusai
   printing_id: the_currency_of_war
   files:
   - role: front
     file: sons_of_gusai.jpg
     sha256: 848ff70717742cd7f0c30379630c48f0fe3a0a703e1e8d42f28c7e34ce154b3b
+    dhash: 9a239992be889d8add94cf9493d0c2f8f2e6d326c2b8cde8cd3cc8bce8d8e0d8
+    art_dhash: 6e2c6aac298dbf83dd04b9d2bd92bf928fd327d0a1dc89fe89bc6ab4eef066e3
 - card_id: sparrow_clan_aide
   printing_id: the_currency_of_war
   files:
   - role: front
     file: sparrow_clan_aide.jpg
     sha256: a2e6926e7696bf22dcd1ad977c079c10afa90ea9e6971cd642e9f467831a7581
+    dhash: 9e439ba2fe26bf34dd34fe74fe76ff7cf53ad33ce2d0cb54c8bcc9ace4f8f0d8
+    art_dhash: fa17bc32eb326a366b96bbb7bd36d536f676f67bde37df7ebf7ead74ed3df52d
 - card_id: startling_lessons
   printing_id: the_currency_of_war
   files:
   - role: front
     file: startling_lessons.jpg
     sha256: e9332c110275284cb8cb504135e67f3c8098998bba8c28cd20244238f0bef759
+    dhash: f5f4e58ce580e388d230db30cf38f4a0ff22f700dba0c8a0fd62f560fe806b21
+    art_dhash: 5b11c910c711c714c315a734b6b4b7b05710371437341f369e38e831a9a0efa1
 - card_id: steal_an_advantage
   printing_id: the_currency_of_war
   files:
   - role: front
     file: steal_an_advantage.jpg
     sha256: b8b18b00f274f33c8ee375feea5ee61b4df2f386174208bd84cf8904a2e85031
+    dhash: f56ce714f7a0bfb4a738876897069b8eef2cf700d2a4ded4c8e0e518fe807721
+    art_dhash: 6f38af90ed916b925b9a5f186f289f2d4f644b30271827233603378b33179bae
 - card_id: strength_of_my_father
   printing_id: the_currency_of_war
   files:
   - role: front
     file: strength_of_my_father.jpg
     sha256: 6b0cf0321772c8bc703ee139505fda8e607d6924113df13c135bc3f854e69816
+    dhash: e954eab6fa70e462f2c2f8c2f942fa60fb20f700cf58e4b8d2a0f930fe807b21
+    art_dhash: 74397a396a296ca94c6166c966e1722574e974a1e5a9f949f361f621b430e1d0
 - card_id: tarui
   printing_id: the_currency_of_war
   files:
   - role: front
     file: tarui.jpg
     sha256: 78b6c2cc8f272e4a19073e77a395b07b273462c48740811925bbbee035b4a971
+    dhash: b9d2b452bf1abb589882f31ea316a622ba18fd48e2b8f540f530f520f180f2d0
+    art_dhash: 6e127e0d760d52583a691a919a87b7176b1f63176a1c4f53460350795a12751c
 - card_id: temple_fortress
   printing_id: the_currency_of_war
   files:
   - role: front
     file: temple_fortress.jpg
     sha256: d815a654083e0c3fff7d60f6427ed3d15a26e8124bfdb14571dae13b8c52ec0b
+    dhash: b654f19cf9cced06ef82fb02994afb608b22e320cabce2d8f0b0d364f320f2a0
+    art_dhash: e3b0faf2f162c573d9539bc3ec908990bf08bf233713f60ca944212465723452
 - card_id: the_esteemed_palace_of_the_crane
   printing_id: the_currency_of_war
   files:
   - role: front
     file: the_esteemed_palace_of_the_crane.jpg
     sha256: c9b101a7f4fe81942643d7741b004c06f51090a1ed5f552d143ba5c2ebd54a03
+    dhash: e49cf97ccbe4d6f4efdaaf6adad8faaafabcf6dcf6d8e5e8e3a8fa48b6d8c4dc
+    art_dhash: 456e593e531f671fe739c7d5ee9c679d366c2d88bca9dca17daa79a7fdb6ffb3
 - card_id: the_eternal_chase
   printing_id: the_currency_of_war
   files:
   - role: front
     file: the_eternal_chase.jpg
     sha256: 173cf6eb09796f694cd4ccebee619d3be48366fb131b5cd09cd3b0c282bcdcf2
+    dhash: e59ce4ccd6c2dd40f8e4f1e4e350e724ff06f700dba4d2a4fb00d130fe805b21
+    art_dhash: b5c23ec334c07942b960b8e078e0f0e665e273527b50e658c6d0c396e722c703
 - card_id: the_fruitful_port_of_the_mantis
   printing_id: the_currency_of_war
   files:
   - role: front
     file: the_fruitful_port_of_the_mantis.jpg
     sha256: 406f3dcf7bea6a67418f82aaa08c175cfe7bd73144048ca2584d802d917781f8
+    dhash: b0f2712058655c657f9b779b53ed73cb6d4d468d76b960a96159613926b9069b
+    art_dhash: 4c1c9c4e3ece3e0e6e92aef3f3a373b379e879f85bbadcfef2fef2fd78f17ce8
 - card_id: tsuruchi_jinrai
   printing_id: the_currency_of_war
   files:
   - role: front
     file: tsuruchi_jinrai.jpg
     sha256: 3afddb207a2ccdcfcb8f47eb5910b035f24f955607616049b029e78d933dd478
+    dhash: bee2ba92e3dae9b6ac9a96ae95b6a71ad394f970f2f8d870d4b8d17cf8e0f2d0
+    art_dhash: c3eac32ad18ac9b6c99748d78c9e843e23bd35b76d934e194f1d2b94c396a7d2
 - card_id: tsuruchi_satou
   printing_id: the_currency_of_war
   files:
   - role: front
     file: tsuruchi_satou.jpg
     sha256: 12240abd619ec1c29171f3a0baeb624c8db1fbb6da99fc61836594816e8422b2
+    dhash: aed2bf92e844e840e8d8e2bcc6a0bf00c700f940d2b0cc70c8b4e138f0e0f2d0
+    art_dhash: d244d022f060d040c142d0c8d0fce8fec4ae26a186b04e403750bf208f00a604
 - card_id: tsuruchi_taito
   printing_id: the_currency_of_war
   files:
   - role: front
     file: tsuruchi_taito.jpg
     sha256: a08b93952d283134ad5999f0fbb1f5894795580aed9cb01d1128220248a6a5ec
+    dhash: be52ba92a3e0ebdee4faede2f3f2e3f0d9e8ed68e2b8d470f0b8e134fd60f280
+    art_dhash: 43e8c3e0c3eac7eacddeecfce5d9cff14ff021baf3d7f3f1e3f8eff2d1f0af7c
 - card_id: yoritomo_raiden
   printing_id: the_currency_of_war
   files:
   - role: front
     file: yoritomo_raiden.jpg
     sha256: a05f14aea1b5aca01b5fc04c4b949d28d37956f33fd4acbc1507cb16870e567e
+    dhash: aa52bf92f131fd28fd88f9b0fdb0b8f0b40eed48f2b0e470f0b0e930f4e0f340
+    art_dhash: e031e131f322f928f968fd08dd88dda0fbb0e9a079b458d070d06062648a5c0e
 - card_id: yoritomo_teihiko
   printing_id: the_currency_of_war
   files:
   - role: front
     file: yoritomo_teihiko.jpg
     sha256: 03ddec4e8028e9afabb120c51801682b29c90fae1d15ec440c1e23d38b08382d
+    dhash: ba52bf92d260f22ad10cd14c884688328870ed60f2f0f268e4b8e978f0e0f2d0
+    art_dhash: b248a261a279b22bb30fb30c930c914e1144114712431493113b103910751070
 - card_id: yoritomo_yakuwa
   printing_id: the_currency_of_war
   files:
   - role: front
     file: yoritomo_yakuwa.jpg
     sha256: 133073aeb2d3ce7886f7ad48815d398a9ac204ee331acc3c9fac4da2bc695a34
+    dhash: ba62bdb2dffcbd48fd78bad4db92b13ea146ed48e2b8f268f8b8e834f0e0f2d0
+    art_dhash: bbf3bd9c3ddebd4cfd7cf97876da72d452d0d291d2dfd69f737f22ab654f634f
 - card_id: the_esteemed_palace_of_the_crane__back
   printing_id: the_currency_of_war
   files:
   - role: front
     file: the_esteemed_palace_of_the_crane__back.jpg
     sha256: 4f2f713ffe5ab25c4cd885f5911f196ae2c00453d6b8bfadcaacbf8a8358eecd
+    dhash: e4d2f17c73d54385038b40cb70d97c8b7fcc66cd665965c92ba962a936d904db
+    art_dhash: f0f2e2f282e0c9e080b022b08a30c138ec9af819f030d231be93be9cbf71af70
 - card_id: the_fruitful_port_of_the_mantis__back
   printing_id: the_currency_of_war
   files:
   - role: front
     file: the_fruitful_port_of_the_mantis__back.jpg
     sha256: 592df3c73949f059aa5703cf7edf5c66efa2aef675d76c98acc54893ce34f65e
+    dhash: b0f4f13ca23ce6348e3a9e3a9a0c9c8abe6cc6acf6b8e2a8c94ce118b6b0468d
+    art_dhash: d18b61a3639355934e574ed78ee5c7c45f475fc38c90ac8498a81e71d720772e

@@ -21,6 +21,8 @@ yasuki_core.database
     get_connection_string
     get_creates_for_cards
     get_db_connection
+    get_hashed_images
+    get_printings
     get_prints_by_card_id
     get_rulebook_proxies
     init_pool

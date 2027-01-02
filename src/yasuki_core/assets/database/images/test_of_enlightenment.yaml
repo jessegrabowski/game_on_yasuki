@@ -6,741 +6,989 @@ images:
   - role: front
     file: a_clan_divided.jpg
     sha256: c6baf99f25bb3909815472f4724403627197011bfbf15b13138265c2e5e68a83
+    dhash: 8e8cc15cff008c18aac2bc8a9da6b726b4229cacece4e934f56ce58ce0f0bed0
+    art_dhash: 5c139c4dba597ce5d4e5d4d4ecd2f8d27c9169b369b2eb326739663bea357956
 - card_id: a_clan_united
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: a_clan_united.jpg
     sha256: 51de5b7e923c83f632e4f39fcdae756c44870c9a57e9271da7f7d045cd444f79
+    dhash: 860ec57cff00f6ccd934c572ab3ce31c8736ad24ece4f674f34cd494e4e03ee0
+    art_dhash: ee4e4cc70cd7119b213b4919417955dd57b50335830fc3afc2cfc31f0d0b0d2b
 - card_id: a_long_journey
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: a_long_journey.jpg
     sha256: cb47840abaa2a044d131acdac02631353ad53cb7381db004659a5f3fa2119f88
+    dhash: c286e578ff00e19cc192e3f2c1e4e3c2c2c6e7deec64c66ce694d44ce4f03cc0
+    art_dhash: 858289caa1c591c993cbcad9c3fdc5f187f1cbe283e1c7f186e187c146c9c6cb
 - card_id: a_quest_abandoned
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: a_quest_abandoned.jpg
     sha256: 9c88877803eba97788d343b3cbf637fa293829bc6bec6f5dafb5c15de1d75fe5
+    dhash: bca0c95c9686ab66ba32b142bb02b80abc0e98a6bd2ac55cd24ce2fca0b88884
+    art_dhash: 8b23d330a619a619b418f921b321e320f329f209f215f114d023d846dc197047
 - card_id: a_sages_counsel
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: a_sages_counsel.jpg
     sha256: fce1474cf5e3a4c9b3a746aa8ff462fc360f234069349dd6117cb3798470e7d4
+    dhash: 868ce13cfd00ff78fa74e2fce470e638a37e933cece4e6d8e6f8f6d4e4e0bca0
+    art_dhash: ff2cfb7aff7dae7df27bd23bc69ac65ece7fcd79cc39ce39ce3fc63d533d763f
 - card_id: a_scorpions_wisdom
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: a_scorpions_wisdom.jpg
     sha256: cba0f4fcde5f3343d3f4106932ef84716da7a7558b75399d2a9112c05a652a0c
+    dhash: 8e8ec4bcff00bc10da329272913298729a76995cececeaace538e75ce4f8bec0
+    art_dhash: 5c2af438f2095219b629b6d9664c763865396119619970fd346d1679b279327d
 - card_id: achirin_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: achirin_experienced.jpg
     sha256: 0da75d4fd05488523cebc0c05ef75f595e24c1123ba179d2e086c60ec8a6fa36
+    dhash: ad5cf0f0d794fb28f07cb2f8b4d8bffcbf3cdd48f5a0d59ccbccc258eb4c9ec0
+    art_dhash: db14f326a327c15de8fdcc7ce47660fa18feecf6f2549fcdddbfea3a5f166d76
 - card_id: agasha_miyoshi_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: agasha_miyoshi_experienced.jpg
     sha256: dbb2e9fd3d594ef73bbf906e5c3fd2d69a9599513e18d629530d1136071bd60d
+    dhash: ae98b1508f24b1b2a5f8a458aa949b1a82769e64f6a0c6dcd6acd4acca6caaa0
+    art_dhash: c998e3d8e3f2cfdecb7ec8dd885c0e7c56da5397914fa7410b0c475752fb66f3
 - card_id: aikido_demonstration
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: aikido_demonstration.jpg
     sha256: 5a6615a9cb59904602d465429301facec2c65e35e34edaad2f8cd08d11192ac8
+    dhash: 8e8ec56cff00b466b4e6b9069e8a9cca8d8a856edce4d454e54ce378e0e0bcd0
+    art_dhash: 3ce74c63ccd3ecabf4e3f4737a5339033a81348f7c477ccc3ccd5e4da1c50ec1
 - card_id: akifumi
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: akifumi.jpg
     sha256: d45a5f10a9a266cf41fd983973695eef52f3eb4409f894ac7ae39ea394911c89
+    dhash: bc80b1f0b654a582a10e873e8f348d3e89b28966e4a0c2bcc3dccbdce07894d0
+    art_dhash: 4d1951a5c325d3079b8e0b1c67170f2f5f2b751bb95b191f199953bd519d6319
 - card_id: akodo_anshiro_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: akodo_anshiro_experienced.jpg
     sha256: 9c1a194b72589ff6e20c898e66af0b82a6969572350eb53cb0f0393429bd37ea
+    dhash: bc24b1309714fa00d3b0e7e0a5c4c1cac176a54ce7a8c75cc6acd524c56c9484
+    art_dhash: d41436023703679942f9c7b1cf84c3a0c522cde2c5c206e201f583f40a79257b
 - card_id: akodo_bakin_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: akodo_bakin_experienced.jpg
     sha256: 1f07e3adb6ec7700f4fb39e3a95b8bef3718ea21f3a03058c91a528c9f74a104
+    dhash: fc22b1709cc4ed42db1acb24930cce2eb9e6ed48eda8ccacc754c95ce4581654
+    art_dhash: d92819251a251328272e2f73b99b355167cd86070e1714963a1729e155d09da5
 - card_id: akodo_kuemon_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: akodo_kuemon_experienced.jpg
     sha256: f0176a57685744ca17ee07c8ef4376ab82497e54e6e67807196cddfe9ee4b341
+    dhash: bc22b1709704f900d18cf4d88e68cd18cf2ca568e7a0e2bcc56cc74cf2f09754
+    art_dhash: d304b31ba1d341a541cdcdcc64ce2c741c361c16bc44998d971d170f9f179a36
 - card_id: akodo_natsu_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: akodo_natsu_experienced.jpg
     sha256: ffeea41e2ae259918a8eb0593a507b8c345b5965167211dcf000b026eba7954a
+    dhash: bc20b1709614b962de30ccd09cc4964aa16a9d78e7a0e0bcc974c55ced689644
+    art_dhash: bb45d9202c787ad81a189ac918cc18cf786b7ce33ee6be66a664c334cb302b3d
 - card_id: akodo_rokuro_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: akodo_rokuro_experienced.jpg
     sha256: 05460acca21cedd579b8923964eee653c858817cdaf7f549de9da8000ce527a0
+    dhash: bc20b1708f14ed98ad5c9c449ce4ab6ea6369d64f7a8e2bcc33cc3bcf2589750
+    art_dhash: 959c99ca894f996db96e78693a633ce73ce70d77b733b372a376ce754e9d6f59
 - card_id: asahina_yoshino_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: asahina_yoshino_experienced.jpg
     sha256: 5c037db25b54b9e39ba8f721c163cbc63b89dab2c97eb5183d51bc89a4c2b38a
+    dhash: b060b3508864b472b1aea1b4a65ce4caa5869364e6a0d0bcda3ccdcce3b89c90
+    art_dhash: 6939c8f5a875a932a192099b491b4a5b4c4bc447c4cb4d46cec7cdc5cdc56adb
 - card_id: asako_takakazu_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: asako_takakazu_experienced.jpg
     sha256: 38836058dc72e8b72f47021ddce633a0eb59c7f228105435c422e70d4d2fac8a
+    dhash: ae98b2708b84b382bd2e85dca53c9c6e843e9c64f4a4d2bcc65ce2bceaa8a8a5
+    art_dhash: 67c86791e5d5bb1a993649252d6e48cb591ec73f8e131826626fcc9e8d192273
 - card_id: banzai_cry
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: banzai_cry.jpg
     sha256: e64bc2eb92a986dbd8b40acdb4e5b1ccd518e04649967ddefdc18a51e3493449
+    dhash: 8ebcc1f8fd40c970e1b8e566c7d69a0a9a1e9e1cfcecdcc4f55ce35ce0f09cc0
+    art_dhash: b970127189e8c5ada59dc5314362e55b46550fc834c57617364b760e365e3c1d
 - card_id: bay_of_green_coral
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: bay_of_green_coral.jpg
     sha256: 2deb87f9c871529c3f9785c03d9f2f8c1d0b18b65f25026dfafbb9299c1fa3b3
+    dhash: 9c04eac8bf00f19ac31ac20ec01ed83a9836a83ef8d8e138e6f8e0bce12890c0
+    art_dhash: b0c4b18ca38d830c8605a6078607820d801b885788168899381eb20bf019781d
 - card_id: bayushi_adachi_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: bayushi_adachi_experienced.jpg
     sha256: 506a4aecd5afaef79404ebc16d9880ac5619406dd4d7fad7713891bf7e7a3878
+    dhash: 8ae4f530cf0cc91a9b3a99149cc4a48abe76ac4ceda8c6dccb9cc55ced581c82
+    art_dhash: b1ce330f3b0fab0e6b0e7b1b7912198a3b346cebccc6cd8edd05cc15dc2b7c5b
 - card_id: bayushi_bokatsu_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: bayushi_bokatsu_experienced.jpg
     sha256: 4d61c672c6fa989528ccf0eee5c90ef9965d0bb8f0dc471539e93db405c7ffb2
+    dhash: aae4f170ce04ee32dc2ce330e660c8c4d884fc40ed88e698d2bccad4ebd81c82
+    art_dhash: be349c98bcb9b917183dd558e75c8752e632ae24da44524d5ac5b0c3b4c39cc4
 - card_id: bayushi_kan_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: bayushi_kan_experienced.jpg
     sha256: a1cb974d947514d71d64acb50483feaa57861610ff252ca0b01d41acaeb584a1
+    dhash: aae4f0b0cf0ca1b6a39c8c989e98ac8ae1c4ed4ceca0cd6cdd64ecacfa441ca2
+    art_dhash: 44b94bb7a19ea29e8bcc18cc58ce1c8e52cc6e44da45da45d8a58da5856bb1e3
 - card_id: bayushi_saya_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: bayushi_saya_experienced.jpg
     sha256: aa8485619ee99132321819730ea66979452606708bf44b9e541402ecfd3f45a1
+    dhash: aae0f470cf84d61ae60efb84f644c0cac0b2ed44ec80cccccbacca24f3703452
+    art_dhash: f60e6e974c07cc0fe283f317db02c882f6aab62a234b00cb51d5059581ba80f3
 - card_id: bayushi_shinzo_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: bayushi_shinzo_experienced.jpg
     sha256: da9a7a683c7a2d71d66570ecb247b510727e55b528325f0b94305eb28756328d
+    dhash: 8aecf570cf8ca3b4c2e4b4e4b004b50c8734ad44e4a0c75cdb2ccaaceb981c83
+    art_dhash: c30bc7a787f387e3a4a3e8a3e8e2e9e2f01ae60bca03ea23ea4f4a2d4f2b2d1b
 - card_id: boisterous_soldiers
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: boisterous_soldiers.jpg
     sha256: 979b1beffee6c772826f8897942a66f23e241c1bfa9f5d1faf2cdb795c560a41
+    dhash: acc0a1509e04f492d8a2dc62c12a931a875e8d4cec88e8f4cd6ce658e0c0bef0
+    art_dhash: ae0a848ad4cb9851b858b84ab973b931d5328996a1d7350f972a951a0b47034b
 - card_id: brothers_in_arms_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: brothers_in_arms_experienced.jpg
     sha256: cea743aadca8e8562df2c451cc7c79f0032ff3730d1d5fc0b8285a94f9088c72
+    dhash: ace0b3b08e84933a953e84eaa7aa8a92e978bd48ecc8ca7cc23cc15ce0c8faf0
+    art_dhash: 6ebc278e2b16299d2b3906e234f64ca64bb64a920a9a0ede58ac49ac59ec7171
 - card_id: cautious_escort
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: cautious_escort.jpg
     sha256: 4227223d5f89b5473d4b42352f7ade5600b8c232f656421c72872093b518117a
+    dhash: 8e8cc35cff00f9a0bdc2a9c68dacab46b6429f66cce4dd34e49ce29ce0e0bca0
+    art_dhash: deb0fb91f3e1a9e1f9e19de3b9c5d1e555b719b3b6ab972bd743b4e969e14661
 - card_id: chikka_tek_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: chikka_tek_experienced.jpg
     sha256: 5eadb5f778f1f70ef94b96f663d5f39306125021acd3373cedcff0e9819dc3b0
+    dhash: ad54f1b0df04b432e02ca43cb2b4e8cee0bacd4cf4a0c92cf6cce5a8ea489ec0
+    art_dhash: 657a5058e9958a57a97dc937496f6a0f6273e08bd153d1e3d24ba136a09cb0df
 - card_id: chuda_ruri_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: chuda_ruri_experienced.jpg
     sha256: 351a570a92c4dd634e68f03130135a1a1f28752d65a6cf87845fd50887eba522
+    dhash: 8c9cf170cf04b63aaeee9ecc9f589d58957cb94cf4a0cbbcd954c89cd91c3ce2
+    art_dhash: 6e394e359e769c769cd51ce37e667f665e263e6cb32ea90cb965993f452f6576
 - card_id: curfew_declared
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: curfew_declared.jpg
     sha256: 6047f4969db8e6a967a3fd9d35c46ea430f481ade978bc0da03b75b8d66d8c25
+    dhash: bc80c13cbe8e918e934a94a6a42ab60a948689a6a9aac5acc45cc9eca8989c44
+    art_dhash: b1cba1cd6245262433a031a124db2463adb7ac548e15e897c60f7e58dc5364c1
 - card_id: daidoji_akagi_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: daidoji_akagi_experienced.jpg
     sha256: 773361292bb4b05719b37496a6f32097ee9b203393d7af494269fe633cf3110d
+    dhash: b860b1709614fa48d9a093e086ac86fea0f68c64e3a0c4dcc32cc2acd74c9c50
+    art_dhash: d2c43a663b5671b461a0676166e46df14ea70c938cbf8cfe9cdc8cf54bfb687b
 - card_id: daidoji_setsuko_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: daidoji_setsuko_experienced.jpg
     sha256: 7926cc49fd24a1dd202d0ae8f2811d1319c4ca112018cb1059ae513227c4b259
+    dhash: b860b1509704a0d6ccdc823ca37ce136f1a6adc4e2a0c6dccdb4c91ccd549e50
+    art_dhash: c58e14eb8cdd0cef15e7363f263e4f5ec23ac535c739953ba99d31cde9718ab3
 - card_id: daigotsu_fumiaki_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: daigotsu_fumiaki_experienced.jpg
     sha256: 7a3a3885534951a65f829b90711c26834bc3aaa98931f89b44172fea79f55b0a
+    dhash: 8c9cf330ce24d638c324eb48b270d5e8c74cfd4ce4a0c7ecc86cc7aced983ce2
+    art_dhash: ce1ca61eb33a63134783c7e673b273666276a278a2b125b50fa50de58f6fc253
 - card_id: daigotsu_soetsu_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: daigotsu_soetsu_experienced.jpg
     sha256: 6eb9f7240faf7553eb06b5fdb53ce2be0d524fe8999703674b8aaa4de18e0635
+    dhash: 8d9cf170dbc4b462f862f264f240da1acb04ed44f4a0db34ca34cb34e54839e2
+    art_dhash: c474e5306530747176717473f4f2e464b424b644b288320c2a07324512039313
 - card_id: destined_enemies
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: destined_enemies.jpg
     sha256: 31a6f3c255ee90e382cd1a7e426c35ac6a225643e536163f0980d74b8ead3212
+    dhash: 86a4e1b8ff40e3f4cbf4a23edaa6e2dcb33ab738ccc4cc8cea4ce1b8e4e0bec0
+    art_dhash: d7f213b913f352fb92d9129b872fa639163171a362eb42ef427e677d671d671d
 - card_id: divining_pool
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: divining_pool.jpg
     sha256: e64ac2a1c1fd6ccff32347b2889240ddc8665450ea30902f62b3f622f6cd67e6
+    dhash: 9a58c0b8be86b636b662b3aab332b852be86b334db14ecdcd8ecc554cb2c34c0
+    art_dhash: 6611e631e729e669e621e690e722e7b06338e338e53ce869facbf22bf8cd25a5
 - card_id: doji_saori_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: doji_saori_experienced.jpg
     sha256: 900b5cef7ab3358c56431561d0905fa3653c413e68311dc9eccca32ffde16df3
+    dhash: b860b1709484bc9cba3c9d1899189e4a966a9cece4a0c7accbccc37ced4c9c90
+    art_dhash: 649a591e531f3e9d369d2d9d788d714d318c314c352e366e3c666c6457766c57
 - card_id: doji_seo_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: doji_seo_experienced.jpg
     sha256: b163bff0b7a5800206b5cc25254f2445d8598d2a3bf5ad98156dff970a93e6d4
+    dhash: b060b1709dd4b5c2b9e299c4812481aaa75e98c4e6a0c13cc27cc6ace6989c90
+    art_dhash: dfe065e0f1f0f9b0f1b06be15b475bc74aa34937999781aa89b4c355465d7cdb
 - card_id: eager_students
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: eager_students.jpg
     sha256: e5e25efb543db898c9cf43b9a6305607e7bb5f2e4aecef5e852340c5dfa226ca
+    dhash: 9a58c2b8be82bae0b0c6b6aaaf9abe7296c29a74d914e4dcd474eacccb2cb4d0
+    art_dhash: 73a275f2e4f1e2c1ece1eca7aca3e6b28b2fcb855db65d785cf02eb84eda4ee3
 - card_id: elemental_arrow
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: elemental_arrow.jpg
     sha256: 30ab5a41fa4944541c4451d58b217726a18d227dafe988731ec30e11388c3769
+    dhash: c0fce0b8bc84f0cef3c6b692b69a9eaa9286e324d298d3acc954f2b0c4fc7ca0
+    art_dhash: d8c3b0c5a2c577c3cdc1e5c1e4c9e6c9ee8d3e892e8d2ea59697568566c966c3
 - card_id: epkee_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: epkee_experienced.jpg
     sha256: d31875d3030625129b1643057e4911863d71efb130cd80e2debf19f5e644c4b5
+    dhash: add4f1f0d714ed48cd88f9c4b584ed82a516bc44f4a0c94cc2b4d554cacc9ea0
+    art_dhash: d944b7622a225a9458d479a1b1a239e26da3ed89f989b9829d869d15c7096193
 - card_id: festival_of_inari
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: festival_of_inari.jpg
     sha256: 9eeda7723bbd2db55a2dd71fd962fbf2c68f2e9fd821820d797aa68a2042da54
+    dhash: bc80c1bcb686d7469386b622b1e2998e8b5a8f4ea5baca34d594c4dca0b89c50
+    art_dhash: a3422b23e7a3b7a5a72176b14ca55ea65ba449f16be3b1b3ab46136493aa1aad
 - card_id: fragrant_waters
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: fragrant_waters.jpg
     sha256: 53743c68a7c1b86e0512707319e59bf603e0b1078002ebf4f733c5dbed71479f
+    dhash: 813ef370cb04b31cfb98f858bcdca93cbef8ea7ae3b0d2ecca8cc9ecf8f09ca6
+    art_dhash: e78ce78fad8ef38c73ce78eeba0ce9cbf8cedc9ff27ef13fdcaedeae4afc4a7d
 - card_id: gaijin_writings
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: gaijin_writings.jpg
     sha256: 868fc702e8635181fe2e9a1e125fb07ef723c472c6105b2ecc2440c6ba6fc626
+    dhash: 833cf2b0cf04ef20dfa0ccfccc1e8c1aa4769972e2b0c8ccd1cce35cf8e094a6
+    art_dhash: 9e94bbd43b143b5434d01c7c1c6e9c4f9c45184f290d0d1b14ed5859487d4d3d
 - card_id: gift_of_rice
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: gift_of_rice.jpg
     sha256: 085d4dc3146b1bfa322dcda151307edb64ce3c2be9ee55c31c156624583b6a6b
+    dhash: 8ddce370ff00f804c01ec3c4f238e8d6bda6a784ece4de64e654f4d4e0e0b4e0
+    art_dhash: f002b003e003c00f220fb4c5dfe3e353fa3de2bcd0a7d0aa359cb595d9d16bc3
 - card_id: gran_otik_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: gran_otik_experienced.jpg
     sha256: e6ba321d5a92a1c3956e4924661ab034e0c7031fff2ed94b5ba5676a983d036b
+    dhash: ad54f170df04a730f91cec6c8e64dc92a6d49cc4fca0c358d52cdc9cc2dc96c0
+    art_dhash: 9f38ce3ba29ffd0d734ddc15fc32cc239e333c3a3c5a38993d8dce4742c36e9b
 - card_id: hard_pressed
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: hard_pressed.jpg
     sha256: bce583a63e2e47eee06ec59c3fcc4e61062faef3d143f3a2dee0b6b43a78a34f
+    dhash: 9e8ec2bcff00fcf8c3c8c78c972cc7968cea9f7efcece974e558e704e0f0b450
+    art_dhash: f1ecedee91f10be607f607ee8fc3af176c966d160f902fab8fe888b588d69cd2
 - card_id: hida_nari_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: hida_nari_experienced.jpg
     sha256: 6906a6322eff69a8d17d4018ade3aaed61c65dfcb838b187e39d18a2d76b82e2
+    dhash: a580f1708e04b962c358e25ca478a862bb12b544f4a0d264d154d4b4f74cbaa6
+    art_dhash: d9a45962639d552d466c435da76ad57ea874e23eea32d0a4d222d328711865dd
 - card_id: hida_sosuke_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: hida_sosuke_experienced.jpg
     sha256: 09b2f86c5025871b8d14c14016e29ec9b9de77cd64d33e9ba9146ac1d989dcfb
+    dhash: 85a0f2b0cfd48e60fdc8b9b4b9a4b2a2ed32a558f4a0c2fceaecc96cfaa4b4d0
+    art_dhash: ce321e321e12d4d4e9e4792d511873927332f3a2f3a2e4f2ecd0c9189638dc3c
 - card_id: hida_sozen_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: hida_sozen_experienced.jpg
     sha256: 2a6384e48cb9a838237cb5a80f72ee708764e5e017d7a1059349acb05b55819a
+    dhash: 8584f1f0cbd4b7f0a7b487a886188f1a879e9d44e6a0ccace138c9dcf2b83ce0
+    art_dhash: e7e4c7facceaceb9cf199f141eb41eac0fac0ead8e0c9f0c9f0ecf9e4e9b2c1b
 - card_id: hiruma_oda_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: hiruma_oda_experienced.jpg
     sha256: 066bc7183a12b7183f280d62a490f8fdecdd7ca1209fa15feac3510236435792
+    dhash: 8784f3b09484e206c90ae94ca9a89deabd369d44f6a0e3bcc24cf44ce2983ae0
+    art_dhash: 85420616110653065244d043836690cc91d5919531b729b62935c9357199709b
 - card_id: hitomi_kazu_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: hitomi_kazu_experienced.jpg
     sha256: 547f3c1802bc6e3a9c995dd85afa794663ead66d29ebc7b39c86f57c538695fa
+    dhash: a920b3728b24b712af6a9da69eb4ae3aa4369daceaa8e1bcc52cc96cc5d4ab64
+    art_dhash: 6f19df0597d4b7669d723bb35ab378b356b94eb98ebd9ebc9e3ccebd4cb96d9b
 - card_id: hoshi_masote_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: hoshi_masote_experienced.jpg
     sha256: cdbdd660f518c2ce2c4b8cfcb008fd056261051b286ad9559f01f6bdd0375576
+    dhash: a960b572bd06ad8289c289e688d491d2b8e6b9e4e4a8cb6ccb5cc95ce674a924
+    art_dhash: ddc11dc11dc919e053f252f155b358f158c111c931c823d0a2c6f0bbf8d170d1
 - card_id: ikoma_kosaku_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: ikoma_kosaku_experienced.jpg
     sha256: dd470485cafb6cbcded5411d3329c2827984cf56ac9505cb0866a871b9a3ccfc
+    dhash: bc24f2b094c4ec4cc15ce1f8a4f8c1ecf3fca548e6a8d3bcd92cd554e1389764
+    art_dhash: d36637221327438d495dc1bccabecceaccdaccdecd674aef83ed25db67da46d6
 - card_id: inspiring_leadership
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: inspiring_leadership.jpg
     sha256: 356ebf3ec380cf1159e2f4d00572ee61817ded7c7010015e771f6b272096cbf6
+    dhash: 868cc238fd00f3b0d354c374c3b4f33cc59a8f5ced64f5a4e4d8e57ce4f0baa0
+    art_dhash: d9cce7b8a779af69a379a769876593f9d5ea878b8597b55f751d911f478d23ef
 - card_id: isawa_kimi_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: isawa_kimi_experienced.jpg
     sha256: ba4a46bc56750aba4e7717f21b5df4121d9d94d0bce66ce55899a55ff42e6ec2
+    dhash: ae94b3708b24a712b60a9c0e9cccb0e2a8729cc4f6a0c6bcceacc2ace2b8aaa8
+    art_dhash: 8609df35db04ee0eac8a2f431d475ec73cc73ce4b4f4c4fac470da38d83978d9
 - card_id: isawa_sawao_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: isawa_sawao_experienced.jpg
     sha256: 7926004758923175daa2f89dfcade86249b5a17c0003da69af2bdcad4b45a87c
+    dhash: ac98b2f08a649a6ad826b044a0c4f04ef146a164f6a8ceacceacc29ccaacaaa0
+    art_dhash: 723d7a34ba31b253b243f043e0c3e043c0c3d063c06368627067b0a4e129c133
 - card_id: itsume
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: itsume.jpg
     sha256: 1609a7994d919402ca277fa2195b49b587d7e389b23c603aad49d35ac27f6729
+    dhash: 85bcf1f0d614b968aa7ab1ccb4e4bce2bfd2fd40f4a8cedccca4c2a4e4b83562
+    art_dhash: 5176727a525a565c563d51bf61aa61e76942c970f8f0fd30f990fdc07fc87fc5
 - card_id: iuchi_umeka_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: iuchi_umeka_experienced.jpg
     sha256: 075e0c0363a4f4f17985373c1e6152a432f3a5094228cc6d04a35ee32d8c40d4
+    dhash: 853cf2f09f14ad70f0f8b1d8a1a0dae4cf84fd44f6a4c45cc55ce278e65818a0
+    art_dhash: d970be7aa27840fdf1ede16cd1eec5eee592c3b2d8a346b324e1a7f39f839f07
 - card_id: journeys_beginning
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: journeys_beginning.jpg
     sha256: dfccadd1a6aaafd499725480ab00de1813ee8c97a8858569b50cfc3dcfc932f1
+    dhash: 8e8cc23cff80fc80dd34d5b4ea3cca74d2a4f130ed64ed94e63cd51ce0e0bee0
+    art_dhash: d8e2f809fcb14d329b1a299b6d936a914e9f9637ca6b92fb92398931aad2a0d9
 - card_id: journeys_end
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: journeys_end.jpg
     sha256: aef6987f7b3b28a061055cb4ab487269e63d55de60d383c81cbd285d7634ab0c
+    dhash: 96ace1b8ff00ef04dc94d874cf129726b6769f1cece4da54f354cacce4e03ee0
+    art_dhash: df12df01df053dcbacc9f869f02bb4493549171d073baf336f1b4e2b756b3e3b
 - card_id: kaiu_haku_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: kaiu_haku_experienced.jpg
     sha256: 8fe0e561557962e1ca7e58c397d935a21e84fba8ee10ac40262243fe63df8285
+    dhash: 8580f1308b84d6e2a2cae7a4b42cc83acb24bd68e4a0e1bcc25ccabcedacb4d0
+    art_dhash: e6d266d268d8d4d454e694a396a2a492acb6a536b27e143c553d93359633b336
 - card_id: kakita_funaki_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: kakita_funaki_experienced.jpg
     sha256: d3244b5e1a964a614f7d7ceac9f032cd3f49099b512fb36b6e60e8d9c6cbebb3
+    dhash: b860b1308b24b1d2a98698d49294b45aa9e69cc4f6a0c76ccaa4d324ed9c9880
+    art_dhash: 6149d14dd1a2abd3b28a38ab72cb66cb46df731dec68acaeb577d505d1f168d3
 - card_id: kmee_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: kmee_experienced.jpg
     sha256: 17283a4890ada309611afafcca0e5748d1c508e533b9e7abafcd0195638a15e9
+    dhash: ad54b1f08f04b6a6af869d5cb144d1f2c6e4bd48fc80ccbcca5cc29ce1f096e0
+    art_dhash: ee71de91be98bb049f073b0f3b5e7a706363c342e3704a5dafb9a7f192f36cf7
 - card_id: komori_junsaku
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: komori_junsaku.jpg
     sha256: a2e666622991627e6195a84bbcb14d5d987d7b556227566c3324e3b50bcf2727
+    dhash: 8cbcf350d414e490f2129f6ca4d8e338c35c9d44f4a8d334da5cc52ce8b4b4e2
+    art_dhash: cc9d0cd9a8d9ee69e60d3a2b69725d52154ec5cd84d48f1c872e833e4f692d53
 - card_id: kuni_okichi_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: kuni_okichi_experienced.jpg
     sha256: c5414449507dc6844f5462ff125051dc79333e17a8f21c2884c17b0c46791a84
+    dhash: 8584f3709f04e4a0d0f4f42cba8cb9d29c16bc4ce4a0c75cca5cd1ccea58b8e0
+    art_dhash: d5b434f224fb70fb7273ea33ec26e686b486b4e272c3f369b331db0539996c79
 - card_id: kyoso_no_oni_experienced_3
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: kyoso_no_oni_experienced_3.jpg
     sha256: 4cde4aacf7bbeebbf4d74f51b31dc73eb5f9a89e95d136d93611900bd1fa2456
+    dhash: 85bcf130ce74b9f2ef52be30aa90bd0ab29afd44f4a8ceecd354c49ce5783ce2
+    art_dhash: d9f1f3f9c798d9cdb6786fb95ed0d4d0d71cdec7bc45b98fab05e58676cc674d
 - card_id: mantle_of_flame
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: mantle_of_flame.jpg
     sha256: 2367df8a8ce02904402d82f1a17f2f723ad704bf6196e215992c4acf33d780ce
+    dhash: 845ce13cbe009c5eb88ab44eb8ea887a8cdec314f298e498d95cc72cc4b874d0
+    art_dhash: bc3ff8cdf065f096e8cef44fec276c75eef4bc74953c983c185e98de98a608d7
 - card_id: mirumoto_bokkai_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: mirumoto_bokkai_experienced.jpg
     sha256: f6907967ad2f660956adb27f632f45f156c995c1cba1790e8927731b1ed794ef
+    dhash: a922b5b2b824b8e683e6996e9c3e8dce818e996ce2a4e6dcddcccc2cc53ca924
+    art_dhash: f4f250f31bef8af28572334b297728772c6f3c3fbda7bde39de3558755c7259b
 - card_id: mirumoto_gonkuro_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: mirumoto_gonkuro_experienced.jpg
     sha256: c4cff0840170377756305acc9f7601c9faac794f41ec58344aa68aa28514039e
+    dhash: a960ab329c26ac928cfa94eeb2c682d689be8d66e4a4e6dce51cc2b4e13ca924
+    art_dhash: cab9d8ccb8dcb8769ade38d76e5762a77273e0eba6ab86dd89c5953d51bd21b1
 - card_id: mirumoto_hakahime_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: mirumoto_hakahime_experienced.jpg
     sha256: 9927282248b72e1be416862732bbf6f713899b64a5c511b6f06996e570711d66
+    dhash: a920b912bec4b932a2aa827686e481b6a2f4a364e2a0cbbcca8ccd24d5aca924
+    art_dhash: db3833197385b692849204ff16730f3f16b34ad389dba3d3a5dbc5d9c15b8467
 - card_id: monastery_classroom
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: monastery_classroom.jpg
     sha256: ac873fece35858c140bee2d75c3fec348a678f9c26d7056a99be44d865131285
+    dhash: 9a58cb78be869c82d8d2d972f962933a869e927cd314e4dcc4bcc55cc32c34c0
+    art_dhash: b8d07cc570c971cd58ed727d737c73ec7378f2b0f33163bda79d961e269b6cc9
 - card_id: moshangoru_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: moshangoru_experienced.jpg
     sha256: 23962c279d25c638499dc1fa9c298e455a083aefa72f0804d1e0658186ba7688
+    dhash: 8d9cf170de44be22bed09bcc98cc98cebd969d4cf4a8d4bcca8cc4bce5983de2
+    art_dhash: de10dc10fc18dac8b6e43ae77b267a4670e670c6a1d3b9c3b1c5b985a51d6b95
 - card_id: moshi_amika_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: moshi_amika_experienced.jpg
     sha256: 0471f90d013f66a61077cfd7e4facc9d81a289d1a868a39be2b75c3d650bd3c7
+    dhash: 825ef130cf049f12cb2a93268cc69b1aa4929d44f4a0d6d4c6ecc7ace32494d0
+    art_dhash: 7f8d578d8f1bb616d226452b632f7333398358c7a843b732933e499cec8c6641
 - card_id: moshi_kekiesu_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: moshi_kekiesu_experienced.jpg
     sha256: 3054efae40867277276b24d4ef4644558f847bb7b34dbb318a72c6a748303975
+    dhash: 825ef170d654f8ccd0ecb868a058c9c28d6c8c6ce4a0c97ccc4cc69cf158bae0
+    art_dhash: d466f0abf0a36c7365e761267066696cc16eca7a44ca19a63560117e9936687b
 - card_id: moto_akikazu_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: moto_akikazu_experienced.jpg
     sha256: 53852737691f33c8274ea3bdc2c8d3a0d50db5f2e1ac59ee0a0eb2579eacc0c4
+    dhash: 803cb270d704a8e8e968a4b8b8f0f55891d4ec4ce4a0c6dcd68ccad4e3783450
+    art_dhash: d694b4d2d976d174d174d4d4c4dcca8cf9e8f9f0c960ed6c256de1e221eba1e7
 - card_id: moto_rumiko_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: moto_rumiko_experienced.jpg
     sha256: 0e43170a73585ec1a3d1ca09d1325172c850b2e2f0ab53473d7b9c153f56aef3
+    dhash: 853cb2b0d754fc40d324f158b2b0d1b4d1a4e1d8f2a0e6d8ca4cdab4d3541ce0
+    art_dhash: da64aa6a263b67354775ead5e3ecc32cc5a86abc629c65b951d920db21b393f6
 - card_id: muketsu_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: muketsu_experienced.jpg
     sha256: 4f2b33c85f00fcdc6815b0c758080a98d0fcd3cf7628fad2d248e780b48fda31
+    dhash: a09ef0f0cf04b3cedb92e99ce464d2a2d992ed48e4a8e298cd3cccbce53834e3
+    art_dhash: d56697a6b74cb6c8b382138e81cfc907cd92863064325790a2d1b3d833d9a9cd
 - card_id: mystic_waterfall
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: mystic_waterfall.jpg
     sha256: e0da47adae08749e0f28907a8910cda9adf13389dcfae9dc3fd973500d322007
+    dhash: da5ae2b8bc46fce6d426952696a2b012a0169b14cb1ce45cc4bce56ccb2cb4c0
+    art_dhash: dcb368a128a3283228322d312d116d5165106490c498e499b158e24c8449ca03
 - card_id: nagisa
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: nagisa.jpg
     sha256: 3e86ba86562e5ccac55c5fd184be2886f588b2da64f2b0facdf863dbe6de5ddf
+    dhash: 8d9cf0f0ce04bcb8b8f2a6c48f84ce0a8d1ebd68f4a0c25ccd5cd4acd5e83ce2
+    art_dhash: fd9ad85eb95cb0f8e2f86df14ce20dc313851b85bf0726041c2518a5511f4b3b
 - card_id: partake_of_the_fire
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: partake_of_the_fire.jpg
     sha256: 3b1d123c02d894aa4b668ade04591be6f3dd82d271287bd463ffec56c2f328a3
+    dhash: c07ce158bf08b718b79cf31cf43cf534f63cf734f298f964e998e614c4fcfcd0
+    art_dhash: e71aef47ee99ef9de50fe58fc797ccadcd0dcc1def1d4d1b8c9f459f453b4e3b
 - card_id: qolsa
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: qolsa.jpg
     sha256: fa717036954d5acda16d7e9f12a132fb7c85fe92abb2723b3bc40c2182182f05
+    dhash: b980b1d09504b682acc28724923ca662ac329c64e6a0c75cc0acc78ce2989cb0
+    art_dhash: ecc9ccc5dce5dcc2b61206930e170a87653326379a29cab2aa24dc2d4819683b
 - card_id: reckless_charge
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: reckless_charge.jpg
     sha256: 2b8a0c765585209c16c4c9910f85e801fff8c7a73d6c56bb9415f9bc111dafd8
+    dhash: 9e8cc13cff40bef0e8e2e830d8d0c1e2c1a2890cece4d574fa94d754e0e0bcc0
+    art_dhash: fcd8fe70e2b180f1d0f1ecf9d43c9138b069b8e980f0c0e9b3e183a103e121a3
 - card_id: rosoku_sensei
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: rosoku_sensei.jpg
     sha256: 1d40475c5619a2f546efac0d7c423492eccd93f98971347fe210f59a751d39b0
+    dhash: ce8ce578bf00f190f258a344b350ab608bd092e0a800a968e26ce278b168b882
+    art_dhash: f0c0f0e0e8f0d8f0e97260f8b1b1b13078a2f8a2dcbb4c30ce3aee72ee5a8a62
 - card_id: sacred_hillside
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: sacred_hillside.jpg
     sha256: 016c0799bbc7a95fb2e893cbe82cdd3adea9a8ec9c535b624736eba78db59842
+    dhash: b000c47cbc04a4ce9d72b96691528d368f36859cf8d8e098e138cc38e698b0d0
+    art_dhash: ccd75945cb95394d39595333796b797965617565dd5995593739353917390d3b
 - card_id: seeking_enlightenment
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: seeking_enlightenment.jpg
     sha256: a4d70f1703d867006a523fbe0744eecb6d044e8903e468cfa7791e26cff19af8
+    dhash: bda0c27cbf46be22d23af21ab232925e861e832eb9a2eb7cc69cc56ca9889c40
+    art_dhash: fd33ed10fc19b494a71c662da60de61de615e65d667d666f264fa6ce8a4d0b1b
 - card_id: shiba_denbe_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: shiba_denbe_experienced.jpg
     sha256: 3808df05cef8584796f52aaad9cd50cccba6c3a8a15e8930eb3c0b8950abb738
+    dhash: ae98b1b08b34b2fab4d29476968c8c7e857e956cf6a0c69cceacd2aceaa8aaa8
+    art_dhash: 638cc4e4cccca978a07a246b687b645b6d933ec7ba7bbc3f847f0577457e257f
 - card_id: shiba_yoshimi_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: shiba_yoshimi_experienced.jpg
     sha256: bfebb5ba7608238ab1c6224878be590e26149d1fe26e0ca13a0913f47d004579
+    dhash: ac90b3309c94e870d374b3b0a13cf038c15cb13cf4a8c498c8acc2aceaa82aa8
+    art_dhash: d27432722373437960d9f699e75ae3bcc1bee133e31c6a7d614d2167057fa10c
 - card_id: shinjo_wei_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: shinjo_wei_experienced.jpg
     sha256: c2655527e8551fa2c95cec3bd6eecbfbe307b050684b672b43e2f18458058ad2
+    dhash: 843cb170d704ee02f65aa44cb0c0b2eaa6769d64f4a0d7a4ca4cca94cae816c0
+    art_dhash: 9e05b635a64dce4dce4de861c452d2d642e4e4f9e4f182e1a4f5c6755ca96c7b
 - card_id: shosuro_dazai_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: shosuro_dazai_experienced.jpg
     sha256: 79d6cfde80fa476eac47028e9ab7858c3e3096e4d23a5287b03598b65c0dfc2c
+    dhash: aae4f170ce54f572f172f25ce30ce35ac278e448fda0ca6ccaccca9ce4d81e82
+    art_dhash: caf06b386b396b396169e32fcd4ec60ec30ec386c3c6454f426d0675867f8c5e
 - card_id: sisters_of_the_elements
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: sisters_of_the_elements.jpg
     sha256: 572f0215d019e898b4fee409f120d70117d0994d2b9b927508ded2ff7bfac659
+    dhash: bce0bcb08984a232f318f7289724c3b8e7d8a798dec4d4d4dfacd174e0c09ae0
+    art_dhash: c758c7bce58ce3acc726e7168f24e77567512b4bb3a7a7958edc8fdccde50f95
 - card_id: snow_blocked_pass
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: snow_blocked_pass.jpg
     sha256: 924326b4d3a3b5d3f5d79451255f7833aba46cfc3c0c4cf8b738fd46477e41e1
+    dhash: 9c04e5dc9900b89ca6529e2c9b0487868312ab0cf8d0e0f8d48cf978fe8092c0
+    art_dhash: 730af5cbd8a7ec2ded2cee16ae36aa92b283af83a3486b810b85c708834c1343
 - card_id: strength_of_the_crab
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: strength_of_the_crab.jpg
     sha256: d3a2bbf884b4ce0879c20517a77b7e18b8e69693e3433b279eafda1eccb48709
+    dhash: c28ec96cbf80970cde38cb1cc918bd56bd469d96ece4ef7ceeb4f6c4e4f8bee0
+    art_dhash: e7272b07bf1fb61cb6b68a98921c9b0e9b2f99959d9df54a754a7542f59174c3
 - card_id: strength_of_the_crane
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: strength_of_the_crane.jpg
     sha256: 5f7c97e712c2bc7a0838f249334110616e2b74b99be55f67e9badd0b84eb3b07
+    dhash: 868cca6cff00f642f192f8f2ccf2d4e2d4d2bd1eece4caacf5c4f4c0e0f09aa0
+    art_dhash: f6456461715165d9659965d171d9f0d950d958d97979719564cd64cd624d6949
 - card_id: strength_of_the_dragon
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: strength_of_the_dragon.jpg
     sha256: 47ceb2608ecfde146d49021fe4d9df5ebf09f53afd2e3b7c651dc78145216c5a
+    dhash: 8e8ec25cfe00bc06bcc2b8d2b242bb468bce87ceece4dd54f264e4d8e0e0bec0
+    art_dhash: f823f481fc43fce1f0d0f0d0f0c8f061e261eb616643f771f3e39245b3c753e5
 - card_id: strength_of_the_lion
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: strength_of_the_lion.jpg
     sha256: e15b28364832d850fadb75e2b179cf90dc43da15af4eac1e24370bd42b69919a
+    dhash: 868cc94cfe00f1d8c2dcda94cb8cadba94ba873cece4e25ce6f8f2f8e4e0bed0
+    art_dhash: f2ace1ac4dce86ce32db32d334933ac7998fa2a398ebd999dc95ec9c629d719d
 - card_id: strength_of_the_mantis
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: strength_of_the_mantis.jpg
     sha256: 4666de0e9aa40754f8077d0417e6811ead964ba7e308139816ed2a4042bb3776
+    dhash: 868cc25cff40da78cb78c270e2ec92aacee6ed34fce4cedce4fcf0f8e4e0bed0
+    art_dhash: f2fef23e2ead8e6d923d833546394e69c4f385d76c934a92655296a1d6a10fb1
 - card_id: strength_of_the_nezumi
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: strength_of_the_nezumi.jpg
     sha256: 5026061cce6db6822c90d86cd84561bfa9c8e91a431f577953cd3dede0dc8a10
+    dhash: 9684d25cff00e7c8d63ce71ce410ead2ebaca79cece4caece67ce4c8e4e076d0
+    art_dhash: ced4ced56ec906abcd3f8f2fcf1dce5bcedcdcabdc69d8cddad9d393db374b47
 - card_id: strength_of_the_phoenix
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: strength_of_the_phoenix.jpg
     sha256: 4f911863a38cf2eb8085d8a1fabe5955150d3651bead987a8d6a989461d6cf3b
+    dhash: 96acd25cbf40e5d8e598f11ab1189f0abf2e9d14ece4ee74ff14f440e4e0b881
+    art_dhash: d9e48dcccdccc5cc85accd0ce12c732c6316638c718db58dbf86f726fd275d27
 - card_id: strength_of_the_scorpion
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: strength_of_the_scorpion.jpg
     sha256: e25bc466b9196f5a8c45e52724faa47926ee3c805c3d13a47cae19ab0b78d0b7
+    dhash: 96a4d7acff00e29cc3cee6a6e2d6e2d6e64eb5acece4f55cf454f4d4e0e0bca0
+    art_dhash: c49b86cfa6cfa34785c78493c4d7c4f3c4dbce9b46ebc2ebc3abcd65c62545b5
 - card_id: strength_of_the_shadowlands
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: strength_of_the_shadowlands.jpg
     sha256: 5f59076afec4919979ed9283935f85334ecbc08ab702a4289112f4080d37b70e
+    dhash: 8e8cd57cff00c3bc9336a9fac0d898e698aa84dcece4d65cf594c6cce0e0bca0
+    art_dhash: e3960b9f055d433b2723d56d517dc16d9bcc08f620bb30f3b8e1b4d19495049f
 - card_id: strength_of_the_unicorn
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: strength_of_the_unicorn.jpg
     sha256: 95459a1efb214df623d5c5f82a3f826ba436115ea00116af528c35454d3564cd
+    dhash: 868cd27cff00f7c0e68ccf869f069c4e9696af14ece4f6ace7dce4e8e4e03ea0
+    art_dhash: f740e6c1eec7cee7ccc3cf839fc737833d43ac43384728472a476e8f6e0b4aab
 - card_id: sumotori_arena
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: sumotori_arena.jpg
     sha256: 7ff2bc6813f82c05ff40a087aa6e90776c7ef5d3eec12a3b019ff427a91c4662
+    dhash: 9a58b1b8bf04cf0ab072ba72977ead8a9d4a9238db14ccdcdcbce554c32c34c0
+    art_dhash: be96b717be5bfc75c3ecccb8367bb4eab7ddaf654f359f17cbd6dad4fa563e79
 - card_id: teaching_stick
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: teaching_stick.jpg
     sha256: a33dda80c88508d840ade7eb1fa3736d515394e7e0c5605155d73db214f9b783
+    dhash: 8114f1b0cf84a3f0a3e2e412c316ce32c62eac6ee2f0e8f8c36ce2f8f8e094a2
+    art_dhash: 47f987f847f107d1c7b1ce19c89bd185830386098c199e551e351e350d35c415
 - card_id: test_of_enlightenment
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: test_of_enlightenment.jpg
     sha256: 56abce710d2eef1f3613d9d0e8db5e3f7e58627dda44e3ce52617406e606ea3d
+    dhash: 82acc85cbf00a9368ecabb1c8838cadacc4ea574ece4dd2ce45ce61ce4e09ca0
+    art_dhash: 915a735b4a979cc63cc9754bb3bb5237181c985efa5dd6448ec68e471a9329ab
 - card_id: the_darkened_path
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: the_darkened_path.jpg
     sha256: a7e491939ddd5af9a2258c7f031fb35a4821dfcfa039f50d0a073ded7b9dbbc3
+    dhash: 87fcc8f8bc84a646a6528e4a8e02de069506d71cf298e6bccf64e2b8e6f8b4c0
+    art_dhash: 8c738e514a49eed9ae394d258d25bc471c513c911c493c073c07ed516b232787
 - card_id: the_dragons_talons
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: the_dragons_talons.jpg
     sha256: 922fecb447fcc99a8dfebe2bc94f07b6ccf532c717a288c24602ce82572a8024
+    dhash: c4dccadcbe04f512ed92c712e38ae4e4cc7ce37cf298c3bcd2ace2b8c4fcfca0
+    art_dhash: ed052b58aa48cacc598c2b0c530d4705cb86c285c2fbd9b6247d2c7518be107f
 - card_id: the_mystic_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: the_mystic_experienced.jpg
     sha256: eb909c27da2fdc193e9df6c79119ce13d745d7e11c48ac1f29c9de44132c70ea
+    dhash: 8d9cf2b0d714ef80c5e4e5e0e788e2d4d1ccfd48f4a8c94ccb34cdcce5383252
+    art_dhash: 96c4bbd22dd34de14ff1cbf0c9f8c9ecc7cccec4cec446cd66f961eb6eaa0d66
 - card_id: the_ronin_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: the_ronin_experienced.jpg
     sha256: 0a63b43126db907c7acd6370a4c56a806a4137508462348527649ca8bc4c3d5f
+    dhash: 8d9cf2f0d514f898d256f234e304cee6c666e674f4a0caaccb54d96cead83ae2
+    art_dhash: 959cb4ce24c9645b651be45fe61ae312e782cb6a96631cd30ef126792c798e7b
 - card_id: the_wanderer_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: the_wanderer_experienced.jpg
     sha256: 91d34097c786f3626f2c376ffc7c859b9c8d3fe67c28c145e90bd136fcc4f1cb
+    dhash: 8d9cb170d714f9e0d0f4e9f0ecf0dc4cbcdcf9c8eca0cd6ce734cb64eb783ae6
+    art_dhash: 9164b3b226d244f16159d1f899f0a9d89cf8f4785c707463744df4eaf1ee79ce
 - card_id: the_way_of_will
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: the_way_of_will.jpg
     sha256: cf4bb17e149cfc93cddba6df78f63dce5a36a2c1aa3576220e2ed3cb1bcfe650
+    dhash: c03ce558bf04bf42bd42bd42be22aee29656f368d298e548e528e4bcc4fcfca0
+    art_dhash: bf61ff20df50f66939487b607951eec1fb93f653d855ded1c4b1ed51b0cb366f
 - card_id: togashi_nyima_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: togashi_nyima_experienced.jpg
     sha256: 58974daedbf44942e1dea0b7679cc6038cf12d775721cd86af5be8ba031ddb14
+    dhash: a920b132b692b8e2d8e2b0f4a69c8f1a8cce9cc4e4a0cb7cdbb4cb3ce5b8a964
+    art_dhash: d960b962b8e130f272b2f33352f34e9b4eaf9e8f970fbe0a99ce9ce594c73453
 - card_id: tsuruchi_arishia_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: tsuruchi_arishia_experienced.jpg
     sha256: 5971e2845c1d1f351ee92010547709fec62a6ed61da7694cb9e39ab054cd2e10
+    dhash: 821ef1108f44b7d2bb4aaf0cac54acdeb4528d64e4a8c6dccd5ccb7ce56cb4d0
+    art_dhash: ef494fe9ef6cb760b6a6da8f6b5358647c6a9f48bcde98d2b64ae64cc8486999
 - card_id: tsuruchi_terao_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: tsuruchi_terao_experienced.jpg
     sha256: 7183bc3708f31da762c2fadcaa8dac7fd71f6c762e0a1230c35a719e81942ccf
+    dhash: 83dcf0b09c44b862d942b964b26cf24cf06ce864f4a0c13cd954c654f5a49cc0
+    art_dhash: f871b0703060396061607353ead374626572e676e267e267e167e165606fe267
 - card_id: tuftuf_sake_house
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: tuftuf_sake_house.jpg
     sha256: 808cb62cef733d2a4b19ec45aecf59176ca40d8a07874a85d53185b57e4742bd
+    dhash: da58e4b89d66b0e2a2aeb3a6aecab6ca93c69b5cd914edccc5ece2bceb2cb4c0
+    art_dhash: f8f1a4f9acb1c2a796c5a6d1bf996bab76ed4de755e4ade6d6e6a7e5e5e125c7
 - card_id: unexpected_find
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: unexpected_find.jpg
     sha256: fdc3489702c3908f108bddfe2a0fc327cb64989c0ab62a8c4adc0682c06ed3b4
+    dhash: 82ace1d8bf80a9ccb9ccb0c4bcc6b0469c66bd2ccccce558f654e33ce4e03ea0
+    art_dhash: d1aacbc7b1c5f386f1e7e1f7e4e7eae3f8ebf8e3f8a3736365e3f6e34c635c77
 - card_id: utaku_keyo_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: utaku_keyo_experienced.jpg
     sha256: 73da55700f3de7fb0ab5ab6ec60644737ec21b4951a54107446ab76cf5f74c5b
+    dhash: 843cb1709714fae0f864b0b894f895f4b354994ce2a0d374c8ccc29cc5bc1ca0
+    art_dhash: d2e4a67222737339d03d74f464d464bc649c64fcedfce97da977eb7ae34f62eb
 - card_id: utaku_tarako_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: utaku_tarako_experienced.jpg
     sha256: 4420b41aaf5de3f282f5645627e8f5077213cedea9480cddf2fab3d5e0990c86
+    dhash: 813cb130c614e632c632e674abd0b35a959acd6cf6a0c12ceaacdd14e12c19e2
+    art_dhash: 8cdc8c1c0e584a1c0938975dda9ce52ec6cd558db38cca0cb9ac4c9c4d8f29dd
 - card_id: wanderers_revealed
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: wanderers_revealed.jpg
     sha256: 08b51877b13c556f7bfcaf4bff6bc87420f63cc896a874c81e3ae416646980ce
+    dhash: bde0c15cbd8af1d8c9dc81fe83aaac629d6699e6b9a2e738c54cdccca9889c50
+    art_dhash: c1f4e1cfe1cc15ef1ded1957434d627b54d64595665948d5397379a539f17973
 - card_id: wandering_pilgrim
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: wandering_pilgrim.jpg
     sha256: 222e3837c9181fc1a5e81d0be106204cccd4d5a27d40c3269c2e25ed8a42e1fd
+    dhash: ac80b2b09e04bb9aa74ea66eb18e870e85ce8fc8ecc8ccdcd1bcc2dce0c0fad0
+    art_dhash: d38627878db7c26e8a6e862b8d7378536147c3a7838787078f468dd10be30fe2
 - card_id: writ_of_the_elements
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: writ_of_the_elements.jpg
     sha256: 26ab84674ca3d62486fb8efce99320087704fb4f0e614db459c54ac89d2364f2
+    dhash: c91cf170cf8cb1c6d0a0f228fca6ee3ae62cf924e330c99cc53cc44cf8f09ca6
+    art_dhash: 63e7f1e3f473c1db2594b46e42b5f493bce3ec53f431ca0dd636ce37cc3bf02f
 - card_id: yoritomo_chimori_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: yoritomo_chimori_experienced.jpg
     sha256: 792fb6ab936aa8dabe80e097afc066ca1ca464b51bb48d0b06f2a4bcc790da11
+    dhash: a25ef130cf04fce0d874ecb8aa28dd9cbdaced48e5a8c6d8c69cc61cc6b49cc0
+    art_dhash: 9472387238b578b93119fcacd52ae9365214d4b4b15d39cdf9c5b917f917d9d6
 - card_id: yoritomo_iongi_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: yoritomo_iongi_experienced.jpg
     sha256: 3983180a3783278ddc477a7c759fc5701b2fe1ba2f983c02f6d0aebd5e542489
+    dhash: a25ef1b08d84c998ce62a964a9cca87ae868fcc8f4a0c97cdbcccdbce1189cc0
+    art_dhash: 93a49aba9bb29e329c329ba39b6391f391e699eeb9ee917ec07c8536903652bd
 - card_id: zchkir_experienced
   printing_id: test_of_enlightenment
   files:
   - role: front
     file: zchkir_experienced.jpg
     sha256: cf2596a9fcb95dd4810c3ed5ef288f00644d72289b747c9645557f3892ff4db6
+    dhash: add4f0f09404bc32bc0a9c0c8d2cb83abc3efc4cfca0c6acd984f8ccd4949644
+    art_dhash: f419ec15b614bd16bc4a3c833c973c5715375d8bf01ff81af81ef84df839d87b

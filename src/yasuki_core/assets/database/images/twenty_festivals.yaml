@@ -6,2373 +6,3165 @@ images:
   - role: front
     file: a_lions_roar.jpg
     sha256: 9fcbdfded83e978ec0ff9033515c3b6bfc5ec28175580f680fa826b8f28b9a63
+    dhash: fbb4e0dca63ccf1e99e69796959281be8f2cf700f868d2a0ead0f960fe807f2d
+    art_dhash: c8dc643e0e4e8fcf131f3c7f11f213f117a12b932d93c59931d901d9856e0e3e
 - card_id: a_new_year
   printing_id: twenty_festivals
   files:
   - role: front
     file: a_new_year.jpg
     sha256: 94eee24c0c478f0056d11fce05290ba1190f94d2b89d6a8f1eab1e0c8c63c482
+    dhash: bba4b29cf922f9229e36fb16db82b602f630c6decd8ecddecd9ec9c2c79864d9
+    art_dhash: fb21fb217921b930f231fcf17a333e93fb93b70137811da1634166415e337e11
 - card_id: a_samurais_soul
   printing_id: twenty_festivals
   files:
   - role: front
     file: a_samurais_soul.jpg
     sha256: 3df73d8a96c51bb98986418811e9615914b435656f8a6441f39586cf1aee1798
+    dhash: 99a39c62e1e49ee0f07080b0c450a8f0f930c71cc6cce690d424dd34f0b07f3d
+    art_dhash: f876e1f68df21ee07af0f0f0f578a47884b835b887c88c48c428c9f861f071f0
 - card_id: a_test_of_courage
   printing_id: twenty_festivals
   files:
   - role: front
     file: a_test_of_courage.jpg
     sha256: 619eed56f187691c619ddf4d72f8044b4c3ce99ebec09a8bf39fbcfb0ef7f408
+    dhash: f234e5c4ece0fc58b8c8b4f8a4ba8e6ebb24f700c6a0caa4ea50eb60fe807f2d
+    art_dhash: 99e0ad90ece8f368ac4658525ac4fb6ce9c8adb865b9e4b94cbd46713d07606f
 - card_id: a_warriors_brutality
   printing_id: twenty_festivals
   files:
   - role: front
     file: a_warriors_brutality.jpg
     sha256: eacde9f9fa52e249ce4ca690f3e0684bec73a0335a7061c5d0ea2aa47a548a5c
+    dhash: fab4e8ded1ee98d2f9fabbb8b18cf1debb20f710f750cd64dca4fb60fea07f2d
+    art_dhash: 877ec5d7b0f758f129d460f8f2fad17dd3b4119cf49669ccd1ced1caa1d76191
 - card_id: absolution
   printing_id: twenty_festivals
   files:
   - role: front
     file: absolution.jpg
     sha256: 767f9eb93bed282a7e496a5e324821bb7e24cb5b5d0dad405a6b7c1f36118d34
+    dhash: f924e85ccc98aed8ecd0dbc099c09d889f02c5ccd528e65ce710f920fe807b29
+    art_dhash: be0e9cdedc5cdc9c5cfc5cfcdcdc8cc8a7c8b3e2d9e05be019c019c43d943d84
 - card_id: accessible_terrain
   printing_id: twenty_festivals
   files:
   - role: front
     file: accessible_terrain.jpg
     sha256: 7da5f57027bec606b1a6f8712a1a2c8b339ac5d0889b4e59d880c23cbbf4c776
+    dhash: f6a4e6ccab14db109f08d7829e48b600bf06c48cca2cca4ccb40e978fe807f2d
+    art_dhash: 9f047b125f9256169b94be14bf865384b681a68157461e46bea5dc846d066e02
 - card_id: agasha_shikeno
   printing_id: twenty_festivals
   files:
   - role: front
     file: agasha_shikeno.jpg
     sha256: d69aea0ddf780d9293caa8dc4649aacfa741188613614417db8daa72540b2536
+    dhash: bd73b712a37a9d46cf3cc958f9c09e18b9c4ed60d6d0c1b8e378f9b0f0e0f230
+    art_dhash: 82fe637b7763374399029f36873c8e5dc94cd1ecd1c89998360c6f0479867342
 - card_id: agasha_tameko
   printing_id: twenty_festivals
   files:
   - role: front
     file: agasha_tameko.jpg
     sha256: 1fd255321f02a2886381e2b32c22c68f7b1e1135026ece03653e5e42466d8a39
+    dhash: bc53b7128e90bcbcf146f5c2e4f2e88cf08ee948d2f8f3b0f2b8d8b4f0e0f230
+    art_dhash: 9e81bc7b3cbe7c3f794f7147e147e1c2e5c1e4f1ecd3c884c98ed98ed08ef0cf
 - card_id: air_dragon_experienced_3
   printing_id: twenty_festivals
   files:
   - role: front
     file: air_dragon_experienced_3.jpg
     sha256: 7c9377793d4e8b87f59af0c043ee874325a0f542eef2a0685c8da6d71d711a1f
+    dhash: bad2b232ab089b52b238863081709940d13cf258e2c8e2c8f9a0e330e340f470
+    art_dhash: 3a19530999591b41261e2638149485320e308630017011501bc03242b02e9518
 - card_id: akodo_eirasu
   printing_id: twenty_festivals
   files:
   - role: front
     file: akodo_eirasu.jpg
     sha256: ed7703854aee1859fa207de535cf21d67ffb09c57485428c4daaa7e0cc5cf1dd
+    dhash: af53bf929f20b7829b52db4ad74acdd6c3d0c948e2d8f0f0f470e230e0d8f010
+    art_dhash: 2b656ba13f812f913791135bb799b3c9b749174593659cf5c9e39baba7ebc3e9
 - card_id: akodo_hio
   printing_id: twenty_festivals
   files:
   - role: front
     file: akodo_hio.jpg
     sha256: 10e41c3f5b60c7b9da10bc57b8f2b524e5885a7e8dbd97864437d7fb0798e444
+    dhash: 8ab3b8b2ae82e6c0b8c099ee99ea932a8f2afd48f2d8c8b0fc38d074e4e0f210
+    art_dhash: cf097ec2ccc1e4c072c8f8d859c439e639eb39a9b9cb21692265a7320d2a1c32
 - card_id: akodo_kenaro_experienced
   printing_id: twenty_festivals
   files:
   - role: front
     file: akodo_kenaro_experienced.jpg
     sha256: 0b707404c1eaa8408e7f09ba2fddbe30e36c399cb78c96e4a042711852123bbd
+    dhash: 8ed3bd92b79abf38ff5cf70cfe1ced5cb74cf54cf2b8c868e038d064e978f010
+    art_dhash: 77cd57197f357ebd7d597b5cfb4cef2eef9eff1ef65eea4eed4eff4ebf4e276e
 - card_id: akodo_naikiru
   printing_id: twenty_festivals
   files:
   - role: front
     file: akodo_naikiru.jpg
     sha256: 84e9a1a7acc120dd373def530f89e20276b8d2079143d57c0d6ce59f3d589d8b
+    dhash: 8eb3bf32f390e754db4ce530ee50da58d21cd140f2d8e470f4b4c87ce8e0f010
+    art_dhash: 7484f350ef606e4a964e964ed756f732cd68ca52ca488a689e78961c831cd28c
 - card_id: akodo_shaido
   printing_id: twenty_festivals
   files:
   - role: front
     file: akodo_shaido.jpg
     sha256: ca047256c1d493b8afb5896fed1adf60d949661824529837a3c4a9160e589832
+    dhash: af53bd32b180998099c099a4998ed986d98ad948f278f060f178d274f0e0f010
+    art_dhash: e38433a5338533a53b853ba51b459b25bb951b879b839b879387938fb38bb38b
 - card_id: akodo_taiketsu
   printing_id: twenty_festivals
   files:
   - role: front
     file: akodo_taiketsu.jpg
     sha256: f77182411411673fb93cd553308ba79d56f25d6d2766f9d62806bdd2d19f2f85
+    dhash: 8cf3bd12f07cc0eed0aaf066f058f2b0ce02dd40f278f4f0d4b4e878e178f010
+    art_dhash: 7a3ef07e80ff80ef80e7a1af20396466e062e054c15864f074b2b492990a2e2b
 - card_id: alliance_threatened
   printing_id: twenty_festivals
   files:
   - role: front
     file: alliance_threatened.jpg
     sha256: 75b85f34e94062e7455bf6f6b8849b5bf968a8aac053c7c32556d57a2d76d5d6
+    dhash: f654e504fe00b980d940d4fc94dcc1e8ff04d68cccc8e468e678ed48fe807f2d
+    art_dhash: f801f801f68078c07120b344b3429570205c926634c614ca2cd583a5a86ce2e2
 - card_id: amoral_wave_men
   printing_id: twenty_festivals
   files:
   - role: front
     file: amoral_wave_men.jpg
     sha256: 42d77d3cefaef9ec3eddc6f5e449521d866c06909c9315f71cfe687d2553c044
+    dhash: 9ed39ba2ff0cff08fb8abb0afb06e486e7c8d328c2f8e5d8b460e9b0e8d8e4d8
+    art_dhash: ff0cff0e7f0cdb8cd798d7c5b745770d331db71964976c878c83c3c3ce43cdcd
 - card_id: an_act_of_disdain
   printing_id: twenty_festivals
   files:
   - role: front
     file: an_act_of_disdain.jpg
     sha256: 65133c121dae1bf352038a494ce604396a96b9caa689618bfdaf6d748911e69c
+    dhash: f524e54ccc3e9e00df60cbc8d6cac680be80d680cb6cf500d6a0e238fe807f29
+    art_dhash: c99fd87f1a1f3a030a30fe70bf75bb30af4493248ee4a644a6d582548a80ce88
 - card_id: armor_of_the_emperor
   printing_id: twenty_festivals
   files:
   - role: front
     file: armor_of_the_emperor.jpg
     sha256: 39f7dfb227eb2aa25a54843891d25a915ecc17a5c5c4e33b218c5e9d5e44a3bf
+    dhash: aad4e24ec85ccc5ca2cce4eec4fecc7ec458e518c2ecd56cef50e330b4d2e55c
+    art_dhash: 325ab05cac5d9ccd9cfed0ce84cc44cec4aac8ef88fb8cfe0a7f387fb87eba5c
 - card_id: aroru_sensei
   printing_id: twenty_festivals
   files:
   - role: front
     file: aroru_sensei.jpg
     sha256: 109080b15a6cc466e5378a44f2df38c2f1375f1580ef4b7ddca70d152af1ecc5
+    dhash: fa2cb89c9e64e704a724a9ecd974ecdcee98ef18f9f8fba8dac4dac4f76070b9
+    art_dhash: e76db365b3c4b3c2a3c263fa237c04762e5d2c490ccd5acd634d675cc6d9ae99
 - card_id: art_of_the_iai
   printing_id: twenty_festivals
   files:
   - role: front
     file: art_of_the_iai.jpg
     sha256: 463d284b35c144bd078e166c158e73e568adff85c7bdc4de770fdf51cabd6fda
+    dhash: fb5cf13cb1ecfe9ce61cf1ecb8bce6bcef28f700cba8caa8eaa0e518fe807f29
+    art_dhash: 7bd6f1cee4eeda5edc9ebeaee61cc4bee4e6e5fef1ee799e68bcc4b6cdbecbbc
 - card_id: asahina_hirakane
   printing_id: twenty_festivals
   files:
   - role: front
     file: asahina_hirakane.jpg
     sha256: 5d0e65b3525e8b1b8fbe0b775118f7938a27ad9e949ccd37cb3d2d3535c2c0a7
+    dhash: ba73b70ae7d2f964ab48b208d7189f588e84cfc0e2b8d170d1d4c15cf1607211
+    art_dhash: af59aeaaad56b2a6e26c536c5248724966aa868c871cbf1c3d4c3e0c16925e02
 - card_id: asako_hiribe
   printing_id: twenty_festivals
   files:
   - role: front
     file: asako_hiribe.jpg
     sha256: 78336d9c75a5a0f943805abe890b33682bfdf8c333c7115a4f34533b467e39de
+    dhash: bd73b372b5f0ede099c8f6a8e1e0e198e184f540f2e8e920eb38c1ace0f8f030
+    art_dhash: 37f0e5f0cde099e439c12dd493d49684b6b8f328d349d389eb99a18ac186e9a2
 - card_id: asako_misora
   printing_id: twenty_festivals
   files:
   - role: front
     file: asako_misora.jpg
     sha256: 218a22d597fafbbc38343a145a4478ffaebf32557e2cd0b7ce8d0f43ef4efca6
+    dhash: bce3b712ff1ee70ea5369836dcaead44f662f148e2b8f330f2b0e1b8f0e0f230
+    art_dhash: f70dff0fef1bef4fcd276d27693638b2b833b0ab90ab546abd4acb61ea6964e8
 - card_id: asako_tsunefusa_experienced
   printing_id: twenty_festivals
   files:
   - role: front
     file: asako_tsunefusa_experienced.jpg
     sha256: d295786ee70c81f25c59b3003647a4b4aab20dd58ea5ae1c0d554b74a7b75bdf
+    dhash: bad3b232f130e73ce72ceb2cf450f312f798fd48f2f0c3a8e378e2bce850f030
+    art_dhash: f338e330c73cc2acc544c7a4cb84cf04cd2ce828e5485650e609eb09f690e988
 - card_id: ashigaru_archers
   printing_id: twenty_festivals
   files:
   - role: front
     file: ashigaru_archers.jpg
     sha256: aeaa3ee8a07ba0659ae7a4316357149b69edcc512b25a3fc496c25f2cf13744c
+    dhash: 9bb39982b6d6e236e53ce33cf33ee4aeecb6d324c1e8d55ce498e0bce0d8e4d8
+    art_dhash: e6dae6db869be61ae636c9ae893ac77a432f627faa1bcaa34ac58d55d58bb492
 - card_id: assassins_strike
   printing_id: twenty_festivals
   files:
   - role: front
     file: assassins_strike.jpg
     sha256: e26ad888c1b8b31c14ff0836a82de890409becd752463a68e09085f309598515
+    dhash: f68ce0dcd68ec38efb8ac5e298d2b8dacb80f700cb30e158dab4e960fe807f2d
+    art_dhash: a11ca61f2c8fad879786e7d7f7955b951de589e109d21879285970c96acc8a8c
 - card_id: awed_witness
   printing_id: twenty_festivals
   files:
   - role: front
     file: awed_witness.jpg
     sha256: f9d4ab5fe2377ebd98e85b7b88354e2155f529b21120d628a64c08d851c55087
+    dhash: fab4f11acc64b942cb10d38e869ce31a9e0af700caa4d454c514fb40fe807f29
+    art_dhash: a83d1c329866754179417708c6088308a18c948b2d964d9e0e8ff18dc60d0615
 - card_id: balance_in_nothingness
   printing_id: twenty_festivals
   files:
   - role: front
     file: balance_in_nothingness.jpg
     sha256: aaf4a1a71023a1a51fbec99d708a966abaa5556e8b8f938b2942823b43f3fb43
+    dhash: fc54e60ef7829c86e586ec02f006f412ef06f700dda0d444cb24eb20fe807f2d
+    art_dhash: ff01e481b789998cba016ac3ed85e980cd05ca01e803e003f003f040e411cd07
 - card_id: band_of_brothers
   printing_id: twenty_festivals
   files:
   - role: front
     file: band_of_brothers.jpg
     sha256: 759d9f811ed471d338d4caa7583112cb4c2ac13fddf12d3b6e8a77daf2202a69
+    dhash: 9c539ab2a5b4cdda965896288f429b52bbd2d328c0f8e2e8c8bcd4bce8d8e0d8
+    art_dhash: 099289d689c69dca344826cda64526200fab1e633f413741235533597ba17ad8
 - card_id: banzai
   printing_id: twenty_festivals
   files:
   - role: front
     file: banzai.jpg
     sha256: 50554a656b78374f2d2eabe223c87cb85c4bbf15103b0e1f651e6213f72b8c52
+    dhash: f9b4fc3cf850e16cd1d0f10883008322af20f700f560e650e550e9a8fe807f2d
+    art_dhash: fc38f06071487270ca76936a90d0a0c061ccc344838003a80328072985214130
 - card_id: bayushi_aibako
   printing_id: twenty_festivals
   files:
   - role: front
     file: bayushi_aibako.jpg
     sha256: f6d205919064775d978ab72b4018ad63d83303bdb54ba47d96632ae17b86592b
+    dhash: 9d729f32e68ac384e3e6f386b2a896d2bb98fd48d298f9b0f8f0f9b0f0e0f230
+    art_dhash: cf23de8dce82caa45bb4eaf3eee3e787a71bf72d75adb6b134c027ca33cd731d
 - card_id: bayushi_junko
   printing_id: twenty_festivals
   files:
   - role: front
     file: bayushi_junko.jpg
     sha256: fe67845e35882f187990f1b84788d3eeba0c5c345cbb9ba38936d90ee11231e7
+    dhash: 9e529bb2a8b2f5de872eac16c8368b7cd2f8f568f2c8d970eaa8e9a0fce0f030
+    art_dhash: 58916c9b754f75cfd4c755664f9f6d3e2e5798b38a339a3c193e93ee92f972fc
 - card_id: bayushi_katsue
   printing_id: twenty_festivals
   files:
   - role: front
     file: bayushi_katsue.jpg
     sha256: dec7940a4038220182194f3d18d19ebafc764e68e42a8d97359062900f38a33a
+    dhash: 9c629d3299b092309d328d3cad38ad32e82eed48f2b0d970f0e8f9b0f0e0f030
+    art_dhash: 39ba31b021303230343035332d302d320f2e2d2c6d3e6d38cd33ec27e86ef86f
 - card_id: bayushi_manora
   printing_id: twenty_festivals
   files:
   - role: front
     file: bayushi_manora.jpg
     sha256: 863284924dd1d7536b2398321fafe1498afdb0936dac2f3c962c053145671430
+    dhash: 9cd29f32ecacf49eba4ee64ab4cefb1af73cfd6ce2d8f930f3a0f9b4f0e0f030
+    art_dhash: cfb6ccbee4ae64d75eca52467663e66bee4754cf74bc731cbb1dbf1cd73cfbbd
 - card_id: bayushi_mifuyu
   printing_id: twenty_festivals
   files:
   - role: front
     file: bayushi_mifuyu.jpg
     sha256: ce8e71475d5560d01f6e915038097fa8cfc00054e59c45121a6373d0847c2951
+    dhash: bc729f1293928e82f25ee69ecbae8ae6cb5ced68f2f8f970f9a8f9b0f0e0f230
+    art_dhash: 339a27920b914a834b4fe34f607fe49fc68f838799ab9ca349e349e78bc4835f
 - card_id: bayushi_saikaku
   printing_id: twenty_festivals
   files:
   - role: front
     file: bayushi_saikaku.jpg
     sha256: 0f1bb2a1f1ab445603fdbf799550b807a4b63f33187b91a49465c07f7f91641a
+    dhash: 9cf29992a9e6c37ec4d68470a0bce848f0c4f548e2d8e920e968e9a8e9e0f030
+    art_dhash: 49d249e0893d936682fe8ade8ac30a75019a4cfe559a532d58ccd0cce0c6e1a2
 - card_id: bayushi_sunetsu
   printing_id: twenty_festivals
   files:
   - role: front
     file: bayushi_sunetsu.jpg
     sha256: 0239349fe67d5a580156f008990833fe9dda0971773ed0994883163766d0f92f
+    dhash: 9cd29d32d338a51ea61cb69e968e878e838ee748d2f8f120f8e0f9b0f0e0f230
+    art_dhash: 3234a518b518050f471fc6166616661e678f268ea68f065f078f87474785878d
 - card_id: bayushi_toshimo_experienced
   printing_id: twenty_festivals
   files:
   - role: front
     file: bayushi_toshimo_experienced.jpg
     sha256: 6571be1bbf1460a59e972daa2ba8ff61556bfb197c5e0ab814bb6e2c51f9849d
+    dhash: bcd29d12c4d4ceda9c7eec66d4c6dceee8f8edc8c2d8d960f9b0e1a4e9b8f030
+    art_dhash: ecd2ecd2ccd2dacd9e5d3c6c7c775c57dc67ac63e8cbb49334e7adaef178d8e0
 - card_id: beautiful_host
   printing_id: twenty_festivals
   files:
   - role: front
     file: beautiful_host.jpg
     sha256: 64f10c9afeaa40109c7f51c0cbabae17f986605415e206271fb88479d3299237
+    dhash: b4d0e1f2e144f3c6b4b4d832bb32fbc6bb2ae320cefceca0e8f8f370f320fab4
+    art_dhash: d364db63cb62c363634fb3cae4d9e8b97ac0bc15321972396639e311e0c752b5
 - card_id: bisento
   printing_id: twenty_festivals
   files:
   - role: front
     file: bisento.jpg
     sha256: 2fcc32274964218cb299f9860186f500f756b8664ef614e42592e323b741a8aa
+    dhash: 98b39c72e7c8f5e0d1e0d8c4baca97a8e328c51cce5cf460eb50f920f0b07b39
+    art_dhash: 8fc6ef8ce77ce7d4e1f4a1f0a1e1b166d0e69cf4f4b5624153ad3398e7a446a4
 - card_id: blessed_dojo
   printing_id: twenty_festivals
   files:
   - role: front
     file: blessed_dojo.jpg
     sha256: 6eb7046b68d4eb13121d7e4830eb641e0de9988907ba12576e00814d9c25c22a
+    dhash: b660e3b2e5d6856ca4eeaccea66ed93c8b28e320da6cd494c8e8f920fb20fab4
+    art_dhash: c7bc2bc809e5896b09332b26a9ab98c7bcb7d79749e25cc45c77ca36649a33b3
 - card_id: blessed_herbalist
   printing_id: twenty_festivals
   files:
   - role: front
     file: blessed_herbalist.jpg
     sha256: 70440221d4abf5043da6012e89b0d5b78cebf7932282bd0dc02a5bd4543ccf27
+    dhash: ac90e75ab65eee6ade62cce2f7e29b4e9b22e338d29cd248f560e368f330f2bc
+    art_dhash: ee2dcccfdb4ede6e9e7ebc767e524cd05cc81ce03c608ce0ecf0e344e56775e7
 - card_id: brazen_challenge
   printing_id: twenty_festivals
   files:
   - role: front
     file: brazen_challenge.jpg
     sha256: 07979eca870a1bc06600435b2f158f9afe264152f3636ae230b6924d0f92c3d2
+    dhash: f654e78cd9e0d790d718e7588b78aefadf0cf700cba4eaa0eb30e318fe807f2d
+    art_dhash: c9a219f033e0b7e0afd0ae18aa2caa6deb66cf684f7c24fc13bc1bf54ecd4e66
 - card_id: breaking_the_rhythm
   printing_id: twenty_festivals
   files:
   - role: front
     file: breaking_the_rhythm.jpg
     sha256: 0c13b73815c5b36707f97cd56ad5f8ae9cb9726df62eab0390a0311f54d71394
+    dhash: eb54e156f030e6b8f44cfedefc3ed71ecf06e684d4c0c548eab8f490fe807f2d
+    art_dhash: c141e1f2e019c63886aa9ceac16ee3cfdc6d94cb6c9b7b3bd63ba31f6b8d8bc7
 - card_id: bridging_the_gap
   printing_id: twenty_festivals
   files:
   - role: front
     file: bridging_the_gap.jpg
     sha256: f2329fd945a1ffa5463ec5a58ce05dc9fca1b6a0b991d0beed166b4e23c19edd
+    dhash: f55cf5acfd10bc90b910dd30f438c08aeb8ac33ce688e718cea4f920fe807f2d
+    art_dhash: ff3c7c786959699879897090f100f118b9387d3cdd3cbc3ca00c823c8cc9d18e
 - card_id: brush_the_arrow_aside
   printing_id: twenty_festivals
   files:
   - role: front
     file: brush_the_arrow_aside.jpg
     sha256: a550b45d45e02fd0defe326ce8cd227ac1c935f5e140adf2fdef429d92212621
+    dhash: fb48e5228cea8e32fc02f120fe00fc80ff02c32cee48c5a8e750ee24ee887f29
+    art_dhash: 15f51ae519f53db11e19f631d61cf980b310e4a0fc00b980fe00f980fc80bc81
 - card_id: building_contract
   printing_id: twenty_festivals
   files:
   - role: front
     file: building_contract.jpg
     sha256: 082a86c0781c8eea4aa26a28cb7159d1b1d1c331bb51c54fccfac19428c8df81
+    dhash: f754f29c991288089c06af1cab8ae78aef2af700dd44c550e168fdc0fe807f29
+    art_dhash: 1107110939081828182e382e1823591c180a5b065b954781478d478d4f05cf05
 - card_id: camel_mounts
   printing_id: twenty_festivals
   files:
   - role: front
     file: camel_mounts.jpg
     sha256: 721c96e13cb194c51a3e1796a6f4eb78ced590ba42a39ef3331116362023769d
+    dhash: 9ae39992e666e6dec79cc2f8db8eba96ab8ed320c2ccc5b8acace9ace8d8e4d8
+    art_dhash: c66366e34ee1cfcfcfcf8f8e8b5c929d9b77b3c7b7a7751b74d775b355d7572d
 - card_id: chaldera
   printing_id: twenty_festivals
   files:
   - role: front
     file: chaldera.jpg
     sha256: cb7e07fc56f524598735427210dde4dcd499998db187437835ed36da3ac3f38c
+    dhash: b9d3b8f290ea844a8c3e996ab146b380b2b8b148c2ecdd34d334d934f0e07031
+    art_dhash: 089d24e524ed0c1b1c3a1d175927396d392b736672e6739273dc63a232b922ce
 - card_id: chukage_sensei
   printing_id: twenty_festivals
   files:
   - role: front
     file: chukage_sensei.jpg
     sha256: 9c6dbcaf5686d543d9fac40033acb6778e2ecb47852fd625497dc68011aa794d
+    dhash: f3b4b48cd3c4c3a49394c6c486e481e4c7e0c9c0fa78ff44eaa8cba0f66070b9
+    art_dhash: c9b8c174c16648e39cea19339b92cb9e931882b901be21be00fe98fe846e827e
 - card_id: chuuna_sensei
   printing_id: twenty_festivals
   files:
   - role: front
     file: chuuna_sensei.jpg
     sha256: 801b538bf6f7ecc07e4a00fdb80f3c55bfe2953c1077c2efa596aeb12f5969a7
+    dhash: fba4b09cacd4cf54ed5cbe3cb31cbe1c9e48fa10e9f8ed2cdd50dd20da2070b9
+    art_dhash: 625bc7c3df89ef4bf34bf695f6b72b2729c9a8a178a938c6b885f9854f850f85
 - card_id: civil_discussion
   printing_id: twenty_festivals
   files:
   - role: front
     file: civil_discussion.jpg
     sha256: 97cf8d95bc8180fcb5fd56b115fd784b1f336690fa7051d52f2fac93bf61f2bb
+    dhash: f2d4e21ccf58aba48aa2acaaae76ae54df24f700dae0cae4ea38f070fe807b29
+    art_dhash: db589f4c4e2667111bd25cf154d134955c9d5b845939fc73de52bc534e56ed12
 - card_id: clash_of_blades
   printing_id: twenty_festivals
   files:
   - role: front
     file: clash_of_blades.jpg
     sha256: 029a8bb8ea694445beeacdee13ff53d215cb00a985f2af2b2bb6e671d06111c5
+    dhash: f334f498be02f604e348e2c2c6c2c5f08f20f700cba4f530e428eb58fe807f29
+    art_dhash: 7c117e117c137806e762cb22cb54c7c446c1ca834ec94cc985c285e8a1684930
 - card_id: coastal_pearl_bed
   printing_id: twenty_festivals
   files:
   - role: front
     file: coastal_pearl_bed.jpg
     sha256: b2bc93249b7959c356ff7f5b7bca0b182212c554a852ccb42f6c2343942f11fb
+    dhash: a898e25ae192f105bb419300e3b0ffd09f20e330e6b8f6d0d0b0f160f320fabc
+    art_dhash: d189c18cc988e11ae191f241d201f241f62067286704670846984790cfc8a5e0
 - card_id: colonial_temple
   printing_id: twenty_festivals
   files:
   - role: front
     file: colonial_temple.jpg
     sha256: a237a58789e6ae54477c76e1e7ef086561204e3c6ae7a64e464a534893ce5e43
+    dhash: b2d0e3129834aa36ec98e498c36cacf28f22e320c36ceab8f1b0f120f320f2bc
+    art_dhash: 7259725972593259561ad43ad899999cadcc8aae8ead47d50666833bb364bcfc
 - card_id: concealed_archers
   printing_id: twenty_festivals
   files:
   - role: front
     file: concealed_archers.jpg
     sha256: de8454fa906cb652d9d9ee323c3c1dade132cf1db171b26e5e3b9ea56685b964
+    dhash: f6ace28ca44c926ae38ec33aa36a946c8f2af700d554d154ea40f190fe807f2d
+    art_dhash: c89acc56ec443624766523d5438587cf879da33591b451e463692566246e34b5
 - card_id: conflagration
   printing_id: twenty_festivals
   files:
   - role: front
     file: conflagration.jpg
     sha256: d598e74fda50e4d0a4078d7ed7e5f668898f97927f9afa541decaf1585657967
+    dhash: bad4f058cf60c7e0b3e2b3b2c3d891d8c5d0e518d524c734e930e598b4d2e55c
+    art_dhash: feb09b300f628de2c7e0a7e16361937109b2e3b1c37287cb13cce38c25cc41fb
 - card_id: conscript_farmer
   printing_id: twenty_festivals
   files:
   - role: front
     file: conscript_farmer.jpg
     sha256: 593496d11589839222717d2e395da4bfe6bbced6be59f039dcd628a3b03aad30
+    dhash: 94c2a29ad96c9d6cee70ddc4cda8e4bae4b4c510c55cd4ccc57cc528d4408cca
+    art_dhash: b82e8b6e996677bebff6ce7ad612318ebdc2adc2ddee49acaabacd9ac5b6cdf4
 - card_id: conservation
   printing_id: twenty_festivals
   files:
   - role: front
     file: conservation.jpg
     sha256: f868b168ed66aff556183d06a14e9af1b4dbe032761c87794ff15326857e5a93
+    dhash: fb94f898acccabe8bc8aa888b24092a09fa2c54cdd94eda0f720f940fea07f2d
+    art_dhash: b8e1dc6658c6514445455cc56c8270a46cac748c364c3644e51a64d9369024a4
 - card_id: control
   printing_id: twenty_festivals
   files:
   - role: front
     file: control.jpg
     sha256: 912f797073c9a44dbfcd13d56b5fe9f90c59e54e423e95bdc1a0310a16522108
+    dhash: f8f4f474eb10f6e0f43ebc3eb45eccfebfaec50cfa60d550d494f690fe807f29
+    art_dhash: 4e38db18d99ad4c2e660e631ed3bec3fe81f781f681f347f646f886f18bf58bf
 - card_id: daidoji_hiroteru
   printing_id: twenty_festivals
   files:
   - role: front
     file: daidoji_hiroteru.jpg
     sha256: f5734b32b425777e133104a86db34884bfcbd7334bb5068ab0d746328223e7e2
+    dhash: baf3b372fefefd3efa728aeef6a8beb8d760fd48f2f8e0b0f9f0ebd0f1607011
+    art_dhash: bcfefedefa7ef23bfa3dae73307b12cb8eefe6afeeba7cb03db82e3c2760a7c0
 - card_id: daidoji_taenaru
   printing_id: twenty_festivals
   files:
   - role: front
     file: daidoji_taenaru.jpg
     sha256: a3135b83c40702ac5e1c28317d7b95d10d3b0e3d0837d69a28c219b87b3a584e
+    dhash: bad3b312c042e048e8488c98cab4e388e790f958c2b8d8e0c954ead8f9607011
+    art_dhash: 86418945846de245e169e048d8b998a9590c911b88b2c6a2f5a1c588e7598e91
 - card_id: daigo_sensei
   printing_id: twenty_festivals
   files:
   - role: front
     file: daigo_sensei.jpg
     sha256: d4f1ba2f8de5ebf74075f607d47b10cc1af39272a1228575747d594d2fac7396
+    dhash: fbacb09cfd14b294f824b2b49254f8c4f9e0f130f978db54dce4dea0fe607cb9
+    art_dhash: e4d178d39991ad1dd5567d56791278b370b7b0af191b898bab59dc1d765c6c5c
 - card_id: daigotsu_atsushi_experienced
   printing_id: twenty_festivals
   files:
   - role: front
     file: daigotsu_atsushi_experienced.jpg
     sha256: f53536840f60fc8f8e3427dabc305dd7664e3d3bff119c4a2b9ebf617f3d9f06
+    dhash: bf63b31aff60ff3cae78e0b8f19cf9dab516ed48f2b0eaa8e858e8b8f8f07231
+    art_dhash: ff31ff6a7f37ff3c6f346e5c6c9ca4ace1adf08cf1dcf39678cd78736d4b2793
 - card_id: daigotsu_hachiko
   printing_id: twenty_festivals
   files:
   - role: front
     file: daigotsu_hachiko.jpg
     sha256: 9c4b02cc0ac6079a83b10e071e9e6abd81156c5959ac39693bb4bf648a714ca1
+    dhash: bb53bb5afd40fc68f50ee08cb128b0549ed8ed48e2b8f1b0f258e070e4687211
+    art_dhash: fd20fb40af60ec60f1aef52eb12fd846c3a4c32d73297320e86a6c5caedc29c8
 - card_id: daigotsu_hayigi
   printing_id: twenty_festivals
   files:
   - role: front
     file: daigotsu_hayigi.jpg
     sha256: 315c77267b3029245ada3d4f44c58e74eb9a8d9c764618130e3cbc8a2e509b6c
+    dhash: bf53bb92c6caa5d4f25aba5eef46c6c2b1c4e540f2d8ddb0e858e8d8f8607031
+    art_dhash: 8e6aa2c24b6565d674d6f361d2595613544d57064e55cd538e61c4c465c66384
 - card_id: daigotsu_kendo
   printing_id: twenty_festivals
   files:
   - role: front
     file: daigotsu_kendo.jpg
     sha256: e63fa4a069275aee26f83ce2d58e7376f1f2c65d9131b63102d8ba6c06442e4f
+    dhash: bf53b392a1e2c4e2c6e4c760d546d6c4b454fd48e298e8b0f870fa74f8e07231
+    art_dhash: 4be3e0eba9eb8ce3ccf1aff4ee748f608f68af49ad6ea546a4c2a606aa266416
 - card_id: daigotsu_ryuko
   printing_id: twenty_festivals
   files:
   - role: front
     file: daigotsu_ryuko.jpg
     sha256: 73e00589b3e8792731cca8fc54bf59952713ec9eb4176333b2261a90797be983
+    dhash: bf53b3b2dfc4df40de48ccc2aea0a6cce734fd40e2b8f2b0f0f0e0b0f4e07031
+    art_dhash: 5fe6ddc2dde1df65bf44de44dee39ce3cbc2c9a21ca42cc4aeccac94cf34ce36
 - card_id: daigotsu_shaoru
   printing_id: twenty_festivals
   files:
   - role: front
     file: daigotsu_shaoru.jpg
     sha256: a626c23c581ffaf96ac54504eeebf8f602c5644900bc786bd05f8fa3f58ee3f8
+    dhash: bf73b352831aa788a4cccda4cbd0c5e8eac0ed40f278f5f0f8d0f8b4e8f87231
+    art_dhash: c2100b0de36d278546c44dcc4ce5c9e795a2939a9778d368ade88d61cb64c6c4
 - card_id: daigotsu_zenshi
   printing_id: twenty_festivals
   files:
   - role: front
     file: daigotsu_zenshi.jpg
     sha256: bfa2472ad18f03df1042f7b7e6d3b4a48ac89c434dcc79fce9853b8f3aa74234
+    dhash: bf53ba12df50ef68e138e25cccccc8f8e1b8f50cf2b0e8a8e0f8e8b8e8e07231
+    art_dhash: fd789e549e74cf2cc938e038e05cc65cc35cc4cccd4cd8ecd1f8c0fce17ce398
 - card_id: death_of_the_winds
   printing_id: twenty_festivals
   files:
   - role: front
     file: death_of_the_winds.jpg
     sha256: 4f6f17d97b6156d8b24aa9e4735ea5b953ee5d18b17a72c47a0b0b6cb0d1ecc1
+    dhash: e8d4e25cbef0dce09ee8db68f168e2e4ff24f700cac8c524e550eda0fe807b29
+    art_dhash: 7f4c7fe89ef8bcf03cf03cf47cf4787c7a74b374f364b1e6c0e6c0e6c4f2c4f6
 - card_id: defend_your_honor
   printing_id: twenty_festivals
   files:
   - role: front
     file: defend_your_honor.jpg
     sha256: f0c602100c9660d6670be6022fd177bad8274066ecb36ba539d83f690a41bc3a
+    dhash: ead4e344af84b640b762f6d2a296f694bf00c704f6a0ec50e6b0e928fe807f2d
+    art_dhash: 59815f833dc27c407fa06f444f606d52a591d6c947c90789c68aecaffe1aef1b
 - card_id: defenses
   printing_id: twenty_festivals
   files:
   - role: front
     file: defenses.jpg
     sha256: 0a2baa8e4451d457423f1cdc452c36af3a7704107d2c629bd4afa8e3c6315d4f
+    dhash: e71ce8ecf3508ab2c6a88fe49452c4e2f0a2d0b0c16ccd8cca48cf28ff008baa
+    art_dhash: 806fc35cf552b752075916b614b42cae0dac0d9951d34779445954625cf04ca8
 - card_id: defensive_technique
   printing_id: twenty_festivals
   files:
   - role: front
     file: defensive_technique.jpg
     sha256: ab28a3117c09868057b14f89feda8667432044f57922b91e956a6d1304b4a1e3
+    dhash: eb5ce38e90e28c40cac0e422a066c0deb324d704c4a8ee58e520e92cfe807b29
+    art_dhash: 64e128e113611b34185454c09ad086b08c31a431e0298063d0e780c688dbe29e
 - card_id: desperate_sacrifice
   printing_id: twenty_festivals
   files:
   - role: front
     file: desperate_sacrifice.jpg
     sha256: d7fe8e06f53b0cc8dadaef2ab119260533d725fbbc9f5ddb3a232b43d253e4f3
+    dhash: eeace69e8e8aac3692c8e3cce354a262ab20f700ef90f560e530f530fe807b29
+    art_dhash: 1e9d1e053fc87c9653197669a4d524e6e5e6c3e6c36cc34b435b4233427142f9
 - card_id: dijuro_sensei
   printing_id: twenty_festivals
   files:
   - role: front
     file: dijuro_sensei.jpg
     sha256: e4e11776626c34a65b282c056fa2927eb19206b12ffd5485d9b988fe2d5ea319
+    dhash: fb2cb19ca1e4c9a48fb4c4e487549d64ab60db30de2cedb4d5b4de48e6e87cb9
+    art_dhash: e477cc768ce5866b27e726a642bd439dc34e876c89ed02cd1a6f1c6f0f1e06ee
 - card_id: diligent_care
   printing_id: twenty_festivals
   files:
   - role: front
     file: diligent_care.jpg
     sha256: 848d6ef960d03f07d5f79cf24b6e5467ac84815c7a826b2653a86bc21f85deb0
+    dhash: f334e098e29cf96cf32ce1e4c6f4d1b49f24c22cee48d6a4d174e660fea07f2d
+    art_dhash: d708d6aec5aee526b96eb06af708a782c392c9f28fe98ddbaebaa3bab9321132
 - card_id: diplomatic_apprentice
   printing_id: twenty_festivals
   files:
   - role: front
     file: diplomatic_apprentice.jpg
     sha256: 5d2afbc703387a178ba0d3e7e99f63e3472d464fe6a0abb3dd2f89299e74f6ad
+    dhash: 9ec39ab2e19ce188f9aae76cea6ebb3eac66932ceab0d8b8a96ac5dce8d8e4d8
+    art_dhash: 831fc188c984e944f9acfbade7aec56ea57dc6d7c461f3777337fb36dc6b48a5
 - card_id: directing_the_battle
   printing_id: twenty_festivals
   files:
   - role: front
     file: directing_the_battle.jpg
     sha256: 716e7de69bcb8290dbb5945fde58e4014ff9823256fa2beb266780ee9316316a
+    dhash: ed54e2cce79ee576ebf28b3ec766e49eaf06f700d540ca94ed98f2a0fe807f29
+    art_dhash: 13ecefcdcf9ecdb3d97394d9d7f9537912bf529f272f2d63cd33cd8d4c8ecd47
 - card_id: distracted_sentries
   printing_id: twenty_festivals
   files:
   - role: front
     file: distracted_sentries.jpg
     sha256: 13a6677dd2944fd7b568649f1e54ee052f3295ca0331773d68c2aad470bd619e
+    dhash: b852e50ae180bd888ceae7f4e36ee3f69f22e330e6a8d26cea70f560e728fabc
+    art_dhash: f181cfc0c3c1e1ccf1a639c63dc63ce0277207fa5fbfcd6dc16543b357e5c7fb
 - card_id: divide_into_ash
   printing_id: twenty_festivals
   files:
   - role: front
     file: divide_into_ash.jpg
     sha256: 4d4aa75d18ddc932c4afc2a4433e763c8655814f1e61a7000c7cc639a8ee4479
+    dhash: b2dce14cfa34f81ef446e71ea4eeae7cc558e518f170c9a4da90f4a0b4d2e458
+    art_dhash: 9b337216d61ef90eb237e063e847cc471d578f1fcd87cda5ceb65e1e4c5e8ccc
 - card_id: doji_masachika
   printing_id: twenty_festivals
   files:
   - role: front
     file: doji_masachika.jpg
     sha256: 2979665a603d4008fcb00c33bb7390084b3de559a67aad8a227bed53b9215c51
+    dhash: bf93b6b2ef62965eb07698d2ecdcfefc9cd0ed48d2bcf1b0e2d8e9dcf2707211
+    art_dhash: d9294f2b0d5b265fa6fee075607634f138df38de54eee4ee5cdc7ebc3cd89cd0
 - card_id: doji_norime
   printing_id: twenty_festivals
   files:
   - role: front
     file: doji_norime.jpg
     sha256: 11b1d9278c6ad6e22f5b280381274b8c515e2c478608a7674ac73e07550c421f
+    dhash: bca3b2b2a65aa71ac71a86da9c1cfe2efe1af748f2f8d0b4d1d4db94e9387251
+    art_dhash: a29a2e5b67192f19cf19aa192b1b269924d9adce3d0e7e26fe2efb0ffa0ffe1a
 - card_id: doji_senkiku
   printing_id: twenty_festivals
   files:
   - role: front
     file: doji_senkiku.jpg
     sha256: 717808814823e438ab4c4467942642db656c5714afa17bb631e1d0d9b7d81fab
+    dhash: bca1f2b2d372b272ba329b728ab2ce59ee38ef48e2b8d1a0f1b0dad4f5707211
+    art_dhash: d3797371727172697ab152317339325131b120b1c2b1d2dd5655d415dc995419
 - card_id: doji_tashihime
   printing_id: twenty_festivals
   files:
   - role: front
     file: doji_tashihime.jpg
     sha256: 6ea58e1eadd9e7e12017748b5984d70792edf35a79e8000e4091bed14bc9ff9b
+    dhash: bd63b252e4d8c694ee1ce71ce358e96cf0ece350d2a8d1e0e158d310f5207211
+    art_dhash: e4dcd4dc96dccc96d49ec61acc2eee264f0e27586579cafbd56ef926e2f6b0ee
 - card_id: earth_dragon_experienced_2
   printing_id: twenty_festivals
   files:
   - role: front
     file: earth_dragon_experienced_2.jpg
     sha256: 90fead823d385f9daa72f470d7d49c69c9753dca14f4c761c16ab2cf2d001aee
+    dhash: b4c2b1329e0a8e0e9e5691d8c888ec60cc62f6c0f2e8f1d0f120f530e4d0e418
+    art_dhash: 3a4c1e1a0e0b2c4b1c4726a7387625d833aae4868889da68d848c8698863ac61
 - card_id: earths_embrace
   printing_id: twenty_festivals
   files:
   - role: front
     file: earths_embrace.jpg
     sha256: 276e8ae9a946a23541d517f3786d015bef4a5fd5783cae9a50ed5ff2d4debf15
+    dhash: b1d4f59cfdc8d348ab60d260dce0e544f55ce518f0e0e3b8d364e9b0b4d2e55c
+    art_dhash: 6cccf9ec7b54635427e077c0d76952305261c669a4e139b25cb2c974f946a162
 - card_id: elemental_library
   printing_id: twenty_festivals
   files:
   - role: front
     file: elemental_library.jpg
     sha256: 7dc39041a67e119910266903a15d616d2ffbc3f575b19feb74364fdd63975a4e
+    dhash: acb0e3baa31ceba4c9fc81fe87eeb7749b22e320dc98d4a0d1b4e948e338fabc
+    art_dhash: 870fc70ec7a28394939993e799f731fc21f62af223ff07bf25660c660dffe97b
 - card_id: elite_spearmen
   printing_id: twenty_festivals
   files:
   - role: front
     file: elite_spearmen.jpg
     sha256: d9c855cdbce156600039da3dc283b894db8a2f813a163fc1f52c5721f20dbf8e
+    dhash: 9ad398528038c8a09ab4937c9d6c8cb89d70d328f2e0dab4edb8ccdce8d8e4d8
+    art_dhash: 0a0e60b49c90d9b0133834be62b2235c2d7c2b387b7e9ab49cb439de3d543571
 - card_id: enlistment
   printing_id: twenty_festivals
   files:
   - role: front
     file: enlistment.jpg
     sha256: 890eb0ab6468edba220ed5aa642f10ebc53a37d808dd17e114ad6160e84cbe28
+    dhash: b8d4a834b9b2a4e6f54cd1389adcdd46e714c6dec59ec59eef8acd9ac7d864dd
+    art_dhash: 55307191719165a74ce66ca67156a35ca55a2999b1b8325a364ef6434f434f12
 - card_id: enomoto
   printing_id: twenty_festivals
   files:
   - role: front
     file: enomoto.jpg
     sha256: b981dd5644e203f236a4a2d41e1369a886f64e5eee6023b2600648ba9b14dcf0
+    dhash: b9d2b0f2969ace9acc9ece98b298b49ef958f948e2d8f420f658f920f180f030
+    art_dhash: 1c8a9e8b9e8bcd890d9b8a9b981b968fc68aaa98229c729e649ed5939d50f318
 - card_id: enslaved_djinn
   printing_id: twenty_festivals
   files:
   - role: front
     file: enslaved_djinn.jpg
     sha256: f39e3e013bf153260a3246273e3ebcc43f518e66a5fba19c6bbaf3c313ac3eb2
+    dhash: 9b33984ab3c099809982df10fb08fe06f810d324caeceaa0ccbced1ce8d8e4d8
+    art_dhash: 62e0219215c8199239891981938db5143b10d708f706be01be13fc23f815f85c
 - card_id: eternal_armor
   printing_id: twenty_festivals
   files:
   - role: front
     file: eternal_armor.jpg
     sha256: 54442cf75fe2c68380cd7112f910813a89a611223e04ff7ef447df1ec9787d2a
+    dhash: 9a72989aa4cef99ce2b8ce58d2b0f280f744e1e8c2ecc26ccab4f370f0b07f3d
+    art_dhash: cf264da74dc7f98ed50cc61cc69c871c8e2c9c5cb458f698f790f680f480f4e6
 - card_id: explored_territory
   printing_id: twenty_festivals
   files:
   - role: front
     file: explored_territory.jpg
     sha256: bdb6a2f467cb3613e00afe4864d6d6fb154677a3c6addd3fa0e447ef5a492111
+    dhash: f24ce28cad048f14eb12f1daf07ac4e2af0cc48cf660d160cb48e218fe807f2d
+    art_dhash: 3d0a0d024d0a5e2a960acf5bdb0ac90dc15de1cbe1efe06c32f909738df9cbac
 - card_id: faceless
   printing_id: twenty_festivals
   files:
   - role: front
     file: faceless.jpg
     sha256: c5cad0aaa0fa9a3d2a06dde73b825c0ab78cd8886f8a74e9b6f0f1be21b13cff
+    dhash: 94c2b062d96c8c6ee868e88aa9caa82aa86ee57cc6dcc4b4c8d4cf28d44084ca
+    art_dhash: b82e8b6e99661cefd8ecd82cd92c5b8ed8ccd8cc59ce590e583e587e58bf507e
 - card_id: false_trail
   printing_id: twenty_festivals
   files:
   - role: front
     file: false_trail.jpg
     sha256: 2b0a5f5c07a52fef0ca42e8a45ac5cebef1b8568c61fc00e39347f240e0678de
+    dhash: fb54f09c80de859ea6bea4bed0cee4debf06c70cc964eb28e418e368fea07f29
+    art_dhash: 00df00df10df099d4d0e456f04bfc45d84bf446f4c65a0d7b1cec94ec8cf694d
 - card_id: farmers_kama
   printing_id: twenty_festivals
   files:
   - role: front
     file: farmers_kama.jpg
     sha256: b45430c285bbeef706d3e4717646ce4385a8c37964ac009a8a361d335227da2f
+    dhash: 9ab39882e0e8f098b15a94d8d390abbcbb3ac334e6f8e538ed18f374e2f07f3d
+    art_dhash: 40e4c4e4e0fce0bcf09c71dd6acd274d36cd49d413d29798ab9cdb9e5b965b94
 - card_id: favor_of_the_air_spirits
   printing_id: twenty_festivals
   files:
   - role: front
     file: favor_of_the_air_spirits.jpg
     sha256: 55497033e0c18553b4b39b34886f24c7b0170bb62a15c7a12b17711ef1198ba5
+    dhash: b8aaf4a6d986d3c486c6e648cb8ae588875ce518ca9cc5a4e258e310b4d2e558
+    art_dhash: b806b187f3cb76c597a6870384c16ac36a40974495e092c493858e88cec63b2c
 - card_id: fearless_heavy_cavalry
   printing_id: twenty_festivals
   files:
   - role: front
     file: fearless_heavy_cavalry.jpg
     sha256: 07b01b1d469421e5c06398ff4f7d795736872ad6a2958da1e7f757c6dcfdea81
+    dhash: 9ed39b62c4a8d49af452d652d6f4d4b4d0c4d320c0f8dae4eabce4ace8d8e4d8
+    art_dhash: a4828488a489940be50964556a5aaa59b259b6dbb4b48cb6a53645b130f2b545
 - card_id: fearless_heavy_infantry
   printing_id: twenty_festivals
   files:
   - role: front
     file: fearless_heavy_infantry.jpg
     sha256: 299d6018549d635e7ee6d6460a2c166a581a43f5ddf71987c1ed47a52a2980ad
+    dhash: 9ed39942c614d868d068dc78967896788918d320f2c0daa4e9b8cd9ce8d8e4d8
+    art_dhash: 8c559810b8d1a8c8a4e8a26ab07ab878287c3c5c7454727c3c542c5c09184188
 - card_id: fearless_light_cavalry
   printing_id: twenty_festivals
   files:
   - role: front
     file: fearless_light_cavalry.jpg
     sha256: 18cff078a0bcea651a88033daa0fb924baad0cb2c18f471a57ec86b37cc6e5af
+    dhash: 9cd3994291b6d1b6d1beb5aeb16a93ac859ed326c0f8dae4e9bce03ce8d8e4d8
+    art_dhash: 31aab198f192a193a597a5dad5c745af7dac296d616d233422de973ccb8e478f
 - card_id: fearless_light_infantry
   printing_id: twenty_festivals
   files:
   - role: front
     file: fearless_light_infantry.jpg
     sha256: e32a8b1ee4403d96c4b3f56f9557acc9e0fba547f70a6c01c5a26e7da9164a98
+    dhash: 9cf39b52a592c9969ac899ca95cad1c6d294db36eae8dae4e9b8e1bce8d8e4d8
+    art_dhash: 69189398999b91cb13ce37cc374d39695ac921cb29c929e359a3b095b495b694
 - card_id: fearless_medium_cavalry
   printing_id: twenty_festivals
   files:
   - role: front
     file: fearless_medium_cavalry.jpg
     sha256: 50fd7529baee768e7206d9f722afdc1077df8be2b709dded598da911714f54c5
+    dhash: 98939c729818b904c180d0c0e4b0e5e2f0b0f338c0f8dae4eab8e548e8d8e0d8
+    art_dhash: 180c380c720a7302e183d98190d0a54094f1d0b1c59ccce5e9e1e8f8e87de8bb
 - card_id: fearless_medium_infantry
   printing_id: twenty_festivals
   files:
   - role: front
     file: fearless_medium_infantry.jpg
     sha256: 3247f7c0669512f139b8c149c3d1df99e942bc4782b4b0401b664f35ccdc963b
+    dhash: 98939ef2a7f28fe08d60c798c730cf62e722d328eae8dae4eab8e53ce8d8e0d8
+    art_dhash: 4ff14df10fe11fe03b7419708df08ddc8f5c8f180f398f308f33ce31cea54229
 - card_id: feign_death
   printing_id: twenty_festivals
   files:
   - role: front
     file: feign_death.jpg
     sha256: 81129359f4778c5263895f5b7988443b77f14272bc3793513901d29494d29664
+    dhash: fb54f09c92d88afaa262e3e4ef669a40db22d614c9b0d768da30f520fe807f29
+    art_dhash: aea42ade3a1cdbdc1ab93239527142d1c4e3d6fa8d758d733f6152423a48a3d9
 - card_id: feinting_maneuver
   printing_id: twenty_festivals
   files:
   - role: front
     file: feinting_maneuver.jpg
     sha256: 46c7c82a15b6506556ae46988ec8c53226eb937e9b60eb0db24862e5ba41408b
+    dhash: f554e11cb52ed6568e948b9aab8297a6df24d724d66ce4b8c948eb18fe807f29
+    art_dhash: 43b4613e69276a6b2e5bbeda15dd5b891a81939ddb9157135701bb53a586acb4
 - card_id: fire_dragon_experienced_3
   printing_id: twenty_festivals
   files:
   - role: front
     file: fire_dragon_experienced_3.jpg
     sha256: 375a93edfac15acab0c7dab9253942b4a7e880a3cee2373b478f38ce3ff37fc4
+    dhash: b2d2b232eaa6fd70f4c6f016f24cf8b8be46eec0f2e8f190eb28e568e1d8f030
+    art_dhash: 55838eb4ad31b5686a522cc6cad6e213f82ef22cee4e7964f0b0790938065e43
 - card_id: fist_of_the_earth
   printing_id: twenty_festivals
   files:
   - role: front
     file: fist_of_the_earth.jpg
     sha256: 1cfb6cce7e098cf942aea09c16490a0b77311d541618a28c9d379de5e06b61ea
+    dhash: f6ecf24ce564e48688e0a1c0e1708a68da22f700ead0da94e130e520fe807f2d
+    art_dhash: 9b470f164176c5a3ed83cca309fa29b029e0c9c8c1488368c570164c16759667
 - card_id: forest_kitsune
   printing_id: twenty_festivals
   files:
   - role: front
     file: forest_kitsune.jpg
     sha256: 9116454e4daaaa0e0ffad70deff65c4a176b7203a1362adecdb8c3fadd141102
+    dhash: 94d2b552d94cc96ccae8e398a3a890f0b958c9dce55cc14cc4a4cf28d4408cca
+    art_dhash: b82e8b6e996642e692f493d4d2d8f390e19a47a207a485bed4ba72fa7c7a5d5e
 - card_id: forgotten_legacy_20f
   printing_id: twenty_festivals
   files:
   - role: front
     file: forgotten_legacy_2.jpg
     sha256: e9a76893a800999e29eebf9097d7317f90e38dba8f200264331acd96ee48df96
+    dhash: a952e3bae072f062f16ab82a9b6c8f009f22e320e4d0f560e0d8f120f720fab8
+    art_dhash: 80fbc071c069c431c099a031f025e126e1306136a13aa935a567b227b7449727
 - card_id: fortified_docks
   printing_id: twenty_festivals
   files:
   - role: front
     file: fortified_docks.jpg
     sha256: 895f0b791461819880e65063970c127d20420cbf5f30e8687e7c02dc82ea471d
+    dhash: a950e112c7e4b3c29320b086d3a2a9569b22e320da94c8a8e9e0fb20f320f2b8
+    art_dhash: 11bf0bf78ff0a7e4e7c04ee066306a3061aaa4a3e4a1e29965b067a46399804d
 - card_id: forward_encampment
   printing_id: twenty_festivals
   files:
   - role: front
     file: forward_encampment.jpg
     sha256: a16daebe9b5667b12ebc10a4cf9bc5be35e7c0d54d625a2ea74b6934334bcceb
+    dhash: b8c0ee1ad8c4e44ce618fe58fe04dc009b22e120e658cd4ce0b8d964f920fabc
+    art_dhash: 186430c960c36047c865cca4cc8c4f4e575e572454cc54df76117e116c407804
 - card_id: front_rank_troops
   printing_id: twenty_festivals
   files:
   - role: front
     file: front_rank_troops.jpg
     sha256: 36a75016e285f64843988f9f312d513433fe1c91b8a9a8909ce180aeec8325f8
+    dhash: 9cb39a42d33cf60e8b0ea332cb36899ecc86d328c1f8f350c8bce0ace8d8e8d8
+    art_dhash: b33ef62eee2ef627170e3587f8f375134f1bdb139b13995b198f09d798dbcc17
 - card_id: frozen_tomb
   printing_id: twenty_festivals
   files:
   - role: front
     file: frozen_tomb.jpg
     sha256: 257140251f1329cd723b922ec194afb4aeb06f85795f7fc6e633d955ca6876cb
+    dhash: ba2cf09886e08fcc9ccc8dd48ce288768558e710cba8c65ce548ef50a4dae55c
+    art_dhash: 06600ce02ce42ce40bc639c638e539c63bd20d921b9118910871313330bb18cc
 - card_id: fubatsu_blade
   printing_id: twenty_festivals
   files:
   - role: front
     file: fubatsu_blade.jpg
     sha256: e661ea740734e002bf854906eafded7976c28819b0ffc1c37ddb7427e6ff0369
+    dhash: 9bb3999a8f10e500edc0ce20df20df90ff12c71cc6ccf560f550f920f0b0733d
+    art_dhash: 1f088f8acf08e70765604ce0dfa0db808d10ae30be30bf30ef10bf90fe88fec9
 - card_id: fudoist_temple
   printing_id: twenty_festivals
   files:
   - role: front
     file: fudoist_temple.jpg
     sha256: 474680eae1e37b00f74efee9959db85fd7fc3eb886b62bd47c461b9c5e9107c2
+    dhash: a0d2e1b29af2c8bec6b6e69ee6988c2e8f22e320ce2ce4c8e4f8f160f320fab8
+    art_dhash: 31d834f8b4b8687909bb139e0a9e0a9b0e9b8e9f8e9f8e968ede62db18751853
 - card_id: fudoshi
   printing_id: twenty_festivals
   files:
   - role: front
     file: fudoshi.jpg
     sha256: bf9983374e6516c3d89a637fe37d580f2a2f66a938996ee27a238d8eab42e559
+    dhash: 99f39c3282b2ac1ca834f25a96669656a526d320c6fcf654c9acf5d8e8d8e4d8
+    art_dhash: 71dd6a9c8c8cca0f580e5432f036e64ca649b57134d33c43165327132d379a79
 - card_id: fushiki_no_oni
   printing_id: twenty_festivals
   files:
   - role: front
     file: fushiki_no_oni.jpg
     sha256: 9c8fb6192bda205d3e17f282024000aedef66414ada9fc0f58c78b274da4b65b
+    dhash: b5b2b152ac0cda90a95af294eb9cfe3cacf0eec8f2b8ff60fd60f570e8a8f230
+    art_dhash: 480eaa069a2abad9a9c9ab73eb5eebd46a945294d29ccf3ebe7dbcbbd8df6970
 - card_id: gaining_an_edge
   printing_id: twenty_festivals
   files:
   - role: front
     file: gaining_an_edge.jpg
     sha256: 0d8f048cfb92bc201b066e5607f3dd3d886aff5f95ce4601fbd8369a0056b4e1
+    dhash: f3dcf28cbbc082f8c4b6b99c8f18e398cba2f700d228c6ace230f1d0fe807f29
+    art_dhash: ff14faa471e0e3ec52ec44ec8cfb8697c79e758d378f1f0b8f188688c78990d9
 - card_id: gates_of_the_second_city
   printing_id: twenty_festivals
   files:
   - role: front
     file: gates_of_the_second_city.jpg
     sha256: ed97342de555356c251494c3eb9c22bc305be056241d3ac42f6dd88ccfe76b77
+    dhash: db44d95efcc4cce48cba960a9e6c9e2ab65cbeacff38e758eebcfa18be826ea1
+    art_dhash: 7a38463a463e4737cf06817603001902010207286994559657829f92958afb8d
 - card_id: gempukku
   printing_id: twenty_festivals
   files:
   - role: front
     file: gempukku.jpg
     sha256: 636e44efdec54dd4f101839d0ff482d17033913ca713f2daf14b90b8a51be92e
+    dhash: f9b4f838bfd8ff1cce36e916bca2f602afa2e700d34cce5ce5b0f6a4fe807f29
+    art_dhash: 491cffccf74cff2f771c4c931b5b9b3bc89bd323332a69a3bcb0fc11f741cee1
 - card_id: genin
   printing_id: twenty_festivals
   files:
   - role: front
     file: genin.jpg
     sha256: 338ee49e3deecf27d99e08c2a7614d738c8bdc6d3e0c286fa4e6d75b7048e725
+    dhash: 94c2b562d96c8d6688668c268f4eb38eb38accc8c0ccd6acd968cf28d4408cca
+    art_dhash: b82e8b6e9966084b09631847187718770c170d1f0f6f1bc63386238d238d3bcc
 - card_id: goblin_chuckers
   printing_id: twenty_festivals
   files:
   - role: front
     file: goblin_chuckers.jpg
     sha256: bb3892e21cfc759b43496cb83cf89cc5a879d60e528effe5e00595c563089a55
+    dhash: 995399b2f648f860f8e6f4f8d4c4d966a732d322c2bcc6d4caace9fce8d8e0d8
+    art_dhash: f604fe60fa70fa70f2f1f1e7655cecb2e4ac24d6a8c09ae39063276b6d314eb9
 - card_id: goblin_soldier
   printing_id: twenty_festivals
   files:
   - role: front
     file: goblin_soldier.jpg
     sha256: ce6070d85b2547e35163eb95c14f9380792719aa275b177dbab510dd4a647f6a
+    dhash: b7caa23ab2d2ad3acd3ce63ceab4893cd438dd1cd8acc64ccb4ccf28f334ebaa
+    art_dhash: 645166d1737dc9bdcdbcddbcc43ccc1e4c9e629aca9a4a1b2bac293caa3ca89c
 - card_id: goju_kumoru
   printing_id: twenty_festivals
   files:
   - role: front
     file: goju_kumoru.jpg
     sha256: 018574e677c63f96290959fbdbfa1fb7647c38996c1c8771794f16d9062ccc1b
+    dhash: bac3b272be128a389364b176d4e6f43ca476f550f2f8d1b0f4f0f0b0f0e07021
+    art_dhash: 6e112e51ba99da390a640264737637727572e4e3a4e7a426e45aa47e4c764432
 - card_id: goju_mitsuru
   printing_id: twenty_festivals
   files:
   - role: front
     file: goju_mitsuru.jpg
     sha256: 6eff302d9ee6381ccd71f4dda6e75c850c12ab6ee1421990e4ef96235d09a9b4
+    dhash: ba53b312c71cc348f158e14ce126f006f802fd48e2d8f258ead8e2a8f4f07231
+    art_dhash: 871e8f1e0f5ce34de362a354e15ce14cc14e814fa1a3d097f067d0b5f013d003
 - card_id: goju_yurishi_experienced_2
   printing_id: twenty_festivals
   files:
   - role: front
     file: goju_yurishi_experienced_2.jpg
     sha256: e8b9286eb403607b3e85ab6eab52f3f8ac80f2cd87a73e5aa89a9c2a53d40cfb
+    dhash: ba93b332cf10cfc0d1e0c394d1e4f0ead072fd48faa8ee30f050d8a4f5d07031
+    art_dhash: da0a8d10ca808760956081e09330939813c691e6e1e2e0eae0eae0f2e0f2b071
 - card_id: grasp_the_swords
   printing_id: twenty_festivals
   files:
   - role: front
     file: grasp_the_swords.jpg
     sha256: e7f0c4b5b98f0035665cc02912e7f38a56bfb8552f987fb4489cbc28b69f24dc
+    dhash: f6a4e19cef3afc3a9866a0f6f1bee3f8cf88f700d8e8c66ce3d0ed20fe807f29
+    art_dhash: df9ccf25de2db8397c79b8fb386311ebf9da4972c17fd38bc3b7c7ee43f887ac
 - card_id: gunso
   printing_id: twenty_festivals
   files:
   - role: front
     file: gunso.jpg
     sha256: 4707a2d2cfca5bd9f9095beab104a05778ae11f05504875f454caeeece9c7fde
+    dhash: 98d39c72fa6cf2dcd5d2d1d0b1acd9b8d99edb28c0f8cb68c9a8c4dce8d8e0d8
+    art_dhash: d2a63652f2f6f6cca5d9a1d9aad12bcceb32e9aed12ffab9bbee2bcdb2d9689e
 - card_id: haikitsu
   printing_id: twenty_festivals
   files:
   - role: front
     file: haikitsu.jpg
     sha256: d421af0104b7a559964f30311db1b896478a4ddacc0c13e00184c97bb9fb8f37
+    dhash: bad2b872f588f9c4fbd4e3d6b3f0c980e1b6f170f2b8faa0f650f520f180f030
+    art_dhash: d634b188f1c2f3c4f3c4d3c453d6e3de52b961fc63f031c389a119a1ab83e596
 - card_id: hakuseki_sensei
   printing_id: twenty_festivals
   files:
   - role: front
     file: hakuseki_sensei.jpg
     sha256: f5a0bc936a503d54f58b5ac409b577799663e4735b8f9c62833e9951c32a735f
+    dhash: f174b29cb1b4c0f484b4c57ce1eca75c8e50db50f8f8da54de44dca0d66874b9
+    art_dhash: e51eed0f4d3d93af83b482b6022e82aff16ff1ac766c765e732eb3d8ab484348
 - card_id: heart_thunder
   printing_id: twenty_festivals
   files:
   - role: front
     file: heart_thunder.jpg
     sha256: 5d65419dbac6033ed5492695532be93acfdb633e836563ff7471a37c9a3f85eb
+    dhash: ba54f3989530cc20f3c4b8d2becc8c46875ce710cb04ccb4e598e528a4dae45c
+    art_dhash: 6278abb829b339229c208660a7e631e268db508c6ac4fa4ee8279963984398e3
 - card_id: hida_iguchi
   printing_id: twenty_festivals
   files:
   - role: front
     file: hida_iguchi.jpg
     sha256: 177cc5886fe02fa71ed5b55634f872cb063c9c2a682741f221a45380acc7ddf7
+    dhash: 9bb2bb72c490f0d2b992b892ee708ce2e962fd40f2f8f830f970d274f0e0f210
+    art_dhash: 8498c499a490e05164f138d15b31d89163316b70c4619ca118e159e14961c971
 - card_id: hida_kurabi
   printing_id: twenty_festivals
   files:
   - role: front
     file: hida_kurabi.jpg
     sha256: 07bc444d5f8404c898bbc7471b2a67c4bdedd06f0eeb7d7c3082180322d037ab
+    dhash: 9a92b932e0408440924cbbbcb2bce5dccddced48e2f8f070f078f870f5e0f210
+    art_dhash: 6500e044b0602c501e48364c332c332c22bd32ac70ac6658e7ccbd8cd9ccc9dc
 - card_id: hida_taisho
   printing_id: twenty_festivals
   files:
   - role: front
     file: hida_taisho.jpg
     sha256: e53c7a4d0ae60ce3db47c25b22bd7d5578f748cbdac56cd6ed40104614da4271
+    dhash: 9af2b932bcc8dc08bc38b832a86cb03e801cd548f0f8f870f070f060f0e0f010
+    art_dhash: 3ccd1c899cc8c558793c71b87cd96010701270762037306fa01fa21fa416a80f
 - card_id: hida_zaiburo
   printing_id: twenty_festivals
   files:
   - role: front
     file: hida_zaiburo.jpg
     sha256: 97ae7d185dab9fbab13d594dfac4cc563e0231bd175cf8e56f147ad259d140ea
+    dhash: bac2ba72f05cf19cf0f8b8e0e48cdca4fb08fd48e2f8f8b0f870f870f0e0f010
+    art_dhash: f0dee06ee48c799ce1bcf13c70e4f0e5f270e439cc8c8ca69cb6fca6cf02f384
 - card_id: hidden_reserves
   printing_id: twenty_festivals
   files:
   - role: front
     file: hidden_reserves.jpg
     sha256: c302b635fcf1b7ae8067dab8ff1ce1e0503fb5c7e39cdff7a354cdcb4ba9880f
+    dhash: 9b539932c99a87f4c15ea322e352e9cc8b5af32cc0f8f8e0d8a8e948e8d8e0d8
+    art_dhash: 299f56de0fbb06aa814e196d0b2d47285b29ca39c759cb59caaee9cc6b571719
 - card_id: hidden_storehouse_of_house_rafiq
   printing_id: twenty_festivals
   files:
   - role: front
     file: hidden_storehouse_of_house_rafiq.jpg
     sha256: 3d6c08846d1f9441d23bf99bf0df5e04db5f424e201a6a22f0e194e44414da92
+    dhash: fa94e88af802fa28bd54fcc2d9ceddecff0cf700cb40de64e2a8f150fe807f29
+    art_dhash: 39a47003f00cb224f814f836fd23fd23bde3b5c5b5c5bbe5bbe7bae798e6b76e
 - card_id: hidden_strength
   printing_id: twenty_festivals
   files:
   - role: front
     file: hidden_strength.jpg
     sha256: 3452045ef3da682ef8d8383c3adff7d887770520cf645bef83793fef7ff7fe63
+    dhash: f36ce34c9f02d710955cad14a91c97a49f8ce718f9a0eaa0f972fb10fe807f29
+    art_dhash: 99803b153e112f0ba718971e334e334a5312590b551e652e794637c23312359b
 - card_id: hiruma_raikohime
   printing_id: twenty_festivals
   files:
   - role: front
     file: hiruma_raikohime.jpg
     sha256: cda71a0d71709fd0f5b14560915776302f9b47ec586b2c1d3bc519ab3359d64f
+    dhash: 9ed2be1aa686d48ca98ca60cb0dae38ac34aed68d2d8e838f930da74e4e0ea98
+    art_dhash: 2c862cc2acc5ac8e49844886bb0ed20c54069cc5b0ca63094389cdcdc1afb308
 - card_id: hitomis_devotion
   printing_id: twenty_festivals
   files:
   - role: front
     file: hitomis_devotion.jpg
     sha256: 3b1b6200e9e786873a13ab14d8ebe1feb81c6434969b8891b6f37577615ff324
+    dhash: b26cf18cc0fce05cf85efa14fa18fb00f5d0e558d2a4c468da44fb20b4d2e558
+    art_dhash: 89be84be80fec06ec05ec01fd05ff46bf65af458f41cf40cd608f708f700f3b0
 - card_id: hold_the_walls
   printing_id: twenty_festivals
   files:
   - role: front
     file: hold_the_walls.jpg
     sha256: fd64d3e47f0a0b8362f0568c3594487c3a90f5f0af9b98749381dd03c7f3f2bd
+    dhash: f18cf19cb388f390e332e3b68cbe95dcbf06c48ce378cd48e290f920fe807f2d
+    art_dhash: b9c033c4638c6388d389a718831cc5b947b393d398b51c9f30ab24ee2c6cdfc6
 - card_id: holding_cells
   printing_id: twenty_festivals
   files:
   - role: front
     file: holding_cells.jpg
     sha256: c5a3eb83c4914a81391c480c842b344904e4ebe0b4595ed4843438f4567b63dd
+    dhash: fa94e0d89fc0bb28f6ac8700bb229632ff00f700eaa0fae0cb70f860fe807f2d
+    art_dhash: 87acbfe47ec0732cdbaed9b6eca6aee68e242782370be3b970b134b1af95af0a
 - card_id: honored_sensei
   printing_id: twenty_festivals
   files:
   - role: front
     file: honored_sensei.jpg
     sha256: c262dc7a0c28ba1e39b12736585b33b6c7680dd34866b52f05a09a3383bcb537
+    dhash: ba40e132e896c492cd96d616ad2ae5cab32ae320ce5cfaa4f170f520f320fabc
+    art_dhash: 55897d89058a0d890d9d1d983d1c1d896d852e095c094d02a9329b22cae4cd64
 - card_id: ichiros_yumi
   printing_id: twenty_festivals
   files:
   - role: front
     file: ichiros_yumi.jpg
     sha256: d5a1c69ead3cc7d64bcf7e85505e66a941abc14bc0e4c615c893e607ed12a054
+    dhash: 99a29992bf8c8fc8ee8cf402fc02bc60ff00cb1cca98fa90eda0e218f0b07d3d
+    art_dhash: ff047f863c821dccbd449fa4dea2ce42d281ec01f661fa00bcc07860fc28fc6c
 - card_id: ikoma_noritsu
   printing_id: twenty_festivals
   files:
   - role: front
     file: ikoma_noritsu.jpg
     sha256: 5fb60d1ed025d50047f55e92023e6f2b120b984df1d1088fe31d427f826d3619
+    dhash: 8eb3bf5284be80b6e0b0d930f438fc2cda54cd40f2f8f8e0ec38e868f070f010
+    art_dhash: 008d00ba0aba10b39292c13ee492b192ba1a3a18fc19e728ecacf84df25c8e7b
 - card_id: ikoma_sairei
   printing_id: twenty_festivals
   files:
   - role: front
     file: ikoma_sairei.jpg
     sha256: c286af5bf870d2dd87beff7784d5cfb4a9cdf479e57272cf6d7912f139aa236d
+    dhash: ae53bb72f8cad012b32ab254aa90c334b18aed40f2e8d8e0f8b8f870f0e0f610
+    art_dhash: facad8e9d839a91da519a2712308424c229a529a328822938272e752b307699d
 - card_id: interference
   printing_id: twenty_festivals
   files:
   - role: front
     file: interference.jpg
     sha256: 3a057b91c580a5a8f6abbebd58b825d576298597c68912aa9c83b2154df2d2ba
+    dhash: fad4e0bce06ae06ee026e4a0e2a2fc56ff26f700f600f490d554fd20fe807f2d
+    art_dhash: c04dc064c065c067d065d067d067d093c0b1c0b0cae4c6b1c221fa49fc53fe77
 - card_id: into_the_wastes
   printing_id: twenty_festivals
   files:
   - role: front
     file: into_the_wastes.jpg
     sha256: 0a02f76714648958af22c51e7e2de791171a109a297796d3679ae06c4f68f2d6
+    dhash: b2d4a298fc68fb64aff0bb789fe8b6a0b230c69acdded5d6cbf6cd8ac7d864dd
+    art_dhash: f1e8fc74fc3ef436eb64cbb84bf06bf86b4cbb7c3f743fe436986eb264b074f0
 - card_id: iron_defenders
   printing_id: twenty_festivals
   files:
   - role: front
     file: iron_defenders.jpg
     sha256: a55521fd3e75cfddd234637fd91a885c1d05859693b69276b34d945e753dba7f
+    dhash: 9ad39a12e7decffcdef6b198a8e298e6ca76db38d1e8c278cddccca4e8d8e4d8
+    art_dhash: e76dcecf9db79bbcae58ac5b8abced99611d53c8786179e172f336f394d31453
 - card_id: isawa_akime
   printing_id: twenty_festivals
   files:
   - role: front
     file: isawa_akime.jpg
     sha256: 46adac0c2418a6694d36fef60b6ae824dfd98de0308ea6089bf60b84450e702e
+    dhash: be73b372c8ecc36cc178e0feb03ca466ce76e258e2d8d4b0fa30d174f0e0f230
+    art_dhash: 98f299e4c16c932c8b64896c137984fee8cf723cb03d24dd446348e3c8f38e38
 - card_id: isawa_haruge
   printing_id: twenty_festivals
   files:
   - role: front
     file: isawa_haruge.jpg
     sha256: a8cdbc58569c564d57e5e26a4c66ecb015978543802e389acdd0e208608c26a2
+    dhash: bed3b7329cc8ed20fa88e46ccb60aea8b9d8c940e298d330f270d174f448f230
+    art_dhash: 4ce85cc05d60dd2090b8ba846aaecf6ecc649ce2bf6876586e685fa459d871cc
 - card_id: isawa_ikariya
   printing_id: twenty_festivals
   files:
   - role: front
     file: isawa_ikariya.jpg
     sha256: 948999319879669984c71bdca1876dd93d26494b48ea7e1de50c337687c11ba9
+    dhash: bea3bb72c0f09c34b1bea0bc813a907ef87ee24ce2b8f258c2b8eaa8e158f030
+    art_dhash: 86e870f1593119325d3f31be61be60b46034a134173d143b247f507ff07ff8ae
 - card_id: isawa_kageharu
   printing_id: twenty_festivals
   files:
   - role: front
     file: isawa_kageharu.jpg
     sha256: 85ce318a87bb5c73f4b4d1a94a0fc458d7abab56d06191a1d005acdc02e5b488
+    dhash: bca3b652b0f0f4f4e8cae8e8e8e8e0f0f070fa80d2b0d3b0f2b0f074fde0f030
+    art_dhash: 68e164f164b0ecd2acda68c8d8e8d0e8d0e8d2e8c8ecd8ecc0b8e0f0e0f0f860
 - card_id: isawa_mochiko
   printing_id: twenty_festivals
   files:
   - role: front
     file: isawa_mochiko.jpg
     sha256: bd60bdd2d7f44c0ad60c1a7334e6ef857454819a3fa9d88188e8bfc76c2a1eb1
+    dhash: beb3b692ed80e980f2c4f244b9c29acec3eed94ce2d8c0b8d330ea74f8b0f230
+    art_dhash: df80d980d982d982f292f282f2c2f644f24571c971c331c3b1cb82eb836ba3ae
 - card_id: isawa_nairuko
   printing_id: twenty_festivals
   files:
   - role: front
     file: isawa_nairuko.jpg
     sha256: 1655a173835c9d502ce91b13513a9ff0f9c5336e3e2a6424701e113f6772c074
+    dhash: bed3b692f0e0f0f0a398e398e33091b8bcd8ed48f2b8d9a4fa78f9b0f0e0f230
+    art_dhash: f0e4f2606060e170e3d9679967986698e718e310c330c39823c811bc68d46cdd
 - card_id: isawa_uzuyumi_experienced
   printing_id: twenty_festivals
   files:
   - role: front
     file: isawa_uzuyumi_experienced.jpg
     sha256: 859d611a99bd70994861c1f480a029c4445734b31f6778d6fed095d0a1064281
+    dhash: bed3b6d2e036b0b6a4a6d564f104ed20b118ed40e2d8ed78f2b0f8b0f0e0f230
+    art_dhash: e032e093a032203664b384c329039d2291ecd1a2c130c250d420d9e05168650c
 - card_id: iuchi_daitoru
   printing_id: twenty_festivals
   files:
   - role: front
     file: iuchi_daitoru.jpg
     sha256: 874afd8441a4ef9fd929c0e8172764f0d96cdf345e2922c48209b6f8caab65af
+    dhash: 98c3ba72fe32f0fcd8bed9d6f16e84ee88bafc48e2d8d1e0f1d0f9f0f0e0f030
+    art_dhash: f8330f39f05c30dc70beb0bb739bb147f19ff1ebe17f836e80ee09cf199e78bd
 - card_id: ivory_magistrate_outpost
   printing_id: twenty_festivals
   files:
   - role: front
     file: ivory_magistrate_outpost.jpg
     sha256: 58c6fbf18e4cf2de045cb54b79aa1b9348b50ed6e11b0e64a9d55905abb502de
+    dhash: f294ece6e412e468e650e6acb64cf660df82f700daa0d2a0c8d4fd60fe807f2d
+    art_dhash: 8ca18d1bcc73cc26cc54ce58ce70d4568ed606a746664662cc67ee28aaf18981
 - card_id: jade_mine
   printing_id: twenty_festivals
   files:
   - role: front
     file: jade_mine.jpg
     sha256: 1aa06d2b49f8be4be7b20ee87f8d31e23cb5d21ab901fcfa6e323f86e1dd9115
+    dhash: b2c0f37ae7eceeace522cd30cf2ece1c8f22e320ebd8f0d0e5f0f250f320fab8
+    art_dhash: cfa6c7a6df669b739ee38c978d929da9ad249b319b1a1f953d151c261e1a9e86
 - card_id: jade_sun_disciple
   printing_id: twenty_festivals
   files:
   - role: front
     file: jade_sun_disciple.jpg
     sha256: 0dfeeb9e62a948912616cf0c023966769927f8d7c197f639b81b7fe59e5833f3
+    dhash: 94c2a5aad96c9d66abc2c4c8daccb0dcf27cc27cc2fce5a4c2f4c778d44084ca
+    art_dhash: b82e8b4e996674e357c253c256c04f488cce94ce0ece46c636ce607e727ea33e
 - card_id: kaiu_built_defenses
   printing_id: twenty_festivals
   files:
   - role: front
     file: kaiu_built_defenses.jpg
     sha256: 6db6912fcbd1096443b5271c1bf243e6b4064853c7ecc56bd4f6fad510ef03d2
+    dhash: b974e6d6df668c0688a6e2fef3faf96abb22e320c2dccdb0e4b8e328f320fab8
+    art_dhash: 33f13f7d2d713d253c8370690fb178f3b28186fb64dfe6fd66fce6ac75347931
 - card_id: kaiu_burei
   printing_id: twenty_festivals
   files:
   - role: front
     file: kaiu_burei.jpg
     sha256: 3c33ad2f33fa8712047f6f6ce88b6cba22c3879eeb37d4f8b0d56cbc89768204
+    dhash: 9ad2bb72c39e879ed65e9c6eb51693beb33ef148f2f8c860f170fae0f0e0f010
+    art_dhash: 839b830f878f871f260f265fdc6e986f346d75f7358f353f31af333f631f661b
 - card_id: kaiu_daikohime
   printing_id: twenty_festivals
   files:
   - role: front
     file: kaiu_daikohime.jpg
     sha256: 6a779648b7e9b2478b53d33e20e0e16ccc3b80ce2aba8513d0a752c2f2f6bd2d
+    dhash: 9d72ba12be40bee0bcf0b8f0f33294a0972add48f2f8d8f0e078d074f4c0f210
+    art_dhash: 7e413c417e41fee1fcb1f8f178f179d179d1f334f112a309b4a07ca025a16725
 - card_id: kaiu_gorobei
   printing_id: twenty_festivals
   files:
   - role: front
     file: kaiu_gorobei.jpg
     sha256: 66c1ea7c58a00a80fab74e18c70f2c0ad6ea8db1786d3e32b3d6482ea931408f
+    dhash: 9eb2beb2edd6c296f196e0d681b6c9c6e7a8e548f2f8d920f170e964e4e0f010
+    art_dhash: c9d3fa46b787960be39bd3527193e193c0d6118b419349e709c6c986cca4c3e8
 - card_id: kaiu_watsuki_experienced
   printing_id: twenty_festivals
   files:
   - role: front
     file: kaiu_watsuki_experienced.jpg
     sha256: 041ac068cfca3ae39640cfa2d93d50604cbf4f58144dc190c381c0230459e7ab
+    dhash: 9ed2beb2c7a6c7a4c7b0ce8296c2fb5ef9b6f1c4f2d0d478f870fb64f960f210
+    art_dhash: cfb287928fb6cfb287b987b98eb08d8294c536c13ec1b24a735efb4ff9b1f9b6
 - card_id: kakita_akitomo
   printing_id: twenty_festivals
   files:
   - role: front
     file: kakita_akitomo.jpg
     sha256: 71b33f07aca38a858cd924fc5f3496468dc345a65be39aba852e3f270d09d69b
+    dhash: bae1b332f3b0ebd2cae8e374e15cf378a2a2e648e2d8f9f0f1f8cba4e5707011
+    art_dhash: e310e9104b98c2dac6709ef594f5d730e756e136e16cf3d8f338e17461b066b2
 - card_id: kakita_hikai
   printing_id: twenty_festivals
   files:
   - role: front
     file: kakita_hikai.jpg
     sha256: 46694d0420f8e5f3e1622fadeaf59cb0afbd7777038e04090eb7ab4290c03aa9
+    dhash: bd73b332bbb0bb54f710eb529c5c9c4ebbeafd60f2d8f2f0f9b0da94f5787011
+    art_dhash: 3ab0bb907ad8ab564b14eb99e915c35d4d5b3d4e9eac9e0a1d0e38633b6d73a3
 - card_id: kakita_ikura
   printing_id: twenty_festivals
   files:
   - role: front
     file: kakita_ikura.jpg
     sha256: 53d5e2ede3841de264f7e6241681f9aea407e0862b8c876e5ea80cd6f3930713
+    dhash: bd53b3b2cf84ff40fc48e62ce518f9d0f9a0f948e2d8e1f8e9d0e154e9a87011
+    art_dhash: 9f82cf004f00bf49fcc9fc4c7a6cfd26c48ed71ccd18f158f1c9e8f0f9f0c1a0
 - card_id: kakita_izumiko
   printing_id: twenty_festivals
   files:
   - role: front
     file: kakita_izumiko.jpg
     sha256: 6794690a75060354c82809ade2249c861b52076ac0e695f89c4ab0600dc5b31f
+    dhash: bd93b732b250949c88388b24e398b21add30fb58f278d160f1b0fb90f1607011
+    art_dhash: 225160d834da3cd60ccc2a3d1231133473e4c3cefb9c73197a197c3afc18b93a
 - card_id: kakita_mitsumichi
   printing_id: twenty_festivals
   files:
   - role: front
     file: kakita_mitsumichi.jpg
     sha256: ed8a9dd98b6a7c15c757facbaa922f7d530d11763d321f48543ddb7a805d657b
+    dhash: bac1ba9a9ac892c0e074c228c21c925c8078e140f2b0d960f0b0e3f4d9a47211
+    art_dhash: 32cc30c533c420c4a2f4c25cd951c2298a2dca0d8a1d227c225c02d30038007a
 - card_id: kakita_ujirou_experienced
   printing_id: twenty_festivals
   files:
   - role: front
     file: kakita_ujirou_experienced.jpg
     sha256: 10374272f5f873a013d5e0c8318ba9c7b8f4d9a1f65feb246afd80afd577d888
+    dhash: bd71b752ee42e628e8b0f0e2d8d0f968f678fa54c2d8d0f4f150ba90f2707431
+    art_dhash: ee61ce48ee6ccc2cc808d898d0b0f2e123e8a9f4b0d0b2ddeb69e969ee69ac49
 - card_id: karo
   printing_id: twenty_festivals
   files:
   - role: front
     file: karo.jpg
     sha256: 0d873522c683091bae3c65eed8fbba6bd3587ce7a9ddf3b1474054c9dde6f598
+    dhash: 9ad39c7286ca8c58c3b2c972f0e4bcdadec4db20f950c2e4ccd4c99cecd8e0d8
+    art_dhash: c6859cc80c590cbc039983b99079a971e8f5e4b6e0cad8c5a8d918dcbee2b8c6
 - card_id: kemono
   printing_id: twenty_festivals
   files:
   - role: front
     file: kemono.jpg
     sha256: 6bad1e9d41217f5fbd581d4ded384643a204b68e523aefae051b3e5f68db8165
+    dhash: b7cab162b2d2ba62bcf8ecccb4d69ce6864ac4f8c2bce610ca4ccf28f334e3aa
+    art_dhash: 645166d5736d38713078789818acdcaeccaa44cb74db72d31cd734e736770e5d
 - card_id: kitsuki_einosuke
   printing_id: twenty_festivals
   files:
   - role: front
     file: kitsuki_einosuke.jpg
     sha256: 4d9a5cc13d2aa9b8e31b4a38a33c919e1fba4de2397a88770b64cb72c7c85ff4
+    dhash: bdd1f552ecf6cc6e8aeeaa60b3c29f869f0ecf4cc29cf370f170ea3ce0d87011
+    art_dhash: caeec8ead8ee88ea9a6e9afe50e55275732063c177e137823f92378637271e0e
 - card_id: kitsuki_goichi
   printing_id: twenty_festivals
   files:
   - role: front
     file: kitsuki_goichi.jpg
     sha256: 4dab2b5a6d249cda1b8db3c6910a476a186688aa0b647025aa12d7b86471628d
+    dhash: bb51b512875892968cbc88dec87e8a7af0bec948c2d8cb2cd278e93cf0e07011
+    art_dhash: 174cc354219a109b0e920cbe08b610de11de125e905e78fb1a7d127cf27ce4ba
 - card_id: kitsuki_masamitsu
   printing_id: twenty_festivals
   files:
   - role: front
     file: kitsuki_masamitsu.jpg
     sha256: 9ab3da377f72891e117c2452e60672e0276f8a78dcbeec9dd99db015304b693c
+    dhash: aad1ae9ab8e0f9d0f1c2f8daf35ae4cae0dee544e2e8eb50d36ce8a4f0e07011
+    art_dhash: 38f138e170c1f9c8e9cbe9ebe9ebe8c8e3aae30be65ae44ee4cbe4cbe0ebe8ee
 - card_id: kiyoshis_wrath
   printing_id: twenty_festivals
   files:
   - role: front
     file: kiyoshis_wrath.jpg
     sha256: 1a6f963298069faa226aecfa7e32e9f54e4defbde3317e87596809f4da839790
+    dhash: b2acf2acf180f1c8f172f303d943ed42a65ae518d784b152c5b4e560b4d2e458
+    art_dhash: d380e1c0e1c8e1c8e164e169e169f369d701730233002340b3c39ac1ce45ee41
 - card_id: kiyoteru_sensei
   printing_id: twenty_festivals
   files:
   - role: front
     file: kiyoteru_sensei.jpg
     sha256: 68c0166261334af742d83780a0e3c71fc8aaefb77d56af66338bc2c3e4af1a99
+    dhash: f2b4b08ce01ce7cce25cce7ccba4cccccce8f890fd78da10d6c8deacf72074b9
+    art_dhash: e368e1b8e1f8e1b8c8c8ca58ea18aa5e8c8b88e7d56ec5f4c4b4c63cc63cc6b4
 - card_id: knife_in_the_darkness
   printing_id: twenty_festivals
   files:
   - role: front
     file: knife_in_the_darkness.jpg
     sha256: cddef73154bf649f49558a6abdfcd9aade6029d5e12cdbdfc7a71cde054fbfb8
+    dhash: eaacec8ed9ca9a42d6ced4ccd170a4f2df06f700cba8ca2ceb90eb10fe807f2d
+    art_dhash: b850b8c539453a49ba41c641d4d5a4e724cb6868e268a128aaa84ab14271aad3
 - card_id: kokujin_gunjao
   printing_id: twenty_festivals
   files:
   - role: front
     file: kokujin_gunjao.jpg
     sha256: f7912736fca6f52e0292fc2a5c379412239a6771b95196640cf1513a6afcbb4b
+    dhash: bd53b792f314e294a79ea922f932d1f2d370f550c2d8d920f050f0a0fdd07031
+    art_dhash: e30ba30e429e42d6d6cad79a578a21236933b173a279b1bb81c988f28379e3f8
 - card_id: kung_an
   printing_id: twenty_festivals
   files:
   - role: front
     file: kung_an.jpg
     sha256: 265e23792364cf39d703137f77313a94f758e142506c01eaf45ca89659c3606d
+    dhash: bbd2b8a2ff44fc4efc7cf066e4de846eeb74ed68f2b8eb68eb38e760e1d8f250
+    art_dhash: ff66ff56fc47fc4e7c5edc7d7938e171e0e6c4cf08f7007f045f59e69376d370
 - card_id: kuni_chutsu
   printing_id: twenty_festivals
   files:
   - role: front
     file: kuni_chutsu.jpg
     sha256: bceff313c5df8292c61c17c045118fff0a3973dd79525d2f2d2a1b917906e937
+    dhash: 9ee2bb328ec8d78cbbb8fc38dc78d878e17ce160f2f8f9b0f970f870f0e0f010
+    art_dhash: 1e8d8ec80b8e278e77b2556977f9ad3cbc39f87cd85cf8d29878cc5ec75ec17d
 - card_id: kuni_harakibi
   printing_id: twenty_festivals
   files:
   - role: front
     file: kuni_harakibi.jpg
     sha256: 399f291931b7a6a804bbe457fddbe6d0e001887b595f4a88f5db93f5c1ec19e9
+    dhash: 9c92bed2c2d4ccd4d524fa4adc50dcc0cee2ed40d2f0f0b0f060f264e458f250
+    art_dhash: 46da46da9cda8dea8dcbe56cf236f246aa599e599a50b2d13cc1b7618eb1dee1
 - card_id: kuni_renyu_experienced_3
   printing_id: twenty_festivals
   files:
   - role: front
     file: kuni_renyu_experienced_3.jpg
     sha256: 062f2ae402e58c1ba65e06f02f6df1b2806b4e3c173df615e2a40043bbb65538
+    dhash: 9ed2b932dadad0e0e0e8c3cca3f087f095e0fd40f2f0f170f970ea78e8e0f010
+    art_dhash: ae89b0c8b260a0e0d0f1e5e589e582ed93e557f542d487b28f700df134b025e2
 - card_id: kuni_yairao
   printing_id: twenty_festivals
   files:
   - role: front
     file: kuni_yairao.jpg
     sha256: 997945f14db03e26698f5df0931a895e854bafc7f654a3a30f6b513ead45a331
+    dhash: bec2bb32d9e0aae2ebeaa6f8a25ec16e9176d960f2b8d060f178e170f0e0f410
+    art_dhash: bd62b9e2f2e862f16ab569a8626966fd66bcc6fd456e436c836c837eb15ab3e6
 - card_id: labor_crew
   printing_id: twenty_festivals
   files:
   - role: front
     file: labor_crew.jpg
     sha256: 585d19a524af6f44155c0c6f0aeedea5bb911f36843dcf88f92c59ebf75b40cb
+    dhash: b250e3b2e0889b928f1ea818a84eef4c9f22e320c6acdc44ed28e528f320fabc
+    art_dhash: 813282f6a2c873d9738d658967ab1e275e07de4e9058f06cd047d0639f62deeb
 - card_id: lacquered_armor
   printing_id: twenty_festivals
   files:
   - role: front
     file: lacquered_armor.jpg
     sha256: ae04aea9f33f492cec6e8df3b2ad82aaa8d1eff312946fa940bae289962a5612
+    dhash: 9e729942ef28e838e9cceac8ea52e8d2e532e1e8c52ce518f500e558f0b07d3d
+    art_dhash: 5d20d538d538d47cd45cd1c8d9ced1cadac8d3c0d3c9d458d8c8d0c8f4c9c1d9
 - card_id: lakeside_retreat
   printing_id: twenty_festivals
   files:
   - role: front
     file: lakeside_retreat.jpg
     sha256: d90daea8df8717c9a4a3063bf3108a4b08d4fb7cd96c656032220983e7527fa1
+    dhash: f2f4f28cd9c0bce0fdfab9b28b3295829f02c48cc358cd58e218e510fe807f2d
+    art_dhash: 39e479f29bf1fbf4faf4fcf9f9b5b9d5fb9977996b191b9b993104312da108e1
 - card_id: lao_she
   printing_id: twenty_festivals
   files:
   - role: front
     file: lao_she.jpg
     sha256: a917a3e92ca41ba08647b42a24e3c4dc3ebfd09ab947cef3092113fd4f239880
+    dhash: ba53b972989080f0a874b352923e8c36e19ac54cf2f8fab0f450f8f4e8607031
+    art_dhash: 389018d804d004684872ca94225a235b329b3295962f46333032c81de199c18f
 - card_id: legendary_victory
   printing_id: twenty_festivals
   files:
   - role: front
     file: legendary_victory.jpg
     sha256: 434806a0615925787ca0064b01633b2b73ac2b7a91a217ec77046476aae5e3cf
+    dhash: f6b4e2ccaa3ed52a9b22ebe2e5c2d780ff20e308d2a8f970f562edc0fe807f2d
+    art_dhash: 4ec5525ed0afad29ad29a9621b721331d7b1d7e3d3e1d7c0d5e5b7a59790fb80
 - card_id: little_brother
   printing_id: twenty_festivals
   files:
   - role: front
     file: little_brother.jpg
     sha256: 0f5505f305c1ef75e1de03a4c607b37896412c194d2dda1d9976204dfcdf92db
+    dhash: b7cab2b2b2d2b3ced2cec66286728672837ec4f8c4cccd54c0dccf28f334cbaa
+    art_dhash: 645166d5436d7287e0cfa6cf86ef866586632c732c7946790ed706fb26f9457f
 - card_id: lookout
   printing_id: twenty_festivals
   files:
   - role: front
     file: lookout.jpg
     sha256: 117d0bee2f0afeef35bdf9919f6b3dfe591b4e82ce62c3d86335d33ee93eab13
+    dhash: 99539c32877e89969b228e0ec1e6f99efd98d338c0f8e6d8ed68e93cecc8e4d8
+    art_dhash: 46771bdf1b979b99bbb3b3313ba53e65c7cfcbcb4be39bb77a8bf88ff98ef59c
 - card_id: lookout_post
   printing_id: twenty_festivals
   files:
   - role: front
     file: lookout_post.jpg
     sha256: 57e0e0b780cac090813094059f419466906838b30bec921568888c738293c00d
+    dhash: faace0d887809242cedc87ee835e8cfebfa2c5cce0a8f5b0eb68f070fe807f29
+    art_dhash: 04e206c41681264024d34e619a4d8ece1f7e0ce703cf465b46d784bf4dfe79f1
 - card_id: lost_blade_of_the_maharaja
   printing_id: twenty_festivals
   files:
   - role: front
     file: lost_blade_of_the_maharaja.jpg
     sha256: e919e70300b5683f5a7f6038a2f94de303e1fd8bea6804c488ee63dffbeafcc9
+    dhash: 98b3993293b09e42df84f7c0f3b8ec98f70cc32ce51cd8a4e5bcf1a0f0b07b39
+    art_dhash: 979857b033b13ce12e43bf82bf82bfc0ffa0eec0f6d8f3a893bcec9cdc5ec62e
 - card_id: lost_in_transit
   printing_id: twenty_festivals
   files:
   - role: front
     file: lost_in_transit.jpg
     sha256: f7063e48b1a5a243fef23858cca8daa41603566fd11698a93cb9e403c0adf6fe
+    dhash: f46ce298830083708eeaf008bf00fe00df22f700f668f540d764fb20fe807f2d
+    art_dhash: 830003000303021c0278026024d5dce4e46cc82cb7844d027d00fc808e008f09
 - card_id: mahatsu_sensei
   printing_id: twenty_festivals
   files:
   - role: front
     file: mahatsu_sensei.jpg
     sha256: a0aa60a18459b0cb6d70107b96cc29d8811851472d4a53f04629255263465dd6
+    dhash: f3b4b0ccb0d49894ae14d29ce2dce504eaf0fb90fd78cf2cc1c8dd40fe607639
+    art_dhash: be5a9861b911ab19a30ba593c1b1c893d893d093509b68b9e2d8e360eb66e647
 - card_id: mark_of_heavens_favor
   printing_id: twenty_festivals
   files:
   - role: front
     file: mark_of_heavens_favor.jpg
     sha256: 2a5f21efd6dada4af158d5cf97cc2382d5dc5dbdcb1687a671e4d1ff36e981d4
+    dhash: b8ccec32a5a0d1f0ddc2b9e0d3709dac859ac718caa8df24c848f550a4dae558
+    art_dhash: 99b149e9a9a4a9bc23583543b94579d1f9e2fb5037f0875c35085f060bfe7b95
 - card_id: mastery_of_chikujo
   printing_id: twenty_festivals
   files:
   - role: front
     file: mastery_of_chikujo.jpg
     sha256: dd72701b1fc9a4b1df01872be2db214f1ca9b56c44beef3273dbcc38077b4310
+    dhash: f554e74cf67afe66f046850ec9cef240ff20c22cee48e6a8eb20fc40fe807f2d
+    art_dhash: e47de67d24787678b653d023e047e9d3270739070187ab47c2c6e06567e0e0aa
 - card_id: matsu_ataruko
   printing_id: twenty_festivals
   files:
   - role: front
     file: matsu_ataruko.jpg
     sha256: 37a8f9071c443ef4d61e54f5ab945717079184934880e6b7d9b59af37a33102b
+    dhash: 8ed3bf32fe0efc0efa2ef132d03c88f2cc70d948d2e8dcb0d474e0b8f0e0f010
+    art_dhash: fe07b62efc0ff80ffc0ff837f219f111e021e63db238102a18f311b99c789c68
 - card_id: matsu_chizuki
   printing_id: twenty_festivals
   files:
   - role: front
     file: matsu_chizuki.jpg
     sha256: fa43e074cbcadc082bbd253ec6e0afaaf0712e481ff6323bf28cefca76599839
+    dhash: ae53bf12be38cc58b2ccb698ed9cecaee72ee548d2a0d0b8d474e868f0e0f690
+    art_dhash: 2c2c367cbc1898dc8c4cd4cc62cc2448ac9add1bdd9eedacf5ebf477ca27c326
 - card_id: matsu_iairimi
   printing_id: twenty_festivals
   files:
   - role: front
     file: matsu_iairimi.jpg
     sha256: 61d715388278c64c73cda9a33c4bb333cb6a31581f026e425ea2bc330e926cb9
+    dhash: 8e53bd32ff1cda4c91ca915acb66d86cd92eed48f290e2f8f870f870f0e0f010
+    art_dhash: 7d13f346b64e964e90e693ca554b294d454d1165a263ac66ad5599adb12fb14b
 - card_id: matsu_karoko
   printing_id: twenty_festivals
   files:
   - role: front
     file: matsu_karoko.jpg
     sha256: 2eb176e13c5b5b44c7a999a6c0eecdbe1c11ee114f5205669ceca03776e4e81e
+    dhash: 8ed3bf52f860f368f1e8d9b8cce2e9c0e6c0ed40f2f8dc78e878da74f0e0f210
+    art_dhash: f840f964f348e568e5e8e5e8b52891b9bbd99d319c61dde19be0c2c0c648c672
 - card_id: matsu_keiasu
   printing_id: twenty_festivals
   files:
   - role: front
     file: matsu_keiasu.jpg
     sha256: 5937a735c8a94cab4443584c072e1610d44062c50d3d575b9debb1cef5b695de
+    dhash: 8ef3bf12fc608630c3ba8b9c838ec5269824e948e2b8d0b0f830f230f0e0f210
+    art_dhash: 7d40107086780730f430c7ba93b9939d0abf0a8fc58fd317ed2b992b29214825
 - card_id: matsu_seijuko
   printing_id: twenty_festivals
   files:
   - role: front
     file: matsu_seijuko.jpg
     sha256: 96931a4e01281844ad9e9c80e5a1804ddd9fa534b5cd26131285b9861ec40ea4
+    dhash: 8ef3bf328b348b9ecba6a1b8b5b2858286c0ad40f278f4f0f470d874e8e8f210
+    art_dhash: 1b361b321aae1b9f8b9f9ba7c3b9c1bc40cd63b52db06d4b058105830ce306c1
 - card_id: mercantile_conflict
   printing_id: twenty_festivals
   files:
   - role: front
     file: mercantile_conflict.jpg
     sha256: e084997e5261774cc14b57f7019af57578a97d962315fad41d4594d08da4c81d
+    dhash: f6ace7cc8b489e18d354f302e62cce68cf28f708f540d640ed50fa60fe807f29
+    art_dhash: 1364136456ccbacc3a1cb43ea6628652e380f315c312ce16ce349654de648e74
 - card_id: mirumoto_akifumi
   printing_id: twenty_festivals
   files:
   - role: front
     file: mirumoto_akifumi.jpg
     sha256: 3e68c71302b5001299083c702e87be0009acf9ced647a26e2a67381fa9723ec7
+    dhash: be51a5aae4aac9f28af6c6e4e3eacdba8c7ced48c2f8cab4d374f1a0f8d07211
+    art_dhash: 54a5cce988ea896a997a46730ef294f6a4f4e7e567e3fddd69ac9d1ac65a197a
 - card_id: mirumoto_eisuke
   printing_id: twenty_festivals
   files:
   - role: front
     file: mirumoto_eisuke.jpg
     sha256: 76909ebb77328ba397a415198c301ea5f7cd47dce3b52da4269d00862668d2f6
+    dhash: beb1aa9ac690e622c528cadc8a588cf4a4f0c540c2fcf168ea74f930f0e07011
+    art_dhash: e5b10491c414c413c113052994a494d492dc125c1aec18dc08f400b324b144f5
 - card_id: mirumoto_rikiya
   printing_id: twenty_festivals
   files:
   - role: front
     file: mirumoto_rikiya.jpg
     sha256: b53b4c6c9c0e87e8758817da8a07d1e39688b54031e9a46b91c1dabb195927c0
+    dhash: be31bc9adceeecece4e0e0fcc1b8e270dcf2f948c2b8c968ca6cc924f0e87011
+    art_dhash: 3bd69aa6cce6cce64cae68a960e1e0fcd038c4b8c1bcc1fac278c4799cf93cd1
 - card_id: mirumoto_tsuda_emerald_champion_experienced
   printing_id: twenty_festivals
   files:
   - role: front
     file: mirumoto_tsuda_emerald_champion_experienced.jpg
     sha256: 599d0a48d5b3cb262092a5fc2f99c420023bddc4bb3848c1ec1ad86b07a62c81
+    dhash: acd9f932f1c0f160a5b0e0ba81bed47cbe50ed40c2d8d25ce858e2ace9487011
+    art_dhash: c180f150f160e160d57065b825b88039a1b92133a1bfa877a83ede5cbe503e50
 - card_id: miryoku_no_shima
   printing_id: twenty_festivals
   files:
   - role: front
     file: miryoku_no_shima.jpg
     sha256: 9b3fd346dbc2e831a55d25263498738b5c320e48a9b2db5d6ea63d83ec067eb1
+    dhash: abb2eb9afdd6fb8e938ea70686f8d2409b26e320f8a0d444c96cf120f320fab8
+    art_dhash: f9a8e9e9f9c37ac7f3cd7785278723914b9b4f035f048f0e04fc8d5e62706650
 - card_id: moshi_ikako_experienced
   printing_id: twenty_festivals
   files:
   - role: front
     file: moshi_ikako_experienced.jpg
     sha256: 5d60f65a48d4cfb62dc09613c056e623d79d0b1906531d3cc1892d128b4d88dd
+    dhash: bae2ba32c4c28436a832a83ae09ac4b2c038ed48e2e8c070f03cf834e8e8f258
+    art_dhash: 0187c4c38463a41d0c39483348243a3b4038503dd499408f45b1c4b2c23d803a
 - card_id: moshi_karuiko
   printing_id: twenty_festivals
   files:
   - role: front
     file: moshi_karuiko.jpg
     sha256: edba058f43bb868a41ac44f96d85d4f1063c14499b5fc3783f5b382e711d110f
+    dhash: bdd29712ea7ad6689728a31cb26299a2ad38cd68f2d8d474e8b8f930f0e0f230
+    art_dhash: c658722e967252480c6cc66d33384e1a2719023d727362a339219118c9182f28
 - card_id: moshi_yokohime
   printing_id: twenty_festivals
   files:
   - role: front
     file: moshi_yokohime.jpg
     sha256: 18eb4fa4c7894626d35f6ce169bae9cc449c924671ee4da514bdef56cd0e28ea
+    dhash: acd2be12f1acfe2af506984eb29eeccee394fd40d2e0f068d0b8e130f940f030
+    art_dhash: e2b4f94af56ff529f492f326ea461a6e326e194ee695e69c78c5d0c7a28ad71c
 - card_id: moto_aikenro
   printing_id: twenty_festivals
   files:
   - role: front
     file: moto_aikenro.jpg
     sha256: fab25d9209190ea70bca14d355a82f301b8c769512abea8fce4e053d56c2b546
+    dhash: 9ac3ba12f302c384c786e5e4a306cfcce770f140f2f8d9e0f970f9f0f0e0f030
+    art_dhash: eb01f300f380c3848782870783d9c6ede5f36327438653e686ccceb8ef70e350
 - card_id: moto_daigoro
   printing_id: twenty_festivals
   files:
   - role: front
     file: moto_daigoro.jpg
     sha256: d6e866d5ce6b6d3b993b172e69737695f95e23aabd75bc4fdd1a9691cec8d5af
+    dhash: b2d2b33299e6eba695f8d374f964d83aeeb6fd40f2b0f6b0f740f1e0e3a8e018
+    art_dhash: 93a579e3d1a3c7aaadeaa9b8a5b8c7f08774d674f3e3b463b409dab958945493
 - card_id: moto_paikao
   printing_id: twenty_festivals
   files:
   - role: front
     file: moto_paikao.jpg
     sha256: 486452fb964aa730d027ec3337620ba33a332c53aedabe142d834145d9347010
+    dhash: 9ae3b932e2f2f2a2f92ad37af226a438964e9d4cf2b8d8e0fb70e1b0f0e0f230
+    art_dhash: e0f9e27be2f3e2b3f3a3e32b7358d315366df4a6eafa553a4c594e8d36473f4f
 - card_id: moto_taigo_shogun_experienced_2
   printing_id: twenty_festivals
   files:
   - role: front
     file: moto_taigo_shogun_experienced_2.jpg
     sha256: cdf5f5b808ac1f25bdf4898bebc4f907865b7756736d69654de6eaf27bf21cd4
+    dhash: 9bb3bcf2f4f8fe60c6e2e7e8e598eb18eb5aed48f2a0e8e8f2d0f9f0f0e0f030
+    art_dhash: e4fcece4ec72ec72cef186f1c662cf28cd48edcccd95cfd5cb19db15d351cb5d
 - card_id: moto_yao_tsu
   printing_id: twenty_festivals
   files:
   - role: front
     file: moto_yao_tsu.jpg
     sha256: fe7760f5865ebe07a71f9001022eeeab643116166c63e1fb96ea7725eff26743
+    dhash: 9ab3b312f230bc30e87ca1dcf8cef68ef8defd48f2d0f0f0fad0e9e8f4e0f230
+    art_dhash: e61866386618be50f838d93c084e4ddec78ee3e6e8c7d3cff48fec8ff8cb78cf
 - card_id: moto_zaitsuta
   printing_id: twenty_festivals
   files:
   - role: front
     file: moto_zaitsuta.jpg
     sha256: 4d95b856f1e77385f524188db6f34c00e6e2d91e75d306576035b545b6079449
+    dhash: 9ad3b212b00eb24eb966b0c6ae86cc0e8718fd48f2f0f0f0fb70e1e8e0c0f230
+    art_dhash: 661f380e660e60c6204fb16b31e362c565876a854ec60d868895c90b821c1d1c
 - card_id: mounted_support
   printing_id: twenty_festivals
   files:
   - role: front
     file: mounted_support.jpg
     sha256: d30cc63c7bc86d918ddde1c7007a62f15367a9f664bc60b02d2df3122b8ef61b
+    dhash: 9e739a92fe34ee1ecf1e8bde99669856e0aad328c0f8c998e8b4e9cce8d8e4d8
+    art_dhash: fe32ee3abe19da1a9e1d8f1f895f05df32cf3323a963b86b784bd05be49588f5
 - card_id: mutual_support
   printing_id: twenty_festivals
   files:
   - role: front
     file: mutual_support.jpg
     sha256: 812b4d236a1078eb3a13a8eb1e1477241e75022311acbb1c3216a33730466bdb
+    dhash: f2e4e29cee38c6baa73ab30ef78ef3ecbe28f700de40e298eb20f920fe807f2d
+    art_dhash: 1619d61cd69c869d869dc6b946bd573567a7e74fe74f7787e7a6e7e6ea0a7aaa
 - card_id: mystic_dojo
   printing_id: twenty_festivals
   files:
   - role: front
     file: mystic_dojo.jpg
     sha256: 37e1c38a4a1cfb98e99bfccf5e38826ef01b47c42eaac58594934f2bcf5b303a
+    dhash: b070f3b2bb06d710b3c2e8c6a456d90abb26e320ead8ecd8f8f0f120f320fab8
+    art_dhash: 93c5ef15e60cbe086f080f884de1e7e6a5e615e091e1a9eb8c6baa29131aa11e
 - card_id: naibu
   printing_id: twenty_festivals
   files:
   - role: front
     file: naibu.jpg
     sha256: 663b1347695c2a3bfaf8c2bf145c3eb9a12b8ce9423b63d334aee6af30c1e8f9
+    dhash: bdd3bc52d3a8ca7cd61086c2ba34ea14e30cfd48e2b8f230f468f160f0e07231
+    art_dhash: f3f4d329839e9a788cd0be58ad5084c114573234a312a9a6aa93ce08c625c74c
 - card_id: needed_at_the_wall
   printing_id: twenty_festivals
   files:
   - role: front
     file: needed_at_the_wall.jpg
     sha256: 34e72cff56e7139f2364f1648e2f86f1093517e49a80109a1865540752be1790
+    dhash: fc54e4a6f0e2a5e2bd52ce069604b7ccff06f700f960c668ea80ea30fe807f2d
+    art_dhash: f8f9e0b11db10de161a171b159e1772de6030f13ae13ac13fe92e7c6e76667c3
 - card_id: nendo
   printing_id: twenty_festivals
   files:
   - role: front
     file: nendo.jpg
     sha256: 9f05224a157c06345397be77a0a9bb6b63cba9639e0703a5a2ef556235301681
+    dhash: b7cab162b2d2a522c31ef33eb232f67ab47cf59cc44ce698dcaccf28f334abaa
+    art_dhash: 64d166d5436d6db3b19d871cc717c21fe61e613b66fb4679a459e67a467c6c6c
 - card_id: nexus_of_lies
   printing_id: twenty_festivals
   files:
   - role: front
     file: nexus_of_lies.jpg
     sha256: 2cbb8d74fc34bcc5c7fc776955ecbee262508db037cc845eb9a03dcece13859b
+    dhash: b670f152e100e1e4f0c1f881f811ae009f22e320f4c8f4c0d1f0e528f330fabc
+    art_dhash: d105c124c385c1d0c1e3b1e1e1e1e1e1e0c0e9c4f948b8c0b501f40cd634d420
 - card_id: ninja_guards
   printing_id: twenty_festivals
   files:
   - role: front
     file: ninja_guards.jpg
     sha256: d36dbf2cfebf4ac4929c7cfb7c3f64a7d90d654ea9c53e16b4f16c7eae02a103
+    dhash: 9b439992d83efcac94cc8abea652efa2cd66d320c178c2d4e9b8e9a8e8d8e4d8
+    art_dhash: b939fd27dda6f8ee99ce4c4e3a8f329e863bc6b375b95151c691cd7399a18b63
 - card_id: ninja_shapeshifter
   printing_id: twenty_festivals
   files:
   - role: front
     file: ninja_shapeshifter.jpg
     sha256: 9940fbc04f71cf765863ed498404548964524e3c9daa5b8923e350b49d5004b0
+    dhash: b992b6d2e6e6e2f8eb3ee69ee38ec3c089c4cd48f2f8f6d0f340f520f950f230
+    art_dhash: cae2eaf6e6f8e6f8f6dcdb3e2f3fad1fe6cfeacfcaa3c983c7c0cb860b8427c0
 - card_id: okuma_beikos_bear
   printing_id: twenty_festivals
   files:
   - role: front
     file: okuma_beikos_bear.jpg
     sha256: dbfb2d06176854350fbd73a866ebb3ccbea87b76b42dc497f769bab96aa5aa08
+    dhash: bc42b16299469966b1e285d28da6cd52c99ec8ccc4dcd264e078c968f33093a2
+    art_dhash: bbc26b6059655b6b6bd31a7133f327cba5cb0e730db79dd3cd5b0989399dd90f
 - card_id: ominous_armor
   printing_id: twenty_festivals
   files:
   - role: front
     file: ominous_armor.jpg
     sha256: 7c5c682aabfdd5de03fb9918c434d2eeda686fdd76664b29e9839d411fc77268
+    dhash: 9bb29982f6a4fc64b8a6b892908a9a9aa738e1e8c2ecd514e258e118f0b07b3d
+    art_dhash: ed82eeb6eea6ec67f0f778b77893751b724b70c932cd348d508d18dd2add6e5e
 - card_id: otomo_terumoto
   printing_id: twenty_festivals
   files:
   - role: front
     file: otomo_terumoto.jpg
     sha256: 84ba8e018a920ef3a968f24c59fd1cdcfe3a730be57a95959658c4b46e675dd0
+    dhash: b6d2b33298e290a69664b46cbe68ba6ed870f278f2b8fb60fa10fe54f940f230
+    art_dhash: 1cc331e314a315a734351435543454242c6c2c6c3a2e7a6c72666e62f870b87a
 - card_id: ouma_jirushi
   printing_id: twenty_festivals
   files:
   - role: front
     file: ouma_jirushi.jpg
     sha256: 4e76b051a4dfe36afbd6e34abfdc3e6d00fddead0fade8cc079246d6b55892a7
+    dhash: 9a2298baf7f8f3b0f0a0f8a8e89ac7f2ff22e168c4bce2d4cad4fb20f2b07b3d
+    art_dhash: 77fda7fce7fce3f0f1b0e0b2f14d70d0f894d014d00de89ca9ad076984f36af3
 - card_id: outmaneuvered_by_force
   printing_id: twenty_festivals
   files:
   - role: front
     file: outmaneuvered_by_force.jpg
     sha256: 15d1fe49a7f0212d9b1f76a8e2fdbf2716bb5637aa574a7e5f4037a6111d821c
+    dhash: fe8ce0d681368ca29e069f169796bf169b22d700d2e4d4b4ea88fb60fe807f2d
+    art_dhash: 840305030113199314b134b336133f433713369b3e992e916f936b9b6f9b0319
 - card_id: pacify
   printing_id: twenty_festivals
   files:
   - role: front
     file: pacify.jpg
     sha256: 7838737b3b5c90d8a55924521e43e8eef1b32b43b3feffc60eb699ab2115716d
+    dhash: f8b4f47cee70cf309edc98e4c868e50cf726f700da40d244e438f530fe807f2d
+    art_dhash: d82adf30de501d98df199f201ad836ce74c730e2346094b8d58cc9a6e9566763
 - card_id: personal_dojo
   printing_id: twenty_festivals
   files:
   - role: front
     file: personal_dojo.jpg
     sha256: 673243a7e474bb45bec74fe0bf6bd55bee149d33da7684109422e591ea521e29
+    dhash: b652f492df88be9499dc9a0e9b1a9b989b26e320cadcc624c898f140f320fab8
+    art_dhash: 7f093fc63fd6bf4e2f596ccd7acf734f79477a437a037a137b19739cf29ce09c
 - card_id: personal_instructor
   printing_id: twenty_festivals
   files:
   - role: front
     file: personal_instructor.jpg
     sha256: 3919307d15df29f314521e3bd30d897dda2189711abc99cc63e45823d90e9e37
+    dhash: 9e639892d332d38cc7dca79eb79eaf06ad8ed328d2d0d4ccdca4cd2ce8d8e0d8
+    art_dhash: 3713a3b3a7aea584a584a6c444ce55172f9d6f89730759175e171b2f2b8f498f
 - card_id: platinum_mine
   printing_id: twenty_festivals
   files:
   - role: front
     file: platinum_mine.jpg
     sha256: 9138e7269b17daa18397579dc80a5747c0e19007dfe97c1d7073443c3dfcee7f
+    dhash: b770e292c7c0c7e0b7f29bf2ba32fd3a9b20e320c36ce2f8e928f120f320fab8
+    art_dhash: 5fe04fe187e08ff08ff00ef02ff0eef866f867f865f8f6f8f2d8ee18af386f3c
 - card_id: poison_sake
   printing_id: twenty_festivals
   files:
   - role: front
     file: poison_sake.jpg
     sha256: 739f91935d49fcf8f3afabb28aed54720a015d61b1b447006180fa87c2ddfb6c
+    dhash: fbb4e09c849884b28488859ec5becd1edf0af700daa4e540de24e590fe807f29
+    art_dhash: 089b088a288c26990cbb0ccd0cac4ca60d970d8d4d9a0db78d378d1f093da4cd
 - card_id: polvora_cache
   printing_id: twenty_festivals
   files:
   - role: front
     file: polvora_cache.jpg
     sha256: 6785b3fe4fea830ff76bc087f4f68541cc5f4bdf9fd2afa01b40a9a28d6a46b5
+    dhash: 9ba2998aefb0ebf8d3fce7fef2fee3e2f132e1a8cb4cc2acc750eb20f0b07b3d
+    art_dhash: dfb0efb8a7f857fcd3fce3fcb37ee3ffe1efe7bfe4effefcaef883f1e7e7e099
 - card_id: powerful_motivation
   printing_id: twenty_festivals
   files:
   - role: front
     file: powerful_motivation.jpg
     sha256: 7f6c298df497901de838fee9140a8fd120ac3d0a006743da7306d54654b7f054
+    dhash: ed4ce1acf4c8c9d89836dc6ecd3cc89aef2cc54cf600d6a0e728e518fe807b29
+    art_dhash: e884ec84a9e2995c90cc12f334bb356234753c769926d93e993b391d1a9fce76
 - card_id: preserving_forces
   printing_id: twenty_festivals
   files:
   - role: front
     file: preserving_forces.jpg
     sha256: 1d3df6cb17236dc5c5e5f5ad197da2f1f2287b9d43e3d1021d81c6c650783188
+    dhash: f6b4e34ee5c2813e9116851080d0a688be0ce788c4accad4d4a4ea78fe807f2d
+    art_dhash: c9e3e60789c1007f412fa127a50b404949682948332861a8ec9806ac8e20562e
 - card_id: public_arrest
   printing_id: twenty_festivals
   files:
   - role: front
     file: public_arrest.jpg
     sha256: 042a7c9cba1bca9f84976f22c951a9c12c63ca23bc22e084395e1b8fe1109ff8
+    dhash: f2ecf99cee02cc38f6a6d3b297288a18df88f700f9e0f950cd50e130fe807f29
+    art_dhash: bf115e05ce399e18981ce8a2e408a6bba398a5992d3d29241b281a2c16c49684
 - card_id: pull_of_the_tides
   printing_id: twenty_festivals
   files:
   - role: front
     file: pull_of_the_tides.jpg
     sha256: babdf46409ced949a191e9ab7381a7fdac8f8646234f7d202b16db428921b247
+    dhash: b1dcf24cf64ce6eed096fc6afd5c89cae690e518d594daaccad4e428b4d2e55c
+    art_dhash: fa6cee6fcceecce5ccafe5afa3dbb295b64df865fa4f744ee30e794d0bf187d0
 - card_id: puppet_theater_troupe
   printing_id: twenty_festivals
   files:
   - role: front
     file: puppet_theater_troupe.jpg
     sha256: 1b271f4b4608da00857868891a4a94a4ec5a798ca1d147853c29f33218c74ec2
+    dhash: b9b0ec4add6ad70ce22cf22cb206f236bb26e320f8a0f4a0f8a0f520f320fabc
+    art_dhash: 5d353c772d162d0fad4f9e271c27d417f09758a6dcb3e233c6034a215a256619
 - card_id: pure_intent
   printing_id: twenty_festivals
   files:
   - role: front
     file: pure_intent.jpg
     sha256: 6a7c9084c4fef98fda2be6a536a22d05cbf5e46d441ea0b8f5ff92fa67164135
+    dhash: fb54e89499cc839893a69bc68b06af20af28f700cf48cd58d4d4ed28fe807f2d
+    art_dhash: 1f4739a51bb4036c138853966326b3e7b2c7338333871b031f0b0f325e305f24
 - card_id: purity_of_spirit
   printing_id: twenty_festivals
   files:
   - role: front
     file: purity_of_spirit.jpg
     sha256: 145489226469db9e7d16c608e1fcf2593d90debbb6011749d71612f0fcb0f171
+    dhash: f12cf18c9c66b862b8c6b8609af6827e9f20f700dd04cdaced28f170fe807f2d
+    art_dhash: bec13c633e26f46230e058c172c379627960f0f17ad332d30257167f36fc767c
 - card_id: questionable_market
   printing_id: twenty_festivals
   files:
   - role: front
     file: questionable_market.jpg
     sha256: fab30940dd2d0d6e1e6387d4133897771faf7d8b04c82caa03585d608b3106c8
+    dhash: baa0eaaa8d228c26d4a6d5a6cd8cc7349f22e320c29cc294e950dd24fb20fabc
+    art_dhash: 7105400d5a111a135a33e8b3a8b328b36bb329a32cab348b3da72fa70e0e0e17
 - card_id: rank_hath_privilege
   printing_id: twenty_festivals
   files:
   - role: front
     file: rank_hath_privilege.jpg
     sha256: 5f3ad5b2dc1d3e10fc428ff500e07e636474a35c43d4f7327bb999ca82da5621
+    dhash: e8ace68ce74cd754a1f2e6caf55ab5989f90f700d740d554db40fa10fe807f29
+    art_dhash: 67666e464733674ab64ad3b163d95569cecce6c4e5a6ed4465386d18699c6594
 - card_id: ratling_archers
   printing_id: twenty_festivals
   files:
   - role: front
     file: ratling_archers.jpg
     sha256: 75546b4468cd244ee521f2173ca1d4367b099ab6f1a69b3b9c46a079f7b388b9
+    dhash: 9d539a92abd0cb3cf1d2c8deb90cc670d358db2cc2a8e378e298ed48e8d8e4d8
+    art_dhash: 5bdb5738171e1932a181f1d1d0e912d3d8c7d58e572e834b8e68ae1c2748e345
 - card_id: ratling_raider
   printing_id: twenty_festivals
   files:
   - role: front
     file: ratling_raider.jpg
     sha256: 15accc936909f48e5a900490622e9a1e54d605636d4e709f8c2b6e644e946945
+    dhash: b552b312db44ed90e1e8c158d9d8d950fbb0f560f2b8d550e318e124f540f030
+    art_dhash: e3549a16ef12dd88c88cf1c4e364935a90e89158999cb35c95d8d75093b0f170
 - card_id: reach_across_the_world
   printing_id: twenty_festivals
   files:
   - role: front
     file: reach_across_the_world.jpg
     sha256: 7d2c91ba14da1fe2983fd8b012d363fe0edd5c80ac21fd62e58d1fe48946a3cf
+    dhash: b984ec528c20ce50f26ef228f32cf30cf544e518d560b2a2c36cf550b4d2e55c
+    art_dhash: 18101c3298308c509668962ca647a6678660e608e71cc71ec326e30cf356fb66
 - card_id: red_hungers_fang
   printing_id: twenty_festivals
   files:
   - role: front
     file: red_hungers_fang.jpg
     sha256: 1c7e856d5a8ab9b67ff420d2439369788b4c15b927e5e6397e3701cef3d9fa24
+    dhash: 9dd29a62b940e40eeb00d67a8ca6cd92fb02cb1ccb6cd7a4e920fb80f0b07f39
+    art_dhash: 39807920f1a0d40ecc03de00d78cb1e3ba392c8d0ab714e59cbb0d91998df47b
 - card_id: reserve_commander
   printing_id: twenty_festivals
   files:
   - role: front
     file: reserve_commander.jpg
     sha256: d3f7d75d2f011a158663415879bf6a9fd863714e7f6f8b3dcf181b4771dd353b
+    dhash: b8c0e73a894e845ee0caf086e02280468f22e320ee98ead0f8a0e378f330fabc
+    art_dhash: 2b149b0e9b461952097a0966446601c88184f2c0e897c99dc092511948f34962
 - card_id: reservist
   printing_id: twenty_festivals
   files:
   - role: front
     file: reservist.jpg
     sha256: aad8b08f4ec1bb7955d4c942081b236b60294988379b87b819c239d606b16b61
+    dhash: 94c2b2e2996c996492b4d67cce0ccc9cc94ccc1cc1ccd654c35ccf28d4408cca
+    art_dhash: b82e8b6e99663236a6b6b6b696b4b6b486749e749ca4d844a886a89a99aa914a
 - card_id: return_of_myth
   printing_id: twenty_festivals
   files:
   - role: front
     file: return_of_myth.jpg
     sha256: 82e92061ce1b9b4515e48b92928b3393826840b9b9a3793cbbeef0f9c9a9d660
+    dhash: b32ca34ebb8ab980fb44fb14e918fa38f7b8c69acdbec5dec586c9cac7d864dd
+    art_dhash: f90f7b8d67e974e0f9c8db60fb22fb43fb52d321d328d12ecb58e21cfe39769d
 - card_id: rewards_of_experience
   printing_id: twenty_festivals
   files:
   - role: front
     file: rewards_of_experience.jpg
     sha256: d68cabb13aaa15ea53b7cd6cda48ff7f9e9e9a3ec784da22624de54a5158666c
+    dhash: f96ce396973a9b729766f6deb65eb5aeafaad710daacda60f620eb68fe807f29
+    art_dhash: a67c27391d382b792b73277325532455b6df76df667f6d2fec6f6db763ae65ad
 - card_id: ring_of_air
   printing_id: twenty_festivals
   files:
   - role: front
     file: ring_of_air.jpg
     sha256: c7e1dea87ce21b8d8eb1d6a394025e0a222a6e1c54145f20550d526f83b69a6f
+    dhash: fb74f8d4ee80fd22b530fd52bc90db46b6c2b862fe40f608dcc0fc40faa07f29
+    art_dhash: be60daa0da88b9c5f520f231ed306d117561fe61ee49fcd07c9036229b617dc3
 - card_id: ring_of_earth
   printing_id: twenty_festivals
   files:
   - role: front
     file: ring_of_earth.jpg
     sha256: 3f3b8f8594d45f9c2192505d4c79eb0b1005efea5f716e1f016bdfdcf94c58c5
+    dhash: f36cf1dcdf02ff60fec0f980f9e09cc49e02b962ee28de44dca0d520faa07f29
+    art_dhash: bb138f16bd14bd20fd20fe407ee0fcc0f8a0f3c0f3b0f1a0baa078e2bcc43e86
 - card_id: ring_of_fire
   printing_id: twenty_festivals
   files:
   - role: front
     file: ring_of_fire.jpg
     sha256: 7f21c941cb3a91c1d5743379b220d1250959a8ddc27842a17a722e20f370acd0
+    dhash: fb34f95c9d0e9d8ebdc2bd62bb86ce8e9f1ebc62fe40fa20fd20dd00faa07f29
+    art_dhash: 350735073d47392519c739a1794179c17961796379a33aa31a839ea79eae9cce
 - card_id: ring_of_the_void
   printing_id: twenty_festivals
   files:
   - role: front
     file: ring_of_the_void.jpg
     sha256: f12718d1ab8e289ec28cc2dec228312f829334a295608b5e089158003aab0c5b
+    dhash: f654f0dcf2f0e408e962c29cc696e364b3c6b862e2b8e6c8fe40fc40faa07f29
+    art_dhash: f178f1e8e658eb2cc68cd8e4c964d339c69e869aa69b879bd713c712caa2e4c6
 - card_id: ring_of_water
   printing_id: twenty_festivals
   files:
   - role: front
     file: ring_of_water.jpg
     sha256: 0dfbf10536f0118502189cb7520089cb3d60af575633baac7055246cbe36f879
+    dhash: f274f1189c008f028f42ef00ffa0ff02bf02bb22fa20daa0fd60fc00faa07f2d
+    art_dhash: fac178312f020e064f2c1f413b035f40d744f700f510f591ff20fb40fe90bf01
 - card_id: sahara_sensei
   printing_id: twenty_festivals
   files:
   - role: front
     file: sahara_sensei.jpg
     sha256: 23e73cbe7dd6585f06b90859fd4accb9cadcdf62576e898f3c198aa7c02000b2
+    dhash: fba4b99cdf64cb448364936482bc84dc82b8f918e8f8f770d8d4da50f66074b9
+    art_dhash: cdf98dc885c805c841c803ec31ee31ee184e927789b688928e3b871901e9006f
 - card_id: sailors_warning
   printing_id: twenty_festivals
   files:
   - role: front
     file: sailors_warning.jpg
     sha256: 789396a2734c8c1c6459a637321e9bfd32ecebd02ab81c68613a9eabbbaa3c81
+    dhash: b1ecf39cae82b4c0b9e0f3d4e7cae766f55ae518ed68c956f6a2f6b0b4d2e458
+    art_dhash: 3a997a895cc0edc071d07364d954eea8ff48d7c6e7aadfc69eed9e62cf73ef59
 - card_id: sake_house_brawl
   printing_id: twenty_festivals
   files:
   - role: front
     file: sake_house_brawl.jpg
     sha256: 7a85ba06c0b03e2eb020acb29b60568cfcb6d9064c795f62b50b01835dcb2e11
+    dhash: f2d4e2d4fea6ea26e96ab96ae278f85c9a2cf700d454f560f530f920fe807f2d
+    art_dhash: fb90ded3fe83c653f633d193d175db253b6573684b2cca2ae618fc6a546e7666
 - card_id: salvage
   printing_id: twenty_festivals
   files:
   - role: front
     file: salvage.jpg
     sha256: 1aa3ffc70c89e8d416b139c66956b129288f2af1151aaaa7653b1c61e1fd5942
+    dhash: e718e960f350bb3abb9ab292b9bab3babab6fe58c14ccd1ccaaccf28ff008baa
+    art_dhash: 8268c358f552b752fb3ef61ed618f392f394e20dcad9d5c9f18ae3bee1ade797
 - card_id: sarassa
   printing_id: twenty_festivals
   files:
   - role: front
     file: sarassa.jpg
     sha256: d4eb72f8b92ddc34d9a4042100355e00fc6f3308cfe25cbecd64ba73de156ffe
+    dhash: b9d2bc62f4c09cd0c4dec466d860b8f0f9a0fd60f2f8f068b6b0f134e8a8e030
+    art_dhash: ecc0f8c078e038d8b89980cf84f58c71ac6e186e9862b870e2e8b9c1d9b2f1cd
 - card_id: scour_the_unworthy
   printing_id: twenty_festivals
   files:
   - role: front
     file: scour_the_unworthy.jpg
     sha256: 65469a9b1511a6cbf8624272b350ec642a3aa6885428e0a05007f748aba2edfd
+    dhash: fce4e294ab5c8d9e8b9ce39ecfbcc736f726ce8ce548e6a8eab8ef28fea07f2d
+    art_dhash: d72ad36a576f5d2f1d8fca8e138e139e519fdbdfdf5f1d9e1db08db9cf29edb7
 - card_id: seasoned_ronin
   printing_id: twenty_festivals
   files:
   - role: front
     file: seasoned_ronin.jpg
     sha256: d990ad78812b78f50f3d7e52a44bb9b09d2a4733461731e9080164074283d02d
+    dhash: b672b292e1d2e174b1b6e11aa74cb248c308ef48f2b8faa0f550f364eaa0f230
+    art_dhash: e291e1d3c1526932695469d669b6cd354315456b464c4a5aa70d260cb70c470e
 - card_id: secret_dojo
   printing_id: twenty_festivals
   files:
   - role: front
     file: secret_dojo.jpg
     sha256: 992c83cc9f07bc295e82150bb715c0fe2412cfa227f7d0da5d489f5a467ddd99
+    dhash: b270e332caecd2e8cfd6dd948f04f71cfb22e320d6bccdc8e0f0f360f320fabc
+    art_dhash: 587b34f63af739e4a6e4a5ed355d344939d99d9b7bd36b47df071d0b1e054e0c
 - card_id: see_the_many_faces
   printing_id: twenty_festivals
   files:
   - role: front
     file: see_the_many_faces.jpg
     sha256: fdca78e64e32ba97e9389a13fb147e971ca8da4d3b0d60987173f9862adb0f9d
+    dhash: b0cce536f7c2e6c6cf86cf1cea8ecf16c51ae558d6f09aa6dc14e510a4dae558
+    art_dhash: 7fc8e6c14ec1cec2dec39e939f873d831b061b1e9f839e8396259a199a1b3b19
 - card_id: seijuro_sensei
   printing_id: twenty_festivals
   files:
   - role: front
     file: seijuro_sensei.jpg
     sha256: 35a96a0f249725389578ee632a43253d4153e80cc516be233722f2768824e142
+    dhash: fba4b19cb70496c48de48de4ecd4c2e4f190f910f958cf0cec98fe40fea074b9
+    art_dhash: 53df57b856da46e0047d037e167e26fe6298d61dd73fe6bba5ba89bc8924c365
 - card_id: selfless_politics
   printing_id: twenty_festivals
   files:
   - role: front
     file: selfless_politics.jpg
     sha256: fae295309d73416e4af32f05a2f070928623174f0e8b0aa66a74819f013fd3a8
+    dhash: f154e09c8ccee2cef2669e6292a6acb4dfa2f700dac4eaa8e2d2fd60fe807f2d
+    art_dhash: 9ccc18cf5cc7d6cfc6c3c64be663f465f46534b536312ab328f374bb5c9a95b9
 - card_id: seppuns_blessed_blade
   printing_id: twenty_festivals
   files:
   - role: front
     file: seppuns_blessed_blade.jpg
     sha256: f91ce5ebfc658796007401444bbb1d9822edd45b671bdf555afe652b639a0f21
+    dhash: 98b298f2e31afe4ce730f26ef96c89e89360c31cc6ccc25cc330f394f0b07b3d
+    art_dhash: e38cc70dc91bec76f46cd658ceb0e121c323e2a66da6792ee36a8b6c12f826e3
 - card_id: shadow_of_the_goju
   printing_id: twenty_festivals
   files:
   - role: front
     file: shadow_of_the_goju.jpg
     sha256: f265ff5af0de45bcd99838ad93be7858ff293a106947cfd0f03b5f9a6beb4b57
+    dhash: b592aa4ad96c8946a6aaa97aa8ce88f0b878f158c0fce87cd8ecc1f8d71cb7d8
+    art_dhash: b972996e996e4743474326a549d949db507948fd48c689e248f24a785078707a
 - card_id: shiba_danjiro
   printing_id: twenty_festivals
   files:
   - role: front
     file: shiba_danjiro.jpg
     sha256: 096dcd11b7e037f5965fe0b3bbd7f1d38a00bd01cd9327e1ce242dbb8dfa4313
+    dhash: bab3b532dbcae30882e296eea8bc80d4c6b8cd48f2f8e530e2b8e170f0e0f030
+    art_dhash: dbcdb38493645324938094c04eb7a5e32e4e3d1c18bc49cd2bc88a98cb9a86fa
 - card_id: shiba_kiyomichi
   printing_id: twenty_festivals
   files:
   - role: front
     file: shiba_kiyomichi.jpg
     sha256: 59e6c148db4135c350167787bcf306aae2fe110f7b9ed6b0ddc054810150494f
+    dhash: bed3b2b2cc30cf18ca78e378c6f883b28ddced58e278d128fab8d834e5a8f670
+    art_dhash: 9c309c108f1c8f189a78d178c178c358c258c4dc04d444d382ba15a311cfc878
 - card_id: shinjo_hamura
   printing_id: twenty_festivals
   files:
   - role: front
     file: shinjo_hamura.jpg
     sha256: 4f3d2af7017224742bbd53b46212f99de860d8a50506ec18f1ba32469ffc772a
+    dhash: 9ad3b332e6f0e1e4f33c8da68d3aa97e8dbcfd58f2f8f0e8d2d0f1f0f0e0f230
+    art_dhash: e6782ef1c7f3e9f6e17ce73ac62e4db799b5192e193d597f537e5bfa5bfe4b96
 - card_id: shinjo_jalendu
   printing_id: twenty_festivals
   files:
   - role: front
     file: shinjo_jalendu.jpg
     sha256: b1bfd153fc13a90265926a45a51301114c6e82f30187550b396a9af1980772dc
+    dhash: 9ad3b352f26ed8fee1e2f1668646a2dab2dadd58f2f8e8e0f3f0e1f0f0e0f030
+    art_dhash: e32e62d6b8e7f8dfa0dec1cd6163f163e12bc5270547694b60d942b9525d72db
 - card_id: shinjo_jao_shen
   printing_id: twenty_festivals
   files:
   - role: front
     file: shinjo_jao_shen.jpg
     sha256: c6d2432650343da03cc6ac0469aa1ca0f7acd44850ae24fd2b82ffe92611fa18
+    dhash: 9ed3bb5288608ee28ff28eceb11a8a34aca4bd44f290f0f0fbd0f8f0e8e0e870
+    art_dhash: a814a86088600ceb8d7b0df30acc16861a6f32af631a631aaa2a48a44c864c54
 - card_id: shinjo_nobunaga
   printing_id: twenty_festivals
   files:
   - role: front
     file: shinjo_nobunaga.jpg
     sha256: dfcb5ba5c0466278d9937b089fba9f83a312e9a271436cd5c70cae22a3cf987b
+    dhash: 9ad3ba1ab264ac4aa67ae8f6f2d6b912bbbaf578d2c8f8e0e1e0e1f0e4d0f030
+    art_dhash: 66702266a86e6e554eec34a84e79ccb9d8b662d6b0f3b07af9197bb33b38bbb9
 - card_id: shinjo_tae_hyun_experienced
   printing_id: twenty_festivals
   files:
   - role: front
     file: shinjo_tae_hyun_experienced.jpg
     sha256: 6a1b419c97d0a2442183349df1ad17794f28b216bb5b01af3272f50ede85e59f
+    dhash: 9eb3bf52c2bac83ae832e97ae2da9132c0b2e950f2d8f8e8f0d0e8f4e0d0f230
+    art_dhash: a027a91ba93ba93ba873a833a93ba93ff95fc1bbe2cb549b6533013700b1c8b7
 - card_id: shinjo_zhi_tae
   printing_id: twenty_festivals
   files:
   - role: front
     file: shinjo_zhi_tae.jpg
     sha256: 476f61e3324390d642759dba8954c1f7703ecb742fa028b1f4703730b45f71c0
+    dhash: 9a73b752a4baaec6abc6eceaae32e360e1dee94af298f0e0e9e8e1f8f0e0f230
+    art_dhash: 70e96cab2cc616d75ad669aaeacb4ce9d4775e735ab345714765e361e1de81cb
 - card_id: short_season
   printing_id: twenty_festivals
   files:
   - role: front
     file: short_season.jpg
     sha256: c5f42424f2f7ca218e4479c4a30a9b0d5a38f41cac4003eacb3d6291435c86ac
+    dhash: ba54b35cc63cae12fe12b8129e12d35ec738c7dac59ed5aecdaec982c69864dd
+    art_dhash: 67be4c2c843234154e03f019fe1bf6197a1b70db7b1b3c1a9621ab4e2b1ec2b7
 - card_id: shosuro_longji
   printing_id: twenty_festivals
   files:
   - role: front
     file: shosuro_longji.jpg
     sha256: dd741f8a848d3417f3da44860c1b86a57016a63792b187a64150cc523f0aef2d
+    dhash: 9e529b929cb09db0c9e0a7e097e08bd09cd8fd48f2b0f120f1a8f158f4f0f030
+    art_dhash: fdb03cb4bdb439f49bf0dbf2d3e023e127a465e027f407f217f01bd819f83c3a
 - card_id: shosuro_orikasa
   printing_id: twenty_festivals
   files:
   - role: front
     file: shosuro_orikasa.jpg
     sha256: bb1e607aec0f9bd924d64226f8c579166cd82db4899aa48628bbf0cc235db57c
+    dhash: 9e729f92bce0bcf0acf0b3b89c38de389f38fd48f2f8f330f3f0e1b8f0e0f030
+    art_dhash: 28f128f12cf12cf96cf90cf945f963b95ab938b93c39bc39be39be39be2d1f2d
 - card_id: shosuro_saigyo
   printing_id: twenty_festivals
   files:
   - role: front
     file: shosuro_saigyo.jpg
     sha256: c93992fc4811bed8a2194fb6ed36dc0a4f3449d650b2ff5c25d0262d55398aad
+    dhash: 9e629f52ece0ccf0ce3ad464d63cde58cc3acd48f2f8f160f0a0e9a0e2d0f230
+    art_dhash: dec0dcf0caf0ca989ca0de281e9aaaf3b475dc35ee3c961e9f589e288e258919
 - card_id: shosuro_sakura
   printing_id: twenty_festivals
   files:
   - role: front
     file: shosuro_sakura.jpg
     sha256: dc51cd51ffa6f07cc8a64566ccc082f544515520746fab5c34633d2f77c904cd
+    dhash: 9e729f32ff90ef88ff8cdf8e9f8ce718ab38cd48d0e0db60f0d0f9b0f8f0f230
+    art_dhash: f710ff10ff80ce80cf8efb8eff8edf86af869f879f04bf4dee086b9962b95359
 - card_id: show_me_your_stance
   printing_id: twenty_festivals
   files:
   - role: front
     file: show_me_your_stance.jpg
     sha256: 46250d9595c250a2efe6ead2978ed108ff03b8aebd2483ab3c1c67ad49ca1109
+    dhash: f9cced268f6685c6e6828642876687849f20e704fd50fd68f2b4e498fe807f2d
+    art_dhash: daa40f664b6323c20dc34c814e81ce418d410c614e610f610fa28fc20bc62ff0
 - card_id: shugenja_aide
   printing_id: twenty_festivals
   files:
   - role: front
     file: shugenja_aide.jpg
     sha256: 80a36888fa56560c68a904f33fef458805c4774f4b369b48f30f91b674b2454f
+    dhash: 9a5398cae734f900f2c0d3d8e5d0f51cf518db20c1f8c948caacc9ace8d8e4d8
+    art_dhash: ef70e731fd01790072c0e6c0a7c8a3cca3dcebd4cb9c8d98a51ac11c7328b51d
 - card_id: shune
   printing_id: twenty_festivals
   files:
   - role: front
     file: shune.jpg
     sha256: 494eb1826c7f97a8c74f17c47f8bd9431226fc3c2e125b3b16f279d8aeea4014
+    dhash: bdd1bc62f846fc42fc68d866998e9e16f026cf48c2d8daa0fad8d354f2607011
+    art_dhash: f047f447fc4378627ce1fc687869f873bd671f4e199f131e1e137c177847e333
 - card_id: slave_pits
   printing_id: twenty_festivals
   files:
   - role: front
     file: slave_pits.jpg
     sha256: 0edd9ff812546f2fd3deb8f47d5def4295411c33a55c51398a028578afb20d4a
+    dhash: bb70e322c386c3eac0ace276e0f4d9489f22e320cabcc924e8f8f560f320f2b8
+    art_dhash: 21752ad102d1039594d586e487b686779933d4f9c479867bc07bc0f6b24f32e6
 - card_id: small_library
   printing_id: twenty_festivals
   files:
   - role: front
     file: small_library.jpg
     sha256: 621f7193be6c794e55c138105578da280b63c3299b7698dbc553b9aad5234492
+    dhash: b542f732b63cd3a8c38cab88a9488f448b22e320d1ccd8f4d0f4f120f320f2bc
+    art_dhash: f897fe0a8eeba72d52b5d236a6aa47ad53a5a784138e11ce9aca99660ee41b63
 - card_id: smoke_and_mirrors
   printing_id: twenty_festivals
   files:
   - role: front
     file: smoke_and_mirrors.jpg
     sha256: 7d646861f852e1aa51ba0309faa4a5339515ffc0de5b089cac6075c0eecb51a5
+    dhash: fb54e254b890bcc68de0a8c8ad909cc69f06f700d570dd64c964e2b0fe807f29
+    art_dhash: b119731174a754e27e633d6111e211d0514450e456f053990f9434c634e62b43
 - card_id: soshi_kodanshi
   printing_id: twenty_festivals
   files:
   - role: front
     file: soshi_kodanshi.jpg
     sha256: 9ac82adc425a4f3c86c8dde305f1ed83eedb0a514095ad4f205db16afa1ab160
+    dhash: bcd29e12fcace85ceaece8d8e1888798f872fd40f2f8c930f1f0f9a0f0e0f230
+    art_dhash: e0ac48acd92ccadcda5cdaccd8e5d1ece8d8c094c1880308479afc9af85ada3a
 - card_id: soshi_rei
   printing_id: twenty_festivals
   files:
   - role: front
     file: soshi_rei.jpg
     sha256: 8b0c96115f0c1aafd51304e6f0c53a0a04456fae16501c5e2cd0eea46a14f1ba
+    dhash: 9a629ab2c386c184c8c490a4d08cc334b470ed68f2f8f160f9b0f1b0f0e0f030
+    art_dhash: c302818683a68086c4e690ea38c63896309310839285958ccb31c75064503870
 - card_id: spinning_the_web
   printing_id: twenty_festivals
   files:
   - role: front
     file: spinning_the_web.jpg
     sha256: fc730278cc4401305abd13698e5be3994807e8f2363aa8a06489571e299deb7a
+    dhash: f654f2acf73093a4bea2cde8cda48b849f24d684d520dac0fae0e928eea07f29
+    art_dhash: 7e03ef92ed10a79066b26ce3fea5dba1dde0a9d48bb299b29db21dca5b823b42
 - card_id: standing_fast
   printing_id: twenty_festivals
   files:
   - role: front
     file: standing_fast.jpg
     sha256: ff0aad90ec4b99b7b6125830a631cbef3bceef51f83d9649fa81f7da446a2895
+    dhash: fabcf0d8d9e4c9e49b5ea76687eacd989f0cd724ca54d264c558e920fea07f29
+    art_dhash: f9e0b1c2b3d283f299d6935d3bcb166f8fa7ee776de50fa50ce89d88899c29ba
 - card_id: startling_kiai
   printing_id: twenty_festivals
   files:
   - role: front
     file: startling_kiai.jpg
     sha256: ed25f28d24d661a9b27e9c6a62b5c68e3f14bdeafab217acd4511522b8588c67
+    dhash: fa9cf15cd9f899e6a992b8f2cc7cac7a8e22f700dd48c494f430fba0fe807f2d
+    art_dhash: ffbcb5bca5f421f131e3318b48dd539970ddd11d985a987b8cdf4ca99c299469
 - card_id: steal_an_advantage
   printing_id: twenty_festivals
   files:
   - role: front
     file: steal_an_advantage.jpg
     sha256: f893738ef64fde917929db9bdf9e55101d33e5ba359f79009e16f5f7195a4f64
+    dhash: f56ce714f7a0af30af4897129b068b28ef2cf700f548da94c8a4f530fe807f29
+    art_dhash: af90ef906b925b9a5f1a6f289f694f6c4b3027192723370b378b33179baccd34
 - card_id: steal_the_candles_flame
   printing_id: twenty_festivals
   files:
   - role: front
     file: steal_the_candles_flame.jpg
     sha256: cc4f610f3e063a6c917b59558271956dfaaadd981106174694d827224ffa9712
+    dhash: baa4e53af7d0f94af9c2b2ced95ebca8f5d8e518c1d8e658d324e170b4d2e55c
+    art_dhash: ff186fe0fae6f0e8f142f951d1d1e28b6687a6c2e0c73257b16ed8ace91c2199
 - card_id: strategic_withdrawal
   printing_id: twenty_festivals
   files:
   - role: front
     file: strategic_withdrawal.jpg
     sha256: d1344de2b780ef9807194e6f65b3916ac4166ebb1f3bb24aa46c09f162ccbbc5
+    dhash: eb32e916cf5ad06ee04eb84cb21af098ef28e780e1b8ca4ce6a8e568fe807f2d
+    art_dhash: 9b9c8f199667806fa627e0e7c1cf604f70467364520d64497419a09ccd9c491c
 - card_id: suana_dojo
   printing_id: twenty_festivals
   files:
   - role: front
     file: suana_dojo.jpg
     sha256: 18b8277d49970a97e35d39af9f80f15a3426a6218845a75acfff8099380d19dc
+    dhash: b270e132e0a6e860ca64dacc9d98d92e9b28e320c31cf8d0e020f120f320fab8
+    art_dhash: 80d1c052c291c091dc219132112a1232161224c724c62ccd358c319632373193
 - card_id: summon_water_kami
   printing_id: twenty_festivals
   files:
   - role: front
     file: summon_water_kami.jpg
     sha256: 6ceaf10775728018fafd624406d58032e5b7ff000c5668613cafd32af769cb7a
+    dhash: aaeaeb26c1068384cb048e26ce62cf349718e518b6a0a572eb28f950b4d2e458
+    art_dhash: 85938203030e028606040b029b0637927d939e339666aa63367196329e3a3f9c
 - card_id: superior_defense
   printing_id: twenty_festivals
   files:
   - role: front
     file: superior_defense.jpg
     sha256: c8a120ff794c05fe0eb8ed74d376cd3f4067ba7723fd1dca4704997615818242
+    dhash: f674f69cb692ef08fe809698da92b292ef00f700caacd29ccf64fd20fe807f29
+    art_dhash: 6aa56e81d555d794df0cff8cfec0cc91f6d6349cb68db2cd76dd76dc66d8c688
 - card_id: superior_tactics
   printing_id: twenty_festivals
   files:
   - role: front
     file: superior_tactics.jpg
     sha256: f7484a4593b8ab9e507fe99930e362a0acfe4dfe0ec689b3b12e804d1eb58d04
+    dhash: f6ace29ce4aea96ce4e4e354c17ac2729f26f700d764cd2ce268ed68fe807f29
+    art_dhash: c9a7c2676c3e196e05d34af7ccaeed5fc753c74bc14a83698a79935d86174067
 - card_id: tachi
   printing_id: twenty_festivals
   files:
   - role: front
     file: tachi.jpg
     sha256: b385c37589d29aef498be2f337fd77c6163223debdc9390b38b5382673d387c4
+    dhash: 9ab29e32ce1cfc36dec68f0eb594f324f324c31cd4ace660e738eb28f0b07f3d
+    art_dhash: 9f44dc56ee3b3c3bfc377c87dec39e671f270f853bcd09d261826332e3f2e776
 - card_id: taitaken_sensei
   printing_id: twenty_festivals
   files:
   - role: front
     file: taitaken_sensei.jpg
     sha256: 29816cdfc04bb428fd8fcf15573a19be665d5dbb7fc923aff472e921b987c08b
+    dhash: f3b4b08c84dcaadcc28cc30c932cd4fce378fb18fd28fe84d684dec4f44074b9
+    art_dhash: 6238643864b965b3cd249bb095e281e28be28ac42ac51cc49cc69636023bcaaf
 - card_id: tamori_jinai
   printing_id: twenty_festivals
   files:
   - role: front
     file: tamori_jinai.jpg
     sha256: c029a8bac643e2188362c6674207f1f05fe487d0bee5eeb91b60cf39c46cb59d
+    dhash: be51bdb2a902ae64b586b0a6b544c96eb13af948c2ecc338d264e868f0e07011
+    art_dhash: 718073042e464e66e6c37d8779c369a362f465a433459c449566b56a752968b9
 - card_id: tamori_seiken_experienced
   printing_id: twenty_festivals
   files:
   - role: front
     file: tamori_seiken_experienced.jpg
     sha256: 715ddb4d85f0b2a4059f828ba6832c6076f7569904e0da5c06f9dd9970387b8d
+    dhash: be61b33282e6c072e050ea789070a378a634ef70d2b4e250d274f9b4eae07211
+    art_dhash: 32e788f306738371c15989382af862fcf27cbab42178137907754c3c4e746432
 - card_id: tamori_shoko
   printing_id: twenty_festivals
   files:
   - role: front
     file: tamori_shoko.jpg
     sha256: e333aea281e573103e401a52676ef55a8402954e311ad79796ff58f6e5c0bf1b
+    dhash: be51b332ce30dc7c98fcbe1efafefc3e907ec948c2dcc2a8e058f130f0e07011
+    art_dhash: 8e319d309e749cfcb9fc39dc38be7d9f3e5ffc5ffeb7ba3fbc1e645e207e107e
 - card_id: tamori_tsunemi
   printing_id: twenty_festivals
   files:
   - role: front
     file: tamori_tsunemi.jpg
     sha256: a6c8a1e80296f39b604121d12344009b719c0a1df13cdc6930296b66fd685d92
+    dhash: acc1b31aeea0f8c8ff88bb80f128ed90ee38fd48c2a8e870d32cf1b4f0e07011
+    art_dhash: eca0da70d1e0f4e8b0c4f788ef005b82b3802b00eba8d184d598cf98ce2cd694
 - card_id: tarui
   printing_id: twenty_festivals
   files:
   - role: front
     file: tarui.jpg
     sha256: 05a1d2972e5251d8003417ca465287b16aba97351337e9199548d529840aaf33
+    dhash: b9d2bc52ff08fb589a82f31ee316a602b818fd48e2b8f540f690f920f180f030
+    art_dhash: 6e00fe0df20c53483a6112b31a87b717eb1763174a9c4f53460150707a10751c
 - card_id: temple_fortress
   printing_id: twenty_festivals
   files:
   - role: front
     file: temple_fortress.jpg
     sha256: dd3b7a9854863da842fe8182548f40ee7f74fe3f6bd40b04f37cb775694c102e
+    dhash: ace0e31af1c4ed06ef82fb0a954af2608f22e320ca9ce0d8e0d8f120f320fab8
+    art_dhash: d3b3e8e2c163d152d943cfc3dd908a90bf20be237712a74c294425246572a652
 - card_id: temple_of_destiny
   printing_id: twenty_festivals
   files:
   - role: front
     file: temple_of_destiny.jpg
     sha256: ca93b234a7f5e1eb71e55e312e67d7a42080c1e0f3ad58f181e42b5b5110892c
+    dhash: aa50e29ad8bedf4695eeb55ebc909fc29f22e330e2c8f4f0e5b0f120f320fab8
+    art_dhash: 21fd20bdb4cbbc013b81cf73e9ff69636b6d696fef6ef1f878e86f0c6f81ffe0
 - card_id: test_of_character
   printing_id: twenty_festivals
   files:
   - role: front
     file: test_of_character.jpg
     sha256: f26e95b75958beeafd75ef911b60fbfc3ddfd1e85f92c09bb1f3814a55654479
+    dhash: f64cf2bcdb50ee16ef90f340ff00fc2cbf26f700c548d4a4d2b4ea54fe807f29
+    art_dhash: f552f558b5589d7a9c6bdc98d980ebc0e540e160eb60fd987f39fd4e7c5678af
 - card_id: test_of_sincerity
   printing_id: twenty_festivals
   files:
   - role: front
     file: test_of_sincerity.jpg
     sha256: 1c112a0b2bb5687d9460544f1e650cee5866673f348f55547b6019c93af4324e
+    dhash: f46cf22cb9968d9c8d8e8b969f269f568f26d384e520d234da50f550eea07f29
+    art_dhash: 69d1799b391b398e0d8e1d951fd7139733935bab5a33370b3733176b376b173b
 - card_id: the_blessed_herd
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_blessed_herd.jpg
     sha256: eb64605321efe932e01beec130c69881d91f527746870dc5bc5d3fd83d210e4c
+    dhash: ab60e55a823684b48e6694ce913ef5349b22e320f8a0ded4c8a4eb60f320fabc
+    art_dhash: 1bad1a33c2e24db308d60d39143d3c7a16e365c365e5ac4d65b6e33c6339eb3d
 - card_id: the_call_of_battle
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_call_of_battle.jpg
     sha256: 9cb75df89cf7789b6b8a0ee1fea1cadf5a77542d1aaed2d1e6df85d695b2b5a2
+    dhash: f5b4e6ccecdce45cc65cc75ceb0ce946ee04f700dba4e678e2a0e570fe807f2d
+    art_dhash: 8d6ac8aa88de8cea881a844aaa8eea3a8a5e824a834e930f7a67aac3c16ade6b
 - card_id: the_code_of_bushido
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_code_of_bushido.jpg
     sha256: 4134f631b67270ee8aa95de02c4ca04d5698a5d32c86a4045d69d7807bb3ecb6
+    dhash: e8b4e4dce6f8c1a4c9a49c848ee6ae0abf0af700cee4d7a4e8a0fd44fe807f29
+    art_dhash: e47ce47ccc74c3a6c9aa91aa19a219cb29833a8a5ac25a725e897e8d5e2c5c2b
 - card_id: the_emperors_road
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_emperors_road.jpg
     sha256: 62a9b473a7e2ae9c6969823c54a7cd45bcf550968dda2e7c2bce509a2b62a217
+    dhash: eb88e4c6f344b666dc62fc98fec4fa2abf06e700eac8f130d224ebb0fe807f29
+    art_dhash: 5a8e474a7766b663ec23a923b923b831b8d8fd88cfc476e6f666f615f471d883
 - card_id: the_endless_plains_of_the_unicorn
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_endless_plains_of_the_unicorn.jpg
     sha256: 067e6c7c02e7520c55a285e42e5b3c861c1e99f9a828d930e698f9c59f7aac79
+    dhash: f49cf03cf03ce00cb38ae64ade9cfedafa1c868ce2f8e370a7bae2b8b690e6b9
+    art_dhash: e00cf211cc11f4c133dad4f499e0e788eb91e7115b3e7ba88d95392d3f713f83
 - card_id: the_esteemed_palace_of_the_crane
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_esteemed_palace_of_the_crane.jpg
     sha256: 63982f76c557ba55e1ef1850e1e4e2d6455edd6234b41b9df680e047c66a1f80
+    dhash: e49cf97ccbe4d6f4efdaae4adad8faaafabcf6dcf6d8e5e8eabce288b6d8e4d8
+    art_dhash: 456e593e531f671fe73bc7d5ee9c679d36ec3da8bca9dca97daa79a7fdb6ffb3
 - card_id: the_eternal_rainbows
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_eternal_rainbows.jpg
     sha256: 491580a23fa990d94b70deed7bbbae0a94af0285bd499f7416893c48cac75248
+    dhash: eb2ce48c8018a418b592f9f4ff6cbbb8be0cc48cf4a0eed8e9a8de24fe807f2d
+    art_dhash: 800c061c008c044d443868186989699beaf2bb32f156ff547f96efb1ab987ace
 - card_id: the_fortified_monastery_of_the_dragon
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_fortified_monastery_of_the_dragon.jpg
     sha256: 392dd9e4e95996f5406cc9ac8e85fa483f3ba8865d2435d3d12e219adbc7af59
+    dhash: a99cf13cbf2cbf34b33af77af33a932af58cf69cb638f714cb1ce558b698e69c
+    art_dhash: 3f8736e736e730e756e712c772cf72cf7acf70cf5cef78c759e6b8e6d8e6fa64
 - card_id: the_fruitful_port_of_the_mantis
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_fruitful_port_of_the_mantis.jpg
     sha256: 8d5529904fcb780f0fc9e0d46503af4f0c9dcdbbf205b9369affad03452d0f4b
+    dhash: b0f4f13ca23ce6348e3ace3a9a0c988abe6c86acf6b8f288d94cf118b6b0668d
+    art_dhash: c18b418b6393519357934b578ee5c7858f655fc30dc1ac10bca498a89e30f728
 - card_id: the_grand_halls_of_the_lion
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_grand_halls_of_the_lion.jpg
     sha256: 1a163b2d263e6b1a22f7507f076ee35e3f2d6d5e7c26ce00cf496668d232411b
+    dhash: b2b4b97cff8cf784b58ab53ab53af33ca17cd69cb418b028ca0cca38b698e698
+    art_dhash: 7374f57435e03360bb607b6233e67326726632663166796771a7b8a7b0c7b0c7
 - card_id: the_heavens_are_watching
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_heavens_are_watching.jpg
     sha256: 935be8a867451cc22592d3c58c74c9e9d31e2c002d687d0540611388ac423ac0
+    dhash: b654b56af302e422cb8691bce268dfd0d718c69addaec5aecd8eeddac7d864dd
+    art_dhash: f179e1c9e705cc75c9b1cb118b9392c5319b31326834e86c4ec89fd17f80bf00
 - card_id: the_hidden_bastion_of_the_spider
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_hidden_bastion_of_the_spider.jpg
     sha256: c8f3cecc3c97d721e6aef170392d21909200b7bb13568f5e33b30f891beb5356
+    dhash: f59cf17c9d9ce98cc5cec2caca2cce1ac4ccc69cf718ed68c96cd4d8b698e4d8
+    art_dhash: a57bc57424646272c732cc78c5b895b8952ce5cca7c6a6d286d1ced9cb31cb72
 - card_id: the_majestic_temple_of_the_phoenix
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_majestic_temple_of_the_phoenix.jpg
     sha256: 0d334eea179cbe020f6e2eaf963944b0792e9f74737ce53c19d9ed3aaa6d8608
+    dhash: e59cf97cb18ca1cca24aed8af838e5cabf1cb68ce498c79ce288d298b698e4dc
+    art_dhash: 5730e4f8a3702699b22cf4ac7399ec19d47459c167037827e25ce6e0d71825f1
 - card_id: the_mountains_feet
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_mountains_feet.jpg
     sha256: dda19e19211b73c70f585c9edc86f7d10dcbabbaf9de83e0f8995e9804030e8d
+    dhash: ad4ee4b6f0e0f1e4f0e0bac0ff02ba00e71ce518ed30cae4ed28e2a0b4d2e558
+    art_dhash: ade7c0e6e3e0a9e4c9e6e9e0e0e0f1f0d2c2b2d0f284fb01de92fa806a08da8c
 - card_id: the_new_order
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_new_order.jpg
     sha256: 2d976a7847cb7a15a2018c554b38057b423a4a3590a78b6eebae1efb59a83a17
+    dhash: b6aca28ce018c3f494d8f5cae2ece2e6a334c6dec5becdcecbaecdcac5d864dd
+    art_dhash: c30cc01c90cc05fa062a1fcc2c8c20ecebe9ebaae6aee2ee8666c663c6e3ca52
 - card_id: the_obsidian_dojo
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_obsidian_dojo.jpg
     sha256: aed37884882befe56c4b4309ce6759cc9d231292de73b9abf77b6e6e3af92204
+    dhash: aab0e84a8416b4a6859ac4c287d2a9c49b22e320f2a8e5d0ed50f120f120fabc
+    art_dhash: d07338cb05ab88bfe9b94ad30bca4fca0cd20cc18de03dd816d80bc583e3b1e1
 - card_id: the_path_of_wisdom
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_path_of_wisdom.jpg
     sha256: 10647badbdf7756dcb97fb89d453769b79195d601d968fd561f32c9aff3e69e5
+    dhash: ea9ce4c6fe70ffe0f9f0fbb8fba8b9889b82f700da88f6a0d524e920fe807f29
+    art_dhash: fe78fe70de78de70fb30f5b0f5f0fbf8f2b8f3b8f39cfbb4fb947dd4719471d0
 - card_id: the_shadowed_estate_of_the_scorpion
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_shadowed_estate_of_the_scorpion.jpg
     sha256: a72c574232ddeab76dd6cfd7dca11865d96a5d601f6954bc2026091b70fecacc
+    dhash: e0dcf29caf8cb78cbd8ef7cab78cbf9cf99cdeacf538b538e958e498faa06ead
+    art_dhash: 33f03ff07771bf70bf312f38f768b7e999e82bf9b3f07df03df137e13b915e21
 - card_id: the_thunder_resounds
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_thunder_resounds.jpg
     sha256: 112053986432b7cb2bed1aac4ceb609f795cf0f560988f443eed3edd73d82860
+    dhash: ab32e446d4f4f374f878fcbcf87ce17ca658e518db54a962e2a0e538b4d2e45c
+    art_dhash: add2a8e2e2c8d26ae37ae35af078f8bcf89ed8fef87ef176d07ed17ec67e4e7c
 - card_id: the_twisted_one
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_twisted_one.jpg
     sha256: 18bc3fe2f6584992fc92db2eec05cda0d0420b78b4adaf994051836f7bfee304
+    dhash: bb93b46af398f5a8fca0ee24e62cac64dca6cd60f2f8e338eaf8eaf8e87870d1
+    art_dhash: a678f7d8e7943484b848bcb4ecb4ac34cc24cc20ae0e2c2e5d765d7469a6a8a3
 - card_id: the_unassailable_fortress_of_the_crab
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_unassailable_fortress_of_the_crab.jpg
     sha256: a77fe8c437b805872ad42300ece7d5c7510f12682940a27ead923e4c3503a7b9
+    dhash: aadcf9fcefccf7e4deead2ea9aecf9aafb8cfe8cf658cb28ea18e478b6806689
+    art_dhash: 6af46bd669de49dc4bbcdb9ed93e99be9996999e9893e8dc9ccedc2efc667462
 - card_id: the_unquiet_moto
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_unquiet_moto.jpg
     sha256: e9da2b5d19b01ef107be7161d5c151133852eede8d5bfd01c81027bf15efe8de
+    dhash: 9dd39a428100a128b1f8a464ec86813880e2d328c2b0e6d0ccbccd3ce8d8e4d8
+    art_dhash: 8325010c51885338513463dd614b4c2246f2d847dca7263b2134106410e080e3
 - card_id: throes_of_madness
   printing_id: twenty_festivals
   files:
   - role: front
     file: throes_of_madness.jpg
     sha256: 100cf1886c65ec2a27deec46163917f53a7dab98658014025d9bf5dabd845cfc
+    dhash: aaf0e63ab760d66a9e44be00bc44f704bb22e120caa8d498f0b0e6a0ed28fab8
+    art_dhash: ad715e9aef51af25ee166c767c26fe4dfe0df620fc287818f811fc695e892e91
 - card_id: throwing_knives
   printing_id: twenty_festivals
   files:
   - role: front
     file: throwing_knives.jpg
     sha256: 4131819870fcc3d7b456b16a5e51ff217046088bd0740f11319a9a1b1f362491
+    dhash: 9ab29ad2b862c1e2cfc6f792cd608642b71ac31cc6cccf5ccca4e318f0b0733d
+    art_dhash: 7ca87071e07181f1836207e7cfc3ffc3f391e791d930ab6816600e413e8d7c5c
 - card_id: thunder_dragons_child
   printing_id: twenty_festivals
   files:
   - role: front
     file: thunder_dragons_child.jpg
     sha256: 79e7d2ba5dce5b6c5ba575f621c0459ca7f5172428cc480ede596acc5c513975
+    dhash: bad6e63ab622f8ccb162fcc0bce2b8b4f558e518e268e968e6b8e528b4d2e558
+    art_dhash: ce3a6d29ad2352cef2cce47c7570e962e0e418411ca178c374b356b3bad2eb9a
 - card_id: thunderers_embrace
   printing_id: twenty_festivals
   files:
   - role: front
     file: thunderers_embrace.jpg
     sha256: d393ab4fe536490d561fcac5237dc2d2603a07d5074c5f997aab8b9deea6c78d
+    dhash: ad4ce38ec1dcd5bcc738c336c198e108f514e518db64a976eb22fb10b4d2e55c
+    art_dhash: 835eadec21de24be299e171e861c8799872b813a85aa838a938cc90dc314a21a
 - card_id: tiger_claw
   printing_id: twenty_festivals
   files:
   - role: front
     file: tiger_claw.jpg
     sha256: a3200283cbbf28ef08d26c28a3e9370eb25d44c2cd5e0baf613bf5da30aacd80
+    dhash: 99b29cd29eac9a8ccfacff90b8709fd0bf18cb1cc69cca84da24fba4f0b07d39
+    art_dhash: eed62ed636d4b4a66cae0aae1bf2df9cbf9a7f3c7b5cf8e8b66877d83fdc6fdc
 - card_id: togashi_kasuru
   printing_id: twenty_festivals
   files:
   - role: front
     file: togashi_kasuru.jpg
     sha256: f89921fc06e750860102aebc55a0cd7a74708a367a7ecd65cb9cafca81b944f3
+    dhash: bcd1b332e118e538cd1ea5f69636b166f81af148d29cfb40b238e138e4b07211
+    art_dhash: c1992378cf3c493d4c995d1edd0f4d564db224b2a636336373737322701af019
 - card_id: togashi_taiki
   printing_id: twenty_festivals
   files:
   - role: front
     file: togashi_taiki.jpg
     sha256: a8ac81a9e59cc017880c3e57b2f6d82f1276ad50630ac77eb0da67915dcc4de4
+    dhash: be51b192fec8eea0ec20f120f96a917cf3b8ed68c2b8d160f158f0e4e4a87059
+    art_dhash: eec9ec81fca1fca5fca5eca0eb20eb24f125f92d716b717e1176557ca5baa338
 - card_id: togashi_tsukagi
   printing_id: twenty_festivals
   files:
   - role: front
     file: togashi_tsukagi.jpg
     sha256: dcbbcc6e772741ab4d745789317ade4e934a4abf4f88a96d2f986b8809f857dc
+    dhash: ace1b31afb80f998fb8cfbd6f194e1a4a6c4ed4ac2b8c2acfa64f0a4f0e07011
+    art_dhash: fac0f1a0f9b0f3a8fb8cfb8cf396fbd2fbd299d6c1a4f196a5b6a9e26ae46ec6
 - card_id: tonbo_jairyu
   printing_id: twenty_festivals
   files:
   - role: front
     file: tonbo_jairyu.jpg
     sha256: b5e9922b9875d6c6186f2ece66c714ca131b11f5f6fba95a9fd5f038a27a7fcb
+    dhash: b472b132fb3ef3f8f19af39ee19ac6c4e4f2f3c8f2d0e6b0f890f530ea90f030
+    art_dhash: fafed39ff37cf1fcf59ce19de19de19fe1bde59da199d4c1a5d4c476c4fe6cd3
 - card_id: toritaka_iabuchi
   printing_id: twenty_festivals
   files:
   - role: front
     file: toritaka_iabuchi.jpg
     sha256: 2e10269dc17ee09be535619c75bdcb1a5ca44f30e8c5d0db1e1c1ad9b07b6fa0
+    dhash: 9d52bbb297609f909d98df3cbe1eff38df3cfd48e2b8f070f8b0f870f4e0f010
+    art_dhash: 3763376237c25fd05b9859983d1cad2cbc1cbc1c2c0c2f36af34bf3c9b2cdb2c
 - card_id: trading_grounds
   printing_id: twenty_festivals
   files:
   - role: front
     file: trading_grounds.jpg
     sha256: 13d74c826a23c49b2be31ef2423efc8e9d96b90b7f690263e1fc53e976ec37e1
+    dhash: aad0e11ae398da1af71cd37cd568ba529f22e320ead8ec68e0f0f120f320fabc
+    art_dhash: 7296178ce78d661d662d36ce2e2c4a1be7ab2b3921de46ceaaa43a66352e57e4
 - card_id: tselu_sensei
   printing_id: twenty_festivals
   files:
   - role: front
     file: tselu_sensei.jpg
     sha256: fb79a6c288a19f9db70f9e5010bfc6b0af4bc1ff205c96dbcb6569c8b09ef3d9
+    dhash: faecb09ce084ac648a34a07cc1ec86e48ff0db50f8b8daa4fee0fce8fea074b9
+    art_dhash: 761a370ea69f87368d278d5109591a5b228e61ce52f4e2f4819c031c071d06cd
 - card_id: tsuruchi_arayo
   printing_id: twenty_festivals
   files:
   - role: front
     file: tsuruchi_arayo.jpg
     sha256: e60ae1695c51317d06742c00317ac23539105d7fa0d29e6c5a3f26b5605e74c4
+    dhash: aed2bf92f164f9a8c938f17ad838b83eb86ec940d2eceaf8e0b8e138f0e0f230
+    art_dhash: e326e366e124f1b8f0f0d310855cf54db279b83db81d3038383b790e782f38e7
 - card_id: tsuruchi_jinrai
   printing_id: twenty_festivals
   files:
   - role: front
     file: tsuruchi_jinrai.jpg
     sha256: b0a15099dc2bd52a54bafda6740c21d11d88543fb3afd3da569a70e4daa386f5
+    dhash: bee2be92c3dac9b6ccaa872e95b6e71ac394fd70f2f8dc70f4b8f13ce478f230
+    art_dhash: c3eac36a911ad936d997589f8cbe053e27b525b76d93cc19ce19ab948396a7d2
 - card_id: typhoon_surge
   printing_id: twenty_festivals
   files:
   - role: front
     file: typhoon_surge.jpg
     sha256: e1f8b74ca60bcde21b82e6b1d5a63c121bf1a5ff096611f3651c419afc11033b
+    dhash: b3b4f1acf828e222cf80996081c08386869ae518d5a0e6a0ea68f520b4d2e55c
+    art_dhash: d974528c7ca9c2e9ce310e258f8215a135483a6821e8a56803c50343060346a1
 - card_id: unexpected_testimony
   printing_id: twenty_festivals
   files:
   - role: front
     file: unexpected_testimony.jpg
     sha256: 33eab07988d9aadee4cfb9fba94db8b8df2afa4a9c539845c72ec3257cdfff66
+    dhash: fa74eb86f7ecfdeeedcecdcecdeec56edf26f700f6a0e4e8e530e298fe807f29
+    art_dhash: b7fea7deefd7edc7f5c7dbc78dc79de79de78be7bbc78bf78d678d778d578df7
 - card_id: unexplained_illness
   printing_id: twenty_festivals
   files:
   - role: front
     file: unexplained_illness.jpg
     sha256: cdb5038dbea9622ed1fb6398b3d1f703849daeac4e7635afc977546e693cab71
+    dhash: f494e55ce762e7e8ee9092909ca2e860cf2cf700f560eaa8e218f920fe807f29
+    art_dhash: cf790b71db45cec7cee4472872acae88a6d0265032903cb110b01861c8b1c87c
 - card_id: unholy_strike
   printing_id: twenty_festivals
   files:
   - role: front
     file: unholy_strike.jpg
     sha256: 38608a6be063f2ea60f2105a8d7765599d63e5f5cd332b7c09caaa89257294c9
+    dhash: f294f09ce8e8a162f246e162c840c84eef24f700f2b0e3b8e590fc80fe807f2d
+    art_dhash: e8a6d8b4d27441b1eb7178e3a2e3e2414361c9b19e40924190659867d867d0f2
 - card_id: unrequited_love
   printing_id: twenty_festivals
   files:
   - role: front
     file: unrequited_love.jpg
     sha256: a30cbc009b3d3b957482495b04b5e5c8a49ecd8b4ac53829fc2220d5af22b885
+    dhash: f254f0cce8e2f882d812f98af226f5c0ff20d794d444caa4d454fb60fea07f29
+    art_dhash: 71bdd0e1d0c1f0c1b081b009b8992a14b114708ddb23d691e713a7c485e2f4b0
 - card_id: unsafe_passage
   printing_id: twenty_festivals
   files:
   - role: front
     file: unsafe_passage.jpg
     sha256: 3533f680bfc929d3502821696888319f519a04efefbc9839394161320534f5c9
+    dhash: f244e38ccffcdff0f2b0e3d0e324c3ecab0cef00d4a8f450eca0e914ee807f29
+    art_dhash: 9ffc9ffe9ffc9ffcbfe876b86a38ead8ca58c3c8c72cc736c73a47f627eb53e6
 - card_id: usurpation
   printing_id: twenty_festivals
   files:
   - role: front
     file: usurpation.jpg
     sha256: de48f5cef759d2348d932cd9164cc2abca32b417ee4a34054f722bbeef43db4b
+    dhash: fbb4f830fe02b182a9d8e130ac60e4e8f724f700c5a8eb58d754f330fe807b29
+    art_dhash: fe11fe10f210f111e1926985d9c858d8d8384910c8304c70ccb0dce48c64e462
 - card_id: utaku_kazue
   printing_id: twenty_festivals
   files:
   - role: front
     file: utaku_kazue.jpg
     sha256: 705f9cf0de0bd69b88732070dd839927f110b389ada1685b620254b5811fc1b3
+    dhash: 9ac3bb32d664c778e362e362d178e13cc36ccd48d2e8d8e0f1e0d9f0f0e0f030
+    art_dhash: d652d632866a077a837a437bc363c363c5e9e158a368433cc934cb4fe766836c
 - card_id: utaku_sakiko
   printing_id: twenty_festivals
   files:
   - role: front
     file: utaku_sakiko.jpg
     sha256: 7bd3e416daff1245620b9160ce0ac96573027013c585abf7a336c5336cfc6555
+    dhash: 9db3b75280f0c7f89b4eb2c6f182c332d366f140e098f0f0f9f0f0f0eac0e650
+    art_dhash: 11e001f085b887f89d4e1f2f326772c360c36183d18bd391d331a61297569266
 - card_id: versatile_blade
   printing_id: twenty_festivals
   files:
   - role: front
     file: versatile_blade.jpg
     sha256: 557f94a453345ffca7eb719486a5b660fbe57d22b3eb040ceec80b660eefdc27
+    dhash: 9ab39adaa002b5669e0c8d3ae426c7bcdb02c71cc6b8d650c6b8fd20f2907b39
+    art_dhash: 62056609418171a36c2336273527360e169ddb39c873c4c7a71ec6d6a5d6b391
 - card_id: void_dragon_experienced_3
   printing_id: twenty_festivals
   files:
   - role: front
     file: void_dragon_experienced_3.jpg
     sha256: 6006e60f5498751ef6d37d0680b832f9883f7dbac5a44a279bec6e81896a2993
+    dhash: b0c2b232ea08cb80bd80a7329e0094289612f548f2d8f1d0f1c0fd70f130f030
+    art_dhash: ca0e2b0c0b80cbe18b9979846d626f196e314a17969c3558b429343116112481
 - card_id: voitagi
   printing_id: twenty_festivals
   files:
   - role: front
     file: voitagi.jpg
     sha256: 04ad78995833713da43d92e26eddba9810c80c4b50216d24d879b5b315782293
+    dhash: b8b2bc62e8da99eeb93eb22cb1289322cf44f948f2d8d6e0eeb8ed28fad0f430
+    art_dhash: e8c1c0c955ee39293bb6793f627e723e72b676b4717139318333e724ce428dc4
 - card_id: walking_with_the_earth
   printing_id: twenty_festivals
   files:
   - role: front
     file: walking_with_the_earth.jpg
     sha256: a566f322812aaa6c3c06858c8f5ecc26d1a24170b9c40d0ac0483f043d79179b
+    dhash: f66ae4a6ec0e9f489f6c8c64e0acc40adf02c54cfac8ea40ff72e358f6a07f29
+    art_dhash: 9d7cdca7db05ba413764366436661e669d66167654c754c7944625040a0d8209
 - card_id: walking_with_the_fire
   printing_id: twenty_festivals
   files:
   - role: front
     file: walking_with_the_fire.jpg
     sha256: 1a5e7ca48d574ec1c1013387029e47d64ad7562b5a132322c3fe4601f9229ef7
+    dhash: fa4ce956dfd4fec4f93efc5efb3c883cce26c5ccf5a0d6a8c668e588fe907f29
+    art_dhash: 95fbb7f0bfd2ff91fcaafa6cf1adf06bf45fdc5ffb17b33e673e303a1836842f
 - card_id: warranted_search
   printing_id: twenty_festivals
   files:
   - role: front
     file: warranted_search.jpg
     sha256: 2d64644e92de2f14e0a3ad016439601c88eb377d430a5809eab847dc189e7927
+    dhash: fef4e2cc863a8e66cc6ccd2ecda6aae4ab34f700db68c514e5b0fd40fe807f2d
+    art_dhash: 0703060c063537ba9e628ee29c46ad668d66092f993309b3d8b3daf3da725a5c
 - card_id: water_dragon_experienced_3
   printing_id: twenty_festivals
   files:
   - role: front
     file: water_dragon_experienced_3.jpg
     sha256: cd3bcf756327e05fb03163a6e4dc7833199179fb3b336397dc44b47caa9c1ec8
+    dhash: b2d2b532e2e4e72ce314ef54e7c8ff98efa0ed48f2d0f350f550f554f2a8f058
+    art_dhash: e2c2e264cb26cf16d71ab798c710cf549b54af54eeccd6dcfb987ed4ba82c720
 - card_id: wedge
   printing_id: twenty_festivals
   files:
   - role: front
     file: wedge.jpg
     sha256: 9517d383bca530850bad7fe02d9cde71f6136bf394f69ac52e3a3c029428e8e4
+    dhash: f8d4f474856e847a866e932a8236a23abb2ef700d36cd6d4eb68e350fe807f29
+    art_dhash: 0b7a0b35016f096d0c7e0e6f0e770757252d21240091143b03310694473963b7
 - card_id: wooden_nunchaku
   printing_id: twenty_festivals
   files:
   - role: front
     file: wooden_nunchaku.jpg
     sha256: f8705e94a2e9891773900749762bc121f4af9ea06c809470489ad51662566903
+    dhash: 99429d92ffc4f84c8618b870e3e0fec0fd10c314e158e6b8cca4d550f0c87f3d
+    art_dhash: f724fee2ff02f866e1c4831c2c28dc9838397070d0f2c3a2e660ef62fe44fcd8
 - card_id: yodo_sensei
   printing_id: twenty_festivals
   files:
   - role: front
     file: yodo_sensei.jpg
     sha256: fe7267583d9e58b05e2351030a50bc724488bd7f0f12256f42916ca03fd50972
+    dhash: faecb09ce7a4cde4e7c4ed8ceda4e5bce5d8f990e9f8cd0ccadcdca8fe6074b9
+    art_dhash: 467c467c6672c2eaebece2e466e0676067706af0e878672e673247766764666c
 - card_id: yoritomo_juriken
   printing_id: twenty_festivals
   files:
   - role: front
     file: yoritomo_juriken.jpg
     sha256: ad5bd5ed756e349fdfd669b6cb973514d5d808fcffcdf6b7c7d60dce1a899d04
+    dhash: ba52bd92ea92d430e866e8f6b65a9cc28692ed62e2d8f870f4b0e9ace8d8e238
+    art_dhash: ea89d111d571aa31ac12b846e866c859d992e247244c3ac89c810edb06e14d91
 - card_id: yoritomo_kuniken
   printing_id: twenty_festivals
   files:
   - role: front
     file: yoritomo_kuniken.jpg
     sha256: 2cb39d96b9ec62bcba6c6c47d05788d8fe288b1e82a06fb9ddcc7ce70bbbe4d3
+    dhash: aa52bd3af9eaf1fec11ac33ccd6eb9ee89e8cd78f2f8f268f4b0e938e2d8f230
+    art_dhash: d2c0f3afe372f5dfa55da53fa5dc81bc0b7e8d5b89ef196739fe20e5a9e70bbc
 - card_id: yoritomo_matsuo_experienced
   printing_id: twenty_festivals
   files:
   - role: front
     file: yoritomo_matsuo_experienced.jpg
     sha256: c1cd38e9c0c4380527548d2d3a1d48b54f9fc31aca12d38354055a9f582e98c7
+    dhash: ba52bf92bb70b7cefb48973c93bec2f4c744cd60e2b8f278bcb0e938ecb8f230
+    art_dhash: 3b787b3ef75e57ce770dfb4ffe4bf73aa73a273b27fa1b98caf4c6d2c541cd4c
 - card_id: yoritomo_minoro
   printing_id: twenty_festivals
   files:
   - role: front
     file: yoritomo_minoro.jpg
     sha256: 2741c88883f0f55e45bda54cc8fdea1b1c5ec5fb6fc39cb46224ff64cd4ac27d
+    dhash: ba32bf92c6dccfce8e7eef56ed36ef90c798cd68f2f8fa70f0b0d134f0e0f230
+    art_dhash: 2edd8ebe8f6f8dc39edbde768e57cb4feb334b17ed17ed1ccf904f10cfb88ecc
 - card_id: yoritomo_nintai
   printing_id: twenty_festivals
   files:
   - role: front
     file: yoritomo_nintai.jpg
     sha256: 284cc388103246ec039d671f464c9959d6af8fe8191fa3c500e44188700c93e7
+    dhash: ab62bc92bd84b2b4c862ece2f1c0f8c0fce0fe60e2d8fc60f4b0e9bcece8f030
+    art_dhash: bc842baaa7b2b6b291349170ca61c863cce2e9d4f3d062ca6aca78e0f960ece0
 - card_id: yoritomo_saitsuko
   printing_id: twenty_festivals
   files:
   - role: front
     file: yoritomo_saitsuko.jpg
     sha256: dd34c6cc4263e82256300716fa8c36067d85cd04355345d89a5f9f94e9b76d40
+    dhash: aa62bf1aef98eb0cf224f2d0f2c6c5e0d9e0dd40e2d8f870f0b8e938f1f0f030
+    art_dhash: ef0ccd8cce0cc244e28ae624e6a4e6d0e6ccf0cce0a581e186e08d6099f0b1f0
 - card_id: yoritomo_tsuhime
   printing_id: twenty_festivals
   files:
   - role: front
     file: yoritomo_tsuhime.jpg
     sha256: 53d5b26a9ba0acdc33ff30718841bd4763d7404f7d4cc612a6ce7911dab92c24
+    dhash: aa52bd32da60d0e8c3e082d8c4ccf4d89490fd48f2f8e068f0b8e970f0e0f030
+    art_dhash: 32e0b270b0f4b1e891e0976043b081d846cc8cec2cecec6c8ce8f6f03c909498
 - card_id: yoritomo_waito
   printing_id: twenty_festivals
   files:
   - role: front
     file: yoritomo_waito.jpg
     sha256: 3ccc1f66be3c206e3f38946e3ffb52fed2c9ad46a636f5d34c7576fbd4b54e41
+    dhash: ab52bc92880e96a6f8c2b0a2fcf2e0c0c1b0cd60e2d8c678e0b8e97cf0e0f230
+    art_dhash: 9c163047028712a3f6c190c1e891619139a358e1f0e1e0e3c0e881c891d885b1
 - card_id: you_walk_with_evil
   printing_id: twenty_festivals
   files:
   - role: front
     file: you_walk_with_evil.jpg
     sha256: da056917bcf315b9e489b798494983572f7c68fa966a091520493df376359356
+    dhash: ea96e496fe74fc76f876e972fcd8dcc8eea8f700f9a0d450cd64fca0fe807f29
+    art_dhash: de42bcdefc37fc75fcfbe8bbf83bb9399979c27ae6a978ccfcddb8ccbcecd8e4
 - card_id: young_battlecat
   printing_id: twenty_festivals
   files:
   - role: front
     file: young_battlecat.jpg
     sha256: 4f81d1a189303726c6943e233eb2f92072ba273de56bfef7735556b00a0f6859
+    dhash: 9a739922c0c6e186fca2b640edeafaa0f3a4d322c29cf350e950e9dce8d8e4d8
+    art_dhash: 81e588c3c983e593fdd5bcb56ee562c0aa45b985c961cba8d2aa72a860a2212a
 - card_id: yukihimes_hot_springs
   printing_id: twenty_festivals
   files:
   - role: front
     file: yukihimes_hot_springs.jpg
     sha256: 631f4ce0cbac58a8b2c7c8f940049568755dc7edc57b24b0fdc048dc4aa904dc
+    dhash: b6b0e6aacb9cc1f8cdd0cc9ada9cd9d8af2ae320faa0e698e0a4e128f320f238
+    art_dhash: 1bb403db1b9f33bd237c8bfcb1fc19ec3d8c1ccd194d5846b68d349f71cf31ce
 - card_id: zaiko
   printing_id: twenty_festivals
   files:
   - role: front
     file: zaiko.jpg
     sha256: 9275c0a37a59a1708ec5b388f211d63b9ae6363cb57aabfd3291a6f31fb25dfb
+    dhash: 98d39c72ecfc9dfcb9d4ff14df10c382a79ecb38c298cb74daa4c93cece8e4d8
+    art_dhash: d8eeb86e382e39ea7bd8fb57f91afd1a3e5a3ed8bed88f580fd34387678546ff
 - card_id: gates_of_the_second_city__back
   printing_id: twenty_festivals
   files:
   - role: front
     file: gates_of_the_second_city__back.jpg
     sha256: 903e6db4d5fad6f289641834bbe4b018b81eadfe0072cfa22d96ac87c363d05e
+    dhash: db44d95efcc4cce48cba960a9e6c9e2ab65cbeacb698e758eebcfa18bea26ea1
+    art_dhash: 7a38463a463e4737cf06817603001902010207286994559657829f92958afb8d
 - card_id: the_endless_plains_of_the_unicorn__back
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_endless_plains_of_the_unicorn__back.jpg
     sha256: 0a4ea535c061ad0b65f061091b4cd6a2c89e6ec44e7781c4cc478b97a8c93b4a
+    dhash: 74927122220d01e5266b0fcb3a6d460b105d168d76d9646d27bb62b93691169f
+    art_dhash: 00ca40f981be3bcf5386a30c37cc84d007d807d439cc7c9a5f04ce20c1c4820a
 - card_id: the_esteemed_palace_of_the_crane__back
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_esteemed_palace_of_the_crane__back.jpg
     sha256: 9b4098e9ac60e0a7478dcbf89ddcf8022df48223ea8c9d862206b70137449caf
+    dhash: e4d2f16443650645030b018b6139712b7f8c76dd76d9624961a9728936d904db
+    art_dhash: c3cc83ca0b8227820ec28ac028c004e0a268e065c0d26846fa4ffa70ddc4bde4
 - card_id: the_fortified_monastery_of_the_dragon__back
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_fortified_monastery_of_the_dragon__back.jpg
     sha256: 71b9adc448e7b94127bddd059f7d4781995592a2f713630973545beeb2637e2d
+    dhash: e99e692067e5673d4f3b4e1b6e1b7e0b1eed669d273957554a3d64193699069b
+    art_dhash: f3cfc3c7f2e3e38366c3c6c78f938e936683e703f783f384fe0c3ecc5fc0ff78
 - card_id: the_fruitful_port_of_the_mantis__back
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_fruitful_port_of_the_mantis__back.jpg
     sha256: a481ff46bf09861daaf7eaeba4d3110792fa951ae9dccbcd68d9b3411a602bfe
+    dhash: b0f2712058655c657f9b779b53ed73cb6d4d468d76b962296959791936b1068b
+    art_dhash: cc1c9c4e3e8e3e0e6eb2aef3f1a373b3f9e879f8d9badcfef2fed2fd78f87ce8
 - card_id: the_grand_halls_of_the_lion__back
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_grand_halls_of_the_lion__back.jpg
     sha256: 72217e495917c8f37bbdbab324efd1b9b5f38f9075b89f76cc26eb369f6efc06
+    dhash: b2b23179461d026d001b260b002b009d109c668d651941bd6a1965193691069f
+    art_dhash: 018d0986018e21ac01322075205031843304268519061064902483318e398a39
 - card_id: the_hidden_bastion_of_the_spider__back
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_hidden_bastion_of_the_spider__back.jpg
     sha256: 403494642f76499a2e20a5c6c4985977674b2079f714c3816112fe8a165e2701
+    dhash: f5d0792a780d304d3c6f734b780d3e0b3f3d069d76197d694b2d6479369906df
+    art_dhash: 740ca6995b09b66a3b8e7a6e731e798871d8f840fc447c807ec07f00378227c2
 - card_id: the_majestic_temple_of_the_phoenix__back
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_majestic_temple_of_the_phoenix__back.jpg
     sha256: c01ac906a4f5d41f279325c1263e408d9f87489d2ed5bd02737f94f95bfacbc9
+    dhash: e5b8f138401d008d408b477b0d69455b0a5d168d649962594d9d62b9168906db
+    art_dhash: 0080002480200121a021c030c25241d800ce06cf02ee88ec84e843524759ad29
 - card_id: the_shadowed_estate_of_the_scorpion__back
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_shadowed_estate_of_the_scorpion__back.jpg
     sha256: cc0bc9da8e210bad0001ef82368424b3012387737b0183a734eec82b390745b8
+    dhash: e4d072b25b8d4e0d0f0f758b79bd78bd76fd7ead37393519617965992aa916ab
+    art_dhash: 0da0c5a0e784ed888dc0a7c066c0bbe0f368f7539d535c56dc16de97d611f015
 - card_id: the_unassailable_fortress_of_the_crab__back
   printing_id: twenty_festivals
   files:
   - role: front
     file: the_unassailable_fortress_of_the_crab__back.jpg
     sha256: 22f3ab4d4d88d12121a267c6523ebce05939ec2ccce0eb4269ead777a564d610
+    dhash: ead279207d0d63cd66eb65bb74ad7e0b601d768d565569396b1960793691168b
+    art_dhash: f8e0e07ce32ee3e2e736658ec6ded26ed3376b737306f136f9047f009fc0ef01

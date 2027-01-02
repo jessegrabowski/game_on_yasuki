@@ -6,657 +6,877 @@ images:
   - role: front
     file: a_soldiers_fate.jpg
     sha256: d98b3f6843700a0e9806f16f4eb7022903129d0fe7c0a3387ee83f551a0988c7
+    dhash: c2ece0d8ff00eab8fb5a84cca2dacd2cc894f49cdce4c554f56ccb5ce0f07ae0
+    art_dhash: cb9488be153dad25954daced0c47124f7249c4ceeb47853f9133969b948b84eb
 - card_id: akodo_shigetoshi_experienced
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: akodo_shigetoshi_experienced.jpg
     sha256: 14694263bc259571a9b6a98b97be755b191b8f5c20e7866430b19aa9f8cc8ff4
+    dhash: bc20f2f09614b420f07cd0d88cfc95bc86bc8d78e4a0c17cd074c0fcd4e84e6e
+    art_dhash: ccb4b1bb685b4453644f244fb54e725e6d3e1cbe9e3b3d9b24df4c974c1f279e
 - card_id: anvil_of_despair_experienced
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: anvil_of_despair_experienced.jpg
     sha256: 5e30892e2c6640744f58ac5f8c18c152c1392d73dfcb0dc32f1f05a826f89275
+    dhash: da5ce278bf26a62ae772e3cce89ee2d088babb34c91cce4ccd5cf55ccb2c34e0
+    art_dhash: d499cdb19e6d5b38ccbcd76e8f6bd1c39a0fd28e52ecc2e98aaa3aad10bc16b5
 - card_id: asahina_ekei
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: asahina_ekei.jpg
     sha256: d0821a21c78b48a1dbc96b25e0408e627071bebaffba990e527afdc28e6008bd
+    dhash: b860b1b094a4a992a19e85248d26a8fab27a90ece6a0c8ecd3f4c174ecdc4832
+    art_dhash: d141a14da1cdc0ced34d2a574d33791b15333d3389378cd630aa626cf25c647b
 - card_id: assigning_blame
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: assigning_blame.jpg
     sha256: 56d3c82d3ce668d08e5390d1da07005c110921d240acb0b0c6a372c18e99b5d1
+    dhash: c26ce1b8bc80dca0cea0a6caa64a9cc29ec69ed6ecece5ece36ce55ce0f0aee0
+    art_dhash: b8a8b6b9beb39eb29ca39da5cc856649c66dc6674e47b4c3b0c329c329c73e43
 - card_id: astonishing_resilience
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: astonishing_resilience.jpg
     sha256: a4c16e173b6cc7901ed16a5c2ecd81ee015d675b35c9268c563ba7f252eec461
+    dhash: 861cc15cbe40ba92be42bdb29d82a98abb629d86ece0ef54f24ceeace4f0fcc0
+    art_dhash: 7ac96999ea05ea41f649d759f8a1b989b991f9a5b987c9b4f1a66b5877316351
 - card_id: bayushi_kaukatsu_experienced_2
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: bayushi_kaukatsu_experienced_2.jpg
     sha256: 2b14419c9ce23f8c4be5c2fe0496032fe528befeabb2e34d01ff3733f6772230
+    dhash: 8ee4f130d614dba8d5b4f1b4e490c490c2d8a540e4a8e158c1fcd16ce0b83a63
+    art_dhash: b3b6329328b924992599a59ba59aa58c85dacc8858881c994ccd04d522da82f6
 - card_id: bayushi_ryuzaburo
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: bayushi_ryuzaburo.jpg
     sha256: ce29f556020fb183fc7f8451f045e06c70b35e338af1899a91b82d034b3c2077
+    dhash: 8eccf8d0ce84fa86d0f4a0ccad8cd796cf58ad48e4a8e170c9f4c9b4e4dc1825
+    art_dhash: d283b227b0b335fb09e355c352c7d9c613562fb32f1313db5f899e68176e1bce
 - card_id: blade_of_guile
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: blade_of_guile.jpg
     sha256: a16e43ce79fe54c42e34d39e9b867e99a323c6932356cc05188ce4480d3d2227
+    dhash: 8b1cf2b0cf8c9a068c468d468e0e8d128e7e8b36e330c274c8b8d17cf8e05ce6
+    art_dhash: 562976273c213c613c411c432d033d0336071a071b051d8d5cbd1c7d0e3d0f39
 - card_id: blanketed_forest
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: blanketed_forest.jpg
     sha256: 39a1e76cf8cc5a41b26a87551fa1a4086ff015f14a644d4362401e5dd8cede29
+    dhash: 869cc0b8fe40fa24f418f418f408cf0cd6c2bf44ece4dccce238d4cce0e07ac0
+    art_dhash: f372e637ea13ea1fe80fec0cea0dfa15ea05ec05fc0dab05b706aac57d816e61
 - card_id: brute_force
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: brute_force.jpg
     sha256: 2f25e23c822ada609b3cec74662bed9b0edea737a533d421d3a06195228d2414
+    dhash: 861cc1f8ff40f9a8d9f8d4c485f4d6dccbb8a73ccce4ef5cf534c19ce4e87ca0
+    art_dhash: fb38bbceb9915bee63fd68c756f065e3adf2a2ba9cdf2e9f26fdf35caebc93d5
 - card_id: courage_in_death
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: courage_in_death.jpg
     sha256: 2258fd3d8af0ad46371a2617f2c9649a8efed97bd32d0ef50e06d5fc02e1199e
+    dhash: 82dce138bd00a9589b5ccaf8a710a73eb3beb734ece4eb5cfd34e7ace0e0fee0
+    art_dhash: 70bed15cb24bb24fb545b59d94f5aef5e628d718cbdce57d852befbbe2f7279d
 - card_id: crosswinds_cut_style
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: crosswinds_cut_style.jpg
     sha256: 639d475a2fff841dc1163dce13449ad8f038d153707bd3f89a99bfbb100992a7
+    dhash: 863cc15cbf00962e982ab8c6b08eb0deb636af04d4e4c6fcecb8e55ce0f8fc80
+    art_dhash: 2e3246676e97652730a270a2716bf0c371877607e44fe1cf615b621be63b6c23
 - card_id: daidoji_gempachi
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: daidoji_gempachi.jpg
     sha256: 28123bf127d46153285c3031e965f4d0c4e8af877dc675e33632cf126d832009
+    dhash: b860b2b08e24a692c3aaa116a246accaa56e9ce4e6a0c0fccbecc1bce4dc4e5a
+    art_dhash: ccc955850294029202c6034b4513428b468b46639563b5ec9c67d9e54ae62b17
 - card_id: daidoji_kikaze_experienced
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: daidoji_kikaze_experienced.jpg
     sha256: 45af5ba9a3bfb8abcc4202d91ddf68dcbad87c8c192c1d9bbdc8923130d9075f
+    dhash: b860b1708b24a352a7da8b9c9b7c8f1a83bc8a6ce6a0d5ecd3fcc13cd8dc4a62
+    art_dhash: 63395b0d8fef87ee87ce37df339717af3b6f33739abeaaafb99d55b712bb277f
 - card_id: daigotsu_rekai_experienced_4
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: daigotsu_rekai_experienced_4.jpg
     sha256: 2a2614e991e5c93158c3f4664c5cd4e4bc4c0eea9e64edb333df4dec7088b1d0
+    dhash: 857cf170d614ee40d174e338a170c13cc96cad58e4a0d1a4c0eccaecc4cc4ac7
+    art_dhash: dc64bc622972617547bdc3bcc3b6c330c53ce5bc453641bf51bd357f39329136
 - card_id: daigotsu_susumu
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: daigotsu_susumu.jpg
     sha256: 9d69c4c7ef568ac908d8d120f0824365c2a1f2b7dd77ee02b0622ece3fe80ce4
+    dhash: 817cf350cf04a0b6863697248538c6d0c794ad6ce5a0c378c8ecc864e0c44ec7
+    art_dhash: 82db84ad8f6a8e2a8e2b0e430b378b1d8b3c839d8bac0ecc8ecd8f298a1d82db
 - card_id: death_after_life
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: death_after_life.jpg
     sha256: 5fa0f8a7331e8ee9072d71276e07faae7400f2d2518b81a4f3148f6baa0f3cad
+    dhash: 860ec05cbf009732af32b90e8986b10eb88e8f1efce4ed5cee3cc45ce4f4bcc0
+    art_dhash: 02b366394631d539af1975a37105a44518c55b0173056b072ba5b4c5f495739d
 - card_id: death_of_virtue_style
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: death_of_virtue_style.jpg
     sha256: 73427965daea9148dc32a21d82f0747fc0771c51f45e55f88c54db9eba1738df
+    dhash: c23cc45cfd00e1c2cad2d16ae93ca946a5968f34ece4eab4f534d254e4e87c80
+    art_dhash: e0c3c4c1d0c992d912e532e4bb36a532b3339357914fd167d95bc8c9c8cb1f11
 - card_id: doji_nobuhide
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: doji_nobuhide.jpg
     sha256: 83ce1e765919f1d1f6cf21f1b161a9388dc8a1b26ed0d7b484a43ed3466216f7
+    dhash: bc60b2709e74b4e291ee818cacccbc32b0369864e7a0c2ccd1acc9bce4d8486a
+    art_dhash: d0f148d191d3a1d301d331a749cf48cb04d3bc679e553c5a78bbf13d453b243b
 - card_id: doomed_intentions
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: doomed_intentions.jpg
     sha256: ee9eafaade6111db6c6f7af0a654d134ca26ef239d7c5f7d46aa7aff863483df
+    dhash: 8e0cc17cff00fe14cb0ec922e826fc52ae72a4f0ece4ed4cec4cd714e4e0bee0
+    art_dhash: fc0afc1b7c0f3e0713039b11992199239913d833f833fc6a7c28d43cdc3c9cf8
 - card_id: echoes_of_disgrace
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: echoes_of_disgrace.jpg
     sha256: c12ae37554149b99b03955cd0f0e2af27c727b568b114bb31fbb2236162d4698
+    dhash: c2fce278bf40d7dcd294a0f8c878d7dab0aab71cece4eb2cf534d5cce4f07ee0
+    art_dhash: 8fa6af4a2ecb46dbaadd6acd5375446d517c90754d7d6fcd27d56635e0f5429f
 - card_id: etsushi
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: etsushi.jpg
     sha256: 8a9aa63f65a710eef60a519695a553248f19c5575ba67b3c2f696bc80e57dea1
+    dhash: 859cf170cc44f328d6b8e5b8a530c7b0c6c8ed48f4a8c37ce270c6dce4b83963
+    art_dhash: d336233a071e269c269ce5bcc5becdbc8db88d389bb80ab80ef40ef20eca86ce
 - card_id: famous_bazaar
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: famous_bazaar.jpg
     sha256: 307b15126e261e4fb99fce66926da7e47ef92daa813dda998d74916d055b9da2
+    dhash: 9a58c178bf86b516b2d6c6ced44e9664944e931cdb14ecdcc57cf27ccb2cb4c0
+    art_dhash: de8b6b0a6b26606bedebadc59c4594ec2ca62f636c6b6c436db369fb6c676f2f
 - card_id: fire_dragon_experienced_2
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: fire_dragon_experienced_2.jpg
     sha256: c378e73ec78c54e491be242b75e1ff39bf82312923f819d42f377a8a52f0a780
+    dhash: ae98b2b08da4b918c3308f609b849b8ea63c9dc4f0a0d564c2bcd2bceae86aa8
+    art_dhash: d32ed32eb73a87381f381f703f607fc17f835785b387ab86b5968e564e3e6e9f
 - card_id: flanking_action
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: flanking_action.jpg
     sha256: 0de8d8d11312c25c5e1efd5f62971c7ae7c61f33a62d1f6789447730419c2cf9
+    dhash: c26ce158bf00ad26d312a3829386b1829e8e978cdce4dad4f624c35ce4e06ec0
+    art_dhash: dd99ddb19d21a3a8e729c589c6a9b3b0ad93e7d3e3cb43815693398b74c364e5
 - card_id: flash_of_steel
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: flash_of_steel.jpg
     sha256: d10af95aca97c606b201a57b84107b5fe37db6f378e2c0ab2a5dc81f534be8e3
+    dhash: c26ce1b8bf00b61cf2568c2e979c873cc79ce7dcece4e6b8e60cd704e4f07ac8
+    art_dhash: e706b437e647e253d31bb1379833baaf3d4f8d9ea69e8516871f879fcbcf4bcf
 - card_id: fusami
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: fusami.jpg
     sha256: f313ee027165c062528fc3fdf6f86b40d209107d468335b68ee8183dc8b504e3
+    dhash: a920b170b5329c98d8dcb86e9e5ccc6e8d268926e2a8c4dcd834caace8e46926
+    art_dhash: d85c24cf39ef78674067c06ff077d8673c6c36473a4318761a161b148b312831
 - card_id: glory_in_death
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: glory_in_death.jpg
     sha256: 68ff835ab2b8972ea6f5b4568530daf1084c4352ead8888de8de13b224ef75e1
+    dhash: c0ece258fd80e9f0c3b0c170cb78cb38cb748b38fce4e69ce658e35ce4e07ee0
+    art_dhash: d9d293f8a36ce3b9c3b98b3d937d937f937f933c123d923d953d93399232927a
 - card_id: governors_court
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: governors_court.jpg
     sha256: 9e74ea2a2146c15c34b551f0b804ffc8197e9c5f542bc8b734fda2636acff021
+    dhash: da58e198be46b9cabd0ab9ceb8ceb0c686c6ba34db14c4dcd854e25ccb2c74c0
+    art_dhash: f0ecd1cdf987f324fb44faa7a566b587a5a7f4d3f1c2e1db84d38ce384e14fe1
 - card_id: hashi_no_oni
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: hashi_no_oni.jpg
     sha256: 7d662b6a048c7e13879bddce857a91e191fa86aeb2780ea8fecceace89bd7c4c
+    dhash: 9c04e138bf00f058e7e0b0f0a6ce83c6a06eb9ccb450e6dcca1ce6acec6cf8c8
+    art_dhash: f668b46ce06cc785cc71ba39f0fcc37ac462cce3c6e317e14befe26fb4764d37
 - card_id: heart_of_the_katana_style
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: heart_of_the_katana_style.jpg
     sha256: 8eec2df98418811c439113f5fd286d4e7bac92243a63db6eb5ed9714b988c103
+    dhash: 82bcc16cbf0083b4e9bc8ca484a4971ccbbcad8cece4c524f654daace0f07ae0
+    art_dhash: 85db939b8b97cbdfd39f9ed378938c9795c33d932c3f170faf17dba7931b93cb
 - card_id: hida_fumetsu
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: hida_fumetsu.jpg
     sha256: 7896cce4eb18f554d16e8a696c7ae35ff1e2e4ab4fb1515440516f6d778ec5dc
+    dhash: 8da4f2f09614ec80d8f4f948a9ccc0f0c294a548f4a0d0e4d074c064e4c8b962
+    art_dhash: d646b9da38db70f128f529b5d35632e631a671cec1d0425d027da27aaadbce85
 - card_id: hida_otoya
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: hida_otoya.jpg
     sha256: cfac58331b98805d04d43f8bff78b8482d9ca5284fc21463d2f4a80d64a213a0
+    dhash: 8f8cf170cb24b712a71a9e949cd6a532a5329d44e4a0c86cd07ce07ce4d86a6e
+    art_dhash: 6f19cf1d8f1eae0caf1a272b2daf2c8b68bb3049ad4ca36ac998cb1849f92a5b
 - card_id: hiromasa
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: hiromasa.jpg
     sha256: 9ea1c011081dea2d6544d2852ad6c0f43f4944c68d82dc763828daa6b4cfb9ba
+    dhash: 877cf0f0d714fc60de269e6ca8c8c4dcaa1cac7ceca0c3f8c0ecc0ece4c44c43
+    art_dhash: dc60bca33c22bca2cc334a2b7b7666c6b4c698c498ce48ca628f16ce5a1f425f
 - card_id: hojatsus_legacy_style
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: hojatsus_legacy_style.jpg
     sha256: 38fe9c3fad9eb9d1613906e0a97f34d5fdd03b84ac0d0c7c9723674207378539
+    dhash: c26ccd5cbf00bb80f3c2f142f002d60ed98ab32cf4e4ee1cf654f62ce0e07c80
+    art_dhash: fc42e3023784b7e9c3e1e349e341e1c1e891f0096a05ee071247370571877305
 - card_id: honor_in_death
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: honor_in_death.jpg
     sha256: 32c74ae97f8436d63d6089203c44c475408b6c1ade8235bf1127394b163348b5
+    dhash: 823ce258ff00fde0f2e0f510c5acc3e4d3d0ab3cfce4fae4fd54d74ce4f07ae0
+    art_dhash: f8d2dd138f71ee71daf1ca99a949cd5dcb8f9b9793f197e38765e7e96ae94b3d
 - card_id: hope_from_death
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: hope_from_death.jpg
     sha256: 1474d30c6389bac8659e0fcd7da09debb0cfceac1d2aaa44d46018d43a29b0a4
+    dhash: 86b4c2f8bf408fb6af868f869f06be26b6129f1cece4f62ce674d234e4e07ae0
+    art_dhash: 0fb3dfb19b899b219b619ba39fa3b783bf03bf1336333ca3cc11cc19ec3d6f2d
 - card_id: horiuchi_rikako
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: horiuchi_rikako.jpg
     sha256: 5818cd9b6ab7cfe55ec4b7160c3e78f4c68ee611720a1f5de5d02ccf4c441132
+    dhash: 853cf170cf04b392d292e62ca984e80ab00eac6ce6a0c4dcc1fcc16cf0ec7966
+    art_dhash: e38953cd674436d2665ac607df2795ab91ab91af91afd046d106f025e885581b
 - card_id: ikoma_tatsunori
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: ikoma_tatsunori.jpg
     sha256: d43347f05cccbe49ac3d08debce91a6bfb7875715cdbc34bc56f6c8de1e1bb5e
+    dhash: bc24b2f09704e4b2c0bab0249c34bc5aba5e9c64f5a8c0fcd06cd07cf4f44b6e
+    art_dhash: 98a800ba00bb1292d89ac13fe592f2133a1b3e1bbc09ee2ca8ccd24dc65d2e7b
 - card_id: ikoma_uchito
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: ikoma_uchito.jpg
     sha256: e57baaf16ef30c133f72c740f7428b706f90111f8d87e95decc0400590c3d8cf
+    dhash: bc60b1708a34ea72c0b6e43cb418b07cb05cbd48e4a8d064d06cc86ce4d84d6e
+    art_dhash: d67214380598449f4a03c903c88ccc8ced2eed2ee47ae15fe22fe17de06f70df
 - card_id: impressive_resilience
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: impressive_resilience.jpg
     sha256: 9ef995ba118ede666a76f9171621ee70ac77aa60a305d46673e4489d86d10ee8
+    dhash: c27ce97cff00a77883f8b358e25ce4ece9b6e33cece4ea6cf624e1b8e0e0fee0
+    art_dhash: 8e34e732e3b387f8c3bbe32fe72cc76cc76fd4eeca76dcf7c4f398f399bbc1bb
 - card_id: insolence_punished
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: insolence_punished.jpg
     sha256: 7154a1f7af71df79cd2d40d8ff302d49fcd75680f424938b12ae30ba0a96b478
+    dhash: c2fce338bf00c0cac0c8f302e382f862d8668d34ececfd64f554e56ce4e0fee0
+    art_dhash: c19eb0d5886584e4b0c49683e201e701b381c585990572676271703158711833
 - card_id: inspire_excellence
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: inspire_excellence.jpg
     sha256: a1e1a5da85ac1bcefbfb8100606cb04339f8856e59e025b52d49899fc96963dd
+    dhash: c2ece6b8bf40f0e0f9a6d926de64cc22fd1efd1cd4ecf72cf554e6bce4e07ec0
+    art_dhash: c1f6c0f1f8b1b9a9e9a1d9b3b933b8313c31be7bde539d519b0dea0f8b0f2a0d
 - card_id: isawa_sawao_experienced_2
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: isawa_sawao_experienced_2.jpg
     sha256: a2932451af05836574611acfbf13f34535d3b5806717d375846f7339177e8275
+    dhash: ac9cb2b09704ff22dacaa6bea4a6e75a83f69d66f6a8c0accaacc8ece0bc6aad
+    art_dhash: db30af90aec0664474ccdc8d8e8f839789d78cfbcf2bc6eac7d487944739233b
 - card_id: justly_earned_victory
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: justly_earned_victory.jpg
     sha256: c140aa90b3598a70df392b54ecf655cbacaa52b5266f2e9917a6f9ca8e921be2
+    dhash: 869cc44cff00be30be3cb13c993cb24eb476a394fce4f49ce59ce4d8e0f07ae0
+    art_dhash: f7b0ed30dc31ce11fa5feb1f6b5ff8cf719f395bfb73e3476c5369494b695859
 - card_id: kazumasa
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: kazumasa.jpg
     sha256: 07a65ceeacee3e37134cd311917c92e085bf793ceeb3426fcdfeab413ff43029
+    dhash: 859ef0f0ce54b1a4ab3c8e889aecb69abb368d64e4a0c96cca54c1b4f5543f6a
+    art_dhash: c0b4c1b1d3b58ebbb73b1bb406c62eec72d62ee69ed6acccee9cd33cd7384529
 - card_id: kharma_in_death
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: kharma_in_death.jpg
     sha256: 945ead5979ad91b2e1867b1fbb12febaf3bd69adb58a316eb153e92a1d918397
+    dhash: 869cc578fec0dad09a988acc9c4c8eb689a68d44fce4dd4ceea4e64ce4e07ec8
+    art_dhash: f6d236ca36ca36ce94161c473a659a453a4f9a4b3a4b355b1ed192b399a10cc1
 - card_id: kuni_ochiyo
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: kuni_ochiyo.jpg
     sha256: f4e82f4767fd7c8b9048348bcbaffc314b37a361d89fb172dae104bc48f8ccaa
+    dhash: 8580f370d704ec02dc82e364a0c4fc02d91cbd48e4a0d0fcc174c06ce0f8686e
+    art_dhash: dc01a84470c475825812c633e372c4e3c2ebe883fc426818e9d1b90a318e47a7
 - card_id: kyuden_miya
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: kyuden_miya.jpg
     sha256: 5b6befb87377f90ab99c627f31fcc5007f958adf7ade9e601eedefaed80ce2a3
+    dhash: b400c13cbb00a378a570a9ba8e9eb71eb7f690fce298d4fcc56ce4a8e558d8c0
+    art_dhash: cb3ccb7eef97cf33cd7ac578917add9fdc8f1e076e8d6b0b6b0f6ee967f967d7
 - card_id: let_them_fight_their_dead
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: let_them_fight_their_dead.jpg
     sha256: 5bc8b62b96ddc749fbfe673617cfb648e38f084e473d59dbb45022d924264080
+    dhash: 861ce4d8bf80be46bc1af61ae70ae3068d969b14fce4d6acf654da5ce0e07ae0
+    art_dhash: 7a63e429bc0d7015f80fe40ea60ec646ce07c607c703c703cb13cfd395131b0b
 - card_id: lion_advisor
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: lion_advisor.jpg
     sha256: 74511e809bfc5e43d914422b5e47eed36476e31a51ecab7b9f0f2b2deed07e73
+    dhash: da5ce278bf26aa56a992bbdaaf2a972299769a3cdb14e96cc158f154cb6c74c0
+    art_dhash: 823b3269926dd28d2b8debccf3cab6c49354da544f50ef31a3a131597159666b
 - card_id: lion_mempo
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: lion_mempo.jpg
     sha256: b7713c0e710b383db818eab1940c3b47fd34e1c4ccb9e87d32e2806fc2ff50df
+    dhash: 8b1cf2b0cf84b32cdb6cce8c8cdeaf9e99ce9966e370c97cd48cf17cf8e05ca6
+    art_dhash: a7562313b331b337bea79dc796afbaaf996f8dcebf0edecfdfcdd9ed3fe571e1
 - card_id: loyalty_unto_death
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: loyalty_unto_death.jpg
     sha256: b2b433cc682bfda8b4115fa737d0afd368e0c225da2cb8ddeedf05e9d68b6266
+    dhash: 869cc24cff40e19ce2ece72ce33ce1f4e9bcf544ece4db4cf524de8ce4e07ce0
+    art_dhash: c60ec3c3d1e3e473c677df0785a787b3c3bbc376837bc373cbfbb1bb33ad59ad
 - card_id: masakazu
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: masakazu.jpg
     sha256: 3aecac5df1f28ea81b0c366345caa1e855fa1e317f25bcd34924345fda9a9722
+    dhash: ae9cb0f096249602f42aa626aca6990ab2169c66f4a0c87cc8a4d0ace8ac6aa8
+    art_dhash: 6aa16a35691c6a1a40b244234c33dc235c93388b35477112759446cd464d663b
 - card_id: matsu_benika_experienced
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: matsu_benika_experienced.jpg
     sha256: 1c5b26cef0c824bd2a737f9b4a413593eba1ec11df48f2d8fb206e01b6d2bfd1
+    dhash: b820f3309714f390c3ec8cd88ed480d2a2e68d64e7a0e0f8d064d074f0e85566
+    art_dhash: d3d4a7ca67c345e54de91bce18ce1dce0e6938eb08fb00cba5e952e15af12ef3
 - card_id: matsu_fumiyo
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: matsu_fumiyo.jpg
     sha256: 13ac53abe091454e8b263e0eb3357edc9b66c53395570f1e5128279fe29d2498
+    dhash: bc24f1309c84aa62bae691f8a9f884b0b1749564f5a0e07cd52cd074e8d44f4e
+    art_dhash: da72d672d6f0b2f0b9b3319e61e6c3f443fc15b899b88ab0a0fdd15dc37f617b
 - card_id: merciless_death
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: merciless_death.jpg
     sha256: b440bc537f63e13bfa58f8cd7e236f982804896468dce88b7ebcec087c28f255
+    dhash: 860cc59cff40e7ccddaaae32b8b6f822c876a534ece4d514e66cf3ace0e07ce0
+    art_dhash: edf6cfe73bc7a797f996bf96aab9fe19f89bf09bbc59bc51e071d861bc195439
 - card_id: moto_chagatai_experienced_4
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: moto_chagatai_experienced_4.jpg
     sha256: c0728f6b6e49aece4f2c1916f5b311fc133ff117864fbbadf97055a62a362ee8
+    dhash: 853cb230cf84b3b883fca3789bb893d6b29c8c5ce4a0d0d4c17cd16ce0f8b962
+    art_dhash: 67dc57dba7fba7bda6bdcebdc77e376e36ae369632daa3caa7afe68ee6de76ce
 - card_id: moto_chai
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: moto_chai.jpg
     sha256: ebdffb73cd2dce5ae9b41f72ea6c44a101cfa40f05667642b2b9485416199b70
+    dhash: 8d3cf330d704e310f2aced2cac7cea3a929e9d4cf4a0c8acc96cd0f4f8e47b62
+    art_dhash: de04a30aa8b244c34797dd23dc369c36bc36c43ec27e928eb32c601d548d24db
 - card_id: moto_chen_experienced_2
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: moto_chen_experienced_2.jpg
     sha256: d60c888868fd9a18e7dd2891aff130e7545d0634c3d28ecd88cb6f1c50f3e40a
+    dhash: 813cb1709f14fe60d264b270a2b8e390f196f590e6a8c1fcc1fcc1ece4fc596e
+    art_dhash: 9f64be327c734c715273f232e33a525862dca4d8d4d8d58ac598e589a59b65de
 - card_id: nairu_no_oni_experienced
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: nairu_no_oni_experienced.jpg
     sha256: 4a0bd9f8e08d782a223069ffc3dde58c3c2d5fe71bde038b2076123a3e6636a8
+    dhash: 8d9cf170cc14b4c2e8cae078ea70f470ccf4ec40f4a8c4a4d6acc45ceb483963
+    art_dhash: f4f1ed45e20bd0e589e480ed957ee138c938d458e49c6c5d785d1e50303998d5
 - card_id: naoharu
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: naoharu.jpg
     sha256: a58488bb560bee18b8531d3e48205207e8fa1bac6b62315fe659de734bfde7b1
+    dhash: be60b0f09346b032871a9f368966a8eab43e9964e6a0e1dcc1acc1ace4b84c5a
+    art_dhash: f039c01887cc872e870e0f0f271b3b3b113314b398b3916a983cc83c4c79245b
 - card_id: peaceful_discourse
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: peaceful_discourse.jpg
     sha256: 6cf005cc854a923b7448f118c75228055f6b4f36c4bb50c63e03be143108680b
+    dhash: c2bce578bf0089669962bef2b7649f4e8fa69f24fce4daa4e25cd654e0f0fae0
+    art_dhash: 1e72bb39b1f3b3736a317a315e95ead96e716a53776577575f8f1fab1bb33f8b
 - card_id: power_of_innocence
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: power_of_innocence.jpg
     sha256: 5c58e31d370bf14b0a31275c78315e6cfb8345eb947370cb801c3f81adb4f7b8
+    dhash: 82ace278fc009c9c9f088dca9f029ec29a429d24ececcb54f2d4f16ce4e078e0
+    art_dhash: 308e388f7c8a7c2e3f2e1b2e9da21f433fc12f093a952ac92ec11e4536413a31
 - card_id: private_whispers
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: private_whispers.jpg
     sha256: ae2ce03b36fc46184c5a7cd83ff1a05d5a904b48371b28e56365de97cd65bd37
+    dhash: 861ce138bf0089f6b8e2b922b8e2cce6c932f10cece4cb5cf254e558e4e07ea0
+    art_dhash: 2ba30b99d9e1f271f8f9f921f931f2a1f2e1d0a1d4319aa91ea757b49b19a8f3
 - card_id: profit_from_death
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: profit_from_death.jpg
     sha256: 75b9a3d15f85e6a16eca311fc7af6d6fb9c5c28e16837507bedcd0d463b01778
+    dhash: 860cc2bcff00ba16e816a8f28cd2b19ab5ea979cece4dc9cf254e6d8e0e0fae0
+    art_dhash: ee0bfe45ee07cb09da9998b3dab998d994d9b8c931cd33cdeb6d4beae2f707af
 - card_id: purity_in_death
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: purity_in_death.jpg
     sha256: a33fa5be586645c62a2a24d43abc5abb715981abfefd3318238e0081e6398a88
+    dhash: 85dcc258fd00f340e304e144f18af812bc36db34f298ed40f55ceaacc4fc68a4
+    art_dhash: e340e300c322c603c603c5639163c963c525e595f1d5f8cdf00dca1dfa196919
 - card_id: recruiting_allies
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: recruiting_allies.jpg
     sha256: e197bdec82b29affaace33c0cd37569cb53279137664fcb7ce5262278d9142e0
+    dhash: c2b4e5b8be60aa74f578a738a594859ab52ab5bcece4fd54ff6cd62ce4f0bae0
+    art_dhash: 3e7ada7ad8ffa975a87dae3aaf1e913d885d8d8badc4a58d8d1da49ce4976595
 - card_id: reverence_for_chikushudo
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: reverence_for_chikushudo.jpg
     sha256: 4e3be1ae9620d0ae2173c669a0780d23fc2dcca4f81e30755443e74a93623785
+    dhash: 868cd2acbf40ab6abd828e0e9d1a91d2b8d699c4cce4ce5ce62ce638e4f07ae0
+    art_dhash: c35c5467dfc2cb49f8d53dcd1f4f1f4b3a87ad97ad3da4cda9cdabc96bcd68dd
 - card_id: seeking_the_way
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: seeking_the_way.jpg
     sha256: 4bba7341485a03a888a37b509d3073219f255ee6794f021fa892321b5e4b2f33
+    dhash: 85dce178fe00ee46dea4ba30d132f550f0a0fd40f298e68ccaacea6ce4fc78a0
+    art_dhash: 9e21be232c237cb87cd0f8e1f71cf33073304b3c6b38692cecccec98e6b0b9f1
 - card_id: seiden_sanzo
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: seiden_sanzo.jpg
     sha256: fd34ad1716fb899c3b788c5677dd56d56cf1801ba9a712d1b0f7daf5f7cf0fee
+    dhash: da58c1789c669af2ccf2c890c8c6898a898e8bdcd914e4d4c87ceacccb2c34e0
+    art_dhash: a46832f0b0f8b8e03cb83c8cb0d8b5d8b1e235c335d03981b5c631a23586196f
 - card_id: shiba_aikune_experienced_3
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: shiba_aikune_experienced_3.jpg
     sha256: 986eda0c7223576ab229f53aa4c044427bf0d6085638b70817c907056cac4663
+    dhash: ac9cb1708bc4a7c2a4ca9dcc8bbcae5eb6de9dc8f6a0d17cc2bcdaece8e86aa8
+    art_dhash: cf61c76586ec8ce288e239e71bc75b87125f0f9f8ebfae6f9c6d4c6f45ff63fe
 - card_id: shiba_rae
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: shiba_rae.jpg
     sha256: d88a6c78c73c923cbcaf5800db564e599a7628c4970628ab81008996a11144a7
+    dhash: ae9cb1708f24a672c4c29c74bc64a930cdc49464f6a0cadcd2bcc0eceaec6ba8
+    art_dhash: cd680c6427a149b248a25c697833793b7c79f471c63ad31cd99d914b95632d73
 - card_id: shosuro_aroru_experienced
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: shosuro_aroru_experienced.jpg
     sha256: 4d497fc5ae53c11c21a1e0f795783b76e7aeec235c47f220631bcad91225e958
+    dhash: 88e4f170cf04f9c0e1b4e598e388c5708dc8add8e4a0e178e1fcc1fce0f81963
+    art_dhash: d580a1cad5ebc1996191cb90dd8ec5cac786e58ce6980c64356433cac9d246d4
 - card_id: shosuro_jimen
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: shosuro_jimen.jpg
     sha256: b41de80eb9fdba2d532c25d37529ff619efd21ab1050a99f60f55b6d169b63a3
+    dhash: 8ae4f3b0ce84ac42ad64ac6cae4cace2accaad40e4a0d164c1fcc96ce8ec3c47
+    art_dhash: d9605d603961d973c977797754ead866575e5c61dd7199b0ba65d874d8ae589d
 - card_id: shosuro_kyuichi
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: shosuro_kyuichi.jpg
     sha256: fac4a52b39a786c645a1a348875a907db8792daf3299551ef066eaec11137935
+    dhash: 8aecf570cfc4b9daf348b304a310dd8ac670bd48e5a8c17cd9acc17ce0f00823
+    art_dhash: 99c6f24af2d3e247722cf261f3026712471a470c330435849c800cc8a66ad132
 - card_id: shosuro_maru_experienced_2
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: shosuro_maru_experienced_2.jpg
     sha256: c17d9370c8d87f8d8384073e7934176ec149340bf257508a4b8b9698e2ed764b
+    dhash: 8cecf3b0cf04bf82fe62b644b664c6f0f654b440e4a0c1bcc9f8c9f4e4ec1c47
+    art_dhash: f702f782b750fe10fe20ee61ef62ee3aef72c65ad65a46594cdd065aad4ac65e
 - card_id: single_strike_style
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: single_strike_style.jpg
     sha256: e73f69f3ec857bb331954b23d70d4071a464d7260596b89dea98c9b30a22d235
+    dhash: c2ece258ff00fdc0f5e0e360e368e39acfe28d94f4e4ed7cf690f54ce0e07c80
+    art_dhash: fd90b9e0cde3e4e1e5708770872087a087738555875e82de9bd69b748fe19dd9
 - card_id: soul_jar
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: soul_jar.jpg
     sha256: c1650656b220aad6cab343b2b6f02ff03ba8a17997ba4c8d1c1ad45868d4e20b
+    dhash: 813cf170cf84b5dcb3aeb38ab382b6ac97269f06e3b8c094d88ce8a8f8f07ce6
+    art_dhash: 4badabe7ab7541b5c2b5e3a4c744d7c1d3a165c666866cb6eea3e62177931f07
 - card_id: splendid_phoenix_style
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: splendid_phoenix_style.jpg
     sha256: 9328544b56bf38b24965f1c79b6edda783cdebd9d8566a91d284733f0b2b34c1
+    dhash: 868cc2ecff00af10d70cc7b2cf06cf069316b334d4e4e57ce638d354e0e8fc80
+    art_dhash: c69adf99d71937052f052f150d950f1b1f135f159f0b9f91bf03371377096709
 - card_id: standing_fast
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: standing_fast.jpg
     sha256: b5d86f72eb3c4c6a83ca413ea96d394e9b26514fcf69eca28a3486c446e62c36
+    dhash: 923ce0f8bd80e9a8c9ac8f5c97ce859285da8f74dcecd664f6dcf2b0e0e07ae4
+    art_dhash: f9e491f583f599b513591bdb174f4f676e6767e5afadace9bd99a9bd31cd10cd
 - card_id: storms_eye_style
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: storms_eye_style.jpg
     sha256: 6e97874292bbb52a42e6a7b335f8533ef9bf8a0ab3f73b6ead80d4a890b25ecc
+    dhash: 82bce6d8bf00f214e236c212e22ab22ab99aa994d4e4d654f64cce4ce4d0fc80
+    art_dhash: 9e1bf609c621c613c51bc491845186118615872dc62de227721d7195d1cd51c7
 - card_id: strength_in_certainty
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: strength_in_certainty.jpg
     sha256: 28337fb21575d140f28bde32420805d2af6ba2dfe9deb5a116d0cc6d17789e49
+    dhash: 863ccadcff00bb78bb38d9b8c9bcd29cdcb2b954cce4d56cf674d654e0f0fee0
+    art_dhash: eb6ef72cb43ef734eb3cf5bc749c11dd119f9595b597b89ea49ea795bcd1994b
 - card_id: strength_in_shadow_style
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: strength_in_shadow_style.jpg
     sha256: d7ee82499fecbd8f5a6d653707c8aadca180af393048d663e45005f6637e1fe2
+    dhash: 864cd4ecbf00f650ccc6ceb2b8caac3eb4c29d3cc4e4d464f454d75cece87c88
+    art_dhash: 2e9ae8414c594acb19a399a98c991ad590e54077f03adc1bdfe6aa79a1e5f817
 - card_id: strike_the_base
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: strike_the_base.jpg
     sha256: c1c8b579ca65afcfccbe90d1cae3a7083ce946ca2536118342c49b97cde72862
+    dhash: 869cc2b8ff00e3c0dd20bce0b1b0d8f4c8cae704ece4e65cf6e0e378e0f0fae0
+    art_dhash: f2c0e3c193a03d253f11bd11fdd5e9e4e55964bc42b8747b34cd90c595c6cd83
 - card_id: summon_maseru_no_oni
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: summon_maseru_no_oni.jpg
     sha256: 1869d904f5060010e63a725b0bf9391b4d65e038ca030683957abbf6acfa50e6
+    dhash: c55cc4d4be849cceb6469666a26ef8ceee0ec304e298e2f8d554e6d8c4fc78a4
+    art_dhash: 7ce66a62e54aee6344b34e33663aa47284e2a732d182d042b8c7dc03fe161701
 - card_id: take_the_charge
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: take_the_charge.jpg
     sha256: 28b9cd0068ab51a9a364fa2c7b805e952fa2089f94a3dafd8213b05f39091131
+    dhash: 869cc338ff00dc90ccb2ada2adcecf46e396e79cece4c514f534f314e0f0bea0
+    art_dhash: b4d69db9a899a8d9a95d4d9d9599b937c9d25d43da4b9a6797c1c789d285d7cd
 - card_id: temple_of_unity
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: temple_of_unity.jpg
     sha256: 8ea8fa59cbf18242d383b0d02b10d5c8586b537a5f6b14103b032f3cb3766b14
+    dhash: da5cc178bf06bf06dba6de86ee8adf4a9d46bb44d914e4dcd63cd6dccbacb4c0
+    art_dhash: bf23fe2132a37313615b34cb30c93e819ea49aa45e8c9ea6ab643b217b20db67
 - card_id: the_champions_guidance
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: the_champions_guidance.jpg
     sha256: 34deb7e20993b778278bf5089cb10ad93849257ea92e73959b1fad2bc82b2be0
+    dhash: 864cc0bcff00e368f668a4c6b8daa70eb26e9e74ece4d7ccf524c59ce4e07ec0
+    art_dhash: d1ecd336e677a67d56f598e388cba8dbf4cff1cbf98fef238a47c237c0657465
 - card_id: the_empress_address
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: the_empress_address.jpg
     sha256: 94872567842cfead1042f642340f3c0cb1c03cca82ce1ee4f610f0cacfe67c78
+    dhash: 863cc99cfd80ece6e76687a48fec8f4cafcc8dccece4fa54f56ce29ce4e07ae0
+    art_dhash: d8c398f1dff387b38f5386f30f930f371fb73ba70e673f471f873ec76dc759e7
 - card_id: the_quelsaurth
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: the_quelsaurth.jpg
     sha256: 27250fe89e51767aef5267dace26339ac2e9aaaf9dc1147c20d15673bc476048
+    dhash: 817cf5f0ce04b8caacc2a2d489a4a75ac94a8d6ce4a0daf4c0ecc0ace4c44d47
+    art_dhash: 7ce472e552e9d8ea856274eb76eb92d393533993932d874d4e441926156e3163
 - card_id: togashi_kanaye
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: togashi_kanaye.jpg
     sha256: 9b4b3a29f743706691f71968b92b74371ff03bdbb6e21ec760f3842026fed075
+    dhash: a920b17097d6a7e2bae68cf694e691ea93e29dc6e2a0ebbcd174cd6ce9306926
+    art_dhash: cff2dbf2b6f2b6b2dc5298c91cf91cf95cd36ce3e972e1eee1f067f963f133f3
 - card_id: togashi_tsuri_experienced
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: togashi_tsuri_experienced.jpg
     sha256: e0fe44c97d1197844566772ad88547f0a194579425366b5a89d8aeb99763ec88
+    dhash: a960b2329b26a7328cca8accb16c8562a636ad24eaa8e13cc97cc27ce1786b66
+    art_dhash: cf09cf0dbc458dc699e212e752774377756fe137e5338bb2893186b9cc796e31
 - card_id: tsukai_sagasu
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: tsukai_sagasu.jpg
     sha256: 96b9229f9ed88e4eca928b7f28a7f77201de42e1be7670ec8ec7354c353ea31f
+    dhash: bce2b17098149852bc8e9e3e8d0eb60696869dccecc8cbdcc97cc354f0c4f8e4
+    art_dhash: 7048326cd98ec897b4339435b6059e8f95071f23620166032e43a6852885288f
 - card_id: tsuruchi_etsui_experienced
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: tsuruchi_etsui_experienced.jpg
     sha256: 6dc247fa2f16a5e9014a66af9d33a80e7427cde0444e72a434ebaf563b1e5a2e
+    dhash: a35cf0f09604f986d882ecd4ac68d922db30dd50e4a0c2bcf0b4c16cf19858c2
+    art_dhash: 9a00b3c173817b984cd9dcd99cdabad2dc36b934f170312c1330b298729b3a5d
 - card_id: tsuruchi_masako
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: tsuruchi_masako.jpg
     sha256: 2d6b1388c5acc9d0b831cdde55ab37000edc3c306fa72063347c44792e69b04c
+    dhash: a3d8f1509714f3e0d3c8e2eca16cc8d0c0d4e1c8f3a0cadcda74e17ce4f878e2
+    art_dhash: d26023f223a567a566ede6e6e7e6ce16c3169936957c1a6d0aed187b095281d6
 - card_id: two_front_war
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: two_front_war.jpg
     sha256: 0cc878e79ee7b555315fc55eb7a3f6da2127e5b4414bd45d613b60216ecada56
+    dhash: 868cc4bcff00e1b0c580c6e6c2a4e712ee42e534fce4fea8f68cf238e0e07ae0
+    art_dhash: c1128193c191c9938945a84d8c73a6a3b693b393afb28f4acc45ce61dca3ac61
 - card_id: unbroken_blade_style
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: unbroken_blade_style.jpg
     sha256: b8e6e20401e7abc04a25848b0bb3272fcf56b3d08c72c21aa1b6734073dd56fd
+    dhash: 861ccadcbf00bae6c0e2f186a132c146d18ad3acc4ecc56cf6acc31ce4e87c80
+    art_dhash: 74f2e6e3cee39ca581e19be3f183e14dc19945b1493953a97143718d33852425
 - card_id: unexpected_betrayal
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: unexpected_betrayal.jpg
     sha256: d3afd08fd686845b632034ea8ca8c6376e4f9f6e51f0195fb3777bc48eb454e3
+    dhash: 8e0ec2bcbf009f969f1aaf2aa18a8e1e8e1a8f1eece4f55cf4a4e46ce0f0bee0
+    art_dhash: 360babd9af41bb0dbb8d9f959935d321a161c5ed59c55c131d1f9e5f9e0f1c2f
 - card_id: unexpected_intimidation
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: unexpected_intimidation.jpg
     sha256: 30f19f1eb0c499db4ef17cadf37dec9e4cebd025ddb59876a1b4e62b849587ce
+    dhash: 869cc17cbf009f1ea70abe2ab562bcc6bde68db4ece4f434fb50ce8ce4e07ea0
+    art_dhash: 3d1efb09ef2dcd2dad8dbf052f35c8a2c965e921f0b9b9e9bcc5f0e3b5b338b3
 - card_id: unshakable
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: unshakable.jpg
     sha256: 06a17b51b730cd080371cebf1aa6b2ba418cfb2de97d12a211af559ddd83d9b4
+    dhash: 867ce138ff00e26cc7e4d124b9bc99ec8cbeb71cece4f71cfa54d24ce4e0fae0
+    art_dhash: cf12a71782678ef31f738d15a51b65b3f0b799bfa1bb1ad7337f59cd999f4615
 - card_id: valley_of_heroes
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: valley_of_heroes.jpg
     sha256: 535c719d73e940cf3d0903723bb4c395a1306d6d2ec98eba3a85f6e16e94719e
+    dhash: 9c04e27cbd40fc1cf904890cbf2cb62e880c9886f8d8e078e218e478ee2058c0
+    art_dhash: fc1cfc27fc23fd23f123c0279133b5077d377fa7ec83ee27f2369d37b02e5087
 - card_id: we_join_the_ancestors
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: we_join_the_ancestors.jpg
     sha256: 00f28b6f4969e00ef6025c2936623819f034d1d53c1c32149c95b421927f92ed
+    dhash: c2ecc2bcf700b780a6c0e4c4d372956ad16e950cfcecdf14fcd4f294e4e0fae0
+    art_dhash: c7006580e581edc1cee1cc65cae3ca5b2e69a5aba5b3ad6d6db13555a35d28d7
 - card_id: wrath_of_the_people
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: wrath_of_the_people.jpg
     sha256: 29a681503d90ca0640fb0aae1aac083c69db8559173a0a7163b7d5428487ccf5
+    dhash: bd80cbb8bd06bd26d0e2ab2ed166ca56e67eb86ca58ae158e158caace88a684e
+    art_dhash: 9f91f991f86328fcc0e1cb1ed2931750216922331139962b262e162fac7e687d
 - card_id: yasuki_jinn_kuen_experienced
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: yasuki_jinn_kuen_experienced.jpg
     sha256: 3d785aec213877a64822a6dc36a46f0fa4b0f144b71c16caca096a8d3c666474
+    dhash: 85a4f2b0ce04b672b66e9674873ca36287a69d4ce6a0c15cd864d06ce0d06ac6
+    art_dhash: 6e396c64ecf2ac7eab7b2f3d2a372abb6f262f188b2383b6c7b884b14ead277b
 - card_id: yogo_honami
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: yogo_honami.jpg
     sha256: 667fe3c70c04e96a15f5ea2a062b11bd961840b078297ae8e14703f6c68d3e17
+    dhash: b8e4f0f0cf04b612be1ab29cb290b39292649d44e5a8e1b8c9fcc9fce8d4ae67
+    art_dhash: ea09de0cce0ce608de1ac59df695e69ce6dc62dde6d9e799e7d9e67166f12673
 - card_id: yoritomo_kurei
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: yoritomo_kurei.jpg
     sha256: b7eaf844053787e4a3ac701d948c67965b00fe0b4c37b015946ab8bf9268ba3b
+    dhash: a358b1b087d4af38ce3cbeb4bc1cacdaa89ea9acf4a8d4f4d92cc97cf87cfe42
+    art_dhash: df562f0e3f1f0e1fcc1f7c9bcc9b722f78ca4a4fda6fd8ab99ccd8ccd8de58db
 - card_id: yoritomo_sachina
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: yoritomo_sachina.jpg
     sha256: c3d64e2855c110343dba9289c8ed92c486f6ddb42d8460491495a9b5fd0c2957
+    dhash: a2d8f170cf34de30d46498e0a866ae728e3a9d6ce4a0ca4cd474d574d8b45862
+    art_dhash: 563ab25baa5964656ce171e858645539553b9057dc6bde7bda3cd8951ebd2e3f
 - card_id: yoritomo_utemaro_experienced
   printing_id: samurai_edition_banzai
   files:
   - role: front
     file: yoritomo_utemaro_experienced.jpg
     sha256: c93c75fc28a62b41293e8c81bb47eec60598c6f7875e02e848d1ab8cb81db818
+    dhash: a354b1708f44be42a0ceb9aca1a48ba6b2e69964f4a0c4f0dabcc97cc8fcf8e0
+    art_dhash: de62dec49ec6f4d2d0c6f1e37393759345933593b592b5d2a4d2e3f5c2d162d3

@@ -6,927 +6,1237 @@ images:
   - role: front
     file: a_gift_of_honor.jpg
     sha256: 7690a601b6ff4b362aef101eada678967473f9b70551f4e096109f16680e4dba
+    dhash: c7c49a829f82b394b968bf52e244d3f4c1e4e360a178ebfab1aaab78b31a3399
+    art_dhash: e5cee31dd71bd92dfb25ab0dfb21df25c649862be362a372a3a831fa85338733
 - card_id: a_stout_heart
   printing_id: shadowlands
   files:
   - role: front
     file: a_stout_heart.jpg
     sha256: 79dc65257103ec4c6701d99e3ccbf389bf880269637614d91a2e8752eaf09607
+    dhash: c6c49a82bf42fc58f4a8f4ccd8ccd0d8e698b364a078f36ab1bab178932e3381
+    art_dhash: d83cb42ea87eeceeec96ecb6e8c6d0e6d8e690ce6ccda4fc99e69e96ce0d6691
 - card_id: accessible_terrain
   printing_id: shadowlands
   files:
   - role: front
     file: accessible_terrain.jpg
     sha256: 75507d41d4c745e445cf914451dcb4971ff3048e087ddf18f308d9b8bcba5120
+    dhash: c2c49d8abf42ffa8ef1cdb58db16da66e412ed54a078f572b15ab178932e3399
+    art_dhash: ef94ff94ff1a9f8a9b46a244b306a35eb31a3735a2a3b271d615c259dc983c51
 - card_id: ancient_spear_of_the_naga
   printing_id: shadowlands
   files:
   - role: front
     file: ancient_spear_of_the_naga.jpg
     sha256: 83709eaa7f78830146a14b6fc95dab4434abe6d1abfac4c9820c68f49328ddb8
+    dhash: 9bf0ce6489669e589f489f6a8cce8ece939ec570b062bc72f552b5aabb723ac3
+    art_dhash: 3e1c2d143d352d352d352d35352d34673863b8c118c79ed33a82678b239e14cb
 - card_id: another_time
   printing_id: shadowlands
   files:
   - role: front
     file: another_time.jpg
     sha256: 42894f45d9f20d33f7564445bf392f0cd3b93f5c2633e60496dbafc0071dcd72
+    dhash: c7c4d592bf02cf508ee0e6f0cfecac7ec8aea554a078eb5ab14ab138b33a3391
+    art_dhash: 9f889f4a167236e28eface34cd5887f915b94db55d5dcc5d8e77a2b3909bcc6f
 - card_id: arrows_from_the_woods
   printing_id: shadowlands
   files:
   - role: front
     file: arrows_from_the_woods.jpg
     sha256: 7e8dcd9835b764d4414ec50634353c18a931f8329dec0117c29b5768c96f9bd2
+    dhash: c7c49cc29f42ae48d89ce864cc7ac196cd14d954a278f35ab5dab178b3383391
+    art_dhash: be44cc67e977f0cf39db916bd2779c7d8868943eaaeaabaa898b991aab4f39aa
 - card_id: ashigaru_shl
   printing_id: shadowlands
   files:
   - role: front
     file: ashigaru.jpg
     sha256: b15636e66ed9b7ce7e6e7fed470da23bca2e66fc24609f1133311adac80029ad
+    dhash: 3792d0fcc4fce4e0c114c10cc1f2c2dac024f190b690eb38ec78e838b450039f
+    art_dhash: 8cf885f105cd0101616b41564145030505b8017082f844f804f5006d243b80a7
 - card_id: ashlim
   printing_id: shadowlands
   files:
   - role: front
     file: ashlim.jpg
     sha256: eda4dc069ed875379970d560f73f05d7a8d9dc370815840be240936c5540f6c2
+    dhash: bd708de4c22cab60b540b394b740d4c8dbb0b350b692a498ad88ad58b4483399
+    art_dhash: d934b2368962ef6ae1926592b7923728653665522c40a9458b486b0a728ab2d2
 - card_id: balash
   printing_id: shadowlands
   files:
   - role: front
     file: balash.jpg
     sha256: f3143b5cd6c3e4decbfdf7a9bc6f6d38de5b4ae285fbc9814843e084e57e0850
+    dhash: 35c19b84cc6ced02cb18ef48a288f588c9a0f310b690b1b2ad2aad1ab4c8331d
+    art_dhash: cd21994d9b19920c5d5819d2972ec756caccc54cd4cc69c5e919b191b1529654
 - card_id: bayushi_aramoro
   printing_id: shadowlands
   files:
   - role: front
     file: bayushi_aramoro.jpg
     sha256: f062ae97c2e315a446f532d5b98b86f989b2a366d9d899c753bb7f05895a7e1a
+    dhash: 94f1e514c72cf628cfa4e960bb20f1e0c58cb670b690b328aa38e268e548438d
+    art_dhash: ecd4c4568d939535ecd5d0d5db78dab2e2305338c5f425b933e5abe7cb17ad1c
 - card_id: bayushi_goshiu
   printing_id: shadowlands
   files:
   - role: front
     file: bayushi_goshiu.jpg
     sha256: c9f95ac3938f66656225ea14cab3142290d5d9df2326ea502233a0d2f663d024
+    dhash: b4f1c538c75cb5c8f37466f0b169f262f4627274f690e2687a38e4e8f4d0439d
+    art_dhash: eee4cb76e72ac27a4fb9c478b6d2b4cce4ecc334c6b3f231ec31a471a1f1d07b
 - card_id: bayushi_hisa
   printing_id: shadowlands
   files:
   - role: front
     file: bayushi_hisa.jpg
     sha256: 9cb4f8ba5420115ff9bcb6289248c697faa5b8b5782ffef0ddbdb93840ebad3c
+    dhash: 94f1e7b4c70ce1c2cce2e390b9789abaf876b052b690b330b878e368f6c8439d
+    art_dhash: e9c0d340bce51c708ab0cf83c7c8e7bcf17c37743ab932b5f8a5b971f069b0f9
 - card_id: bayushi_kyoto
   printing_id: shadowlands
   files:
   - role: front
     file: bayushi_kyoto.jpg
     sha256: fd8c0b8e7391281af262ea8afc154c77f64c354834ad77ae4b8cb7c1903f8e63
+    dhash: 9fd1f4b0c62cb552875af70ca71de78aca5ee274f692a3a8fe38e5e8a4d043dd
+    art_dhash: 6059cd29cd25a52dad05fe45af06c70ecf8ecf8ecf878f879f059a479a4f8a6b
 - card_id: bayushi_supai
   printing_id: shadowlands
   files:
   - role: front
     file: bayushi_supai.jpg
     sha256: da2419b3803f64903a050932541f662f5b05b4c58bd008a8cb0fdaa4d27d4b0d
+    dhash: bbd296f6c03cf13283229f029e829e329c9ad938b6d2eb38b868a4b8b558039b
+    art_dhash: c119e118c319061037273b813f917ca07a807b2a7c2274ba7698728c749c7d9d
 - card_id: bayushi_tomaru
   printing_id: shadowlands
   files:
   - role: front
     file: bayushi_tomaru.jpg
     sha256: 7c0b31528c08c8d3b15f786b37a0f96cb84da329db1fc74087407688762d677a
+    dhash: b4f1e5b8c65cebe0c6746cb8ad99c5fcc76c7372f692f2207ab0e368f4c0439d
+    art_dhash: d3f493f289724cf94eb99ebc9a5cc9bcc9dccacc994c09b749eba7e78532277a
 - card_id: blood_of_midnight
   printing_id: shadowlands
   files:
   - role: front
     file: blood_of_midnight.jpg
     sha256: 3811f77255526590dbe144229fbb0428a5779e8c6f214782535ba2d7b3300863
+    dhash: 3781cd28ad38d278a7acac589d4cce94db4cf118bcd0b2c8dca8dfc0dee0339f
+    art_dhash: bd38b6746644e794c716cd839ba19a2b9c4dfe3929472ca5bca7decbb64d3b65
 - card_id: call_to_arms
   printing_id: shadowlands
   files:
   - role: front
     file: call_to_arms.jpg
     sha256: a765931f4e45d932bb8224e92a3d8ae0f6a94ea9d0ba8d7f597258c35f4e4909
+    dhash: 4fc4f602be06eb10cab4d78cd68ccb1cc784f958e0f8e7f8a3a8abe8a6583391
+    art_dhash: d50adb198a8d9aab1a9b2a5222ca2bc22ec22e82b6039ecb978a078b0f8333e7
 - card_id: change_of_loyalty
   printing_id: shadowlands
   files:
   - role: front
     file: change_of_loyalty.jpg
     sha256: c9ad4aecf95b2cd93609ecc2335a1d08f7ea6d5e177ff79e734a10550d51ee27
+    dhash: c7c48e8a9f02e1c0ca98cb88c688cb30dd32de18a178b972b552b3f8a33a3391
+    art_dhash: cc88a1609b86980ede9f9757978684858ec5864e86d593299bb1bd1139392ab2
 - card_id: confusion_at_court
   printing_id: shadowlands
   files:
   - role: front
     file: confusion_at_court.jpg
     sha256: db10cc3625a76e81d577103a1ae733cb865ef224d1f3b3d0a913aee42e06bcd7
+    dhash: 47c4df42bf469540b564bb548d9cacb4dc32a97ce0f8e578b13ab178a3583381
+    art_dhash: b15ca151c561e561617b757b796f3b0fab8fbbcdb9d7bd3bccfb1c3d38197929
 - card_id: contemplate_the_void
   printing_id: shadowlands
   files:
   - role: front
     file: contemplate_the_void.jpg
     sha256: 37fdaf62df789ac5aa8f813038848831382415816612dd09834fd0ac78965ddb
+    dhash: 3f80c9aca2aca7069d0adf06fb62f9e6da44f1189ce0d7c0de88dec0cee0339f
+    art_dhash: c5528c4a9f053f013f055d457f833a863b223332e330e0f0f321f9c356953261
 - card_id: corrupted_ground
   printing_id: shadowlands
   files:
   - role: front
     file: corrupted_ground.jpg
     sha256: 22f5687e92ae3274e0038feb7abc9eb4b01a14d5a5dc15fe194fae762f7d1d98
+    dhash: 47c4ebcabe46e898f8baedaae29ad1b29102994ce0f8e168a1f0a378a7583391
+    art_dhash: 94de94dca9ccb89cb6b4caad99a5aaa5c8add5add5ad55952599659d65153395
 - card_id: corrupted_iron_mine
   printing_id: shadowlands
   files:
   - role: front
     file: corrupted_iron_mine.jpg
     sha256: 80ef7a18028c029512c0eaf91c83aa68d1df172676ed5389f0add87489d58a1f
+    dhash: 9a68a9609d62e172d250cc72cc38c638dab4b968fa60fa30f3bce1b8f7b0331f
+    art_dhash: 233c432cc5ac8a2f8c6e0c2d583e70443a2c323d1a1f1a0f124f164b568a9279
 - card_id: court_jester
   printing_id: shadowlands
   files:
   - role: front
     file: court_jester.jpg
     sha256: 17540c7da5435903e2ea16537929a2b571653f4bb9167f9c7cacdd04a57f5ac2
+    dhash: c6c49f32b762a5609de69b26952ccd50cf228f26a078e36ab16ab578932e3399
+    art_dhash: c5728d629ce3b5d1b595b3a937333693b5a73d2e1d2c9d7c9d519d41af152f15
 - card_id: crystal_arrow
   printing_id: shadowlands
   files:
   - role: front
     file: crystal_arrow.jpg
     sha256: d1a3930a1c0abeab18fab976b4f96bf5a98b043db700cc4bf7c562d42ea99df3
+    dhash: 9dd08c64c96cb8f0f364fa40fd78afac9fe8fc68b962bc42b492b552ba6232d1
+    art_dhash: d47cd03ae5f47562a362da61f0c5e2dcf93cff5c3fd65f575fb7a6e637e67de6
 - card_id: dark_divination_shl
   printing_id: shadowlands
   files:
   - role: front
     file: dark_divination.jpg
     sha256: 417be59e51b283aea0b6ea1f3d8bd27b1c07c0b05f1fc551a6d50d1cb8bf814f
+    dhash: bdc0b526af90c3dceb7cc67ce6b0c6d0f198ad32a14aba46b216ab62b13e6191
+    art_dhash: 8f9a8fcfc77f93bfd3deb67e8e3e8e2e866f86d386998658a6d8a668a9ec236c
 - card_id: dark_oracle_of_air
   printing_id: shadowlands
   files:
   - role: front
     file: dark_oracle_of_air.jpg
     sha256: b88c31f6088bc7a272fd07049106df535406eda1b7f8059a4f7913e6e47d96d3
+    dhash: 9a49aad8bea0f518f45cf45cf0ccf20cf20cbb08da40f2d8f25ce9b0f530039d
+    art_dhash: 5b27d827c8364a274a27c827d827c9a6c9c3496164c964c1465ac40f442b444b
 - card_id: dark_oracle_of_earth
   printing_id: shadowlands
   files:
   - role: front
     file: dark_oracle_of_earth.jpg
     sha256: 99b137254b2e2ef30e9f39c7f02c61f8066a41fa215a6f15aff5c0c76569ea0e
+    dhash: aa48aa589c40f316b16abdf0c5b0a7a8cfe8f3d8dac4f2d8fa54ebb4f5b0039d
+    art_dhash: 9755cd66d162535ad3b2b1b4d9d8f17ce97d9f9c998e5b8c9ad59fd22fee1f54
 - card_id: dark_oracle_of_fire
   printing_id: shadowlands
   files:
   - role: front
     file: dark_oracle_of_fire.jpg
     sha256: 724f9b170b7394ce3394cef13b79006f7754f85e51aed5e505d05e5bf2019377
+    dhash: aa40aad89ec0ed88f1b6d8e4d560f1b4f1f0f9d8dac4e258f2b4ebb4f530039d
+    art_dhash: 3d837d86d984c0ccc1d9a1f961d54df54db54dba4db86999c9b4d1acc1bdb1ec
 - card_id: dark_oracle_of_water
   printing_id: shadowlands
   files:
   - role: front
     file: dark_oracle_of_water.jpg
     sha256: 22031dd27325685af0f0160c0e5f135cd17e3417c19dbbb8bb0991c8a471a28d
+    dhash: ba48a2d8bde0fc42be9ad43af908e450e450b948da44f250fa64ebb4f530239d
+    art_dhash: b660f023fc85ee96f68cec4aca56ea4ff22ae333bd2689e6e12418a408241d2d
 - card_id: darkness_feeds
   printing_id: shadowlands
   files:
   - role: front
     file: darkness_feeds.jpg
     sha256: b501307fd56fd67822cb82a700e40b7a52b4b9d8e7f92c70a9b1641655f62085
+    dhash: c7c49f529f42e278c45cf88ccec4ca449b5cbc5ca178e37ab59ab9f8a33a3391
+    art_dhash: c268a63cbe3cb84ea476d137e9438c87962b86e3ae63b46b14ab9b37b3494ecb
 - card_id: dashmar
   printing_id: shadowlands
   files:
   - role: front
     file: dashmar.jpg
     sha256: 05740c1535d7ae3b8f3ea929e481c06cf82542cdbb466a3c4bb65b078d6c488f
+    dhash: 3de18b94c66cbd9ad990b9a8a8d8d9b0e360b340b692a5b8ada8bd98b4d0339d
+    art_dhash: db8cf988b19ab398339c7330f3e6e0e458ec7aa8f9a8f9d9e2f9e2328262c765
 - card_id: defend_your_honor
   printing_id: shadowlands
   files:
   - role: front
     file: defend_your_honor.jpg
     sha256: bbb6a2038f98d95a87ca8bfa93fb42bdd639763b7f496cd55d73946e95ff39bf
+    dhash: c6c49e82bf06f192fb3ccd38f5b0f18adb82f170a078e36ab13ab378930a3399
+    art_dhash: e3c8e9a8eb59eb2eaa1c991ca99cb99eeb9ecb99e5d1f3c7c58b6587a1835b99
 - card_id: desperate_measures
   printing_id: shadowlands
   files:
   - role: front
     file: desperate_measures.jpg
     sha256: 138e8e1cd394b4572ff5efa62243db3aaec64f088736cdb86bc259694063579d
+    dhash: afc0b75aa396b1fab9d4bfe8b7e289ea9fd2b4c68478a980a0a8a078a0c2b119
+    art_dhash: c9deb1f9dadcf4e9edeabffaaf60db54efd6efd085d42354ba30dfe8fee85dc1
 - card_id: doji_hoturi_experienced
   printing_id: shadowlands
   files:
   - role: front
     file: doji_hoturi_experienced.jpg
     sha256: 097d082b5838a8b6a1137d1e0a8ea9be8c0270cf20de50771d66a2a38cb192d2
+    dhash: b7e083c8866ee892dc62bcecb884cc96b27eb174b692a5b2a15aa522b0f24315
+    art_dhash: c789d189b0f9b863f873f8e578e730cb704b798399ab08a39e597279426f6127
 - card_id: doji_house_guard
   printing_id: shadowlands
   files:
   - role: front
     file: doji_house_guard.jpg
     sha256: be468ca1babef261379bac09fcb70915f6e2c3cf814ef79178df289c2bef5707
+    dhash: b7d284b6c43cf0f8d278e534b230e228db88d130b6d0a968acb0b238b558039b
+    art_dhash: e0a8eabef036e774a57ea55a281b6c1be619f418d61c8716a6375e477344329d
 - card_id: doom_of_the_crab
   printing_id: shadowlands
   files:
   - role: front
     file: doom_of_the_crab.jpg
     sha256: b498e3b5b9fb156633fc456c88e0428923e2ab4beac4459f87717707d69e5bd2
+    dhash: bfc0b550a516a7d8cf98c788c744ab5ca6749d94a478a1f8a808a138a4722338
+    art_dhash: c5461b6207cc1bca1bc61fc62dc62da185e387469745df54ce654e692e31591d
 - card_id: doom_of_the_crane
   printing_id: shadowlands
   files:
   - role: front
     file: doom_of_the_crane.jpg
     sha256: dbe9406df4827d711655c2e6b1a52688c5c07cdfc25cb0cd691c4500fa111b26
+    dhash: df80a490a586ba1089989f889d0c8d0cfb8ca1cca978a968aa10a498a43a2219
+    art_dhash: f318b658b41c99ce99f21bc23f86acc5b99bb1753d669906d904e380d28652a7
 - card_id: doom_of_the_dragon
   printing_id: shadowlands
   files:
   - role: front
     file: doom_of_the_dragon.jpg
     sha256: 2d374c8659fe327e8cf60e788468fcd34da8edced97830375d3e111176426d95
+    dhash: bfc0b4aa8596977ad65acef293ee91e6c096a6948078b1b0aa68a4a8a2f2b319
+    art_dhash: af6aef4fa74aa74aa64696da8db1a6f23371da778b726955a94998e8b289618b
 - card_id: doom_of_the_lion
   printing_id: shadowlands
   files:
   - role: front
     file: doom_of_the_lion.jpg
     sha256: b8014a5510bcba460f1ea0c1531064b6c9c1b88c1fb2b4154b246f10839db248
+    dhash: bf80af48818693a4b3b4b3a4b386b756b756b444a078b520a888a428a442a319
+    art_dhash: 63dbe393e3b562bd62adeb9de391e3d3e0c9e759e719e728e72be32be32d6f29
 - card_id: doom_of_the_naga
   printing_id: shadowlands
   files:
   - role: front
     file: doom_of_the_naga.jpg
     sha256: c735aae9aac6dcd40500b803739e5941fd9d2620f53623461fb299ab3f231f46
+    dhash: 9f80b510af868e828e84a6aab9f2b8f290fa94e48478a9f0a810a038a072b319
+    art_dhash: 5e8abe81de815e858ed5469446b4d5d0f178c2f8e4d8b8f490fca0af86de2631
 - card_id: doom_of_the_phoenix
   printing_id: shadowlands
   files:
   - role: front
     file: doom_of_the_phoenix.jpg
     sha256: 49349b0025cfebf01395b96151fd3594bd8794cc6e558170b38f98f6f663ec35
+    dhash: af80aca0a446ad1aac7a8cfca4d0b4709a70b8c0a578b288a290a098a45ab319
+    art_dhash: 5bcc5b0cbd2cd93c98554c7e8cf796efcaedc87ccb3cea3cf43c663cfa5c7559
 - card_id: doom_of_the_scorpion
   printing_id: shadowlands
   files:
   - role: front
     file: doom_of_the_scorpion.jpg
     sha256: e432412e6049023ad5ac042868e117a76a5524e0b094ab7f92836764a752ac74
+    dhash: f7c0a4cca486a606a63aaeb6ac32a856b846b34ca078a958a250a138a0762339
+    art_dhash: c605c502c51ad54a968896cb9e59cc4a9c9a9a1ad958d8acd468d87ba2436307
 - card_id: doom_of_the_unicorn
   printing_id: shadowlands
   files:
   - role: front
     file: doom_of_the_unicorn.jpg
     sha256: ac5e5bbb797a4076003121cc805a13694e772b7aca7b5269bd82db5cb8498df9
+    dhash: bf80a4a8a186a37ab63aa61ab72a8faa99acb18c8078baf0a090a428a05ab119
+    art_dhash: c536855ea61dee1fef16cb2ceaa6a796af16ef52ca549cb1159a9493adc561a7
 - card_id: earthworks
   printing_id: shadowlands
   files:
   - role: front
     file: earthworks.jpg
     sha256: 2cd91bd091ab3c652260ac42d676de94069e4128ebee4de2b66c3579f976b212
+    dhash: 9a48a8a8bea0e898e534e154e930f40ce604bb48dac0fa50eb68e9b8f530239d
+    art_dhash: b086188e9985914d99190d2c332cd32c2bac73ac22b5d93541176aa79dc05440
 - card_id: enough_talk
   printing_id: shadowlands
   files:
   - role: front
     file: enough_talk.jpg
     sha256: d3d1a6297e92289af2c655356475b6fdcd7c9f94553f7ba1d9914574f09ccde7
+    dhash: c6c49712bf06b658e438f1c8d558c27cc664d36ca078eb6ab1aaa178a31a3391
+    art_dhash: ec4cee5cec4cccdce9bceb3e6364e4c4c95c8959b233026fc34d8e478e53a771
 - card_id: evil_ward
   printing_id: shadowlands
   files:
   - role: front
     file: evil_ward.jpg
     sha256: eb623981176f0cbac11d6cb221d8105a966803db0d01c562fdd1b78cdef58f22
+    dhash: 95c0f368a868c4ccd484d758da60ca70e6d0f5189ce0d4e0dd58dce0cee0339f
+    art_dhash: cc26c8e7a6c79eb324836803298ccb4ca26cb6643664d66496a01a289a290e49
 - card_id: false_alliance
   printing_id: shadowlands
   files:
   - role: front
     file: false_alliance.jpg
     sha256: b026d6dd3e7789561f21be6de3cea7c0ad6c94d03f7df95b18b34bf8891e8a89
+    dhash: c7c496429f02f418ed1cce44cf2cc758c73cdf3ca078f172b13ab3d8b3383399
+    art_dhash: ef4cac1ce59bdd5b99971c57de8bdaa35d374b5b8b15cd51cf6bdf32af2fad27
 - card_id: festering_pit_of_fu_leng
   printing_id: shadowlands
   files:
   - role: front
     file: festering_pit_of_fu_leng.jpg
     sha256: a121c94acde369e7f00c504b4cba95be23f64129d2ce7f8c220a9b444b595ddc
+    dhash: aa40aa68bbb0fc60f8c0fd10e554e3b0e798fb58dac4f2b0fa6cebb8f530039d
+    art_dhash: d968f228f2e075e5b5a3730a6c7528a9ad688ca549b62b321d100a980988094d
 - card_id: final_charge
   printing_id: shadowlands
   files:
   - role: front
     file: final_charge.jpg
     sha256: 8d2f0d005dce01db99b3f0bf06db4eda2b4c0065e3613f4bec538993451caff4
+    dhash: c7c49752bf02eaf0c5f4ddf099f09af2eb52a774a078f36ab532b9b8930a3399
+    art_dhash: c6f0f678dcf8cd9b89b1b578b57811f231e828f836fdb6bd16b9726cdaa94e79
 - card_id: force_of_will
   printing_id: shadowlands
   files:
   - role: front
     file: force_of_will.jpg
     sha256: 3cfa596c41b41973f64370e3b0ce8e60353d9e0a2b3e2d7023734457d9903a19
+    dhash: 9dc1f6988aecc7cecdc6cf86e530ee2ce26cf518dce0d288d918de40cee0339f
+    art_dhash: 96e395c78d868f4a9bc88b818f218fa99f998d998d398e129cb39e329b368a23
 - card_id: forced_march
   printing_id: shadowlands
   files:
   - role: front
     file: forced_march.jpg
     sha256: 73440e61cfd72f9604910aa1a0198c737314e2efeb8657b04d366c3cd142c048
+    dhash: c6c4b552bf06d9c8d8acf1c4e534f722ef30b764e078ebdab3baa5b8a35a3391
+    art_dhash: f876b189b2bc9893f0d230c3f1c3cdd1cdb1cbabd99beb30e631db38db304eb1
 - card_id: gambling_house
   printing_id: shadowlands
   files:
   - role: front
     file: gambling_house.jpg
     sha256: e963848b51f514e13a705bad65487a6c2f2a55a4970602526e16a7f4d38bcd76
+    dhash: aa48a9a8bf82f202b62ae70af210f304f30cfb08fac0fa50faa4e1b0f530239d
+    art_dhash: e620c650ce54ce5adedadf129b821a02d642c604ce8cc6a8ec31eb61e307ebc7
 - card_id: garegosu_no_bakemono
   printing_id: shadowlands
   files:
   - role: front
     file: garegosu_no_bakemono.jpg
     sha256: 0716d9d50c6eb960f570a0487a1cd70b7e0c88ffaa907115f0609e2e1b28780f
+    dhash: 37d286f6c62cf702e58ae78aa332b2a6a8dad254b690e3a8e5f8f478b558039b
+    art_dhash: ed02cd13cb17898749c8cd930b464d14e736c55bb19e74b3c759cd4c90ca34c9
 - card_id: geisha_house
   printing_id: shadowlands
   files:
   - role: front
     file: geisha_house.jpg
     sha256: be9124e4ecd1a9a7f0a5bf7949f3ffa9d21a0970542f46a32f7e51b6dcc7f5af
+    dhash: 8e48ab409f02e74afe8ad184e464eb0cc78cfbd8dac4faf0f2d8e9b8f530039d
+    art_dhash: 0d628c62acd26cc2fcc3a9c36581e39df19898f82c7a2632269a2706af264f81
 - card_id: goblin_shaman
   printing_id: shadowlands
   files:
   - role: front
     file: goblin_shaman.jpg
     sha256: 2e1ade7fbbcaf3904584fd8cd4ca583322131a2ad595a646e60d1ce5f6ae0e04
+    dhash: 9fb083a8ce7caaa8de60e2e0e560dd54faa4b4d0b690e39ab5b2ebaafcc04389
+    art_dhash: 72949ab5cc692c61366bb6f3c6eece65cce4db60b96939495ac9f6d3f4b35ca6
 - card_id: gust_of_wind
   printing_id: shadowlands
   files:
   - role: front
     file: gust_of_wind.jpg
     sha256: a880dbcbfc790147aaa77af37430bbbd45549c31491e7346785a32deef216291
+    dhash: b5c1f658b9e4d726d3a2ef32a706ce46d45ce818b8e09548dd18da48dee0339f
+    art_dhash: fc907f914b116fc20f92b31cb72c990c9a2dde15ee294b211e218c62b5655463
 - card_id: han_kyu
   printing_id: shadowlands
   files:
   - role: front
     file: han_kyu.jpg
     sha256: ca4f9b1fb86640c09c19c562aa79f19ad95bcdfd980b0720fee71c6d879c80fa
+    dhash: 9dd09a6cc96ce490e49cc69cce1ccc30d460f668b8e2be52a452b152ba2232f3
+    art_dhash: cb9cca9ccc8ed887c89b8c1318d7178f4e0f9c171a18ad99682128712c71ac74
 - card_id: hes_mine
   printing_id: shadowlands
   files:
   - role: front
     file: hes_mine.jpg
     sha256: 85eff03b08df14d6f24f4e5c0b54ff6b2ecf853d5410a82ecb6413f5187f8132
+    dhash: 5fc1fae2be26a95685b4c9ccd8a899d49be4914ce478ebf8a5a8a9f8a3783291
+    art_dhash: 99ead33903b10db185199bb553e75145f2d5f0d4b0f5318a3359a35a22ab62c7
 - card_id: hida_house_guard
   printing_id: shadowlands
   files:
   - role: front
     file: hida_house_guard.jpg
     sha256: d2c7cfa5f4f1d14c31d460578cc6ed1e40df135b934812e8ee7313f503817f59
+    dhash: b7d284f6c0feb162e37cd27895e68706b274f190b6d0a968b438a5b8b558039b
+    art_dhash: ca78ab79ca52db5b8a5e6b16473c4658477065620d838f176e31f839a6a9665b
 - card_id: hida_o_ushi
   printing_id: shadowlands
   files:
   - role: front
     file: hida_o_ushi.jpg
     sha256: f85b0253b8b656534e8c3a2db9ca5641b268bb08867857fbcd2e86b51fba779a
+    dhash: b7e183a4862cec4ad06ca470a649b448952cb670b692adaaa670ae60b440324f
+    art_dhash: d8349827b267a47764e7ecebce32cc70ce4ccc6ced2c6c65ad472f17ad73d492
 - card_id: hiruma_kage
   printing_id: shadowlands
   files:
   - role: front
     file: hiruma_kage.jpg
     sha256: d8be66d19a965807cb711d612d968a1a36d346d486a5e5ce30454f98d160317c
+    dhash: 35e3a7e4875cf0ead234e078b8b8b070d0a4b170b692aa32a670be60b650364b
+    art_dhash: e2b4d476a392ae914235e27cd87cf49cf194f1fce1b8e039e0b1a033a0d3d176
 - card_id: his_most_favored
   printing_id: shadowlands
   files:
   - role: front
     file: his_most_favored.jpg
     sha256: d5765a8291c433ef53a790d1e5a0c9184801ca2ee2882d81b9da4b207d2590e7
+    dhash: c7c49f02bf02b184e4d8ecf4ee64cc4cdc7c944ca078f1eab52ab178932a3389
+    art_dhash: e5a2e581c8c3d54cc8cfd46fd5d99315dae79c739c739867ad27bc372a3b2a77
 - card_id: ikiryo
   printing_id: shadowlands
   files:
   - role: front
     file: ikiryo.jpg
     sha256: 16115ae6f409d38060f7c080a72d7ec87531e70876ee99430b65cb70dd3fc77f
+    dhash: 339084ecc4acb906a32ca5c8a5d4da9e98d4d454b690f338ec28f458b650031f
+    art_dhash: e30bf70ff117cb23c7a2caa6e5a4ddcd8de9a569a589b7af32a334c970eb3c6b
 - card_id: ikoma_kaoku
   printing_id: shadowlands
   files:
   - role: front
     file: ikoma_kaoku.jpg
     sha256: 9a55647a01d478158425d15cf19427339f3d65e285f4767947d36dfdd9cf41b9
+    dhash: bdc0a798877ab0b6ad0a8f0c870e84aa84d28c3cb692b332a49ab2f2b4d2039d
+    art_dhash: 6c7bc89dd9859ba7ba231b930b830b070d170d87b8a38aa38cf58ce58ce92a1b
 - card_id: impassable_terrain
   printing_id: shadowlands
   files:
   - role: front
     file: impassable_terrain.jpg
     sha256: ae34162de11422ceb51f06b3b6350a8c02e2a8543572dfd819a10cd1e5f86859
+    dhash: e6c49e82bf56b838ea1ae60ee90ed90aec3ce174a078f17ab9baa338932a3391
+    art_dhash: c91ad21db61ed61edc0daaabee65cba5c923db0fb98bab878545c435985d54b9
 - card_id: imperial_levying
   printing_id: shadowlands
   files:
   - role: front
     file: imperial_levying.jpg
     sha256: e7a90dee4d4e64c7b638da10ea0fb01e3f1e62aba0dde1a502a8d87f41191e86
+    dhash: bfc0b74aa686b996b9aabc86b996b312a312b3a68078a180a028a158a042b319
+    art_dhash: facca9c1e1d9f992f896fc83ec9af993f3c7d34de309e30de32ec389c3a84b9b
 - card_id: isawa_tadaka_experienced
   printing_id: shadowlands
   files:
   - role: front
     file: isawa_tadaka_experienced.jpg
     sha256: ce5402d5b44fb4e592b54e219e8acdcc1db0c40717bc6de2e4f1f5ce082a005f
+    dhash: b3c3a794872cac868edaae8c9a28ba62a1a29334b692aba0a9d8a6d8b4d2039f
+    art_dhash: 6d83c4199c0d544da6c9cec5de26360e6a367326b430b671f651e553908a24e9
 - card_id: isha
   printing_id: shadowlands
   files:
   - role: front
     file: isha.jpg
     sha256: a60bf2c7ab7919e164689a3182d4645ea64796b9f248557a0d4b6059fd583c44
+    dhash: bdf18e96ce6cb926f0caa14c9096a1669832b270b692a5b8ada8a998b0e8339d
+    art_dhash: d312d555a464a4c4c16cc347cb46416a69db42838d63c4e25332709a207b3c31
 - card_id: jade_arrow
   printing_id: shadowlands
   files:
   - role: front
     file: jade_arrow.jpg
     sha256: 0e9302d920f47904312165862b0d77f6dc9c8b745cabf319ca64d19169b9bdef
+    dhash: 9fc09aacc96cbfe0bfacbf8cf73caf48acc49660b8e2bd62b452b4d2ba6232d3
+    art_dhash: efd49ff0ffb0ff97efb3ff855f976f978f13c61f7767bce78b729d38cda10b61
 - card_id: jade_goblet
   printing_id: shadowlands
   files:
   - role: front
     file: jade_goblet.jpg
     sha256: 915c47cf77d11dccc733a7b7edd22238b1b910725f2f2eb8f7d6dcfea4aa4983
+    dhash: 9dc09a64c86c9f06b406bb229d869b828dc69de0b9e2b672b552b552ba6232e3
+    art_dhash: 3f013a01f111cd51ec517611b7995b993d993d993b93778b4309dbc539a17ff9
 - card_id: kakita_torikago
   printing_id: shadowlands
   files:
   - role: front
     file: kakita_torikago.jpg
     sha256: 42a4a547a5025b3c11934ca1b42aa66f7caedd6809011681b9dcb513862a7c03
+    dhash: bfc1a7a8875cb79a8e8a9f469e64aaf2ac72b9e0b692a33aa38aa32ab0f2039d
+    art_dhash: 2d9d6f4cdf869e86bec61f431f237f6339223ea8b6a8d36cd8b8da38dc7078f5
 - card_id: kakita_yogoso
   printing_id: shadowlands
   files:
   - role: front
     file: kakita_yogoso.jpg
     sha256: 48ca3cbf5a44a8f746cc3394dd94216f96648a1542d0f4bd4c1272705f9ffe2f
+    dhash: b7e087588778e290d290b6d0a6d0ce54deecbe38b692b33aa732a2e2b5521395
+    art_dhash: d694869ba6d9e69d6cddeed9eedacedacecace8c8e4cae59be711ef71ea73eb6
 - card_id: kitsu_motso
   printing_id: shadowlands
   files:
   - role: front
     file: kitsu_motso.jpg
     sha256: cf827507d3608f42c0fcb2c713a153b228c808a2e8fb696d40d1f45f7aea88b2
+    dhash: bdd0a31aa3789fa0bbc48dc89780b380b7c4a25cb692a0eaacdaa5e894d2039d
+    art_dhash: 2b945df25f63b3e5bbc55dc52dcc6dc06d986fd8cfd0e705dfa1cfc36f6324c6
 - card_id: kolat_oyabun
   printing_id: shadowlands
   files:
   - role: front
     file: kolat_oyabun.jpg
     sha256: 7f0f0839a4de1c094372042f601b67ff610e59f338f52611dbb6d5469363b3b6
+    dhash: aee8e6b8bf40e7e0e578d538d3b8cf38ef10fb58fac0fa70eaf8e3b0e530039f
+    art_dhash: 8eda92c983b79b3f9b359192521acb1ecf9e6717645a4d167a5f72cc76266d24
 - card_id: kumo
   printing_id: shadowlands
   files:
   - role: front
     file: kumo.jpg
     sha256: 0abfe4d79924e3edff1262850347953a550fb84d171bca1202bd5c317947c805
+    dhash: 97a49da8cc4cbb48f4ccf250af30cc70e754f334b690e5aaa4b0e3b0e4c02393
+    art_dhash: 7354db0fe9a7e5e7e54da6cde35ade29da34ba3cba69ba29daab9e5a8e93d712
 - card_id: levy_troops
   printing_id: shadowlands
   files:
   - role: front
     file: levy_troops.jpg
     sha256: d6098a155a2546fd710389f0841f28fc6e7339c22ea5d3f74d4a2f5c5c0684ec
+    dhash: c7c49e829f02f420adc4c4f6c8e6f030b6d48e4ca178b372b12ab578933a3389
+    art_dhash: e030cc726ea279ebcd898ca986f9815396b38aa3a0baf05ce81d4e7df4c9b4eb
 - card_id: mamoru
   printing_id: shadowlands
   files:
   - role: front
     file: mamoru.jpg
     sha256: 256114c704799933a98f61483520a54d714b959e4c8c5b6113f7c87821175f03
+    dhash: 9db0cbb0ce6caec0f4e6e4aca4d6ec92cce4b4d0b690e3b0a5b0eaa0f4d8039b
+    art_dhash: 4fc69c67cdd3ac73e4e7c827c8eec867c9aada8ac899b8d9fce3bcf3dcf3dc64
 - card_id: mantis_bushi
   printing_id: shadowlands
   files:
   - role: front
     file: mantis_bushi.jpg
     sha256: 3e5192376bdff3571e930d89a282979bc960dc4e1d4f848bf83ca50ee98e4d55
+    dhash: 37d296d6c77eff22fb22d13acb12d9329b32db30b6d2a338a8b0b2a8b558039b
+    art_dhash: ff31ff31f731f711f310f334d334a31cb32c332c33283518351c651c711c3319
 - card_id: mara
   printing_id: shadowlands
   files:
   - role: front
     file: mara.jpg
     sha256: 57e5272b47a2aeeab93d65e0b35151b806773d272fad7aeda44b54ad05f23d1c
+    dhash: bdc89d94cc6cad42ab52a4d0a988c52cd624b064b692b1b0bd90a998b6c82b9d
+    art_dhash: db72d350d750d621d2684c5acab6caaa608ad186c92e458f85a5643bbf2364b3
 - card_id: matsu_chokoku
   printing_id: shadowlands
   files:
   - role: front
     file: matsu_chokoku.jpg
     sha256: b6fe7eb9383968b5f31be7425e9a501ecd1571d82aa5695e9885a74c100b2144
+    dhash: bdd0a79aa748ac30fc74b428a45cf09ca09ea23cb692b3b2ae8aa24ab5d2039d
+    art_dhash: 4834d03ab06aa8bafc3b603b7c146e06544a5056d04ae08fa08da5a780c96299
 - card_id: matsu_house_guard
   printing_id: shadowlands
   files:
   - role: front
     file: matsu_house_guard.jpg
     sha256: 955cbf65cd7052874b7a9667cc981e18ea22b71ccd369925fa8dbf568dd0ce6b
+    dhash: b7d286f6c67ce0c0d868f944ba4cf8da994ed130b6d2a968ac70b138b558039b
+    art_dhash: c9d0c866d0e950f6b373f2e37365b1e9f2a9922772adb623d0ec906e2b733b15
 - card_id: minor_oni_servant
   printing_id: shadowlands
   files:
   - role: front
     file: minor_oni_servant.jpg
     sha256: 90599e7f444736b4476e2d063a6e1070984ad27a3ba6682fdeb4641a8224f8c8
+    dhash: 33d296f6c63cf1f0c17ca966a72eb074be78f458b690e3b8e8a8e070b558031b
+    art_dhash: ea88e5f0613c113e817f8971b54cfbb2ef0e8b32632ef01bfcbfee79fe5cbc6e
 - card_id: mirumoto_hitomi_experienced
   printing_id: shadowlands
   files:
   - role: front
     file: mirumoto_hitomi_experienced.jpg
     sha256: 50de591597633872d7118c2e8818241216bc94c0a72f41dcedcfc0486bad9780
+    dhash: ef80a79a862ab416ae8a9e849b8e89dea1b693a49692a5baa55aa3b290f2038d
+    art_dhash: 6c4bce2dcc859e879b833a832ca339c736973d9799c7996f9a7552f565db21f3
 - card_id: mirumoto_house_guard
   printing_id: shadowlands
   files:
   - role: front
     file: mirumoto_house_guard.jpg
     sha256: 2174197356161e63e881122b919ba7d643f58e2e4e802303aaee5abab78009f4
+    dhash: b29286fcc67ce890d838e810cc98e7c0a70cf310b690e928bca8e938b5500393
+    art_dhash: a8c0b8d8109c213e290ba8099108c84978cc7c840f85c7e0cf48cd4fcf4b5754
 - card_id: mirumoto_taki
   printing_id: shadowlands
   files:
   - role: front
     file: mirumoto_taki.jpg
     sha256: f287a727cf2170f9ae448bfe77e95ad455bc577a326612581af1388f58117145
+    dhash: ad90a79aa61ab798d2bcc5bc8a60a2d287a693a49692b2baa66aa52890f2038d
+    art_dhash: ffcc538fc38fa6bd40bd44bf45be1978127c2270a345c2f904e94b974f9335e7
 - card_id: mountain_goblin
   printing_id: shadowlands
   files:
   - role: front
     file: mountain_goblin.jpg
     sha256: 2ed33d40b584258dda6d6b8ebcd89b6baef3e9ca90a361e7fea1db36e781e6e6
+    dhash: 9f90c794c73cecc8d71cf338b1f8f0f8e9b4b378b652b198a490aad0b4c8239f
+    art_dhash: d8d6d4ebf46baf0da71de79cd336c516c176f0bcf0fef47de6cdb991929ad396
 - card_id: nageteppo
   printing_id: shadowlands
   files:
   - role: front
     file: nageteppo.jpg
     sha256: bda026ee488699ec15f7346c52b5eef02a15c42551a49d0bb717ecf5f22b0867
+    dhash: 97d08ae4c96ca660c760c7c0c3c0cb00de00f668b8e2bcf2b452b5d2b36232f3
+    art_dhash: a6789eb08e700670137887e9a6e0a7708fc887c81b801a0097002602ac01b831
 - card_id: new_years_celebration
   printing_id: shadowlands
   files:
   - role: front
     file: new_years_celebration.jpg
     sha256: 5a20513a9c841df38f9f55b9f4297a24643bc3fd52d84cb58afcce4b63b685c8
+    dhash: bfc0aa2a848689ceb45aae7aba56b176927e94548478a180aa40a408a25ab319
+    art_dhash: 516613652532ac66825cce4c7616361572e97223e43be5ba953bb03ba5362633
 - card_id: obsidian_mirror
   printing_id: shadowlands
   files:
   - role: front
     file: obsidian_mirror.jpg
     sha256: 4a24402bfaecf8102610d00a8f58d9e7bc83b39e6967bf5d0482b93cc60f7ad0
+    dhash: 9fd18e6289ec88f2a976a36abb268d868ef69734b0e2be62b452b5c2ba623af3
+    art_dhash: b479baf5907b931a9653d745e335e3346355735533d53d91b9c99cd994514e69
 - card_id: oni_no_kamu
   printing_id: shadowlands
   files:
   - role: front
     file: oni_no_kamu.jpg
     sha256: d8297a63ee17c19d853ec47d50ae95fbc2bcd68662dc2ed10bd631658f62fba5
+    dhash: 9fb083b0c62caf00fe54e75cac94e54ccb24b370b690a5f0a498a350acd8239b
+    art_dhash: 6f24df32da7aba7bae57ca4bc64eccc8ecce4c9acd6fcd67860796b3353396a6
 - card_id: oni_no_ogon
   printing_id: shadowlands
   files:
   - role: front
     file: oni_no_ogon.jpg
     sha256: c2e377535e3a9c0fbd1fadb7b19659015a11d4b04047230aca2bfdda7dd28280
+    dhash: 9d9087b0c62c9c16eb0ab498b2c0c6a2e6eab4f4b652a1b0a5f0aba0b4c02399
+    art_dhash: 7c0b9c059e05ba0752c6da4eec8c64c846624ec48a952ab05ca04ca4c4a5cca9
 - card_id: oni_no_sanru
   printing_id: shadowlands
   files:
   - role: front
     file: oni_no_sanru.jpg
     sha256: 849dfddc2f06382b62d46e39a8992413cd2fa91eeedee361411d28bb4e109f07
+    dhash: 33a097288478bb62d8627404fa84f242ce1ee124b69063b2e5aa6aaa64c8639d
+    art_dhash: d531636472627da16d22e403fc82ec03b88bb6c3b66166066a09390f2c93c752
 - card_id: otaku_kamoko_experienced
   printing_id: shadowlands
   files:
   - role: front
     file: otaku_kamoko_experienced.jpg
     sha256: 0d64dd8bd5851bbb888de141427d60605950ad3ecccb18d0f348c542fcbda9dc
+    dhash: 9f80a798c63ca4f0acb4d920b590bf34bcbc9af4b692a3aaaa58a608b652439d
+    art_dhash: cce88cea99f25cd996d5b5b563224da86c94718df315be53ba1bfd5dac4a3aaf
 - card_id: otaku_kojiro
   printing_id: shadowlands
   files:
   - role: front
     file: otaku_kojiro.jpg
     sha256: 244b8612f16a55911a41292a98d74dc23add9b2e78d8bb4c8283624f1422b7bd
+    dhash: 83d0a714876cbfd0c2ccecc8ae68c72cc96ea2c4b692aaa8aa68a698b652439d
+    art_dhash: fed0dbcaa96aa6c5d4c7dccedc46544652467e74af5547178e1757752367b8e7
 - card_id: pearl_bed
   printing_id: shadowlands
   files:
   - role: front
     file: pearl_bed.jpg
     sha256: f1a1afc3222d9eb79ada7c3cf4f7dee1de891f740c1c96f67406c8494807d843
+    dhash: 9a68ab209f02bf12fa12fcc8f4a09aace70cbb08fa40f250f33ce1b8f730339f
+    art_dhash: 7b06df0cee84e60cb24c92d19ae2d9a6dbb75a94d2b1785964d1eac3dfb29707
 - card_id: pennaggolan
   printing_id: shadowlands
   files:
   - role: front
     file: pennaggolan.jpg
     sha256: 767c5d0caa9b5f84438805d35b112528bc8104e0957cfdc5231d08bbf9bf4da9
+    dhash: 9fb097a8c66cef20cfa4edb0e7b0fb24db24f3b0b69063aaecb069aa74c0439b
+    art_dhash: dfa40fa617a21bb315b19da8d9a8cb28ce38e3b8f2b176b1733332233623d6a4
 - card_id: plague_zombies
   printing_id: shadowlands
   files:
   - role: front
     file: plague_zombies.jpg
     sha256: 8db766e5bf26ccfca8f5e2d1ad0cf852e6910edbadd9883a6e388dde05ceacfa
+    dhash: b3d286f6c37cf182d922d9aab0c69d169182d710b6d2a328a830b1f8b558039b
+    art_dhash: e1a4a1a1a1cc6220510431a43bb64b72e343285332c92b4bdd3ab9a463e0669d
 - card_id: plea_of_the_peasants
   printing_id: shadowlands
   files:
   - role: front
     file: plea_of_the_peasants.jpg
     sha256: cb71f0b5a63bee71dbe169163b0fbfce3de1494f111379571dacaf433ae8d86d
+    dhash: c6c49e82bf46f424c784f126f944f148f7b4b974a078f7babbdab338930a3399
+    art_dhash: f532e4a38ea3cfc3c793e331ebb1c931f1437153f12de0c5e76de7b5ed9b7999
 - card_id: porcelain_mask_of_fu_leng
   printing_id: shadowlands
   files:
   - role: front
     file: porcelain_mask_of_fu_leng.jpg
     sha256: 54330a7a6f6f913044a78fd1abbc75573f51c463e217db682b9e1fe0f1f85fd6
+    dhash: 1fd18a62c96caf10cf48f7e4b9448b0a9b98f138b0e2bac2b542b592bb223af3
+    art_dhash: fe1cbe0c9f4a1f449f644fe26ff2f9f2f1e3f3631f239b01d748354c9ecce35c
 - card_id: qamar
   printing_id: shadowlands
   files:
   - role: front
     file: qamar.jpg
     sha256: a856576ce8b73546a3cbd8a85ba8e9735bca503f06a5f9086b635ab52e75c892
+    dhash: 3de18d94c46ce998cec8a4d8bbc49996d2f69670b692abb8a498a8b8b4d833dd
+    art_dhash: c5ac918cb7a29ee61de44cccecce45ca74d25acae993312b11e92499a4f3b676
 - card_id: rampant_plague
   printing_id: shadowlands
   files:
   - role: front
     file: rampant_plague.jpg
     sha256: 9d5da0a55eaa99aded34b75d7150ba4678b6043de22dfeb8cf49ec2d5664a817
+    dhash: afc0aaaa84969616bc32be62be52a712b7c28cc68178a4d0aa20a158a45ab319
+    art_dhash: 2629651c64487e3870307c7076617660764c5e1c9738bfc8d7cceee4eee439e5
 - card_id: ratling_conscripts
   printing_id: shadowlands
   files:
   - role: front
     file: ratling_conscripts.jpg
     sha256: 2f68d4500cb805d26eb990512b820df5f92d96224713e2cf19a2adb6bac29792
+    dhash: b2d286d6c7fcbdf09ea29eb8aadca78ca654d1b4b6d0aba8b8b0b4f8b558039b
+    art_dhash: 7b98ddb1dd9994b94eb14ea6ae9e529e544ed66f4f2f4f97a2c7ce5387512b2f
 - card_id: ratling_scavenger
   printing_id: shadowlands
   files:
   - role: front
     file: ratling_scavenger.jpg
     sha256: d4bd59d34700fdd73caa19378ee8014b0dac205b0c93892e574c95238ad29852
+    dhash: 9fb087a8c64ceb42f690b980b180a9a8cab2f2b0b690f3b2a4b8e2b8f4c00399
+    art_dhash: 8f619343b84aa592e654fb4afb926191e192e9d2d1d3d555d85594d9b6f8b6d4
 - card_id: ratling_thief
   printing_id: shadowlands
   files:
   - role: front
     file: ratling_thief.jpg
     sha256: 302c6ebcf95384deac5065ee4a3e1b58082b27b4b332122d3719a1ac2be6b163
+    dhash: 9ba09738c66ca356070a0c8c9c941d82bc9abe34b69063a2e0c263aa70f06399
+    art_dhash: 66e9c74dc70d8f8d8d8f0cc75cc27d837c8b5c8bbd93b891b995badd5a5f3c56
 - card_id: setsuban_festival
   printing_id: shadowlands
   files:
   - role: front
     file: setsuban_festival.jpg
     sha256: 7d29073cf8a6b8b3998e74432a879ae72c319194ddf0bf762b4a19ed89676943
+    dhash: bfc1bf62a142a5bae1b2c5c6cc9ee42aae769c668478a398a058a058a2daa119
+    art_dhash: 6d9c9ddccd98c37085cca5e0b1eb98c994cd8c868d568d55cc55de7596753a29
 - card_id: shabura
   printing_id: shadowlands
   files:
   - role: front
     file: shabura.jpg
     sha256: ec80d010fd4d9f72c624cc76f78253388362cb2a0a39a2c4a48f8243d579dbc2
+    dhash: bd708ba4c36ce590ce64acd8b8e0f58cd29cb130b692a130ad28ad98b4d0239d
+    art_dhash: 910ea9999db31a631c691c4cccd6e8ec4ad4e950e881e507e7076a8f709b5192
 - card_id: shadowlands_madmen
   printing_id: shadowlands
   files:
   - role: front
     file: shadowlands_madmen.jpg
     sha256: 19e7a81c2b08a3aed8081905389ebf1654c16957eb1ff249669770d497558f90
+    dhash: b7d086f6caacf64ae35cc9a4d90cc15c8152f174b690e338ec38e230b358039b
+    art_dhash: e472c566cb46e76b526a9242a52369192bd53747511b53324c4f65cd11a94339
 - card_id: shadowlands_sickness
   printing_id: shadowlands
   files:
   - role: front
     file: shadowlands_sickness.jpg
     sha256: 04cd4bfef0fa055937221fe46b536954d3b2b9756c1100b732b1d4e6d86bdeeb
+    dhash: c7c4de82bf06e396f8a6b0b29076ba64ee0ea92ca078ed7aa3bab170a31a3399
+    art_dhash: c399e3099b61dad3b257e29de2cde4d972f9a86ba47b72778a329b43cb4d4aa3
 - card_id: shadowmadness
   printing_id: shadowlands
   files:
   - role: front
     file: shadowmadness.jpg
     sha256: 3e034fd7d9202c1843bff95165815c3cb1e3fb9cb6408896bae6debcb9749481
+    dhash: c6c49e129f06be12b8c2996a9ab2baa6ac6a8954a078e53ab11ab178932e3399
+    art_dhash: 779abe5dfa79f270d8e27961b365b35cba9cb89879115ac1769278d655145969
 - card_id: shagara
   printing_id: shadowlands
   files:
   - role: front
     file: shagara.jpg
     sha256: 9162596317a964264a443b7f0eabec47266a1353b89692cb6e4bac6607144824
+    dhash: 3de18b94c66cec40d864b818bb10a8c0acd4b710b692b1b0ad1aa998b548239d
+    art_dhash: d8629060a072a4d1749960a6710e7508750a6278d422d2e3dac9d9d9dcc77744
 - card_id: shapeshifting_shl
   printing_id: shadowlands
   files:
   - role: front
     file: shapeshifting.jpg
     sha256: 5249f309b002a06a353ed4102b46f6e505d94b874bb2e2afb64b4c1147dcdb45
+    dhash: bfc0aa46b878f0ecf17cf26ccc44c80cc990ad32a312b9f6b152a4c6b13e6391
+    art_dhash: f076e0f6e063b07fe0ffe179e275e275e667aa63885d98739436908fa28fb3ba
 - card_id: shiba_house_guard
   printing_id: shadowlands
   files:
   - role: front
     file: shiba_house_guard.jpg
     sha256: ca3c18a0e915d9a2d3c59c3933ccb6fbf6e5a99e554c71bf2bf620cf79414b90
+    dhash: b79284bcccbcf982f880f8c0f1a2bac2ba06f310b690e968b8b0a0b8a558039b
+    art_dhash: b5c0b1c1f8d1f8c1fac1f043e2d194a058b1e5a1f691ea41fa41f261f0217493
 - card_id: shiba_tetsu
   printing_id: shadowlands
   files:
   - role: front
     file: shiba_tetsu.jpg
     sha256: df808683310f8642ed77432c35414b17bce0e35418620f2c7f89ce4ae145900f
+    dhash: 37e1a710877ca05ac61aa29cb2e4ba588c7c9370b692a2b0a8cae3b8a4da039f
+    art_dhash: c8698467a4258d0d868d82b5f49ae46bc2c662b2aa4382559a55996b94fb6274
 - card_id: shinjo_house_guard
   printing_id: shadowlands
   files:
   - role: front
     file: shinjo_house_guard.jpg
     sha256: 65c6f509ef62db4a78c8ab5a6841c7a4327b9646de8ec4440b0ee547c927a003
+    dhash: b6d284fe8e7eae32bb3cbabcba1cea18d4b4f150b6d0ab38ac10a138b558039b
+    art_dhash: 9e309e29bca9755df535f415ec9df695d28df30dfd0dd69df40e689aec99a9b9
 - card_id: shinjo_tsuburo
   printing_id: shadowlands
   files:
   - role: front
     file: shinjo_tsuburo.jpg
     sha256: ffd8b03b1db3e5ea9a5f342fd46c6a020c50f6f380e586ae2d971497767b442b
+    dhash: 9fc0a79c876cebc8c674e0b0a158e370b724b634b692a3b8ae68ae98b752439d
+    art_dhash: dbe493caa77a9a79cc79c558c4b8c3acc12ccbccc9cc6359f73de739ef13af17
 - card_id: shosuro_hametsu
   printing_id: shadowlands
   files:
   - role: front
     file: shosuro_hametsu.jpg
     sha256: b30d69ad21fb7fc3e238d435663589cec662965ee52e6de7bd279cdd6edd45a0
+    dhash: 94f0e714c62cd94cee62b3b0b7b0c716c336b212b690b368aa78e2e8f2d0639d
+    art_dhash: bb2e93679a758e55ce14e750e7d4e794e7906718a619850bed0dab1bc6199615
 - card_id: shosuro_taberu
   printing_id: shadowlands
   files:
   - role: front
     file: shosuro_taberu.jpg
     sha256: 8c0e6e335aaf70e2a31667c8295cbaf8e71b7cc3389e6bf9c6a61e08b3762787
+    dhash: 94f1e738c75cf728d73ced58aed8cccccd8ce5d8b690b320b038e168b6404295
+    art_dhash: ae34e6326e1bee1d4a55db6cdbdcddccccccdac699c61cc318d31bd708cb88ce
 - card_id: shosuro_tage
   printing_id: shadowlands
   files:
   - role: front
     file: shosuro_tage.jpg
     sha256: 59a6806af86d70f75195637873de3565e5c3046d1da0c7979fb307fd1238a0c4
+    dhash: 95f1e790c61ce078d47ced18ae19f760d780f532b692a328f2b0e368b4c0439d
+    art_dhash: d97490faa16ac47d6c6ddd2cd90cda0cdd8cd510cf30ef61ebe0afc397c1db04
 - card_id: skeletal_archers
   printing_id: shadowlands
   files:
   - role: front
     file: skeletal_archers.jpg
     sha256: 0fc6d7b1886ff17c914d3d0e046c86933db6bf5f21286eb7efa171d5fc6f520a
+    dhash: 3fd286f4c52cb5d6cb04c7b4e784e8ccb8e8f1b0b690e2b8ad68f518b558039b
+    art_dhash: abcaa7cbe58bc303174b19bb2f9b8e9bcfd385dbc1a3d0e7b0f7f8e7f97478b4
 - card_id: soshi_bantaro
   printing_id: shadowlands
   files:
   - role: front
     file: soshi_bantaro.jpg
     sha256: 3896d0e7503a1fcf83969e3e6a2a1d3b1c742084ae5b2383898eeedae6a7854a
+    dhash: 95f1f4b0c67cf750d614e758a871d0fad3e6b3e4b692b2b0fa30e168b4c042ad
+    art_dhash: eb28cb20ae59ae899539dd4d866ece4ac8767078e0b804ad06e525e163e923fb
 - card_id: stale_wind
   printing_id: shadowlands
   files:
   - role: front
     file: stale_wind.jpg
     sha256: 08c0e7e70b9ae6ee1453c0346a6872f5b5202b56b073695478fd7182ce962470
+    dhash: 1fc1f37897d8f370d9c8cb9ac42add20ca54e5189cf0d5e0de88de50cee0139f
+    art_dhash: 65ce67a4a63cc44cb1c2c1c6d34cab8ea3c447a45c34bd343c549955a1553659
 - card_id: strike_at_the_tail
   printing_id: shadowlands
   files:
   - role: front
     file: strike_at_the_tail.jpg
     sha256: 2aa307031049da8cee829ce7106eeb3644dba7082eeea30632a2433ec082b5e4
+    dhash: c7c48e429f02bf28dc4aa8da9c8caef4d874ed70a078e3fab1dab378931a3381
+    art_dhash: ff66fe92ff5bbc67b565d8ecd4cad4cab4c778669eeb7edb3e3334aaaf5acdb4
 - card_id: suspended_terrain
   printing_id: shadowlands
   files:
   - role: front
     file: suspended_terrain.jpg
     sha256: ae5b6295580dafdb2f67251358515e4abd23688e6ee84672d1430727ade5e88b
+    dhash: c7c48e8abf029d90ced0e594f5e0f254c8f6b934a078f17ab35ab138b33e3199
+    art_dhash: 738ab98aac49a6d996d5cb94cd92c9aba1b5c4f2d45ae64ae5a6907ad0ba50cb
 - card_id: sympathetic_energies
   printing_id: shadowlands
   files:
   - role: front
     file: sympathetic_energies.jpg
     sha256: ebf95dbf5f409272ba445aafb92a44013981e36372021f9b20629ae7a41432b4
+    dhash: 3dc1d2acb0e8cdb0d5d8d1e0d9b0dbf0c7c8f51894e0ded0dcd8ddc0cee0339f
+    art_dhash: e1d695c6aa992bf86de86dee6d6675e065b873b8bbbcedbd07bcb7acb5a227a4
 - card_id: temple_of_bishamon
   printing_id: shadowlands
   files:
   - role: front
     file: temple_of_bishamon.jpg
     sha256: 7cb2483ac170c3e1fb59c9016fd98598694bde2baec980e997820946309cbbb5
+    dhash: aa49aba8b864f724f666d220c938cf1ce498fb58fac0f2b0e258eb3cf530239f
+    art_dhash: d338de30cf23c878d6686698c51ce314a1be331e431f221e2d8f3d4f0e8b0ccd
 - card_id: terrible_standard_of_fu_leng
   printing_id: shadowlands
   files:
   - role: front
     file: terrible_standard_of_fu_leng.jpg
     sha256: 22d3b280f07738584b597b3ac8b52c58b01db8ccfaae0438a162cc73fa2335ab
+    dhash: 9fd08c66896cb3b0e692fad8b4d097d895c69a06b062bd42b552b5d2b96232f3
+    art_dhash: c6a897ba9fd88e5a9ececeecf4c9f56aecdbedecedceafceabce2bcd29481b41
 - card_id: test_of_might
   printing_id: shadowlands
   files:
   - role: front
     file: test_of_might.jpg
     sha256: 61f19a118e21f256593d79d003b9aa9f12b768dd956da698ffea094966114505
+    dhash: d6c49612bf06e216e102f3c6b5f49742961a8534a078fb7ab5bab178932e3199
+    art_dhash: e0028418c618a5288021c9c3c282e581ed5949516b6037602f4c2fccce513e33
 - card_id: tetsubo
   printing_id: shadowlands
   files:
   - role: front
     file: tetsubo.jpg
     sha256: 8c092db22f637a0700a8e36a52b6db5bae01a8d92dc858cc657ae0d8a6ad90c3
+    dhash: 3fc0986888e8f870c460c660cb64872cae888e60b8e2b642bcd2b5d2ba2232d1
+    art_dhash: a036907a88710ce10c711c7154500fa31b2393731ae30fa38b267ea6dd8504c5
 - card_id: the_broken_sword_of_the_scorpion
   printing_id: shadowlands
   files:
   - role: front
     file: the_broken_sword_of_the_scorpion.jpg
     sha256: 3b208fa21e2e04aaa16affbbc91ec65cee386f55747e4c2a1adf316092e83c2f
+    dhash: 9ff08ca48974b990f2b0e0fce37cb234d798dd20b162be4af452b5aabb723a73
+    art_dhash: f98ce39ee3bef3b2a2d8c36e82f5c27ec25da1a5a613c499e67880ada39d2d8d
 - card_id: the_code_of_bushido
   printing_id: shadowlands
   files:
   - role: front
     file: the_code_of_bushido.jpg
     sha256: 8c9bdbfabca15f9bc2274a8784437319a2493281c549fee936012291c09b717f
+    dhash: 67c48b0abf02eec2eec6e1c0c9c0c6c8c6d0e344a078eb6ab17ab1b8b31a3389
+    art_dhash: da82cac1cac1dac1da81da91c585a395919019908bc08e8288cc8ccd82898391
 - card_id: the_falling_darkness
   printing_id: shadowlands
   files:
   - role: front
     file: the_falling_darkness.jpg
     sha256: 7fad2c9b74dd8e4cfc8e759ef9322c604fdce2eba7c0b59a501226e97facf091
+    dhash: bfc0ab9aa2a6b4cea66a965eb52e99569b5a98648078b510b8a8a428a072a319
+    art_dhash: ec7daca74ec7c6728c6aaa2bae3fd34765b7e517719562a5716d732e35363173
 - card_id: the_fire_from_within
   printing_id: shadowlands
   files:
   - role: front
     file: the_fire_from_within.jpg
     sha256: d1631082bd88b0aa273b3a91cd466f7532a4decbc739a34706ae7fca4babf853
+    dhash: 37c1d6ccb474f574f534e948f860e160dc74e1189cf8fdc0dea8db48cee0339f
+    art_dhash: ec2c6c3d4d3d6d3d6d39512d62255125d185c1115b214ab14b2142b16bf148a9
 - card_id: the_hidden_temples_of_the_naga
   printing_id: shadowlands
   files:
   - role: front
     file: the_hidden_temples_of_the_naga.jpg
     sha256: 889c9559c91e92ee7899d863aecf00dfe4380d53d9b4053f0b4c0f9a47379522
+    dhash: 3c61d790bc10e40ca608a348a9ccab88b288af888fc8ad809fcc9f18be301a61
+    art_dhash: d3b5f335d1b1d1b5d1b390b15cb15eb759b16321ef65e765e3e1e9254f826f79
 - card_id: the_hooded_ronin
   printing_id: shadowlands
   files:
   - role: front
     file: the_hooded_ronin.jpg
     sha256: e36d869dd30bc49ff12a68dfef6b704f081b979202f87d221aa9df270770a3ae
+    dhash: 9f90c7b0c62cf868d8a4f898ac96e412c232a3a4b692a1a8a4b0a3a0a4d8239b
+    art_dhash: d834b0b2b0b3b0d5e0d3e0ced8acd88adccbcc82cc83c8538539a7389418ce15
 - card_id: the_laughing_monk
   printing_id: shadowlands
   files:
   - role: front
     file: the_laughing_monk.jpg
     sha256: 692a82f76d934e2b111d7b4786e307caec2e8f28e72d37f4979d041657d961bd
+    dhash: 9bd187a8ce6ce988d0b4e1e0e330e73cc9dcf9d0b69273b2e1a26aaa6cc0438d
+    art_dhash: dda4b5a6299a64aa61bcc1b8c1e0c3b0cb90db1cdf3c4b2c4a4a1a6a33eed3e4
 - card_id: the_nameless_one
   printing_id: shadowlands
   files:
   - role: front
     file: the_nameless_one.jpg
     sha256: 24eb27ba923820e40739f180068ca2d23a955c526f55d6aa94d3790c706f06aa
+    dhash: b7928798846cb396ae0a9e049ae4ac829f86b704b692a048acd2adb0b0d2239f
+    art_dhash: 6b89470d5e058e879da314af3e2373476f9734a998f998add165b2964f497b42
 - card_id: the_obsidian_hand_shl
   printing_id: shadowlands
   files:
   - role: front
     file: the_obsidian_hand.jpg
     sha256: ab07bc2242967d9e14098874e4c0cfe6ef43561b93c63ae6afcfc334f3c264a4
+    dhash: 9fc08ce889ccbc80e868f980f990a3389b34ee20b0e2ba72b552b132ba6232d3
+    art_dhash: dc84fcc2f964d329d2e5f1a573919cc3b98971bdf32837194abcd59955337633
 - card_id: the_rising_sun
   printing_id: shadowlands
   files:
   - role: front
     file: the_rising_sun.jpg
     sha256: eeabb8e57c1b4ce98c1f927e1be2d726a757a0c0a15c68dbbcbe2a286223be38
+    dhash: cfd0b5da845689cebb82fc32fe70fe389b32bc5c8478a390a860a0b8a05ab319
+    art_dhash: 30eb5ae01fc0fa80fd70fc18fe1afc18fc6cfe68ba2ebc3cfe3cba1cfb1b381d
 - card_id: the_ruined_fortress_of_the_scorpion
   printing_id: shadowlands
   files:
   - role: front
     file: the_ruined_fortress_of_the_scorpion.jpg
     sha256: f03a6be4af407bdac001ba761f08f2e559d5c1d34b10acebceb8501d515921d9
+    dhash: d4a1f598de30e580e74cc4a1b61c9a1cba983fbc9c98d901bf48df18fe301a91
+    art_dhash: c50b85cb2c694527452737237b9b784b2f472f0737076b67d3779f57d777f1d7
 - card_id: the_turtles_shell
   printing_id: shadowlands
   files:
   - role: front
     file: the_turtles_shell.jpg
     sha256: 8ef4728a7004297d51582ec1dd6c8b056b55ab8c0ad936c7d8830bcb0bda4e31
+    dhash: c7c48ec2bf06e3f8c1c4ca72f5bcdc78f8b4af68a078e36ab13ab3b8a35a3299
+    art_dhash: e26eb39981f3c1c393cb936d92392a996595c79f57397d37f4baf4b3d0b9763d
 - card_id: threat_of_war
   printing_id: shadowlands
   files:
   - role: front
     file: threat_of_war.jpg
     sha256: b988b8f2377e6112bb5785bbfc377534eab4abf3560ede8ef2573ea8629bcfcc
+    dhash: c7c497129f42fc30cc7cdc5c9e5cb828b48eb95ca078f1aab3dab158933a3391
+    art_dhash: e83ae838983d9c1f9c5f9c4fac4d2e5ffa6beecf3c857817fa95ec87e0c7f4cd
 - card_id: thunder_dragon
   printing_id: shadowlands
   files:
   - role: front
     file: thunder_dragon.jpg
     sha256: a76b4366131ca5bdda78f31c64b550143cda6bca8d198cc743bbca9565a3a74c
+    dhash: 9f908f30c76cbd82a1e2e6a4a684f2aaea3ab174b690e3a2a7a0eb20f4c04399
+    art_dhash: 6a897381c385c2d1c8f28993c696cc93e4c3cee2caa6e089b193d1b4da69d4ad
 - card_id: togashi_gaijutsu
   printing_id: shadowlands
   files:
   - role: front
     file: togashi_gaijutsu.jpg
     sha256: e24b610d11c75f8b055951ee9a66f2807ce1de87f27c3e90ce2846c61ec4887c
+    dhash: ed90af9aa73cbd78a5b491bc9cb4a4aaadae97249692aaaaa4caa3e29552038d
+    art_dhash: 6d5cdabe4aba9b9fc593719771d679d278d268dae857c8d7cd98dd945c8eaf9b
 - card_id: tomb_of_jade
   printing_id: shadowlands
   files:
   - role: front
     file: tomb_of_jade.jpg
     sha256: 347f13f7cb5a99d21193a192567e131a9d95c5b23329a49d2a2cc19d3e08dde8
+    dhash: 97c0f6988d9cacdaa98ae54ad318d8a2e308f5189ce0dd88d4d8dfc0cee0339f
+    art_dhash: 15c4d9ecdaadcaacd38d95d585e5cb65cb076b9e638e746674d471905aa05222
 - card_id: touch_of_despair_shl
   printing_id: shadowlands
   files:
   - role: front
     file: touch_of_despair.jpg
     sha256: 4facfab6731705bdf8d48bf460cb741c5cb2bc29fd643d586b3138c57a908edb
+    dhash: dfc1b486ac28ce1cce1cd70ccf4cdf14cea0ad32a712b8e2a966a556b12e6391
+    art_dhash: 9cb6bc1ebc0ebc8ebe8f8e0f2f0f2f2f2f272e261b2f3f473f0b3b032f993f98
 - card_id: touch_of_fu_leng_shl
   printing_id: shadowlands
   files:
   - role: front
     file: touch_of_fu_leng.jpg
     sha256: ab285209f1dce1bdb393106739d30279d10a627c1924d740505ec68aeef71343
+    dhash: bfc0b0b6af60f668ead8e998d94889acdb98ad72a336b346b3c2aaf6b13e4391
+    art_dhash: ce384ebac436c856b1e542acd3ac4d8a579e596e714f5364499559d3307c2309
 - card_id: twist_of_fate
   printing_id: shadowlands
   files:
   - role: front
     file: twist_of_fate.jpg
     sha256: 8ab2064beeb912ad03513d629d6fe23e0cf01051aba6c23f88c352dda606985c
+    dhash: c2c49712bf06e43cf80cf02cd7acf64ce25ce578a078f53ab9dab338930a3391
+    art_dhash: e8f29816fe12f013f287f897e027c1b7aab7ad93ae93ae63c663c66ecb4fc94b
 - card_id: utter_defeat
   printing_id: shadowlands
   files:
   - role: front
     file: utter_defeat.jpg
     sha256: 55527225e5bb958271fb8dac64e31bcde4f84ab525d50972c64229019ec96ad0
+    dhash: 47c496529f42f064b570e35cd358c358e398e138a178e77ab1bab3e8a33a33c9
+    art_dhash: e432b836d8e4edf9fb31936dc36db36fa76ca66da26d8254c355c28dc38dc3b9
 - card_id: wakizashi
   printing_id: shadowlands
   files:
   - role: front
     file: wakizashi.jpg
     sha256: a133157605fafe90a6a9348a85555def5938eb43395617f4952c3728154e2dc1
+    dhash: 9fc098e2c96ca5e0ee34ececdfb09dc4db88de70b8e2ba52bc52b5d2ba6232e3
+    art_dhash: bcf0a5a2de32de385c79dcf3d8e39bcfbad5ba7dace4b4e32fcb6bc37bd47fd8
 - card_id: warhorses
   printing_id: shadowlands
   files:
   - role: front
     file: warhorses.jpg
     sha256: 3c8c777527725fd5f35a7d57521b8b908674b36da90d1eff83da59f24f9e1dcf
+    dhash: 9dd08ae4c96cb330fa74c22ee8cab846daced028b8e2bcd2b552b552ba6232e3
+    art_dhash: e389e69ea63a7e3c923ba52ad41b16b759ae58e59962a868a0cba065b645b0c7
 - card_id: when_darkness_draws_near
   printing_id: shadowlands
   files:
   - role: front
     file: when_darkness_draws_near.jpg
     sha256: 5691ece1f4377fdd65df2c29fa886e66ad996e315dca8f13e9412c9b3bb01c12
+    dhash: 47c4d6c29b62a47ce77ce53cf1f0e24ce330eb54a078ebaab1baa9f8a35a3389
+    art_dhash: 2c7e58ffd33bcd37962fcf2fcd1fc19de1f1f9d9d68bc6c7ca56f51ccb6dcf19
 - card_id: winning_kachikos_favor
   printing_id: shadowlands
   files:
   - role: front
     file: winning_kachikos_favor.jpg
     sha256: b341667b3150e62d96e039a8192f0d47aa588f94b0088f725a796c1bb7c6050e
+    dhash: c6c49f929c46b30ea69a9e068e168d9acf1a8f14a078e77abdfaa378b35a3391
+    art_dhash: 77a6a727c543d58dd50dbc03ae23922b9a8b9d9d9f1e9d5e5ccb9f8e9b0a9f0b
 - card_id: wounded_in_battle
   printing_id: shadowlands
   files:
   - role: front
     file: wounded_in_battle.jpg
     sha256: 105d2552fc7ca95e3aa8e403529c450e0be453713c4a5587b9dcabd908f4a6ab
+    dhash: e7c49f8abf02e1c4e3ccf204a36ab58ad9c6e56ca078f17ab35ab3f8a33a3399
+    art_dhash: dbd0c3c2c3c3c3e7c3e7eb83ea03e24947d543754b3564cdabcd2aebb5e3b167
 - card_id: yasuki_nokatsu
   printing_id: shadowlands
   files:
   - role: front
     file: yasuki_nokatsu.jpg
     sha256: 902cdeece8e0a4a05c754c0e3af234c3069b6eb389e1074313fe4d42bf0e5923
+    dhash: a3e38ba4864ce388d1b4f188a761f36080e4b270b692a2b2ae70a670b650264d
+    art_dhash: c7a48bc2a1b3b1b96359e3f0e1c4e1d0e590ce70c670439524612ab392abd2aa
 - card_id: yuki_no_onna
   printing_id: shadowlands
   files:
   - role: front
     file: yuki_no_onna.jpg
     sha256: a4b6b0b89bdfbe1b0483ec8766aee28168196679624e174903ed023ae88ff989
+    dhash: 9f91d7a0c63cec62c332ce34e664f330d9b4e530b690e3aaa4eaf12ae4c8438b
+    art_dhash: d8699e358718d79846b99c399d321e33a4f3c479c6314b3462b2b992b8529da4

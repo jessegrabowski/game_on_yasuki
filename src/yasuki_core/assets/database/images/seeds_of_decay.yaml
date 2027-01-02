@@ -6,981 +6,1309 @@ images:
   - role: front
     file: advanced_intelligence.jpg
     sha256: 2b43a4588fb0e983e45b1808db8d701b6b8b799d84898a3dd21aff30251f2e3d
+    dhash: fcd4e21cd33ef338d5369d92998e9a96bf16e700e8c8ea98f6a2ea60fe807b29
+    art_dhash: 6a3ca718b61fe2186b1dab3aab1b6b9979913991399b388f36933693369b7e9a
 - card_id: aka_beko
   printing_id: seeds_of_decay
   files:
   - role: front
     file: aka_beko.jpg
     sha256: 3d8bc3f6ced31036171f1b386a714e7ffd1ea4d6642a454c1598f448fa249370
+    dhash: 99f29cb2be02b982a8b4a9ec9d5897d89b00c328ea28c4d8fd50fd40f0b0673d
+    art_dhash: 3ec97e0972017683f581f490589ad9d2d94678b43d2c3a4c749c65cc2ddc3104
 - card_id: akodo_hotaka
   printing_id: seeds_of_decay
   files:
   - role: front
     file: akodo_hotaka.jpg
     sha256: 8bdb867ab6e2abd1d0b8547a97cd302439d5469d32a6528d9b358794e42d3b32
+    dhash: 8cd3bc12f8ecd164f16493a28eae89d499e6f942e2d8e4e8f070f074c8f0f250
+    art_dhash: f8eec1a4b164a134e1769166f12637a623c538e70ee91a9912d719c611e615e7
 - card_id: akodo_michitsu
   printing_id: seeds_of_decay
   files:
   - role: front
     file: akodo_michitsu.jpg
     sha256: 8e6cafa8a56c47ab7eba4881e250bccb62ca72ead2c755fafe90fa94b059cadc
+    dhash: 8cf3ad728664bc32b166a0e68a52b99c8106c948e2e8f6f0e038e838f0e0f310
+    art_dhash: 06620e630c2b28ab7173617361466ae655e306f1925f32d639de39160097894f
 - card_id: akumas_power
   printing_id: seeds_of_decay
   files:
   - role: front
     file: akumas_power.jpg
     sha256: 709d038f911109ec6e0711bec9b2b0936f151fa8c72a02d8f68542395adbf1a1
+    dhash: b2b4b39ce016c422e4f6c5188136a334b17ce740ee489816b60a9e4684eee2bc
+    art_dhash: e843d012853184b18c69cc59c8d9c49e851c052503314132033b821a431e619f
 - card_id: an_insult_answered
   printing_id: seeds_of_decay
   files:
   - role: front
     file: an_insult_answered.jpg
     sha256: 062d18d44fb881146d3c9eb56f5eea24f0c3dc77679abc5afb36b5c02487e263
+    dhash: f2d4e594c648ec8cba5ab64af708ea188f0ce330eee8d4d4f724fb50fe807729
+    art_dhash: 9348c46d8c6ce84ecc8ec48d64099629966df52c652e648d530de32d9aae90ae
 - card_id: aramasus_legacy
   printing_id: seeds_of_decay
   files:
   - role: front
     file: aramasus_legacy.jpg
     sha256: 290875e28d62e7f3711136649ce4e58322ff3de006d0b48f36c095e8a25e97cd
+    dhash: a8d4e35c87f4a3f4879a88fa83ba9faa93ecd6acb638b2aaf858fa38d6b0769d
+    art_dhash: 637f62ff20fb28f305e385c78197091f8a1b9433096342e217462e2e35b612f6
 - card_id: asahina_akikusa
   printing_id: seeds_of_decay
   files:
   - role: front
     file: asahina_akikusa.jpg
     sha256: 98c0c5c6219527f00f500abc3eb58ac9311d713c8cadd62fb8156e242abd9435
+    dhash: bb73b352a1e6c06cc816de1ed23cd8ccf07af240e2b8c1b8f158f1b8f160f310
+    art_dhash: 615583e6416cc0ee684a58529012be16ee16a61ca22cb04cb8ccb866f07b663c
 - card_id: asahina_tsugio
   printing_id: seeds_of_decay
   files:
   - role: front
     file: asahina_tsugio.jpg
     sha256: c44d2882eea88d2beed01d4e1f59de74eac2c4ece24f543cfae233dde5b0ea07
+    dhash: bd53b692dcc2fb60e3008e90dec2a3968b18de48f2d0d2f8eb58f1b0e928fb10
+    art_dhash: dcc2bdc2d9e47160f360c7a88e5886dede80fec8d8c885cb07974b2edb2a166c
 - card_id: asako_chukage_experienced
   printing_id: seeds_of_decay
   files:
   - role: front
     file: asako_chukage_experienced.jpg
     sha256: 35b8a07ca22fae4003f4c6c4743614dc6f0e9618f56e73648d06bfe1a612ac6c
+    dhash: bef2b31281fe85eec0fee07ee29ed8eefe7adeb0f2d0f8a8d2b0c5f4d264d370
+    art_dhash: 00de21fe05e605ee91f492f6ca7fc0fda27da3bf429fd0cfd0f6bcd6f66c3f5d
 - card_id: asako_jukko
   printing_id: seeds_of_decay
   files:
   - role: front
     file: asako_jukko.jpg
     sha256: 8d3b69fd6e2743b1e58fccaa32781301b152636842ddaeb5fb6577cbbdaf135a
+    dhash: bd72b132d494f41af43afb20d4c0f4ccf358f160f2e8d530f0b0f130f0e0f310
+    art_dhash: d8d4ac94ac99ec48ec69ac292cb871b0f22296e084c4e4cd2544c544c348e3e8
 - card_id: asako_kijo
   printing_id: seeds_of_decay
   files:
   - role: front
     file: asako_kijo.jpg
     sha256: 025623110e1f7236162902dba94482391c2149eb8ca0d2641257f1f4cfef45b3
+    dhash: bab2b8b286deb12ea8f8b89af0e2c42ed99cc578eae8d368e378f238e0d0f310
+    art_dhash: 066615da359ef132f36afad4fad8d1d8e1bbd1d3f0e3b4e7842f071b9d8eb38c
 - card_id: asako_rikate_experienced
   printing_id: seeds_of_decay
   files:
   - role: front
     file: asako_rikate_experienced.jpg
     sha256: 46c0cb8a3a45b83a5d824cd9fb630cc3f1cda7199848f79e7bf3ffae52e8b474
+    dhash: bc73b332a182a710cf1a8eb0b9d89898f1c4f960f2f0e9b0da34e0b8f0e0f310
+    art_dhash: c9a963ab26898e1054165d1acf1996b864b46cec79cc75883c98b0f2f3e3f9c4
 - card_id: bayushi_makubesu
   printing_id: seeds_of_decay
   files:
   - role: front
     file: bayushi_makubesu.jpg
     sha256: ec69411d4b0388674a616bdbd77d7e446fc8ee0707db6376d2886248c69fba97
+    dhash: bdd29d12fcd0b838e278f278f96cb87eb878fd40dae0d130fab8e9a4e170f310
+    art_dhash: fcd8bcd9789d727de27ce27cc23cd26cd2acf164f1647156706e78de741c7a74
 - card_id: bayushi_mugoshi
   printing_id: seeds_of_decay
   files:
   - role: front
     file: bayushi_mugoshi.jpg
     sha256: 088f032f14d5cdcaf33899e745783ab798b93ed41bf17b49ad2dd448c9133340
+    dhash: bcc29f32d9b4f914f986bc2ee19cfb8ef892fd60e2b8f360f1d0e9e4e0d0e338
+    art_dhash: dd94fa14fa12fa2af90ef1869307361b3c1f549ed18ed38df28de38ff4cdf9d5
 - card_id: bayushi_shibata_experienced
   printing_id: seeds_of_decay
   files:
   - role: front
     file: bayushi_shibata_experienced.jpg
     sha256: 1afb8b23890de7c87f6239400978ec20d30ce183bb89130a4c667728e9fb6449
+    dhash: bc729d72c5e28cf2976299f2b91af12eed3eed4cf2a0d130f9a0f1a0e0e0f010
+    art_dhash: 69e3adf30df31cf33cf13f691ee31ae132f97b78eb1be31ee33e392e6d1e5d1e
 - card_id: black_marketeering
   printing_id: seeds_of_decay
   files:
   - role: front
     file: black_marketeering.jpg
     sha256: 4b69f4732a6f617d41c9b77e8f7b1ac25bd674421525f9a5ff0ad17a4a9dd70d
+    dhash: ee9ce614ac029e308736e70ae586f5c6ff26d714d548d6a0cc94f650faa07329
+    art_dhash: 79115c115e30ba205b286f3a0f396f0bcf05ce278f31cd91cd83edc3f9a3ece3
 - card_id: brotherhood_schism
   printing_id: seeds_of_decay
   files:
   - role: front
     file: brotherhood_schism.jpg
     sha256: 3685f1399bf4ea2d0f13e110bb6bf4f37a2bfddd45f12367d378407be06a6836
+    dhash: eaace0d4f170e0b0e8f2e9a6d9b89996df04df14c968cd60d344fd30faa06329
+    art_dhash: e0f8e178e3bcc1bcc0b990f9d2dd92d58c55cb9591a291adb0b5b18f73db7896
 - card_id: cavalry_detachment
   printing_id: seeds_of_decay
   files:
   - role: front
     file: cavalry_detachment.jpg
     sha256: b703d456a24e9547f70b8ee8761ce629dd97d9dc129eb2cc096a4a2f43e7283a
+    dhash: 9cd3b99291008188c1a2a0c8b466cc84ce1cd968c0f8cb54da8cdd24e8d8e0d8
+    art_dhash: 20805300210c0184818181a550e6c0ec60ca642b6c66cc42cc428c828e131a1f
 - card_id: ceaseless_vigil
   printing_id: seeds_of_decay
   files:
   - role: front
     file: ceaseless_vigil.jpg
     sha256: 8f2e133cf21f4d3992c1d4d158c0b86edd940bcd9f0f4abb5cf7ac59b1738511
+    dhash: f28cf4cc90fe947a90eec6ea8cd698f6bf04e70cc558d694ed30fb20fe806b29
+    art_dhash: a4f6b4ffb4f9ad7db47da47da47ba4e384ed84ed946b8c7b18db98fab1e3257a
 - card_id: celestial_sword_of_the_dragon_experienced
   printing_id: seeds_of_decay
   files:
   - role: front
     file: celestial_sword_of_the_dragon_experienced.jpg
     sha256: 3431778e3822bacc30b10e21fde4f534b153c5caaba30a1317b915d2cb6ab40e
+    dhash: 98b29932eb2adc66ddc0f8e0f1b0ed2cfb28d3b4c29ce2d8c530fa90f4b0773d
+    art_dhash: 6f057b35bb33bda3bc63bd02bd82bce0fc60b0a2f2f4f3b8d734d934cc66b326
 - card_id: celestial_sword_of_the_mantis_experienced
   printing_id: seeds_of_decay
   files:
   - role: front
     file: celestial_sword_of_the_mantis_experienced.jpg
     sha256: 61d21d3c303a912f47153882c346eaf4f1724c921f868e7c4b0bb7f3a2e6de3f
+    dhash: 98b299f2d9a0d9329af2ad00ef80b702fb00e32cc2acf4e0ec98f720f0b0773d
+    art_dhash: b3b2f9b0f130b429b319b269ba917b2578c2fba0bba45e83db216506bf0bf28a
 - card_id: celestial_sword_of_the_scorpion_experienced
   printing_id: seeds_of_decay
   files:
   - role: front
     file: celestial_sword_of_the_scorpion_experienced.jpg
     sha256: 6dff6193f5970133b4d14a7d41dfe6843ec433a8566d99d2b3df69e5d7165b05
+    dhash: 98b29912cf14ce04ce04cf00ae84bb0abb0cf324c6acf2e0d620d924e2a8773d
+    art_dhash: 9f029f0a8f029e0a9e029d829e4cbd03be849f04dc01bcc15e90ea9499257062
 - card_id: chuda_seki
   printing_id: seeds_of_decay
   files:
   - role: front
     file: chuda_seki.jpg
     sha256: 9de07ecb9131ff67bd082615288ecd66d993ba5836ee55219085e63a2380ee6c
+    dhash: b272b132c8bea31e87c2cdcee94ce1caacaecd48d2b0d4a0fa90f6a0f960fb10
+    art_dhash: b83799ac5398431fc787d7c307400f86c9c6d14ee94af40ee5ca49ca49ea4d0a
 - card_id: courting_trouble
   printing_id: seeds_of_decay
   files:
   - role: front
     file: courting_trouble.jpg
     sha256: a39a57debe48eedcbac1a6e19b137eef8035a2cebde4e9e53db56f2c8e0943d0
+    dhash: f46cf29cd6a6da94f8c8e600c8bab9d0ef8ec704cb28d244cee4db24fe80672d
+    art_dhash: be52ae93ad913ae9b4caf4687092f1d4c6d8cc11cca998bdb9b8397e49db49c5
 - card_id: daidoji_kitahime
   printing_id: seeds_of_decay
   files:
   - role: front
     file: daidoji_kitahime.jpg
     sha256: 5f2af9dde0f90b7f49e6d529ab9d7c5e5010cbc275691029ff3643f35bf3fe9f
+    dhash: bb73b5329832b030f0b0f03af83efc1cfe48fe80e2f8d8b0e9d8d2acf570f310
+    art_dhash: 382a18326c10713430b050f0f0f0e0b0e039f03eb01ef81ff85efc3cfc48fe45
 - card_id: daigotsu_yamato
   printing_id: seeds_of_decay
   files:
   - role: front
     file: daigotsu_yamato.jpg
     sha256: 68c927b7fa7f7a920b20bb26d4466bc93e332058dbb9fd13db83e274b1df27cd
+    dhash: bd53bb12b4e0f278d68cca4cc836d168e126c944d0a8e8b8e4f0e1d0ea48e650
+    art_dhash: 75a875e0f270a63ca668a68cca86da4ecc54c816d936992bb12da1244136c135
 - card_id: daigotsu_yutaka
   printing_id: seeds_of_decay
   files:
   - role: front
     file: daigotsu_yutaka.jpg
     sha256: 81f4511397d4d8ed3c3e184d1c9c8df120fc4312f04afe950b13ebca950a341b
+    dhash: bd53bb92b324bb2cb8beecdea5b6b166e166ed4cf2b8d0a8f870dab4d960f110
+    art_dhash: 6327f33473747bb432a45ab9690fd95fcd9f4d9f69b76137633a6163e363e963
 - card_id: dark_experiments
   printing_id: seeds_of_decay
   files:
   - role: front
     file: dark_experiments.jpg
     sha256: 5e7c487f954713c8099414aad8d3058651e12075c3ccafc0f5536f35318ce907
+    dhash: b4a4b65c8270a33ef300f700ffa0b3d0e718c4dac1aec5e6cda6cdeac4da64dd
+    art_dhash: e49824302360c35f6317a382aec1af11ab11e783f710bb906f9823d86ed8e9dc
 - card_id: deafening_thunder
   printing_id: seeds_of_decay
   files:
   - role: front
     file: deafening_thunder.jpg
     sha256: 665254ec7f8d5818ba94c0f66a86904173211f91c3a587350e9f3edb1de4591b
+    dhash: b5bce5c4cc42c558e528f122add2f594f518e550daa8ccb6ca90f920f4d0e558
+    art_dhash: 9c40ccd398371a740bdc8d5ccb14c394f321a151415199c1994e490aef52e318
 - card_id: debt_to_the_kaiu
   printing_id: seeds_of_decay
   files:
   - role: front
     file: debt_to_the_kaiu.jpg
     sha256: aeff87353befcc2f38cd2f10779bb9d275f911368db1da0fc51cfdeed09c2d88
+    dhash: f65cf2dcb6c2b6ecb6dc9c9eb93eabdeaf16e700c528e258dc54fca0fe806b2d
+    art_dhash: efe076e12dc92dd35cf476bcfed8a64ebcce349f2197513e533f5bcf5bdb5fdb
 - card_id: defensive_blockade
   printing_id: seeds_of_decay
   files:
   - role: front
     file: defensive_blockade.jpg
     sha256: 2da8fd212d540803815782741d8e30ad22bb69b4ef3eac3c990a0a652b5a4dd2
+    dhash: ea74e19cef70ef709fd89bea9cb6ddbeff36e700ca28c0ace410f560fe80672d
+    art_dhash: 9d1ccf58df70df32dcd1b5f4b5fc35cc35ad75a57ed73d975d95bd973dbdb533
 - card_id: detached_personality
   printing_id: seeds_of_decay
   files:
   - role: front
     file: detached_personality.jpg
     sha256: 3d7502b18f05c1f0df3c00c6a93fa0835bd13607bbdc1807605563c0d7138095
+    dhash: b8c2b502a310c18ae0ccf054ec44ce04ca14fd48f2b0e868fe30f920f180f310
+    art_dhash: 5300430821088181c1a259cc40c8e05c64466845cc448c858c048c2e921a8a12
 - card_id: determined_challenge
   printing_id: seeds_of_decay
   files:
   - role: front
     file: determined_challenge.jpg
     sha256: b63ff0500a751a090ad4fcc841f4ba875b49172288d48813a00047458c17b3e4
+    dhash: ed2ce5c4f268c6629932b92a9d06f91ebb08e700d520ea74e864dad4fe807329
+    art_dhash: eb6ee96cee29cea98e7132593b31391b733c792539031d63cf0b731ba90f710e
 - card_id: doji_mitsuru
   printing_id: seeds_of_decay
   files:
   - role: front
     file: doji_mitsuru.jpg
     sha256: b37280e74d0124b370597b9388231708983d085c75b3168374e25f941a8c38e3
+    dhash: bcd3b2b2c9e0ed1a98e4d2f0c2be83f0e1dee14ae2f8caa8d1d4c1bcf160f310
+    art_dhash: 13c058f0dc3ed909d99138b29860a860939892b850de545106e043e2873ac586
 - card_id: doji_yuka
   printing_id: seeds_of_decay
   files:
   - role: front
     file: doji_yuka.jpg
     sha256: b5a3f83e19c5cb4d8c9325a98361f9332fa731cbab236a6fa82dbba206955734
+    dhash: baf3b9b2fcecffc69b86fe0eef1ee32ef32ed168f298d1b0f3d8d32cf160f310
+    art_dhash: ba6cfce4f8c676c673c67b837f836e0bfe0b3f1faf8eef97e736d337f32fb32e
 - card_id: dragon_tattoo_experienced
   printing_id: seeds_of_decay
   files:
   - role: front
     file: dragon_tattoo_experienced.jpg
     sha256: 7a06f8d0f95f5b9f1642ab15905e3c8b88203a68be7fa85ced382a6df862ca75
+    dhash: f254f09cfcc2ec70e478f44af536f234eb16e718ca48f0c0fd22f594fe807b2d
+    art_dhash: fec1fcc1dc41dcf04c39cc68cc6cecececedec55ed55e937e93aea3a8a7ac61b
 - card_id: dubious_resources
   printing_id: seeds_of_decay
   files:
   - role: front
     file: dubious_resources.jpg
     sha256: 7189aaae0961cc2d62dbfaac675ee3e79796b30af9b26773e1d151d3eab720ab
+    dhash: f254e31cff8ced44cd268d26a186cd869b04e700ef28e648c674e328fe806b2d
+    art_dhash: ffe0ffc6ff86da22dc6acd4b9d238b1b093b0523092269825983998709832b07
 - card_id: embracing_battle
   printing_id: seeds_of_decay
   files:
   - role: front
     file: embracing_battle.jpg
     sha256: fe71eb85f84550c59333a78a169e0a7cd576dda0f88f194da1297f07d5894d16
+    dhash: f6ace25cee30ee88e59c8c8ecf9adf2cff14e700e1b8f6c2e540e158fe80732d
+    art_dhash: ca19cc18ac789eb8ceacca93c99ec9dc9d9e0dc71c8d9f9d1f9e1f96bf37ff12
 - card_id: exchange_of_letters
   printing_id: seeds_of_decay
   files:
   - role: front
     file: exchange_of_letters.jpg
     sha256: 1e91f714288c4e4f0eb00adfa123932e4ee06d244fe78a6681cc84f7b0135270
+    dhash: f2ace08cfe00fe02de04fb50df1cbf0cdf0ee700cd48cb2cee84eca0fe807329
+    art_dhash: f902fe00fe01f601fe0176237c03bf02ffc07b5067483e4cbd0e7b07770f3f0f
 - card_id: exquisite_gifts
   printing_id: seeds_of_decay
   files:
   - role: front
     file: exquisite_gifts.jpg
     sha256: 19ea8d2d95f0619b049eb326503988b3544971371a55e80be48acef6251d107e
+    dhash: f2dce05caa66b876ca48cd48c178d3f2db22e540ca28c540d564d948fe807b2d
+    art_dhash: 927332733233727172738a6c92e416641c64dd6c996c016c8278a678a3e3a3f1
 - card_id: extend_the_souls_boundaries
   printing_id: seeds_of_decay
   files:
   - role: front
     file: extend_the_souls_boundaries.jpg
     sha256: 76f1dec4155dbc8d38d92e7b2a9f15b368339be963aa044cbf389375d910fb40
+    dhash: bad6f65696f8a554e312ba54f8e4e0b4f514e4d0e0a8d4d8ad12f650f4d0e558
+    art_dhash: 6efeafbca9d4cd4ecb30cb394318c64b1e62324a206e706ad4d795b2c93ae11a
 - card_id: fair_warning
   printing_id: seeds_of_decay
   files:
   - role: front
     file: fair_warning.jpg
     sha256: f78a59f2913dc45aab1ea2828180a22094b42bc2f5f8d4c2510d640bd74c7450
+    dhash: f2d4f11cfd26e13ce7cced2cac3ee71caf06e70cc268f560eda4f9a0fe807b29
+    art_dhash: 7127b933f951e173891ec38ec746cfc68b16cb374a361ab34a0ece4ecab3ca9b
 - card_id: farmers_market
   printing_id: seeds_of_decay
   files:
   - role: front
     file: farmers_market.jpg
     sha256: fbfd5ba0ff7373381c79887ad2a1242ed842badc79add136656fa83ffc62c99a
+    dhash: b4a4f1ac9c38eb88ed00e970c9e2e742ab22e320e1acec48c464fba0f320f2b4
+    art_dhash: 32b2327e7832d51e9586b74617021b2249ea99aa133a33b812f09f9087608e42
 - card_id: goju_asuka
   printing_id: seeds_of_decay
   files:
   - role: front
     file: goju_asuka.jpg
     sha256: ebb9058e1480792034eb3417fb3afb07f154af9d227adf2be2bc83710afaae18
+    dhash: bab3b132d286b28a8d8abd06bd86a99a8436e548e278d538e858e2b8c8a0e330
+    art_dhash: b28f9397d28956861c864d82098f39075d075d07598f519b5b9b699b34330833
 - card_id: goju_yurishi_experienced
   printing_id: seeds_of_decay
   files:
   - role: front
     file: goju_yurishi_experienced.jpg
     sha256: efbf6839c5060e8a660141876690d629d8e1eb4f7cd48ca902316d140a6fd0c5
+    dhash: ba93b17291489fc0b90c9d1ef09cab1ad402ed40f2c8d4a0f8d0f2b0f4f0f310
+    art_dhash: 324c79284f326dc43b05390431343d16bd1ff99ae0dcc5bd5b155898b06ab411
 - card_id: grappling_the_snake
   printing_id: seeds_of_decay
   files:
   - role: front
     file: grappling_the_snake.jpg
     sha256: 91a8398a50b9924621fdd869945f8b147900ffff822dbcc9dc0d124deb748feb
+    dhash: fd54e294a908f14cd0e6a3fceac8a9608b20e780d528d550cd24fd20fe806b29
+    art_dhash: d90cc9441b246346d2d6b186b9d770f147bbc26aceeed68cd2d45b7045200760
 - card_id: hachis_revenge
   printing_id: seeds_of_decay
   files:
   - role: front
     file: hachis_revenge.jpg
     sha256: 490500181f111ddd9d1d626648bca128aec25bad0e8cd6b1d0c2b78d8f9b75e4
+    dhash: b154e30c8202e452fc46f990f1f0b3d28b20e320d0dcd448d2b4e920f320f2b4
+    art_dhash: 035c0248845584708c5cac2ebd26b943e849f508ea98e1fde078c1fae1de8bd9
 - card_id: harsh_taskmaster
   printing_id: seeds_of_decay
   files:
   - role: front
     file: harsh_taskmaster.jpg
     sha256: 377494e1b4d46e764a0c8d8c8661e8926af5b2b59c552206db3b0bfad247fafe
+    dhash: f4acf70c96ccaeecd5a6b1caa4cc9a9ccf0ce700f860d5a4ee90ff20fe806329
+    art_dhash: e7a6aec66ec64e62dee6ca93b333299561e569654de54c466fc6b206dccadfca
 - card_id: hato_gurama
   printing_id: seeds_of_decay
   files:
   - role: front
     file: hato_gurama.jpg
     sha256: 74886321641819748a1127e9076b6fee1aecb5e53afaa608e74b93f2114b040b
+    dhash: 99d29952ff80de90fe0ce682ce4adc0adb02c328e948f0f0cd54e2d8f0b0633d
+    art_dhash: ff80ff90ff90bf98b0dcb8c6ff04ff86cf83d681ce4d9c65a6c5b8459e05a389
 - card_id: hida_kaiji
   printing_id: seeds_of_decay
   files:
   - role: front
     file: hida_kaiji.jpg
     sha256: 4ee982288b0ed384ba4a2aeaba4d86213a468139ea7f154269b24b48595820e1
+    dhash: bbb2b922f850fcb2dca2a684a834e73cd758dd48f2e0c868e978f260f070d390
+    art_dhash: f950fc59dc51f499f4b9bcb31ee31ec66596492658fa7d1ae71867349374935c
 - card_id: hiruma_nitani_experienced
   printing_id: seeds_of_decay
   files:
   - role: front
     file: hiruma_nitani_experienced.jpg
     sha256: 1663c564842e7e8704c6fc50a5e9ba0b13f26c46b682ad761fa38e6c1f2ada1d
+    dhash: be72bd52d4faec32df20db0c9b9a9f9ed9aef948eac8e0f0d970f064e0d0f310
+    art_dhash: d0f98cb9ce38cb31c9335730b306b396fa07b99ebdd53ddd3d9ebd1fbf6fb9af
 - card_id: hiruma_sawai
   printing_id: seeds_of_decay
   files:
   - role: front
     file: hiruma_sawai.jpg
     sha256: 8503157ad25070a5df1b9908111fca9ef716a5c156b15ed6a637ce95cfd8170a
+    dhash: be52b552e7d09e708e709a349e009f4cd906ed60d0b0f0f0e070f260c4d0e298
+    art_dhash: c7d0f7de963c3e702e781c7a0c641e2836343e1c3e02ae003e04e746bb66b986
 - card_id: horseback_warriors
   printing_id: seeds_of_decay
   files:
   - role: front
     file: horseback_warriors.jpg
     sha256: b7d23a1c128de3abb6c20f3ac1db2f1891faa3828659df761496ebd50cde7228
+    dhash: 9d639982f620f21ae98694a28e448ba88b68d960c0f8cad8ccdce9ace8d8e0d8
+    art_dhash: fa20e631e62d651fe98bd9d7c8d3a6932cb32c464e5299245aa5770d07ed12e9
 - card_id: ikoma_aimi
   printing_id: seeds_of_decay
   files:
   - role: front
     file: ikoma_aimi.jpg
     sha256: e788d4757236437bb77809b902a6d0b7b54c4be2c5c273a53c2c62304cb92431
+    dhash: 8e53af32e7d0e780e590e5d0d392f2b2fca2f948e2f8c078e8b8c8bce5b8f250
+    art_dhash: cfe4c750cd22ef82cd00cdc0cd98c5d8c5d08591a799a311e2b1c629b5aab1a9
 - card_id: ikoma_masumi
   printing_id: seeds_of_decay
   files:
   - role: front
     file: ikoma_masumi.jpg
     sha256: 0f22fc4a6eb06f72b3182f8da2b6fd5a25adbb70affd6e93071a7f98692d0289
+    dhash: acd3bfd2d2e0eafeb7c0dd40cde2f2f0dd9eed48e2f8c0e8e438e038f040f310
+    art_dhash: 95e2d6f4dafaeeba6bcaebca33e9b16a99489de38db1deb8d6f8e7dabb9bddcf
 - card_id: immolation
   printing_id: seeds_of_decay
   files:
   - role: front
     file: immolation.jpg
     sha256: 66d8413ffc571bf24fb8445ee63fab43ae9f645685c76cfd825c31db8fffcc13
+    dhash: b974ed96c730e720ab74c9e0cc809ce29458e490e298d4e4e9a8f920f4d0e55c
+    art_dhash: 9c31c238ca388e621f1a568893723b72a1e898b39ab63884298278713c893c4c
 - card_id: imperial_protection
   printing_id: seeds_of_decay
   files:
   - role: front
     file: imperial_protection.jpg
     sha256: 1484fb531e92b05466e3ee1b738025683917642a36fea66b79382a83ec41ef4d
+    dhash: f8ece7acf9a0f980ed84cf8ec70ccc8cbb0ae540d558da64f632f520fe806b29
+    art_dhash: fd20f920f1a0f980f9a0f9a1c983cd878f87974796c5af8e8e449cc65d8b7991
 - card_id: incense_mill
   printing_id: seeds_of_decay
   files:
   - role: front
     file: incense_mill.jpg
     sha256: 240f93163fab8402490344bff08d136c3579da85e19e48cf3b22a090e3cab525
+    dhash: ba94f89c9276d3f2c8f2adc6aaf2c1629b22e320ed48caccc4f4d124f320f2b4
+    art_dhash: 363d2479626d615d476dd2f15afd133d32fd9af159e113ed93ed723582bdf025
 - card_id: incredible_tragedy
   printing_id: seeds_of_decay
   files:
   - role: front
     file: incredible_tragedy.jpg
     sha256: ea906dc3fc26a8e0a46a3fea436c31a8c6221f180ff199342f7b6f12966bd15f
+    dhash: b4eca49c8796871cd2209baab396db16931cc4dac5aecd9ec9d6c982c4da64dd
+    art_dhash: 0a8f0ebe0f030f078f0caf0de63470a530d5731c679a665da289139bb31b314f
 - card_id: incriminating_testimony
   printing_id: seeds_of_decay
   files:
   - role: front
     file: incriminating_testimony.jpg
     sha256: fc2a8c9e36e7ae3417af027d46f555ee0fe80f9e21bb780f7b2127f3bd23de14
+    dhash: f2bce6d6cc64bc04f206e3ece2cee8cceb04e540fa28e924f548f130fe80772d
+    art_dhash: ddc28c72aa7658d65c06fa1ab216e68262e4c1a4c2a7c2c670c3c1c5d886d8c6
 - card_id: ingenuity
   printing_id: seeds_of_decay
   files:
   - role: front
     file: ingenuity.jpg
     sha256: c905ac52842bc563a506d882300260de0679e75ab7da89ae5615c76ccaad7013
+    dhash: f9b4f4b49c36ab149380aa8e8d86fce2ff20e540c74cdba0e5c8f430fe807729
+    art_dhash: 2eb9e8533a93333a5b0e4f00574555d25ac72a853a811b833c83b5c0f861e971
 - card_id: isawa_momoko
   printing_id: seeds_of_decay
   files:
   - role: front
     file: isawa_momoko.jpg
     sha256: 3ce720e13da443cc4f9e406006d1598c6cf6ba78d13f6b3ac09d28ea97eee5df
+    dhash: bcd3b692de02f384e3dce690ca16fa36f00af268c2a8f5a8f8b0f130f0e0f310
+    art_dhash: 8603de17f686e386c1ac8784c7d68edacd18881b821bf2137233604be009e429
 - card_id: kaiu_okaru
   printing_id: seeds_of_decay
   files:
   - role: front
     file: kaiu_okaru.jpg
     sha256: d6f411c59ff084c1c03fc9a914c99f171f9e005f09fd80f9468271a246845f38
+    dhash: bc52bb32ba18b250a74ce5f4a58493a69382f148e2f8e268e878e978ea60d310
+    art_dhash: 6a1c3a185218564a66426646630ce7b6c4e2cda44d841786171323b33793b595
 - card_id: kakita_yusugi
   printing_id: seeds_of_decay
   files:
   - role: front
     file: kakita_yusugi.jpg
     sha256: 433d2901bd36fce556b952da3a3ae78c3e69a84a939e387d2d6e0e3b72e1abc7
+    dhash: bdd3b732a6608da8b67896649e70e852f9b0e988f2e0d0f0f350e2d8f160f310
+    art_dhash: 227024301db03da8073c26782e7034700c641e623a383459f859f958f1d9b198
 - card_id: kama
   printing_id: seeds_of_decay
   files:
   - role: front
     file: kama.jpg
     sha256: 55adcd3af122aab94c579489486055129f5a4527cdd99bd8f1b6e34959eb6912
+    dhash: 98f29c62dd16ce14f7c8cc88ab388dc8fb08c168c118f510f690f7a4f0b0733d
+    art_dhash: dd06393b9f0c9d985c72b8c5c349ed049c8cdc06d5bc5b2c5b8049d42ba41344
 - card_id: ki_uso
   printing_id: seeds_of_decay
   files:
   - role: front
     file: ki_uso.jpg
     sha256: 454f8c933db7688743ddd43db64ca33d31d3d0950e7c009a8d9adc82e41ecdd3
+    dhash: 98f29cb2968cf642f688f6cef506fd86fb0ec328f020e6d8ca54f960f0b0633d
+    art_dhash: 3c8c2e866453e729e640ee40ee84ceaded27ed8eed4efd8bf953fb93fb09f387
 - card_id: kitsu_kouki
   printing_id: seeds_of_decay
   files:
   - role: front
     file: kitsu_kouki.jpg
     sha256: 34a1b1744f7edc5787c5c7296fc6e3ae6cab150268cfe79b18b14972a595051c
+    dhash: 8af3b932cd96d9f0d1e0f4e0d8c0be149744ed48e2a8caf8e830f070f0e0f310
+    art_dhash: dd82dd12dd90b9f1b273b1e0f1a4e5a4e5e0d0e2b8c4ac462e52af022b624d44
 - card_id: kitsuki_minori
   printing_id: seeds_of_decay
   files:
   - role: front
     file: kitsuki_minori.jpg
     sha256: 84dfe657dcb0861faac4e8b364b66aeb36eba7c463c893ab15b1258a6ffc0f04
+    dhash: ba73b552d26296a4f4aa9a9ad29af02af30eed48c2dce958ea48c0fcc0dce210
+    art_dhash: 7061866405a624b725a3a4a7a6bfb8a9230da21db29da635e03de13df22de28d
 - card_id: kitsune_merihiko
   printing_id: seeds_of_decay
   files:
   - role: front
     file: kitsune_merihiko.jpg
     sha256: 515f1d717cc138d728ffbc0036db372234fba234220cdcd45c2523c29c3202c4
+    dhash: bc92bf12fc48e182eb42f2d2b182d8c2fc52fd48c2d8da74dcacf870e198f310
+    art_dhash: fc4cfa4ce1d0c583f30fc50dca43f4c3d29bb3993181b191a8c3d8c3bcd17a59
 - card_id: learning
   printing_id: seeds_of_decay
   files:
   - role: front
     file: learning.jpg
     sha256: 34d83eebd1461400885aa8500f6c5f22a09dbee67d1f8157139b225fe5cb2fdb
+    dhash: f9b4e43489cca0a6b0c6b8c694629c388f0af700d480d5a4ee54e540fe806729
+    art_dhash: cd46534e18ce58ab41a344c361c360c378c3e0c3d0c30460202828291a6c1a1c
 - card_id: light_armor
   printing_id: seeds_of_decay
   files:
   - role: front
     file: light_armor.jpg
     sha256: 96ef98fdfa775e5c27dbe929d49b16f31ecb91be044ef92f39de0345f03df234
+    dhash: 9ad29992bbded26ab67cf4bee49ea41aef1ac168ca9cd644fe00f920f0b0633d
+    art_dhash: 639f665dd367f061b274457c24fe2c3f7b9ee89ecc9f4c9f4d5f0c1f8c498a0f
 - card_id: manipulate_energies
   printing_id: seeds_of_decay
   files:
   - role: front
     file: manipulate_energies.jpg
     sha256: ec766b460988e6f7e60b4a47844c78ff8aa6bdebd0148ffbd75fa84a8a9e43a1
+    dhash: fab4e58c8230b33ea5a687ce8f5697b88f0ee780dd28c6a8e2c8f540fe807329
+    art_dhash: 8918043032304b96f61eb713c5b74da506ee03efca6f8b579f18171c65e6347f
 - card_id: martial_manipulation
   printing_id: seeds_of_decay
   files:
   - role: front
     file: martial_manipulation.jpg
     sha256: a31d914964441fb84afc622b038500cd15051c9e59369b0a6cb05467592ed135
+    dhash: faece32ef3869386bb02c99289889844bb04e710c50ceaa8ed28ed38fe806b29
+    art_dhash: f3eae7a2e3e333e31783778373051f9513b199990b851bcc3b8439c7364a374a
 - card_id: masayoshi
   printing_id: seeds_of_decay
   files:
   - role: front
     file: masayoshi.jpg
     sha256: 4d1b759c4c7bfedb48e1684d2bd4ea9ed61b2072763cba3fb8623b326f0bd47b
+    dhash: bbb3b9b2eff0e7c6c3dcf1bc8872c864a876f158e2d8c1a8e0d8f0b0f460d298
+    art_dhash: 87f0cf52ce23efc6af4ea3cfc79ce0baa13a3672acd198c1d8669a7288727a78
 - card_id: masayoshis_blade
   printing_id: seeds_of_decay
   files:
   - role: front
     file: masayoshis_blade.jpg
     sha256: 35d0817094355c590b2dd343873cb12ea5801ab74221006f7233db243eb3362a
+    dhash: 9a5298c283ee8dde86dcef44af84a724a32cc168ca78f6e0fe00f920f0b06b15
+    art_dhash: 16e303e743e7cd5739d70eda1ece0eced726fd637ec957a2cf26eba64f324226
 - card_id: master_of_beasts
   printing_id: seeds_of_decay
   files:
   - role: front
     file: master_of_beasts.jpg
     sha256: 504dee594366f6b30317c250b4231e0048d79a8a0b4a743726abd2ef55c606f2
+    dhash: b334f34cb842942cb558bd9abd3298368552e5d0c55cc6a6e278f590f4d0e55c
+    art_dhash: b0e0f2215c506c626890a8aaa96d49ce798c198d59196a196a18703730333071
 - card_id: matsu_koyama_experienced
   printing_id: seeds_of_decay
   files:
   - role: front
     file: matsu_koyama_experienced.jpg
     sha256: f377f1347e4d56724c012f40269ab3bbad5138963d6a5b73ff34a0cd4eb6f99a
+    dhash: aed3bf12f9c0f1c0f168f5f4f130993c895cc548e2e8cc68ec38f860f0c0f110
+    art_dhash: f984f1c0f1c8e3c2f144e3e8e1e6e564e1f6e9f0e4b4b3382b2a3b6e3b2a1dd8
 - card_id: megumis_guidance
   printing_id: seeds_of_decay
   files:
   - role: front
     file: megumis_guidance.jpg
     sha256: d77f70424d0e1d0b7abd7b92872e9d1c2f914c822e071cdedbdc64c5272fd755
+    dhash: ba94e28cd460c460d8f4f4d4f5f2b9689b74f770fa48cc1ec70e9a6e8ccee2bc
+    art_dhash: a8382d649d748d72e8737a72b2f998ebe46b846ad928e9a9edb6796e31743316
 - card_id: merihikos_swarm
   printing_id: seeds_of_decay
   files:
   - role: front
     file: merihikos_swarm.jpg
     sha256: 16ed91b99de760fab157bdff8823c42e3018b13081141e44907fa2fd1f00b76d
+    dhash: a9b2bf8a87c093869386e832cc5c8d3e999ccd58e2f8e878f4b0f930f0e0f310
+    art_dhash: 8fc407c12783278217841703f382c214da359a145836296e2a9e1bad99bd291d
 - card_id: metsubushi
   printing_id: seeds_of_decay
   files:
   - role: front
     file: metsubushi.jpg
     sha256: 02797c800e36035f339525a2af3ba5468d22e195d77c9cecab05a9befff07249
+    dhash: f9d4e034fc3cb130a830e7889700b7c0ab20e680c72cd254cb4cf310fe806b29
+    art_dhash: c63bfc2ef836f12863186a3452b8d81cc6a2cf95af019b00378067c047e14364
 - card_id: military_promotion
   printing_id: seeds_of_decay
   files:
   - role: front
     file: military_promotion.jpg
     sha256: 290ef9c22d966e7b83742f7712f25011a506708cb4b3bdf1614356ad703f0032
+    dhash: f24ce31c9b36bb38f27cf966b966bc3abf0ce700d520d688ea90fb60fe806f2d
+    art_dhash: 373213131b3359356334725ce05eb0763072f0f3f1737373712479197c3b6d9e
 - card_id: mining_apparatus
   printing_id: seeds_of_decay
   files:
   - role: front
     file: mining_apparatus.jpg
     sha256: c5a56803147d7bdb936f6abca6cadb7d78a13372726225986a08b857a844adae
+    dhash: 9b4299b283c6a3ba8c3e8d709384d81cbb18c0e8d458e890e190eb60f0b07339
+    art_dhash: cdb983c3236343c96735053a3c1f093fc970bbb22b8e178231b3b09adc0a440e
 - card_id: mirumoto_houken_experienced
   printing_id: seeds_of_decay
   files:
   - role: front
     file: mirumoto_houken_experienced.jpg
     sha256: 2597b52fe9f1632bf827655c30e7648c28d8d37cdf97cf7cfc903397f12b7d8f
+    dhash: bcd3adaa870ec42ec78a8d4c914091c6c764ed48b1a4c678cb5ccd3cf160f310
+    art_dhash: 0f0dc32680268c2689cb978b8b445942590a2d44237023b890c691e3c37484e2
 - card_id: mirumoto_michi
   printing_id: seeds_of_decay
   files:
   - role: front
     file: mirumoto_michi.jpg
     sha256: 69a80f4dafcd80218b040058b03ff0acaaf7593766204559d8dfa00545026a4d
+    dhash: be93bdb2fa30f038f018e06ef04cd01ce03cf568c29cd970e938e130f0e0f110
+    art_dhash: fa31fa31e239f819f09cf03de0cdb077e0266024e464f0ccb00cc03ed07ce03c
 - card_id: moksha_patam
   printing_id: seeds_of_decay
   files:
   - role: front
     file: moksha_patam.jpg
     sha256: 8c9cc9fa2174c0214d1aa3bbfaaa90c7e38420e8f6fe9fe0b21aac93e5c0e131
+    dhash: 9ab29982eb80d5809e80fe00be32de20fb0cc328ccace1b8f9c0f5a0e2b86b3d
+    art_dhash: d580db80ab00aa80298075003480ee809d30f2c06f126e317eb2ff34a66c70e6
 - card_id: monastery_of_new_thought
   printing_id: seeds_of_decay
   files:
   - role: front
     file: monastery_of_new_thought.jpg
     sha256: 26a13e4fc106e2b79a1d7cf15ec39375da18cef39ada4dab4909e6e84079ee26
+    dhash: b4dab76aa10c9194c3eac6eae2faf3caae2cf69cbe30c638da98f118f698f698
+    art_dhash: 9062aa6382f2c2fc45fc695e0d5c839ec79ac59ee19ee1bff0fb716eacbaede4
 - card_id: moshi_ino
   printing_id: seeds_of_decay
   files:
   - role: front
     file: moshi_ino.jpg
     sha256: 91bfd24c7acaa42e62deb0af64bf14c54e623512c149f694fbcdb0468b94cdf7
+    dhash: ba52b9a2d670d0ecb6c4c66ab836ac7aa43ee5b4f2b0cc78f8b0c934e9e0f910
+    art_dhash: 0668b6f2a4e4b4e4b1c625c364e2866a8655a8db38b709361a690c7b4c2fa536
 - card_id: moto_aoi
   printing_id: seeds_of_decay
   files:
   - role: front
     file: moto_aoi.jpg
     sha256: 31644205a9c224da5ba50dd3ca7f82e3701445b8672e54078d1b106c9ccb170b
+    dhash: ba72bbb2e1d8f1c899e29976ee3cbcb8fc98fd48d2d0f1e8e178f1f0f0e0f310
+    art_dhash: 61dcd1a4c2fce1d865a131b1356332f34932de36febceca82ca83c8ef89c189d
 - card_id: moto_miyu
   printing_id: seeds_of_decay
   files:
   - role: front
     file: moto_miyu.jpg
     sha256: 8f9855139add4d8caf5673295886f758b18a6fea1536ba8d6acd7a70b762e4f6
+    dhash: bb72bb32bd80b3e2f3c2f34ec14a951e8178ed68d2ccd0f0fbd0f9f0f0e0f310
+    art_dhash: 3fc8398073e073e5e3a3e3e5f2cde24fe34fe38fc34d834d051e0518115c0a39
 - card_id: moto_taigo
   printing_id: seeds_of_decay
   files:
   - role: front
     file: moto_taigo.jpg
     sha256: 7fdcdd93c8ef7ac281c02a2b2ede3c0d52b5193307fd9990b7d9adaa611ba5dc
+    dhash: ba73b93281dac70ea3c68966a09c808a81c6c540f2e0f0e0f1f0f1e0f0e0e310
+    art_dhash: 82d6054a250ec70d478643c60b4209420126818c249e20d7208b83cb03c221d2
 - card_id: mukudori
   printing_id: seeds_of_decay
   files:
   - role: front
     file: mukudori.jpg
     sha256: 06f87888a56c107247954122bc157d28434add57e9eab4b5ddec2c645e86e2f4
+    dhash: baf2b0228800c7028186892cb134e430c216f148f2b0d2a8e2b8e770e550e318
+    art_dhash: 100018808c8087084188458a03150b351b56333ee916e912e813ec12c6535805
 - card_id: my_lords_favor
   printing_id: seeds_of_decay
   files:
   - role: front
     file: my_lords_favor.jpg
     sha256: bdedcba5574abae5930ffffaa4a2e868b5b6f211fa0abf3e8bb3d8576f84685f
+    dhash: f174e2cc8856a5b0c4a8ccc89e6c99a68f02e540cf28d594ed10f150fe805329
+    art_dhash: 0829186b68a46db047b067a0e1208ca89c8c9cc438743c76fa163bd6af971995
 - card_id: naka_mahatsu_experienced
   printing_id: seeds_of_decay
   files:
   - role: front
     file: naka_mahatsu_experienced.jpg
     sha256: 0da06e1c2e17e80159cec003aaa0e5fe7dc23d2ac81a5278017295c7decd5947
+    dhash: b6d2b252f8a2bec0fef0b6a0b2e2bc82be80fd40f2e0e2c8faa0fd50e8a0e218
+    art_dhash: 74a3f8d07ec07cc07ec0feb0b6d0be8076a076a972e37aa37a8978806e806d04
 - card_id: natures_wrath
   printing_id: seeds_of_decay
   files:
   - role: front
     file: natures_wrath.jpg
     sha256: 51a4f7dd5d2465988859bee57e1d90c9c1a04eeaee4a8265ee129e3bc683c349
+    dhash: b32cf1ace192b4d0918c83d88e38ae3ca55ae550c2a89ed2cd44e9a0e4d8e55c
+    art_dhash: d215911963dc6ac858c87aea298e618e138c43ac4c5c0e5c1e719432983c5834
 - card_id: ninja
   printing_id: seeds_of_decay
   files:
   - role: front
     file: ninja.jpg
     sha256: 9b49c6e4c1e8f4303ef317476dfd26dc98fa60c5e6c178f7769f9e8b31baf7e7
+    dhash: bcd29cd2f3fef7fcebf087cc83debddcffd8fdf8f2b0e978f1f0f9a0f0e0e310
+    art_dhash: f7fde3ff67fc77f85ff4dff8d7f047e407cc03de23de39de7ddc5ddcdfd877f8
 - card_id: ninube_hajime
   printing_id: seeds_of_decay
   files:
   - role: front
     file: ninube_hajime.jpg
     sha256: 2bb45c03e033f5af6822b4e26d461378a829a28148eaf302f7e6857a76ee5dc7
+    dhash: bd73b532eef8ed6aea6cec6afe7ee3528e78dd48f2b0d470d8f0d864d9e0fb10
+    art_dhash: cdecaefccd7ccd6cca6eca6eca65cc6dcd6dfcdd762ff253e7118a798c791c38
 - card_id: o_yoroi_troops
   printing_id: seeds_of_decay
   files:
   - role: front
     file: o_yoroi_troops.jpg
     sha256: 35b22b9f6e8607ba00b77f6bfab700ccbee20b5982b3c622d599cedf9615eeee
+    dhash: 9923bcc2d4feb0dc88f88b7aa7c6e6f6e732d968f2e0caace8a8cdace8d8e0d8
+    art_dhash: a8fda49c54dc68dc24dcd0fc58f81a7903bd27c547e7e76beeb3eef3cf59cf19
 - card_id: offering_reverence
   printing_id: seeds_of_decay
   files:
   - role: front
     file: offering_reverence.jpg
     sha256: 340c994f8cedb49b809cb45b8b99b895d608c267402104e6d947652b7039a743
+    dhash: b354a04cf00ac812dc70dce8dcb0adf0c732c3fac5aab5eedde6cda2c6de64dd
+    art_dhash: e125e04dd88dd819984ab85a88309426b42db8e43cf6b9b011b051e0dbf8a96b
 - card_id: okesa_goma
   printing_id: seeds_of_decay
   files:
   - role: front
     file: okesa_goma.jpg
     sha256: 2977812dfa86d2b47ffe1949840078a11a3f8c55672060f2fee4cf3dcf07cf4e
+    dhash: 99d298b280e482d4ba84b13c95589448e102c328f020f8a0e4f0f560f0b0673d
+    art_dhash: 08c806e2037280d2c2ca6acafa96f09461146116213c252c254c254ecd6c8162
 - card_id: only_a_shadow
   printing_id: seeds_of_decay
   files:
   - role: front
     file: only_a_shadow.jpg
     sha256: f4f86a41df40ca675b2b9026927c9c63807fee4e9f83a72477888461ca393524
+    dhash: f354f15c932e9b3ee0fcabbced30e130ff02e680c508d2d4da54e530fa807b29
+    art_dhash: 2fdc2bf52307339fe57fcdfec0fecafe1afe52badb309b38dd38c938e8c0ee41
 - card_id: otomo_suikihime
   printing_id: seeds_of_decay
   files:
   - role: front
     file: otomo_suikihime.jpg
     sha256: 377d184128decc78fe56f7db83b27f4c5de2ca3cdc9e95cc7338899dab3d44c8
+    dhash: b4b2b2929716cd4ecd6ce93ce33eeb2ce53eed40f2b0f6a0f5a0fb60f590f350
+    art_dhash: 970217439c47cd46d96c496e496e493cc93ce33ce336eb25ea2dd22ec216e817
 - card_id: out_of_my_sight
   printing_id: seeds_of_decay
   files:
   - role: front
     file: out_of_my_sight.jpg
     sha256: 7798b50313e38b7575fe83f8d84448eb49cca7a54a3a15c762ad3bb94b1aa084
+    dhash: f4d4e34cda88fd2ce62ae60ad6329c4e9f04e700d558c2c8da04fc20fe80632d
+    art_dhash: 26a4d4a87686d11ef9b6ec37ef356a15ca99c649aa09ac19ac2d34453d461d86
 - card_id: overlooked_palace
   printing_id: seeds_of_decay
   files:
   - role: front
     file: overlooked_palace.jpg
     sha256: 572dd025f69d1f6ec7665bee596739799666b6f12ee53d77f85609f217071ff9
+    dhash: b4bce0ccfe0cff0ef60ee280fe00ed008b26e320ecc8e4e8e4f8e928f320f2b8
+    art_dhash: fc07fe07fc03ff03e707b605ee05ee05f623c6a28e8a8e22c238f6019b035800
 - card_id: peace_of_the_kami
   printing_id: seeds_of_decay
   files:
   - role: front
     file: peace_of_the_kami.jpg
     sha256: f6f143eedfb86aa109856708787f6dc8143c5b202cd3b0a05a391966125bc2be
+    dhash: b454f384bc84f8e0f8f4f2e4e3a2c1a6875ce150c4acbe46b242faa0e4d8e55c
+    art_dhash: 7d82fc82f882f8e1f162f17c73f0e2b2e0b2c4fac4a74635c7a187a38bf31dde
 - card_id: requesting_reinforcements
   printing_id: seeds_of_decay
   files:
   - role: front
     file: requesting_reinforcements.jpg
     sha256: 92366d3f551e044cd0d51d184abc837aa92f248df384270c466c045cb93eab68
+    dhash: faf0ed36ba52fd40d9409d429e00fe04db08cf14d464d234f520fa10fe806b29
+    art_dhash: dc541459db58f854d94493609de09d607f613d213ca13e212e0c3c02fe62b804
 - card_id: ronin_ambushers
   printing_id: seeds_of_decay
   files:
   - role: front
     file: ronin_ambushers.jpg
     sha256: c8bd66adb2ac630ee0fb821a50efbb7c4d807f530d8fa4f838d6a6f5df8d2701
+    dhash: 9c93bd32f314a616bc929918c758c6acce8cd968c378d92cca6cc93ce8d8e8d8
+    art_dhash: e298e605e617c41be89928993809390c212c074c864eee2e8e924eaa8e968ed4
 - card_id: ronin_follower
   printing_id: seeds_of_decay
   files:
   - role: front
     file: ronin_follower.jpg
     sha256: e19da34f20250feec36666ed0619bddb92115d0efadcece483fdf5addcc49681
+    dhash: 9b63b912c470c2389c989998989c878ca796d962c0f8e878e8a8e9ace8d8e0d8
+    art_dhash: c560ec30c258861834983c981998399c738c2c4c348c25a486c6cd8e4d974e8b
 - card_id: ruthless_onslaught
   printing_id: seeds_of_decay
   files:
   - role: front
     file: ruthless_onslaught.jpg
     sha256: 1479fe811f262194d75c1b7bc5562b6bd0ae830ab7999a50001fb92ac63b33cb
+    dhash: fb54e30ccce0bc60e180f110c618de04df00f710e880da80f562fd20fa80732d
+    art_dhash: 8b068ce81cf274707c705d82d181e3c4f121e318e618861c9e0c9e023c402d30
 - card_id: sandalwood_incense
   printing_id: seeds_of_decay
   files:
   - role: front
     file: sandalwood_incense.jpg
     sha256: 3887476a4e58bc7d2ea1d557fb8a024650ff33e4494fde5a04b40d8471da4fb5
+    dhash: 9cb29fc2c9b4c164cd60df0cc9e0e99efb0ac328e968cd58cb6ce0b0f0946b3d
+    art_dhash: c7ca981311b22b629336d0b89f3094e097c49f06ab86a1f0d896f99fe87fe1ec
 - card_id: scent_of_dishonor
   printing_id: seeds_of_decay
   files:
   - role: front
     file: scent_of_dishonor.jpg
     sha256: 105d707d2a72b3110e7de3dc120fbf8823a34670e24b33b68a9587aa59d1428f
+    dhash: b474f48ee98ace648b34877c89d4a15885d8e690cd5ce858c254f194e4d8e558
+    art_dhash: e301d18491c60ee216701673153a065a0ebc067a2afa10e253da535849d810fc
 - card_id: second_city_port
   printing_id: seeds_of_decay
   files:
   - role: front
     file: second_city_port.jpg
     sha256: e8a417c7a9fa2f58b7770ffed393b2970f630cff286a264f2186d083db3029fd
+    dhash: b454e5acd58cbe94af949fd4cfd087409b22e320ecc8e928e5b0d124fb28f2b8
+    art_dhash: 69c625832d83dc8bf919bd9bbf9b5f9b3fd337cb6fe936e93b6e11ea18c02eea
 - card_id: sentinel_spirit
   printing_id: seeds_of_decay
   files:
   - role: front
     file: sentinel_spirit.jpg
     sha256: 1c3d7d02f2d4341320ff3dcc2d0c476df99a28fd5f9eabc9e0bde86602530f60
+    dhash: f2ace098882aad9aa7808388c5a4a14a9b0aff14f468f560f912f380fe807329
+    art_dhash: 98251859581dd9885815d528458845884588038887c385868326c32b632933a5
 - card_id: seppun_nagi
   printing_id: seeds_of_decay
   files:
   - role: front
     file: seppun_nagi.jpg
     sha256: 0ae09e74a5358cdb513177ee494d4d1db3129e96d6f2850526e21b1f2645b6c1
+    dhash: b252b092ea36d216c466c466c642c660ce62cd60e2f8e268ea98fb60dac0f310
+    art_dhash: d2a3d233925bb61ba45be456e4b68032846a846b84d186648e609ae09c618e71
 - card_id: sharing_gossip
   printing_id: seeds_of_decay
   files:
   - role: front
     file: sharing_gossip.jpg
     sha256: 3bc8d3cecdcd8df0108c0eda939a1bb10c9bb8ee263fbf365544e33f46e6fcf1
+    dhash: f2ace28cd5dab4b28fca86ccb48c971a8f04e540ce28f652e522f460fe80772d
+    art_dhash: 875684d494947cd464b174d515554a564e5616d7348e74d4441e7f18265d0e8e
 - card_id: shiba_iaimiko
   printing_id: seeds_of_decay
   files:
   - role: front
     file: shiba_iaimiko.jpg
     sha256: c71bc294735f16374cf326bcf010451c372c3b06331a25c3cd47d2808200a251
+    dhash: bbb3b532de9ed61eb07cf37ee5f6c1f285e8dd68f2b0cb38d1bce1a8f0f0f310
+    art_dhash: ac8ead9eec1ebe1e341e443ee17ef17fe77fe57fc5f7c1f7c5f1f1f491ec8bfc
 - card_id: shield_formation
   printing_id: seeds_of_decay
   files:
   - role: front
     file: shield_formation.jpg
     sha256: 8e742ac3f66f98913ed956136d37706c7f1438ca59c56bb854424841d5a944f9
+    dhash: f2dce7bcaa16ca78ac38d3dcd5cc95fe9f06e700fc20f830f832fd40fe806b2d
+    art_dhash: 1e93561ad2199650bcd44c105c5c357c23ce825a854bab6e2bf6213e24fd34df
 - card_id: shifting_terrain
   printing_id: seeds_of_decay
   files:
   - role: front
     file: shifting_terrain.jpg
     sha256: 39157747bed979f90e461e6b749572e97676fbcf44e210912cde3d9349b6727e
+    dhash: f16cf0dcd5eaa4689f12df9c8d1e807edf2ae540d62cfa90da40f520fa807329
+    art_dhash: 21ccb5adb9a4da2468147a311f512bc90d4eba9a8baf1b0e397f2b9f805b946a
 - card_id: shinjo_katsuo
   printing_id: seeds_of_decay
   files:
   - role: front
     file: shinjo_katsuo.jpg
     sha256: b5ab1c798c80227b092578c8da0f14632a1d25f3d766dfee36020044b8fb093a
+    dhash: baf2bd12ce6cc71ea132e70ac30ccaaceaa8ed68f2f8d0f0faf0e9f0f0f0f310
+    art_dhash: 1c648f648f8e8717435461725ca1c7a9614b834d869d8aac8a2ecaaccaaccaac
 - card_id: shosuro_hawado_experienced
   printing_id: seeds_of_decay
   files:
   - role: front
     file: shosuro_hawado_experienced.jpg
     sha256: 958a56270d0aa8b430aac1bc8e21da622d1d6b4880edb524510e41d7b6c1132f
+    dhash: bc429f528ef2be72b638b30ac586e1c6e186ed48f2b0eab0f0b0e9e8e960f310
+    art_dhash: 47fa9efb5e317e716e386638463de60d2315939689c78507c386e3cfcb8ec9ab
 - card_id: small_library
   printing_id: seeds_of_decay
   files:
   - role: front
     file: small_library.jpg
     sha256: 4e14d3c67dc5e0ef38366e91ba18e8d7ef55fd152e268129f5bebd307a84ead5
+    dhash: bab4f1bc873283a4cba8ab988fc88d008b22e320ecc0ed68e0b8f320f320f2bc
+    art_dhash: fe2e3f9aa66547b55334a6baafaa57a5b5b5a38c15ce93ce9b4a89640ee1394b
 - card_id: soshi_kodanshi
   printing_id: seeds_of_decay
   files:
   - role: front
     file: soshi_kodanshi.jpg
     sha256: bc3f417b4860ebadfdea950f18545a45349a287ff600234e34b65ab05b7e3dc2
+    dhash: bcd29e52f4ace8fceafce8e8e1988398f830fd40f2b0e928eae8f9b0f0e0f310
+    art_dhash: b1ac64ad58ad492d5add6a5c5aedd8ed40d8e4d841884388170aee9af85ada32
 - card_id: sound_the_retreat
   printing_id: seeds_of_decay
   files:
   - role: front
     file: sound_the_retreat.jpg
     sha256: dd12f3f2082d359ba598146e92952b17077a401493d23e73d73f2a3298e6f94d
+    dhash: f4b4e59cef2cec28de94dcb4e7688784ab0ee700c6a8caacd534e0b0fe807b29
+    art_dhash: bb8ec796cf36c834d834bc18b498bac3ba97b59aad78ad64d3644f820d931b86
 - card_id: starting_on_the_path
   printing_id: seeds_of_decay
   files:
   - role: front
     file: starting_on_the_path.jpg
     sha256: 3d052b4f101e37f13f912fca0eed2f2a4b71b57978d4adc523199055daef5693
+    dhash: b1a4a7a6a4b694b68ab2da2698ce9c9ec618c4dac5decdaec99eedaac4da64dd
+    art_dhash: 4cc74cb34cb369b334b336b15291933b9323b2e726c770eef82f6d8f2e9d0e5d
 - card_id: step_through_the_void
   printing_id: seeds_of_decay
   files:
   - role: front
     file: step_through_the_void.jpg
     sha256: 685e18bea5cac67196d2da2420997c4751c0bd6306f4436f16fa3feec27d532d
+    dhash: a992e452e98ae9caf4f6d2b69896dd1eb51ee4d0c74cba92f792eb64e4d8e55c
+    art_dhash: a195a299d1c5d1cd49a5c8cda4cb6e336533b52b719b709bf8db6d6f791f792f
 - card_id: sticks_and_stones
   printing_id: seeds_of_decay
   files:
   - role: front
     file: sticks_and_stones.jpg
     sha256: 87f124d5be8655a1aeee8f869e5d3ca9acc62a6dcea7dc666f3310b165100bdb
+    dhash: f754e54cbd2afe6ef51cf432f8d6b95ebb00e700da40c144ed68e550fe807b2d
+    art_dhash: fb18ff48fd88fe2ffe66fc26e80eef14ee32e839547a7893b9073b6f7a5f73fc
 - card_id: suitengus_path
   printing_id: seeds_of_decay
   files:
   - role: front
     file: suitengus_path.jpg
     sha256: 60bd54527bc62be4cea9ffb14dbc0e0b638c633e3197b590ca1d87669b4c1d74
+    dhash: b19cf0ccd670f520faa4e1acdacae3a2c798e550e518daa4f540f920f4d0e55c
+    art_dhash: b8f8ac70ad38ad30a509b510b4d2d1a2d1a6c926e2c5d5c5b1c5e391d3b114a1
 - card_id: tamori_takeshi
   printing_id: seeds_of_decay
   files:
   - role: front
     file: tamori_takeshi.jpg
     sha256: 5650cd9504a91387287d6bf03dd6c1ab4de8106b92735189dacbe553f737cbaf
+    dhash: bcd3b132f0b4aab498ecc58c8f16e99cf3e6f5e0f2b0d16ccaece038f0e0f310
+    art_dhash: 6474e4b746b7689a33a419644aeacdda0d8c4f062b1a3a0ad99ec1d5e1a7e562
 - card_id: tamori_tamoko
   printing_id: seeds_of_decay
   files:
   - role: front
     file: tamori_tamoko.jpg
     sha256: 037d3763a7766f968814e780869ad931b009018ae124beb053d91c74afc1cc66
+    dhash: bcd3b3b283c6af86f85efcbaeda4f50cd30eed40f2e8f960f974c934c564f310
+    art_dhash: 03c305c30fc343936c87f84ef88af8b1dc9ddd99c9a4edaee90ef70da70c938c
 - card_id: tanemono
   printing_id: seeds_of_decay
   files:
   - role: front
     file: tanemono.jpg
     sha256: a3c065e82ce34acabbc18b076b17559d9c088fed1a696d923495e3fee6b484d2
+    dhash: bad2b0b2806083608bf088b8997ca178cc2ccd6cd2c8e2d8e338faa0f290f310
+    art_dhash: 006000600360036003600ef019501ab818bc18bc39be296c6939497dcaad9934
 - card_id: temple_to_fudo
   printing_id: seeds_of_decay
   files:
   - role: front
     file: temple_to_fudo.jpg
     sha256: e31ddfe324cf03cdae24584dc576e97dd8f5e7ef44c0e2733ffbd507bfec2b7f
+    dhash: b2bcf18cf1fce2f8e0c0e6c0f0429c4e9f22e320c96ce298e178f360fb28f2bc
+    art_dhash: e3e6e0b6c17fc27ec6bed6b6d2a6c0c1c4d1c6c9ce45c8c4c241e66172273823
 - card_id: tested_land
   printing_id: seeds_of_decay
   files:
   - role: front
     file: tested_land.jpg
     sha256: 3376c387a4c2dfa20a1e7b4953bbc460ed848a30feb6cf6a063d7e81a5005af1
+    dhash: fa6cb09ce848ef50eb52f960de88801ad81afdc0d680eb88eca0fc40fe10e2b8
+    art_dhash: e92cd904d820de28cd699f59da59d309d6f07959fa9cb5022a88414d8255804d
 - card_id: testimony
   printing_id: seeds_of_decay
   files:
   - role: front
     file: testimony.jpg
     sha256: 8ae3af145755d748cfa8489c0af843643097cad62cfd87bd595b2276c8dba414
+    dhash: f9d4e4f8c2e08672e732ad32fb38b224bb00e540c58cd524e290f2d0fe807729
+    art_dhash: c1a488c4866a0e290e69c779e719d7091c19e9395b38ff3cf63c77347616669a
 - card_id: the_arrows_eye
   printing_id: seeds_of_decay
   files:
   - role: front
     file: the_arrows_eye.jpg
     sha256: c0b371acc7d74a96b855161a61bbc24aa4b4b99fee5a7743ee92a41335cc8efc
+    dhash: f58cf2dcae02ac3ca0fcb946b9a69592af2ce700f960d2a4cb10f920fe80632d
+    art_dhash: 1d48dad06e073a0f543e547840ec21d472c6f943b11bb9a1798761892d8f9e32
 - card_id: the_castle_of_order
   printing_id: seeds_of_decay
   files:
   - role: front
     file: the_castle_of_order.jpg
     sha256: ec10785da9b98a84129b2f829a7a0dabd40a4ef1d75e723d1c516b0976cf83f9
+    dhash: fa9cedccff8cff0cde0aecdae8fcceda901cceacb538f120cbb4e5b8bea276a9
+    art_dhash: ffa0ffe07fe47fc097c097908fa9ef316e22ee3394bcb49dc3b1c565456d8015
 - card_id: the_deciding_moment
   printing_id: seeds_of_decay
   files:
   - role: front
     file: the_deciding_moment.jpg
     sha256: ad1985d52b63cb67678db7b4cc004379b634e5cf04187985d8c1e18c2d1fdb62
+    dhash: ead0ee46da44dc18ae0ece0cc71684ccdf0ae540c968d560f2b0f940fa807b39
+    art_dhash: b661ba43fa4e391c3c18ec8edc172c179e169e165e0a378bcbce8ec72cc61aec
 - card_id: the_earths_strength
   printing_id: seeds_of_decay
   files:
   - role: front
     file: the_earths_strength.jpg
     sha256: 257e32c968b394106771c34a92c64614204cb710c279f4ecb63e14131d3509a0
+    dhash: a8d2e4d6d2dab34ab320f472ee62ed60f518e3509aa8b242ae52f910e4d0e558
+    art_dhash: a679b0e9b2cd726d674d67846736eb75e971ecd1de59de719e60da60bb38b938
 - card_id: thunder_dragon_experienced_2
   printing_id: seeds_of_decay
   files:
   - role: front
     file: thunder_dragon_experienced_2.jpg
     sha256: 39727477080345d2898a1cab5ec03029c1b02fab7d475d977c0a20ae23103f12
+    dhash: ad52bb12a0309058cc58e618cc1cf89ef146d240f2d0f478f4b8c974d960f370
+    art_dhash: 613a60386038b04c98488c58ae5dc658e51cbc8c991efd1eb88af1c7f167e2d5
 - card_id: togashi_hiroto
   printing_id: seeds_of_decay
   files:
   - role: front
     file: togashi_hiroto.jpg
     sha256: 06f2299f851d2936c16663e105cbec91b04d321f10df8efa6c1714c4a24357c7
+    dhash: bcd3b372f0e6edccc74ad862f4f4bdd4f394cd40d2ecc578e578e538fc50f310
+    art_dhash: e4f1f8f468a6ddcce5ac85698f48b8609263e4d6f572a4ec79d279deb386a19a
 - card_id: togashi_noboru
   printing_id: seeds_of_decay
   files:
   - role: front
     file: togashi_noboru.jpg
     sha256: 224f68fbfd476ba1ea0938c0752408ce874f73c5ff3e0908f20cc6b1f81b8bc5
+    dhash: ac73b33ae2f6d76089ea9878c4e6a312e174f148d2bcc278f058f930d154db3c
+    art_dhash: eafaa2f2a26aa270232a99aaa8f018bc585958e781e644cc4b13d130c274a1f4
 - card_id: tsuruchi_kohrogi
   printing_id: seeds_of_decay
   files:
   - role: front
     file: tsuruchi_kohrogi.jpg
     sha256: f46c038da0408aa20e803cc66867cc72e0b633e2d98c4e88e816730abc574c3e
+    dhash: ac629d329c38b878f63afc72f126b17ec5f6ed60e2f8c668e4b8e138edb8e310
+    art_dhash: b9783a383875717d72796639fc197c5b7073f133f527e547316eb1749af743f2
 - card_id: tsuruchi_nobukatsu_experienced
   printing_id: seeds_of_decay
   files:
   - role: front
     file: tsuruchi_nobukatsu_experienced.jpg
     sha256: a97de2ce0615132fe738712d66ca78e6c316eeeeb2c185b88f54d2787eeed4c8
+    dhash: add2bf42efc2bd4ebe0caf94af449f92df0aeb48f2d0e068e4b8f130f8f0e358
+    art_dhash: f0c1df8939477f466e2f1e4e6e946a964b964b064b464b851f93178bfd09330b
 - card_id: turning_away
   printing_id: seeds_of_decay
   files:
   - role: front
     file: turning_away.jpg
     sha256: ad54730e9b0e718573e50abf557e99b281de5eb74c0de24bb1cea82640bf8e02
+    dhash: f2b4f29cc6ccc6d4ecdeccdccedccb8c9b0ae780c668faa0db50f3b0fe806b29
+    art_dhash: ac6a0f6e0f4ece4bccd39dc7dcc79cd794ce94cf9ac69ed796d696d6d7943f1d
 - card_id: turning_the_story
   printing_id: seeds_of_decay
   files:
   - role: front
     file: turning_the_story.jpg
     sha256: 0c77d88d3e97b3ed2105f97f80b02de3a3ae761f918eb6425828fa42539a2704
+    dhash: f554e05ce1d48fc2cfd4d664e558bbd89f00e540c528e690d464fd20fe807b2d
+    art_dhash: 602dc0fe13d009d01dd195d099d1cdcabe6a6e32ee6acd6ed5ec71ec72cc3f7a
 - card_id: two_hands
   printing_id: seeds_of_decay
   files:
   - role: front
     file: two_hands.jpg
     sha256: 4b87764202d390e40031421584f0f9d23e5b7f5f81ba329615ad09eef3cd1fe0
+    dhash: fb54f1149e6c9ccc98cc99a299c6a2c6b204e700f540f4a2e668f330fe807329
+    art_dhash: b9c22e623766394538e62ae638ce32de301d3181319311437be34fc366c1666a
 - card_id: two_stings
   printing_id: seeds_of_decay
   files:
   - role: front
     file: two_stings.jpg
     sha256: d979b92845ffc1797393f4b8836c241a100a65aa5d0237f078dce21e2f5c45ce
+    dhash: fb74e91cd296ec2efc8ed7c69f22ff02fb02e700d658dec4e258e4b8fe806f29
+    art_dhash: cbe726d3949fde2bd4e7d58d548d7cd7aec3afa5ab253e253e11be015f25e721
 - card_id: unexpected_obstacle
   printing_id: seeds_of_decay
   files:
   - role: front
     file: unexpected_obstacle.jpg
     sha256: 13ef59a2928a82e7ebaf35a30b85b9a486ce04998dc5d8512ba2b9b03e6b600c
+    dhash: f8b4e794c23a81cca5388778e5e4a73acf0ee700f420c350fce0f920fe806b2d
+    art_dhash: 8356821d00d903a2816684cc8d3c571c5f349e5a2c7ac4f289c44f3de7c5c405
 - card_id: unparalleled_sword
   printing_id: seeds_of_decay
   files:
   - role: front
     file: unparalleled_sword.jpg
     sha256: 04134a930eb6bff1222ac0d9d60697b65c5369d3fb842b338efb1701fd49ee83
+    dhash: 9ef29ad29b42cf20ee38e33eaf3ea736e30cc168c0b8f6b0cda4e518f0b0733d
+    art_dhash: b36923613342bf259e3adc38dabce79e81ff8e3b9f135f1b4f1f4f1b4f3be3a6
 - card_id: unsettling_doubts
   printing_id: seeds_of_decay
   files:
   - role: front
     file: unsettling_doubts.jpg
     sha256: d1ca25ef89e399524cf4746e626eca737096f8ac12e6f7a1821120c60f22ba60
+    dhash: f4acf15cd930ba38bb38b618b72a9c669f06ef0cea58eed8faa0f250faa07b29
+    art_dhash: f190b910b310b2147e1c6e1c7b587b58755c762cef0c6d2d7e153e633a631e63
 - card_id: urgency
   printing_id: seeds_of_decay
   files:
   - role: front
     file: urgency.jpg
     sha256: 0c7fb7090c78a0454036b857003e38d02ba8f005bb9ad940989a883f72580ef4
+    dhash: f9d4fc7a9deac9aaccd6e62eebd2ee42ff02e540db2cc624fca0f920fe806729
+    art_dhash: 294d396931ed19ed196789639ce38c4f0657dc158b9997d9cec98b61cee0c671
 - card_id: utaku_chikako
   printing_id: seeds_of_decay
   files:
   - role: front
     file: utaku_chikako.jpg
     sha256: 9744547220fd5d3a8b8500eb682c234ddc927b17f2b0b04af6cece59d54564f1
+    dhash: ba52b312f2c8f304f60e8b2a9b9accb2dd88ee48f2b0c0c8e0d8e9f8f0f0f310
+    art_dhash: f6c4e68ce7deb646a607ee0fee2fc72d138f1b8f2b0fabbbadbaadb2d583998d
 - card_id: utaku_hirononri
   printing_id: seeds_of_decay
   files:
   - role: front
     file: utaku_hirononri.jpg
     sha256: 582f27e8d13d5f5e898f50bd66bb6f5edbba320777e97fce7a5a5f07956d9433
+    dhash: 9ac3ba92c24edb8ed5bcc2defeceb6fcb6e4f3e2e2d8c9e8f950f9f0f0e0fb10
+    art_dhash: c1c6816780973b47e28e8dbce1bc8cdf86ce8fcfdee67cfc7ef87cfe3c56e5e6
 - card_id: vengeful_dismissal
   printing_id: seeds_of_decay
   files:
   - role: front
     file: vengeful_dismissal.jpg
     sha256: cf1a71c4402a1d18b5c4859045fa8c778f346180d58b8ec04495f8b159f8699b
+    dhash: fc74e19cc3c2a300b19083bad3b2a75aaf0ae700f560eda8eb68ede0fe806b2d
+    art_dhash: 00e902e18303c300e3187148e590659815bd03bc17b9b399a349e768cf294f29
 - card_id: virtuous_charity
   printing_id: seeds_of_decay
   files:
   - role: front
     file: virtuous_charity.jpg
     sha256: ae62a9224dca198fa78bfc5929387cf22500d49c856e76960fadf35ca7e714dd
+    dhash: f3ace1dca138a79eab54f6cca708f52cbf2ce708cd2cc654db54db24fe806729
+    art_dhash: 253c45384338439c478fd70a535acb5ceeeaeeaed7145d246f0c2685e526cd36
 - card_id: water_spider_adept
   printing_id: seeds_of_decay
   files:
   - role: front
     file: water_spider_adept.jpg
     sha256: ed00e80b4c13094401913c5025e14f86ee32a5224f8f3f2d06f12ab1d9b376b1
+    dhash: 9ed39ec2ef70de7ceefca9fca678e716e1e0f968c0f8c2d8c968e9ace8d8e0d8
+    art_dhash: dff8df33af3e8afec8fedf7e99fe597658795e7c4f3b0f1a8b07c983e1d1c560
 - card_id: wide_valley
   printing_id: seeds_of_decay
   files:
   - role: front
     file: wide_valley.jpg
     sha256: 5e12a45391ac483460147838d0522489b779244f91653c85858e0aedbc2eb5b2
+    dhash: f9f4f898d868f600f608fe10fd92b184bb08e540cab4cd28fb00d364fe807b29
+    art_dhash: b07cb06ca168f64364216c25ee0cee14ea08ba089988b998f991f587e982b706
 - card_id: yasuki_baiko
   printing_id: seeds_of_decay
   files:
   - role: front
     file: yasuki_baiko.jpg
     sha256: 36a385563c2025ceee1a145ba6cde2b26993f6b13b9144a5afad6ca062736d66
+    dhash: bc72bd32e70ee70ea32eee2eab0eb5aee19ee56cd2d0d9b0e978e4f0cce0e350
+    art_dhash: 4f534f064f064d064f06472647264c264a665b26572657865536558e559e41be
 - card_id: yasuki_tsujiken_experienced
   printing_id: seeds_of_decay
   files:
   - role: front
     file: yasuki_tsujiken_experienced.jpg
     sha256: db7270dfbbd3e1b98eeb6d28d58e6d824a066a83176e5a9300ad100b631dca36
+    dhash: bcb2bd32fca0f990fc9af488e641f955f5a6ed48f2e0e868e038f960ecd0e238
+    art_dhash: f430fc90fd90fd90f8c8f88afc8ae48aeca8dc48e6c2e250ba50d152e137e987
 - card_id: yogo_heijin
   printing_id: seeds_of_decay
   files:
   - role: front
     file: yogo_heijin.jpg
     sha256: 24a21a91592fa11fd761c4c76d79abb93eb3feac35aa3e2f532ea925af7f4898
+    dhash: beb29932cbe8ede09d9cda9eeca6b0e6a6a6fd60e6f8cb20e8d8e9b0f9e0f310
+    art_dhash: 93bcc274c968c1e459dc999a31ac103d928f52a7e8b2e9b760e744a34c2746b7
 - card_id: yogo_ugimori
   printing_id: seeds_of_decay
   files:
   - role: front
     file: yogo_ugimori.jpg
     sha256: b8a1950e3af695eb9d6fbbf77a072cb5b5b6f6b9868aeb2893d587a85c4a584c
+    dhash: 9ed292f2c0f281ce8776c3c083d891dcf0fef968f2e0d270f1f0f1f0f8b0f310
+    art_dhash: 827805f101e705ce26060e4e4376c1c287c006c841d08134219c90cbd0ea72fe
 - card_id: yoritomo_akukiho
   printing_id: seeds_of_decay
   files:
   - role: front
     file: yoritomo_akukiho.jpg
     sha256: 8f104e301ef8127d03a1ff85b50dc694266f093dce8a07f3cba774a1900130a6
+    dhash: aa52bd2aa066f17088b698bc99b88cdcb85cfd48e2f8d870f1b8f160d540f110
+    art_dhash: 68e72966656ca178b1f289d60d93108c12b05bbad1f911b89cdc1cce78dcf85c
 - card_id: yoritomo_iwashi
   printing_id: seeds_of_decay
   files:
   - role: front
     file: yoritomo_iwashi.jpg
     sha256: ace92c84e21c4f67e80d5772aa89d6d5b21bedf94194db0a9e3fcacf4a38d4cb
+    dhash: bf52b692b66cbc7c99f4b5f4a7b0a7d2cf38cd68f2b0d870f838f934f5e0f310
+    art_dhash: 6faa666c746e787ab07830f811ea5dee65f427f46b90c7b167d967999f349e7d
 - card_id: your_name_is_mine
   printing_id: seeds_of_decay
   files:
   - role: front
     file: your_name_is_mine.jpg
     sha256: 59698921574092c26843f8ba2bd7c7b2689738a01647bfe2a8c738b03f00a7b5
+    dhash: b952b49292a6928cd608ae92dbe2e6d8ec0ced40d2a8ea58e858f520f180f310
+    art_dhash: 722a52a23aaeb2869a949a9c932c5a585d997da09a608aeccac8cadccd94cc56
 - card_id: zansho
   printing_id: seeds_of_decay
   files:
   - role: front
     file: zansho.jpg
     sha256: 973d589929ffd6d81e1f006b261017d29cae73b47efab090d38e4a25e20093a9
+    dhash: b952b072f304ea74f8f0fa70f872fce2f922fd40f2b0d258ead8ea88e358f110
+    art_dhash: e722e50aea5aea72f8b0f8b0e8f4ea70fa75f071f0f1f871f8f0d9b0b920a565

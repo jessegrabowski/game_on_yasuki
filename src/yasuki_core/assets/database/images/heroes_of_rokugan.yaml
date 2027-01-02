@@ -6,159 +6,213 @@ images:
   - role: front
     file: anvil_of_despair.jpg
     sha256: 5663e0a2993c7e65bd0633f77b7da0e974b310d8d77e8b32f6059a8f3062dd1b
+    dhash: 1a5be258bb26bb26b9e2acba2c62207224329b38d915ecdcd538e55cc32c7d81
+    art_dhash: b3317631763173b1d8f2d8b6989ed8d2d8708870c07ac078e039a439c9199d3d
 - card_id: atarasis_armor
   printing_id: heroes_of_rokugan
   files:
   - role: front
     file: atarasis_armor.jpg
     sha256: a66d7c64e1f8a19ca78729489fc42405c4e1eda383470edc2c427771b20ecc23
+    dhash: 039bf1b0ce05fa00e1b0f598659e659863b5eb81e2f1c0bce138dcecf8e05d87
+    art_dhash: fc10f210d701c3bbc9dde70de5cfcd87c79fc68fc58fcdcdcdbdcd99d681d681
 - card_id: celestial_dragon
   printing_id: heroes_of_rokugan
   files:
   - role: front
     file: celestial_dragon.jpg
     sha256: 3140ef906b9d34785f92ab2ba91417d544a22550080ec2f37ee1c2b8ae4ae4b7
+    dhash: 05bbf170df05d216f982b694350438c23e71dd4df4a9cad4e174c57cf5943d8f
+    art_dhash: 78ab26213201d9a2d881dcc944c8624beb25e983ecc3f8e0f2717c785e2c6aff
 - card_id: cherry_blossom_festival
   printing_id: heroes_of_rokugan
   files:
   - role: front
     file: cherry_blossom_festival.jpg
     sha256: 1fb863499eeae9731502c543f05cde245dbe0c8b573fee376212d83ff661423b
+    dhash: 019bc9ccbd20a8388a76bb2639863126399e9368b9a3c8d4e0f8e878e9884d99
+    art_dhash: da3252be5a6d5a69137b563f5733f149fbc9fb03ea9be3b3ebb1fb83e98f623f
 - card_id: goju_yume
   printing_id: heroes_of_rokugan
   files:
   - role: front
     file: goju_yume.jpg
     sha256: 7004073cfc57034a913c893da9ba0379b7c2c72e0f8b542f7429fbe1eca6f84d
+    dhash: 05fbf1b0da04e530b284b28c20b42714391ffd45e4a1e558f4d4c95ce1b83d8b
+    art_dhash: c514a71bf521f481e4e36691f492649ac49ac532c31bc699ef8ee98e6b8b738b
 - card_id: gusai
   printing_id: heroes_of_rokugan
   files:
   - role: front
     file: gusai.jpg
     sha256: f4e3f68f11f5e1eae10ff64d0dca4937f783e923f82c1e0e7d596a5bf74b8105
+    dhash: 021bb1f09d54f3a0c7e299c02e70773c53659d69e4a9cf6cf2dcc94cc93c4d83
+    art_dhash: d314a5d1aa731a6119e913e93ae035f034aab53cec1c652d67373633273a2234
 - card_id: hida_osano_wo
   printing_id: heroes_of_rokugan
   files:
   - role: front
     file: hida_osano_wo.jpg
     sha256: 22385fdf9425324a35c202b612f2ff8cf4570fd5dd5730ecc6c382d0e1566acd
+    dhash: 059bf2d0de05bc12bd8a9e1c0f0c30c225e5ad49eca1c564e2fcd6c4f1d06d8b
+    art_dhash: f4227d0cf915e905fcc7b4dd760a5e2a5f13598ed2dda1c961e565e104e9cce5
 - card_id: isawa_ijime
   printing_id: heroes_of_rokugan
   files:
   - role: front
     file: isawa_ijime.jpg
     sha256: de8981539812c6a0ab30e2fefe5175a6b0d64c9bf40329b16a3ec23d3da6c039
+    dhash: 209bb9709e05ac3ad878a1cca6dc5e3ec33ead44f6a9c92cc29cc23cea286d89
+    art_dhash: dc98941fa42d306d30e5e0f761e647e64dc79ecf1ebf247f365f265f071b8193
 - card_id: judgment
   printing_id: heroes_of_rokugan
   files:
   - role: front
     file: judgment.jpg
     sha256: e488e38daa0a63aa14599154002002004b37b3670aad7b8fd2dcadaa24e71491
+    dhash: 033bf8f0ce859fe2f8c259c64e0e4f8a6725c925e331c25ccb54e158f8f05d87
+    art_dhash: 2e78abe0b781f861f0c172e159e15d239aa39ea38ec79945a60dc71547512cbb
 - card_id: kakita_rensei
   printing_id: heroes_of_rokugan
   files:
   - role: front
     file: kakita_rensei.jpg
     sha256: 479c72d564906cb74c86313b503006638abb5b525b79126299b1645546d37dc1
+    dhash: 007bb1709f04b712a6ca84368e3c0d1eae969d64e6a1c96cd294c58ced584d99
+    art_dhash: ef09568c8c8494c69c62283349b9593d5c1f161f971e9b1b9487d4ad5ea92e9b
 - card_id: land_of_the_dead
   printing_id: heroes_of_rokugan
   files:
   - role: front
     file: land_of_the_dead.jpg
     sha256: f0937559c0d788058c45e52f4ee8782e4c14aa7bc3e8dbac86427ccf529755d4
+    dhash: 051be0b8bf40b632b4d2a9d231f2585ae8fca04df8d9f4c8c6bcf238fe887d99
+    art_dhash: f611e619e2b9e4c9e54ccd6dd96dc1c9e959e94dd14cb14e34d6b8abd8e7ca7b
 - card_id: matsu_hitomi
   printing_id: heroes_of_rokugan
   files:
   - role: front
     file: matsu_hitomi.jpg
     sha256: 99a6c0c6b97be056bd5725c8d96a9287fbd2ac8f0bd8cd157f153fcb688bfa39
+    dhash: 003bf1309494b9e0d994b1a829a053d462eca549f4a1e12cd6acd5c4e5604d9d
+    art_dhash: d1f05383338773897391ca95d196e1bcd9acd9d4d3d973cd76c524e384e3c5b6
 - card_id: mirumoto_tokeru
   printing_id: heroes_of_rokugan
   files:
   - role: front
     file: mirumoto_tokeru.jpg
     sha256: 8efc18f0ceb7a4a695678ca92a7e1145bf3a36e8df73e576a175394b1d5f9cb7
+    dhash: 0d3bb1b2bd04ad8295eab0e4b064c572c7369524e2a9dad4db74eb58efb04d81
+    art_dhash: da8819c488e1696566e474e162e368e175a1f165c57849788b388b3907394cbd
 - card_id: miya_mashigai
   printing_id: heroes_of_rokugan
   files:
   - role: front
     file: miya_mashigai.jpg
     sha256: 98c2391861145e54821f0edb8e6454a026c4f96bf41d448830cea9d9cbf7c2cc
+    dhash: 01bbf2b0dd95f0e0e4e4f58469806e343ae5fd41f6a1c554d59cd4b4f1a02d8b
+    art_dhash: e5c460faf8fac4f3cea34dcaedd2edd293c2d1a0ca99cc39f879e4b376d37e42
 - card_id: one_virtue_and_seventy_faults
   printing_id: heroes_of_rokugan
   files:
   - role: front
     file: one_virtue_and_seventy_faults.jpg
     sha256: d357068557bc7301de0fbe253b1b16741986e7d46f5d6dfa55f9b0bdb089c222
+    dhash: 01fbd464ff01f830de1ade1a5c3a56364235f311f2f1f560e158f428c4b85d87
+    art_dhash: f814f899f41d2a8d3e0f6e0c661d3c1d289d519b2a1b2419221d561fd6594a5b
 - card_id: otaku_shiko
   printing_id: heroes_of_rokugan
   files:
   - role: front
     file: otaku_shiko.jpg
     sha256: bd3c10f04c3241dce0cad9f227f7e3e348ded8efb504759538948aace06338d3
+    dhash: 01fbb1709715fd88d32ce0a83298699c51cdf5e9f6a1da94eadcc954f7645d8b
+    art_dhash: 9e34b98e33977235663fc82ed4a2a8c6e34cc6ccc88cdb8d15cf255765ef40f6
 - card_id: qatol
   printing_id: heroes_of_rokugan
   files:
   - role: front
     file: qatol.jpg
     sha256: d207f8eb751d5753ccf543906e8d041f7714c323760176c7a16b1fa1d70cb784
+    dhash: 209bb0d091d0b1e891d88b7c2534332a92729ccce2a9c2dcc1fcd3bceab84d91
+    art_dhash: f3e4e2eea1cc764c32cc23ed137f0d798d5acd3de615b2348d264538567b22f7
 - card_id: revealing_the_ancient_wisdom
   printing_id: heroes_of_rokugan
   files:
   - role: front
     file: revealing_the_ancient_wisdom.jpg
     sha256: 8a32bcefaea903020982975b3ac229d420721a8cbbd57352375cbcc421cb40e8
+    dhash: 00fbeaacff01f998e1e0ebe870d45234e728ef25fce5f448e4a8f238f4e04d99
+    art_dhash: f488f18eb5eda1d1d3b1d337d4f5c32d69d942f972fb3739a739c734cfbd56b7
 - card_id: rezan
   printing_id: heroes_of_rokugan
   files:
   - role: front
     file: rezan.jpg
     sha256: 4f34354b85b80175e363e3334aacb14316c8d712274cd709caf8f262ee3affa8
+    dhash: 00fbf950df15ef38e6a8625862a05e705ce5fdd1f6a9c8ece2dcc52cf1702d8f
+    art_dhash: cf3c9b3e4f964ed54ad4c64cc66c8628a6b2a6b46f4d3e597c714ca36ddb70f4
 - card_id: seppun_murayasu
   printing_id: heroes_of_rokugan
   files:
   - role: front
     file: seppun_murayasu.jpg
     sha256: 20fd927848c9c3f1f3322f7cad92a3b9348ab4c7e656cf706374db773caae594
+    dhash: 00fbf350d755e860d450e76064c84ac44c69edd9f6a9d714c9dcc59cf1f02d83
+    art_dhash: d022b1333825682d4c38d638973099f08ae2eada2aeb32ef127335739c378ef6
 - card_id: shinseis_riddle
   printing_id: heroes_of_rokugan
   files:
   - role: front
     file: shinseis_riddle.jpg
     sha256: 6d96eb8981f44d8b52f7ece7fb80652be903e581b54438cd791df5402f152456
+    dhash: 00fbe718bf049f969e0ce42470ce35860697c315e291ece0f758e238c4f87d81
+    art_dhash: 7fcdbfcb3f0bbf0d9e279c33e873c4a3c0e760c352d34d616d897e8946990c83
 - card_id: shosuro_furuyari
   printing_id: heroes_of_rokugan
   files:
   - role: front
     file: shosuro_furuyari.jpg
     sha256: 6bd9e76a15857e8d71cbb73c73ad0f6c41a4a4e6498844e66d889470849a6451
+    dhash: 02fbf190de15be42f8b83ad039247d8e713de54de4a9ceaccadcc8ace5385d9f
+    art_dhash: fed0fac5b964b6b8f4acfa6cf788f4d2f952fb32f987fd8ff997f337f2ffc1df
 - card_id: someisa
   printing_id: heroes_of_rokugan
   files:
   - role: front
     file: someisa.jpg
     sha256: 4ff9182224254d32924d2a9200536194a3c50c8fedafb9ed295501c577c7f5a3
+    dhash: 259bb1f0b704ecc8ccccb8cca28cd3869cc69dc4f6a1f2b8c558d334f7704d99
+    art_dhash: d986996738a759e5586558e776db72c362c3c687c6a3478bb1b3f8e33e4b2d43
 - card_id: spirit_legion
   printing_id: heroes_of_rokugan
   files:
   - role: front
     file: spirit_legion.jpg
     sha256: af1dfe0e393c87eab79cb8c97360e47a40e58ebbc64175d9370444d41475e627
+    dhash: 24fbb1b09f04ba42bc62b06270c63046992e8dcdec89d59cc14cc1cce0c05d91
+    art_dhash: e228fb27faa7fa31f433f591e4b1e2b1e0d1c0c3c041e243e263f1d3559715ff
 - card_id: the_first_oni
   printing_id: heroes_of_rokugan
   files:
   - role: front
     file: the_first_oni.jpg
     sha256: 20e4d82330ad8b19cdf573bc9cb1de9bfc6f2a601965e15b7f3af4479b4fadc0
+    dhash: 00bbf2b0d505e982f68ce70423607d2c5929ed49f4a1cd8cf854c518e5f06d83
+    art_dhash: 9b81a1e124a567c5c503cc83c7168752c371d674dc745b337916b3342312d5b6
 - card_id: warrens_of_the_nezumi
   printing_id: heroes_of_rokugan
   files:
   - role: front
     file: warrens_of_the_nezumi.jpg
     sha256: 8ceebbb1828141e875580e07a10e708ec591b9d6bae4404167d335d256725002
+    dhash: 019bca5cbe00f814f238f230620c60dc6c11d22dc87dd534fa54cd24d4b85d89
+    art_dhash: 602761576747e797198b532bd33107338a376cbaf4c1b2865e6358c33081e30d
 - card_id: yasuki_kaneko
   printing_id: heroes_of_rokugan
   files:
   - role: front
     file: yasuki_kaneko.jpg
     sha256: 8148e40243b7ab575e83a1ba897248d503acf5ea0dd3c0f1eb4c9fad006acaad
+    dhash: 00bbf150d705fb00d704e7c425c417dc45aded49e4a9c5dccaccc5acf1706d8f
+    art_dhash: d754270325236d254d41cf43cd82c5c695d28dc28dcceecdaf8589870b939d96

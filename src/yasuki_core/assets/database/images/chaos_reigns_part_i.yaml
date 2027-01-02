@@ -6,363 +6,485 @@ images:
   - role: front
     file: act_with_authority.jpg
     sha256: ac0c914f8abeae036d69adf702ece8802bea7235bd5db31ae5eedf97d48dc5d8
+    dhash: e9d4eaaced38cc5acfd28cb8a3bc9d5edb22e798c2ace458f690f130fea28f0a
+    art_dhash: 7536553ad5349c2c9ddb8fd98a9a1b991a991ca863b463bc36163b5cb35792ad
 - card_id: akodo_atsutane_ivory_champion_experienced
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: akodo_atsutane_ivory_champion_experienced.jpg
     sha256: 1b3b0ef79c21bb2251df21db8c815d1142ff82bc5d885723e7f15e602c761733
+    dhash: aab2aa72b80e949682869b64ca62fca2c9b2c940d280d8a0f870f870e0f0f098
+    art_dhash: b00a209a349210d352d30686070c1d667a62d4ebcc71dca97c69d53199b109b1
 - card_id: amrusha
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: amrusha.jpg
     sha256: 21d3bc0577db0cb7f07b698fe4492c0e5951a7e8cdfc6084749698515b277e5d
+    dhash: ba72b8b28ecc9a86b0e2b4b2ad128d368e7ee948e2d8eab8f2b0fb30f460f398
+    art_dhash: 8ee49c96dd8ab6ca30c3337732f7249529112f153e072d0bad3a9d3d9275cb6c
 - card_id: asahina_tsienko_experienced
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: asahina_tsienko_experienced.jpg
     sha256: b42c8807a4516452d4b113608aea95f396e2fae1f3828e1ce272512198c58f33
+    dhash: bb50b79a87d0adc0f5c0e4e8a8b4a46e846ecd4ae2c8c0e8e2b8ea98e8a0f698
+    art_dhash: 27500b9449c2c9e0e98ae1c0a1c0cc6088a858ba487a4a5a416fc46f546f186f
 - card_id: asceticism
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: asceticism.jpg
     sha256: ca29153b57d9842c2b824fcf27b19c9b8e9091488409ea33a0bb31ca54398ae4
+    dhash: faf4f0b484fe99f8cb54f94e8d068f948f06e230e420f8a0e650f6a0fe82c70a
+    art_dhash: 761352b508bb117931f91fc8bb26d952f127c3473d070e970f171f97a9d40c1f
 - card_id: bajozutsu
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: bajozutsu.jpg
     sha256: 51b88f7d93a77d64a048bf5c87ecc02addc1e08c8a0e8ec92e53504ffcf3c80a
+    dhash: 9b7298b2cd30ede0ffc0f464dc60dd30b712e328d6b4fa50f930ff20f0b0cf1a
+    art_dhash: 5e25df30d5109ee0b950f8fefbc0f140d476d96494629d609420fd1275020d0f
 - card_id: bayushi_akinari_the_devil_of_nihai_tower
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: bayushi_akinari_the_devil_of_nihai_tower.jpg
     sha256: 7017a85cade38d00715708534d8cf5e9f2ad910be7c1efabfb7bb48fd44fede8
+    dhash: 9d729e52fc98ec5ca458a0c4e244e640e640cd40f2f0f128f1a8f1b0e8e0e290
+    art_dhash: bc58f89ca858885c8d1d2c5d2d5d299360c76245d251566446624451c6418643
 - card_id: bayushi_fuyuko_experienced_3
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: bayushi_fuyuko_experienced_3.jpg
     sha256: 80d2d8fa0ff727dbd49be51ae8b2b9d0b665ad352768bd70eb913fd98bbca035
+    dhash: 9d529f12d1a8d1eaf2e8e6c4c2ec92f49fdeed48f2e0daa0f9f0e8b0e0d0e290
+    art_dhash: d1a0d0a8d34192e2d2e1d2a1c6e6e6d6c76446e492fe82f624f292f66f0e0dbe
 - card_id: boastful_proclamation
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: boastful_proclamation.jpg
     sha256: b497c40e7142afde68d0febcc6c72ac3cde11b92b1e35a69ed4d7cbb25926f0f
+    dhash: e9d6a78eb8c281c0a580e30a8b149e1c9318c4dacdbec5d6efc689e2c4dac6d8
+    art_dhash: 54833cc138c291c089c063c149814d80d108c30b92129b57138d3cdf3e1e3302
 - card_id: caravansary
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: caravansary.jpg
     sha256: ca9b244ac3b50be7727154579f428659f17360d7e238780eb8f8cfc1da611930
+    dhash: b2d0f1328ec28adc852c854c99c491409b26e330cea4dcc4f0b0e230f330ca9a
+    art_dhash: 079217c13e430b1f12cc04f8154e0b664da60b4e39c23be03362614a33447f47
 - card_id: daidoji_tokiko
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: daidoji_tokiko.jpg
     sha256: 3a3c8b781547c7214636e578d3574f6861a3782b360071c4c2d201da94b45f4b
+    dhash: bd52b112b88098ccd2dc84fc84e08662c1c0edc8e2a8e968f2b4dbd4ee58f498
+    art_dhash: fc80b48031c238c6d0dee2dcb26c92bc0c7cacb117a68e35e76190c181c0c188
 - card_id: daigotsu_tobei
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: daigotsu_tobei.jpg
     sha256: 156a9153b08132c1656e38fe20b9449b254562819a703582776c64b379c0d565
+    dhash: bd72bb92e0eec1e2b1ae96d882fccf7ae67ccd48f2f0f130f8d0f2b0e958e390
+    art_dhash: c8a7d0e382f5c1e965af01e164aa2bc89678277cb0be156f0e79ce74cf5c8c78
 - card_id: den_of_needful_things
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: den_of_needful_things.jpg
     sha256: 9865dec32591992b08744937f689e8aadd9739de816789d5cf8dd9060df52ad4
+    dhash: bb30eccab8f0f9f083fce0f0f030b3039f26e318cab4f070e938f160f520ea9a
+    art_dhash: 70ba78b8f1b871d8f1d8f1f212fe0be6c1bce0f4e0f0f030b209a601f7413f47
 - card_id: disturbing_message
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: disturbing_message.jpg
     sha256: 6baadcf9ae525ffa64fd15f659ef6e822e093c71478eb5bb1d052f2c95df2c0b
+    dhash: eda4e4a6bb56abde894e8a68807cc50ecf0ee700db50ea60f160f510fe82c70a
+    art_dhash: 319b3b54bb4353c551de900f134b1b742ae5126d182524fc84cec50f828fc39f
 - card_id: entreat_bishamon
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: entreat_bishamon.jpg
     sha256: 0972785cf4e6cb8df72a2dea8e263094b6ad5c7f5162d2b09d19fa5a40320eb6
+    dhash: ace4e71ca2f4f664a9e2ccc6c654b89ee51ae558c59cecc8ea58fa40f4d4855a
+    art_dhash: 66d85a3a54e6c6cee4764cd355e1d99358ead8e3cc56c6d6d68e589fddba5d21
 - card_id: flawless_tetsubo
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: flawless_tetsubo.jpg
     sha256: 9d6a84223cf29f58dea690bf7cc64375db693ee5e33087f3db0ccce489d676a3
+    dhash: 9d429b928df886d0a1f0f1b8b848de78dd30c334e9b0f150e550f920f0f0c71a
+    art_dhash: 9dfa8dbc8d7886e8c6d8c3d0c330c3b0a1b4b0dcf0c8bc6c9e6cba34bc329d3a
 - card_id: fortunes_folly
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: fortunes_folly.jpg
     sha256: 7da8448cd0c84369adb916c8047640831bb113c5f02d87550c53a32201919268
+    dhash: aa90e19ab3f8f1b8e83e904cb704b3409b26e330ca68d2d0f1b0eb48f320ea9a
+    art_dhash: 63fa63f862f8619ce76ef8b6e11fcb292065104f765436226702636863686f4f
 - card_id: hida_gojiro_tetsubo_master_experienced
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: hida_gojiro_tetsubo_master_experienced.jpg
     sha256: fdfc8566958067901f6005a1c1e2803f2b14ddbf8162cafcb14ecbd90c598b7b
+    dhash: 9b32b972d9fa8bf487c4cbd8cbb2cdeae18ccd48e2f8fa70f170db60f070f390
+    art_dhash: b978b1fab9f28bd287c68fc40b50ddd88bd98b99c9b58bd54be511c4e784838c
 - card_id: hoji_okura
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: hoji_okura.jpg
     sha256: f47c8d3c56ed66bcab3a9c10a93f17415285bd13615958339931b9251a65bfea
+    dhash: b872bf32ff30fe10fe18f638f41cfc1cfc78fd48c2b8f470ecb4f930f2b0e398
+    art_dhash: 3a71bf80be10fc387c18ac58f638f738f618fc0ce41cf84c784cfc3c7c5cfc69
 - card_id: hoji_tsai
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: hoji_tsai.jpg
     sha256: 37347d21a37e22549e2ea55d192722e2ed8fbd5c69f02b6d790957ad26abefda
+    dhash: ba72bb22c70ecc1a87ba9ca6bc72f8f0b0e0ed40c2b8fa70ecb4e938e8e8e398
+    art_dhash: c70f8a0f8c0b998b93098fbd17e72d8378237421fc53f8d8f068f0e4b0f0a0f0
 - card_id: honor_your_oaths
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: honor_your_oaths.jpg
     sha256: f41f49d03399aa37db46673b0d6f9ba207791f4e3f3cd202a27ea164391f80a4
+    dhash: f98ce4cc8396a132e31e811e8c38d434bf20d718ca14d564fc80fd20fe928f0a
+    art_dhash: 46cb4adb4313411343134313c31fc71f4b1e001d883d1cbc3c6e8496c3326638
 - card_id: ikoma_kohuri
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: ikoma_kohuri.jpg
     sha256: 35ec37d31338d0513b6e13930d8ea7b0d6029777f676d5bf9605ab01f11b2f1a
+    dhash: 8ef2bf12fe60bc60fa60e758e378eaf4f1d4ed40e2f8dae0d074f024c874f398
+    art_dhash: de61bc61fc30fd30ec60eb40e750e358e768e772c37ac3dad2d293f2e1d2eda2
 - card_id: in_the_pale_moonlight
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: in_the_pale_moonlight.jpg
     sha256: 649f859576a615cbc8931eec726b1ee5bcc5731abac4e5b6fbd35a0578e8483f
+    dhash: f5a2e4869582dd009dc09d001d08b90c9b26f320e360ec50cad0e628fe828f0a
+    art_dhash: 31c3a5053904a104bd041d203dc07d01bd043d84bd043c5c3904390631013462
 - card_id: isawa_bunzo
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: isawa_bunzo.jpg
     sha256: 87acbc75d89e18a55a7c41e60120e60daeaeeb9ae15ceed745b40d03fc9796ba
+    dhash: bed2b132b400e318cfae8db6b1f292cedd10fac0e2f0f1a8ebf8e970d164f698
+    art_dhash: 77216ec0da09c3088b8c8fa60e970f9645a4715922b33ae7a3cf998e9f18bf20
 - card_id: isawa_kosea_master_of_earth_experienced
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: isawa_kosea_master_of_earth_experienced.jpg
     sha256: cde0276202cd0ad48acda7d94ab9e37efe363bb2be064577e3e138cbf66de5a2
+    dhash: b6b2bbb2f7cce7c087c0b36cb828c778f1cef940f2a0d1b0f330c2b4d4f0f298
+    art_dhash: d3ccd59467c0c7c087e00fc436e8336e613e79297ab8e67c8778e36ff3cef1e7
 - card_id: kakita_tatewaki_bishonen
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: kakita_tatewaki_bishonen.jpg
     sha256: b8e3d3869b65180367e00f3b1ec8e1cd4fafed3d17489e84e555614c318614d2
+    dhash: aad2b552fd20fac0f9c0fe80e72cc70e9e0cf948c2d8e0a8f1d0fa50e5a8e398
+    art_dhash: f9a0fba0f6c0f240fac0f1c8f3c0ee80ff84ef0ccf26cf2eaf2eae2f370c372e
 - card_id: kasuga_kinji
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: kasuga_kinji.jpg
     sha256: 76c2518a457f8f7540eaaddb04681e569329e2f2df52ca2f5a861331add7d4a7
+    dhash: bc32b49289348038807ca07ca87ea27ebc3ad578f6d0f170f15ce178d050e398
+    art_dhash: 8b368d328418805c107c086c60bc407c607a58724c766c3e727e793e2c1e3439
 - card_id: kinuyes_garden_experienced
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: kinuyes_garden_experienced.jpg
     sha256: ffae1bde189d3859c25594d577b9108ff2987d41e7e1c9f7e5d578a1f7e8895a
+    dhash: ad50e30af1daa792dbc29f048d8c9a289f24e330ea70f4d0e1f0db24eb38ca9a
+    art_dhash: 68d6a5c467c9c7a95689978937d19b4857c297528bb25d9a1c9852ecd75a7f47
 - card_id: kitsu_kouki_experienced
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: kitsu_kouki_experienced.jpg
     sha256: beed75ad5b0ce145e7332dc158a7e285ae8aadd28a91990e25a45d0bb7df2236
+    dhash: 8ad2bf32b0eac73e9e5ea14e82cefae6b1fec970e2c0f8f0f4b8f070f0e0e290
+    art_dhash: 64e860e8c2ba8f3a9e3b325f5b5e194e634e26c6134693f672e6727633fe917b
 - card_id: kitsuki_miro_dogged_investigator
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: kitsuki_miro_dogged_investigator.jpg
     sha256: 656daab7a9a06aa491b23ed5dea9454f436f23fad37ae4ebe7de088750e982b1
+    dhash: b330b132b424b544b53cb59cb1d8b1acbceefd48c2dcf170db78e928d250c298
+    art_dhash: 28283828396ab9cae93ae93ae99af98ee9cce9c869d869b469b43ee4faefb8e7
 - card_id: kitsune_yamazaru_experienced
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: kitsune_yamazaru_experienced.jpg
     sha256: e1714a33c75daaa8671d8c1724048b15fa20928c57fdf5b8c43af52a01bd77e4
+    dhash: bec2aaaab1daf3daf3fee572c346d36e8a1ecd68e2c8f1b0ea50f130f4e0c298
+    art_dhash: 73f971dc61dae7dae2fed7f6c6f9c579c779c743a363a767976f9b5e4c1ecc3e
 - card_id: latest_fashions
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: latest_fashions.jpg
     sha256: be6413fee2d98da936eb8c5ee8a8daced16f9029daaff8127709eab4a41ca9fc
+    dhash: 9a729b229584ba28ba4c9924c4b8e4d8e728e128e4e4ddc4ea98f550f0f0c71a
+    art_dhash: 0e01378751867aa43e243e463646156439a4e9b08cb8d434cc78ecd8e598c528
 - card_id: manjodh
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: manjodh.jpg
     sha256: 0a39c820df104073209d1df031a03701da3cc23971457daa18f266e3aa60e11c
+    dhash: bbb0b8b28ecc9a86b0e2b4b2ad128d368e7ee948e2b8c230cadce930d554f298
+    art_dhash: 8ee49c96dd8ab6ca30c3337732f7249529112f153e072d0bad3a9d3d9275cb6c
 - card_id: maw_of_the_earth
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: maw_of_the_earth.jpg
     sha256: 085001992cb87d3d4ecf372ee7ad205eef00a44658c32519e58d2f5f9fdc4486
+    dhash: a8ace59cbb20bf409a00dc38f8f0f862f4dae508e938dc68e538f570f4d4855a
+    art_dhash: 730073a173227f607f603e401a009c339836f83cf8b8f8f8f0707c73f063e545
 - card_id: mirumoto_tsuda_experienced_2
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: mirumoto_tsuda_experienced_2.jpg
     sha256: d59abe861bab871a0d4c1a86a21a8e6c59e0ca101811ee6678dfffbdf8a600cf
+    dhash: aea0ad9ae330c338a33ad32af28ab18a90a4854cc2ece978bb70fa34c8c8e398
+    art_dhash: c338c3388338a31ca31aa318a31be33b622be289e1a961ad21ad318425ae20e3
 - card_id: miya_tamiyo_herald_of_the_hantei
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: miya_tamiyo_herald_of_the_hantei.jpg
     sha256: 6d58813f8d6b39fbc8e47b08df4156af267acc3cc7e332569ff514c693a62178
+    dhash: b2b2b232a30e9b26bb0698e299a291b6d036fd40e2d8dbb0fad0d8a4f8c0e390
+    art_dhash: c50e430e1a523b32312371031dc350e270f279b251b251b2713750335073d132
 - card_id: moto_khedai_head_priest_of_the_second_city_experienced
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: moto_khedai_head_priest_of_the_second_city_experienced.jpg
     sha256: de8671c1ef705c2e8b0f7a81f306b926adcbe32fe9134bb9d93110a597a129dc
+    dhash: 9af2be52c8e4d2b28cd88af894ca9d6a8696e148f2f0f8e0f1f0e9f8f4d0f390
+    art_dhash: 58d456b6d7bab4daacd8acccbefda8d9b66d26c51addbd69996b99938e97c76c
 - card_id: mrika_experienced_2
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: mrika_experienced_2.jpg
     sha256: 22bfb4effbccbb205c0441c572eac20432a55a122cfe3a16d00857be39da8dc2
+    dhash: b952b9729a3e9e0e9f04cce494e4e4ccecceed4cf2e8e1b8f8f0eab0f160e390
+    art_dhash: 16b51e1f1e4e9f2e9f069f069f0e8ca68ce2b4e6b4e664e6c5c6c5cd85cb91ca
 - card_id: only_the_wind
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: only_the_wind.jpg
     sha256: c646a5c6290bc80dfd423f6d1ac712db9b3f2b3781edc6db3501e586842b04bb
+    dhash: f6ece298fed8f9f0e3f085f2c7808b80ff20e540e9b0f460f530e320fe828f0a
+    art_dhash: 363befd8fcd8fef8fbf8d3f8c3f84bfc0bf885c095c08780c6c42bd09f80f700
 - card_id: otomo_nami
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: otomo_nami.jpg
     sha256: 396abe542e5fe14cb0b61ea56b2a983fc8f71529c1d683f592aa37510d1baa55
+    dhash: f251f512f40ef436d6069e26970eb22eb87edc48f2f0e2b0f2f0f2b0e4e0e392
+    art_dhash: dc0ef836dc336413e60bfe23b6239e02d626de0f1707572f562b7a4d786f186f
 - card_id: personal_assassin_experienced
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: personal_assassin_experienced.jpg
     sha256: 2c71515c700b139ffd02410dcebaa7689beaf3cd8ecd4fda9c66727b8a5b6981
+    dhash: 9ee29992ecdccbd8c6cc8ee6c6c8d274d350d33cc53cf8e8caace9ace8d8f0d8
+    art_dhash: ccded9c8d2c4c5cc6ec694d68cf61cd71ce88ac0c6ead2ea966c9778a3749714
 - card_id: reject_conflict
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: reject_conflict.jpg
     sha256: 7c36579b3fcae743fffb1f3bc0d784189391ac554afa1a003b2a543b589df0ab
+    dhash: ed9ce33cfe60fd80e8c6f0e4f1e0e1f6ef2ad704ca4cf160fab0dba0fea28f0a
+    art_dhash: 7a267c70fe60fa40fd85d983d8939cc969f2f162f960f1e1e1f261f6e273c5fb
 - card_id: rumormongering
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: rumormongering.jpg
     sha256: 7f43e51649845fcd204000b42c25a9af88de92416e5c3a5f0ed157d7892cd452
+    dhash: edd4e22cb4bee1fee6fea936a698a6e0af20e320d128cb68ee50f520fe82cf0a
+    art_dhash: 360f1a1f61bf607fe1ffc5ff44ffca6bc92a4b12ce5c4cc846c946ca667062b0
 - card_id: sadane_match
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: sadane_match.jpg
     sha256: 883727e99dd3db07c5315d1e00a976b1e6cfb3f8959e95036ed972f03b3c0c10
+    dhash: f26ce138c972e3a6b7ae9522867292d89f22ef00f4c8f520fd50f560fe82cf0a
+    art_dhash: 7ed1f9758333e3b3c793479647b767252d2db50b2c290471145b22ce36592f31
 - card_id: sanctifying_amaterasus_vigilance
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: sanctifying_amaterasus_vigilance.jpg
     sha256: 4bf1373cdd35520bfecf29dad8a6091b7cb2a6c3cc1743dfeee6ca9b6fefd3f4
+    dhash: f864e3bc8ed69cd4a332ab3ceb6cacd4bf22ef04e960f2a0f460fa70fe828f0a
+    art_dhash: 362312734eda1cde34ca227846ab233913274f2ecf36ca76cdc60cdadcc43963
 - card_id: seiki_allegiance
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: seiki_allegiance.jpg
     sha256: 35b9c343d3ee2b5b6ccd2593b9281eb9efa8de0cf06bc0cd8bbe16d1499c246c
+    dhash: eaecaa1cf1c4f3c4f744d3ccd6e4d6b4f678f918e970ced4e9d8daa0ff24f49a
+    art_dhash: f8dcf19af9d8f9d878d8eb9cd9409979b97059fa99bed3b6d3a693a75bae5a9f
 - card_id: shiba_ozawa
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: shiba_ozawa.jpg
     sha256: 6f253e703e9f04b80b9b05c00afc81180772640298aa451d308d0aab8d972753
+    dhash: bb52b512c630ace0d4f0ece0da60dc54ce26ed60d2ecf930f970e920f9f0e298
+    art_dhash: 8e10a6d00de80cf0b4e2a4f0e870cce0cef89a60986cb85cbc579e33de36ce76
 - card_id: shinjo_araragi
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: shinjo_araragi.jpg
     sha256: d7d676ce251589b023b0057596af5d90ecd9100f09f4f5ebdfd9de3054268aa4
+    dhash: 9f42bb1afb08e61cc6168d18cd2c858ea996f142e2c0e8d8ead8f9f0f8e0e390
+    art_dhash: c30cfe1ced1cec4ee91786978c6d492489bd8924ddbc85ce1b8f23cf29832917
 - card_id: shrine_to_inari
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: shrine_to_inari.jpg
     sha256: 3de33fd45ea58d4761f54bd61e239eb8a848b7f0ce561b9359a0a593a758247a
+    dhash: b2a8e79af18086f88ab8c3f0d560c7629f26e738e9b0d840f8f0f5b0e328e29a
+    art_dhash: 6902f182c3c10e700bec0abc1abc93b4c3f8e3e8a360ed6cad718539cd417f43
 - card_id: silence_fool
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: silence_fool.jpg
     sha256: a8f22d545f47b4fcf6ddf8c36c0660d43a47054bc433aeb35299251267de4994
+    dhash: f25ce798b860b866b174f1d6f3d2e7a2ee22f700d820f2c2f9b2e318fea2df0a
+    art_dhash: 63413061703070a1527272727172613269f2ebe8e3d567534693a7936721e621
 - card_id: soft_power
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: soft_power.jpg
     sha256: 782e75c902cc4170fc6a4594f3d7e3efa67d9506f2fb4c49fb23f4f38bdd8391
+    dhash: f1d4f33cf98eef4cdf8a8f18c518bc42df2ae580f520ed50f650f2a0eea2cf0a
+    art_dhash: 7607fb87f987e8c7daecfd68bfc5bf9c1e989f18893aa71cfa0df84b3c299829
 - card_id: soshi_itsuki
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: soshi_itsuki.jpg
     sha256: c83796138f621ff28467ae2ce149d3a71c27c357c9f6db5b9794b7d16c760714
+    dhash: 99729972aeccaaa8eef0a4cae0e49e988e24ed40f2f8f130e2d8f1b0f0e0e290
+    art_dhash: 2a880afc4338dab4dcd0f2e436ac2cc982c1e9e28ab216d43e8c3e1c1f32cda6
 - card_id: symbol_of_air
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: symbol_of_air.jpg
     sha256: b6e863f2b464895c6749891aeb82d65ae43094212318f7330653cc1b6cdc7e65
+    dhash: b4d4e35eb490f1c48dc48ed88c9ae878e492e5d8bda4b652f230e338f4d485da
+    art_dhash: 746934b165cbd5cad5467927d9260dc60ad20ec8189bd81d5819e47dd2f5d193
 - card_id: the_iweko_heir
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: the_iweko_heir.jpg
     sha256: 7bdad7cccf21adebc14f25c16bcfaa1d9e1f5bc86bf6dcfb33fdafab89779065
+    dhash: a494a498edf0cef8cf7abe3ae190ca50c718c7bacdeee5b6a9a6e5b2c69ac4da
+    art_dhash: 7631f6f0edd0c8789ec8df399f799df87e797e396f19e991c9b1c854894ccb04
 - card_id: the_masters_guard_experienced
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: the_masters_guard_experienced.jpg
     sha256: 13755e1a4bbf0d5a29b4f181d4647bbc94bff9fd640bc8a377562ebebaa09b7c
+    dhash: 9d929cc293e692e6c362ca609b689e20f648d338c0dcf570c9acc95cecc8c0d8
+    art_dhash: 33e756b3a263c3f3c373c271c2619a619a659b6597259629d6295665d4cd9718
 - card_id: togashi_marumo
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: togashi_marumo.jpg
     sha256: 8c70069a86d99b010ca9d941af43e1d426d42264a846227f65fbe68dc22a57a9
+    dhash: a9d0a70a8830b580e640cf20cd88efcacfe2cd40c298e178fa78e93ce4d8fa98
+    art_dhash: 583838b075c1cdc1d781ee30cf420f508d502da4c9c8cd8dcd69cf2b9ce19fe3
 - card_id: utaku_kimiono_experienced
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: utaku_kimiono_experienced.jpg
     sha256: 6a163795fb297a92dabc1679b958be2ad9790a0d94665852bad89d599d1af211
+    dhash: 9ef2be32876ec4728692a598a384a380b180fd40f2f0e1d0f2d0f1f0f0f0f690
+    art_dhash: 03678d778a758ab1ae99ae998c8d859cc114c3c4a384a388a188a18aa102a121
 - card_id: wako_experienced
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: wako_experienced.jpg
     sha256: 2bce9c61329aa7a2d0a872774ec2134fe29ebfd094800a2f023687b79f722de5
+    dhash: 99c29d72e6f0d4b0a512ab22c4ced2d2cc18d32cc1bce2e8ed28f964ccd8e0d8
+    art_dhash: ced0c5b09cd23591e7514f304b188a238d87a4e6a4c596cb93658a08c44d9314
 - card_id: yasuki_angosu_master_coin
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: yasuki_angosu_master_coin.jpg
     sha256: 5f6930af889bafb2f8ad1e2b19c7c2facbc3f52cf86c4a8933645b76eb02f7f6
+    dhash: 9d52bd72d2b683bee30ed59a969eab0a8d9ecd48f2f8f170f870f970f0d0e290
+    art_dhash: 9293a0ff13bf07adc717e94c9b0b2798ab5bae9f334e764d17ab2d8b0d9e0b8e
 - card_id: yasuki_shairei_experienced
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: yasuki_shairei_experienced.jpg
     sha256: 16520148114adaaf450f1ef86997cecf41a848092389f918fa7d4a5ca4d17724
+    dhash: 9d52bf12d01ed20cf1b4c38c9f0cef8ee9defd4cf298f170f870f0f0f4f0d290
+    art_dhash: cc1a3219560c9f24f7b4f0daf19c9d8cd78c1e0c1c0add8ac78af1cad9dbf12f
 - card_id: yoritomo_saigo_master_silk
   printing_id: chaos_reigns_part_i
   files:
   - role: front
     file: yoritomo_saigo_master_silk.jpg
     sha256: da51ec76c10044e6ae3b1860e28283e41c99153190b9e7e01f41289463ba917c
+    dhash: ab52bdd2b4ccb4c4f594ccb49d58b8a4b8eedd40e2f0e478e0b8e93cd4e0e398
+    art_dhash: 344e7ce63ce654e67582a592cd329cb4b8b23d5c38ce38a631b651e73367be65

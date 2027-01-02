@@ -6,303 +6,405 @@ images:
   - role: front
     file: a_time_for_mortal_men.jpg
     sha256: 510eda7b86d4b334c9c4934cb2c2e68f616e4841d37c08860a88f756c6e6a1bd
+    dhash: c2ecdd2abf06e060e462c458c918c91acc28e77ce0f8e778b17aab68a3587991
+    art_dhash: c0688061a861c861c86d88e98a66ac4eb34e9b1d930dab0d395189359a5c8f1b
 - card_id: aiki_tactics
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: aiki_tactics.jpg
     sha256: 1655d4ac3883a65076cd8d2c032049e24fa26fb788fe813021fb376fb5d89fe8
+    dhash: c2ccd6b2bf4699ca8c72b574a1589472cae69374e2f8eb58a978a338b3587991
+    art_dhash: a5a2b5c73da52c319c79e479ed49799fd38debac656d6cf91e539c5baa7116f3
 - card_id: blackened_sky
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: blackened_sky.jpg
     sha256: fcd7e3c61a4bb0e698054df7e53dfdf3dc8de7cdaf8e1bbb7d682140df2d5504
+    dhash: c2ccd752b706f788c7cce68ce0dce03ce098f158a0f8e378b31ab138b3083991
+    art_dhash: e3a0878c86c7a5a7cba3ecc3cf0fc90fe2cff0cfc14f60dfd18fd4cca05ce4dd
 - card_id: broken_guard
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: broken_guard.jpg
     sha256: 166613b6a955d0798ee5640490ab1a7bf194290e6c962ceabe1f2d591a79b8d4
+    dhash: c2ecf752bf449e80baf8b5f0aec48e8ac6acf438e0f8e9e8a3b8a358b2585193
+    art_dhash: b890ec59fee576fdd7deae5d48fd69e9dfe5cae34ac5774d0d552e350297dc1f
 - card_id: chasing_osano_wo
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: chasing_osano_wo.jpg
     sha256: 9e049f0448e24628732ac5a9dbb45c90ef9ab4404c247dbf8598d74567503a80
+    dhash: c2cceb4cbf1cde6cbd86bd4add2edd86e58cb978ded8d6c8dea8d960cee011bb
+    art_dhash: b456ae77a973994ab946d9446b626b149d3555b769c1b9a1bda2ab96afd5d9ea
 - card_id: concealed_archers
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: concealed_archers.jpg
     sha256: aeaeabe001b04c889f58ee80ea400bf487231ae785d86bd0b3353e122729deae
+    dhash: c2ccce829f02bdc89ce8b5fc99b4acb49ab08b74a278e35ab5dab338a33839a1
+    art_dhash: f9c8f9d4d8e6b964eaf4e0d4eb6e639c73fbb995fdd598d2dcd3b6ddb3b913b9
 - card_id: cricket
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: cricket.jpg
     sha256: de9d27ba33abd0e43e3810f01964a9c0207badcd15b0b025dcdc532ee41272b5
+    dhash: 8af48c64886ca354f91ce14e89d69c8a8cc6d464b862b452bd4ab5babb727ad3
+    art_dhash: d3aa8bebfb0bf14bb20b9103c123c24f815b58fb388878886d321d3219f31969
 - card_id: dai_kyu_of_anekkusai
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: dai_kyu_of_anekkusai.jpg
     sha256: 9b9a009666cc7dbf4ebd5cb5668ecb4ef8943e560ecf31d50024579f6431350b
+    dhash: 8ae6c8a488eebad6aad2aaea98da9a32999e9428b8e2b672b6d2b5aabb7232d1
+    art_dhash: 74d9f4dad4dad4da94c2d4d2b2f29af6b86bbae6b6dab21aed2c616e7aad2b5b
 - card_id: daidoji_rekai
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: daidoji_rekai.jpg
     sha256: 4fe974c5a1b538e0f4c9fd85477667371f19a6e9ee63fe98d413d61af5638d89
+    dhash: b2eaa73aa62eb31e9e0eb226a274d616d6aeb238b692a598a550a338b4d212a9
+    art_dhash: fb0de307b713ac137b03764b621b4a5b427bfa4bb24b8a0baea3a6a7a6964634
 - card_id: damesh
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: damesh.jpg
     sha256: 99e3f0f8eaf0e06831cbf43c88c63381800a9569ed4942bbe8a7f509d913a413
+    dhash: b4f19be4c64ceca8d08ca1b4a73ca704d714a160b690a1a8a9a8ad98b4c85615
+    art_dhash: df94b4baa8af608f60ade0b3c30a4b084f35c70ec32d4f276f5a0f4a2f0911b6
 - card_id: day_and_night
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: day_and_night.jpg
     sha256: 0f209c9f29e2099ec1d326ce7823f8fac2841f2e6a0ec066ccb503939da26ada
+    dhash: c2ccd69abf16b638aeccb6ccab0e9a5a8d3a9d7ca078f578b1bab378b3083991
+    art_dhash: 8f3ef63ee6a9ece29ee6ee67e6aee6a5d58ff72bb666322d26699564b524354b
 - card_id: elite_spearmen
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: elite_spearmen.jpg
     sha256: ebac11d1c218ded2c70c5f40be6f6bd8e62362523e9c02978ec45772e7c8b499
+    dhash: b2d286fe857eed18d918d5a2ce52ceba8d98d110b690eaa8b878a358b5585493
+    art_dhash: 991e9b2cbb0c3b0c7154a9d92d912d740f4c1ac816541a9d1b8c19ac158c2513
 - card_id: flanking_maneuver
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: flanking_maneuver.jpg
     sha256: 1db7faf616cdf81067da8f013004a3d9a6e474d625db372f68dacc7f160d6cb6
+    dhash: c2ccdf42b714e6f0b3ccb3ceb58ca8d8ead2b358a078f368b1b2b378b3101191
+    art_dhash: ce3c8ef1e861eb67a5c7a2a9e2edf5e7a5c3ada6889cdaedd16dcd2874ed56e5
 - card_id: flee_the_darkness
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: flee_the_darkness.jpg
     sha256: 0aa13adad1d9bab3bd5e7b5ba7758a8677205a6bbbe56c336a19c64c713338db
+    dhash: c2cccd48ad18c600f61ab396e23cf00ef004b878b6e0d6e899889dc0dee01113
+    art_dhash: 9f40ce018c09c60de605e789d78b969b841be21da217b21fb033c1536043d0ca
 - card_id: fu_lengs_skull
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: fu_lengs_skull.jpg
     sha256: 291c7c40cb8ba1ac7b3d4df3e08cf645ed71cfeaaa4dca6d13516dcca8d80b96
+    dhash: 8a68a498bfc0a7e29bb29fd0d3f09ec4c66cdb48dac4fa30fa64e9b4f1301d35
+    art_dhash: 9ff82ff86fd877cc6740d7a8f5cc75ecebe447b4e2d6e16cb5e81c741c628c73
 - card_id: grove_of_the_five_masters
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: grove_of_the_five_masters.jpg
     sha256: 32520ab2a26854f9be3bbd6fc3617b112ca9900c7381e89c8308683aa4b507a7
+    dhash: 8a68aba89a20bbc2fec2df02dae09d48cd48bb08dac4faf0fa74e1b0f5301435
+    art_dhash: ede577e165e06dd07881eb016b086724d4a4d156525254cae962ab62993323a3
 - card_id: hasame
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: hasame.jpg
     sha256: 5e14b6ced1e6fb97bd720f159ddf66c81c3ae99f2654f27c7b6ac6294004137f
+    dhash: 90b5c9b2ce6c9adcbb9c9b8cb98ea9c6bd8eb574b692a588a6a8a3e0b4d01323
+    art_dhash: 75ce73ce738e31cc33cc33cf33833387518671e3dbe3dbec7acdda8d28093df3
 - card_id: haunted_lands
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: haunted_lands.jpg
     sha256: 0a3f6ca0a1cf457d5819ca77c85b1d136a571cb7cd31936bac9d0269463d7e37
+    dhash: 9f81a49890a6b946be02939298c68cd2941eb90cb0e2b362b242bbb2b1225597
+    art_dhash: 7a737dc5f3417d05ce15ce0947a967ad29976053365315a91dcd0c8f883f4c0f
 - card_id: heart_of_the_shinomen_forest
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: heart_of_the_shinomen_forest.jpg
     sha256: a3634d7a030829835d620c824b87d1f66ae9cd4ff65987959659930842f38386
+    dhash: 94799f50be30b704f784b950b84cf390f1d2b1dc9d58a1109fc0df1cfa301b57
+    art_dhash: e6c0f381d293fe99ccbbaa10bae4b08de2a3e3d6f173d073b2fbf2f3f0a3e3b1
 - card_id: hiruma_castle
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: hiruma_castle.jpg
     sha256: 8c4ad1a0cfd210766b58b967753c751cd696e81d94e9bb118be24540273b06fb
+    dhash: 9f81a5389b26bf26b31ea74aa64ea7aa8e4e9c8c90fab6e2b6b2b91ab1321599
+    art_dhash: da25be27fd2ffd2fd74fcf0e8a56b6538e478e479a479ab185af4de99c6f1d3d
 - card_id: ikudaiu
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: ikudaiu.jpg
     sha256: 337c416abc08521d7bf11cd8e5f8c3df1fd6bb6c825f6ef62ab1a9ef28e25245
+    dhash: 92b499a0c66cee48d24cf404b426db028e46b334b692f1b0a5b8e3b0f4c057b1
+    art_dhash: d846b50baac3f0877427d98ac692cc13ec52e833ba13bb83af455e313ce3f602
 - card_id: journey_to_the_burning_sands
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: journey_to_the_burning_sands.jpg
     sha256: 94fd6a72acdade289459e07635495fe82e50b93239ae028636d89a722e07e8e1
+    dhash: c2ccdb22bb32fa10f350fcfcf32cfc7cd734ff78a0f8eb7ab30aa378b3083991
+    art_dhash: d224f532f2abb655d34cb953faebc58fb395e717e6b7f89a6c5fab33b91b6f19
 - card_id: kakita_yoshi_experienced_2
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: kakita_yoshi_experienced_2.jpg
     sha256: ae242e27889efa50f22cc36d003b38dd8a39adfc0c6f83dfdbd6e12d0b4db7a0
+    dhash: 92e8a75a8e2abe3eac3888a49c548a4e8a46832cb692a3b2a998a32ab09253b5
+    art_dhash: 683b5c3fdb3f18bdd971588b5af258c77d4b7c031e0b5aa3526752655c6b1573
 - card_id: kyoso_no_oni_experienced
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: kyoso_no_oni_experienced.jpg
     sha256: acd31d36c6a0be9a4e1b563129990c4d45043ec716b21e26539b0815291ef478
+    dhash: 90b4d7b88e6cbe06db82aa8c9c8cacb2ac2ab734b690e59aa5bae0e8f4c05513
+    art_dhash: 7f115a81dd81b2c5e2d9d886c74e69877c067cd7ed49d8d5d891dc3d4c352c2a
 - card_id: masters_tactics
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: masters_tactics.jpg
     sha256: eb16898b884b5f602f53c34a726ade68245313721c7c2bef0471586dc5f50df9
+    dhash: c2ccd7529f06cb38cea4ef06a95292c69a969954a0f8e178bbaaa378b31831d1
+    art_dhash: 9b0c962992299ca38c838e139b51c911d5bdd5a5b5c3a4c2a2aaf28b9acb3693
 - card_id: mizu_do
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: mizu_do.jpg
     sha256: ae66b699de4f5d476117f74aca2438b6557f140e213eacdb4d7395b9b55eb2d2
+    dhash: c2ccf1e0e748ccd4ccf0cc34d2e4df2cddb8b87cdec8d548dc98df40ce6010a9
+    art_dhash: b8589a49b0dabdb8ac518e11ad1b9873b0f3a4e3af13b8e2bc1ebd12bf94d97c
 - card_id: mukami_experienced
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: mukami_experienced.jpg
     sha256: 3408fec424024268ab4989a420b3b67c8893eeff5a015ba057d00d9a98771f80
+    dhash: b4f285a68e6e9fcaaf42de64be46c4da859ea45cb690a9b8b128f138e0da63a1
+    art_dhash: 6ea47ed07e60bda1bf633e7336a27e427f47dd499cc88dcccdec418c6d8f3ccf
 - card_id: naga_apprentice
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: naga_apprentice.jpg
     sha256: df2ada48fde5576c25532ed2606f6c9d140b158fbb2c8e4c11f088fdc25d914a
+    dhash: 92d286f6c66eeecaf07cc16cd346d0e689c6f314b690a8e8bc70a438b5505393
+    art_dhash: 9ec234cfb077e03be56fc4578563836325636363626371a324a3a3e251e24d83
 - card_id: naga_storm_mirumoto_mountain
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: naga_storm_mirumoto_mountain.jpg
     sha256: 0366fe2b1c793e062e313dd27d173ff9551be4f8b9ec1dc0a557c37c7ccee0a1
+    dhash: 86a2ba4094ee9e3a95ba93b292de92ceb2e6a246a5f8b5c8a8a8a028b45a7039
+    art_dhash: 7a6c3f9c0cde255867d94259a6992b6e666566e556e56ee726e664f3c6c95271
 - card_id: naka_kuro_experienced
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: naka_kuro_experienced.jpg
     sha256: 0120a97f258ef4661c56cf85bf287922473a2cced8ced2282787d7531bd8ddcc
+    dhash: 92f2a3308b2ca61ea91a9d049f24b1129ec69264b692a930a150aca8b45263b3
+    art_dhash: 2f99ce0f4a0e890fb12f390b3d233d33373217b2b52aa5ade6cd56ce25693523
 - card_id: open_fields
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: open_fields.jpg
     sha256: d8316a1d136e8606999a0384cb1828302090bb1bcad56c2153a6d33e96d003cd
+    dhash: c2ccdb32bf40f820f800cc74edb8fe08da18f578a278f3aab1fab378b3181991
+    art_dhash: cbb0d639f003b801e002aa2d88eb889dc489b919f906da03f6d5b761b62d4479
 - card_id: otaku_tetsuko
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: otaku_tetsuko.jpg
     sha256: 0a132ae159bc3586493ab8c330f29effa713db7133ad966ce28b30debcdb15a1
+    dhash: a29aa7188e6c836487e28ccca306cd36e314a250b692ad3aad6aa6d8f6525391
+    art_dhash: d770a5638543aee18ce19cd45b6557624703d3830d1b1911b9399329c74bdeeb
 - card_id: otomo_banu
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: otomo_banu.jpg
     sha256: 5db943007392128da6a32e211723b322feca452c246fbaea29f4c2da6e058b76
+    dhash: 90f48330c6ece8e0d274b638a518d00cc836b370b792a4d0a5a0ab38a4d857a1
+    art_dhash: d0f690fba27ba6f9c67de6bce618ef18c90cc846e827a407b467a225d1a9c0b3
 - card_id: political_marriage
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: political_marriage.jpg
     sha256: 69f642b4da10d304e24b3ad713c7648aa49af969c436cf9f95360ab3b77f9749
+    dhash: c2ccdd42a706a5acb8a4ed969b8693868ea68dbca2f8f3e0b12ab378b34839d1
+    art_dhash: cd9ecd9f9993b293b4939d9b995bb341b791b795b345b381a6a1ac939e931a9b
 - card_id: ralish
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: ralish.jpg
     sha256: 9107aabb7f94bb2415901aae6d2ddae73413d8595fa7b8482dd10886fb57f4ec
+    dhash: 98708dd6ce2cea68da44ab68a330d58ccd64b450b692bcb0b9b0ad38b6c8161d
+    art_dhash: da7492b7a2abb2654a655324d3665a5243525708f0a7e1a5e5a58d329352d8d6
 - card_id: rebuilding_the_empire
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: rebuilding_the_empire.jpg
     sha256: 526968e1d0e7f1dcbb710f1156254c27c2a17120b19fe4465cc697f8b55909bf
+    dhash: 82a49394a48ebc008c94bdf09e6aad6cab4cb464a978b288a578a428e4727511
+    art_dhash: b84458220ccdbcd00de1fcb9e9f9eaf056763c5618129c33d933d6434e436133
 - card_id: scouting_team
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: scouting_team.jpg
     sha256: e66edc8f31975070a7e12c801130de83abec7e4eb67d60e7a1b9412c52a09f84
+    dhash: 12f2b6f6c6bc9aba9a7698e69d92ad0c8f6cd1b0b690f2b8e4b8ed38f7585693
+    art_dhash: 149c769532bd262bb26262e67af3b8b93439b19fbb9fbb0778373d3715373eb5
 - card_id: selection_of_the_chancellor
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: selection_of_the_chancellor.jpg
     sha256: 3126b53322a12d57ab8852d17bf8953e0a1fd40eeccf03482c88ac13c7355a1e
+    dhash: 8aecb6acb5c695d689d68b8a8b268bae83fc9396ad78a6b8b048a528a25a7511
+    art_dhash: a5d5a591ad719b619b47939697b619b20d933b45bbd53ad116dca6fe05cf2733
 - card_id: shahadet_experienced_2
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: shahadet_experienced_2.jpg
     sha256: 14885b6e515d77d7aaada02b424c429bf338157bcb5ed251c1bf70791078368e
+    dhash: 9469abf6cf2cbbc8bbf493f483b8a9388f36bb10b692bc98ad98ac88b0e83a1d
+    art_dhash: 79a4f332f3c5f3d9e27156db23d2439246be37bc933d9139d53ddf172b19139b
 - card_id: shinjo_yokatsu_experienced
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: shinjo_yokatsu_experienced.jpg
     sha256: 41e32d4b694588108891bcd3e3a82e67fc23bf3800de90c1bb18397d61f580af
+    dhash: 82dee716e74cad3cd83cf084ba8e9692835aeb42b692aa58b448ae88f7525389
+    art_dhash: d93e9557b11bb813b027ece3e48b7447544774cbb48a2c8945dc954d27691365
 - card_id: shiryo_no_hoturi
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: shiryo_no_hoturi.jpg
     sha256: 83866715073648d6d75125454efd74e2cdefad897ab3926f3a46733f2e0c6769
+    dhash: b2f2aeb286bebf1abe86bd52bece9f029f069714b690a758aa30a138b5505513
+    art_dhash: ed4e7f0c3e884e936cc37b4c78417d4dd547dcc36e463d454f0d670d570b1f03
 - card_id: shiryo_no_tsuko
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: shiryo_no_tsuko.jpg
     sha256: d6c35b8626870042e39fe6784468afb5cd72d4cb3b1e9ce59a0d87b01e12ace5
+    dhash: b2f2a4fa82beb71ae332de5ad0ccf554946ed314b690a328bca8e2b8b5505193
+    art_dhash: ef064f8dd55d861987391a35b44d046f684b71cb4947e971ca65d2656a2d7ad7
 - card_id: show_me_your_stance
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: show_me_your_stance.jpg
     sha256: a0f887a76b90815e7d2412caec60ccebec81e79ec12547c0c9afb49ca811ac01
+    dhash: c2ccdf42bb12bb92bb12f318931a918a9dea9574a068f378b172b378b3481991
+    art_dhash: f788f780f380d309f308f30ce304c30ea30d334d338d278d25e53de41d652935
 - card_id: takuan_experienced
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: takuan_experienced.jpg
     sha256: ec09e4640baaa15739beab627b49c49bba9e4b56680b245faeed9276e7b5be33
+    dhash: 90b2cba0c64ced80ec90aca0acbad530c442b4d0b692a9c8a5b0a9e8b4d01191
+    art_dhash: de96ad82ac92dc99cc99ccd4ce50dc37d41cdc999c90a530ad20ac608c21cca3
 - card_id: the_hidden_emperor
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: the_hidden_emperor.jpg
     sha256: a38ff87431ec425d788e7558826b2526a5fc327ba759e42c2b239bf8ccbd4092
+    dhash: 82aaa9b291ceb1cea9eeb326967eb76a92ae84cea5b8a9acaca8a128a4527511
+    art_dhash: a343a5c389e35557665165517735342d0a770f772f2667760fcf629b259b06d7
 - card_id: the_hiruma_dojo
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: the_hiruma_dojo.jpg
     sha256: d0af1688cb208385694b1a1650a939d538389e1f407cbba804120bb7738481b6
+    dhash: aa68aae89ce6b5a2e526e562e670b574ed64db48fa50fa70fa34e938f53015b1
+    art_dhash: 9b589b11932793169b190f510b538d9a0dba0cda8e2cda2cdb29db39d3389b30
 - card_id: the_jade_throne
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: the_jade_throne.jpg
     sha256: f54a8c9db66adfe903e8137f58335f06ab342b04f0309dc3d398c1027f0f2b84
+    dhash: 98f09c68c96ca7d08bd28ac287c687e6866e8654b8e2aed2a552a552ba6272f3
+    art_dhash: 87acaf4eabcab4c8b6ecb6edb6e936e189e927692feb2fa1857584772777076d
 - card_id: the_mountains_below_kyuden_hitomi
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: the_mountains_below_kyuden_hitomi.jpg
     sha256: 5f837323995a32c866c2b1e0d03a612381aa2c2cb8313d8f4e944ce33c3c350f
+    dhash: 9f83a1589136bfa2bb86a98e9f329e12bdc6b8ce90aab3e2b6a2bab2b5421597
+    art_dhash: dbc9ad91dea16d49b7a2b326bba53b9b1f96df987f197f197c21fc8bf941f9e1
 - card_id: the_peoples_hero
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: the_peoples_hero.jpg
     sha256: 2baa42e3ac83f683ede366eebf766721bfcf6209540ca7a363a6f0f685ce1531
+    dhash: c2ccded2b756b5f0d8c4dbd6d3d6f442e312e774a068e16abb7ab378b30019a9
+    art_dhash: 8bf8ac6c8660b275b0c195e1aba9b5a9b5c9b761674174c5e4adc5a98e095609
 - card_id: the_scorpion_children
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: the_scorpion_children.jpg
     sha256: 2505d30c4e35785af71811e2f4f13b9f6dea75dbfc82dee4f231e9cd484f3226
+    dhash: 9a69aae89d60e2dcc6f2ecbce57c963cd13cb148da40fa70fa74e1b8f5b0162d
+    art_dhash: 465606c66ad82ef84cfa9cad3097b29b2b5b69734955442d572dca3bca97cab3
 - card_id: tidal_land_bridge
   printing_id: the_hidden_emperor_episode_1
   files:
   - role: front
     file: tidal_land_bridge.jpg
     sha256: c65770133a7eb2485ada5b8ef020c23446b86bd224a62f5b9b48f0377f2e8878
+    dhash: 9f80a4a89f068efab3f6b3fcba5a9652b08eb98cb0e2b2e2bae2bd92b5221595
+    art_dhash: 7e3e5cfd19adc35be66d65ffe27f6b1fd75de663f66dbab96f26ccd9e547c18d

@@ -33,10 +33,12 @@ DEFAULT_DSN = get_connection_string()
 INSTALLER_SOURCES = (
     "__init__.py",
     "assets/database",
+    "card_art.py",
     "card_identity.py",
     "database.py",
     "formats.py",
     "game_pieces",
+    "image_hash.py",
     "install",
     "paths.py",
     "search",

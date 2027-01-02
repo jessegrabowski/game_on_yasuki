@@ -6,981 +6,1309 @@ images:
   - role: front
     file: a_moment_to_reflect.jpg
     sha256: aaaf7924e5336eda5a4e60fd11140e98e19767b73ed22b3d96165c91d979a806
+    dhash: fa5eeb96ef76ec7ecdbe874af6e8e7409f20d704cb78fe62eaa2f550fea06729
+    art_dhash: cffc8fe5cf33ac7f2c7fadbfadbd8c5b9c4a27c94e6df2acebc4e740c7691760
 - card_id: abandoned_village
   printing_id: the_blackest_storm
   files:
   - role: front
     file: abandoned_village.jpg
     sha256: ea57aced02bc90ea6994277812d9005711f564ab0ed4fe21e20042bf99af9de6
+    dhash: aa30e79ae7f8d87cf478f4f8f8e0dfc2bb22e730c6acdcd0f1a0e120f720f2b4
+    art_dhash: d1fc97fc8fd8987a317ab278e478ccdce47e78f4f0f0f2e0f1e193c1fb80ff13
 - card_id: agasha_jigan
   printing_id: the_blackest_storm
   files:
   - role: front
     file: agasha_jigan.jpg
     sha256: ee6eca9986c56ac524eac49f0b88bd40c4c8bdfc0fa824d454130eec9616797e
+    dhash: bd63b3929c40c740b6b0be78d3dcead8e38eedc0c2ecc8b4eab8ebb8f560f250
+    art_dhash: 98202e488e40c660e5b0e6d0b6787e789f3cf38ca35c53ccdaecc2d4f78f5dce
 - card_id: akeha_sensei
   printing_id: the_blackest_storm
   files:
   - role: front
     file: akeha_sensei.jpg
     sha256: 5b92238a9e937d267c6673260e3af3429138591596b77f72c18ce16a1c35cf72
+    dhash: faacb89cb744b384d1ccd3dcb09c939caa80cbb0de5ced18da94dc94ef2068b9
+    art_dhash: 3afa26b2b3b01c319859987998e998e999699131b13b3032b8f19862aeb52db0
 - card_id: akifumi_sensei
   printing_id: the_blackest_storm
   files:
   - role: front
     file: akifumi_sensei.jpg
     sha256: 58dda9929b632dcdfc5be524804060a99f74fd9be60d73f1753b94bb2f005332
+    dhash: f9b4f1ace1c4e1e4e1e4a2ece2ccc5e4c6c8cb18e5b8ced4c9acfea0fe6066b9
+    art_dhash: f0fee0fce0dce87ce06ce27cc0bcf4b434bea59861bc45bec27ec17e067c4b3c
 - card_id: akodo_aeshma
   printing_id: the_blackest_storm
   files:
   - role: front
     file: akodo_aeshma.jpg
     sha256: 3ed8ef6f64ac0cef13bc2d742f02d0c537f214003367ff8da1714914d4047b02
+    dhash: 8f62bf12ef989300f22ab722b0a4a5a6c594cd48d2dcf8e0d430f870e8f0f230
+    art_dhash: 8f8ee788b381b311b091f209f663b5a235a454a230b28d9125f44796849e9526
 - card_id: akodo_shaido_experienced
   printing_id: the_blackest_storm
   files:
   - role: front
     file: akodo_shaido_experienced.jpg
     sha256: ba94242ca7a5d4daae17ec15af012cabae7b9d64ff0ebf31e867c2aeb7cd4f6f
+    dhash: 8f53bd12c6e486749bb493accbfc91fa96fce74cf2e8f270f470f060edf8e250
+    art_dhash: 8772c6f2c6520e621bb23b1437b603ae93a693ee99fb11ed31e935fe24fe247e
 - card_id: an_ocean_of_defeat
   printing_id: the_blackest_storm
   files:
   - role: front
     file: an_ocean_of_defeat.jpg
     sha256: 75ca94a16015a4740f9b743c284e173383c2517fcdcc908b7ac4d7e487ebe851
+    dhash: fb9ae44eb8aaf68ce54a999ae1d6e9f0ff22c79cfdd0fa60c4a4f964fea07729
+    art_dhash: 3d3972a972afe08f66d6ef6ceb734bcd59855349459341f5c1d44974f991cb11
 - card_id: an_undeniable_request
   printing_id: the_blackest_storm
   files:
   - role: front
     file: an_undeniable_request.jpg
     sha256: 91daa0dd63bca5cae78e1410780b724d9f6fc24f5beac5cd5222a8509e54f342
+    dhash: b8d2abd285c2a59a9cfcee6c8ea09f24973ec69acbaec5aecfdecda2c6d864dc
+    art_dhash: e7c9a5c9c5e8adc8cc99cc9d5c9cccfcca6cca754e343ca41fa41f363e1c3f25
 - card_id: an_unnecessary_risk
   printing_id: the_blackest_storm
   files:
   - role: front
     file: an_unnecessary_risk.jpg
     sha256: 1d3f98b93961510753976e13e29822477f53f9e3a778c84a2e2c73f7212423c6
+    dhash: facee9b6b9a0a9ec95cea5aa994aa486ef86c58ccaa8d644d6a0ed50eea06729
+    art_dhash: 31b632b019744bf469fc69e629cf25cd25ad2f283b6d3b6f7aa52ca764c3ccc3
 - card_id: armor_of_the_black_guard
   printing_id: the_blackest_storm
   files:
   - role: front
     file: armor_of_the_black_guard.jpg
     sha256: 1b68993a1d6c5e4d37027648154b1a9f7cf7dc5469f889d7201d0969ea0f52fd
+    dhash: 989299b2b8acc724fb26db26e8eee5dcf334e3b8c35cc354ea98e968f0b0733d
+    art_dhash: 732d38a438a4593467347334fb26bb269b23994bd8e7c05ec56eadcea7dac334
 - card_id: asako_keshiki
   printing_id: the_blackest_storm
   files:
   - role: front
     file: asako_keshiki.jpg
     sha256: bc4aba6a3dfcb1b49b5808f88e2606e812a8e0ca8f8f141044f2c1ccb55727dc
+    dhash: bcd3b9b2b892ad50b314b1d4e5ace49cf39cfd48c2d8d1b0f130dbb0d0a0e298
+    art_dhash: 2891285129982f586f443710379421546156c132e497e59de4cfe05ed3aeb12e
 - card_id: balash_experienced_2
   printing_id: the_blackest_storm
   files:
   - role: front
     file: balash_experienced_2.jpg
     sha256: c151ef5d474e2470b11938e978ccc5de89b45ed2ec4fef5b9fc02dc76581ac0f
+    dhash: bdc3bce2be62f4c2e6fca51ca4729c6aa9caf948c2f8e0a8d254d134d8f06239
+    art_dhash: 6c616b73eca33cc7b82ecafe47c64d1e4c3cec710f632c375c69d8e967683923
 - card_id: bathel
   printing_id: the_blackest_storm
   files:
   - role: front
     file: bathel.jpg
     sha256: 574705f99d1cd281b89e692eaeed3e2a242ffc90c91fc4aa447e7b78bcca0d0d
+    dhash: bde1bc62e020e5329326924e8848f08ab9c4f948d2d8f9b0f258e930e8b87251
+    art_dhash: d0b1d0b0c527e73b2b27a325942512474066086490eab0c9e08db9cf3bceb162
 - card_id: bayushi_manora_experienced
   printing_id: the_blackest_storm
   files:
   - role: front
     file: bayushi_manora_experienced.jpg
     sha256: 14deb1462569792f193b38ecd049d8fe8c3e31f56a3429f9a062f089f2fc7f26
+    dhash: 9c429f329cb4dc6897308630e120f8268b46e548e2d8f930fbb0f174e8d0e298
+    art_dhash: 9cb65929da609d2c1f292719263806394331c321c1a4f193f8331a430b464941
 - card_id: bayushi_urubei
   printing_id: the_blackest_storm
   files:
   - role: front
     file: bayushi_urubei.jpg
     sha256: 3153c47e0dd476d1d3abd417cbb0444bb2a237fb8d0b28650a0a0b17b4fed0de
+    dhash: 9c529352e780c7a0cbe0c7888b98a69c85b6cd48f2e8f330f2b0d1a4f0e0e258
+    art_dhash: c780c70187a0c7a0eb208be097e495881598099803cc079d1cd5159701b68973
 - card_id: bayushi_zenkiri
   printing_id: the_blackest_storm
   files:
   - role: front
     file: bayushi_zenkiri.jpg
     sha256: f76f30fca38a69eb31fe7b7bbd95f6d218cb3526602c5205f9e643cd2a7f5eaf
+    dhash: 9c529b12c0e498d4dd36dcbcb138fe4efc2efd40e2d8f1a0f9f0f1f4e0f8f210
+    art_dhash: 8462b0e630d13809b80b9d372926bdba9c5aa93c31b8d441d664bc36f0967d36
 - card_id: black_rabble
   printing_id: the_blackest_storm
   files:
   - role: front
     file: black_rabble.jpg
     sha256: 20aa6d4596d730c0abbce76655f9be80808b87742a43649845c7d66906c205f5
+    dhash: 9a539892ff80b590f118eb88db88990a9a16db28d2b0c37ce2b0d9ace8d0f0d8
+    art_dhash: 7d816d816d88e548f558d91ceb9cc78c938ed3889988bb051b073a133a639714
 - card_id: breaking_point
   printing_id: the_blackest_storm
   files:
   - role: front
     file: breaking_point.jpg
     sha256: dd971e9b5851e68a8935cbdba808a991faaf8f8dd3ad94674f42900daed1476b
+    dhash: f2bce158d15eca4ae74cf9c0f748e44eff26c44ccab8fa90f522d514fea06b29
+    art_dhash: ddd9d5dbab1faa13aa43840eef469544e5e0f9e6f1cce528ce05ccc7e0e7e393
 - card_id: cessation_of_hostilities
   printing_id: the_blackest_storm
   files:
   - role: front
     file: cessation_of_hostilities.jpg
     sha256: b59e9a816279e688cf2b2341564a0814798fd37f51c948579eb656cf122d9cb8
+    dhash: a96ca38e9ef8fe62ef22ec52ed28fe30f738c69ae9b2a5d2d7a6c982c6d864dc
+    art_dhash: dffcf7fc3efcb6797e71de615f21ce21ec31eac1eb24df34fc32cc70ef18ba20
 - card_id: chuda_tairao_experienced
   printing_id: the_blackest_storm
   files:
   - role: front
     file: chuda_tairao_experienced.jpg
     sha256: 919b1a7b014cd6b196105c20a51789ea3d401372075a4adcdd99fc01485279ad
+    dhash: be63b112f562d998d4f0e73ae45cd00cd116dd48f2f0d1a8e8d8d8b4e84872d1
+    art_dhash: ad61e1e1d1c9c9198a7988e12339e719ce4dcc3dcc4dc76ca41eb11ab71ab11a
 - card_id: cleasing_wave
   printing_id: the_blackest_storm
   files:
   - role: front
     file: cleasing_wave.jpg
     sha256: 5f176f7a6eec03f16ae874b8d1cd3ecf44f623f7540b569fc1ce76ec2b849331
+    dhash: b294f04cbde4ede2fe4cf620ebc0af5ec414e518d384d48ce548e5b0b4d0e558
+    art_dhash: 39b16865cce6d9e15ff1bec3fe46f86cf538e620e7d2dbd4db69391b166d9d32
 - card_id: corner_tower
   printing_id: the_blackest_storm
   files:
   - role: front
     file: corner_tower.jpg
     sha256: 06cbbaff1d826bb54794ed27c240e9abf7733e081e5288a61a7a3e86f83f323e
+    dhash: b640e332e38ec9fa875093acd66ca44abb22e320ceacf660d864e134f330f2b4
+    art_dhash: c764c781c38f893d926d33cc27311764262c27cd06ae866604624c4dcd496d41
 - card_id: corpse_monstrosity
   printing_id: the_blackest_storm
   files:
   - role: front
     file: corpse_monstrosity.jpg
     sha256: a4bbcab8bf99d904403cfb88df22c0fd14ed3f457d1be145d83ac156f269e135
+    dhash: b8a2b642bd8cfd02ed40f518dad0de48bf4cfd40f2a8f8a0fa30eb50f9e0f250
+    art_dhash: ada57d8d7891db596b4169616d0ded18f4e893c8daca5c49b66d374c7d6e6962
 - card_id: corruption_sensei
   printing_id: the_blackest_storm
   files:
   - role: front
     file: corruption_sensei.jpg
     sha256: 796de404dd3b827fc05a30abf09e971066e9d47608b428153b8e7b3742aa6c1e
+    dhash: f6d4b2d4a0c4c6949514b7aca0f4a4349d70db50fd78cb2ce9d8f590fe6076b9
+    art_dhash: e139419bc9719314129d32c21962134424ae2474243e2c5f244f232718461eae
 - card_id: cull_the_weak
   printing_id: the_blackest_storm
   files:
   - role: front
     file: cull_the_weak.jpg
     sha256: 34f5b09a7ed463d3aeab66ded896ec42a6a38d9f1375b9545a5dae1e51210cd8
+    dhash: f9ace4aeab06ce48b4b0a3f8f9289130bf22f700db64d54cd564f740fea06729
+    art_dhash: 8f274f0753068e64da449a56b4b866986bcd657dc379d92db12131b0233867b9
 - card_id: daidoji_eigoro
   printing_id: the_blackest_storm
   files:
   - role: front
     file: daidoji_eigoro.jpg
     sha256: 287e0bd031e328a3b532db5f85c4d8b0828cf43722292bb02423206866673b4d
+    dhash: bc63b5b2cfdefdf8bbb2be3cbe78fe48e362fd68f2f8d0b0f3d0d394d92862b9
+    art_dhash: de6bdcccfb78fdf0b393fb9bf33bf6ba6e3a2a7aacdaee4eee4ec6c8c321e17f
 - card_id: daidoji_tametaka_experienced_3
   printing_id: the_blackest_storm
   files:
   - role: front
     file: daidoji_tametaka_experienced_3.jpg
     sha256: 8af77628257a4d9e0d4eae8e9eb29336887c88381377b821fe8cf0bbff04b4cb
+    dhash: bad1b51afca0fdb0e0f0c1c0c6c2f9c0f992f240c2ecd1f8faf8eab4e5587051
+    art_dhash: eca0fca0fda1f9b8eaf9e0f8e8f0c5c1d5c8c4cac2e2f1c2f0c2f9d1e98af92a
 - card_id: daigotsu_burogun
   printing_id: the_blackest_storm
   files:
   - role: front
     file: daigotsu_burogun.jpg
     sha256: c34a6eefc4e4f80e3e026e84b082f8b7b77ef970ecd290b7970b9b41ca94775e
+    dhash: bc43b71aee30c478814c82dc861edf368e1add58c298f1a0e458e038f8607251
+    art_dhash: 9a388c3ec47dd0bcb11ca24d04cd0a9e6253061b865b97178f2b9e2f1d1c131c
 - card_id: dairukos_challenge
   printing_id: the_blackest_storm
   files:
   - role: front
     file: dairukos_challenge.jpg
     sha256: 1713b0484432172b2b354e0b0f0331ed6998a961a76e39d3035ceb8fefd5ccda
+    dhash: 9e929b129046da5ebbacddb0dda0ddcacf02c32ce518d5d4e950daa4e0b8733d
+    art_dhash: b03170c3b24f324f924f96844fa4b7a439ac99b4d5a0958addca77cbdfc1cf61
 - card_id: dashmar_venerable_lord
   printing_id: the_blackest_storm
   files:
   - role: front
     file: dashmar_venerable_lord.jpg
     sha256: 09f863d3675aef44617f4e481bb4417645665502297015581430c9407935acd6
+    dhash: b8e3b8b2923093329182cfc6afc6bfe69fc6f2d0d2b8e2b0f358cbb4e0d87371
+    art_dhash: 32392b38233b339f338709a58be78ed38fc71fc77f657ce777f3bff21fcb07ee
 - card_id: decayed_blade
   printing_id: the_blackest_storm
   files:
   - role: front
     file: decayed_blade.jpg
     sha256: 7213eb23b3aaee025a0648c61bda2b6b5462ae3b23b180e6ee912f0a7f9294cd
+    dhash: 9a32988ab4c6b53c9cf4f9f0d6ec9798fb0ce324c35cd924eda8cd4cf0b0733d
+    art_dhash: b8313cc374c7651e9d3dbd3a3adc3cd4f9b2f1f2e7e4d4e49ec8d7a8aa4cdb06
 - card_id: doji_kurizuma
   printing_id: the_blackest_storm
   files:
   - role: front
     file: doji_kurizuma.jpg
     sha256: 1a9e9e1a908e1d0119e4bfe2f2c8340f84b581699cc7d7668810b548af12ddc0
+    dhash: b5c3b2929f26c37cd72ec16ac378c53ac1bee948f2f8d0f4e0d8ea90e3387251
+    art_dhash: 3b239da3836c877e973f9d36c95ec16bc069e379c339c71d8dafc5bfc1bec12e
 - card_id: doji_norime_experienced
   printing_id: the_blackest_storm
   files:
   - role: front
     file: doji_norime_experienced.jpg
     sha256: 8e93b6001f2506bfb3a94d5229ac9944bc8dab7000614cc37dea7a684c463d7f
+    dhash: bca3b2329bc6db96c688cf0ef9dec154d0f0e148e2d8c2e8f154fb94f5906251
+    art_dhash: 33d33b135a935d81de998e850785170bb619a99969cd674dc994a9d890d47667
 - card_id: double_strike
   printing_id: the_blackest_storm
   files:
   - role: front
     file: double_strike.jpg
     sha256: 9e35cbba4db3c9eaf4c223480aa7c05d852ec09726c28b033247680333c677be
+    dhash: f2b4f09e9feaaf98fd9ab85cda3ab276bf06f724d5d4d5a8f552e470fea06b29
+    art_dhash: 29bf29f31ee1cfcc7b8c699c659ff4adecee3c6fb25d9239f63d333376777457
 - card_id: draw_back_the_shadow
   printing_id: the_blackest_storm
   files:
   - role: front
     file: draw_back_the_shadow.jpg
     sha256: d99620d2e46a9d9010cc066261de2c99e39d24ec148353bec8f9748ab5bb1c3d
+    dhash: b9cce4b68d7ae6b2e3749338b170f880f552e518c3a495aad744eb20b4d0e558
+    art_dhash: 59dd09198859b899e699c61bc37a6376235c23282348613051b0d490b8c0f161
 - card_id: elemental_rebuke
   printing_id: the_blackest_storm
   files:
   - role: front
     file: elemental_rebuke.jpg
     sha256: ca7da3f8487c673e683b6b6c374be80b485f017dc11fb59dea3b26c804fc4da4
+    dhash: b2bcf0ceb06888088770cfe0f7f8fffcd7d8e518d5d0b562f334f190b4d0e558
+    art_dhash: 6065622470341014584c5f641e7297f19de8cbe8e5e8f77c737e6fbed6fcb77c
 - card_id: exult_in_triumph
   printing_id: the_blackest_storm
   files:
   - role: front
     file: exult_in_triumph.jpg
     sha256: 2b23d51543a898642889b847c2b6526d57addee09f471dea12bbb46b3b33471b
+    dhash: f56cf28ca3c8e1eac3ae862e81a682c69b26f1a0f250c720d960eb20faa06729
+    art_dhash: 628c44ec55cce1ccc0e5c4af89afc76e0ecf423703b701a704c702ef22fb3273
 - card_id: final_moments
   printing_id: the_blackest_storm
   files:
   - role: front
     file: final_moments.jpg
     sha256: a7e84e1007d13b17cea96825dd3b726b68e0d7ab3fefa78f62f9a96d8bc3dd25
+    dhash: f2ccf11ec796b796fd1c98e6b484f996ef26f700daa4c54ceb48fd40fea06f29
+    art_dhash: f7c347939793778b560a768e6d0fcb32296728d168f2748474a17193d913cd17
 - card_id: final_stroke
   printing_id: the_blackest_storm
   files:
   - role: front
     file: final_stroke.jpg
     sha256: 2bb87385a7e7374bead2083abbd565e8f5616f7f0c944cdc9d52626a27df7a7a
+    dhash: fa54f978cad8fc8ccdaae782b5d6edf6cf26c794d3b4dd54d554fd20fea06f29
+    art_dhash: 99788ac88fa8bd89ec8acca655a099a5df836691f6896dcb49bbdee3dd1bdea3
 - card_id: foreboding_path
   printing_id: the_blackest_storm
   files:
   - role: front
     file: foreboding_path.jpg
     sha256: a4a4a884a6e1df62b5e9fe6e7417c28e36f43ad7e6bf60d2eaca9ad983060e9b
+    dhash: aab0e29afda0eb02d300ff40b6e0bd329b22e320df6ccaccd8a4e320f320f2b4
+    art_dhash: dc84edb5edb1eb115a119601d600f718ff0279e0efc4ece86a7978b9fd59ff43
 - card_id: forgotten_shrine
   printing_id: the_blackest_storm
   files:
   - role: front
     file: forgotten_shrine.jpg
     sha256: 4ca6da668da220506f8f72fd8046c36edf695348d3552e980c1b37a2a35853b9
+    dhash: a950e31af0c2f838fe02ff0edf00f7289b22e320ca58d7d4e1b8eb38e7a8f2b4
+    art_dhash: b023e0c9d160d338f01e7246f621fe19ff0ffb05d306bf10ef35e714bf74bf49
 - card_id: gallant_defeat
   printing_id: the_blackest_storm
   files:
   - role: front
     file: gallant_defeat.jpg
     sha256: d190959a82e1ccff609ce17959ab11f6dff7d63b2110bb19464208d4a7cc114b
+    dhash: f15cf4988e848c82b5c2b926b1c6e73caf28c33ce378f280f292fb30fea06729
+    art_dhash: 9c041e861cd04c851c856dc76d63b56b71277917719761d24c52a39c9e1c0cf4
 - card_id: glory_seekers
   printing_id: the_blackest_storm
   files:
   - role: front
     file: glory_seekers.jpg
     sha256: a94194e4affc75e981c53de81482c37d485e9cbc6541ed8eb4dd2fbb2609c351
+    dhash: 9b53995282d29cdaa0ca9b52a30a9064a060d334c238c13cd56ccc2ce8d8e4d8
+    art_dhash: 8edbb0db18cb98cbc8db235b13530b190b1b2609664202602461a160a260970c
 - card_id: goblin_barracks
   printing_id: the_blackest_storm
   files:
   - role: front
     file: goblin_barracks.jpg
     sha256: d84d3288c6921f9494951a4bbf462bb7b7ff5bc888c5dfd06f3244f24b923288
+    dhash: aac8e29af820fc10eb50d582b9c09f188f26e338ee6cf550f2f0e168f130f2b4
+    art_dhash: f02af828f008f428bc08fa28d348d558d51bb5e1f5c07ad432aa353d271eef43
 - card_id: goju_tsichu
   printing_id: the_blackest_storm
   files:
   - role: front
     file: goju_tsichu.jpg
     sha256: 60763043826d3699f075b450afbb0c3dc2d86d8473ddb73f4c8b32ceb074ba0b
+    dhash: bae3b132877ae75aa64acb46c8e6e5ee86eeedc8f268f890f2f8caa4f1e07151
+    art_dhash: 2f7a6f71cf51cf5dce4d4e4586478346d347dae7cae7cbe74de74db70ce7c9ca
 - card_id: grievous_wound
   printing_id: the_blackest_storm
   files:
   - role: front
     file: grievous_wound.jpg
     sha256: b1e807dbc07ee09ef21bd61828f12b719099d8feb2b1c1401de517eb980b0338
+    dhash: f234f28ea0c4aa54e18aea6a91f689e6ab26c714cda4ed60f550f290eea86729
+    art_dhash: e0c72cc6604a526a52ae629142ad51abd065c63d033525b730b31ba311ab632b
 - card_id: grinder
   printing_id: the_blackest_storm
   files:
   - role: front
     file: grinder.jpg
     sha256: 519fb1f8f95e583f1d7f7881d86521b5790136a5326b9c62899847cd772dc1e9
+    dhash: 98e29c32b7f8e2bae2bae57aae1ced46df2ae32cc38cd5a4cc9ced18f0f06739
+    art_dhash: 3bc86ffce1fccab9a2b9c2b942bda5b8c5395d7c3e1dea5d4a06dd66cd62af2d
 - card_id: hida_tsurasho
   printing_id: the_blackest_storm
   files:
   - role: front
     file: hida_tsurasho.jpg
     sha256: 13c492da6f2cd1fb668a3d7646be760db1fee186690ddb569eed06ec4a1bbd2a
+    dhash: 9ed29e5283bcb8f69de29d86d4ccf40e9ef2fd48f0f8e2f8e978fa60f450f250
+    art_dhash: 029b71fe9ad228de9df34de11b8399c7bdce9cc7e2cfe10bb4c7be39bdb39d6b
 - card_id: hiruma_hoshie
   printing_id: the_blackest_storm
   files:
   - role: front
     file: hiruma_hoshie.jpg
     sha256: 4928f229852cfaf03a17748f6e41e63b3a7e0a2866f628a12534a35d86b2e303
+    dhash: 9e52bd12e380f1c4f1ecdbca92da83ec8b2cfd40e2b8f270f170d864fd50e298
+    art_dhash: e380e3c0c1d0e1d4f3a4e1acd9cc9bcdb299b6da36c227e507e50b4c0b2ccf27
 - card_id: hoarded_library
   printing_id: the_blackest_storm
   files:
   - role: front
     file: hoarded_library.jpg
     sha256: 3db69de7ad620a2b107002e3b8e4fc36a18a8ce1ea05fb9defb0aa4ccc8dc99a
+    dhash: b8e0e53aded688e2c2d0c9f0a5b0b7d29b26cb04ceb4d4ace8e8e8a0f738fab4
+    art_dhash: bb16b4abb8e390e150e5d3c986788bf992f8d9f809b869f169c96dcbef6b7f43
 - card_id: i_name_you_craven
   printing_id: the_blackest_storm
   files:
   - role: front
     file: i_name_you_craven.jpg
     sha256: 114bed37b723b55d46c6e20c1077eb11b05af2d3ad574515336cba8ccca3fe7e
+    dhash: f692e246fe00dd48f31ae54eb312fb26fb24c58cca68d698c964ea48fea07329
+    art_dhash: d92075207f809d652965f1a5670de72dcd259b27276be6897f17db13fb33f336
 - card_id: ide_jyunkai
   printing_id: the_blackest_storm
   files:
   - role: front
     file: ide_jyunkai.jpg
     sha256: cbaceedc539f65da3ba533af93bc383feb3b1dcbbae26a8d532b91916b8e2cdc
+    dhash: 9ab2bab2eb749b8497249798d6a2ebc6d6e0fd40d2dcf0e0dae8f9e0f0e0f250
+    art_dhash: db745a6119c63b9637163734a524a59835d1d5a1cea69e42dbc2d4e594a124c4
 - card_id: ikoma_hitoro
   printing_id: the_blackest_storm
   files:
   - role: front
     file: ikoma_hitoro.jpg
     sha256: 0948d00fe954e2c0287cb5befbe397b77f7c9114772b6cd11d0ae99dd0961b21
+    dhash: 8e43bf72df0af38af12ad9aaf22ae274fc54f948f2b8ea78fc30f860f0d0f230
+    art_dhash: bb0dab8de38de9adeb0df96df1add1a5b1a9f029e039e869c3534e63f4d67d4a
 - card_id: impending_doom
   printing_id: the_blackest_storm
   files:
   - role: front
     file: impending_doom.jpg
     sha256: 096dca58538363b4b5091ac4d08f74a464c6f9168edb6313af1086c4a148785f
+    dhash: f6b4e2dee096a498d434dd449f8c92808b26cf0cd574cad4f2b0f5a0fea07729
+    art_dhash: c043c0c768da689c54aa1c12a8b9e452ad5691267d0e2a8a3ba23a8802c61aa7
 - card_id: imperial_reinforcements
   printing_id: the_blackest_storm
   files:
   - role: front
     file: imperial_reinforcements.jpg
     sha256: 9c464dd0f5446df80da5522276c582d3214a7d039cb05f6a714567203955807d
+    dhash: f9a2ee0eff0aff88b788b78899d6951e9b2ac44cd6a0eae8e6b0e650fea06729
+    art_dhash: fc09bf0df70ddf8daf0c7f0d7f086f8c6f8c6fcd3bcb39eb2dfa3d3f339d339d
 - card_id: indigent_revelers
   printing_id: the_blackest_storm
   files:
   - role: front
     file: indigent_revelers.jpg
     sha256: ed686e7d72b98c678473fcf567324d22c9c5d768aa5818edc60847710ce998d5
+    dhash: 9a539982d334c992bf4adf88cec0a488af90db20c2b8cafcc9acedace8d8e4d8
+    art_dhash: a736e9d399935d9175493b893b85fb89daa2dc824cc114cd258d47991f919704
 - card_id: irasshai
   printing_id: the_blackest_storm
   files:
   - role: front
     file: irasshai.jpg
     sha256: b4d03b92635e6a1e9ba85685578bc08107e4fd447bf0b36fd95862c5e5541ae7
+    dhash: f964fc22ef02d66cd61e9b1ebb26e942db20f700ca6cc198dba4f960fea06f29
+    art_dhash: 7b0bfb2acd42acf4b4d4a64ca68f961f331f334d3366732373204bcbd449b308
 - card_id: isawa_koiso_master_of_fire_experienced
   printing_id: the_blackest_storm
   files:
   - role: front
     file: isawa_koiso_master_of_fire_experienced.jpg
     sha256: 675b5f7f1235915e59de311ce154d230c6fb5ea77635062f2e1d9c017ac04fc7
+    dhash: b9b3b972f7a6f6e6baf6fda2e6cabec8b978fd40e2d8c9b8d2b4d174e850f330
+    art_dhash: e6b7e737773676d676f67af679b7fb23cf83ccc2ccc57eccf46cf05c73547d5c
 - card_id: isawa_ren
   printing_id: the_blackest_storm
   files:
   - role: front
     file: isawa_ren.jpg
     sha256: ddae85013dcb61b6a9470413aabbf5fbd110742c79b91d50e27382c2266853b2
+    dhash: ba43bb22fe88fcc0fd40caa296b696b2c6b6e968e2b8f270f3b0f0b0f8e0e310
+    art_dhash: ff08fe88fc88fdc13d42d14477539ea78eabacd324d12693ae93a513ceb6cafa
 - card_id: isawa_tsumaro_master_of_air_experienced
   printing_id: the_blackest_storm
   files:
   - role: front
     file: isawa_tsumaro_master_of_air_experienced.jpg
     sha256: 23bf7c4191db8c4a3e71b34a7f1090f05896cb6485aa4c98165fecf5a207b5d4
+    dhash: b6d3bb32dd18fd5cfd58d968ecac8872f350f140f2f0c538f130d8b4d2e4f210
+    art_dhash: fd18b896f86cf96cfd4af95eb96cb96c992cf8acd8ae5a689a53e953e151e155
 - card_id: isawa_zuiun
   printing_id: the_blackest_storm
   files:
   - role: front
     file: isawa_zuiun.jpg
     sha256: 5c26b94db2349c6ce484e2d1f3ecc686375cfff93ec9cdfce721b6d9d1910e74
+    dhash: bee3fb32de70fe20df20d720e5a0ebe2ffc0fd40d28cda20d2b4e9f4e070e318
+    art_dhash: de51df327fb2de60df60d720de32d5327520c5a0c5a1f761dde3abc87fc06f01
 - card_id: iuchi_namida
   printing_id: the_blackest_storm
   files:
   - role: front
     file: iuchi_namida.jpg
     sha256: a7b77132486812b5e120f79b7fa4ecb6dcece247cbb10702706ab6ddb377c7e6
+    dhash: 9a93ba72f186e974f8f298e6e2a2e2b4f106f948e2b8f8f0e9f0f0f8e8e0f250
+    art_dhash: b187b50ae97cc171f4f3f0e2984298c650e204a1e6b2e2b282b1e101e503fd67
 - card_id: jovial_ronin_2
   printing_id: the_blackest_storm
   files:
   - role: front
     file: jovial_ronin_2.jpg
     sha256: c3f977a67a8e11adeaf1aab8eb32c68361c5729ae6375892eb3cd61e8ed1d556
+    dhash: 9a739892c19ec37cc180c4ae93bed254c4cc9320c2d8c1fcc4acc89ce8d8e8d8
+    art_dhash: c1ee897e8a78ea6281c095a5c4a5a63595ad92375256d246945494d4d5ecb734
 - card_id: kaiu_netsuko
   printing_id: the_blackest_storm
   files:
   - role: front
     file: kaiu_netsuko.jpg
     sha256: 5f9daf776337e91949baa19557aa5de980662132a40b55c663c68e48ea4fddf0
+    dhash: 9ed2b692a398938a93c4d326e1a2f070f054e160e2b8f270f160f860e9e0f8b0
+    art_dhash: a79aa79c37bc3785b3c4e384c3a3f323e320e3a4e1b2b8b2aa52a054a44ee452
 - card_id: kakita_seiyami
   printing_id: the_blackest_storm
   files:
   - role: front
     file: kakita_seiyami.jpg
     sha256: b30360fffdc8dea127f26e3f4c65d7fdf70fa95e92f9c786e0e6cf79bf5c214c
+    dhash: bde3b712fe28e2ace78ae224c734db2cf20cf948c2b8d0b0f8f0e398e4707251
+    art_dhash: fb16fe98eab4c6aec68acf13cf2ac2a6c7b6c796ef1e9b2ed306d246f124f96c
 - card_id: kitras_pride
   printing_id: the_blackest_storm
   files:
   - role: front
     file: kitras_pride.jpg
     sha256: 8c4470486ee12d4a336b189a192e12d5c14baf6ed468ca2347d3d1efad553358
+    dhash: 9bb39992d0cea8c2a0d0e8fec4b4e5b6c3f6db28c298dab0c2ace4bce8d8e4d8
+    art_dhash: b1c7aac7aacb48d945d5e4f650fde0ff9cf4a8b60936ccb3c1b747d31b739716
 - card_id: kitsuki_chotama
   printing_id: the_blackest_storm
   files:
   - role: front
     file: kitsuki_chotama.jpg
     sha256: afe766de096099e2fc97b9920e9ded604f42c76b34897428a9e96e1705af3462
+    dhash: bd61b71ada3ab23ab4f2e95af172b9f8f89cad4cc2dcf240ca54e138e4e87351
+    art_dhash: b335b27d7679749a64da6cdae8dad16ad979f139f37273e671ddb9ddd99e666e
 - card_id: kitsuki_masamitsu_experienced
   printing_id: the_blackest_storm
   files:
   - role: front
     file: kitsuki_masamitsu_experienced.jpg
     sha256: f35fb5b3a1a4892f20350f3d32c4cbd9a88739bfe3428d4ac98d262aa4944983
+    dhash: aad1aadae8f4fcf6ccc8b3249d22d2c6f1d2e948e2b8e574d278d52cec687231
+    art_dhash: d9aee0f2fda2f4e4ccccd8ccf3e4673473333503b573b276b3c362d37189e94b
 - card_id: kitsune_beiko_experienced
   printing_id: the_blackest_storm
   files:
   - role: front
     file: kitsune_beiko_experienced.jpg
     sha256: 3bbc3e60dc95666cfd0ca4d9436341606911f9ee0db740c43ff140ddd140254e
+    dhash: be52b792f6f8e1e0e352aa4cd262ed78e3b6f548c298f470fcb0f534e9f8f050
+    art_dhash: 2eb8ecf8c9f5c935c37a63d963642a4cbe4eb6c3a631c95cd95cc1bacb9ae94e
 - card_id: kitsune_mori_grove
   printing_id: the_blackest_storm
   files:
   - role: front
     file: kitsune_mori_grove.jpg
     sha256: 4b9c9945954039e5c6eda6fc961f13774296a836b3b8378f25e7e214f069793a
+    dhash: a9d2f2caf3ceff2eff3adf32963ee3fa9b22e320c7b4f690d4b4fb40fb20e2b8
+    art_dhash: f2efe3efe397e7b7f72ede3fdf3db539b739b73b372b363ffd9ed195e359ef4b
 - card_id: kokujin_aoijiro
   printing_id: the_blackest_storm
   files:
   - role: front
     file: kokujin_aoijiro.jpg
     sha256: 17f1be873d12ec42c54dbd2a1f75a0c92f36edecb528776e978886d9774a8175
+    dhash: bd73b5328858c112b0b6d466fe40bc809144ed48f2e8d9a0f850f8b0f0507251
+    art_dhash: 184a88828b19e118511130b7b0a3a466ec634c51fac07c803d82250253c429e4
 - card_id: kuni_seifukusha
   printing_id: the_blackest_storm
   files:
   - role: front
     file: kuni_seifukusha.jpg
     sha256: c2c317b9ed939bf126e7e7724db90e168ebef78f9652cf1618694b5bba3712d9
+    dhash: 9cd2bcd2a8fcd078d2e8a728a540e324eb64fd40f2a8e2e8f130f960f950f250
+    art_dhash: 88ec906ca46ce66c847c66e467a447248741a541a065d261f723e339d166d563
 - card_id: kuni_yukiko
   printing_id: the_blackest_storm
   files:
   - role: front
     file: kuni_yukiko.jpg
     sha256: b1e0a66a7b9436d65eaa2f7fdc7b859c9234a7a07e94b69f336083e2ec503ab7
+    dhash: 9e629bb2c1d0c3a0add08de0824a8bdeb1fcf148e2b8fa60f070e370f670f210
+    art_dhash: 05d0d2e1a3e0d19009d14d520dc81da119c90a691a4b0bcb07da339c31fc31bc
 - card_id: lesser_kama
   printing_id: the_blackest_storm
   files:
   - role: front
     file: lesser_kama.jpg
     sha256: fd132d348a39f65cab99cdf963f4c9807b3cc0a73841f5b7c6683c1bcca781aa
+    dhash: 9a629992992ed4ccca56b86cb852c478e730e134e158eb58e538e518f2b06b39
+    art_dhash: 3b72293ea98e88cc954c954e9a5398f49866596271c1d0599cd9c6794778c760
 - card_id: lord_of_the_kumo_the_great_sea_spider_experienced_2
   printing_id: the_blackest_storm
   files:
   - role: front
     file: lord_of_the_kumo_the_great_sea_spider_experienced_2.jpg
     sha256: 8010bbd6a2ee826e27d64bbf1fca2fcc75cf64bdec537f32b481264fdb1bd639
+    dhash: b092b5b2f7beb6f8f37acb3a96bcb66cc6dccd4cf0d0fcd0f550fd24f2d0f250
+    art_dhash: e7b6afbd37ec66f8f278f37bd13bd13b989d3a9e229e464e666ea6bca5dc8d4a
 - card_id: lost_ground
   printing_id: the_blackest_storm
   files:
   - role: front
     file: lost_ground.jpg
     sha256: e4777097d583b73937af307d2f658b581e72bec17e4b787f3142d553482ee0e7
+    dhash: facce19cf1f6ec3aed86dfe8dffaf3feffacc33cf8e0cb2ccbd4e128fea06f29
+    art_dhash: c5dbd3f3f1f7ecffed1dcf87cdc3dfe0bfe8bfacbff3fff9fffcf7fffbffdbfc
 - card_id: lost_port
   printing_id: the_blackest_storm
   files:
   - role: front
     file: lost_port.jpg
     sha256: c9cc4285aea139a6dd7077cfe86f82b207b033308c42e74a6df3323c0424e803
+    dhash: bae0fb22df00d330d3aa93ccb784f9068b26e330d254d2d0e9f0f1a0f320f2b8
+    art_dhash: bf02bf80b721b611c632e71aa6ada6a1278c42e424e66782e092b3c75b54f743
 - card_id: makeshift_defenses
   printing_id: the_blackest_storm
   files:
   - role: front
     file: makeshift_defenses.jpg
     sha256: 5c290f4be7f06d4f91ee02dc5e78061834e62c4fffa5a95ffaf74dd1e9df5f77
+    dhash: bde0ed0ad9a4cdb2c8b2d53ad0f8c31c8b2ae320ceacdaa0f570f160fb20f2b8
+    art_dhash: fb86d39299b6d9b39575c9319b939ad19f6de11ce8bc28eca6ced78ecf5a8f4b
 - card_id: makeshift_storefront
   printing_id: the_blackest_storm
   files:
   - role: front
     file: makeshift_storefront.jpg
     sha256: 24fc35e2d25e26e37133945ad73db439f20991585fbfe6eb41658111bace34b3
+    dhash: b950e94af982ea82ea82fb62baa4f660bb22e330ceacfac0f4d0f120f320f2b8
+    art_dhash: 71c0b0c1d081d189d089d281f3879e53da71fb5278e272d66435c662e2607f43
 - card_id: mara_experienced_2
   printing_id: the_blackest_storm
   files:
   - role: front
     file: mara_experienced_2.jpg
     sha256: 96f97b39922d6b634b8398e98faeeba9151405e874883404351f73592969923b
+    dhash: bcc1bc52ce94b384b90ab386af6efe22ee42fd48c2dcc2a8fa50e93ce4c87711
+    art_dhash: 5d187e8273847388710a79033989b389666b53665ae6fb23f512ee314e45bc43
 - card_id: matsu_budoken
   printing_id: the_blackest_storm
   files:
   - role: front
     file: matsu_budoken.jpg
     sha256: 3bee6ec31dc786b5fce6049bd661e7fb4548a3877802d0c26038f2096b33151a
+    dhash: 8eb3af12b9a8d1a0c3b2b478b83af43ac434ed40d2e8d8b8d43cf970f0d0f250
+    art_dhash: 79a831a8bba1c3b883b08ab944a8ee31e53870bd382968396833c437c4343974
 - card_id: matsu_iairimi_experienced
   printing_id: the_blackest_storm
   files:
   - role: front
     file: matsu_iairimi_experienced.jpg
     sha256: 1398c2d5f7377b2cbe222564794391f4c920e32395e0fdf314626c2b858beb8a
+    dhash: 8f53ad72cdc0e9faf27eb2f6b0f2c1f08166fb78f2c8c870e170c834f4f0f250
+    art_dhash: ccc08dc8c9cdc9fae2fba27f326ff2f3f2fb74ff74d0c0d86170c9728363327f
 - card_id: matsu_kirihime
   printing_id: the_blackest_storm
   files:
   - role: front
     file: matsu_kirihime.jpg
     sha256: 55717911307f3c645a9cdc8e6501cb7fe7c1049515cc0e9a08e382663f6de1b4
+    dhash: 8eb3bf12f648fc20fc70b678ba7cbcec94f8fd68f2a8d8f0fc70d830e2e8e138
+    art_dhash: 721af754e620f832e870ec7866785678555cf27cf6643ce654d73cbda4ddb96c
 - card_id: meaningless_words
   printing_id: the_blackest_storm
   files:
   - role: front
     file: meaningless_words.jpg
     sha256: 6d4aac6df41fd1785e19b5e0f5a08233e3a1a66755f2d7d7b2b0a1bff17eda25
+    dhash: fc94f4ccfd18bc08963a873ee61ee60eef0cf700daa4d6a4d564eb20eea86f29
+    art_dhash: f92cf918fd0c6d0c6c1c4c1c2e3c261d1a360d1ea40e6e0acf0ec61fe70ef60e
 - card_id: mirror_armor
   printing_id: the_blackest_storm
   files:
   - role: front
     file: mirror_armor.jpg
     sha256: 26d0b312bf8c90095dabf6f699ddb63ac766b0fee80659d6627561125563b04e
+    dhash: 9ba29a92d3609308db889b08df80c68cf314e5b8d4b8e2d0f730cb4cf0f06339
+    art_dhash: bbe1ab61ab64d320ab20a780a780b704b706b7809f809c818e8882858296f35a
 - card_id: mirumoto_sadahachi
   printing_id: the_blackest_storm
   files:
   - role: front
     file: mirumoto_sadahachi.jpg
     sha256: f35a479fa4561f9f1a928bbd81d1fe9642e1ad695e8b020c75338b619b812d42
+    dhash: b851bf32d07cd0b8c0dce4aee54cc8dcb994d94cc2d8d96cda54cb3cd0d06259
+    art_dhash: b47b803e80bc82bc98ddd0ee81aca5ace4cfc4cce144c88eb8d4a8e452c45b34
 - card_id: moshi_madohime_experienced
   printing_id: the_blackest_storm
   files:
   - role: front
     file: moshi_madohime_experienced.jpg
     sha256: ee3f266cdbb6dca552e9bdad120b72e24a0c137d1ae7d5eb51195b1214a466f8
+    dhash: aeb2be9ac22a860e83368d8eda58ee98e618ed60e2c8c268ecb0f170f2f0f250
+    art_dhash: ea2386630407042e833623b6858f0b875e8eb244b25caa9ccd14c65ccd385f3a
 - card_id: moto_shai_tan
   printing_id: the_blackest_storm
   files:
   - role: front
     file: moto_shai_tan.jpg
     sha256: 2f3f515d3b27da574845fc41333c5b3a1305ae576fa80c122439aa0822f5de2b
+    dhash: b292b6d28384b30eb36ec0fc83be9ab28a3efd48f2b0f260dd1cfcd0f920f210
+    art_dhash: 8382b30af787d76fb727b22fd0aec16e827697be91b692b1aebbaa1ada1f993f
 - card_id: moto_taosu
   printing_id: the_blackest_storm
   files:
   - role: front
     file: moto_taosu.jpg
     sha256: fd0bacc92a9e5f08cd3b7bad6c3f44f358b62b4e05eb12f80d18e7a8685f4271
+    dhash: 9ac2b932ecd4e038e632e19ed0feb5a2f54af968f2e8f0e0dae8e1f8e0c8e358
+    art_dhash: ccd6ccf8e335f439e438e671e951c51ff56aa4cea2be70b06da2e9c7ec4df137
 - card_id: mouth_of_jigoku
   printing_id: the_blackest_storm
   files:
   - role: front
     file: mouth_of_jigoku.jpg
     sha256: d16a52130bf20902b19a7d4b6373106411473a04ade32efd1d4ba52c76ec6b1e
+    dhash: f2acf29ed4bef73afc38f678bfdc84ecef22c48cea20ef48e290e928fea07b29
+    art_dhash: 7cddac97af1fe71fef3dfc3dbc3dfc3cfc5ceed47e86676c7aee1dee84eec06d
 - card_id: muri
   printing_id: the_blackest_storm
   files:
   - role: front
     file: muri.jpg
     sha256: b06b4971680e834a8414c5c21bb9cb0efb48858247bc9c605662aecb4051f76a
+    dhash: 9ae29e729fb8cea4bb7cc474c66cc81eef2ce524da8cd2a4d734e570f0b0673d
+    art_dhash: bfd9bfb8b5b89eb0cfa767ef737cd17ac4728cfeae6e862ca156c817c80ff42e
 - card_id: murmur_of_earth
   printing_id: the_blackest_storm
   files:
   - role: front
     file: murmur_of_earth.jpg
     sha256: 8dd4ae91c1844937b8a770fa81cbae738bfd04014b3d94612ef742be00512a7b
+    dhash: b294b28efc14bb309b009e32cf26a742d5dee558cb4ccbb8ef38f710b4d0e558
+    art_dhash: 7c087c0afc1aeb3c7b18ba0c5a243a319e111e73be5bba260b214aeb22c3bb43
 - card_id: ninube_shiho_experienced
   printing_id: the_blackest_storm
   files:
   - role: front
     file: ninube_shiho_experienced.jpg
     sha256: 46a227a24d90060626b7adf3a0dcb7ce5026a76b9c290da8a6822e0553c0760b
+    dhash: bf73b352f9a6b18a93f8bbc897988b8c94e8dd48f288d5a0f278e078f4f07051
+    art_dhash: f3b271c63189319a31a8334a33ca76cb168a1688178c0b8c1ab45ed454f459e8
 - card_id: no_matter_the_cost
   printing_id: the_blackest_storm
   files:
   - role: front
     file: no_matter_the_cost.jpg
     sha256: fd1b65b1ec5363d38a9d573392da599d1d917c6561ad5e919c4f19a496e0fbf1
+    dhash: faace6b687f0c6f091b087f28ab0fa80ff20f700f240ce4ceca0f920fea06b29
+    art_dhash: 4ef04bf20ef28ed0acf0adf033b073b12f711dfa07b806b072c8fa80ee70f870
 - card_id: not_in_my_home
   printing_id: the_blackest_storm
   files:
   - role: front
     file: not_in_my_home.jpg
     sha256: ed5adc936d548db7e2f4b68cc9a0b099b4b3debd8a0064fb2870faa46f9cab3a
+    dhash: f2d4f64e9f06b516b31cf30ce716a616af2ef728fc40f652e312ea90eea86b29
+    art_dhash: 1465172737173f1a3b1b610a639a330e732ad70ac70ec30765176c17453f4df7
 - card_id: one_final_stand
   printing_id: the_blackest_storm
   files:
   - role: front
     file: one_final_stand.jpg
     sha256: 4ea2a13111410b199226fc2122b91d56db971f780d85de3798c7469ee92f7c21
+    dhash: f4d4f24eac3eb36ca374d1e8daf4eeb0eb28c33ce948e4c8ca20d340eea07729
+    art_dhash: 76b75d3f5aae7aa4326d6d6b13662371a1c8c86ccab2d2f692b8b630c5bce1bc
 - card_id: panicked
   printing_id: the_blackest_storm
   files:
   - role: front
     file: panicked.jpg
     sha256: 2601295a53da9dd67b5590c89ce0e32884261ec1ec2da89fd2954f62887c5c30
+    dhash: f954f476e672a6ca9708e34cf58c8cacff0ef700d928f960fb70ed48fea07729
+    art_dhash: 27772e63ccf924c94bcb27c5270927108306c144e5d5f58e95a618b41ca6d24f
 - card_id: pawnbroker
   printing_id: the_blackest_storm
   files:
   - role: front
     file: pawnbroker.jpg
     sha256: f0c8216b1a044a9ab35bf34baf17bb4ce5f17b64fcadf6d9365bd4c73ef24bca
+    dhash: b2c0f0b2ee72fe73fc70bc24f9a4f428bb22e330d2d8f2d0f5a0f360fb20f2bc
+    art_dhash: b7727e319e716e715e79f878fa68fc2a7c226cb2e8b2ebb6faa8e4a8f160fd41
 - card_id: petals_and_pincers
   printing_id: the_blackest_storm
   files:
   - role: front
     file: petals_and_pincers.jpg
     sha256: 91ac33606b35da1ae773ce1b05f6a0c5d7cbf71d9ac4135dbb205fed4d228404
+    dhash: f534f14ccb04c704e310cb5c8bd89fccbea4c58cf0a0e620fd42e3a0fe806729
+    art_dhash: a943ad47a901a703a733e718eb188f58cb588b448f540fcc0ba43e6435e458e4
 - card_id: pillar_of_water
   printing_id: the_blackest_storm
   files:
   - role: front
     file: pillar_of_water.jpg
     sha256: e48a8096ff824d5b759833c6cadfdae3ee00639a009856da9c70395b6a460746
+    dhash: b37cf12ccb6685f6defedefedcfee0bee55ce558d3bcce64e6b0f130b4d0f558
+    art_dhash: 99ea90628153d19748f3e4fbbefbbe7bb0ff967faabd9cffa4fecabfca9bab3e
 - card_id: protect_the_innocent
   printing_id: the_blackest_storm
   files:
   - role: front
     file: protect_the_innocent.jpg
     sha256: a76d65bd90157ef737d2ff87cee15e0aee765c23772162fddc1bb5c4b598382f
+    dhash: fea4e314d9c6c9c4de66d462d362d522bb22f700daacdaa4ea90f190fea06f29
+    art_dhash: bb85bb869ac79bc699e295e21c539467ad75aa75b2e113e3a763af225d355191
 - card_id: public_shame
   printing_id: the_blackest_storm
   files:
   - role: front
     file: public_shame.jpg
     sha256: 26871de03e19cd368beff697a8980ebe1c3355002d553fab8c28f1cbc250b77e
+    dhash: fab4f09cf318f2b8fe30fc10f912e632fb28d780c76cd558ec28f960fea06729
+    art_dhash: e79ee51be739f3baf2acf268fe11dc89fc88f818fa196919611d8d15c668f33c
 - card_id: recruitment
   printing_id: the_blackest_storm
   files:
   - role: front
     file: recruitment.jpg
     sha256: 36edfa9ac11e53016e550b2bfaee462d0079d6d953a5945de6eabe8029dd0bfa
+    dhash: fb54e0b4e2c683168396c18ee18ccb28db24c44cd524d594d584e660fea07729
+    art_dhash: c6e6d86756cbd60b5613c3932713030dc1c783c6c182c1c2c2c8d3342634a224
 - card_id: recurring_nightmare
   printing_id: the_blackest_storm
   files:
   - role: front
     file: recurring_nightmare.jpg
     sha256: 2084172e85d8f9730b4ed86b1c8a62fc40f73a41221cd29508c8810c9a11cab0
+    dhash: e954ea96fb80f308e3eaa3668656e466fb26c5ccd510d554ca94e190faa07b29
+    art_dhash: 9921f98af388e724e72cc30dc7b563e743638b630f67066b4669cc63ec63f2f3
 - card_id: redoubled_assault
   printing_id: the_blackest_storm
   files:
   - role: front
     file: redoubled_assault.jpg
     sha256: 517baca95e117ab8dca252144ad0e064d8e3371f221fa5ff47e02b051d3159db
+    dhash: f6e4e78ebc129ed0e9b8edb4dd98fe20ff06f700f660e4a8f320f6a0fea06729
+    art_dhash: 4f297f313c197ed83ed4d712db90db94dbd0ffaabd0eb94cf860d622a481ad87
 - card_id: reprobate
   printing_id: the_blackest_storm
   files:
   - role: front
     file: reprobate.jpg
     sha256: 6e3532fc87d1b1c9bac62a083eb8fdd0d9d08bc43ac5474211f7f5c6293c400c
+    dhash: f954e4f4cd8ae4dc85889888b6c8ef9aff22c58cd5e0db40fb52f2a8fea06f2d
+    art_dhash: 9c14d515d48dc6ca4c8b61ca256e3c842d866b9566e436e5dfcdcf89efa1e565
 - card_id: return_to_greatness
   printing_id: the_blackest_storm
   files:
   - role: front
     file: return_to_greatness.jpg
     sha256: ae6e776a5fb56c3d504d2bd3e32e222ed73310bf9e886ad5b70ad123a06d9f38
+    dhash: eeece68ec700eea09e22ff16f636f536bf22d724caa4c764ed68fb50fe806729
+    art_dhash: ce00af009f004fb0bca02e21be313e31ff1bbe1bbe17ad97ad3ba939b5227523
 - card_id: scholars_fa_ade
   printing_id: the_blackest_storm
   files:
   - role: front
     file: scholars_fa_ade.jpg
     sha256: df43a071b687c44c2db52639d1d207f368ba7aafaac8d7373f5cfa03fe6e8956
+    dhash: 9b239dc2ffd09ea8de4cde2c9c0c919cc7c0db30c1f8f0d8c95ce53ce8d8e4d8
+    art_dhash: fdd8bcf0beb4bec4bf4c9e249c249c269e16981619149296a9948dc1c7c0b714
 - card_id: seeking_the_void
   printing_id: the_blackest_storm
   files:
   - role: front
     file: seeking_the_void.jpg
     sha256: 3cd822026285ddafe28e74ae7fb5ef86dbf1fffaf7ff9335752fb42bfc361435
+    dhash: f554f6aefe0aacc0fcccfed0f818fa4cfb24f720fc40c5b4cd24fd40fea06729
+    art_dhash: bf01be05fc415c404cc01c44fcc4ecc4ecd4f831ba19fc18fc8c744ef66ed226
 - card_id: selfless_sacrifice
   printing_id: the_blackest_storm
   files:
   - role: front
     file: selfless_sacrifice.jpg
     sha256: fb10e82ca23f23b01203f2a5befa4147ee745eda5c102c481077d4436f2d9c71
+    dhash: f14cf62ee47291248326b13cf34e9266932ac44cda14d544e598f330fea07729
+    art_dhash: cc7dec69ee6331262127022a8b234b352d2c3357c25f624f83e72263366d22e5
 - card_id: sense_the_void
   printing_id: the_blackest_storm
   files:
   - role: front
     file: sense_the_void.jpg
     sha256: 789ef0089b0a63c886cf92cdc68982bb5de34dcacb90601af7559a51b83a1609
+    dhash: ba5ce04eeceade64f332b910cd18d64c975ce518e2d8cb5ce698e2e0b4d0e558
+    art_dhash: c8f54ce5ccf69cf2b671d65ae319f11a7108380cb9389d38ce08ea2aaa447b46
 - card_id: shahadet_experienced_3
   printing_id: the_blackest_storm
   files:
   - role: front
     file: shahadet_experienced_3.jpg
     sha256: 0f131e7b176838ea4be926f5c8e1c69d201d19a9d3f91d4c55c83dcedaa5bcc5
+    dhash: b9e1b8729556d18eb5eea5ee89bed17ecf0ccf48f2d0c178cad8fb34f4e07251
+    art_dhash: 5c4b79dbe38da5aca5eea5afa5ef23ef67ef59af9937993fa17795479b449f05
 - card_id: shahadets_legion_2
   printing_id: the_blackest_storm
   files:
   - role: front
     file: shahadets_legion_2.jpg
     sha256: fe615b0a9f65fec9476390a0827d0854a409746643bf3746fad3f3ceba760d40
+    dhash: 9ae39882d66cd9a8b2a8b1b8aee8f9dc986cd338cabccaace298c47ce8f8e0d8
+    art_dhash: b628b5e8b5a9b5a936aa36aa35ba317a5eeadcec4b54e8d6b1cd366d15df9714
 - card_id: shame_of_the_moto
   printing_id: the_blackest_storm
   files:
   - role: front
     file: shame_of_the_moto.jpg
     sha256: 5a27085654c0ff2af759413ffc3c05dbf7e294ff0b25d90b5c4517c32978469b
+    dhash: f654e3ace7f2a6f2a7cca73ce4d6e49eafacc70ce548f6d0eb50d194fa886f29
+    art_dhash: a5f0a5f1a7f1a6d1667566dc47b647674316c21fcc4f48fbc0db498b498e438f
 - card_id: shinden_hisui_no_taiyo
   printing_id: the_blackest_storm
   files:
   - role: front
     file: shinden_hisui_no_taiyo.jpg
     sha256: 5ff19d514bc00af9421d1f93d31e3d2ee47fbfd8c6ddb3a07a1f2bd393eda735
+    dhash: b9d2e4aaea86802284e2ccd0cb0cf188bb20e320e0b8e478eaa8f530fb30f2b8
+    art_dhash: d9c1d0c54203c0150431016502c1a8e088c8dd489c2293048b04eb8cf300ff45
 - card_id: shinjo_saeki_experienced
   printing_id: the_blackest_storm
   files:
   - role: front
     file: shinjo_saeki_experienced.jpg
     sha256: e6fc8828462788cea53470a4b06faa0cce7bbf5ebdec688628184be3d9c65c50
+    dhash: 9b52b952b8d0fd70eb78ccb0e5ccced0f644ee48e2d8e0f8d2f0e9f0e8f0f030
+    art_dhash: 3cd0b948f941db79cb68da5addd8c8f8cab2c98ae9ceccda9659d65866446e66
 - card_id: shinomen_defenders
   printing_id: the_blackest_storm
   files:
   - role: front
     file: shinomen_defenders.jpg
     sha256: 26343639ad3c2daba2ca81cf36a180969267e174c6a2ca22c8b7aa7e72f8a3d1
+    dhash: 9a639982862c8606c6acc62ccc60cc649cccd320c2bccb74ca8ced9ce0d8e4d8
+    art_dhash: 8e248e070726962e86a68aa44aa4e6201c208b608df08d621ce71cc51ccad714
 - card_id: shinomen_village
   printing_id: the_blackest_storm
   files:
   - role: front
     file: shinomen_village.jpg
     sha256: d4fc5be2baf7348f59ed4d663be1f32b6c77ab41f2002e9b19002d3de3814a20
+    dhash: ae22ef9aff16fe74f6a8fc68d9e0eb449b26e320caccf8a8e170f360f520f2bc
+    art_dhash: ff89ff4afc1afc3ab274aaf4c694e684fe58f8c4a1e4b9e0c2e2d2d6df42ff43
 - card_id: shocking_rumor
   printing_id: the_blackest_storm
   files:
   - role: front
     file: shocking_rumor.jpg
     sha256: c688bc5c0ca5fd7ee9640c9398b693b5d0128a2a54855b22a00cea0ec2019030
+    dhash: f3a4f69cdd90f1f0f2f0e598919cd19aefa8f728f540d2a0ca94fd40eea86729
+    art_dhash: 9cf8b9d8b999e1a8f1e8d2d0f6d0e5d8c59ac5da47d899cab1dd91cd55ad56e5
 - card_id: shosuro_dokumaro
   printing_id: the_blackest_storm
   files:
   - role: front
     file: shosuro_dokumaro.jpg
     sha256: 24cc65be542a3735fa6e2463d14a599fbc5fd8a31638c47db84bd48684c413a1
+    dhash: 9ee29f12fd609c209c70edb0a4c0b2ccb418f448e2b8f270f0f0f3a0f0d0f210
+    art_dhash: dd68f9f074309c305c315a70b970e8318cb1ec586cc466cc628c278c349d3434
 - card_id: shosuro_narami
   printing_id: the_blackest_storm
   files:
   - role: front
     file: shosuro_narami.jpg
     sha256: ee6b13d4abb2b9a332cbe0814ef24413247114891dfefda01dcc19c446111716
+    dhash: 9e429f52e24ce2cce0e4f1a4d616e67ae628ed68c2dce938e9a8f1e4f8b0e350
+    art_dhash: e64ce64ce654e6d4ec44e8e4f2a4f5b7f516ee1aa41766694a6942ac4e7cbd24
 - card_id: shosuro_saigyo_experienced
   printing_id: the_blackest_storm
   files:
   - role: front
     file: shosuro_saigyo_experienced.jpg
     sha256: 2592e7a7897863d7eb66457d9e27caf9d14c9754263bf1463dd27b65709bcdf3
+    dhash: 9e6299128118920c946ab368a3a0d9e2b1c6fd48e2f8f160f9a0f1a4f4f0f370
+    art_dhash: 296c101c142c326a066304ec386833603360222047b099a099e223e063c2718f
 - card_id: siksa
   printing_id: the_blackest_storm
   files:
   - role: front
     file: siksa.jpg
     sha256: 4ef5c169eba3302b62d19521a4f3d9a8b73481db28aaf7556d3f34f085e75327
+    dhash: b8c0fcf2d4f093f0e2f0baf0ab30ad589b22e738c2ccf640f170f120eb38eabc
+    art_dhash: bd78bcf8a6f865f805f004b0a6f0c4f0d2f094705a705b304edc58d8594afd4b
 - card_id: skillful_recorder
   printing_id: the_blackest_storm
   files:
   - role: front
     file: skillful_recorder.jpg
     sha256: ae853801d19a22d8e941f7b2b734167f4d1fb340633e2a6b5d28a5e4f70af9d4
+    dhash: 99439f92893eae2e9e7eaf3ead3ec7bea5acdb30c278cc48ccacdcace8d8e0d8
+    art_dhash: 193e5eb65c3e5676367654377c366e7e7d3f6d3e4ebe97b785b655b655a49714
 - card_id: slice_the_web
   printing_id: the_blackest_storm
   files:
   - role: front
     file: slice_the_web.jpg
     sha256: 74e1a9fdca69cf79772a254bccda70ad4fdfdb5bb609eec62348bc8d6e7ac87e
+    dhash: fbdcf348fcc896629f6a93d0a65a9b488f80f700caa4f2d0cb24f1b0fea07b29
+    art_dhash: b4acfce5acecb6689e5356671585376537d0235c26490eea624a1b660fec0fc8
 - card_id: somber_assurance
   printing_id: the_blackest_storm
   files:
   - role: front
     file: somber_assurance.jpg
     sha256: 4bd30d1790569a954b82914071edaef0172d50eacfd0d7817eb8a899854ea077
+    dhash: f544e31cda34c81cc18cc834d624a60ce720e704d6b4fb2af962f120fea07729
+    art_dhash: 350eb236a896a81ea31aa20ea50ca689a8a2a832a254aa262e2c4ca46f2cca30
 - card_id: soul_of_the_flame
   printing_id: the_blackest_storm
   files:
   - role: front
     file: soul_of_the_flame.jpg
     sha256: 0ef6bc2acbe41b8dd15109b68da0bc8062a930eadbd444493706079af29db3d5
+    dhash: f4d4f64cf8f0f838d478dcdec1ce82908780f780db24f4d0d940e858fea07b29
+    art_dhash: 76e5f8f0f8bcf95ab83cb4bcf074d4fc94da9d6ee1cf854705cb149a269802b8
 - card_id: spark_of_thunder
   printing_id: the_blackest_storm
   files:
   - role: front
     file: spark_of_thunder.jpg
     sha256: 130b3cb980d8835f7b19fc1d446ac42df24454bc388dc771a817c5f8f3414251
+    dhash: b52cf29edc48ff4afe0ef89af18ae6d8c55ae518b5a8b2a2ad32fb00b4d0e558
+    art_dhash: 8841fc4c1c44ff45ff25f725f866fc1df89af8c5f8c7f192e398e698cc4a8b4b
 - card_id: staff_of_peace
   printing_id: the_blackest_storm
   files:
   - role: front
     file: staff_of_peace.jpg
     sha256: a667b541731b30f6d2f18e410b1022697fa95be98874dc6e92f188fa0dcae1e1
+    dhash: 9aa299c2afc0afe2bda2ff02fb80f630ef30e334d2accfa4faa4eda4e2f86339
+    art_dhash: 9da19fe25fe35fe25fe05bb45932dd825e105f107390ffe0f7b0f248f62ccf30
 - card_id: stand_united
   printing_id: the_blackest_storm
   files:
   - role: front
     file: stand_united.jpg
     sha256: a93cabb1e4a3c6f4fb3b62e626e8006c3311fcc627b90033fd8e5a0dfbaa3c3f
+    dhash: fa4ce1bacc428d549918909aab86de02df22c48cee28ced4c95ce968fea07729
+    art_dhash: cc41dc011d411d421d121916930c130d338da4b54a954ac75902ac2996679b07
 - card_id: stand_without_fear
   printing_id: the_blackest_storm
   files:
   - role: front
     file: stand_without_fear.jpg
     sha256: c925edc066a8528a63e901198b239fbeafb7cafd03bc0ecaa87fd91a250fadf2
+    dhash: f54ce226be26be649f30bf18d4cee8d2ef28f700d2a0d350d5b0fd40fea07729
+    art_dhash: 6e1334615c9a2d276e267e393b393f186f142d1c3cb5b447c0cbd0dbb009da4c
 - card_id: standard_caller
   printing_id: the_blackest_storm
   files:
   - role: front
     file: standard_caller.jpg
     sha256: f1b182b28a2d15338d64eac8c964b3d4a85fa52ce7df431e9ffe841cbe5fd419
+    dhash: 9ac398c2c70c878683caa9c6b0c4c5a6d56ed32cc0b8e750cd4ce93ce8d8f0d8
+    art_dhash: c70b67841f6697c313c943cb4dcb61e362e7316691b7c5b7c736857a046fb704
 - card_id: sweeping_maneuvers
   printing_id: the_blackest_storm
   files:
   - role: front
     file: sweeping_maneuvers.jpg
     sha256: 81a182c27b815e27c4323fc4248b30bb5c8c1ca211b232fc9b2742598c101efc
+    dhash: f964ea9ece309260b2b2c3608770a5589f22f700ca54caece330da44fea07729
+    art_dhash: cc038c028e341634367162b066b944bbc560c2208770075d04cd454c032a3449
 - card_id: tamori_busuke
   printing_id: the_blackest_storm
   files:
   - role: front
     file: tamori_busuke.jpg
     sha256: 791f588ea55c6133d2f0cc165e8078a582d60681f5448d4afd545072abcbfe29
+    dhash: bed1b312ce108f268ba49d2ecd868ed09e3e9bccc2dcc468c57cd92cd1747211
+    art_dhash: 8f34de968f330b239b9397269726132659a74d979c8b9c981cd9145f5e3d5e07
 - card_id: tamori_nishiki
   printing_id: the_blackest_storm
   files:
   - role: front
     file: tamori_nishiki.jpg
     sha256: c7742fbc6d689ebf697ef7b67c3cfd6ea248e6ff493a50ff853762c7d142c83b
+    dhash: be51b112939883d8b5d6ad58ab12d790aee0e964c2e8cb74ca6cdda4e4e87231
+    art_dhash: bb9db3d923d827c8299729d72d4c2d4c699b2b1d3313a393a591d6f06e603ba6
 - card_id: the_bite_of_fire
   printing_id: the_blackest_storm
   files:
   - role: front
     file: the_bite_of_fire.jpg
     sha256: 8f8a5b8ac5594f87c158d9f1810ec4d03cdbb34c0c4fbf66eb0053392c6f3210
+    dhash: b2dce2acc7e08ba0cb00c784938e9e2ee51ce518f2a88e94cab4e528b4d0e558
+    art_dhash: c5e08be04ea04b90dab093308b009387a7868f860d83338f671bba153ca7d326
 - card_id: the_dark_horseman
   printing_id: the_blackest_storm
   files:
   - role: front
     file: the_dark_horseman.jpg
     sha256: 32bb53e416b4937e0d89af2b74be44fb474c5065549a6a97867b65aeb361ba4f
+    dhash: ba43bb02fd82f962f5e6e4acec2af60ac216dd48f2b0d0a8fad8e0b0f9e07251
+    art_dhash: fd91fd02f121db63d9e7e4e5646f64a2ec2dec26ec36f664e695a60ba6895d0b
 - card_id: the_kurai_district_court
   printing_id: the_blackest_storm
   files:
   - role: front
     file: the_kurai_district_court.jpg
     sha256: 2ec51ecfba4f98c7d699ffc592e81d7a9271d4f1cabeb7d0bb4ce4456681f3d0
+    dhash: b0d0ea6ab6b2cb38ae94fa12cd5e97229f22e330d2d8d340ecd0e358fb20fabc
+    art_dhash: 72b4269b29698e3c2a88625a4e2a1d91d690ae59ab1a2d4b2f2a2ea237437d43
 - card_id: the_wake_of_slaughter
   printing_id: the_blackest_storm
   files:
   - role: front
     file: the_wake_of_slaughter.jpg
     sha256: d5a04a59249398ecfa8539f71445bcd36d8980391d26d70c558cde70cf869d12
+    dhash: fb54eb469830a984c4e6c724a64c8730cf28df04c6a4f682fae0e944fea07729
+    art_dhash: 3889311090325b905ec2852ea0f30b668e160f268fc66ac65764a61b2f34963c
 - card_id: togashi_fusawa
   printing_id: the_blackest_storm
   files:
   - role: front
     file: togashi_fusawa.jpg
     sha256: 3032f2f6c5e97335dd1e79a315c3f9f6e63dccfaf035b3b9fc8cdc0858fb96dd
+    dhash: bc41b312fc7ce670e664e6f2f584f614f608ebc0d2dcecf0c2eceb3ce4d87251
+    art_dhash: f874ec74cc30e6e0ece2c6628472c491e6cb74a67192f612e614e70cf608fd08
 - card_id: tsuruchi_kaito_experienced
   printing_id: the_blackest_storm
   files:
   - role: front
     file: tsuruchi_kaito_experienced.jpg
     sha256: 7b8c137cd665887bc0b05f23f346d0537e0163d4639bd361ea98cbe3703ccb16
+    dhash: bed2b89289809134d0ee98fa9b96b806f81ced68c2dcf270e8b8e920e6d8e738
+    art_dhash: 9984999135912575aa75a8efa9edb8ea39b326d99c9b3a83fc027216dc15b87f
 - card_id: twin_thunders_strike
   printing_id: the_blackest_storm
   files:
   - role: front
     file: twin_thunders_strike.jpg
     sha256: d2a2e796bd2151a3b35f7c447c8f50d5f316dd8758b5ece0c7bd7a84b1ebfaa5
+    dhash: a94ce46ee9a8c790c9b2fa30da7adc90d518e518bb3adba4d394f970b4d0e558
+    art_dhash: de45d128dbb0c5988598c999d19998d9d2ba7638b20d5a7c94d99998e8b8ad1c
 - card_id: undead_taskmaster
   printing_id: the_blackest_storm
   files:
   - role: front
     file: undead_taskmaster.jpg
     sha256: 3ee688895f1195af09c5c76ab0fa6c6946050d55483aa5c09c6b124ce1846b16
+    dhash: b5d2e65ac0b2f64ce78cf744d738e11abb26c330e294d5cce138eb28f338fabc
+    art_dhash: c8f288b181b4b6a6f44476ccf1846f36c720a646b784af2c2f2cab1dc359e747
 - card_id: unmitigated_disaster
   printing_id: the_blackest_storm
   files:
   - role: front
     file: unmitigated_disaster.jpg
     sha256: 8dd050e78ea5ab9f626bb597c9978793399fd0ac820938617556e52debc7697c
+    dhash: a9b4a5def3c8f3c4cea687a4ae12b87af79ac4dec99ec5d6cbcce5cac6d864dc
+    art_dhash: 769ca32cf0aee3e2a6c2abb29ab69cc286e20f932f134ed1383170355ae85b8b
 - card_id: unveil_the_realms
   printing_id: the_blackest_storm
   files:
   - role: front
     file: unveil_the_realms.jpg
     sha256: 0444ffa01df3ded25f190f92b8529a8ad67b66aba5b86d1c1c6fae457a0dbd59
+    dhash: b4acf74cbbd8ff98ef1cef2cb788bc06855ce518c328caacd560e920b4d0e558
+    art_dhash: 336873e873e87facedcecfdfcf5eda76c33e4e666fa437a51f8277037c151926
 - card_id: utaku_sayaka_experienced
   printing_id: the_blackest_storm
   files:
   - role: front
     file: utaku_sayaka_experienced.jpg
     sha256: 5e616bf495fab00b05de2e95e1847259805474773e33b1fc98f14ec5a848ee26
+    dhash: 9cd2b532bd9eaf9ab53a911ef90cc01cf0cef9c8f2b0e0d0d8f8f0a4f8f0f250
+    art_dhash: f99f7f9d6b9d6f9d6db96d1b6d1fd10fd10f914ef217981ec86ee0cef0cff1ef
 - card_id: utaku_zo_sia_imperial_regent_experienced
   printing_id: the_blackest_storm
   files:
   - role: front
     file: utaku_zo_sia_imperial_regent_experienced.jpg
     sha256: 7435bd6cabf02fee78c6b925402325db5c2a9191c0ace381b28ea4a5c2043891
+    dhash: 92b2bbf2c3dec4dcd59886f8c3dac2c8a3b8edacc2b8d1e0e0d8d0e0e0d0e718
+    art_dhash: 47c985ce8cdc8ccfcddd859885b44f760ad60b9e4bcf46cc8ee2236aa3b863a6
 - card_id: utter_destruction
   printing_id: the_blackest_storm
   files:
   - role: front
     file: utter_destruction.jpg
     sha256: f7b2ffad8bcfc5ae51f2fcf592966cf2e3e7e5cc42314c813be5322705a083b2
+    dhash: f29ce61eac8a9f66d4549c80cdc0e700ff20f700d6a0da2ce550f920fea07729
+    art_dhash: adf9ecc17f8636253772964a76502c7434c034d897c08d40cbc0ef80ff00df00
 - card_id: valiant_sacrifice
   printing_id: the_blackest_storm
   files:
   - role: front
     file: valiant_sacrifice.jpg
     sha256: 23040e69caaec2224b191603ef95cfff051fd73c9e60819db2ecd9b48989179d
+    dhash: f25cf15cd0ecf53cf8b8e2f2c51cad069722f700d728cd54c554ed90fea06b29
+    art_dhash: 695ae0ee30e680b6f13cf81e98b460b4c2e9ce78cd6d8c5ed31aed862b433609
 - card_id: vetrevel
   printing_id: the_blackest_storm
   files:
   - role: front
     file: vetrevel.jpg
     sha256: 5ff6385c10871ca47963758cb75d64c16056ff1877be29e116f142df5796ff5a
+    dhash: 98d29c72e72ccdb0ed88fb20fc3cf418ef02c32cc3ece278c6d4ed28f0b07739
+    art_dhash: cf37cf36cf3cd9989db0d8e8dad8ed98d370fa24fc16fd34f4a4e488ca32cd41
 - card_id: voitagi_sensei
   printing_id: the_blackest_storm
   files:
   - role: front
     file: voitagi_sensei.jpg
     sha256: 4555f946fa89fac9fc6f22ce12dcef19fa66746bb2cfe8ce714e62de751b10e4
+    dhash: fb2cb98ce5c4e5c4b3a4f31cf39ce79cc318fb10fd78ece8dd50dca8fee078b9
+    art_dhash: e279b378f378f9b4797674e678eb78edb2c2bde2f9a1fb6079f063d166d3e6c0
 - card_id: walking_with_the_void
   printing_id: the_blackest_storm
   files:
   - role: front
     file: walking_with_the_void.jpg
     sha256: d6842eb3f807573df119aa9039d8696e1d3a0dd9d7062e79e010e4ab52f40bc2
+    dhash: fa66e956a8ecae6cbe6cfc6cf9f0fbf09f20f5a0e3a8e2d8caa4f360fea06f29
+    art_dhash: e6b6b8e658e69ae64e663c667c667e66fc62fc6ae078f1f8ffd87e70d3f0bbf0
 - card_id: wall_of_earth
   printing_id: the_blackest_storm
   files:
   - role: front
     file: wall_of_earth.jpg
     sha256: faa85473a8739dab4b31f52a57c04f38c0adc369464000b75dd66127f5a4d898
+    dhash: baece39ce218f196a63eb83680f6e1aea55ee558aed8b4cac968eea8b4d2e558
+    art_dhash: d304c09cc347e38ba10ba4964c37593b393b703b30734aef54ed41a5c1a74b27
 - card_id: welcoming_demeanor
   printing_id: the_blackest_storm
   files:
   - role: front
     file: welcoming_demeanor.jpg
     sha256: a92caf4a8bc436903687c19f388c910c87d98d0d20bb579a8c6e05102199e31e
+    dhash: fe64e99691b0a9c2b32aa4e6ecc6fc0eff0ac58cf060f5b0e9c2ed10eea06729
+    art_dhash: 3598359829ba19a969e9eb23ef25273344b384b1a5e94cc9780f7c0ffc0ffe1d
 - card_id: wicked_chain
   printing_id: the_blackest_storm
   files:
   - role: front
     file: wicked_chain.jpg
     sha256: 9ce234599b5277d5842dd73604a239595b2a547a28fc7a429a953b35f77101f2
+    dhash: 99b29adac5bee6bea6fcf3feb1fcfbc0fb02c33ce2b8f4a0cd3ce630f2d07739
+    art_dhash: 54edceb765f5b2ff4abfecbfa4feb37ed3d6e3feb3fc316ab5b0fbc0fbe1fd01
 - card_id: words_of_ice
   printing_id: the_blackest_storm
   files:
   - role: front
     file: words_of_ice.jpg
     sha256: d0925312799c53a8b3e091c4fb8f2d72467211d922b0a9a1be0565d9020d2eae
+    dhash: b954f8befe10b558e6ce95c4e9c08b928598e558d5acedb8e3d0f1b0b4d8e558
+    art_dhash: 3c48fc08fe4a77992d6d856c46a56ce72dd6c9a6c9c0c34523f1319113911b08
 - card_id: yamauba
   printing_id: the_blackest_storm
   files:
   - role: front
     file: yamauba.jpg
     sha256: ef94e03ba85a0bf0162be14099b63352f837e61461697d62f924a94b067eea5f
+    dhash: 99b39c32ce46eb9e9d2ad94ce696ea0ed12ad308c0bcd9e0c92cc9dce8d8e0d8
+    art_dhash: d667d7ceca97d5341d2a398f394cb344d68eee97ea166a83fb2bb30b25299704
 - card_id: yoritomo_dairu_experienced
   printing_id: the_blackest_storm
   files:
   - role: front
     file: yoritomo_dairu_experienced.jpg
     sha256: c3fd28a99ddac7ad47fdc0b4851ee3c3fae3f8f9db25db4867a939d69c8d7203
+    dhash: af72bc92ff32f87a88f289f2d302d0cec27eed4ce2e8d070f4b8e8b0e9f0e218
+    art_dhash: ee5bf25ef8aee479183310d324f389fb13719363a38b818ba0d7c25fe2771967
 - card_id: yoritomo_harumi_experienced
   printing_id: the_blackest_storm
   files:
   - role: front
     file: yoritomo_harumi_experienced.jpg
     sha256: f946fe1969bd3b801ad25568e2c19480192661ec39a828590fcac52c73cd0b76
+    dhash: aa42bf8a9bc0dbf0c9b8ef36ce5eb44cf870e940e6d8d278f8b8d9b4f0a0f350
+    art_dhash: b3c8b3c896e4d6b2d3b9d9f9cb3c4b574e9b9edfee4fc46f656e706cda78d833
 - card_id: yoritomo_hiromi_the_final_storm_experienced_3
   printing_id: the_blackest_storm
   files:
   - role: front
     file: yoritomo_hiromi_the_final_storm_experienced_3.jpg
     sha256: d42043e6576e8e32d7dd426a14e020a2add1b4fab1a70ee642d6f8969b45e10d
+    dhash: ab72b872e040f0c0f91cf984fc48de68ef72ed40d2ace478f8b0e830eca0e318
+    art_dhash: e008e0e1f043f0c4f05af10af192f1a6f8c6f8e83c48ff69def1df29df6aaf53
 - card_id: zenathaar_warrior_of_the_bright_eye_experienced
   printing_id: the_blackest_storm
   files:
   - role: front
     file: zenathaar_warrior_of_the_bright_eye_experienced.jpg
     sha256: 44de1e0dffa3ae5f9186338e3c5def8fcd9879c82b3b15d2a1f4f413592d6125
+    dhash: baf1b232833480c890e0d9209a0c924c8098f2c0c2d8d8acd37cf938f4f07251
+    art_dhash: 113a8a9a4aca20cda2c888f0b120a923b9283a4a364a264a904a804ca0983088
 - card_id: zerai_the_fleshless
   printing_id: the_blackest_storm
   files:
   - role: front
     file: zerai_the_fleshless.jpg
     sha256: 0dcd90f90ef78535628b5a6ca6c785f41872151cc1f299a48f920632d8ad3ccf
+    dhash: b9c2b972b270833081dcd3bce66ce244e772ed48f2b0f2e0fb10f850ece0e370
+    art_dhash: 36792631233001b0859215d48bd4b394923c2e644664ca64e662c676a755a96b
 - card_id: zoh_zoh
   printing_id: the_blackest_storm
   files:
   - role: front
     file: zoh_zoh.jpg
     sha256: 6cea92ded5fd9b4448c9d21c06cf67d9e9f3746880c554631ecb5f7d914c35cd
+    dhash: 99b39c92cff6dee2dc769ce48cfcccdc88f4d330cb98eaf8c9accdace8d8ecd8
+    art_dhash: ddd697e798e198e99c6bbce6bce639e69cf71cf69ccc9dcc14e898b808f4b71c

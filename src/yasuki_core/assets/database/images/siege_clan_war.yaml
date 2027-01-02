@@ -6,453 +6,605 @@ images:
   - role: front
     file: a_terrible_oath_2.jpg
     sha256: 80b4d5b3747381b868ae4814a10a60dba70038ddb72a817e8b67c4333c636557
+    dhash: d2d4c2bcfbd8bd5caadca7b4af16ab16874e8f9ad5a2e4d8c658f528ff004f1f
+    art_dhash: 4eb718bb93d9453b719b389bb8b99cd576436d43cf53d753d704978b9703571c
 - card_id: bayushi_kachiko_seven_thunder_experienced_2cw
   printing_id: siege_clan_war
   files:
   - role: front
     file: bayushi_kachiko_seven_thunder_experienced_2cw.jpg
     sha256: cf3499a7dabbb1d2bef21cb4bece6b4af6a4d94b61c25b8fe0d589e5a2622151
+    dhash: 9d929b72f6c2fea2a722bd8284dab366b126fd60f2e8f160f2f0d1e4d0d0f050
+    art_dhash: a6c1c6d1ae61fab1761ba72061206da1bd89accd04dd0325624761376133e137
 - card_id: beiden_pass_scw
   printing_id: siege_clan_war
   files:
   - role: front
     file: beiden_pass_2.jpg
     sha256: 3df78496cbc164dd237fab0c1dd99d0ebcf9c67f3ddcb71ac7c75bda78f303a9
+    dhash: d154e13cfe68466a526a52cc61cc5b8c718cf80e91169174d2b885bcc57c9e16
+    art_dhash: d8b3f9769c345c361c2a1c281ca8b4a9b4f3b4f3b1d091d813545fc60bc487e1
 - card_id: black_wind_from_the_soul_scw
   printing_id: siege_clan_war
   files:
   - role: front
     file: black_wind_from_the_soul_2.jpg
     sha256: 1bb4514f17677f0564f2ff3ec17d602a8845754ed9d3ea308620be087de7891e
+    dhash: d2d4c96ce35ce198b2acf228d6489959eca49baafa82f292fa60f9a8bf084f1f
+    art_dhash: ceb54b26cb5904c347484f190e6439c699489c0abc469468b474762b12639a45
 - card_id: compromised_supply_lines
   printing_id: siege_clan_war
   files:
   - role: front
     file: compromised_supply_lines.jpg
     sha256: c359089067d12167dc52577931a0dcaf2459bad3f799a88e30f16be1a56861f7
+    dhash: f8e4e492e0f0b0e491e29db2979aee44df06f700e968e9a4fed2ff00fe807331
+    art_dhash: 94acd069e8f868f468e262e073f161a339b879196d198d89ae8ace47d64aae43
 - card_id: corrupt_geisha_house_experienced
   printing_id: siege_clan_war
   files:
   - role: front
     file: corrupt_geisha_house_experienced.jpg
     sha256: 22038c73d309af16c7f93ceac4a61cba7b7b8e2c810281c2bb7b6fdb075aea51
+    dhash: b9d0e65ad0f0d8d6d946e296a266b2269b22e320d44cfde0f170f360e138f2b0
+    art_dhash: d87d527962b964d9709d61d955497165f369b699a79985b9c571c451e691fe11
 - card_id: corrupt_gold_mines_experienced
   printing_id: siege_clan_war
   files:
   - role: front
     file: corrupt_gold_mines_experienced.jpg
     sha256: 331e3c7e75528f0740c0dd05ebae999a2417553e92a5c95bb0b183e77f3e94f6
+    dhash: b8d2e25af9c8f988f990f890bc90e7009b22d320e6d8d2b0ece8f120f320fab0
+    art_dhash: f965716471a4d186e1c47184f1c8f1c8a188f1c8719a7888d8c8ec588e008e12
 - card_id: corrupt_stables_experienced
   printing_id: siege_clan_war
   files:
   - role: front
     file: corrupt_stables_experienced.jpg
     sha256: 9b858e4c3bd7fe7cd096e1b0864f96cc9c5755649ce0f6c30075f6eed79896f8
+    dhash: b850e13af272c632ab20c722cc5885468b22cb20e8a8e6b0c9f4f160f320f2b0
+    art_dhash: c4754258f64924694c18d492f9b19b109e938e901f903d3409ac0cee2d430949
 - card_id: corrupted_copper_mine_experienced
   printing_id: siege_clan_war
   files:
   - role: front
     file: corrupted_copper_mine_experienced.jpg
     sha256: cecab7d5c655904145e25c9e370a085c66ee2b79e7bb0c89e4ed07f95179f04d
+    dhash: b8d0e74ad344a7d0bae0f1e29b82b380ab26d320d3b4c884d9e4f960fb20f2b0
+    art_dhash: e0db635767674de199e953d9d6d0725ae2da81d863d023e071813b88f6086789
 - card_id: corrupted_iron_mine_experienced
   printing_id: siege_clan_war
   files:
   - role: front
     file: corrupted_iron_mine_experienced.jpg
     sha256: c8c9b8e33c940b1800cac19ce9512bc5539be384a00f9c45fcccb5a85d878843
+    dhash: b8d0e34aad6eee0ee780eb84b704d7089f26d320daace8a8f170d964f320fab0
+    art_dhash: d917da77d9379c679c26ce04cf458e80978195c7c7c3da83ae026f026f806bc4
 - card_id: corrupted_silver_mine_experienced
   printing_id: siege_clan_war
   files:
   - role: front
     file: corrupted_silver_mine_experienced.jpg
     sha256: 3316415c5e46fbad84ec1df7de87380c1706d398a6c7ebc20e36b6db7c1d290c
+    dhash: b8c0eacaced2ded2ded29ec28722bb469f22d320c29ce650fe70fb50eb28fab4
+    art_dhash: 3c493c493ee936e936ed3eed3ced3ccd3ccd38e03c607cf03d53c73873519ac1
 - card_id: dark_daughter_of_fu_leng_experienced
   printing_id: siege_clan_war
   files:
   - role: front
     file: dark_daughter_of_fu_leng_experienced.jpg
     sha256: 74945cc16ae5dcb1b7c2f2cdb97968c34cab4dd6f52db21e455635650dbd6e99
+    dhash: beb29d92c50cc0a6b9a6ed12e948ecd0de60fd60e2f8eb38f310f8b0e4f0f130
+    art_dhash: cd8dc68b84a384a371a352b3bd338d11d949d948d94ca95cedd8ecd0a670a368
 - card_id: dark_divination_scw
   printing_id: siege_clan_war
   files:
   - role: front
     file: dark_divination_2.jpg
     sha256: c4650736f04db429a375b507ae09c88fd7c482f69b4e74833b6f76d5dfb365b5
+    dhash: d2d4c2bceee8fae0f8e8eb2aad06f696eed6c74ee7a2e1b8c668e8a8fe084f1f
+    art_dhash: ceb778f6da3672e15ae4126e24ec312e1906a714b704f30cf198fb71b961ed69
 - card_id: darkness_is_inevitable
   printing_id: siege_clan_war
   files:
   - role: front
     file: darkness_is_inevitable.jpg
     sha256: 824fbbeca607ffb023a137f67c2278f226891791ec7629567e6d7f2f2ffa86dd
+    dhash: ea64e794ff04fd42f1c2fcd2b8f4b0e4ff24c734cd5cdec8c982f920fe807b35
+    art_dhash: ff0cfe02ff42f340d941f165f16df1e2b4e9dde079ee70dc50fa64a2a596b9f2
 - card_id: doji_hoturi_seven_thunder_experienced_2cw
   printing_id: siege_clan_war
   files:
   - role: front
     file: doji_hoturi_seven_thunder_experienced_2cw.jpg
     sha256: 24b2dd8325932c1e75483c49cc4e6438fa04eaa77486ac0285b1e9b3046847b6
+    dhash: b0f3b172e630f340e560e256a004c13ee058e448d2ccf0a8f290f7b0f9307270
+    art_dhash: f430ee30e630f740cbc9c569c763e253e2574457245643360337c10fca4b704d
 - card_id: doom_of_fu_leng_scw
   printing_id: siege_clan_war
   files:
   - role: front
     file: doom_of_fu_leng_2.jpg
     sha256: ebfd9bee6de42d2ae745608f5694b3c6eb94bca34e428851ea7d2c95aac2b138
+    dhash: d2d4c2bcd0c4b628d824fc64ec2ab4ecae8a9d92e5a2e1a8e2a8ea90b55a4f1f
+    art_dhash: cdb15866c36c8c4ebc4ee44e9e4ec65e645e647c7874624472ca22c92adc7acc
 - card_id: fallen_in_battle
   printing_id: siege_clan_war
   files:
   - role: front
     file: fallen_in_battle.jpg
     sha256: 8aff13d342809f3dd37d806c0d22fbedba91f8772cf8d41b9334bbf8789f4449
+    dhash: f1ace19ce27aa5da96588dd68dc692c6ff26f730d350d350e664ee28eea07331
+    art_dhash: c5ccc33da06d5c6e49cd2fcc6a4cde4c9d4a19eb39e359e759c628c23a63d1e7
 - card_id: fu_leng_the_ninth_kami_experienced
   printing_id: siege_clan_war
   files:
   - role: front
     file: fu_leng_the_ninth_kami_experienced.jpg
     sha256: 624be14fe8cd96b68db93c889fa8531e4bbe7fe50ca273cadcbd7b847da11f71
+    dhash: ba71b8a0f80cf2c8e424ed2ea6e2e2b6f41afd48f2a0d2e8eaa8fb30f2e0f351
+    art_dhash: f024f84ef848e169f694ec15ed26ca26cb2b6ecb466346a346b3e293f49a3418
 - card_id: hachiman
   printing_id: siege_clan_war
   files:
   - role: front
     file: hachiman.jpg
     sha256: 358e48172680c39cf19cc8d387698154475287e0afffdcf01b16a55d19f2e1ad
+    dhash: b7cab0e2b2d28b42a734865e8eaa99dc99ccd0f8d4ecc79cd2c4fb24d334fb30
+    art_dhash: 64d166d14b553b615f0a47162e3d0f5d4ecd4ea58eb51ab434d6295e31ce21cc
 - card_id: hida_yakamo_seven_thunder_experienced_2cw
   printing_id: siege_clan_war
   files:
   - role: front
     file: hida_yakamo_seven_thunder_experienced_2cw.jpg
     sha256: 9e71454687a18a7e3cbcab16ac8db945ac358e6315c83debc9fa7a91e12edc5b
+    dhash: 9ef2ba72c1b2e80cfe98ee8ccebaa740f5d0ed48f2f0f970f170f960f570f050
+    art_dhash: c0f9c380c4a0741ef85cfa99debedec54e968dbaceb94fa147456ec9add2f1c0
 - card_id: house_of_the_black_lion
   printing_id: siege_clan_war
   files:
   - role: front
     file: house_of_the_black_lion.jpg
     sha256: 2a4054198da404fbc3dba278f1e2680588799ebad597f7e161e4fad6846f3bbd
+    dhash: b944bb36f6e4f6d4faeaf33af71cff2aff8cfeacd23ce458c438e0b896927ea5
+    art_dhash: 799e737b773d6d2d75dd7c67f9a7f9c6fbc67bc77bc37be1fdc0ddc7ff86dff0
 - card_id: hunting_in_the_shadows
   printing_id: siege_clan_war
   files:
   - role: front
     file: hunting_in_the_shadows.jpg
     sha256: 0d8e02af0317c82faf81722747e372f9265eb1b817133e25e31df85a6de251da
+    dhash: fad4e6568d08fc08f81cf004f0909ee0df00c754c54cdac0dda0f530fe805735
+    art_dhash: be061d045a05f405fc07e80ed00ef113f092e490f0dae098f0f0f8e03f80be00
 - card_id: insidious_influence
   printing_id: siege_clan_war
   files:
   - role: front
     file: insidious_influence.jpg
     sha256: 16a217c25bf169c2d8575b0304d1aaa8a3f83b8ca07d832e2ef659fbf612c376
+    dhash: f124f1bcdc26d916fd52db36d9a6d502bf22e784eea0c774cd64ed68eea07335
+    art_dhash: ba2f7c2bbc33ba2bb50bf568d95d3659352b93599329b343b3a3bd23af416f11
 - card_id: isawa_palace
   printing_id: siege_clan_war
   files:
   - role: front
     file: isawa_palace.jpg
     sha256: 972a62907aea2c475d4b9e3c94277dd4f64aa07b51eb27d0d43e40d25801a5f8
+    dhash: d2f4e37cf8e84ccc60ee71ec51ec59ec59ccc98ec594c33cce9cc33ce358ee1a
+    art_dhash: d8f38a7e827ec1fed1f9f1ec19ec05ff038f03ce43be07dc26bce2de03fb02d9
 - card_id: isawa_tadaka_seven_thunder_experienced_2cw
   printing_id: siege_clan_war
   files:
   - role: front
     file: isawa_tadaka_seven_thunder_experienced_2cw.jpg
     sha256: 2ece17e2d70488d49919bf34d4a066a0e637286d5ddf6ecfecf363064523f280
+    dhash: b673bb72fec2a85ec8bcc8b8f4b8f8b8dc38edc8f2a8e1b8ebb8f0b0d2d0f0f0
+    art_dhash: f6dbdce12ad0985d4826883e88ba88b800b869b860b8f4e871bcd15c5a3c9d3c
 - card_id: isawa_tanayama_the_necromancer_experiencedcw
   printing_id: siege_clan_war
   files:
   - role: front
     file: isawa_tanayama_the_necromancer_experiencedcw.jpg
     sha256: e983a4670eb7017c15fa6fd04751549abac581854a819f384eb7fb227744102f
+    dhash: b4d2ba32fd64bd669b0aee1aaf8e864c852efd4cf298f370e318f0b0f0f0f130
+    art_dhash: 5c6477c4f54471257963b3edd70dde5bca9d575c5e9e0c4e2e4c2cac092eca2f
 - card_id: isawa_tsuke_master_of_fire_experiencedcw
   printing_id: siege_clan_war
   files:
   - role: front
     file: isawa_tsuke_master_of_fire_experiencedcw.jpg
     sha256: c2fd525dd9c323746b6a8d11da2792b2b15205cf58b89afe3e0cfd6305498ee2
+    dhash: b2b3b972db42f24694e6aadedcdcc1c8e5a0fd78f2f0e9b8f0f4e8b4e450f210
+    art_dhash: 9568b36a7343bad23a52acf12daf529c5af4d8cc98dcd9dcd3cd43cdc9a0edb1
 - card_id: junzos_dark_citadel
   printing_id: siege_clan_war
   files:
   - role: front
     file: junzos_dark_citadel.jpg
     sha256: f0b7a7d4c7e750e94d9e07843de491799d57254019ceb0b5b13e5858872f98bc
+    dhash: d9d4e6ccc3fce27cb9faf3fa92fceedcdedcce8ce618eea8eea8e598a4987e81
+    art_dhash: 84d3419f611f345fb456b4deb4eef1dea9ef99bf91bd89becf9caf9ab79ab399
 - card_id: kuni_yori_the_corruptor_inexperienced
   printing_id: siege_clan_war
   files:
   - role: front
     file: kuni_yori_the_corruptor_inexperienced.jpg
     sha256: 235858b29d2d6d33b66938fd1fb3bc2fdb69191eca436193f569287f7268e457
+    dhash: 9be2bb72cf0e8d88992cba649370c0f4ee54cd48e2b8f170f978e070f070f210
+    art_dhash: cf0f5e4c1d8a1d211b2c1b261b3769363662366ab368b2d598f5c0e6d64e5e36
 - card_id: kyojin_experienced
   printing_id: siege_clan_war
   files:
   - role: front
     file: kyojin_experienced.jpg
     sha256: e38da092a52c298d89fc0c3e85fdcd99ae5d7ac61a37264ae413c8d7207b1dbd
+    dhash: bd529c52b930b83ae91af22e98b2b012f876ed60eab0f330eb58e0b8e4f0f610
+    art_dhash: 7d107b3c7a393c99305dd89dea1be67fb23798b7389b7093701b7413f07ee072
 - card_id: kyoso_no_oni_experiencedcw
   printing_id: siege_clan_war
   files:
   - role: front
     file: kyoso_no_oni_experiencedcw.jpg
     sha256: 1641f774981461a64f8b269af3542a879b75d47e64e28f7ec0b34b74f616134a
+    dhash: beb29db2bb3cf272f8e6b8f29a6ab734a704ed88f2d8fb30fb50e0b0d4e0f210
+    art_dhash: 1b1c7b2eea63e2f3e073e8e7c465e8bd38b138631acb464e67d62e262f12cf0d
 - card_id: line_breaker
   printing_id: siege_clan_war
   files:
   - role: front
     file: line_breaker.jpg
     sha256: 0f031788e44170aa9d362f1a7cfc30987198e3f4546a26126a58f4c3b2abdaea
+    dhash: 9ad39912c34a9b62b8d6b9dca3fcb1bae03ad308c77cc254aca0c9bce8c8e4d0
+    art_dhash: 42ed054d374917f172f16ad931cf59df199e0b9643366abc61b961bd603de259
 - card_id: mirumoto_hitomi_seven_thunder_experienced_2cw
   printing_id: siege_clan_war
   files:
   - role: front
     file: mirumoto_hitomi_seven_thunder_experienced_2cw.jpg
     sha256: 6d87d64ede932f70807e2bc3628701ff57bb59e5b99a0a29bc1752bf592c1227
+    dhash: aeb9bb32be02fec4fcc2f9c2edc4fc6ab8fafd68c2b8d848db68d2ecf9507050
+    art_dhash: 3e017e827e82bec0fcc5fcc1f940e8c063c3c342c9e439e4352d754978e938e9
 - card_id: moto_tsume_experiencedcw
   printing_id: siege_clan_war
   files:
   - role: front
     file: moto_tsume_experiencedcw.jpg
     sha256: 736e6f9513daf264f5fb8750790d4c344fafe6f7402eaeb0982003c35284c53e
+    dhash: bed29b32dd42c04ca32e87ac883cc0b8e8bed948f2b8d130f358e0b0f0f0f210
+    art_dhash: 9d41bab19967c04de36e422e32af1eafcca7d904089c94f4a1b8c09c51b59097
 - card_id: otaku_kamoko_seven_thunder_experienced_2cw
   printing_id: siege_clan_war
   files:
   - role: front
     file: otaku_kamoko_seven_thunder_experienced_2cw.jpg
     sha256: 796ad4540322dbbda2f9884ae2c685e2bb17666a657f336be510c79c7b66f0b2
+    dhash: 9a93bb72f980832283fa84e284c08684b424f948f2f0f0f0f9f0d9f4f8e0e258
+    art_dhash: e9807bc80b904332c36812b983cd04e505a504c80da0058146820426302d7052
 - card_id: otosan_uchi
   printing_id: siege_clan_war
   files:
   - role: front
     file: otosan_uchi.jpg
     sha256: 9ee6c4d7eb414ea27ece63b2cb21d791329ea383eb1dd298e41fd19c7431c016
+    dhash: d2d4e07cd98876ea7bea598c5f6c59ec55ecd9ced186c6cc8e4ec2f0855ebe52
+    art_dhash: dc934ae7c3a9498dd9d6e38b6dad4dad4ba427e8a5b67ab76e5b455f274d62c7
 - card_id: parasite
   printing_id: siege_clan_war
   files:
   - role: front
     file: parasite.jpg
     sha256: 9b63dea7d18092dc97b839cd92b615da51043bf5b5a5bbfc011bfc94d31530c4
+    dhash: 99b29cb2ee26ae3caaf0c1e2efcce710f310c73cc8a4e6b0d540f5b0f2a06315
+    art_dhash: 8e99ce235e375e2e4e6c4e7a4af08bf8a5d1c9e1dbc6974ccf4ecf3ae718e798
 - card_id: return_of_the_fallen_lord_scw
   printing_id: siege_clan_war
   files:
   - role: front
     file: return_of_the_fallen_lord_2.jpg
     sha256: c4615918583f92e49bd8258b67bee5d93cb4d5385d4d99c66435d3ae17e4214c
+    dhash: d2d4c56cf712fe53fcc69eced594cd148e50ae50b6c2f1c0f330f528f7084f1f
+    art_dhash: c6b75be33f31be5db47072e3b6e4b43cb4bc98d0d9c872c0f725a6c9ce49e20b
 - card_id: rite_of_binding
   printing_id: siege_clan_war
   files:
   - role: front
     file: rite_of_binding.jpg
     sha256: baaa870813322a4767b5dd0af15305d27a3527b05febe329d7d9f76390d0f457
+    dhash: b254f29ce270c748c778c7729770bb68e75ae518d274dd2cedc8f440f4d0e55c
+    art_dhash: c07ac2b9c655875c8aec9a648b6a8af80ef89ef926702b74357472647b28df69
 - card_id: scorpion_clan_coup_scw
   printing_id: siege_clan_war
   files:
   - role: front
     file: scorpion_clan_coup_2.jpg
     sha256: e43575f482edfdec8ced68b0a98a80c5c23acec90a74843a9d537c233e5f0832
+    dhash: cad4ef6cb3c832ba32ba353c359c349c219ca39ed214c1fce2d88b4686defe12
+    art_dhash: dcb3ae76bc7224f634e634c654c65ca619a63286778666c2a4e2147032f2a376
 - card_id: shapeshifting_scw
   printing_id: siege_clan_war
   files:
   - role: front
     file: shapeshifting_2.jpg
     sha256: 113477a6a2640879460680e4035af6b8a88390f6e995f179ccff4fb4c500c564
+    dhash: d2d4c16c9c52c612d46cee90de24a388e634c3c4fe42eaa0b250eb28ff184f1f
+    art_dhash: dbb754d1305558137493961b2419583430200c73e147b547bc0ec7a49f611c11
 - card_id: tactical_retreat
   printing_id: siege_clan_war
   files:
   - role: front
     file: tactical_retreat.jpg
     sha256: 24b23ed9c3d9b00f9a9cbf18244ba1e7a346271acd7426933acd34adf0d28c48
+    dhash: f574f28c8ea0e4e6f3629cd296d2978e9f2ef710c298d2d0d4d4f150fe804735
+    art_dhash: 0fd08aa08eb2def3dcf7ed67e764b6602a6928c96cc92cc976c925a6278f1b1f
 - card_id: terrifying_presence
   printing_id: siege_clan_war
   files:
   - role: front
     file: terrifying_presence.jpg
     sha256: b6fb395b6b39a6f8cb9074173bddf1777068fecaad17de189cfea40f7acbad73
+    dhash: ed74e0cc8572e56ea97ab33a933a985c9b2af704c550dbb4fa92fea0fea07b31
+    art_dhash: 8b7008790d770d6fcd6fc876d139a175a3bd613d273d252db525b36e336f727d
 - card_id: the_12th_black_scroll_scw
   printing_id: siege_clan_war
   files:
   - role: front
     file: the_12th_black_scroll_2.jpg
     sha256: ecd254ea1daeb53f7e0b7d2c2a742238eb849839b5e691c2b27dac64c95490f4
+    dhash: d2d4c4dcda989f90bc60f240dce0f970ab38be9cfe82f2b0ea28fb28f72a4f1f
+    art_dhash: cea7da305ce039c96bd3c256c4be55383ab0997032703058e9dcc21fc61b879c
 - card_id: the_alliance
   printing_id: siege_clan_war
   files:
   - role: front
     file: the_alliance.jpg
     sha256: 819bb60ce7272e6f40f989cf4e948fa75eb22fa9ec6994c86f0782e22ab17947
+    dhash: b2c4f23c8e1cde0cdf0aff0afe0ce60aff1ce6acf6b8f288d898f118b6b0769d
+    art_dhash: 0f80db80ff90ffa0dfc0dfc0fee0ffc0ffc0ffc8ff90f7a0e760fbc0ef80ebc0
 - card_id: the_blood_awakens
   printing_id: siege_clan_war
   files:
   - role: front
     file: the_blood_awakens.jpg
     sha256: fa784c0dc99e187922d4188ab44ae1e59a16058ec07cd9f559ec2c7d653d41b7
+    dhash: ad2ce586b3a2f4a0fed8f638bd78bcf8b55ee518d5acd64af922ea18f4d0e558
+    art_dhash: 3aa165916720e9d0c894fa98fe5ee95eed3eea3cfa7de9797978ad587cf06c61
 - card_id: the_brotherhoods_abbey
   printing_id: siege_clan_war
   files:
   - role: front
     file: the_brotherhoods_abbey.jpg
     sha256: ccd0fa312a5a86a3c1164cc36e22a880e05d28dc8de00c1120f7753bed2bff40
+    dhash: fcacd14ef004f9c49eeafe3aff1cfedafedcb6bca298a1c8c5ace978b6baf6bc
+    art_dhash: fc306c707838bd189dbc9dbedfceef86efa3df45dfc5ffcb7e8bfebb3ea9feb9
 - card_id: the_crane_lands
   printing_id: siege_clan_war
   files:
   - role: front
     file: the_crane_lands.jpg
     sha256: e2eb097e0dd592820502335a1e083d0271590e0eb1c78cffa7259ec4f7b91dea
+    dhash: c5d4e6dcb91819aa39ea328c32dc31bc31dce1cef096966ea55a97368a96fe12
+    art_dhash: dcb3e613c701c5d1c39e83bb89fbd8b2d8d498e1267032e211e119e12bc723ee
 - card_id: the_eighth_legion_scw
   printing_id: siege_clan_war
   files:
   - role: front
     file: the_eighth_legion_2.jpg
     sha256: e345c31adf8d59d5d9f0e565d26040bb717ea0e5d21fd937be9724f0a73acfd8
+    dhash: 94d2a49a996c996eb842bec0da54e24ca60ce700e51ce544d65ccdb4cec48cd2
+    art_dhash: b82e8b4e99666086f0c6784a7c427cc03ec05d50ba56f25ec246c7a2e40ee7c6
 - card_id: the_fifth_legion
   printing_id: siege_clan_war
   files:
   - role: front
     file: the_fifth_legion.jpg
     sha256: 89ff19312a332390dd99f5d7e4025e3ae82e3491448c4d553912e657ba078ef1
+    dhash: 94d2a49a996c8d6cd33cc93ae0b4e8e4e964c1fcc2bce534eeccd574d44084d2
+    art_dhash: b82e8b4e99660e56260ea63ab33ad33aea3ac83ae0b6e0a6e8a688eac962c16c
 - card_id: the_first_legion_scw
   printing_id: siege_clan_war
   files:
   - role: front
     file: the_first_legion_2.jpg
     sha256: 0e18c3202d4546b598828d44e50f2823bf2e863b1697d1f330e6ea6e19712b89
+    dhash: 94d2a49a996cc98cd38a93ae9aa28b929392d498c174c534ed40cb60c45894d2
+    art_dhash: b82e8b6e99668396439e829c238c27a632ae32e42ab4129215921592739b36d3
 - card_id: the_fourth_legion
   printing_id: siege_clan_war
   files:
   - role: front
     file: the_fourth_legion.jpg
     sha256: 11661a712db5c91f1ec0219d96d91caff36bc45d3c7274d1d17f6f9da20f1860
+    dhash: 94d2a49a996cef6cecdcac5cbd1cb32aa136e9a8c1bce534ea40c534d55094d2
+    art_dhash: b82e8b6e99664eb44ece4cdec85a697e5c5e791e390e7b4a7327332727b34913
 - card_id: the_hidden_heart_of_iuchiban_experiencedcw
   printing_id: siege_clan_war
   files:
   - role: front
     file: the_hidden_heart_of_iuchiban_experiencedcw.jpg
     sha256: d26bacc5d8488272a4c8089b9bd71f4567901fdd34d4cebc3111e556c3b2a49a
+    dhash: f2d4e9468d78fb38e230cb10f960abda87fabd62fea8dda0eed8f630fea04f21
+    art_dhash: 8d2d1d311a787e3c738ce268c432ce549f5c1f98cad0f9f03f2417c815ed5378
 - card_id: the_hooded_ronin_descendant_of_shinsei_experiencedcw
   printing_id: siege_clan_war
   files:
   - role: front
     file: the_hooded_ronin_descendant_of_shinsei_experiencedcw.jpg
     sha256: 07c012c72d990a3175e39a4d6064220e4c1a95d7452426cc8c05c6c7b869d011
+    dhash: baaab1b2b32eb22ef32eb9fec322ef30b548ed48d2e8d448f550dd54e548f050
+    art_dhash: 232f232f63376237e227e32fe72f65d76b37d2b5d22393b7cb32db482368e59e
 - card_id: the_iron_citadel_scw
   printing_id: siege_clan_war
   files:
   - role: front
     file: the_iron_citadel_2.jpg
     sha256: 378ebb1de3be27ae477352755d877bc4be5a8c422b717df001927db6008669f7
+    dhash: d2d4c33c974aa78ec23ae2e2e9e6fba2fce28fc3ebc2c964b4a0f528ff184f1f
+    art_dhash: ceb77b333f31ff7379c71886188f983f98bd8cef8afd8d7b871f47c6d54681fb
 - card_id: the_jade_hand_scw
   printing_id: siege_clan_war
   files:
   - role: front
     file: the_jade_hand_2.jpg
     sha256: 108a5133ec727ca42c0ff00d0cfc154792e28c94a390c1a1b288b224e12e2a7c
+    dhash: b8e2b4bab8e2b90e9f9e851e991e9f1ea49ae608d164c05cc6dcf568eb208334
+    art_dhash: 3aa3796154cd5305738f3b8f2f9f0f9f1515188f128f1a4d5f0d3f0f3f8b1d9d
 - card_id: the_ninth_legion
   printing_id: siege_clan_war
   files:
   - role: front
     file: the_ninth_legion.jpg
     sha256: 5eb1f9fc786217e42128345264d3e431041d053c3c0320b9e606bc8535a77152
+    dhash: 94d2a4da996ccd6cfb94cc9cc5dccd44c88ccdccc4dce534caccd5f4d4409cd2
+    art_dhash: b82e8b4e9966c69ce6d6f392d19ada8c8cdcccc68da6ad4689468b46da86cdae
 - card_id: the_obsidian_hand_scw
   printing_id: siege_clan_war
   files:
   - role: front
     file: the_obsidian_hand_2.jpg
     sha256: 965a83520652fae1ca95b9a417d48ed704e75f9a6f03abee9f1d2ee5c8931335
+    dhash: b8e2a8cab8e2b77283c697c69fc29f02846edb6cd274cd94c2dceaa0cb2ca334
+    art_dhash: 3aa3796154cd4f712ef31333078f2dcf27eb37633f633fe13f813f8136092cd3
 - card_id: the_searing_touch_of_jigoku
   printing_id: siege_clan_war
   files:
   - role: front
     file: the_searing_touch_of_jigoku.jpg
     sha256: 696f844f71d5fa9f47db536c2e574ea810362e6dfcd604b60fda3b0d3109150d
+    dhash: b846eb92970ad644cf2cf5a4f9b8cbf0e5d8c51cc598ced6bb22e350e4d0c55c
+    art_dhash: 59143d256647ae672e46b62eb60ed534ebb6f9a6b0b4d13db7b8bbf0b370d1ec
 - card_id: the_second_legion
   printing_id: siege_clan_war
   files:
   - role: front
     file: the_second_legion.jpg
     sha256: d4f2ded59093ebcf9e6b7054c65b21e55cad8a1a7e4e7052f3dc98913e34c9c2
+    dhash: 94d2aa5a996cd96cc61cc324d2a4f396a3b4e724e174e534c6d8c76cc6d09cd2
+    art_dhash: b82e8b4e996680e68342864e8e1897329736b6a6a28ab288f28e639267b66736
 - card_id: the_seventh_legion
   printing_id: siege_clan_war
   files:
   - role: front
     file: the_seventh_legion.jpg
     sha256: d40754f4a45d9e64c8d5ea9d068507a60b24c89cd1699284133973daf5117047
+    dhash: 94d2aa5a994cd9ecc9488458dcd0b8e8f2d4f6d4c65ce534cd48c3acc4d884d2
+    art_dhash: b82e8b6e9966e48ed0cac968cb6acece1a527ccad5cae9e430acd2ac62ca60dc
 - card_id: the_sixth_legion
   printing_id: siege_clan_war
   files:
   - role: front
     file: the_sixth_legion.jpg
     sha256: 77faa334676f90b6b510e525feea16c330922e58f467f9a7307b20c9701c1182
+    dhash: 94d2a4da996ccc6cd684cab4ae62cdeaa6a4c5dcc55ce534c844c470d4909cd2
+    art_dhash: b82e8b4e9966b6baf6aab6a2a6a28ea2a2acb8940c725d241dac49ca56b25ce6
 - card_id: the_tenth_legion
   printing_id: siege_clan_war
   files:
   - role: front
     file: the_tenth_legion.jpg
     sha256: 89140101dd0855d39c31f0c36eaa9a0fdf5aef8d9457cf7c484a14af9fcd387e
+    dhash: 94d2a6da996cdd6ce188e4b8e9bce6b4cc12d8d0c16ce534eacccf6cc6589cd2
+    art_dhash: b82e8b4e9966c6c6b5e6e5aed18ce5d0ecacca38b19ab65ae8d4947acd3a98da
 - card_id: the_third_legion
   printing_id: siege_clan_war
   files:
   - role: front
     file: the_third_legion.jpg
     sha256: 13414edcb5e5c2a92fd92c1f08aa3c61c7b40784f61ecdeeaa7f7335669b8c00
+    dhash: 94d2a55a994c896edac08598ebb089b09578d59cc4bce534ca4ccaa8cc488cd2
+    art_dhash: b82e8b6e99665698e6c6f2e290f8859815185722d3e893bab9b0a87ca94c2aac
 - card_id: the_throne_room
   printing_id: siege_clan_war
   files:
   - role: front
     file: the_throne_room.jpg
     sha256: b16815cf19d2c053aff2ff746900fb9f023f1069428ace09e20fcc110beb52d0
+    dhash: e7f4e5ac8e9ec346cec686c6a486ca4acb4ae178e4f0c56cceccc398cf1c9312
+    art_dhash: 948a9c8a254e8eaec30b8b6bcac31ac30ac32ac368c348a30ad30a539b459b45
 - card_id: the_walking_horror_of_fu_leng_scw
   printing_id: siege_clan_war
   files:
   - role: front
     file: the_walking_horror_of_fu_leng_2.jpg
     sha256: 2bed78c8b261100f5adcaf00ec948d60158778615c9a42705dd98726cd2b74dd
+    dhash: d2d4d2d6c5d0c594c5b8c6aca32ab30e935c9384ee82e864db24fd28e7184f1f
+    art_dhash: c6b7f8bad3e3d3e553f653c653e353c67bc62bce2b92298a298ba991a9b39da3
 - card_id: the_wasting_disease_scw
   printing_id: siege_clan_war
   files:
   - role: front
     file: the_wasting_disease_2.jpg
     sha256: becc2dea3fa33f0048efa8f4eb2c0f664a56a05ce2c9aa14110e7d7e414c7c09
+    dhash: d2d4c4bcf642fe90fa30ff38ff38fb28f938fc32ff02fba0fd28f850ff084f1f
+    art_dhash: ce7779b3cc346cc16ee1cea5ce878e074d433506af0eff0efd0f950fa70f2f0f
 - card_id: throne_room
   printing_id: siege_clan_war
   files:
   - role: front
     file: throne_room.jpg
     sha256: 0dc5b7594ed7d7db71e1d575afdb6ebb6f1cd38a8171ef8352a50743671959cd
+    dhash: d374e09ca9582b3c233e195c1b1c295c285c01bec694c29cda548abe8d56fe16
+    art_dhash: dc7b8439843d979c130c110c399c991c9b18d30993881349134cb515b519a619
 - card_id: togashi_yokuni_kami_experienced_2cw
   printing_id: siege_clan_war
   files:
   - role: front
     file: togashi_yokuni_kami_experienced_2cw.jpg
     sha256: d7ff51f0a858d9e60ae4b7eb9a61db67e2b758fe93b68b182c31d330bacfa28d
+    dhash: ad33bad299808ed0c230f13aa532f134fb38fd48f2f0c15cea70e8b4f3f07050
+    art_dhash: 39401aa01ec81ef88e74c674e338e318e139e138e938d91aeb34f714f33cfb23
 - card_id: toturi_seven_thunder_experienced_2cw
   printing_id: siege_clan_war
   files:
   - role: front
     file: toturi_seven_thunder_experienced_2cw.jpg
     sha256: f931b2046d0542c4d4a7e1bc06f13ae8be3c140aa3a97e9af70242b6cd9b06b5
+    dhash: 98d2b962c40ca83ee41a809aa78ea5ba8d50fd48f2e0f070f270c9a4ea30f0d0
+    art_dhash: 848ec44d681d583d0a2dc41dca4f08c9818b439f4edb0f8f49ba45aa8d553948
 - card_id: touch_of_despair_scw
   printing_id: siege_clan_war
   files:
   - role: front
     file: touch_of_despair_2.jpg
     sha256: f0b5421a9526f4f00d8fde3c63fab807ce4fef9be767c3f495e3e58cdacbe4f4
+    dhash: d2d4c2bcf2729b1291c48f968594a344b7989b1af782f1b0e258f638ff084f1f
+    art_dhash: ceaf182b1e3f1f210da30aa7298c7399f999b9b439a97389b298ae902e346e66
 - card_id: touch_of_fu_leng_scw
   printing_id: siege_clan_war
   files:
   - role: front
     file: touch_of_fu_leng_2.jpg
     sha256: c9e2bdf2c2a02d5abf3b2f2763b3e538b477bf7b0916e752b3ea25927ff24732
+    dhash: d2d4c2bcf692b490a40cd482cd04da44ab448f86ff40eaa0f308c928f5184f1f
+    art_dhash: cdb158bb1acb3acb2acba25bf619d88958cc74cc64c043105ba1de23066d2639
 - card_id: tsukuro_experienced
   printing_id: siege_clan_war
   files:
   - role: front
     file: tsukuro_experienced.jpg
     sha256: 44ed1c75d0debc78060bb9b478e06c94d6ec0ec682173708932b80bc9302ee9f
+    dhash: bbd29cf2fc98ff54fd42b132ac68b4989034fd40f2d0f330f310f8b0d070f310
+    art_dhash: bc98bc907e94ff46fd4afa6bf96be3332331496daa6d2ce832a9b4b820383030
 - card_id: unholy_power
   printing_id: siege_clan_war
   files:
   - role: front
     file: unholy_power.jpg
     sha256: 16b4c57ce3e3d73d7fa2d1a44ba2150079597e1457c12f245324f4b384e4c1a0
+    dhash: f264f298e7f0e66accf2f94cf388e9caff26e700cb68f4f2f652eb20fe807b35
+    art_dhash: aff08ff0cfb8ce648e659ef49c7898edb96eeb87e38ce784e784d3c5d9cd7d87
 - card_id: yogo_junzo_the_betrayer_experienced_2cw
   printing_id: siege_clan_war
   files:
   - role: front
     file: yogo_junzo_the_betrayer_experienced_2cw.jpg
     sha256: 025aedd27c17b85d187b684eff83ad94764c9140ff32df1fbf5d6fbc27e8168e
+    dhash: b1729df29a7887088ad4e618c4e696a4c438ed58f2a0fb60f350f8b0e4d0f250
+    art_dhash: 16f81b6c050a850c0f1a9ac10c124c18c58c887348c265a626a606ac86380d34
 - card_id: yoritomo_son_of_storms_experiencedcw
   printing_id: siege_clan_war
   files:
   - role: front
     file: yoritomo_son_of_storms_experiencedcw.jpg
     sha256: f2990554848f92d1548a0cae1b03276fc792ac395d0536dc15c9286efdc5a2b5
+    dhash: b8f2ba62ae20ce129c2098308e3c866ca736ed48d2e0f470f0b0f974e0e8f0d0
+    art_dhash: 5e34ae11d8139e0a1f043d2838b03a1614703a981c362e664e7e8e2e4e3267fa

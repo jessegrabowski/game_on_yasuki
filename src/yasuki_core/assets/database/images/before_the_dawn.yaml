@@ -6,969 +6,1293 @@ images:
   - role: front
     file: a_champion_in_court.jpg
     sha256: fe328e48ef3b3dcd5fd00b434ba2a0620946b9cc3270766e1182dae4198c8f79
+    dhash: faa8e8d6ece4f078c0b0cc5ce238f018bb02c704c2a8ef48ca54ecb0ea80632d
+    art_dhash: f8c2dce6dc74e274e834c0b441b00868186f9c6ea43c843ec018e008e0147188
 - card_id: a_dragons_favor
   printing_id: before_the_dawn
   files:
   - role: front
     file: a_dragons_favor.jpg
     sha256: 9a87860f0f0bcc0c1ced9129e41afe6f705ab892fc4c0ae4abb56d7d1894d02b
+    dhash: b394e4e4c170c1e0c7c0e7c4f58cf38eb71ee550eb289a62cbb0fa90f4d0e55c
+    art_dhash: 8278067005f085f085e08de085c087e0c2e2cbc6cb84eb86ef86ef8ef38f770f
 - card_id: a_gentle_word
   printing_id: before_the_dawn
   files:
   - role: front
     file: a_gentle_word.jpg
     sha256: 55ee716ffc8a93ece9655a6812005e9ee08f6869b50e23fa1d93c777f5bb5ac2
+    dhash: f554f24cb52ea66286b2b51ca5dc9b3cbf0ce700cd40ca84fb20fb20fe807b2d
+    art_dhash: f33567256d476c534c394a296ab90c980c7eed0e690ceb8c524e363f333d6a3e
 - card_id: a_simple_yari
   printing_id: before_the_dawn
   files:
   - role: front
     file: a_simple_yari.jpg
     sha256: aacdd5fe7e2933c79f644278350789ce5e0c05c3061d9951d33267918dc1c11e
+    dhash: 9bd29842dc98dce0ef80af10d286e660fb08c168e0b8e6b0e778e960f0b0673d
+    art_dhash: da8ce9d8a8b83cf09ce3dcc0cec0dfa0cf106a0cb606b783e6e1ecf0ce30f324
 - card_id: advance_warning
   printing_id: before_the_dawn
   files:
   - role: front
     file: advance_warning.jpg
     sha256: 10e0686d33a26e7c6d47ef0ac02957f40a930467945a46554343ccf5ddd9c604
+    dhash: f26ce58cfedcf9ccd9cc98e0bb92b6f09f04e700f260de54d944f920fe806b2d
+    art_dhash: fc5efcdef466f166e9d6f96eb9ae59ee78d830f230c23293767166f16cf06df0
 - card_id: akodo_ashiko
   printing_id: before_the_dawn
   files:
   - role: front
     file: akodo_ashiko.jpg
     sha256: 10e7d05d0fdb3275b5166d8481ef2b81f4475eacfb6b87116ebcc9c3460f7d65
+    dhash: ad73bd12bce6eacaeee0991e96189a9a9216f148f2d0d060f870ea74e050f310
+    art_dhash: 34e36974e3aecacf9ce97ef0cef1bd17191e2c1c261a07191ad9169fe32e365b
 - card_id: akodo_kobi_experienced
   printing_id: before_the_dawn
   files:
   - role: front
     file: akodo_kobi_experienced.jpg
     sha256: 075c274cf6f18b4b5c7084dfd099313468ecb423d2b6e691c04f3cb35628fdcc
+    dhash: aa73b83286248bc28878cd7ced3aeb968aceed40c4d8e4f8f030f870d0e0f250
+    art_dhash: 0c3617e2138213f108e1187c5b7cd97e837f8b35cb3eeb3b8a07db925acc1aa6
 - card_id: akodo_tezuka
   printing_id: before_the_dawn
   files:
   - role: front
     file: akodo_tezuka.jpg
     sha256: a7e859acbc9c1ee0243c558b3ae1427e040c24c654c998ef7b8bc58b8f0ca877
+    dhash: acd3bd12c00cf18cf0b4e2f8c2a083aec38acd48e2d8ec70f0b0f870c4f4f210
+    art_dhash: 8006c206c186f18ee39ee29ae23ac6fcc2d846e816a215a207af172d134d178c
 - card_id: amazing_feat
   printing_id: before_the_dawn
   files:
   - role: front
     file: amazing_feat.jpg
     sha256: 6244de6cdba5a38194b4359ca88f295f555e935f8172e7b83d5e6f818e3571f3
+    dhash: fabcf058bc74b8f889b4b9b0f1b69b7ebb2ac704f2c0d2a0d120fa40fe806b29
+    art_dhash: 7c64ed776c7e78fef1fc11ba0bbb21be61bc7098f591f591e91fab3e723d767d
 - card_id: anger_management
   printing_id: before_the_dawn
   files:
   - role: front
     file: anger_management.jpg
     sha256: a17f2462aaa59029fcaf71fa90b6ea850ba7964bbaa3a0186b5ec11df9bb8c59
+    dhash: f4d4e2a4f4a6f68ee78ee32ecdca986efb00e540d528c508e650f920fe806b29
+    art_dhash: adb36da3ed87e587e5876f87ef87c697c297c72dc76f998d194d3997b8696040
 - card_id: asahina_nanae
   printing_id: before_the_dawn
   files:
   - role: front
     file: asahina_nanae.jpg
     sha256: c8cb6fdb38764cdbc0f1ce013a2b6abced38125b6e00b3079b7dbed9e62b20aa
+    dhash: bd73b312ce3c9e2aecc8dc68f0f8d1cccce0c970e2a8caa8f1f0fb90f130f310
+    art_dhash: a63c9c56ac6abd298e8dd4cdd4c4d47cb47670b6d0fca1dc21c690c688c5886a
 - card_id: asako_heiwa
   printing_id: before_the_dawn
   files:
   - role: front
     file: asako_heiwa.jpg
     sha256: 1a750eed28859c2b2ce4bae21b957c9dbd782c1751e82ff5e23cd5172f3b7feb
+    dhash: bd73b1729bf499acb0e8f272d230a4b09618ee48f2a8c520e338e02ce1f0f010
+    art_dhash: 3afe33f631f6339611a233ca76eaf47ae07a523ab478a4384c900c98a4993c0a
 - card_id: asako_izuna
   printing_id: before_the_dawn
   files:
   - role: front
     file: asako_izuna.jpg
     sha256: 6bc98e93d4189f7ff7025b7bd645185d5fd6a7770f7a38b1d997d1bff769b593
+    dhash: bb53b9b2d858e492fe3cfc18f938e31ce31ce748c2e8dbb0f2f0e8b4d2a4f350
+    art_dhash: f2489039c59bac99c8a2ac26d65ebc9cad5cf898e328e30ee30ce30ce33ce7bc
 - card_id: ascending_the_ranks
   printing_id: before_the_dawn
   files:
   - role: front
     file: ascending_the_ranks.jpg
     sha256: fad95c793979d993a6fccce38949aba8833dbebe458ff184d9b4b9329bdc095a
+    dhash: f954e586e7e6f0c4f69c9668d9e4f1a6ef24e700d680d944d524eaa8fe806b2d
+    art_dhash: c5f2c6f3e0f6b0f3e5a2c6eae51eacacb66c356a3766b2f2b1b060e0c727cea6
 - card_id: ashigaru_elite
   printing_id: before_the_dawn
   files:
   - role: front
     file: ashigaru_elite.jpg
     sha256: 573811c2cef5d990553e058b298a2c3cf918c788d0f314f8aa2ba25b901dfb03
+    dhash: 9b9398c2e554d6aab6aab6eab6ecb324b46cf960c298d9ecc98ccdece4d8e0d8
+    art_dhash: 535595d588ccaaf5a6a56ec64cd2acac6c45ec2de4ec24e66522556671667146
 - card_id: ashigaru_recruits
   printing_id: before_the_dawn
   files:
   - role: front
     file: ashigaru_recruits.jpg
     sha256: 10f5202eb0d8c7a67aa261b288b0e0a653b937f204e5fc3de5d2db33a1227965
+    dhash: 9b639982ee929b56a5329534b13aa6baad2ad96cc1f8cb50cd2ce9ace8d8e0d8
+    art_dhash: a6c9f6a9b50f955b95484d29652e052a6a2a773b732d653564a574aa6dad6937
 - card_id: bayushi_ebara
   printing_id: before_the_dawn
   files:
   - role: front
     file: bayushi_ebara.jpg
     sha256: 73d7c4d9f961eac8c1a356ee0960f5b520eb9c316bdf0aa823bfd103a17c05e0
+    dhash: bcf29f92fce0f360f9a0f2b2c2a2f130f540ec68e2b8eb78e3f8e9e8e4b0f310
+    art_dhash: f2e0f4e0f270e370f060fab0f3b0f2b0d631d63956a175a4f118f170fd40eca0
 - card_id: bayushi_shibata
   printing_id: before_the_dawn
   files:
   - role: front
     file: bayushi_shibata.jpg
     sha256: 7d25d8c4c44de8f9238b9520cead005540c45ab2951c406098ae371314f065a5
+    dhash: bc729d12a196a696a786a526c6fce6f0eee6ed48f2d0f130f9a0f9a0f0e0f110
+    art_dhash: 3193648b669a66926592e5a665066b026b72cbf68efa04f8c4f9cef1cef2cae7
 - card_id: bayushi_suwabe
   printing_id: before_the_dawn
   files:
   - role: front
     file: bayushi_suwabe.jpg
     sha256: d36f3171ad02ad3a0c7b7307452f76b55a56996243b893c30f6cd0d2b9588247
+    dhash: bc529d5294dab2dab4caaccaaeee962cdda4fd68e2b8d5b0f9b0e9f8f1f0f310
+    art_dhash: 24dd64dde0dd724d730d79cdb8e514ed5c6d2ced2eefaee6366d87b29992789d
 - card_id: beautiful_host
   printing_id: before_the_dawn
   files:
   - role: front
     file: beautiful_host.jpg
     sha256: ba08bda73e9a2ff381715a54e4dfbb1af7ce8cf4650e3f0db447e9d0aa438636
+    dhash: b2f4e358f144f3d6b4a0d832bb26fbe6bb2ae320ecc8fee0c8e4ea28f3b0f2b4
+    art_dhash: 9366db63c362e363e34ea3dbe4d9eab07a94bc05321972396639e311e2c753b1
 - card_id: beyond_the_line
   printing_id: before_the_dawn
   files:
   - role: front
     file: beyond_the_line.jpg
     sha256: 2f16f2318f0fd3e5b26a8d61a1498a3c36d1ac1f08682f089856511188a0a9de
+    dhash: f654f1ccfa42f060ed5485b48734c940df04e700d2b0c644cd40fb84fe807b2d
+    art_dhash: fc45fa31d260d662e0e06952c92ac8ea89ba2912678a4f1a0f525e40c9523142
 - card_id: bird_of_prey
   printing_id: before_the_dawn
   files:
   - role: front
     file: bird_of_prey.jpg
     sha256: c7b2724e4ac3eec7b68e5d0f93a56b60324091a6d6347d02345cdf92cb7f544b
+    dhash: 9ab3b9d28ec0bfc6b774c7e6c60cf3b087f8d960d2fcc8f8e928d9dce8d8e0d8
+    art_dhash: 5e643fc53cd34bab6fa2677a675a14fb9126c62e060e4ec4f3d8829406dc87f4
 - card_id: brothers_in_battle
   printing_id: before_the_dawn
   files:
   - role: front
     file: brothers_in_battle.jpg
     sha256: 2a3d3405e33bd737b53186f0e60771a7c9086fd6f96367dea2d15b7232b2eb92
+    dhash: f52ce59ca5d4b4ccecacb8c6b252d25eff2ae710ca68dae4ed38f280fe80772d
+    art_dhash: 4d8a45c2d1c664c66666b8e5d886d8dbd8d3724662cd6259c551a95fb256ac7f
 - card_id: brothers_of_goemon
   printing_id: before_the_dawn
   files:
   - role: front
     file: brothers_of_goemon.jpg
     sha256: 6047d0bd39b0e0d1a083c73bf150d4fdce42a9d15f438bb37f953e7ee36626c9
+    dhash: 9d739dc2def0b6f2e278a778cefe8f3cb9a8d968daf0c9fccd3ce15ce8d8e0d8
+    art_dhash: bdcefef96ff926fbf665c76c675865382e7e16ff8b6f8d341636335e31ad69a9
 - card_id: chuda_kiuchi
   printing_id: before_the_dawn
   files:
   - role: front
     file: chuda_kiuchi.jpg
     sha256: c0ad114d4b0a800d3e2872d31ec0b3c6798d1298fa348704747dd271a07b9a56
+    dhash: bb53b352d784efa2f2c09d08da04eb24b368ed48d2e0d0a0f0d0f070e868f250
+    art_dhash: 8f44b792eba1d9236f21dad1b5481d08396cb844b6069216d2169324722c7068
 - card_id: consuming_weakness
   printing_id: before_the_dawn
   files:
   - role: front
     file: consuming_weakness.jpg
     sha256: fe50e858f51fe17c6af17330d43237edd84f4514ad610aa54af7c6f78dff93d8
+    dhash: f8ece2cece20ccf4faecd97cdc74e07cbb2ae600cd28d8a0e690f550fe80672d
+    art_dhash: a328ddb09c34b8ba99fad4f4d274fabea8eca92c792eac7bec73d8fae0f9f13d
 - card_id: control_the_board
   printing_id: before_the_dawn
   files:
   - role: front
     file: control_the_board.jpg
     sha256: ba3ac4189b3f5c2ff0d6d00c4a476a342d077e22ea27c39ca9c43641b031e15f
+    dhash: f4b4e34cbb80ebd2e3d0db94c384e380fb06e700ca48d320e964eb00fe806b2d
+    art_dhash: 4f226b81eb91ab01aac9c7c0cbc0d3c2b38aa70ac72a878a9782c386c3a1e3c3
 - card_id: crimson_shadow_armor
   printing_id: before_the_dawn
   files:
   - role: front
     file: crimson_shadow_armor.jpg
     sha256: b7f5a4781082aa5818feaf73c798921acf1c1e3de2a5e2ba17a236e35079c4a3
+    dhash: 98929ef2bfb0f9f0f330f750f4d0f0d0f310c168e398f360ca94f920f0b0733d
+    art_dhash: feb87fb879b878f871f0f3b0e338e778e658e658e6c8e0c8e0d8e0d8e0d8e1d8
 - card_id: daidoji_masafuni
   printing_id: before_the_dawn
   files:
   - role: front
     file: daidoji_masafuni.jpg
     sha256: 64be25702b02bc4bc8ce295a6d14e5699d5cc12a42e1d2298206c292918edefa
+    dhash: bbd3b34aeefa99dc839ea3aea7e6e1fee3feef70f2f0c9b8e2d8e09ce570f310
+    art_dhash: 4a5e4cba1cfc11dc138c138e038e439f6fa76fe347f1cf95e153e2dee0ffe3fe
 - card_id: daigotsu_bukaro
   printing_id: before_the_dawn
   files:
   - role: front
     file: daigotsu_bukaro.jpg
     sha256: f674d01c36ba0fd0f4b731f7c4353239aa9154304687062fd4cf62b018ada4e5
+    dhash: bd73b39299489852cad6f8d0f158e6dce258ed48e2a8d530e2f8eaa8f4e0f310
+    art_dhash: 3149ab499a5934c36cc36ad78b5a915060c465c8f54c44ec768ec544ea4dc4d9
 - card_id: daigotsu_miki
   printing_id: before_the_dawn
   files:
   - role: front
     file: daigotsu_miki.jpg
     sha256: 765cca198947a7d8310d9c7c6efcebe898325503ee327eb2a893d3d45a47b0b4
+    dhash: be93b5929d189592811cc78ca59ab8d8b754ed60e2e8d0a8e858eaacd960f850
+    art_dhash: 1d091d3935bb3592359e2354071c8b8ec38b458b2c9cb5ac785af16a6c566752
 - card_id: daigotsu_yajinden_experienced_3
   printing_id: before_the_dawn
   files:
   - role: front
     file: daigotsu_yajinden_experienced_3.jpg
     sha256: 53edc33ce91996794033034025242ee9bc544c7d9b2bcaa9ba4dd7d13ecc6800
+    dhash: bcf3b76af5a4b496ab269b12f0f2e6ea8c6cfd4cf2a0f060f050f2b4d0d0f358
+    art_dhash: a122ada268925c5655566f166b76335b3219b171e0ebe4e94cfda47d146ddc6e
 - card_id: death_defeated
   printing_id: before_the_dawn
   files:
   - role: front
     file: death_defeated.jpg
     sha256: a7cb903ac51e0c4924f8d8e4db2a06e9b6258efa23c1d27174f41dfbef0d629a
+    dhash: b664f13cbd2afcaaac2acd54e6a4b3a2b5dee5d0c6acbce2e1b2f560e4d0e55c
+    art_dhash: 5a35eb95a965b995b935ccad7d25592f394a9c42cd52cda2cda66fa567a17395
 - card_id: defending_their_home
   printing_id: before_the_dawn
   files:
   - role: front
     file: defending_their_home.jpg
     sha256: c17b174a87bb7b0eda6d067725bdcc4232409e750b082cb397c576a2397ae17a
+    dhash: fd6ce5ae805884ce8076a45ee11ec14ea30ee540d4a8d2a0e648f920fe80632d
+    art_dhash: 800e004d040c0cc50ce70863487b406f500f484f491f4baf892fc32f836f412f
 - card_id: destructive_priorities
   printing_id: before_the_dawn
   files:
   - role: front
     file: destructive_priorities.jpg
     sha256: 2e331e81a0b661455aa5f27878bb6d0d44df5eeb1f0ab2bb0efdaee353713e69
+    dhash: eaace58ced30dba09b4495c2c8e4f360ef28e320c158faa8e520e550fe807b29
+    art_dhash: e92c4d959931bbb0b3823350176335222d210dc109f199e0d0c09360e331ca65
 - card_id: detained
   printing_id: before_the_dawn
   files:
   - role: front
     file: detained.jpg
     sha256: a5e010d2e5470c64a9811c82c0454ba2a998ee15b2bdd1d7bc7000f710563796
+    dhash: f9d4fc34ff5ee32eef36ee84eb52c336eb28e540c678d750fb50ed28fe807b29
+    art_dhash: ff33ff6fff2bd72bcb2f8b2bdb39d25bdacbce82d767d9499338973357ffd6fc
 - card_id: disgraceful_conduct
   printing_id: before_the_dawn
   files:
   - role: front
     file: disgraceful_conduct.jpg
     sha256: 72b496301aa60872b0b82f7baf5f5063b5a59b2ee9c865e1d6adcbeed5c21ddd
+    dhash: eca4e3cce158ed58edc4f4caff48cda2db04e700ca60c238e940fb20fe807729
+    art_dhash: e31ecb4cd99cd14c8cccace6d9d2f9c3ede3ece5eb45be0c9d089990bb21b3c6
 - card_id: dismissing_the_cur
   printing_id: before_the_dawn
   files:
   - role: front
     file: dismissing_the_cur.jpg
     sha256: 0af076898a6821952c7d5603c6d168239536563ec2a7907cece96946dec72996
+    dhash: f4ace234fdeaef8af88ed642da90f892fb02e540dcacc6a0d524ed28ee806b29
+    art_dhash: fe39fce50ba5878d6d8cfa8cf29638812cc12c619693b290b991ba197adbfa99
 - card_id: disrupting_communication
   printing_id: before_the_dawn
   files:
   - role: front
     file: disrupting_communication.jpg
     sha256: b2d2952c18e96b64999a6d7e34b4f7b0eee11407bd51067b038cfbba40c7ec28
+    dhash: fac0f53cb068b2c8c3c08e00df0af30aff22e700d660d2c0d940f210fe80672d
+    art_dhash: f878657c236472c466c4c3c486e027a02ea04eb457a47f8db72f670fe389daa5
 - card_id: doji_shigeyuki
   printing_id: before_the_dawn
   files:
   - role: front
     file: doji_shigeyuki.jpg
     sha256: cd22ddb45dff38cd806ffba59c71e7e04e703f0c02711b96cad0118759e0a868
+    dhash: bed3b252bec89a88f100f672f826f26cf2cce148f2f0daf0d0d4da94e130f150
+    art_dhash: 7e473bd452c43084a784e320f1186658f432fc23fd27f665f665f266b266e69c
 - card_id: drawing_on_the_mountain
   printing_id: before_the_dawn
   files:
   - role: front
     file: drawing_on_the_mountain.jpg
     sha256: 2c3d9f7e4a63d37e4113bea1898e7830cb8d741e6cc051cb973260cd492d9603
+    dhash: ba56e656f7e2f4c0e91ce91cf25ce6d8c6d8e550c99ca790f934e0a8f4d0e55c
+    art_dhash: eeb2ed71a5a96de995c892de930dcb0e990e5a1ec29af2eae79ecc1c8cd496c8
 - card_id: ebisus_honesty
   printing_id: before_the_dawn
   files:
   - role: front
     file: ebisus_honesty.jpg
     sha256: 38cd18a1a3bde9d47b5830d0260bb87b58f11cbbb92e6169baf1bfe910a8f43b
+    dhash: b2e4b18cce18d8d8f058f1b6f1b4e1f49974f770e848cd5ecf0e9aa684ece2bc
+    art_dhash: 5e0e9e4cdc4db9b8b1fca33cd458c8d8e1bbe1bbe19ee3d6c0f6c17251b831fa
 - card_id: embers_final_fire
   printing_id: before_the_dawn
   files:
   - role: front
     file: embers_final_fire.jpg
     sha256: e9f2dc25aef90ba94ef4708a13bdeff5a0ba33886d32ceadea33aaacc4cd96c7
+    dhash: b64ce3a4cf00e6c8e968c8ecc8ccdd4ae4d8e490d1dccd98f290f9d0f4d0e55c
+    art_dhash: bf049e02df068c848dccc86ccb6cdb64b0f494e684ce98e6b9f45965b962b8e9
 - card_id: enyou
   printing_id: before_the_dawn
   files:
   - role: front
     file: enyou.jpg
     sha256: b05902dd19dc3d866e71b372e67e78fa720eeb345bc5e1c408a3c73c926cc491
+    dhash: bdd2bcf28f989ae8d98ccca6cf8c8b8a8faefd48f2b0ec70f4b0f130f4c0f310
+    art_dhash: 1f9817ac15ac32ecb1ccb94ed9b69ca78c83978697059b850b8b0b890ba40abb
 - card_id: erosion
   printing_id: before_the_dawn
   files:
   - role: front
     file: erosion.jpg
     sha256: 409445ba68dff2fb2cf6d25de3ff1e03f685477f439ed35c88ac90f9761c7498
+    dhash: b8b4fc3499f0d96289d883e485e0cc94859ae550c9accec8c154e550e4d8e558
+    art_dhash: 19f4b3f0b1f274e93d6599d899c811ac13ea2b622de109f10cb20c5a98bb8999
 - card_id: favors
   printing_id: before_the_dawn
   files:
   - role: front
     file: favors.jpg
     sha256: e97090519ca42cd80034b618df4b8e013968bddbed3bc892cee83d6783e6b738
+    dhash: f9d4e46cccc6d9948c94c994a5ae933e9f26e540cd28d6d0cc94f920fe806b29
+    art_dhash: cc4f90f3b0e39bf239923a810c94108e98ce99cb0d96448c6565663f371f3b3b
 - card_id: fear_me
   printing_id: before_the_dawn
   files:
   - role: front
     file: fear_me.jpg
     sha256: c7143a40d0a23e5845dcf0e1dea0f0976e62a620fbe04f708b8eca8bb98c8d4a
+    dhash: f954f8b8fb8adf80aed0e6f4d4f0f774f724e320c728dcb4d924f670fe806b29
+    art_dhash: f38d5b0d338df78d278827cc1fd84cda6c7e84b066f8a478ace8e5786752ef76
 - card_id: firm_censure
   printing_id: before_the_dawn
   files:
   - role: front
     file: firm_censure.jpg
     sha256: b7281bbd0dc691849f21c14540e0b7553f78f0e36b9b49909227934d35814db0
+    dhash: f254e198dfe0bcb09e488648c71cc71ccf04e700dd54c5e4e6d0e510fe80632d
+    art_dhash: efe03fe0bf20ddb07cac74a234f4ae4c8d4c8f540e160f8e874e869ec718875a
 - card_id: fledgling_ashigaru
   printing_id: before_the_dawn
   files:
   - role: front
     file: fledgling_ashigaru.jpg
     sha256: 42e43741bba73177477323d3a2cffd0611b34e880960b76f35e338fd8cd4876e
+    dhash: 9d73ba92a892ab52eb12eb32e33ad70ccf9cd968c1f8c8f8c96ccd6ce8d8e0d8
+    art_dhash: 4889488969454b595289d319c319d7399339cb39c13d171e264e35068f869fdd
 - card_id: forging_destiny
   printing_id: before_the_dawn
   files:
   - role: front
     file: forging_destiny.jpg
     sha256: 0e1aebab20d5125580c1ce2209fa80c7ec1dcddb66a3a4bba840e42cbb103a76
+    dhash: f754f18c87828e8ccb10ce64f2e2c4c2df06e700e6b8eeb8e688e2a8fe806b2d
+    art_dhash: 03210f890f8c1c8415869e229b42db18ca0b8c3298e1f2f1e665c5c18c509d2a
 - card_id: fury_of_a_mob
   printing_id: before_the_dawn
   files:
   - role: front
     file: fury_of_a_mob.jpg
     sha256: ba024dadf1ba70542b97deaa1ac2e11d76ef8881d8fdac8c9d31003143a81964
+    dhash: f2ccf19ca5cef1c6b05ce04ee8168c268f06e700daa4cab8e768ed68fe806329
+    art_dhash: 2a134547c545e14765c3f05ee05ee054e046414f494ada0e9a9b54131c371c63
 - card_id: genjis_students
   printing_id: before_the_dawn
   files:
   - role: front
     file: genjis_students.jpg
     sha256: 9162378e0cc32ed6f9d4ec64493515ea143a871a61bee48a1199e88a16325132
+    dhash: 995399528742e36ae362e9aae5d4e7b4eee4d968c0f8d7e4cb5ce53ce8d8e8d8
+    art_dhash: 0f6927428351c265c365d271d231c9a589a4c9e8cbcac98acbb8c73acca69ec2
 - card_id: goju_genin
   printing_id: before_the_dawn
   files:
   - role: front
     file: goju_genin.jpg
     sha256: 23e1cecd427966a646ed5841a55a8ce885aaa885e92c14b653dbe924fe404c79
+    dhash: bb73b132fdc8fcc8e8e0f1e0f1d0fce0f890f9f0d2e0e8b8f870f8b0f0e0f310
+    art_dhash: f1ecfda4fdc4f9c0e9d089e0c9e4e9e0f1d0e1d1f5d2f9c0fdf07c90f490f294
 - card_id: goju_sawaki
   printing_id: before_the_dawn
   files:
   - role: front
     file: goju_sawaki.jpg
     sha256: 7f178ac3087decad3a0a556e30c24a65c6cffa858d1e0372fda7fa13cdf60db3
+    dhash: bad3b392ff02ff40fe60ff60ae60be60beb0fd48f2a0f0b0f8d8fbb4e8d8e290
+    art_dhash: ff80fe017d81fd60ff62fe60fe60fe60ff605e607e207c607f607ea07eb0fcba
 - card_id: headbutt
   printing_id: before_the_dawn
   files:
   - role: front
     file: headbutt.jpg
     sha256: c1dac236ad1071f6fe01a6905f56daa63d71148bf70c834534642547f63a7709
+    dhash: f954e5f0a1c2c182c314899cab38deb0df28e700d920d1a4f740f560fe806b29
+    art_dhash: 43f143e183c380c501818301824a0eca0b0e3b9e631e471cdb3cafb8aeb88ee8
 - card_id: hida_defenders
   printing_id: before_the_dawn
   files:
   - role: front
     file: hida_defenders.jpg
     sha256: e17686dfe347c4c77455eb16ea824c80da6b0cea290e990585afcbc7f8714d5f
+    dhash: 9ad39952cf5aaa6ac6689258e9d0f71af344d96cdaa0ca64c8acc8ace8d8f0d8
+    art_dhash: 3e6b4449d77d52ada95dc66ce6585c5826489598d9e0bb38c6392b2d8bf3e706
 - card_id: hida_fujita
   printing_id: before_the_dawn
   files:
   - role: front
     file: hida_fujita.jpg
     sha256: ae9bd384ccf16e3e659fb39b881e0c2c46ee51d76048129c01cb81b02c82d708
+    dhash: baf2b9329c788138c10c8338c2b2c230e49afd68f2d0c170f070ea70e960f310
+    art_dhash: 38783c7818380138812c818d0326031a062d06b986b382388c18c41ac498e59b
 - card_id: hida_yamadera
   printing_id: before_the_dawn
   files:
   - role: front
     file: hida_yamadera.jpg
     sha256: 3a1caded2fbed409cc29fa287226d47c593a6075701b5d2407c8c4b7742191ae
+    dhash: bdb2bf32a54af8eae8c8a8ccc1fc8366b50efec8e2f8d070e978e170f060f310
+    art_dhash: 65445944ecccf8ece8ecf8c850d248ce72ccc0fca0f8827263620623281f6b4d
 - card_id: hiruma_akio_experienced
   printing_id: before_the_dawn
   files:
   - role: front
     file: hiruma_akio_experienced.jpg
     sha256: 4bed0c9a48689ba38b66cf500ce1b9e3c721094e07a03fe817a89d8944ddedd0
+    dhash: ba72b3b2830a856a876486ba86b68b68c310dd48ead8d070f070e070e4b0f210
+    art_dhash: 87040b0b892a8d6a056206740664023d09b909b306b313201de00b0acb19871a
 - card_id: horse_archers
   printing_id: before_the_dawn
   files:
   - role: front
     file: horse_archers.jpg
     sha256: 4d777965e9a484858364a15b4b42f5524bd000e3c17ee5fe83c92edca97ad4d8
+    dhash: 9a539b52d7289e62813eb060f066f136e256d96ac0f8c2b0e8a8e9ace8d8e0d8
+    art_dhash: 3fb82e6d6c313833311e011b607464307071e071e072f072f113a713c21ae66a
 - card_id: hunger
   printing_id: before_the_dawn
   files:
   - role: front
     file: hunger.jpg
     sha256: c86e6d1b27d366bd4e4ddf6779e4f1ac02c055091a4adbcb41525adbfbc1f4ad
+    dhash: 98d29c32939ab236b2eeb658d2a8c8e8db08c338c228da90c54ce520e4f8633d
+    art_dhash: 2b9d2b9d23992639263b227326d6664c264ce6d8e4b0a0b0a1a8d1e8dad8a0fc
 - card_id: ikoma_ayumu
   printing_id: before_the_dawn
   files:
   - role: front
     file: ikoma_ayumu.jpg
     sha256: ccd53b0b0512c793a1ebef2b71f2a7078579ce89053bf589caf4ec9061726c82
+    dhash: 8cd3bd32fec0fcc0e5b083708378ba74b53aed50e2e8ece8f4b0e830f0f0f110
+    art_dhash: fec0fcc4fcc0fcc0f4e0e5b0c5f8c33813780b3827286a7a564712f4357a651d
 - card_id: ikoma_shinohara
   printing_id: before_the_dawn
   files:
   - role: front
     file: ikoma_shinohara.jpg
     sha256: 8c4bb76e7c87a5a58f55baebafbe2b109b56dd7efa43a8d747c31eea09f4b7c1
+    dhash: acf3aeb28396e7f0e7f6c4f888f6d5dea734ed48d290d870f878e074f0e0f310
+    art_dhash: 87c60bb607b8cfe2c7e0c77eccf64d7684fca2bb3a724a6eb5d7a79fb71fe717
 - card_id: indomitable_home
   printing_id: before_the_dawn
   files:
   - role: front
     file: indomitable_home.jpg
     sha256: e365d41c7300b4a2a0bb0ac2082a952f30d396387841d9ffb5f57f6f65672f63
+    dhash: b254f34c87cecf9ecbce9bceb39ebd2c9b2ae320ecc8eaa8c568e118f130f2b4
+    art_dhash: 0f3f0faf0fe71fc71fcf1b9f137313e3372733a737a7778f631f43bdd3b3fbb6
 - card_id: iron_will
   printing_id: before_the_dawn
   files:
   - role: front
     file: iron_will.jpg
     sha256: f2338e8a6e9b24661b20d866cf955fc9e054b7934123e9f678d31c6241f95a9c
+    dhash: f934e9349334d274db4ef32ce42cfa4ceb0eef08d5a4dc44d524e940ee806f29
+    art_dhash: 933232323232b256b256a257b307b356e326e68c8d1ac92ecc66f26af26fc62e
 - card_id: isawa_kaname
   printing_id: before_the_dawn
   files:
   - role: front
     file: isawa_kaname.jpg
     sha256: 9fa7bbf90bcb7ed5dc2dfb0cbc705b395a6ebcbd729038326af14832ec151d11
+    dhash: bcd3b4d2f9c4f2c2e6f2fc4ef90eff1cfc8cfa40f260f9b0eab8f0b0f440f310
+    art_dhash: f9e2f1c4f0c0e0d0e2f0e6f0edd8e84cfc4efc07f90e7746ff4cfd10f884fc4e
 - card_id: isawa_sakonoko
   printing_id: before_the_dawn
   files:
   - role: front
     file: isawa_sakonoko.jpg
     sha256: bef87923b9c3bf96cf524b08039f990930ccce899c5277f10774bd8a77a230e7
+    dhash: b8d3b6b2cce2f8e0fc70fc70d1b8f150f950f948d2dcdb30d138eab4e8a0f350
+    art_dhash: 98f1cca0e8c0f8e0f872fc70e8707878e978e5b8cd68e170d350f370bb507958
 - card_id: iuchi_kota_experienced
   printing_id: before_the_dawn
   files:
   - role: front
     file: iuchi_kota_experienced.jpg
     sha256: 7eb72f576be4104730b088f9768b81ea446175c64b63080af331a215a9c64375
+    dhash: b8f3b9328e0ea8cee6768678ba76fa1ed33ced70d2d8c0e8e9e8e1e8f0e0e310
+    art_dhash: ce0c0e263cee19ce4a4e667aa679865997583a547677665de63de637e636a7bd
 - card_id: iuchi_yupadi
   printing_id: before_the_dawn
   files:
   - role: front
     file: iuchi_yupadi.jpg
     sha256: 28215de76ad3ff2772e543ffce3c226020459e96bb933e9abd1e50127448b0f4
+    dhash: bcd2ba72e760ece0cec0fdc8e690e7c0f356fd40f2d8d8d0f9f0d9e4f0d0f310
+    art_dhash: a780ef60cda0dce0d4e0d4e0dac4cb6cb5ccfda8c4d2cec47e84774ae752f655
 - card_id: kaiu_iemasa
   printing_id: before_the_dawn
   files:
   - role: front
     file: kaiu_iemasa.jpg
     sha256: 5ac9356f580a15311ad8e73c3110c7aabbae45b34d676534cc3fe802314b6659
+    dhash: bcd2b972c6a4c69484f4856895419d449d46dd40f2d0c078e0f0f064e470f250
+    art_dhash: 92a486f48a948294069c10ec14d4897425683568556a1d421542171215521546
 - card_id: kaiu_nakano
   printing_id: before_the_dawn
   files:
   - role: front
     file: kaiu_nakano.jpg
     sha256: 4002c2c9cd048a5ba244cf7373b4eb1113fd9287c567ba77400f1f3e6a14b214
+    dhash: bed2beb29850f068d878d23c86dee26cf160e948f2f0d0e0f0a8ea68ecc0f310
+    art_dhash: 3890f05cf054f2e4ea789a38921eb43eb42ed46dccdacec6c06ce274e3e06164
 - card_id: kakita_munemori_experienced
   printing_id: before_the_dawn
   files:
   - role: front
     file: kakita_munemori_experienced.jpg
     sha256: 280c2ca8db1428e8c6edcf2aff4f4f3d76b4c8020adac857d723514d92c22edd
+    dhash: bac3b69afcceff18ff18f298b2d8f45ca77ced44d2f8cab8e0d8f1b0f160f310
+    art_dhash: f8cffd8cfdccfb08fb28ff08fe08f688f28cf08c724c716cac4cc26d4218627c
 - card_id: kakita_nara
   printing_id: before_the_dawn
   files:
   - role: front
     file: kakita_nara.jpg
     sha256: a78265b57e35f76b989c9397f7830d70e4bac0d8b941293b068dbdb2a5ff1b01
+    dhash: bd53b332fe26ee469e609a52f266be16d254fd48f290e0b8f1d8e2d4e968f310
+    art_dhash: 7e237e274c468e46be263e649cf3ba533271b231f663765b7c9bde1afa0ef446
 - card_id: kakita_yasunori
   printing_id: before_the_dawn
   files:
   - role: front
     file: kakita_yasunori.jpg
     sha256: 2214ad9a9f4f0a613ca2410409eeaf17cfaca539ed91ae25fe1d2fb8609d9ddb
+    dhash: bac3b712cd26ac208c60aa8083188998c9d8cdc0f2b0c9b0d154eb98ec78f310
+    art_dhash: cd068d246c346c302c300c70cc100e904284224c2bcc0b9c1b9c129cd1dc09dc
 - card_id: kitsuki_fujimura
   printing_id: before_the_dawn
   files:
   - role: front
     file: kitsuki_fujimura.jpg
     sha256: bbb0951149f2e3be8333dda6c1e251e5112797f214dec4d53c56069fa2b4403f
+    dhash: bcf3f512c1c0f148e5528b4a876891a0ddc6dd48f2a8c26cfa74d0b4d0e0f310
+    art_dhash: 83d4a1c283647144a15ba95a4d4a590da64b2765298c266233a839c5ad8499c3
 - card_id: komori_taruko
   printing_id: before_the_dawn
   files:
   - role: front
     file: komori_taruko.jpg
     sha256: a0d1bb9f2d1e0008f05290c5fe4bce94b355b0b6b3e884e54df674d68ec0f030
+    dhash: b4d2b112e032e166f89ef99ecfecee00fe04fa48e2b8f770f430f760f160f310
+    art_dhash: c031c071e0a3c363e2c7dc8ff19ff99fb95f8a7e13e64e206e24fe60ff04fc02
 - card_id: kunji
   printing_id: before_the_dawn
   files:
   - role: front
     file: kunji.jpg
     sha256: febb311cd1896fcbf72cdc7efaa030c0f874eca260a5f2628e6e108b32d39d95
+    dhash: bd53bc42d102e32083928320a8629f24af32edf0c2d8f1b0e338e1bcf0e0f210
+    art_dhash: 3700918281e24730071007d8439043300e62586000210a2137255fe65f229f90
 - card_id: kyuden_hida_experienced
   printing_id: before_the_dawn
   files:
   - role: front
     file: kyuden_hida_experienced.jpg
     sha256: e1a2f06d1db81ad4a7c8e1b1b05fdadebf846515059edf09db02db3724432fbb
+    dhash: b134f0bcf18cf38cf38af6eacc38ccdcccfcce8ce658eb28ea38f438be807689
+    art_dhash: f8d0f2a0f2a0f9a0d9b0f934f836f390b3108710c706c71ec61bcd3972389e3d
 - card_id: kyuden_hida_survivor
   printing_id: before_the_dawn
   files:
   - role: front
     file: kyuden_hida_survivor.jpg
     sha256: d2ccc0e6bfc213b7ef79d43699ca76cb7bb10d255f6c35555277258114904a82
+    dhash: 9ce39b52eaa4d6e2ce1acf62dac69346cb48d968c0f8ea58ca5ce8bce8d8e0d8
+    art_dhash: da81eae2aa21b6e098e8dd398f198a708e619a42b2c326a71fc71b10976916e5
 - card_id: matsu_kaido
   printing_id: before_the_dawn
   files:
   - role: front
     file: matsu_kaido.jpg
     sha256: 2b85ec64cd365bacade6a17e68ccaf399ed2601f10db57183d45ff4858dc0cfe
+    dhash: af53bd52f0d8f1f0e1e0cae2c8e0e650e7b6cd40e2d8ea78e430e870f0e0f310
+    art_dhash: f0c8e0d8e1f861f8e178e2e0c3e0da619ae1d2e19ae1c8e8ed4acee2eda6cf78
 - card_id: measure_of_devotion
   printing_id: before_the_dawn
   files:
   - role: front
     file: measure_of_devotion.jpg
     sha256: 26dad50bc55eaf136ab4413be87356df590660bfcfe0891d90bfc761a77c1a97
+    dhash: fc2ce786bcc6b0e8b0dcb074a4368e2c9b2cd70cc644f6e0f480f1a4fa806329
+    art_dhash: 7f8179e374e270ee71ec65e671bc70cc7066e033e039e43b483a9c3e9636a3b7
 - card_id: mirumoto_houken
   printing_id: before_the_dawn
   files:
   - role: front
     file: mirumoto_houken.jpg
     sha256: f546da31dde25dd23c26cc0a17bb9042d36116fbacbf438a0d6f76c9ffb82562
+    dhash: bcd3bdaafe08fd60f960fa70f65cf648f458fe68c2b8d774e2fcd134e9c8f310
+    art_dhash: de40de88ed40f964f964d970d37af672b672e41ce464e464e464b444c454fc54
 - card_id: mirumoto_inokuchi
   printing_id: before_the_dawn
   files:
   - role: front
     file: mirumoto_inokuchi.jpg
     sha256: 1a0c2b84febe6e4475c56b88c981bf631c950c90b4b4a97109535f3ca02cc894
+    dhash: bce3bdbaa954e2c2c2e6c27a83d6e2e6d996f948f2e8fb70f350d174cd30f310
+    art_dhash: 59eea156c78942c166d3cae29166966c4679527212ca077386e7c18b91031995
 - card_id: mirumoto_yozo_experienced
   printing_id: before_the_dawn
   files:
   - role: front
     file: mirumoto_yozo_experienced.jpg
     sha256: 52ae76e80c399e55e7e7c2f230424926f4a2e61474b5e3c81635a01777e25413
+    dhash: beb3f4b2fcfcbe7ca7f4e85cfc76fc729c9eb14ad2bcd3e8ca7ce8b8f0f0f310
+    art_dhash: fd9c78fc7a7c3cf43cf4adf667b6d95e587eb0eef873f8717c715cbd7c9f5cfb
 - card_id: moshi_umiko
   printing_id: before_the_dawn
   files:
   - role: front
     file: moshi_umiko.jpg
     sha256: a194fb61a8f93041ab734cb9b3c184db9452acbeeeb45666d0a95e0b06fe0c59
+    dhash: bcb2bf32ffccf9fcf936fe44bd2adc0ef81ec56cd2b0c460fcb0f134f0f0f310
+    art_dhash: ffdcf7c5f3fef1fef17ef9bcfdc6fe4cff267a2a792ab82c9c96d847f80f901f
 - card_id: moto_hailung
   printing_id: before_the_dawn
   files:
   - role: front
     file: moto_hailung.jpg
     sha256: d3244d8fcaf80bfb24fd7cc1e7d697d76e26908df12a7f1e6eca431b3093e4bd
+    dhash: 9af2ba52e670d874a294a4dc874e99a6954cdd40f2b0d8d0f9f0e9e8e870f250
+    art_dhash: a470ea70aa709a7098d243962498acdc6ace4ac64f0b054309961ab12d6c2d15
 - card_id: necessary_evil
   printing_id: before_the_dawn
   files:
   - role: front
     file: necessary_evil.jpg
     sha256: 93b77bad0f3cb068a954191ea8f7a78f5aeb34fcf4eb1d529c23a9d142c844a5
+    dhash: f2dcf30e8b06a902ef06dc8edc9ae70afb0ae700d490c244db44f940fe807b29
+    art_dhash: 0b071b03190719815b01cb09990190c7998138c338c59c8d99999f0fce2de30d
 - card_id: never_enough_soldiers
   printing_id: before_the_dawn
   files:
   - role: front
     file: never_enough_soldiers.jpg
     sha256: 96c8daced62137cf08df9894468e1c1d79cdf8d0f99af822b77584c8397f33e9
+    dhash: b994ac5ee61c865aa6ea8eee88a4b876c2bec6dac5aeedd6cddec982d5dc64dd
+    art_dhash: ec2aee1a869a0e4a8e650e6544a504a514a516b610b209b2a0937051623120b7
 - card_id: nijugun
   printing_id: before_the_dawn
   files:
   - role: front
     file: nijugun.jpg
     sha256: 5d58a25995ef25cb5e47cf4de26d7b09cfccdf6488cee4dfdc182cff08a03af2
+    dhash: b9d2b8f29b70c612c79af3b2f90afb48ffccfd48e2d8d870d970e260f9c0f210
+    art_dhash: 33f4b70916ab86138751a799e799c3f9d329fbacf349d969fe6d72cd7dce7664
 - card_id: no_time_for_games
   printing_id: before_the_dawn
   files:
   - role: front
     file: no_time_for_games.jpg
     sha256: ff09877d0b1bbd61e111580ebc9ae4577c80feb2dc78973dedbca2210f66d01b
+    dhash: fb54e46cac2ca498a5a88514f630fb84bf04e540f6a8fa20feb2fa80fe807b2d
+    art_dhash: c83e4c37482348c74d9c499c499449b42d160d2acf32ee38b6d8b34ad3a2d8c2
 - card_id: oathsworn_deathseeker
   printing_id: before_the_dawn
   files:
   - role: front
     file: oathsworn_deathseeker.jpg
     sha256: 5c43e7d5f30f447d3d07715d1269ac487a60ffb81aa72b2a56a984156afb6760
+    dhash: 8ca3be42e6d6de4e8336c52aacbcdac6a89ccd58d2b0e878f830f824f0e0f310
+    art_dhash: 6c6acb92b647ae67d6bd22324323872d013d0d2e7cb67a7bf3c38e4761be5c9c
 - card_id: of_one_instant
   printing_id: before_the_dawn
   files:
   - role: front
     file: of_one_instant.jpg
     sha256: e089298e50bd8797b078dcec710dd9c05d9af9b3f1bbbc789556fdb4b8a391ae
+    dhash: f2dcf2bcfaf0fc62f8e48838c27eca5eef06e540c2a8c6d8e498f740fe806f2d
+    art_dhash: faacfab8eee8de60fc73f033f066e0a0403c106c215c836b0a7f067e944ed09f
 - card_id: omigawa
   printing_id: before_the_dawn
   files:
   - role: front
     file: omigawa.jpg
     sha256: 9a5bf4bc6a3918c23adb0d81b828c425dd9333ed3a98e6e03a2f2b66a1900112
+    dhash: bbd3b8f2fd84f380cfe6b798d6e0bb48b920fd48e2d8ca30f974faa4e8e0f250
+    art_dhash: f982f9c6fbc8e71ccf93cec7c76ec7cc46a8e6a0ce505c5a79cc5b606b071b64
 - card_id: one_action_two_strikes
   printing_id: before_the_dawn
   files:
   - role: front
     file: one_action_two_strikes.jpg
     sha256: 335827b83c75beb46accb16bceb817d6188b37cd5d6513a51e2b3a62550ed9ba
+    dhash: f164e8a6ce3cbb3899aeadc6a36e964e8f0ecf04dae0c8c4f250fb10fe806729
+    art_dhash: 8f2c983a12ba331c6f184f0d39262b87554159a34ca74b564b572e57ae679907
 - card_id: pride_of_the_hand
   printing_id: before_the_dawn
   files:
   - role: front
     file: pride_of_the_hand.jpg
     sha256: ecfc37e65774b614b3e845c5c552d15e3bc51a0274b34a73630fdad1d049d935
+    dhash: 8ea3ae5a9e7ad61ed71ed73ecb9eeb0ce680fd48e2b8d4f8f038e838f0e0f310
+    art_dhash: 3c691e653c52b61fa61fa70fa62f873e879b931ed796d70dcb06cfc4c680cec0
 - card_id: raido_no_oni
   printing_id: before_the_dawn
   files:
   - role: front
     file: raido_no_oni.jpg
     sha256: cca755e26d695e4d2d6c50ac31adfac762ced29497cba9b2ba4e329f7b66e022
+    dhash: b5b2b3d289f88dd8e9b6f2ceb2f4a33adc30cd48f2a8d4a0f510f6a0d350f310
+    art_dhash: 13f013f839dd98d5cdd5cbb3c297f28f726d72e472f6637e4b3d0f3caf3098c2
 - card_id: readied_steel
   printing_id: before_the_dawn
   files:
   - role: front
     file: readied_steel.jpg
     sha256: f9c6e924cb0bd7f43b0e2dcce9a0474433647e192272e87ce50a95875a3920a8
+    dhash: f2ace2bceecc9c62fc6afc5ebcdeb28cbf04e700d7d4ca44ea28f960fe807329
+    art_dhash: daeedcecdc6d9e4d6c633470f62dbc67cc6ff86f5957594fe4cc66cf3aa66e66
 - card_id: reckless_rush
   printing_id: before_the_dawn
   files:
   - role: front
     file: reckless_rush.jpg
     sha256: 949d12323478b9e9ea56b641eebde7c863b2fc1229133f2e315c6ce4f953421c
+    dhash: f2acf09cc4bacf76cf188f36c61ecd2a8f28e700fa60f6a0cd84f370fe80772d
+    art_dhash: d4d99ca88cb78e7b9b3b8b0e9f1cab168e9b1f1b4a192e2b862e96b909151a34
 - card_id: record_of_failure
   printing_id: before_the_dawn
   files:
   - role: front
     file: record_of_failure.jpg
     sha256: 359f64359be5d9ee335e885204aa8e239ad3173c2137615d2d1112d5b9b26b3d
+    dhash: 9eb29d52f00e9b08869eae92a86090e6ab02c328db24db60fab4fd30f0d06739
+    art_dhash: 6a0c620f790c3b0c132d978e159f4ccb48934a8b526950e050e230f374635061
 - card_id: revenge
   printing_id: before_the_dawn
   files:
   - role: front
     file: revenge.jpg
     sha256: 887595149a7cd0d02aef3f92b329e015a59ac5ffca65de00ccfb8cf48f7bcf29
+    dhash: f9d4ecb089c090e0b07c987ccc6cf0f4c324ef08d528cad0d244e168fa806329
+    art_dhash: 99609bc199e021c021f2617060f8687b685e286d182e886e94266152c0d280d3
 - card_id: rocky_terrain
   printing_id: before_the_dawn
   files:
   - role: front
     file: rocky_terrain.jpg
     sha256: 9c82ba0430674ecdc4a6d74e6d48e6e43924658726651b59609990f95eea05fd
+    dhash: f34cf398fe02f412f41aa73abe10fc08fb02e540d524d430e538ed88fe80632d
+    art_dhash: fec4bc057611f411e011e010f409e98d461d7a3532046e283308b914dc4cf209
 - card_id: rumormonger
   printing_id: before_the_dawn
   files:
   - role: front
     file: rumormonger.jpg
     sha256: a1a4276b08696443bee768a3361078fb9a538848292473974eff653295069aa2
+    dhash: 9ad39b12ca14cf14ee14e6d0c3e286e48b64d968d350c05cc9acc99ce8d8e0d8
+    art_dhash: 9a1a9a0a9e1a9f1acf1a461ad64a4e48ced8c7d081e184e31ae22666547655e6
 - card_id: saibankans_justice
   printing_id: before_the_dawn
   files:
   - role: front
     file: saibankans_justice.jpg
     sha256: 7e26cedfb6436af853badc83548da8fea5d4d5c827f8245e587d033a510b6f7f
+    dhash: b2d4a6ccf63afe3eff38fc5af8ce9e4e9314f730e448cc0ec62a96268ccce2bc
+    art_dhash: e685dc31fc31fc33ee37fe9cf71cfe2cfe2dfc4df8c570cf76c36e4337473a0f
 - card_id: scars_of_war
   printing_id: before_the_dawn
   files:
   - role: front
     file: scars_of_war.jpg
     sha256: 021e4cb2b56138b506dca42ad2a0d2f4720e8bee375e33d12057b92cedab32f4
+    dhash: fa74e3dc89f48fb489748b369b6688d69f06e540cd28eac8eaa0e758fe807b29
+    art_dhash: 09f20bf31bb61bb21a321b321b321a221b321b3213333b2339e318e319c315e3
 - card_id: seaside_bazaar
   printing_id: before_the_dawn
   files:
   - role: front
     file: seaside_bazaar.jpg
     sha256: 63eb5573be0fe5b108d8ff3e45ba8796104dc33d946892ec8285f696c2524d08
+    dhash: b2f4f08cfcc0fe00ff26ae268e38ff0c9b04e330ecc8d6c0dad4d964f320f2b4
+    art_dhash: f964f860fc80fc80fc40fe047f29fd3bf833f4719e3bee397e3c3f3baf24bfa6
 - card_id: seek_the_stain
   printing_id: before_the_dawn
   files:
   - role: front
     file: seek_the_stain.jpg
     sha256: 5f5aacec8cec959116cbbfc3734bffc540f28b3490b9489fd4309b32cb2f1e12
+    dhash: b3dcf34cb830b1d08390ccdee35ce3ccc6d4e4d0c2bceed8ed48eb38f4d0e55c
+    art_dhash: f2b050b0313a62da23446308431206901cdbd2cfc74ee74ec33cc34e874c8fe0
 - card_id: shadow_tactics
   printing_id: before_the_dawn
   files:
   - role: front
     file: shadow_tactics.jpg
     sha256: 050dc4619c4d28fd707f3019807a94fd5139c04a7c0b9231280921e3ea939d13
+    dhash: f374f2bcae9e819283968a5c8a5e84c28f06c704ece8f520e9a8e930eea87b2d
+    art_dhash: d43eec36098f299b11d90691875305421a565a5a5a475e4f544a0cc90ee505e3
 - card_id: shamate_keep
   printing_id: before_the_dawn
   files:
   - role: front
     file: shamate_keep.jpg
     sha256: f30f5f0f2cb48908b2e702ec2ce39f110b30ae12a635d53bde4d28c126ac5d2c
+    dhash: b6f4b49cf83c806cc04ac0da829ac79cc29cc69cb438b538e938e018a698f698
+    art_dhash: 988e800e100e800880888019e219c059d0d18491a0b108b3c691c5b5c1f5c0d3
 - card_id: shiba_jouta_experienced
   printing_id: before_the_dawn
   files:
   - role: front
     file: shiba_jouta_experienced.jpg
     sha256: d8b70463e3eef82e02de37f1b9e8c424a1117d2a3d937c8fcf3e98bf0d004f0a
+    dhash: bb73b332a666b926fd129b0eb38697208f2e8d48d2b8c9a8e838e0b0e168f310
+    art_dhash: 66e70e473f273923e335ed10d909334d332567966f93732333222ee60eaf0f27
 - card_id: shiba_ryuba
   printing_id: before_the_dawn
   files:
   - role: front
     file: shiba_ryuba.jpg
     sha256: c7dbc89fc32c1f94f3452af743039be557c69f4fe98a5ee9ce554cf2ff593770
+    dhash: bbf3b1f2b1c6b732ab0afe6eaf8ea9faecfecd4cf2b0d128f8b0f0b0f0e0f310
+    art_dhash: 71e66389773b673667354a09b6c972c3dc6b5f2f7fcf15d151e95af648fe48b7
 - card_id: shinjo_byung
   printing_id: before_the_dawn
   files:
   - role: front
     file: shinjo_byung.jpg
     sha256: 338e0d596e7d8f25427fd766e00366799ab86d225e7762448c61e2af066e4ff0
+    dhash: 9b52b112844c810a86de86f69b4eb64cb65ee648f2b0d0d0f1f8f9f0f0e0f310
+    art_dhash: c0c40a64425c132e074926db64f7423306f30e4a1b46666e164c360d364da64e
 - card_id: shinjo_dak_ho
   printing_id: before_the_dawn
   files:
   - role: front
     file: shinjo_dak_ho.jpg
     sha256: 21b6849f58a48c818bff33e4fe8d6b74cb40f6e841457bea57439bb1277292e7
+    dhash: 9ad2b7529738a336893c827e934e815a81e6ed40f0b0d8e0f970f1f0f8e0f310
+    art_dhash: 263c27302733633a09380d3c115e00fe025f225f33cf63cb9369914d016509e5
 - card_id: shosuro_toson_experienced_2
   printing_id: before_the_dawn
   files:
   - role: front
     file: shosuro_toson_experienced_2.jpg
     sha256: 877746a9d6676bd31f8c7d8824ff63cee98f7b037d51e928c553c7391e21619f
+    dhash: be729e92886a954aea6af0a8eb68e9aae9e8fd68c2e8d568f9b0e9b0d8e0f350
+    art_dhash: 1a131d6b35693949a2695ae9c97be5b9f199cac8d268c329cba94949c9e8d9e8
 - card_id: shosuro_tsuji
   printing_id: before_the_dawn
   files:
   - role: front
     file: shosuro_tsuji.jpg
     sha256: 81817bd8a6d82c690994fcf5880e6535d1a9526ca86d597ed0803415ddf32cf2
+    dhash: be529e92b990f8b8e8b8c58ce5cce89cfcd8fd48f2d8db60f1f0e1b0f0e0f310
+    art_dhash: 7d987998f498f8b8f8a0d8fcd88c9d848d8ec5c4c4c4c484c58ef89af8daf8da
 - card_id: show_of_restraint
   printing_id: before_the_dawn
   files:
   - role: front
     file: show_of_restraint.jpg
     sha256: b45c07da3cf8e0edf463d7a46f9c1e61665b3757ca2c19261be540e6527f773a
+    dhash: f654e28ccd828a629e46b102b7cac938cb22e700d26cee88c994fab0fe807329
+    art_dhash: 1980a9808db32ce31e7113681d466ca36a0171416d8946cd2ec433d5993899b4
 - card_id: sly_deceiver
   printing_id: before_the_dawn
   files:
   - role: front
     file: sly_deceiver.jpg
     sha256: 544cb1803deb6fcb530953a18bcbe2a5953d42d7553cce80a0be86b3130c71f6
+    dhash: faf4fb18df18be42f98ad9c8f748a7c4ef04e780caa8e8e0d2c4fdc4faa07329
+    art_dhash: db08bb0c3e487e415cc194a96ba9f3ada9ccd9b4b44c666c6b7269d38f568e9a
 - card_id: soshi_komiko
   printing_id: before_the_dawn
   files:
   - role: front
     file: soshi_komiko.jpg
     sha256: 5a3391b554806cdc7c495c0a031428dfaef77796bb6188883e2c85091e70084b
+    dhash: bdd29d92c3cee7eec74ee44ce348e7c8e5e2ed40e298fba8f9f0e9e0e0f8f310
+    art_dhash: 9fcfc3efc6e6c7afc56fc76fc66f44ec456ce748f348a768c7c1c7c9e6e1e5e1
 - card_id: spirit_of_the_blade
   printing_id: before_the_dawn
   files:
   - role: front
     file: spirit_of_the_blade.jpg
     sha256: e888b0df845f591c39a896f6d5f7c431d14f8002b3b5ba213a2b491097ecc902
+    dhash: f4d4e6cc9f98fd88ff309ed0fcc8f0e0ef20f710eb50ea60f940f560fe806b2d
+    art_dhash: 1f48df88bf9cfd9cfb84ff34ff38fd887ed87cd0bce2dcc478d8f0b0e0e0ca70
 - card_id: spirit_of_the_shadows
   printing_id: before_the_dawn
   files:
   - role: front
     file: spirit_of_the_shadows.jpg
     sha256: a9957816af7830a92876b6a3aa3bfb648ed957486e7c80d21bfa0d8b98d19c97
+    dhash: fa9ce5ce8c7cc0b890f2e0f0c1b8c18e8b8af710eca8fae0db64eda8fa80772d
+    art_dhash: 1cec087214760cac80bc42baa2b192f1c87820f821988128016c018e018f0385
 - card_id: spirit_of_the_truth
   printing_id: before_the_dawn
   files:
   - role: front
     file: spirit_of_the_truth.jpg
     sha256: a1901d50c3d0819d925b746c5b6996498a81c063025c38bb2782ca60aa1c44b1
+    dhash: f4d4e6c4e8d6e964c3e49af2cf6acfaa9f08c704d940d640c918f524fa80772d
+    art_dhash: dce3d9c3dbd3db73d372c76296f2abeb28e834f976389f34af65ada996b95471
 - card_id: spirit_of_the_warrior
   printing_id: before_the_dawn
   files:
   - role: front
     file: spirit_of_the_warrior.jpg
     sha256: 675f2d58f931943dce52b0cae3578fca94b07788f05d3c459071f8fccdac80da
+    dhash: fad4ee4c9ebca6fceee4ee528e5ace28df04f710c708f160cd54f360fe807b2d
+    art_dhash: 9dae349e361ed53eccf4eef6def24e63de739e712e591f6d1e6d7f259eb486b2
 - card_id: stockpiled_resources
   printing_id: before_the_dawn
   files:
   - role: front
     file: stockpiled_resources.jpg
     sha256: 1a2bcda2bc83a5eb1450152f12b8de53df1ac111737e3df8e2ea77d0cc64c46c
+    dhash: f874e4969ce49c26b276b98ecb348362cb0ed714d6c4c4d8eb80dd20fe806b29
+    art_dhash: 9c395c7238e8383319172c5766567316629632c75a5e9b388723c7510724078f
 - card_id: stolen_merchandise
   printing_id: before_the_dawn
   files:
   - role: front
     file: stolen_merchandise.jpg
     sha256: 27439cd80840aa32075e471d8140e288f55dce6a5d1df16bf109598c0a4cd0c4
+    dhash: b2e4e2548b8caf0edca6dbaab92aa62e9b26e338d4ccd2e4c8f8f570f320f2b4
+    art_dhash: 03a7838737871f839f039d831c834c5a7192639473b663166120e590d813ce13
 - card_id: stone_hewed_shrine
   printing_id: before_the_dawn
   files:
   - role: front
     file: stone_hewed_shrine.jpg
     sha256: e4bbe83a652a77d1a02b2c4780b1288a31f8638b0c3df56bf86cc37331d31742
+    dhash: ec94aa5ee55ce7809dc0be70de18ef84f550f960f2b0ea08ff40fb20f490e2b8
+    art_dhash: 8922dd0eefe8cfc8cb8087801dc238f03c703e30be1c4e1c9f8ec987fe92b848
 - card_id: strength_of_the_mountain
   printing_id: before_the_dawn
   files:
   - role: front
     file: strength_of_the_mountain.jpg
     sha256: c690b5bc86f092ffb3e4e4abbca98306962e3054d2f6a596cdebb4a719befec7
+    dhash: f8d4e34ab96ceb3ee0e0e1f0fa70bb6cfb28e360cea8ca54ea50f920fe806b29
+    art_dhash: 4b66737ef356d33b93b78b27caece8e8e9e8e9f8f2f8f674f678b36e7323f32d
 - card_id: string_of_victories
   printing_id: before_the_dawn
   files:
   - role: front
     file: string_of_victories.jpg
     sha256: 978541be3f0def87908155260bd1cbdcc54ea88a5ba167fa99a6570797487112
+    dhash: f67ce59cccd8dd9cf518ee16a6728ce2ef00e700f580dcc4f942f940fe806729
+    art_dhash: cec8984c9acc999e389e2aae694c7918fa19da19cc0f5e1956f11af11ce0cbc0
 - card_id: taishuu_experienced
   printing_id: before_the_dawn
   files:
   - role: front
     file: taishuu_experienced.jpg
     sha256: 2d9eedc3a6bf8bacc9cd2287ec40bcff37cd141b9c11fddc9a6732dd9d6189bf
+    dhash: b9d3b8f2819e90b8f0b0f31e8d7e8174a54ecd48f2b0f0e0e278e8b8e8d0f290
+    art_dhash: 019f099f019e30a830b470b4f311f31f5b2b5b1e91362976f5373b5668e7e54e
 - card_id: takayuki
   printing_id: before_the_dawn
   files:
   - role: front
     file: takayuki.jpg
     sha256: aeb98bdecb6410616afe8e6cb61d8cbfc96db786d5f7dfb5fff29a4909898ce8
+    dhash: bbb3b43286028c7e80bec53ea53c893c844ee168d2f8d1b0f1d0f390f160f210
+    art_dhash: 0610160b1c6b1c5d047640ab423c8d1e8ca649b66f3a3b3c291c0a9c0d4e8ccd
 - card_id: tamori_shosei
   printing_id: before_the_dawn
   files:
   - role: front
     file: tamori_shosei.jpg
     sha256: 7bad58f8f5f678acc390665a564f734402d10d54b8308bde6f13e9cee4e47e96
+    dhash: bc63b332f6b48f1c8ccc9c8e944ed0c8c50aed48d4acd968d0b4c974c8a8e310
+    art_dhash: 6ab79a963b140b1e1a4c5cc658ce489e089e4a2e444fe945a8d4c794cd4d0bb6
 - card_id: temple_of_purity
   printing_id: before_the_dawn
   files:
   - role: front
     file: temple_of_purity.jpg
     sha256: 06485718c8af5a08c204f5afc2b8dc308d4076b26f195455f237192ef5056901
+    dhash: ad54e39c98dc9c5cca4ac86acc48ce0af3cc869ce498f658c6ace218b698f6d8
+    art_dhash: 9e1a8e1b8e1aa41a959ad49ac492c412cc1ace0ace0acf1acf0ac78ac782c1d0
 - card_id: temple_of_the_seven_fortunes
   printing_id: before_the_dawn
   files:
   - role: front
     file: temple_of_the_seven_fortunes.jpg
     sha256: c149bf6b6877282181b00acc79523f65f44ea2e0e8e118a354ccc6343f2cb1b2
+    dhash: f14caf60fcc0bae09e9694969aa6d614c714f8c0fa10ff40fe10fcc0fe40e2b8
+    art_dhash: f980faa0f96075c0337a6ab236d33d1324d2fcc83c8337b33793a70aae0aae0a
 - card_id: the_agony_of_her_gaze
   printing_id: before_the_dawn
   files:
   - role: front
     file: the_agony_of_her_gaze.jpg
     sha256: 7a19dc5670e3b90041f8eee8d9561eb65e37e9f50fdc87febac59aee85fc9a44
+    dhash: ba54ab52878e9f86d6c6d47c9be68f0ec63cc6dac9aec5a6c996c9a2c49864dd
+    art_dhash: 178d07c62706b7c7f9838fc3ae8ba6c4ac5e1dbe19b31ae33fc32f8f0f0d8e2e
 - card_id: the_crimson_mark
   printing_id: before_the_dawn
   files:
   - role: front
     file: the_crimson_mark.jpg
     sha256: dc4a23a57e10ca1bbcb9771c268178f4a4ac8bb89d3737d1fc5f5228278cba39
+    dhash: 9dd39a428a40adf09be0c720dc72f078e1b6d960c0f8d0d0ccbce17ce8f8e0d8
+    art_dhash: 524116608c784bf033e036e259609f30b610bef15873b07c307ce07a80f3c39b
 - card_id: the_great_death
   printing_id: before_the_dawn
   files:
   - role: front
     file: the_great_death.jpg
     sha256: 1c49c5a68d48bf8bf1d1dfae8198f9c27087e659544df4732ad36c946a6ea50e
+    dhash: bd22b492f380ebe09ee0cdd8e2fc89d6ee3aed48f690fa90f128ff60f3a0f310
+    art_dhash: d5a0f3c0e7c0cbe096e012e01cf05d98d9c8f2e4e6fcab7e3dbed6c3de315ccf
 - card_id: the_killing_grounds
   printing_id: before_the_dawn
   files:
   - role: front
     file: the_killing_grounds.jpg
     sha256: 87b726074162e806aff427dc03d1993ea7f831231d477c7b1a281f02596fbc4b
+    dhash: e9b4e5c4fc02fc02d982d69ade84fbc4ff22e540c680d6a0e728f530fe80632d
+    art_dhash: f909d801f801fc2170c134c1370bb18bac897e09be1afe92bf86f306eec2dbe1
 - card_id: the_price_of_honor
   printing_id: before_the_dawn
   files:
   - role: front
     file: the_price_of_honor.jpg
     sha256: 8da601a293908864d22a69149fabaf35275bfd9a88ebbbd344132021b7c57af1
+    dhash: ed94e48c9d489f08df04dd44ddc099b0db08e540de30e8d4e920fa10fe806f29
+    art_dhash: bf487d4c3d543b003f0e2f062f063ec2bd439de39d62bd4038b0385871d8b99c
 - card_id: the_red_hunger
   printing_id: before_the_dawn
   files:
   - role: front
     file: the_red_hunger.jpg
     sha256: c85971bfb6978608f82f35a5e99864727d5d58f3f0cfe5efc264792928791c9f
+    dhash: b952b512e770b7e499cce99eadbcbdaee78ee568f2b0dad0f2a0eb28e2a0f690
+    art_dhash: ccd8cf696f7273e474ee19ae318cb313cb9e1f9c1db859b87dad7e8d378dc5c7
 - card_id: the_second_feint
   printing_id: before_the_dawn
   files:
   - role: front
     file: the_second_feint.jpg
     sha256: 0c99e308a8d8ab67abf9f06839753c0fd88d755443b325fdc018ae19bc23626e
+    dhash: f594f5ecbd10fe10bf02ee42cf46af82ef02e780c728ed58e558f130fe807b29
+    art_dhash: fdc03f3adc9aec286e903ec977916c02de05dc459c439e3317937781dd91dd11
 - card_id: the_sound_of_thunder
   printing_id: before_the_dawn
   files:
   - role: front
     file: the_sound_of_thunder.jpg
     sha256: 3e3678f63116f51bbac334cbf492f815a8b33b5d8ad24ba78aba9add022a6c66
+    dhash: fa14eacef1a8f0acb4a4dbb4eea09a64bf04e700db44d8d4e530ed20fe807329
+    art_dhash: e1d065dcf4b5f4b7649760866ca265b2b1baf69af292dab09eec7368966a6e6a
 - card_id: the_spirit_of_knowledge
   printing_id: before_the_dawn
   files:
   - role: front
     file: the_spirit_of_knowledge.jpg
     sha256: 09ea7a332844c12cc9aa417126e86900a0b874297ad266e0bb8f3f77d912a89f
+    dhash: faa4eb8aa7a69b9c9b9c9b1e918cdc80df06f710fa08eb28e920eb68fa806b2d
+    art_dhash: d7a5cfb7c73339333a9e3b8e338e231e2f4f33cd759f3586b1a293d41ca4bc2b
 - card_id: the_tapestry_perceived
   printing_id: before_the_dawn
   files:
   - role: front
     file: the_tapestry_perceived.jpg
     sha256: 10f17f1aac347c4eca083535652e27ce97399cd000e48d00023144fd1afaacd9
+    dhash: aa14ed46e73ad61cc718f158f750cdf0e5d8e4d0c4c8be82eb22fd60f4d0e55c
+    art_dhash: 46354639ce3c0e1e2e1e3e0e2e0d0e5cbb5df0cce64ce7687a48ab7099dad5d4
 - card_id: the_world_disappears
   printing_id: before_the_dawn
   files:
   - role: front
     file: the_world_disappears.jpg
     sha256: f5ad3013297a23d69b9dcc43d23fee72dea3968dd8d13b8184309e0bda632a95
+    dhash: fa74ea9eea78ecb8f9b4cc888edecf0cdf04e160da50e880e528f920fe806729
+    art_dhash: c368c378d0bcf4f8d9bcd9b4f196795aa99c98ac5cac0e4e3edb1f171f271f0f
 - card_id: thoughts_of_wind
   printing_id: before_the_dawn
   files:
   - role: front
     file: thoughts_of_wind.jpg
     sha256: f40b711ab98d8b3cbcdf32d1f412cd2ab6e376297a7cc8e911ab70c32eb2b40d
+    dhash: f6b4e1dce63ee62acc1ad298d6b8b43cbb2ae540d528d454ce20f920fe80672d
+    art_dhash: e617c63fc53bc50fc60d97158c3d8d1eae4a9a5c349c249c24da34de641e729d
 - card_id: togashi_sakata
   printing_id: before_the_dawn
   files:
   - role: front
     file: togashi_sakata.jpg
     sha256: a3491ae1cfad8bfc2d8fc06c7e8110796f27bdfb6f2adf0a553d5b7e2554e129
+    dhash: bc73b332f0beee8ee08cc08c8886b00e9016c348e2d8db68b350e12ce858f310
+    art_dhash: e0bee89ec096f716d885e085e2a4c0c4848d09821aa67296769660063053109b
 - card_id: too_close_to_home
   printing_id: before_the_dawn
   files:
   - role: front
     file: too_close_to_home.jpg
     sha256: 0d471ced1d6fca1484ecfa676faa482136b7d9c251f8cc7fb9c6eee0872d1e9d
+    dhash: add4a694df0099c8bf04bd329c38dc18ee9cc69ad9aec58ec5cee1b2c4d864dd
+    art_dhash: 3b88bfc13b84316d39c02b806f821f335d2371317918b838183d983d7c8cdc8e
 - card_id: tsi_weapon
   printing_id: before_the_dawn
   files:
   - role: front
     file: tsi_weapon.jpg
     sha256: 45688d1e9c3b277522955ab6e4d653cd2f456936a80c78408bf47e2d4dcc6cde
+    dhash: 9bd29932b6e6bce4996c9372f938f8caf902c168ea78e4c8fe00f920f0b07b15
+    art_dhash: 6a736cf36cf3ecb25caf532e332721aa2319a3f9f13cf10372e5c9859ae1f0e1
 - card_id: tsubute
   printing_id: before_the_dawn
   files:
   - role: front
     file: tsubute.jpg
     sha256: 6b6380c99768365626f461733721185047af76968c7411cc4a6a3bd7620167eb
+    dhash: 99f29832c9cac9b0eef8e25c82668cb2f91ac328e2d8de54c658f6a0f0b0733d
+    art_dhash: f3c093c5abeda3d9d1b0c8b4ccdcce78c66ce6ee866f577732731cbb199d21ad
 - card_id: tsunami_tattoo
   printing_id: before_the_dawn
   files:
   - role: front
     file: tsunami_tattoo.jpg
     sha256: bfa4702b8048d53fa7d6ad509d6f6c626e7c41547c3555ed883588adcc7c9a19
+    dhash: f634f388ffc0eac0fb48db60cdc69d489b22e320d228ccc4da54e988fe807f29
+    art_dhash: ffc0ffc0efc0ced0dac0d24676c4b364b366bbd0b97189451dd339c6394d3939
 - card_id: tsuruchi_yashiro
   printing_id: before_the_dawn
   files:
   - role: front
     file: tsuruchi_yashiro.jpg
     sha256: 94fd8b13e143ffef7c84127215e196b1bdd3101a81a2f0e93db2a3dc216f4c4e
+    dhash: ac52bf528c76c0b8f896b0b6a11ae0b8e490ed48e2d8d470dcb8e17cead0f110
+    art_dhash: 4cf6987b94a9819cf1b6f193709370b2303a61194519c758e369bca9e49cd632
 - card_id: unorthodox_attack
   printing_id: before_the_dawn
   files:
   - role: front
     file: unorthodox_attack.jpg
     sha256: 92d00d5ef6643565d9bfc0368f51881c4e693a0436b149bec7daf6c20f7e84cd
+    dhash: f9d4e1cce9e092e089dce5d2e3fec55ec706e700f560f540e6a8f320fe807329
+    art_dhash: b9e4d9e8c9f1d0f033c42ad813d859ffcdf88de98b6747ffc2dfc16f8baf8f17
 - card_id: utaku_eun_ju
   printing_id: before_the_dawn
   files:
   - role: front
     file: utaku_eun_ju.jpg
     sha256: f40c6738dc71cfcdfebf8ffff13a0b0cc66d79a11daa61a71db2a01f1d64b602
+    dhash: 9952bfd2cda6bc4eef1cc38e81c6997adcdcd940d298c8e0e2f8f1f0f0c0f310
+    art_dhash: 6dc28d267136fc4e7c4ee51ece2dc72d818b81cb09e619ab1b7f387d08cd98d4
 - card_id: utaku_tairu_experienced
   printing_id: before_the_dawn
   files:
   - role: front
     file: utaku_tairu_experienced.jpg
     sha256: df1867fd9605354a0aef92a91f38a176b091f0ce00de2f07c2c07d380138a942
+    dhash: bb72bb32fc18cc38ed18a498ea78f270bebcf94cf2e0f0d0fbf0e9e0f0e0f310
+    art_dhash: 8c1cec1cde5c9c3cd89ccd0cee0c649cc4b8d23c3378e27afa5c765c7abcaef4
 - card_id: vigilant_riders
   printing_id: before_the_dawn
   files:
   - role: front
     file: vigilant_riders.jpg
     sha256: e29525f9a96741f6c0aedfac75aab7700626f856dff1d096e509db2725284011
+    dhash: 99339992fa34983eb62283a680dec0ccc056d968c0f8cadcd5acc8bce0d8e0d8
+    art_dhash: 761a332a783b331f36292ab1e6b302b309bb08ab02dad0ebf14e94d694cb80eb
 - card_id: visage_of_the_orochi
   printing_id: before_the_dawn
   files:
   - role: front
     file: visage_of_the_orochi.jpg
     sha256: b59467c47ac14ec8edad693c6dfd2a9135df1845a93b45f34fe94f7424a0c101
+    dhash: f4d4e2ecd2acb0ec986ec09ce06ef5c6ff02e320d688f960e940ec10ee887f2d
+    art_dhash: b2a6b2a6f2a661a6a5ea78e770e7216f918e808ec12ee06de063e5e3e1c6f941
 - card_id: words_of_consecration
   printing_id: before_the_dawn
   files:
   - role: front
     file: words_of_consecration.jpg
     sha256: c2e892c81cf94a9538c71951a237b89684c7e0f4237fcd89304e73210f3db299
+    dhash: bad4ee96fc70f8c0bae0e0f0e178d0fea55ce490e9a8e618b552f1a0f4d0e558
+    art_dhash: 5d28ed30f0d4f0c0d4c1d4e07aa0b4f0c4f888d090e88361807ea1be21f901f3
 - card_id: wrathful_dead
   printing_id: before_the_dawn
   files:
   - role: front
     file: wrathful_dead.jpg
     sha256: 88c2b94af8a5fb0c896ae76b251b52d43c16e3c8779b7d78535a4e4c498f885f
+    dhash: bd629492e32099a0f4d0b9c6b18ea44ee43ced40e6b8f160f1f8f9b0f5e0f210
+    art_dhash: c73057b05ba039a228ca6cda65b271e279c671c63727e36764e3ec4ae53ecc38
 - card_id: xijkt
   printing_id: before_the_dawn
   files:
   - role: front
     file: xijkt.jpg
     sha256: b9f8ad8349f04f9cf44ed7239b80c48b5870766a74c9e65bb40cf594001b974d
+    dhash: b8d3fcc2de40cd36ce9ed26cd9daedc4bb70ed60e6b8c968ca58eabce850f210
+    art_dhash: 5e00bee89e7215339c9b8e9e8eaed6ee636cb3cc99d9d992dd944e6c62d0ba78
 - card_id: yasuki_dokansuto
   printing_id: before_the_dawn
   files:
   - role: front
     file: yasuki_dokansuto.jpg
     sha256: 958c10baae48f2eb417eb6455e0a2e248e35a2549efa38a3c7b22cdb14ffdb40
+    dhash: b8c2be329ab4833e8738b254c696a7aa864eed68f2e8da60f170f970f0e0f310
+    art_dhash: b2b694b602360a370b1e47189d6d2226265ba6aa8692cd336f932eab064f828f
 - card_id: yoritomo_sachina_experienced
   printing_id: before_the_dawn
   files:
   - role: front
     file: yoritomo_sachina_experienced.jpg
     sha256: 1ad2b3a35c6d8c0ec3e7203c23e96685b0d784fdec705cca91a804230ab86160
+    dhash: aa52bd529bfe9efe9d3ea696a698a7d8b5b0bd60c2d8d470d5b8f934d9d4d350
+    art_dhash: 39fe32fe3afe3efe3cfe3d7e3e1b439344b7449945d847cc45cc479c75b16bb1
 - card_id: yoritomo_singh_experienced_2
   printing_id: before_the_dawn
   files:
   - role: front
     file: yoritomo_singh_experienced_2.jpg
     sha256: 85c1b64c0740fca2460c64765cadfe139115d3863c600095efac1ed0e923da6b
+    dhash: af32bd12fc4cef1cffbcc6b09f708e46830eed60d2d0c478f4b8e938f8d0f310
+    art_dhash: fe4cf84ecc1ecf1cf71e7ebec7be949a97b83fb01f723e72fcc21f8633060f36
 - card_id: yoritomo_tarao
   printing_id: before_the_dawn
   files:
   - role: front
     file: yoritomo_tarao.jpg
     sha256: 24844b9690d4172a5a19bf53ec39ffea93d0b1dea8c2f6d35df4abfb1fca36ff
+    dhash: ab729e92930c91249146958685e485f08c88dd68d2f8dc68e8b8c874e968f250
+    art_dhash: 2a56330623a623260b461b421982158205020de255e615e40df02db02d810c85
 - card_id: yoritomo_zinan
   printing_id: before_the_dawn
   files:
   - role: front
     file: yoritomo_zinan.jpg
     sha256: 371c5bd2a9636a574588b765479a75c88875be8b931e4b0ea102479668e3dbb4
+    dhash: af72bc92a73af16ec576c076a664adc69d92f548f2b0e478e0b8e130f0e0f310
+    art_dhash: 4a7f21bfc53ff16e7374895388f39276f134612465646ce64d471bd31f993901

@@ -6,609 +6,813 @@ images:
   - role: front
     file: a_samurais_soul.jpg
     sha256: 656730c1442fc0a033eb887b73d9d47adc157deb3b5c1162386a8eef5d6dfb6f
+    dhash: 9a9399e285e4f8f0c47085d0c470e1b0c338c128e0d8eba0f610f920f0b07311
+    art_dhash: c1f20df27ce0f0f0f0b09578a57845b8353887c88e48c82891f8d1f8d1b093b4
 - card_id: akodo_kurogane
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: akodo_kurogane.jpg
     sha256: 49d4ed54063654041d64819a2ce76d574e75153c4c8971a59b836142753af47c
+    dhash: 8cd3aeb2998c9d648192c332a0f0a39c9252d140f2f0f8f0f0f0d234d960e210
+    art_dhash: 36803b8c3d645d661b311192a31a030a42bb40f340e849d84b152eae276ca24b
 - card_id: arugai_no_oni
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: arugai_no_oni.jpg
     sha256: 3db99e45e1f17c1ef2a30ce9f3c46e8ad353d697699e8135a2e0cf9e6f31e0ab
+    dhash: b492b552b250b2b8b798b0989998e9c8a22aed48f290d4d0fd40f940d2c0f310
+    art_dhash: 666922c923b8249d13992ba92b29a3d92a8938e931985dd86948da2b46380627
 - card_id: attacks_and_battles_part_1
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: attacks_and_battles_part_1.jpg
     sha256: eee7f82f280652b3e737ed3ef08e7fb68c18f58a745ac2ed0d2db929bacb56ef
+    dhash: ff001cef308126711ee3538b86cfc4dd067b9e6b8f550e51136967e984dd634d
+    art_dhash: 72c6b1d4ec946779deb85d6134e12ec9b289b39566451cce154b886e38ea3dd5
 - card_id: attacks_and_battles_part_2
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: attacks_and_battles_part_2.jpg
     sha256: fb41b415d9e3c3ce2bcaf1acddf3213ad04a4549250d8ed397e6fd8fb60d3bba
+    dhash: ff001c6f12a52ed319f326c3accbc4dda6e99b6f9bd516d30b6f67e984dd634d
+    art_dhash: 72e526cafad96529ceac3d617b7125d9dbc895a9554dcccc58e59aea04de55dc
 - card_id: back_to_the_front
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: back_to_the_front.jpg
     sha256: f9e8336e9228d62e24ba0920b71bd497d1c50fc19988c20bb107ac34276e2ba5
+    dhash: f554f64cbc72e4e2bc1a8b52e656e2c0cb02e700da68ea68cad4fa20fe806b11
+    art_dhash: 7f587c796db9ccf1cc3344195c8919291869de58ce19e656469ba6c4c0c090a1
 - card_id: bayushi_kayama
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: bayushi_kayama.jpg
     sha256: 6ab40708295dbfae82d9cfbdad6c3841e241f75a6540de8ece2a0c21b9e57a2b
+    dhash: bcd29f52fe6cbc30bca8989ec1ced9c6d9d2ed50f2f8e1b8e3b8f9f0f0a0e250
+    art_dhash: fc66f044fc587d983c307c2c5cbc188e91df83d785c7c9cfd943b9c1b9cb8dd9
 - card_id: bayushi_sihaken
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: bayushi_sihaken.jpg
     sha256: bbc6cfb570505663eb3e16466a9cc23c7d8eca611bc45bc36319db1b7253ac4a
+    dhash: bc529f329e2ebe3ed35ec9e6e1aea9e6b6c4ed60f2d0f9b0f8e0f9a0f5d0f310
+    art_dhash: 3e2a1e2f5e2f7637563c333ed16f91e35b67c9cfe1b76da269a671f672d66cc1
 - card_id: bayushi_tsubaki
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: bayushi_tsubaki.jpg
     sha256: c7701d0a2439855356b865dde7e33c0d253f0d050a7587d2611f9bc27a329b8f
+    dhash: bc529d32b9ecf8ceb5f0b914b638ba4ab7c2fd40f2f8c120fb98f1b4f1e0f310
+    art_dhash: 69ee69ee51ccf0cdb0dab3d86df469147b3c329c263c3768726b6ae62ec36fc3
 - card_id: breath_of_the_dragon
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: breath_of_the_dragon.jpg
     sha256: b91c9a1649a2c58f8d59340b30cad4afff723a68c69a8ba5f12a160479efb6cb
+    dhash: a8d4e3c6e1e0c35e834ce338b130a8b0a45ee550d4acba52e920f510f4d0c558
+    art_dhash: c7f0c3e280e7864fa74aa34a036a112c903c4618673863306338d0b944d94861
 - card_id: celestial_edition
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: celestial_edition.jpg
     sha256: 610de671cdc6f855f741f76fd1cbde24a66a712ddc4b48aad0e7db5b8787b7cd
+    dhash: ff00ee50f372f338873ce33cf33ef13ebb6ebce6bf22bf828fa68af4ae9cf300
+    art_dhash: 472cb29bc2b5c73ce6bce6b807be071f879ec71ff33ef317f31ff30ff32bfb5b
 - card_id: celestial_edition_mega_game
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: celestial_edition_mega_game.jpg
     sha256: 404c9102c45001bf297a89a808b890b47c2bda98ef208f7b4aa57a808780bb9a
+    dhash: ff00f254fe92fe1c9e1ec13cfc2cf89ec31e85389470c8a2e036aa4ef380f300
+    art_dhash: fe997e45f924ff1cfe1ffe5f7e4f1f1e871ee31cf8fef81ef81fbc9bb68fc79e
 - card_id: chuda_fukuzo
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: chuda_fukuzo.jpg
     sha256: e162cdb565631d953edecf8be3f6decb6237922915f0472ed1a631425ca35069
+    dhash: bcf3b9b2f182f5f2f2f0d678b43cd48ec196cd48f2d0d130fa58fab0ecc8e250
+    art_dhash: e323e193e1b1e5f0b670e0f1b459a46db464247ea43ea41ea52ea5ae81b7439b
 - card_id: collapsing_bridge
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: collapsing_bridge.jpg
     sha256: ed2eddbf4cd117eb05dd0393006edc01dbf9c4344f8cdf33978434f9586457b4
+    dhash: b2bcf24cf060dcccca80c39a87a2f932bb22e320ecc8e8e8e1b8d1a0f538fab8
+    art_dhash: e4c3e370c239606678a23ac022a1b280a0fca98e878e03b513b04fb8be38d031
 - card_id: daidoji_harada
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: daidoji_harada.jpg
     sha256: 7fb4a37aeb6a0ecd6a1672a5cacd3e8d3a5bbee53533bb6a6989af3d71289aa9
+    dhash: bcd3b512ce60cc24e2b4c5d8d594e8f2ad8aed48e2f8c8ecead8c194e970e310
+    art_dhash: 8e700ee08c32a932e8b4e6b4c036a9dd80dcc58cd1969090c8d859fb589989e5
 - card_id: daigotsu_oki
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: daigotsu_oki.jpg
     sha256: cc50cbe4425b52331166f3e8b95cd0398d9c75e4126076766badc144be43f416
+    dhash: beb3b192ef06d704cd4efd66dd46bd46bc6efd40f2d0d2a0fa58d8b0e4e8e690
+    art_dhash: cf06cf02cf06e706ee46dce7dca7b922bd62bd63bd433d43b553754a7d6a6c63
 - card_id: daigotsu_shinjitsu
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: daigotsu_shinjitsu.jpg
     sha256: 61d30880431dd218dde6fdd0f12e4b9c6990f08b2fda16a2271e161a63f56f1b
+    dhash: bd53bf3a8772d794cb60bada968ab790b300fd48e2a8e5a8fad0e8b8e4f8f310
+    art_dhash: 077147f1069aab92db759b75deb2eac432591ac166812f953f093649a788b701
 - card_id: death_at_koten
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: death_at_koten.jpg
     sha256: a0ee923c31fd5805d061806e7e48effed6ec534c42b24d670c8a7b5d54293687
+    dhash: ff00fa66db4e992e993aa8d6eefaa3b0e65a9846e420c598ec98ec78fd98f300
+    art_dhash: f367b16fad453dafbb2f712e312d73bd589bdcdbd469ce69cadd439a4399ce99
 - card_id: delayed_arrival
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: delayed_arrival.jpg
     sha256: 93bab019a3e51dceebb2876d690a809561e5561e0f3555d27be576bdf2839b76
+    dhash: b754a18cacca9cc6ed48e4d8e698ecc8f698c69acdaac5dec5dec98ac79864d8
+    art_dhash: 882e8ced4ccd2ccb2cca8846cb6cc9e8ecc8cccccaacca2cca6ce868dac4fcc9
 - card_id: do_not_turn_your_back
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: do_not_turn_your_back.jpg
     sha256: a18036cae43e25acc530e19ada611ce951bb849faa5cf78d1da982bca37bb515
+    dhash: f1a4f692f540f8c0f3c2e7c4f322f7b0db0ce540e5b8f4b0f9a0f330fe807311
+    art_dhash: ee08eb00f860f8e278e0d0c1a241a3828f84c4c6f722f7a1e5b16d90e31eb196
 - card_id: doji_kato
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: doji_kato.jpg
     sha256: 8aca6f635916b3563c6e7ef610ec31795894444d062ceba4342b40dc636e08b1
+    dhash: baf3b132c3a8e3b8b87091fc83e6f3b2f2d0f150e2f8d2b8d1d4eb58d264c370
+    art_dhash: 0b6083a4c7ace6947ed8787038f833fe33fc03e623a641a355a95599e4d8e4d8
 - card_id: dutiful_yojimbo
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: dutiful_yojimbo.jpg
     sha256: 3e47b881f731e652c740e0f4c6027e0b071fdc9c2e673929507c12c2b31d2b81
+    dhash: 9d7399329c2a9e2e9c26ac32a626b634a430d968c378e2b8f9a4c8dce8d8e0d8
+    art_dhash: 781d5c155e173e063c311cb35c121c314c31ce336e36ec362e336c308d324c30
 - card_id: earthen_blade
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: earthen_blade.jpg
     sha256: 2d32edf80a3668b24be5d2cae83c8605f617b6c86df4a6e4ee035f0c9d2acdca
+    dhash: babcf18cf48cfec8b748eb24cfa4df24c45ce330e228d2a0dd44f920f4d0e558
+    art_dhash: cd86f486f88cfcc8eec8fe4a7f4ceec45716973695529fa29fa22b26ba26bc76
 - card_id: elite_archers
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: elite_archers.jpg
     sha256: 14463c054584e4eebb4fa9aaccf0ff29fd692f2163249f40065960cc8a04985a
+    dhash: 9b73b932edb6fb76eb76c9accd7ebcfad5aad96cf2f0dad4e178c9ace8d8e0d8
+    art_dhash: db97f3d7f75bd67bdb7b515bd95799b699de997b5a3b6c367c7dd8bbedb7ad79
 - card_id: espionage
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: espionage.jpg
     sha256: 7acc0bb6dd9da9ec20c797dc493516d2252ac7aadd8f45dcd375fac178fd9060
+    dhash: b9d4b8d4ecf0bc78f8f6e83eee76f626aa1ec69acd9ac5dacda6cdeac79844d8
+    art_dhash: dddaccd05cf0986cf869e43374f3d0b7d83fd87fda6b9a2a962ab6334e135823
 - card_id: fall_back
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: fall_back.jpg
     sha256: e0865756ccc4f65df761a22ba2d9498b7b1fadea707206d1be6c32123487a01b
+    dhash: f8d4e95c9d9eb5b6d6f4c666c434ab2c8f20e700fc90d554f242f920fe807b11
+    art_dhash: 19bf3d9fa99f21b7c53bc3bba4daa46ba62b8ea60ca64aba4a2a573e57345434
 - card_id: family_histories
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: family_histories.jpg
     sha256: db61ac3e68b2096b0f5de92124e21918a048f29f338fc79da18dbe96e8737016
+    dhash: b56cf12cfff0ff80bf80fd04f638e012af26e320ecc8e568eda0f920f320f2b8
+    art_dhash: 7bf2fcfbffd8ffc0ff80fee2dfc07f817c81fb01fd83ee0cce18ee26c83cc069
 - card_id: fate_cards
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: fate_cards.jpg
     sha256: 3f9c8c865942cc2a00ec470baf3921ca726c6a014ea5b356b6213bb776f18479
+    dhash: ff00113514c93d5318c3198b2c9b9cd5156b2ceb99bb9ef50b6d67e984dd634d
+    art_dhash: 72d274c438cce545ba2428792ad1adc832c9f5d5a5adcca8a89a2aea68e871ad
 - card_id: fields_of_battle
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: fields_of_battle.jpg
     sha256: 70b2387fdd7c59a46f61c1287b2a3499341873a7f575395058de9ceb9ad9837e
+    dhash: f32cf198dee0f4c6fc44fc04fc0efc18fb02e540f520c894c668f730fe807b11
+    art_dhash: b9e0b4e0a4f2e4eafdcb9cc5fc427c423c42fc06fc04fc09fc07bc1ede30f8e1
 - card_id: for_my_brothers
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: for_my_brothers.jpg
     sha256: 2467ca6aadb19e9e22191ca3a4254915b2a2634e87b0a222b2bdeb277af61d8a
+    dhash: f554f55c91b0aef0a3d49456ee16be26bf24e700fc40eba8f450f9e0fe806f11
+    art_dhash: f960f19017905e904af85efc57da6dda35573d5bbe13df17bf0b7c8b2c277e2a
 - card_id: forward_reconnaissance
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: forward_reconnaissance.jpg
     sha256: 35ef89005988dfe1822b58829d348a8feb3d28f80319431ab7706b15e870f163
+    dhash: f8cceaaeb6b884b8a738829692a4f2c2df0ae500d488cd64dc50f5a0fe806b11
+    art_dhash: c6b4eeb464b805ba492c4b2ecb2c47ad47a986b7029b369776c6e6e1e6e1e46d
 - card_id: frontline_encampment
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: frontline_encampment.jpg
     sha256: 559e48e41b0f715647afe5e7673293dc08868b02f49de6237e464dd5a451d164
+    dhash: aa52e50eb18cc5c683d6e2cecb56d54c9b2ae320ecc8ed48e8b0e2a8f320eab8
+    art_dhash: 8f81638341c283c50ec319f603e40be98ccd88c5aae716aa276f2f6b2d066d4f
 - card_id: glory_of_the_empire
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: glory_of_the_empire.jpg
     sha256: 76ea0b1e04d098629816299472a893c11b9a3db7140581ab30f7212f55538652
+    dhash: ff008d7e96ae803cca3cc1bca15ea13ec99ec88e8194c476860eb21ed534f300
+    art_dhash: 213f22b6ae56175644371c3e2c1e929e979e218ee027404a490c490f4917030f
 - card_id: heavy_regulars
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: heavy_regulars.jpg
     sha256: 88fabb1314f5886176d7747cff2e277c8804790ab54e18c955da614961c8e5f8
+    dhash: 9ad39b32e538c1988198812ec08895b2e132996cf2f0d5d0c1a4e9ace8d8e8d8
+    art_dhash: c52a811d818c058c01ec01aa032b236b0123028c989c01a869b8a131e1191b13
 - card_id: hida_rokurota
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: hida_rokurota.jpg
     sha256: aa89ba0705ededdc51410718309d47d32a8b6f662f7a5d749f8b7f96916b9995
+    dhash: bed2ba3285fe87fe85e6a7c6e6f6e6dec792e580f2b0f070f920e860f0e0f310
+    art_dhash: 0bff07fe07fe0bfc17e409e3093b0fc36ff46deae6f366c7cedcc79ecf93838c
 - card_id: hida_shinko
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: hida_shinko.jpg
     sha256: 2a44862661f6985cefed52abdda9f286b6e178ac92187b83bf0b5d31bc9c97ee
+    dhash: ba72b832c04c9016c61ce430c9688e78f328fd60f2b0d8f0e978e960f0e0f310
+    art_dhash: 854c80662013311aa01a841c8c5ce418e0bcd06c912c4a680f584f404344e32c
 - card_id: hiruma_etsuro
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: hiruma_etsuro.jpg
     sha256: d4b4e9f6714c1fe59e50c14a791bf34744d3cd2ea6872a496fcdc713670fc900
+    dhash: be72bd92dba4dea4dcc4b098e214ee30de6cfd48f2e0e9e8f170e168f0e0f310
+    art_dhash: c7f637b6b7a6aea69cc6d8c6b9cab2886584ec16e214e614c514dc14de26966c
 - card_id: ikoma_igawa
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: ikoma_igawa.jpg
     sha256: 35d6c105d254300a08972c86bd89c259ad98a242ffef809179a376f2a859f039
+    dhash: 8ed3bb72ebe2d2669e32fd68fc46c490ab128e40f2d8da68d834e270f040f310
+    art_dhash: d3f3c2e1a671a7313623be3bf611ff29786d7d657452e2da8698851941192a11
 - card_id: imperial_gift_2_glory
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: imperial_gift_2_glory.jpg
     sha256: e1559d5fd540831262a82f9601ea96d9d95108843737785fbeaa397189772781
+    dhash: ff00ceaa87b2837281f082f084d280fa8a7881f89d56804ec3ee82d8e5c8f300
+    art_dhash: 55964688178903b1037101b0147004d82a9a029404dd095b0c6328e502dda878
 - card_id: imperial_gift_2_honor
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: imperial_gift_2_honor.jpg
     sha256: 33c39903c9c4a6c68e8e0dba4c61060a8e934de824c664c33374f0dca2ad91f9
+    dhash: ff00fe8293babb72b726b3ced3b8fabc9b928bf4e7dacdacd5feaceebb00e700
+    art_dhash: 559537893799565576d9b7d927336707654766c767aeb3acd1bcf496f695bb1b
 - card_id: incapacitated
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: incapacitated.jpg
     sha256: 16f85bc1c79816cba26039767ca8919e200715a820ff98dedb3349f1b76e2c20
+    dhash: fa6cf09cdd4c9826ba5cf06ec4b6c494e384e700ee48f2e0da44f920fe807b11
+    art_dhash: a9cebb4af56692973731784830d77316ea76a4f7a8ba80ba4d99c599009ac4ca
 - card_id: infamous_blade
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: infamous_blade.jpg
     sha256: 9c37d4ee3da21e82930552390e0917095dda4544b6f4f3268a2b8cdec68a835e
+    dhash: 9aa3989290d0bd62e366f9d4e71a8b6efb0ac338e338e6b8eb90fb40f0b07b11
+    art_dhash: 90d074f0b4f671f37b61c1725331b2b1a3d249e6afadef19ec9a1f1759e570e5
 - card_id: iron_fan
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: iron_fan.jpg
     sha256: 38fd6d32f53d1135e173bba39a6b6a0c72d7e58cf3876cad8673a56aa4f5a2ba
+    dhash: 99529cb2c54aed4494d29de2b7de9e0ebb06c328d36cd470cd94cec4e0b07b11
+    art_dhash: 238f254d954dd94aad6a55d172f13ae93bd43d336dd3f7d762633e6e3c2f702b
 - card_id: isawa_reido
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: isawa_reido.jpg
     sha256: 1ad36dc55a8869b75abfe72886e39bbd0944b2a079472065214aa12732e222ad
+    dhash: bcf3bb72c462f6a2f2368c62ce26e122ea32eb40f2e0d930e9b4e0fce0a8e350
+    art_dhash: cc73ce6ac6eae693e63af23a687258331ca3ce63cf26db46e0338b335a11db19
 - card_id: isawa_tanaka_ig2
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: isawa_tanaka_ig2.jpg
     sha256: 83acec7edbf83587cd86d0e95584b4e35a01c1beb498e1b208c0bde25986b84b
+    dhash: bcb3b732ed82e982f3c2f260b9c2cbcad1eed94cf2b0c938eb38c8b4e8b8e310
+    art_dhash: dd80ddc0d980fbc2f2d2f3c2f362b664f365b1e9b9d3b1c282c38a63a36322ae
 - card_id: iuchi_kota
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: iuchi_kota.jpg
     sha256: 76b01a07576281bcbc84fc104900ff9ebacc5a53c39e5660654b7fcbbd960c41
+    dhash: 98f3b972dd2ed98cb98cc30ccb3ec336c9b6ed48f2f8f1f0e1f8f1f0f4d0f310
+    art_dhash: 942b996b996ab9a2338a618c6b84436c930e831ed236ca3743b7c137c9b349bb
 - card_id: kakita_toshiro
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: kakita_toshiro.jpg
     sha256: a1233e139f4f1cab343a9626da3556af12927a383e934e33b86a38b96d0dd2b3
+    dhash: bcf3b712d7609e40b6f0bddcd798cdc88f90dd40f2e0caa8f158e310f1a0f310
+    art_dhash: ec502f602b622f6a2cc0eef0e4ba759a7dcc35189508d788cdcc9d888fd08e90
 - card_id: kitsuki_hanbei
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: kitsuki_hanbei.jpg
     sha256: 2f418fcd1c1cc82cc1051a87d9f21d60ee6e720fc2815d76e767659d982367dd
+    dhash: bad3b73285ba909ee286ce06c6cec6cea63eed48e6b8f378f270c924d4a4f310
+    art_dhash: 04df153d90dd91ad22874687d2abda9b9e2b8e638ec386c7a5c764cf26bf263f
 - card_id: kyogen
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: kyogen.jpg
     sha256: 7f561b740309c7938903d63e1354c116f8d41b44e7045602157b8b7001c1970e
+    dhash: b9d2b062f370fb20ff00f316bf06b640eee0ed68f2f0eee8f290e8a0f180e310
+    art_dhash: e340f330bb10fba0fea07e82750af71367137f055f015e427e402e40fed0cee2
 - card_id: lost_traveler_castle
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: lost_traveler_castle.jpg
     sha256: f2534fefce069f9fc5813903c74a529cf97f73c4e87065f21a61a8449f205011
+    dhash: d2ccc44cce0c8eac9ecabffa9e68c7cae61cceacfe18f500df14f818fea06ea1
+    art_dhash: 0f198f3747a68fd497980eb816fd163e73d91f8f170e1f1e0ffc87ece3f8f1f0
 - card_id: mastery_of_the_blade
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: mastery_of_the_blade.jpg
     sha256: ef4578fa2726811d240c0d1f20146aa8498365d84a80bd1c224de14370672ec2
+    dhash: fa5ce726c6d29c9ed36ecf6299fadd7efb2ee700d2a0f6a0d100f920fe807b11
+    art_dhash: d873a58946f95a1db896a8a632f741659f31bf223fd9339dbb6f297fb95eb9be
 - card_id: matsu_mansaiko
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: matsu_mansaiko.jpg
     sha256: c02f2776ce295c881890b1f26b7fca3a60b2a22ff7f20d8c7d77bebbcf857635
+    dhash: 8ed3ae52fa308df08ea8e7d0e6709650a60aed48f2f8f468f430e878f0e0f310
+    art_dhash: fa10963437f01db00cb01ee88f8887c84748467cce559665165926492649a589
 - card_id: midnight_assault
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: midnight_assault.jpg
     sha256: eb43ed8c5759dad85e122a2d84012fde62d69aeaa39eccffe87778fc75392d4e
+    dhash: b3a4b28cd8c4a3749070cc448bc6c23ae71cc69acda6c5cecbd6cdc2c79864d8
+    art_dhash: d6d294d29162c372433a67193168acf0acdb8ad687672bc6775926b58559c62a
 - card_id: military_alliance
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: military_alliance.jpg
     sha256: 28062210ba89feee53d9c388e2f9d97c89cfa3fce8f1a9640aefaf6fb35dd902
+    dhash: b334b3acee8cce9cd9a8b8d8aca2df86c71ec69acd9ed7a6cd9acd8ac79864d8
+    art_dhash: cfae8f0e5e8ece8e8ece88bdb3b552be64de38c849e8eca5bca7bf973f133f17
 - card_id: mirumoto_ayabe
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: mirumoto_ayabe.jpg
     sha256: d530367cf6bd439835175efae95f968d0a1e01d768e4ea57d4731c095acb547d
+    dhash: bcb3b59aecf0ecd8ef38d72ef360c730add2ed40c2b8c658c93cd934c958f310
+    art_dhash: 6bd0eca1ace2ecd8efb8af23af1cae2fa726b766e76866334730c71009d954d9
 - card_id: moshi_takako
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: moshi_takako.jpg
     sha256: aab4a726854fb3688176e320e386171e839b2098616accd3bc6902311df9392d
+    dhash: bcd2bf329b5c9a6ebc9ad36ca34ee396fafefa98e2b8dc60e8b8e578f5e0f010
+    art_dhash: 126e135939f7366e1c2e3ddbf2d8b36ef76663666b4269925392f29fe0def9fe
 - card_id: my_fathers_shrine
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: my_fathers_shrine.jpg
     sha256: eaa8c1e99e40bc495b5add4a3ff2c24d60741a3e11401705579b96c8d709cf44
+    dhash: aadce486fe80f880f192f78496ecff008b26e320ecc8e158e150f328f320fab0
+    art_dhash: bd82f580e480ec80b590f488f1a8f108edc9cb89c343665368d54a54cc8eff82
 - card_id: obfuscation
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: obfuscation.jpg
     sha256: bbcb977a3faab0f405ee5542a271a3e000771bd717821f069558013018ec179f
+    dhash: f9b4e8bcacd4acc4fe4ed7069316a9188b34e700f520eaa0f950fab0fe804f11
+    art_dhash: 1e2b58c85dca7ac24d526d4fdce3e22ba52bae132713239b1b1bdb181b9c1b9e
 - card_id: outmatched
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: outmatched.jpg
     sha256: 1cfeb4c9403afff41285f1f28008baeca3053332e9cc6d6a425a1039c51f8d4e
+    dhash: f9e4f05cec82ce02cca0ee02cf14c788db04e540d498d464ee58e530fe804f11
+    art_dhash: d861d841db818e119eb09cd18ca09cc0de00ce019f50ae10d5169784a708b712
 - card_id: path_of_the_destroyer
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: path_of_the_destroyer.jpg
     sha256: c4194176c3704c2c2eb9b393421dcd4bbbcab1be1ae38f69709bece99cb14f86
+    dhash: ff00d9008938909ac0deec46b1a2c374e45a819c8c86889eb1ace2d8e5daf300
+    art_dhash: 93b853b8119c288e28d5aac488cbdacbd86bd46b30a3d1b1d3b08778937bcc5c
 - card_id: player_abilities_part_1
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: player_abilities_part_1.jpg
     sha256: 6f3369a9ef088b84f3eb7f345acf6d7d232e1c2977b6bf0deff49f27c9f556f9
+    dhash: ff001cdd1acd9cf10cd7d4c18cdb84d50dd91e7b1d799af12b6567e984dd634d
+    art_dhash: 08c234c6aa566d29ace83cfb746909d3b2c9b4c56dcd2ced1caa2aab08a655d4
 - card_id: player_abilities_part_2
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: player_abilities_part_2.jpg
     sha256: 4b6da3d1b449e215723a8be31d1a921d7eb5f9792dde7cfc06f5dea8b51ae6c2
+    dhash: ff001ccd1acdb4d31cd354ab84db84678d2f9a6d895d8af9136f67e984dd634d
+    art_dhash: 08ca34c6aa566d29ace85ce364712da1a1e9b5052c8d5cac9cca486a15e75dad
 - card_id: prayer_for_guidance
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: prayer_for_guidance.jpg
     sha256: 9a842c00b977d1ddb02680247492e4eb94c1dd0e71513d9c49e94d07655f0ba3
+    dhash: f8b4e28e98f6a53efb3ebb72dadae6b8cf28e320ea88f4e0e558eb50fe804f11
+    art_dhash: 78ef78f130fb997f473f2737969fdb6fe3737369325db2ddead86ad8c69dc6f2
 - card_id: prepared_for_death
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: prepared_for_death.jpg
     sha256: 588ae3d2ed5b356dd7eeb7a1e9e4b6b841e44abec5894c7d72665a8583438c0a
+    dhash: fcd4e3c4ab8c8746a3c8b90eab8ca8ec9f20e700d968f650fe20f920fe807311
+    art_dhash: e945a34e63062f534b53ce7c87ccc7c3d1e35b2fcb1ed7dc4e6674f6737e4df4
 - card_id: rejuvenating_vapors
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: rejuvenating_vapors.jpg
     sha256: b5e11a91af308b65c14b07de272dd2059500f74ca7a100b24ad979bb454be6c8
+    dhash: ba54e7cefe1cff0cbd78d9e0f8a0be20c750e550ca5cd0a4e328f520f4d0e558
+    art_dhash: 9f1ad63cf627f62efb66fb78fe18f86c7a60bba0f120f1b0f9b0be307e301e40
 - card_id: ruthless_determination
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: ruthless_determination.jpg
     sha256: b32a54bd3fef21dd089f9e42b2989834d3e2e5c40f725bf4d54b1d0019cd58f9
+    dhash: fad4ef46dfa0fdf0ee60ef08eeb8f978df08e120da6ccaa4e9a8e550fe804f11
+    art_dhash: bfe0af207cb0bd90fd78fc70dc748ce48f04230cbcb4de9cdeb8f8347b783f48
 - card_id: seppun_heavy_infantry
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: seppun_heavy_infantry.jpg
     sha256: bd8071fbe04f8525878bcab53d8eb5c21f7424e067d932862176021aca1074a3
+    dhash: 9c939e92fd90fe70ef72e94ae736e4b6eab0d968f2f0e1f0eda4c9cce8d8e0d8
+    art_dhash: 398879b8fa38ea38cf7bcc7bdd61d965db45cf37cb3bceb3ccb3ccf55610d2b3
 - card_id: shiba_nobuyuki
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: shiba_nobuyuki.jpg
     sha256: fee420642c367db04b3029c887b8969d9cda30d2635cb07c7029619b349184f3
+    dhash: bed3be12cf20e702e742e556d946ebc6f7c4f300f2b0d330e238e878f0e0e310
+    art_dhash: df718e31a761e701e701e773e753e753c743934b994b996bdb93cbc7e741e780
 - card_id: shinjo_kodama
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: shinjo_kodama.jpg
     sha256: 61f39cbda0f520a6dc146f0c318723092ca86d10559d1ecbcf19e1ad4bd70d97
+    dhash: baf2bd12fe98f918e9c2e6a0eb70e3b4eb74ed40f2f0e0f8f170f1a4e4d0e310
+    art_dhash: dc8ade88dd28f919f509d999ebe0e6a2ceb2d713ab7cd33cc7b6eab6caf4cb56
 - card_id: simple_merchants
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: simple_merchants.jpg
     sha256: db83c68d25c62cfefda98799d7646c0d40d767d70746f6965f232bce8836bdd9
+    dhash: b554e11cff0e8f06ab56e662dee0efd4bb22e320d4e8e6d8e0f0f360f320f2b2
+    art_dhash: ff289f64ff0779830e03834111c1917d83798e719660bc747bf57e4bbece9dc9
 - card_id: smugglers_port
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: smugglers_port.jpg
     sha256: def5b08590b03861b00fcd13aa0b4850c7ea4e8e57334fecae8f56f557fc9d5b
+    dhash: b294f0ccc9d0ebe2bcc8f21cdd66b8409b22e320ecc8ca58d9b0e670f320e2b0
+    art_dhash: a320550915e89f68a735a5f5f5a5bca674e47aaeecafc68b593131a1b16cf164
 - card_id: spearmen_legion
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: spearmen_legion.jpg
     sha256: ce846347a7951623991abb481aba518e9268f71f09723a5517873123dfbbee3c
+    dhash: 9ca39ad2e89895568cd6fcd8b0de92d694dad968f2f0d2f4d9aced2ce8d8e0d8
+    art_dhash: f288c8c9496b254b065a1cd2d9cbe8e878aa2aee62cb34d536d734db34db94c9
 - card_id: starting_setup
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: starting_setup.jpg
     sha256: 1d1681d66c720b200f76ac2bcbbb7cf50f6de1101a830082c6f430cf1e0deae1
+    dhash: ff0010bd1895961f18e7d2ad8cdbcec5a6399b6d19591ab30b6d67e984dd634d
+    art_dhash: 6cca149289da2d17ec881c5574f034ab82d7b5951c5554cd9c4a8af638e055d4
 - card_id: straw_horse
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: straw_horse.jpg
     sha256: dc643f6ddfcb67f0c80a5085629252d9f484a8692cc4aa5f968ef6cf1157379b
+    dhash: 9b729a92c978c5f88e708db0a7aeb1aef302c128e0d8d6b4daa4f5a0f0b07b11
+    art_dhash: c1f89178b37c89dc0cb80e781e711f701db059995db76fa70d976527e1c7e169
 - card_id: stronghold_and_dynasty_cards
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: stronghold_and_dynasty_cards.jpg
     sha256: d5d8d184f81936fa28b5bdc51693a3cf549645c2fa8063a2fd03eae8f584995d
+    dhash: ff003a571ecbaad31c5795930c979cc7877b2e691d599db70b6d67e984dd634d
+    art_dhash: 9cc274c21eb549252aa718513857add96d45ae8554ab248b18cb8aea18e52555
 - card_id: stronghold_store_program
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: stronghold_store_program.jpg
     sha256: db14cc6e2ba9d6ce821915536d2abe5cade59257efb5a409606af3715215f278
+    dhash: ff00db8087ae8bd28bd09bd6bbdac11eca78e9b8b4a8f6b8fe0cda4cfb88f300
+    art_dhash: 06df03c6cbdb42c99bc91be01bf033d82f931bf313fa335d7565d54f055d051d
 - card_id: suitengus_embrace
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: suitengus_embrace.jpg
     sha256: 21e55e0c468b92f338d02e805f0ceb99cb944090e24bc8eaa9d21187a8296fc0
+    dhash: b2b4e096fb02f50ce726af6285c2cba2e514e550ca6cc554c530f520f4d0e558
+    art_dhash: f80ae321e799eb0ceb064e134f03df13df232a65e3c125c315c155918b2749a2
 - card_id: sunrise_keep
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: sunrise_keep.jpg
     sha256: 9a8988ff9e4434def9b788b5e1ce0ff6deaa9e7eb0f8149e8af75de4bf3a4511
+    dhash: d274c09cce648724833a83fa87bca37e819c9eacfe18fc88ff08fa10aea06ea1
+    art_dhash: 03cf8b4601e600e701e7009b089f00af00f600f300f7035c08c3108720dfc07e
 - card_id: tamori_masako
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: tamori_masako.jpg
     sha256: b69c5fe8fd2c9860b3b1bcc772d8c1f7024330605b5a13ba9243efd29cd26aa6
+    dhash: bcd3b332d32edb62f1c6b84a96c0e162c2cc8d48d2d8ca6cca5ce830f0e0f310
+    art_dhash: b7ff93acf27aeb22cdc6778571c47947345124d526c51b496d61c1a0838c864c
 - card_id: the_cresting_wave
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: the_cresting_wave.jpg
     sha256: a1ee55c88bd69ffa6f80989856fd94b50c358ca854d83901222e979db94f5a06
+    dhash: f554e62cdc80dc80e6c0aed8b46a9a68bf0ce700ca48e238ea80f5c0fe806f11
+    art_dhash: fe40bee0b980b9809d80dc80cec0d4c856c832ec4c9d6d7f32251a667a6cf25c
 - card_id: the_imperial_favor
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: the_imperial_favor.jpg
     sha256: e638ec074f0e8e6d0bf687010a5b561fd7554ab923060195cd73482050bcfa62
+    dhash: ff009804da56e32681269586991a9bd885d0e0b8ebc8e5f8e298f5c8ff40ff00
+    art_dhash: aa16a692126b5233531b832361a36d932c51a50335891589358533cd36cc2ac8
 - card_id: the_imperial_herald
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: the_imperial_herald.jpg
     sha256: 2a3bf81507d6119f2ae9a6a48139805b8f573e2fc48b03bc5a5000960d4a9f67
+    dhash: ff00fa00fb54fb569f3c95c0eee4de34fe3cdd9cf96276b178291a03faa0f300
+    art_dhash: 73b8617bad2629a7e645aa552b1e3f8e2dc434a45ac0de66deb3be3bbc3cfc3a
 - card_id: the_stone_discovered
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: the_stone_discovered.jpg
     sha256: bfa1d2660ac254eed19054ea93595a75b0c87aefdf8095d9c7535ad4e9a0de0a
+    dhash: ab72a8ae9954825cc95cf850fc08fe06e718c69acda6d596c9decdcac79864d8
+    art_dhash: 193c9152305b320a125c815a935fa35cf241e88af408f814fd0cff1aac174d46
 - card_id: third_edition_revised
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: third_edition_revised.jpg
     sha256: a0f924f41333ff181878a1d1bc080546d297c1a9d0daf96d973eadeef8bb3f31
+    dhash: ff00ff00f690ffc0dfe0efe0f780f700f600b302ff42ff30eec8fa50f580f300
+    art_dhash: ca60e6b8f548f568bff0bff0bff0bff09ff0dfc0cfe0ef90e780ef00eb10e400
 - card_id: throwing_knives
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: throwing_knives.jpg
     sha256: 61b78f2ecbad440e40fc9a82fef2586ebf8e9d884d03fd25fd28bc3034f70a90
+    dhash: ba929ab2bc60e1e2c7cef7a2cf6286c2bb12c128e0e8feb0e548f550f0b07f11
+    art_dhash: 3e7879207061c0e18be303e68fc7ffc7fb93e3b1cd218b6816400ec13c9b6169
 - card_id: thunderous_report
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: thunderous_report.jpg
     sha256: 151808fe56e5ac91c7c72270e27d28e725b9eaa139d285d95c43b0f08beab45b
+    dhash: b594f386ff02f74ccb54dab690b0d6a0945ce550daecc52cec50ed28f4d0e55c
+    art_dhash: ef83ff01cf488f66a66e9354b754bb8ab0b3b29364ba64b828b828aaa612b8d2
 - card_id: timely_assistance
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: timely_assistance.jpg
     sha256: 4cb6e6f86bb0f94f8f20bb1385c77f2ca6bf8d66b0505b5e07ff1fcc3c6a2be3
+    dhash: f5d4f10cfe48bc409aa0a9acb9a4f394fb04e700de40d454c944eaa8fe804f11
+    art_dhash: f984ff85fa647c627c65a063b2a352a453a651a4719259924192e1daf59af71a
 - card_id: token_of_destiny
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: token_of_destiny.jpg
     sha256: 07d795e05c33828596e068cd131321899eb8fee4be7e36c4f5af4dcafce368f4
+    dhash: 9e629b42e9ecb868f85cf31cf78abee0fb28c128c4e8c72ccd28fb40f0b06711
+    art_dhash: 715ec156915770527471f448f04be65bf70af30ae38ecf8d7ecd7ce457f2f1e4
 - card_id: traveling_wardens
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: traveling_wardens.jpg
     sha256: 741339f41258ec28da2a025cf7ef2d9586ef4b0b60b913469a760c11e0429199
+    dhash: 9d5398829474cc728c32caa69762c8d8b37cd968c178d5d4eba8e13ce8d8e0d8
+    art_dhash: 4c66d0e29840ae591c3b8c3b847304a3863796613531339c92dc92f4a1747374
 - card_id: tsuruchi_oguri
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: tsuruchi_oguri.jpg
     sha256: 25f0a40ed00aadc061439d2042c0093f1d995e685cb12d773000a4956ecbbb70
+    dhash: bce2bbb2f740fde0beacfe60d85c919a813ce778f2a0e4f8e938c934e170f010
+    art_dhash: ab20ed406760f9e0de957e8eeca06864c460aa65fb5e7a7c319c051b073e01be
 - card_id: turn_sequence
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: turn_sequence.jpg
     sha256: 347616a9b6dddf15b059b8fb8ca4f52d60d223ce07bcb7727daf082c06c230bb
+    dhash: ff0012fd1ac92eb35ad7ccdd84dd9ad782ed8dfb8ddd82910b6d67e984dd634d
+    art_dhash: 64ea1ae5ecd46e48dab8ac7134fb0ad3a65b9badad8c44cc1ce23aeb29cb55d5
 - card_id: undefended_border
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: undefended_border.jpg
     sha256: 2a4e5f99295ef5bae60da01d68f36e8988129cb0138ce1ad9ba04beebe5a456d
+    dhash: f9aca4cc9a64ae98d69cd78af33cbadce5d8fdc0fec0ce88ee48fe50fc50e698
+    art_dhash: ecf6757613e25c966ec93eccd3d689ce258da587b63fb73efa1c731e4fcec9ac
 - card_id: under_cover_of_night
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: under_cover_of_night.jpg
     sha256: 04f59fcd351bfe733be01d51e9aa1545f0bb47e583a52e2d108fe1deaa7c3c5b
+    dhash: f8c4ee46cb2ada4ad5aab5a8a5ace86cff0ce540ca48c2d4e920fda0fe806311
+    art_dhash: 9b3593359195b645b645b645354435a66d946d94699649b6ceaec86cd96ef80e
 - card_id: under_siege
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: under_siege.jpg
     sha256: 47cf054e4b10f1a2635c01b038290cf9dd03798e1305f91ca57bae32850ffe8e
+    dhash: bab4aa9cf38af9a2bf90d798bb189982e718c69acdaac59ac7e6cda2c79864d8
+    art_dhash: eba5e3a5e7a1f581f4817ec17f98ff9aaf8e6b0c7b047b0cb2917a0939a55d89
 - card_id: utaku_yanai
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: utaku_yanai.jpg
     sha256: 104a9e364d0a674a61bb3fed539046e794abda66dfe5e67fc78d6285134ae627
+    dhash: 9b52bb32f35ccb86d88ecaaef0ecc0ecbc18fd48e2b8d0f0e0f8e9f0f0e0e310
+    art_dhash: 6346b5549546cfc39a859c8db49f869f892e7866f0f6e0f692bc30ac382c7c98
 - card_id: village_guardian
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: village_guardian.jpg
     sha256: 7e9b1c6fc98cf8fee30de6e103cc054295cce076bcb4f8d3b8a106194d377341
+    dhash: 9a539912fa1cb9a4b436db26b966a976bb3cf968f2f0cb64e92cc92ce8d8e8d8
+    art_dhash: dc8ebd4e71a671b374537413b813da6fbb237933796352635253517273367336
 - card_id: well_defended_border
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: well_defended_border.jpg
     sha256: ed97333b771ca19272100b9720ac885368e223575fcd72ed58eb69478fb4ce10
+    dhash: f2d4a4269e0c8f849fb6e5a09f00a17ac704fdc0fcc0e448fc40fd00f458ea98
+    art_dhash: ee263c461e561ec6578637a22f9307b96390cdc072e03d800f1c61cd41610ce2
 - card_id: which_clan_are_you
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: which_clan_are_you.jpg
     sha256: f11182012000d1a2c564a9275993e6612c49e53b63621b6d83de40c328814934
+    dhash: ff00bd0cdc3ea77efddeaf8ea1fab9d6a314a87a8cbace30c6c8c0dcc5c8f300
+    art_dhash: 312ab8aff6bd447d52791debf5dff5dad9d54fa667bc41e9e1c14b8bd5ca5d5e
 - card_id: winter_court
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: winter_court.jpg
     sha256: a278546eae26ed1b9af60d55bc81e9b0d26139ecf0ee67e8aacae0f87a4d03a1
+    dhash: ff20f658bc90b8c89624a432ecf0e1c4c7ecec84ced2c590c1cacadad5d8f300
+    art_dhash: c55865d8e9d458ecf0e8f0e63e236f336a3348b94839c9f8d5da956ac36683e2
 - card_id: wrathful_defense
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: wrathful_defense.jpg
     sha256: dfdcb01a49b0b92f2ecffcb2fa9b61d99697ed11a7786c71c7445c4ed066a673
+    dhash: f054f49cf9c0f838f856ec9cdb38d5d8ff02e700cd68d564eab0f320fe804f11
+    art_dhash: f6e8f7c8f1a4f834f83af814f85b995adc8ebb8fb54cb514d61cea2aad48c7c9
 - card_id: yari
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: yari.jpg
     sha256: 7b191d237a6382b20b340609807ae0dcc4067b58674644b4260c042556449bf6
+    dhash: 98b39e62f7eedf70edc2fe08e130d1c0fb00c128c0ecc544cd24e558f0b07b11
+    art_dhash: df33edb3f65cf338bdb4dd6135e3dbd3ef2c7a48b598e37c9af031d1676ce160
 - card_id: yoritomo_sasake
   printing_id: the_imperial_gift_2
   files:
   - role: front
     file: yoritomo_sasake.jpg
     sha256: 080c521d357c308d9102847371a3e97436d19ce1563a09d6509eceb84391695d
+    dhash: aa52b7d2a7f2c318d3b0f1f2e320f33cf350ed68f6f0d278f4b4d92cf0e0fb10
+    art_dhash: 47d08b58a75b83b8a3b0a3b0a2f0c362e2f8e330c323e331e314e378e310e238

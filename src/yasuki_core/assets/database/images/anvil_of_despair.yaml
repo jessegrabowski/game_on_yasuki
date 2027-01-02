@@ -6,903 +6,1205 @@ images:
   - role: front
     file: a_hidden_fortress.jpg
     sha256: 19065335126718b54476027ead8f275a43a25784253a44d1e44df218ac35ec08
+    dhash: f271a868bd606c0c7e287638f618a731c6f9b949da457a50fa6ce994f530b85d
+    art_dhash: 38122c16ac1eea4beab1ce19fb0bdc0edc4e5c066e4a1e350f191e28664c6cff
 - card_id: a_moment_of_truth_aod
   printing_id: anvil_of_despair
   files:
   - role: front
     file: a_moment_of_truth_aod.jpg
     sha256: 1fde258cda809607fdd92bfc467c9beb3bd795ebddea2ab6aa7b025722275303
+    dhash: e2ccbf02bf06f1088b781f9cdcb48de4a56c9179a079a7faa3aaa178a75a38f9
+    art_dhash: f12ab2068277096d5375768fffcf389f3c9a3f1d3dd339f32d73dea7c9af697f
 - card_id: a_prophecy_fulfilled
   printing_id: anvil_of_despair
   files:
   - role: front
     file: a_prophecy_fulfilled.jpg
     sha256: 4af10a97540197cdbca2595e2fcc2a09035bd0f5d3cb7d4d05ed161b7af7a87c
+    dhash: e5ccdb0ca1c6b382bf128d36bc4a8c1ed91cfc5cdae8d4c0d5d8dd48ce60385d
+    art_dhash: c1e3a3c2e584e5c3e758b7589e185d191c313a265c26dc4e5c0b9c2b190f190f
 - card_id: a_thunders_sacrifice
   printing_id: anvil_of_despair
   files:
   - role: front
     file: a_thunders_sacrifice.jpg
     sha256: a00064ad0c563dad9693a2d2398913be27c0a8906b846516cf40e7b982430cbf
+    dhash: e5c4d58ca1a6b076b866bc2aa98ad3e2d364f458dcc1d148d6a8ddc8ce60385d
+    art_dhash: 41a5e174f039f069f478f4716a66f836f526d526d58687d2a3716650ea702773
 - card_id: agasha_koishi
   printing_id: anvil_of_despair
   files:
   - role: front
     file: agasha_koishi.jpg
     sha256: 4e7d84a580dbdd0067e132ffa2bf4a281781d12f98b762395d4808e7891b8a8f
+    dhash: 65e1af18877832163c8a8f048974a32aa77291649696b23aa4d2b662b0d2086d
+    art_dhash: 689be55bdd4db8e5bc83169317533b53232b532bc33dae3cbb7587f5cf79745b
 - card_id: akodo_kage_experienced
   printing_id: anvil_of_despair
   files:
   - role: front
     file: akodo_kage_experienced.jpg
     sha256: 32f94b5c25bd7fea767f881e21d71d894fcf48e564e3d52452a97ea6ec6c36f6
+    dhash: e550a338a22cb2a2aa52aa748bb6a39a9696822cb692b192a7caa6d294d23859
+    art_dhash: c6b1e6b1d495d449d47950794279427942d932b9a185c28dca9d5ccd6dab24f3
 - card_id: ancestral_shrines_of_otosan_uchi
   printing_id: anvil_of_despair
   files:
   - role: front
     file: ancestral_shrines_of_otosan_uchi.jpg
     sha256: b9df07e54dbbc7504602691743406026a9684c64a8653931bee92f28163a578f
+    dhash: e261a378bda0fd10ee0c6ca8e0b0ea99fa99bb09fa417a50faf4e9b4f530385d
+    art_dhash: e28aae0c9c2bb14fbe226ca228932115a0c8a27cc8c84a095a4b6c8e64ae76c9
 - card_id: arrival_of_the_emerald_champion
   printing_id: anvil_of_despair
   files:
   - role: front
     file: arrival_of_the_emerald_champion.jpg
     sha256: 8163989fc1f01bf271cef25d9438575ec5c9efe66cf80d8be186eb532f55cc1a
+    dhash: e2c49b2297163f06a6d2e178ace4a5d6854a856da079a3fab17aa3f8a75a38f9
+    art_dhash: 3f03ff41e621ccc1cc6cd468893c8934c9f15cd75d55494bd94b954595232d33
 - card_id: as_the_shadow_falls
   printing_id: anvil_of_despair
   files:
   - role: front
     file: as_the_shadow_falls.jpg
     sha256: 4ce856d9e184c4905df2cef1d1e2a932820c082d29bafe68d4bf6bd95e930db6
+    dhash: e0f0b54a84869c969ec69e46be0e9c0a86e684c48078a288ba28a108a4f2b879
+    art_dhash: 38893e833ae24ea11ea136257e2a6a4aac8b7c052c243824ad4506f1545b14a9
 - card_id: at_the_last_moment
   printing_id: anvil_of_despair
   files:
   - role: front
     file: at_the_last_moment.jpg
     sha256: 7d8003e9c34669a4b990609a62b6b65cffed8105a1d49de31376dff4e7ab5997
+    dhash: e2cc9e829f268b648ea4afb49f769e0e8f1e877ca079a93aab3ab178931a38d9
+    art_dhash: 8b7a1a7314b316b31eb3cfb3cffb8f5bdb5a1b3bb3273e07bcc7bf873f4f1f53
 - card_id: basecamp
   printing_id: anvil_of_despair
   files:
   - role: front
     file: basecamp.jpg
     sha256: 31d735f24f320bf569f98f4197921e8284de493340deed6061e03c48cd85091f
+    dhash: ea49ab209f22fc08f48cdaa4ef68f729f301f319fac0faf0fa64e9b4e5b03879
+    art_dhash: fc03c203d295d283dacbdca7d4b9d4f9b75abe5a515a551e5b16db1ad301d245
 - card_id: battlefield_of_shallow_graves
   printing_id: anvil_of_despair
   files:
   - role: front
     file: battlefield_of_shallow_graves.jpg
     sha256: 7f93cb1ac9d976706e3f37a4c2bfd7bd171c946275f652b8391d4cf3af7a9b3f
+    dhash: e6c59a429b12f8f8eff0d0e4df8cf4c4f2c4b954a179b17ab1aab5a8a33a38d9
+    art_dhash: c8f0f1beffd5df7cc1388072a060b895b685bb46aba3ec63ece3e6cf66c3e54b
 - card_id: bayushi_kachiko_experienced
   printing_id: anvil_of_despair
   files:
   - role: front
     file: bayushi_kachiko_experienced.jpg
     sha256: 125e280b46b1ccf9edb8a60d909c2fd654ab811194e13c82e864f52e3aae278e
+    dhash: b4f1e714c66c32e0b5f01b69bbf1abd09314b3733691a2e13038e360f05078f9
+    art_dhash: 6ad268d16de9ebd9d3a9a975b176fb62776876e8d5f897e0dfc8cb0b6619e4f7
 - card_id: bayushi_tangen
   printing_id: anvil_of_despair
   files:
   - role: front
     file: bayushi_tangen.jpg
     sha256: 2918c1a492bab4d22734ae6363a4df39dec83c690588b78b142bd0b16e31c887
+    dhash: f471e51cc70c38fa3a025ed5aa618a98e73c73713691b3297238e3f8a5c878f9
+    art_dhash: e87ad896729df6a3b641b259aeceba66ea524a128f1c149d9e8d474dcf2ea57f
 - card_id: benevolent_protection_of_shinsei
   printing_id: anvil_of_despair
   files:
   - role: front
     file: benevolent_protection_of_shinsei.jpg
     sha256: a4b513bacb0a5c3eac3bcd3d4f28daf93c198554a47fb5513d1f9abdaea84795
+    dhash: f5c5f5c0b060e0dce3fce1ecc548eee8c560f518dce1d2a8de28df40ce6038d9
+    art_dhash: c072c0e3d1cc819b837686ed81f793a6a1afc366cf358d2d8e75dc74d5e52d37
 - card_id: blood_oath
   printing_id: anvil_of_despair
   files:
   - role: front
     file: blood_oath.jpg
     sha256: 4ecb01a1da0d6cd46cbd07751b265e61e4b05299657fe6377f60152c4a8dbcc8
+    dhash: e2ec9f228b16cda0cbc0d334b83cad7ce17ce17da0f9a35ab12aa378931278d9
+    art_dhash: b7681dd11bc11a8117a927b13719b31b3a1f5abff9bb79fb483b803ff157c37b
 - card_id: bo_stick
   printing_id: anvil_of_despair
   files:
   - role: front
     file: bo_stick.jpg
     sha256: b3ae8de296fde4658c8b3ce4d6929cfa6c65a72d6a708a076c1503425c9a8878
+    dhash: e0f08a64886cb4f8d330cf40c310e558e338f5a1b8e2bcd2b552b582ba6238d9
+    art_dhash: e4fcc89c6b9c33a867480f440d60962aa78a2f884f2c8b4c956c933596b50b3d
 - card_id: candle_of_the_void
   printing_id: anvil_of_despair
   files:
   - role: front
     file: candle_of_the_void.jpg
     sha256: fe6495b99b5e1cba406a6673a8f81daf4e34e5faaecc85dcea4f93325a91890b
+    dhash: d0f08e6c89ec9bc0b31abd1abd1ebc1a9d1e9d2db0e2be52b4d2b542ba6238d9
+    art_dhash: 73d06fe8e7ecf74ceb0cfb0cfb0ef90dfd8d798db58cfa8efd0efa0e731b7b09
 - card_id: cornered
   printing_id: anvil_of_despair
   files:
   - role: front
     file: cornered.jpg
     sha256: 73e17e97e632ee2dddde0e8c411fc854e5046b739164e7f98c2a295f8ea817fb
+    dhash: e6c49aa2bb02e1a8bad0b242d2c6b65a9356ad5ca079e9bab5bab378831a38d9
+    art_dhash: e198c994ea97f6a87aebd2ce6a5966a564b3b647e84ccc6de6bdcb5bb15949c9
 - card_id: corrupted_energies
   printing_id: anvil_of_despair
   files:
   - role: front
     file: corrupted_energies.jpg
     sha256: 651c9d010db7ea980abc5669bfc313d172c8b762b06b05d2bd8c834fb7ad33a7
+    dhash: e2c49f02bb06bb82d802cecae352b21284728d74a078b97ab1bab178930e38d9
+    art_dhash: f348f491f581f1c2ba4c9a6d9aa5aca1814dc23be229e499c719c3398c691aeb
 - card_id: corrupted_silver_mine
   printing_id: anvil_of_despair
   files:
   - role: front
     file: corrupted_silver_mine.jpg
     sha256: 4d38ba34ff56559d01dde5d0698e462c3d6f076b33dd7d286cf6f0685949862b
+    dhash: e249aa609b66bd52b92ad544dc1cfc1ddc0ddb59fac5f270fad8e9b8f5303839
+    art_dhash: d12c916cd34955525554d556c7549955f845f0f6f026f007f843f006fc03f803
 - card_id: corruption_of_the_harmonies
   printing_id: anvil_of_despair
   files:
   - role: front
     file: corruption_of_the_harmonies.jpg
     sha256: 70b97d22daa8ce1071807dbc53d2d07a8a87bb1cc9978932561dc93a88c35d73
+    dhash: e764b2a4938ea5a6a666aae6adf284e2993690a6a538a308a808a028a47a3879
+    art_dhash: cb984db0c535c473eeb3e227d675d87899e8c9e8a8f0ac7599d9356c13b6159b
 - card_id: cremation
   printing_id: anvil_of_despair
   files:
   - role: front
     file: cremation.jpg
     sha256: 6f6061799de94d1e1ad3c5a3da941fa7f9c153f5ef9838c030113baf4779bf72
+    dhash: e2c49a22be16bee2d662d764d160cf6c95bca778a079b77ab97ab3b8931e38f9
+    art_dhash: ec50b6559e51ee54e661a669a72aa773a579a935b3959355875589bf6cda6f7a
 - card_id: daidoji_sembi
   printing_id: anvil_of_despair
   files:
   - role: front
     file: daidoji_sembi.jpg
     sha256: 911b1cdd0b9275690e87c7276f4d3d9a5c40db31a2a21df567558a9607135bce
+    dhash: f2618758876ee196c33ca1d8b038d22ccb64f328b692a33aa3baa32ab5527879
+    art_dhash: d74988cd8b1f9b1d4bfdd7e4d54ce93ce918e31ce6bc76b58577ab729f21d7a6
 - card_id: daidoji_uji_experienced
   printing_id: anvil_of_despair
   files:
   - role: front
     file: daidoji_uji_experienced.jpg
     sha256: fbdbc96bd8a5237738e86ff47a31834f3b76d164a23def37984ebd4e08914ce3
+    dhash: 606987a886b8b9d2c1aca9ec98eccb329c1e9b24b692a33aa312a32ab55278f9
+    art_dhash: dad9f34983bd8d2641b341f351fbb0f7b07770663939372913ad5d27580b3993
 - card_id: daisho_technique
   printing_id: anvil_of_despair
   files:
   - role: front
     file: daisho_technique.jpg
     sha256: d964cf9f7bcf4da71bb330ed5ec89ba4cb15dd01af3faa237ce8301871736a77
+    dhash: e6e49e82b72680a6d68ad406cc32ea38f19ce074a078b35ab1fab178932e38d9
+    art_dhash: c0db98f0a8e5a4a5ad86bc92ac1f8c5bb818a898886c92249716e387e0cf706b
 - card_id: defender_from_beyond
   printing_id: anvil_of_despair
   files:
   - role: front
     file: defender_from_beyond.jpg
     sha256: 6dc3949b915504c907fc967c64afb42b05066740da3bc1be3d69bbacf724a383
+    dhash: 65c5d6cca0d8cdc8cd4ce99caecc8e668760e538bce9d540d688dce8dee0385b
+    art_dhash: c0dc3dac15e51da519451d83990b90a991b5d4a59f8795c21e211e313e107f30
 - card_id: disarmament
   printing_id: anvil_of_despair
   files:
   - role: front
     file: disarmament.jpg
     sha256: 9d8f880e32c75322084e41558ed5f5a4158daf5a6eace08b8ecdf2409bba9220
+    dhash: e2c49612bf22e5cac56ad12edceea1f489ee897ca078f56ab17ab178930a38d9
+    art_dhash: ecf28dc78f018d618945a927a927e535a555c8c58369a3bbc3dbe9db99d211f7
 - card_id: disfavored
   printing_id: anvil_of_despair
   files:
   - role: front
     file: disfavored.jpg
     sha256: 44054754c90d01abb43217a562851e26278ee4cf311e927d6a4be21d8423f942
+    dhash: e2cc9ba2bf063e06b326be68c67ce1acd4229654a078a35ab13aa378a35a38d9
+    art_dhash: fe22ff23f733e733e733f332be5596668e1aca668b9ec196e1b46521242f34cb
 - card_id: disrupted_resources
   printing_id: anvil_of_despair
   files:
   - role: front
     file: disrupted_resources.jpg
     sha256: 613327f645d729cb4fe22daf1ff374eabb7cdd61d7a2a6dfa11fbbb42b7c8896
+    dhash: e2c49f42bf063436ae52fc70de70f2e4e6e0c778a079a56ab1bab178a35a38f9
+    art_dhash: ecbaec1bde3bdc59d449dc3d586d6c79b679b558e959e7b9e4f3c6e38ecd9f74
 - card_id: doom_of_fu_leng_aod
   printing_id: anvil_of_despair
   files:
   - role: front
     file: doom_of_fu_leng.jpg
     sha256: 24898eb8eb33771c8d5006087fa0f9fab7d277da92afb13fd48c930a59f8cb38
+    dhash: e544b2b6fa00e94cc8c6c99ccda8cc9cd0558932b166b1a6b2aaaa2ab13e78f9
+    art_dhash: b600ad86956795b3a8e198c598c199c798ce189698b498ac980f8b8db44d245b
 - card_id: drum_of_water
   printing_id: anvil_of_despair
   files:
   - role: front
     file: drum_of_water.jpg
     sha256: 38c7586b56acbfb0bad8077bdce40d430675c8b6e8c2054cf985f6c632070f8b
+    dhash: d0f08ea488ececb0d378e32ce168d79ccfcce671b8e2be42b552b1e2ba6238d9
+    art_dhash: 8c38999830cd666c67344b365317d377c1a74b2d494d6dcf7f4b3ed31f6f8f86
 - card_id: duty_to_the_clan
   printing_id: anvil_of_despair
   files:
   - role: front
     file: duty_to_the_clan.jpg
     sha256: 4dfa03a127bda273d55c9d10b30b91daf2c617f075a5ca968672cc914a3a7bde
+    dhash: e2c49d4abf06be18f8ced44cc558e378ec72b758a079a372b1bab378935a38f9
+    art_dhash: ff8cfc2cfce3f4e3e0a9d44f6c472647a9cf851d875de77dcb3ddf29d2685c79
 - card_id: duty_to_the_empire
   printing_id: anvil_of_despair
   files:
   - role: front
     file: duty_to_the_empire.jpg
     sha256: a195da17deb99278660e2bdd4feabda38ae98e23926ddeaf602c4de17f84d684
+    dhash: e764a490b0ce92f6d26ec546ab868d66c9c6a9c6a1f9aba0ad40a418a45a7879
+    art_dhash: f4d9f6e8a6b2367316612ca325b36b0a5a43596359715ab13a693b7119415941
 - card_id: elemental_vortex
   printing_id: anvil_of_despair
   files:
   - role: front
     file: elemental_vortex.jpg
     sha256: 4333924abf243f74c23bc906b27cbd750e140466ede1a7a55bd58d41829e092a
+    dhash: e0d186f4c1bce698cc9cce38dc52bc649438d715b691f628e828f238b5583839
+    art_dhash: 968c078f0dcd1aad1c8f1b0e169d19ba3b582a492a67ba73fa6c6ab76a3e0d4d
 - card_id: emperors_protection
   printing_id: anvil_of_despair
   files:
   - role: front
     file: emperors_protection.jpg
     sha256: afa8bc562b1c4298c7156cf1a89b4f596d02dfb1f86cc768aceba8b154381dfe
+    dhash: e2c49e02bf06bfcebf16b91ca59891e289e2857ca078f36ab5dab378933e38f9
+    art_dhash: fba7ee87db49ff09ef03fdadd55dd99dcd8cd5aca5f5a5f5b5f193e09bf13961
 - card_id: essence_of_fire
   printing_id: anvil_of_despair
   files:
   - role: front
     file: essence_of_fire.jpg
     sha256: 0f52ab6b2dc794fbc331979100b76821241c3e7fffcd153f0b377e9e083a2990
+    dhash: e5cde1b0f920ca74dc6cd4c0e578f130e551b859b8e1b5a0dca8dbe0dee038d9
+    art_dhash: f332d33ab73b3c3fbca72cadaee72f9598e2a976a934cbb5c3bd633d453d4d2c
 - card_id: essence_of_the_void
   printing_id: anvil_of_despair
   files:
   - role: front
     file: essence_of_the_void.jpg
     sha256: b721c54f379a2dd62ecb3a086c0ba37a1a56bcc802243dd65728ae75d757fba9
+    dhash: 65c5d64cbeb0be34d470d2d4d928e550f575f5189ce1d3c0dca8dae8cee03859
+    art_dhash: f4dabeaa7e39bc1efc592dbc2c6d47ebe4cb295ba536b7145b2d6b2df3386b31
 - card_id: essence_of_water
   printing_id: anvil_of_despair
   files:
   - role: front
     file: essence_of_water.jpg
     sha256: 43a73528aec2797f6ea47ede83f5d29de4ae96c121ce62085789546bbeabc834
+    dhash: f5e5e698a818f94ce98cc8c4fc60de30dc30f518d4e1d1c0dc88d8e8ce60b81d
+    art_dhash: d016f058e1a7d127f39792c3f80990c998e18871fc30fa30ba38fcb87c187c18
 - card_id: fields_of_the_asahina_temple
   printing_id: anvil_of_despair
   files:
   - role: front
     file: fields_of_the_asahina_temple.jpg
     sha256: d0df923d25135b8afdc21f59fff526593437acc86bb310ca82e839207fd1cca3
+    dhash: 77d1a13891beb89a9d9c832eab568e9e928e998490f3b362bee2bbbab10238d9
+    art_dhash: e05cf0cd789fec8d758f2b972b976323b31db351bb55ba1d3a9d829f61875307
 - card_id: fight_to_the_setting_sun
   printing_id: anvil_of_despair
   files:
   - role: front
     file: fight_to_the_setting_sun.jpg
     sha256: 4eb4b745a7aafe4ea1cac5cc3b6fb7b5631a4bb7458ccf08986bdcca70b96c20
+    dhash: e2c49f02bf02c5969b16ba929616ad76b9568754a078e56ab1fab378935a38d9
+    art_dhash: c98a9b29133b3351734372896089765d5e59ae9b953bdd2a992bf963e36b4249
 - card_id: forests_of_shinomen
   printing_id: anvil_of_despair
   files:
   - role: front
     file: forests_of_shinomen.jpg
     sha256: f6a7ca4410e7d807f08606230698f6018a0298264bbabbab5f9a721bd2ef90e8
+    dhash: 77d1a76c9fbe9ff29b6cb16ab4e2b666a5eeb18cb0f3b362b6f2b3b2b5123899
+    art_dhash: 5f1d16d1ee799d7535b576a763a6c264e2e964edcca9ee31ee71ae674ad5c3f5
 - card_id: fortified_coast
   printing_id: anvil_of_despair
   files:
   - role: front
     file: fortified_coast.jpg
     sha256: 0c4fd312aff73d8003279691948d2f5f9bd693fbcdd4b2ef264872b913727c48
+    dhash: 77d1a59892a68d66b562c4828f068b128d12aca490e3b362b2e2bbb2b50238d9
+    art_dhash: 86713a732979e9694861e2410a890d492e8b37019e8536411a19bb49bb093b09
 - card_id: fu_lengs_horde
   printing_id: anvil_of_despair
   files:
   - role: front
     file: fu_lengs_horde.jpg
     sha256: 0da2603ee6d1e4e962c165fc32652c59326e1fa04cad73b64d79c8ae90958a88
+    dhash: e6f4b5aa94d6ad46a5de929e98628ada9d169456a578a140a820a238a4523879
+    art_dhash: 532249624d6f454d02c72ac546ed366b52181b752b344a64baec359c358d35a9
 - card_id: garden_of_purification
   printing_id: anvil_of_despair
   files:
   - role: front
     file: garden_of_purification.jpg
     sha256: a984dfa3d37cca6accb227f903ca9f94485bd1f8a6d04bdacf575a5466396b69
+    dhash: a269aaa8b920f4cc64cc71d8e2e1af71ed99bb59fac17a50ea4cebb4f5303859
+    art_dhash: d8e35cc3dcc1884b5e63d067cbf649fee7fdac799cf497f99fbdbfbc1a9ea98e
 - card_id: golden_obi_of_the_sun_goddess
   printing_id: anvil_of_despair
   files:
   - role: front
     file: golden_obi_of_the_sun_goddess.jpg
     sha256: d1429cd554960426134c177f1b77f55968d3f139150208264bfe1e8fe8bdcf69
+    dhash: d0f08ea4886cf358e5f0e5dce1d8c6b8e2a4e6e8b0a2bc52b552b5a2bb6238d9
+    art_dhash: a754a348c92acdb40dde0d4a8d5be957c3a2c3fa83dc46b45896d49ad4b38ee2
 - card_id: hammer_of_earth
   printing_id: anvil_of_despair
   files:
   - role: front
     file: hammer_of_earth.jpg
     sha256: ff6dc3e4833561443d9f843538d0a2c80548ff3f95a8a0e337123c85a2b78303
+    dhash: 90e0cd2c886ebadeac528a8e8e9ea37a856cf061b8e2bcd2b552b5229a6278d9
+    art_dhash: 6275f6cd9469321a488d9acf1a871ac71ccb0f1f133dc37cc32ecd6e4f270937
 - card_id: hida_unari
   printing_id: anvil_of_despair
   files:
   - role: front
     file: hida_unari.jpg
     sha256: b30eb92c2fda9ba8a701596d32f4616ae713f147ba2a42df8cbe4eef23101cbf
+    dhash: a07183648f6cb36ec97ca6d9a639b261c0e5b651b692aa32ae70ae60b4403859
+    art_dhash: e9e7d327b753a33d4079c4eaccca8ea68ebcc73ce26c626576e1a6e280e2d8c6
 - card_id: hida_yakamo_oni_experienced
   printing_id: anvil_of_despair
   files:
   - role: front
     file: hida_yakamo_oni_experienced.jpg
     sha256: eaee9dfc7bdde1a6291926c7ee1d35ae677382f5a1d4b6bbd6a1bccff38b16d4
+    dhash: e06187e4867ce13ad0b43271a7f1a2f5c38da2d1b693a8aaae60f660b4d03849
+    art_dhash: cdbc119b22db64bd35bd257cee78cc682da8c5781afa549782c782d6b3aec58e
 - card_id: hirariko
   printing_id: anvil_of_despair
   files:
   - role: front
     file: hirariko.jpg
     sha256: 3bb6b761c875cfbadf19de17dc7b4426cd7e8d0fe7bf00f60a325c8e0eb4729c
+    dhash: f0f5cb28ce6c33161b0a1b1ca89ebb2b9a67b135369363b8a4b2e8e8fcd07879
+    art_dhash: 6609472dd305b237a717570f570e54cf560b518ff1a7d70bd135f66d746b3473
 - card_id: hitomi_kokujin
   printing_id: anvil_of_despair
   files:
   - role: front
     file: hitomi_kokujin.jpg
     sha256: dc9f44d08303fff968d72989f8da39506cd2f2f362a395a95162788e701c0779
+    dhash: f0f4cf3ccf2c37922e4a0d849b86a8abb947b335b6916798a5b0ebd8fcd07859
+    art_dhash: 6b9b4fd5ce849e469e621da3398239a37992518791b79b54fae0da752969232b
 - card_id: hoseki
   printing_id: anvil_of_despair
   files:
   - role: front
     file: hoseki.jpg
     sha256: ecc76a716973ddfd2cfd4f9d7f39cda70b0fbb062b423c42cd890a6de46653cf
+    dhash: e0f5cda8c66c2c5e51b86098a8b8fb98d2d5b395369165a0a6e0e3a8f4d07879
+    art_dhash: d92f986fc18965ada9dfd0dee4aed4aef49ef99ce96cc3ccf33eb6fd96a196c3
 - card_id: hototogitsu
   printing_id: anvil_of_despair
   files:
   - role: front
     file: hototogitsu.jpg
     sha256: a7000f7a9fb39c8ba3805b3988359e393a37194732ed7ff1b53085dbccfbc5a9
+    dhash: e4f4b2b2b646b388bc96bc528d52bf42ba66b6c6a578a980ae08a618a4523879
+    art_dhash: e39ee3e6e844f0497c0a7e2cd83c58ec9d29cf0efe20fd20fb30f731de312e31
 - card_id: ichiin
   printing_id: anvil_of_despair
   files:
   - role: front
     file: ichiin.jpg
     sha256: c0fe5b445c9eb88c01c953c4928e759113c8d1380502e6d91522be0899aa5d99
+    dhash: 60f593a0cc6c268236523358e558f512f30dfc35b61163b2a5b0e9e8f4c87859
+    art_dhash: 8c81cd81ced3ed4ab654e55dc716d336cb1add1aed1bed3ac51da1a6b323d913
 - card_id: ikoma_kimura
   printing_id: anvil_of_despair
   files:
   - role: front
     file: ikoma_kimura.jpg
     sha256: 3b8c7cfa603603e1dff8bdcf3924cfe6667aa81491eab7a371c2e183abf6d9a2
+    dhash: e150a698a678bcf0a4d489188318cb3cc3ecd37cb692b3aab59aa4d2b452385d
+    art_dhash: ccfa56557ad7c8eb094b191e4b1c031c430c0b1c0b1d326d12e70ee70ad74256
 - card_id: imperial_honor_guard
   printing_id: anvil_of_despair
   files:
   - role: front
     file: imperial_honor_guard.jpg
     sha256: f5e113c29f12165c25e76ee51d0f0e04143e125dba30e654cb1990746338afa6
+    dhash: 70d1c6f6c66ea32a9d12b432b4f29c5a8d76d754b6d1a128a838a5a8b55878f9
+    art_dhash: 5737c736792a792cfd9cfc9cfa30ca78e8b0746c58287062385e3b2819181df3
 - card_id: imperial_taxation
   printing_id: anvil_of_despair
   files:
   - role: front
     file: imperial_taxation.jpg
     sha256: 007525cd3a83102430f331861cacb254d63f0ec957a875de5bdc52b39f364329
+    dhash: e2c49d02bf06ec68d30af55aa616b632e6b4a57ca079a36ab95ab178935a38f9
+    art_dhash: dc7c9967b145b305c577ed25e2e976ccde098e498e59ce1de73dcd39cab37ca3
 - card_id: inaccessible_region
   printing_id: anvil_of_despair
   files:
   - role: front
     file: inaccessible_region.jpg
     sha256: 78942321b691c7d15a9613b2db63467b3e04c24a970ab4677964ecc0bf9d457a
+    dhash: 77d1a8ac9e96af82a5629fe29f029f069ea2aba490a9b2e2b6a2babab502b89b
+    art_dhash: ff01df81dd61cd71c971aa7163c12f401f601e217f48774aef416f7134536e99
 - card_id: isawa_osugi
   printing_id: anvil_of_despair
   files:
   - role: front
     file: isawa_osugi.jpg
     sha256: 0ecc009c5a39351b482729f17749bbbbca8a19825d9ece8a189e8b0533070d90
+    dhash: e6d0c73c8c2c9a1cf5e0a90cae58b26b9ad3b3d4b692a058a170a13884d278d9
+    art_dhash: b28eb2aba9a1cde9c965d36e912cad2e464d564db670a654f474d6c873f133e4
 - card_id: isawa_tsuke_experienced
   printing_id: anvil_of_despair
   files:
   - role: front
     file: isawa_tsuke_experienced.jpg
     sha256: c34e9d000118a4628b9e4743be73897bd3b75316a5fa9500012fd8a78f2b9d7f
+    dhash: e6f0c73c876c9292ad66a244a360f1c8d89db031b692a0a8abf0b450a44a68d9
+    art_dhash: 6ac95299d751c963c863ca63c678c272f360c360c174d1c5b1cfb19b9497d49e
 - card_id: kaiu_pass
   printing_id: anvil_of_despair
   files:
   - role: front
     file: kaiu_pass.jpg
     sha256: 933c8e52ba809d753d7a745b0079644857a0b871e25e34ffe048b9e0788285a6
+    dhash: 75c1a37892beab8689ceb786bb1683aead0eab8cb0e3b362b6e2b3b2b5123839
+    art_dhash: b4f0d9c399d759c75367b68784e3ad13d641662d660bc79f2793931799551d8f
 - card_id: kaiu_utsu
   printing_id: anvil_of_despair
   files:
   - role: front
     file: kaiu_utsu.jpg
     sha256: 6569e82e986c2f74cbaf28604ee9d39cac891453ef8abb3a21914d124e68f592
+    dhash: a1718b648e6ce99ad0aca089a599c90d8915b571b692aabaae61ae60b6403859
+    art_dhash: b984999e4897289541a5c084c286c9c6c9cad58ed94f59830a052b4b1309d352
 - card_id: kakita_shijin
   printing_id: anvil_of_despair
   files:
   - role: front
     file: kakita_shijin.jpg
     sha256: aaa9dab5fe8a70a00d4e66afc71fc70be1a6f9ea379701f801315fd7a6071073
+    dhash: 66688758866820d620ca944cb05cd018fbaeb72cb692a33aa31aa32ab5427839
+    art_dhash: 64cb53cd99c594c784c368e76c166c2e6c6ef04ed24c208d249f339bf3a54fb7
 - card_id: kasuga_kyoji
   printing_id: anvil_of_despair
   files:
   - role: front
     file: kasuga_kyoji.jpg
     sha256: 9c3f1f986900e583bea6763f61da2ab477cd5a02f356d7d528b74a43d8538817
+    dhash: f0f4c7b0c66c32c2328a330cb58eb68cb25cb335b69363b0b5a0e960f4e07879
+    art_dhash: 66e9c6c1e4c7e6e3e7a2b7976d06e507e74249c3ecc7ee87e647e7c6624f765b
 - card_id: kisadas_blockade
   printing_id: anvil_of_despair
   files:
   - role: front
     file: kisadas_blockade.jpg
     sha256: a5551b8249ffefb49d21b154a40a36f4eb92605dc7c61758e276e608b5989fc8
+    dhash: e774b25298c6c1f0c0f4c1fc817cc2e68a269074a178b140a460a018a45ab839
+    art_dhash: 81fa80f984f9006984eb85fb81779373a1fb827f827f82b39ab31a912a742a1d
 - card_id: kolat_instigator
   printing_id: anvil_of_despair
   files:
   - role: front
     file: kolat_instigator.jpg
     sha256: 3a20f720b8863efa4c4d4ebbc64b4193dc5d28dd96eb1d36a2dea1e4ec46d2ed
+    dhash: e2cc9e12be06ebc8c2c8d550c454fc70fe70e479a2f9e75ab3aab1f8935a78f9
+    art_dhash: d344914494649467a58ba589ab498969a94d884b9a71b859fc71fe719e7cce7c
 - card_id: kolat_interference
   printing_id: anvil_of_despair
   files:
   - role: front
     file: kolat_interference.jpg
     sha256: d9fae7d9199dcf048ba64bc20f45b23ee1a5b8dfcf6f8509aacfacaa7363fa86
+    dhash: 62c49e829f46b9c896c285c2a7c297ca97ca974ca179b13ab1eab178a31a38d9
+    art_dhash: d9aeb1e7e7e524e51ce09de287e297e1c7e1cf8967eda76d274d37cd27cf2fcd
 - card_id: kusatte_iru
   printing_id: anvil_of_despair
   files:
   - role: front
     file: kusatte_iru.jpg
     sha256: 809a087e35785b6a933086723f048da767b9c8fea90c8f561dfe2bd1697059fa
+    dhash: e0f4d7b0c72c21a842184a98a2b8cad8c72cf3a5b69363aaa6b8ebb0f4d87879
+    art_dhash: 4a7404b755270f2d0ead948692aca2eca0bcd35c51ed12cd12ef8b2e9f228fb6
 - card_id: kyojin
   printing_id: anvil_of_despair
   files:
   - role: front
     file: kyojin.jpg
     sha256: 3fc8cd30b18f8eaceabc14c36ac01f8726ddf3c5b3904ce396a7e37f80606246
+    dhash: f1f4cdb0ce6c6a6851e46ce0a8f8aef0adf4b131b69167d8a3b0eaa0b4d87879
+    art_dhash: dcf49272a371a171c9f3d8f1eaf2d8f250fc65fcd5f9acf996fd59f259f921b5
 - card_id: lies_lies_lies
   printing_id: anvil_of_despair
   files:
   - role: front
     file: lies_lies_lies.jpg
     sha256: 557c1acd52f23654a746ac3801de5ffd7f21f8c7a22e9e6c6f7d4f7180266e1c
+    dhash: e2c49e929f42f0c6c38ac2aae632c232c13ab174a078f37ab95ab3b8831a38f9
+    art_dhash: e083c4c5a5c7a34382428ad28ec6861cc639c6558654a638a638e439846e099d
 - card_id: mantle_of_fire
   printing_id: anvil_of_despair
   files:
   - role: front
     file: mantle_of_fire.jpg
     sha256: 45638c3e9589e6fdbf8c2fef36fa7fab4df441415876ddfdcab1277caf06e9ea
+    dhash: e1e09d6c896c9e161e229e929486a736965e9469b8e3b8e2b552b5c2b86238f9
+    art_dhash: 57037f29dc2b368b3609f4896c89ec91ac9572c5eda14f315f3b4e5d6c6f64ed
 - card_id: matsu_seijuro
   printing_id: anvil_of_despair
   files:
   - role: front
     file: matsu_seijuro.jpg
     sha256: 3e020e3c70b2e011e843a78c78cbbf0ac178e9e870e11b7cd2729a04b50a82d5
+    dhash: e154a79aa77ca3f283f283ec932cab369796833cb692a2baa75aa608b5d2387d
+    art_dhash: 62f9d77c932813f986d8474d4aef27d722172693075b9b17d71b46856f8d229b
 - card_id: mikaru
   printing_id: anvil_of_despair
   files:
   - role: front
     file: mikaru.jpg
     sha256: 13a37907d9df2d2f1a1b0d36a679e405570bf5fa2f102da479d7ee32b37a913e
+    dhash: f0f5cdb0cc6c9c4279227054bd36f562d0b7b035b6537398b590a1f8b4c87879
+    art_dhash: 7889b829b825f131713af45be02a6ca2b98add1bce67657aa13871b0a093d0d3
 - card_id: mikio
   printing_id: anvil_of_despair
   files:
   - role: front
     file: mikio.jpg
     sha256: f9c37510e9297c5fcf682588950bbb2e980a891ca11fd1048589098d521272be
+    dhash: b1f5cda4ce6ce8e0d9706a5caab8cd88d947b235b69361b8a088eab0f4da7859
+    art_dhash: 90d4b062b27232313139d15ef246d876daacda8cba9dbbadb445a5559121d2a3
 - card_id: minor_shugenja
   printing_id: anvil_of_despair
   files:
   - role: front
     file: minor_shugenja.jpg
     sha256: e9aa8ba60b8f043a623aabc2dd68df29a32b462fcb5ff21549bc4fc21676db9c
+    dhash: e0d086fcc23ce2d2c29ad35cd64e926a9266d365b691f339e838e378b5503859
+    art_dhash: 82e880c81ccd14cc268d268d320f336726630a544e126732e672e672e2326673
 - card_id: monsoon
   printing_id: anvil_of_despair
   files:
   - role: front
     file: monsoon.jpg
     sha256: 564ab69790496c5f420834a8ae38565d0e41d60e41836cd729f30b80870a2478
+    dhash: e4f4b1e2b0e6897e95e299a68b429b029b8696c08478b340aa48a548a26ab879
+    art_dhash: 9b35993429546d50e252a37099911b2a5b21bba6b363b31c3343b31137c32761
 - card_id: mountain_of_the_seven_thunders
   printing_id: anvil_of_despair
   files:
   - role: front
     file: mountain_of_the_seven_thunders.jpg
     sha256: 448d31bd08bf86f1d96dbe503bfa7972faf9a81034f4f67572bc395a805421c6
+    dhash: 77c1a79892b6ce84df12ef1a932a972ac706e784b0e3b2c2b2a2b2b2b5123899
+    art_dhash: b4723ee31f813e112e192e0b162b5e2d562566256635a635af354f354f254703
 - card_id: naga_guard
   printing_id: anvil_of_despair
   files:
   - role: front
     file: naga_guard.jpg
     sha256: dd6c1eb69689b50ffba45261c9fb541b8a550ccc42f937857f135e14dfaca8c3
+    dhash: f2d0c4fcc53cac2aec12ac4ea516d976c092f755b691b868ac38b438b5587899
+    art_dhash: 99321d629ed7b9499889d84fd96fd063894b899b5f13392b335b1298a9b066e9
 - card_id: night_battle
   printing_id: anvil_of_despair
   files:
   - role: front
     file: night_battle.jpg
     sha256: 82a0ce66448298349cee0cda79f31d4b3741874fbab7f86498d0817d1dbcacba
+    dhash: e2c49712bf06e7e0db60de64aa04c51a84da974ca079a17ab1baa5f8935a38d9
+    art_dhash: c7e08f698771b339b73596b52651a623de23d7aad9aa05bc4d4d8e4dbaad64e7
 - card_id: oni_no_tadaka
   printing_id: anvil_of_despair
   files:
   - role: front
     file: oni_no_tadaka.jpg
     sha256: 6762c76f4bfa2de03f65264b6d7492579db40393559e3ee85716a1e202135ae5
+    dhash: f675e794a52cec70d654b560ab24a7388c939b34b692b8f0a0d0a578b0d2285d
+    art_dhash: d896915aa05ba455cc65cc69c996da965f1357c293d9a72dfebd5c9c5c921f8a
 - card_id: otaku_baiken
   printing_id: anvil_of_despair
   files:
   - role: front
     file: otaku_baiken.jpg
     sha256: 3fc1744f449a61756d80bc4de7e2b7f7e0680106a2a9fec2ee02ec990d1a400f
+    dhash: e2f4a79c876ca980d384e3e8a464dae8d2789270b6922aa8ad48ae88b7527819
+    art_dhash: b38493c223cbab892785a5a443e24f7448e2da63b3652865aa75226d2a6a2477
 - card_id: peasant_defense
   printing_id: anvil_of_despair
   files:
   - role: front
     file: peasant_defense.jpg
     sha256: 0a72d7533b61b16fc02ce8404be981a192f00bc7b1ba37eaba8a1ba3ad1764dd
+    dhash: e2c49f0a9f46bfe2a412a66ed256f552a8e6ad7ca078f1fab11ab138932a38d9
+    art_dhash: 7fc87ff0db91ad55cca5cc35c465d4e5ee6a2a6b6a325143e56dd9d098d21ccb
 - card_id: pitch_and_fire
   printing_id: anvil_of_despair
   files:
   - role: front
     file: pitch_and_fire.jpg
     sha256: d5df9728d21c77252a2b4a0d6d0970eee63804578df512a03a6de97f89e9199a
+    dhash: e241aaa89ea07cb06c607ca0f1b9e3d9db899b49dac17a50fa64e9b4f5303859
+    art_dhash: e88cf048725878783878b878c4f8f0b0739ed39e839e4bce41e625e675866de3
 - card_id: plague_infested_region
   printing_id: anvil_of_despair
   files:
   - role: front
     file: plague_infested_region.jpg
     sha256: a2d7c91f7112ef3199160ebb39b483f8096d5832bbcd39b4e98c7936ebe7be32
+    dhash: 77c1ad589136f89cf894f0d6e110b99092deab8cb0e3b362b6c2bab2b58238d9
+    art_dhash: e9b5fa9f7a9efab9f19be2d962dbc3d9825b8319839dd999c199e3c9e2ed62ef
 - card_id: plague_skulls
   printing_id: anvil_of_despair
   files:
   - role: front
     file: plague_skulls.jpg
     sha256: 754a476cdd56ce9d5b7ad386cb88ebdc131292bb1deaaac819029c6c6f96fb96
+    dhash: c0f08c64896c9bb2ba82b4a2a58eb92289b29679b0e2bc52ad12b5d2ba6278f9
+    art_dhash: 4cd1338cd9d89382f6d2ec93cc91c8d999e5c585e785f393fb19b45913b943b9
 - card_id: political_dissent
   printing_id: anvil_of_despair
   files:
   - role: front
     file: political_dissent.jpg
     sha256: c2d58559ef84ebae394ee53be629c3fb48e8fac2e6ff774b8fcb6b150f4fd017
+    dhash: e2c49f12b932bdaab9b2bd8abd62ba92bd9abd1ca279a3eab57aa378934a78d9
+    art_dhash: 79b479d559b971d950d978d53ac3f9467962b9d23e5a7acafa9af99a5995599d
 - card_id: possession
   printing_id: anvil_of_despair
   files:
   - role: front
     file: possession.jpg
     sha256: 34ccb8800926a72e69a2230b9ad513790cba01185bb07ac98f08e964f4031c36
+    dhash: e5c5f3e89fc88d98af9c96bc85d08f788368f4589ce1d1c8d8a0dc40cee03859
+    art_dhash: 7ce49ca45dac9b8c93cc9edb1edd5e5aeedea9e859e9aee9097c52581276477f
 - card_id: prophecy_of_the_hero
   printing_id: anvil_of_despair
   files:
   - role: front
     file: prophecy_of_the_hero.jpg
     sha256: 5cee01f73cd1a69993e054d589e97f413410cdda47577b8f5ae10e14756acd3b
+    dhash: 65cdd6eca694e690f698f2b0f8f0c978f171b858bce1d548dd08dcc8cee03859
+    art_dhash: e6ccde58ce464eccc6cd468c629c627d6dbd69bd70f852ea373a996b89e470f5
 - card_id: qakar
   printing_id: anvil_of_despair
   files:
   - role: front
     file: qakar.jpg
     sha256: b77ecc76aae07cd4c8a54f408af44816f01bd3233313a45e74067ec798be1af3
+    dhash: b471cd84cd6c3756a14a87049d84818bc697b505b692a498bd8ab998b4483859
+    art_dhash: 6719594dd925a527a74307830f820f033d936bc3f9a7c38787c58dc59c49bc03
 - card_id: radakast
   printing_id: anvil_of_despair
   files:
   - role: front
     file: radakast.jpg
     sha256: b6ffffd55f754ef5483243adc619c814cc389d9b34f963b2cb4f39494f7dfd80
+    dhash: f5718b14ce6cb6249ba29b34b934a594ae84b2c1b693a5b8ad98a938b1c83859
+    art_dhash: ee10a4b3a2b2b292d394771971ab3322533b6b2bcf49c7f3fcedde294e8346e2
 - card_id: ratling_conjuror
   printing_id: anvil_of_despair
   files:
   - role: front
     file: ratling_conjuror.jpg
     sha256: 1a9673c6157b2202e880a0506ff03ef73a9758ef5de119818ed95542772c419a
+    dhash: f0f5c394c72cbc42f970b978b0e2c3f2da62b705b65121b0a5b0aa80b4c8781d
+    art_dhash: 5d10b842f361a130f17cf13cf17ce1e4e26ce5f4eaf9d3b89e39b6b0f2f28da1
 - card_id: refugees
   printing_id: anvil_of_despair
   files:
   - role: front
     file: refugees.jpg
     sha256: 6cf380730f576ed7072593b81a2ef69fd84adfb1f83739573646d00bfeb0e9fe
+    dhash: e2c49a629f02f846da12d418ea58cc9cccdccd78a179b37ab1baad78a33ab8d9
+    art_dhash: d043b003ee21b2119219e93db64eb65dda4e864ca96ca48f92eb99dd984f994e
 - card_id: retirement
   printing_id: anvil_of_despair
   files:
   - role: front
     file: retirement.jpg
     sha256: 2a36b18362281bb277ce94528f340f4928935d8a890f7c602f8f897cc2859ac1
+    dhash: e5f4b37296c6a5c695c6a5d6ab76ab7689c68cc48578a908ba00a068a45eb879
+    art_dhash: c739839185b1a5d16593e59955fb5559dab9d719d51bd3b3db29993359cb1b6b
 - card_id: rise_brother
   printing_id: anvil_of_despair
   files:
   - role: front
     file: rise_brother.jpg
     sha256: 9e995b2aca3b75ff607c7482bf507a370179ee33641efea57c1912d3f76890f4
+    dhash: 62c496b2bf06d254ca8ed8c4c6cad2cece54b554a0f9abeab5baa3f8835a38f9
+    art_dhash: e84ab23b9b2b928b36c734d396cb7465ace54c695b872aebc6cbd64b5c6b3869
 - card_id: river_region
   printing_id: anvil_of_despair
   files:
   - role: front
     file: river_region.jpg
     sha256: 659f2e51b5cd8276d52783383937fae4a89591b51e2138f4d766391819b35639
+    dhash: b5d5a13c9aae9c0e9b1e933a9652b322b5e69eacb0e3b762bae2bbb2b5123859
+    art_dhash: 7e177c875c0df20ff31b671aa61e6e3c6e4c6cd0699abbb06321e769c16a4cf3
 - card_id: scorched_earth
   printing_id: anvil_of_despair
   files:
   - role: front
     file: scorched_earth.jpg
     sha256: 365426cda23756a680d34a94838268524452392426e39b25b9aebc66575677c6
+    dhash: 6741859893a6f826ee32d932d1c6b1f8b576fb8831f3b362bec2bab2b582385b
+    art_dhash: f043b0099c3d0e39b639e11978399331026142d943c95fa4e8eec0fc6f79f371
 - card_id: shallow_victory
   printing_id: anvil_of_despair
   files:
   - role: front
     file: shallow_victory.jpg
     sha256: 52a70f3e9dc5098b60c3bd059ceb5f664095d2bdaeb2f04a34ac2a4d55d97eba
+    dhash: e2c49f42af12ce08cf62ce40cf728e82cb829d74a078b36ab9bab3b8930e38d9
+    art_dhash: 9c8ebc839ec19e201b601f488e209ec096009738d7309e889e804f805b285bad
 - card_id: shashakar_experienced
   printing_id: anvil_of_despair
   files:
   - role: front
     file: shashakar_experienced.jpg
     sha256: 93183214818b7001770cce082b03bf2137f820dc14aaa75c1a2556e44cf526b4
+    dhash: f571cba4c66cc26895e499ecad188f0cba1cb551b693aca8ad8ae998b5c87859
+    art_dhash: 8e2ea16769e63263697571e672e62d96192cdb2c3b251f2b57235e0f760b79e6
 - card_id: shinjo_morito_experienced
   printing_id: anvil_of_despair
   files:
   - role: front
     file: shinjo_morito_experienced.jpg
     sha256: e2f64b6130fb287f82b46fc3c5bee2d7be707df4f9a3e1a31dc79bd59b5bca0a
+    dhash: a2f4a75ca66cace8d4d4b2f8b4e0e1d0c1c4a3d4b692aaa8ab68a4c8b64278dd
+    art_dhash: dcd6b4dba4dba4dde4dde4f464764cfa4c624869c8d9d1d9a5a9a1f9a3c1d1a3
 - card_id: shinjo_yasoma
   printing_id: anvil_of_despair
   files:
   - role: front
     file: shinjo_yasoma.jpg
     sha256: 25a9f2e2607a62874551f18fecd3acc6e072bc0fbffcdd533b85f991c00c5aeb
+    dhash: 74f5a79ac73ca736af3a8b9694b69c36be169a36b612a3b8a928ae48b6ca581d
+    art_dhash: 571bcc7e5f2d4b3c9b08a70993891db92ab93abb3c1bba09bc13dc96d3582519
 - card_id: shiryo_no_akodo
   printing_id: anvil_of_despair
   files:
   - role: front
     file: shiryo_no_akodo.jpg
     sha256: 1bef5da193955f7c0c2b96ad41e46250a8539943360673bdd1c5a463226b0164
+    dhash: e0f086bc8f2ebf023f029f828cc2a8c280e68715b691a128a438acb8b5507879
+    art_dhash: df00de01be827e819f433f037683a8c5b845b941bacb91d1d0f1c0f149d148f3
 - card_id: shiryo_no_bayushi
   printing_id: anvil_of_despair
   files:
   - role: front
     file: shiryo_no_bayushi.jpg
     sha256: 54e91b07d3965631a34c88d8c4edd5ff2d61a3b0a8ba5b68a3f483adb2994111
+    dhash: f0d08a6c806ef0e6d06ed336d306f92ce4bcf318b690a358a938a4b8b15878d9
+    art_dhash: a0e0a0e5a2e5a26531616d292618e79967a267233326a327910fc92f4caf649f
 - card_id: shiryo_no_hiruma
   printing_id: anvil_of_despair
   files:
   - role: front
     file: shiryo_no_hiruma.jpg
     sha256: 37546e01545baabf5140fad25ac350ffe231c23abcbe42135392528c18524920
+    dhash: 61f1887e8b2caab2ae4ed3bc9f18c61cb914f118b692f2b8a0a8f2b8b5583859
+    art_dhash: 849894c816659e651b25279a2793a64fbd0e3f16cc1fae2f9d2bd30b7239694b
 - card_id: shiryo_no_isawa
   printing_id: anvil_of_despair
   files:
   - role: front
     file: shiryo_no_isawa.jpg
     sha256: 1f5a9bdf2c4ee1a36461be49e146a528199f6d297c4dbc6c122625427df69431
+    dhash: f0f086fe827eb8e098f4983ad8b29a929ab6d310b6d0ab68a538a528b5583879
+    art_dhash: a9e0f6f0f8fb38a1f129b23db02c793468da38da70dc7414760bfa986495258b
 - card_id: shiryo_no_kakita
   printing_id: anvil_of_despair
   files:
   - role: front
     file: shiryo_no_kakita.jpg
     sha256: e9dbeab82d4c6a360d9a37b5a138c5804f32f130eb0350fd06258cb3827f2a52
+    dhash: b0f2ca5c835e9f12bd02be22af12bd8698c69714b692b338ad38a238b5507899
+    art_dhash: 372d7f197b19f981df197d19fc11da30b60a954995899589b1a1f0a1a8e166a7
 - card_id: shiryo_no_shinjo
   printing_id: anvil_of_despair
   files:
   - role: front
     file: shiryo_no_shinjo.jpg
     sha256: ea3e577b7b43001ff0291d4ac241c91b27952b5b979cbb1cff9abc61176830dd
+    dhash: b0f086bc8adeb468bc8cb89c8c9cad1a8bb69311b691e238e878e238b7507859
+    art_dhash: 74326d727cd775877987f12f70afba9f1adfd8df788d9d2dad2952d95b5d365f
 - card_id: shiryo_no_togashi
   printing_id: anvil_of_despair
   files:
   - role: front
     file: shiryo_no_togashi.jpg
     sha256: 89f9d6d814ee2a37a0eb7785d7d8d1c908a3727d63ee032d9e270e1ee7a8fb80
+    dhash: f0f08a6e8a3eee60d54cd2a6c2b29276ceacf150b691b338a970b478b5503859
+    art_dhash: dc423c615b615b6f6b53629376bb363922bd0abd22f966597d272cbf1de72c63
 - card_id: slander
   printing_id: anvil_of_despair
   files:
   - role: front
     file: slander.jpg
     sha256: b586f34318afcc405cb615ca045d49d35de4101399ae087aefd64302ab56f94f
+    dhash: e2c49d429f06e334e134e724d64cfe40ea84e94ca078e37ab1fab1b8930a38d9
+    art_dhash: 8652c7bbc7bbc133e959cb518b119bb3ae65ec45ba45bd41ce41dac1f6c352c7
 - card_id: spiritual_presence
   printing_id: anvil_of_despair
   files:
   - role: front
     file: spiritual_presence.jpg
     sha256: e2697b893ac285ba6afe81659fef8f72677aa4cdc60de66e34e45579a0895065
+    dhash: f5c5eb48bd10f130e1b0ecb0f8f2f2f8c34cf518dcf9dad0dc90dde0ce60381d
+    art_dhash: e948f958d938c198c598c1b8c5b8d898d8f8d9f8d8f8f078f2b8e2fac27e2767
 - card_id: stall_until_sunrise
   printing_id: anvil_of_despair
   files:
   - role: front
     file: stall_until_sunrise.jpg
     sha256: e98766f7791a220294b34290934a5f3ade9867df3288fe473ee3c7fd923be47d
+    dhash: e6c49c829f02edc8f38cc94ccd6c8d4ea136997ca178f16ab1bab3f8a33a38f9
+    art_dhash: c9ea9947a345f3c7b59693c59367992739270b371b2a99679867853bcb5b4b3f
 - card_id: stealing_the_soul
   printing_id: anvil_of_despair
   files:
   - role: front
     file: stealing_the_soul.jpg
     sha256: 3c016387a6984646159d730efa287a211aa562fe106bba05977f8bace821c891
+    dhash: e5c5e948a80ce3a4e7a2cba8cb0ecfa6dbd0fc58dae9d740dea8ddc0cee03819
+    art_dhash: 9a42a3d5939bcb9aeb94df949bb192a29b84bbc4b221b69117a41dd3b6903b49
 - card_id: stifling_wind
   printing_id: anvil_of_despair
   files:
   - role: front
     file: stifling_wind.jpg
     sha256: 6ef93c15c230499275478544ae88820e711026f6e3bd9f1c3220bad1bdc987a2
+    dhash: f5c5f298b8f8f95ce98cc94cf84ee17cf4acf458d8e1d388dd88ddc0cee03859
+    art_dhash: f8fed06ed16fb2af918fd9c39187d127b127b3a7e8d3c06bd26bd13e89a349ad
 - card_id: strategic_victory
   printing_id: anvil_of_despair
   files:
   - role: front
     file: strategic_victory.jpg
     sha256: 81059af0598b38570f5aa845913371cebf93a878b22a04436fdf4aabcfb407e9
+    dhash: e2c49f029f06b3e0adf0b5f0b4f89cb4aa369554a079f17ab1bab378831a38f9
+    art_dhash: ebe0a3f8d7e195d999f9b5f9e9f9c9fdeafcacfc6cb57999b9fbd27d4e5d650b
 - card_id: summon_nightstalker
   printing_id: anvil_of_despair
   files:
   - role: front
     file: summon_nightstalker.jpg
     sha256: 48773b48f64140dbaf86c59521d6510b17df29b658bc2f4426fd164439a9f623
+    dhash: 6565dacc99c483168ac6b1e8a27290eec1fce118bcc1d459dec8dd40dee0383b
+    art_dhash: 41e381b1cf0d1bcb16ab1ea53bf452f4c172a0f3e679c47c609560f5017a0198
 - card_id: suzume_mukashino
   printing_id: anvil_of_despair
   files:
   - role: front
     file: suzume_mukashino.jpg
     sha256: e819a2cb86665595e9f17f83b57db1a08b0a4ce8e2315b00ad9998d65501c1e4
+    dhash: f0f5cb90ce6cef68d5b4f580a6f8d5d4d96cb391b71133b0a5a0a9a8b4d87879
+    art_dhash: da349662a513a591e5b1e9a0ed80c580cd98dceed8e9b5a9b5b1b533b553d5a7
 - card_id: takuan
   printing_id: anvil_of_despair
   files:
   - role: front
     file: takuan.jpg
     sha256: 9298c3a0aa6864176dfc60a4ad4696ff0e48ecee6b6149961a7dbc162acf9030
+    dhash: e0e5d3a8ce4879d872547259797cf0ebc8e3f535369363a2eaaaeaaaf4c078b9
+    art_dhash: 99c4b1cef66a7668f669f2dcf650f255fa54d85df0e560f540b590f988f1acf2
 - card_id: tapestry_of_air
   printing_id: anvil_of_despair
   files:
   - role: front
     file: tapestry_of_air.jpg
     sha256: 24f05697a63775048981785ad8c5d6f8e8ed692378a63f80d0ec39fbaf1c080f
+    dhash: c0f18ce48aecb30892f4dcec8cf8a27286328ee138e3bc42a4f2b592b23238f9
+    art_dhash: a394a6c6af7236f2267a29fe3cb73cd71cf734f6967ac670963186398e193edd
 - card_id: tessen
   printing_id: anvil_of_despair
   files:
   - role: front
     file: tessen.jpg
     sha256: 4376e8fdf4ad95011499d0a6c33d7782d707b55cc891ac9cc6d7981f2c4c1fac
+    dhash: 80f19d64896c8f061e8638e2b958e490b2e8a661b8e3bcd2b4d2b562ba6238f9
+    art_dhash: 0f073f116f032e837ac17cb174ebf3c9e955f96cda5cd492d9dcd27d427742f1
 - card_id: the_blood_feud
   printing_id: anvil_of_despair
   files:
   - role: front
     file: the_blood_feud.jpg
     sha256: a3fe8afcb0b9be36fa3c865e090f75d9a4189156efabf11aa7b706f058ad8d8c
+    dhash: e2c49d829f46ed74d58cdc96d8bed3c6c2cae354a079f36ab5dab378931a38d9
+    art_dhash: 9662dd2bad97add369066943ba5b3a59391f34cb31e7a285b6a1b625b3a122a5
 - card_id: the_bronze_gong_of_the_hantei
   printing_id: anvil_of_despair
   files:
   - role: front
     file: the_bronze_gong_of_the_hantei.jpg
     sha256: 7b27fe4a5746f408c721e6f37cba57f4da05b54b4347e19785fba43d85751c12
+    dhash: aa68e5a83d20e690cc9441b1c765e89dde2dfb597ac1fa70fad4e1b8f5307819
+    art_dhash: 1accbccd38cd38cd71ce4188519c939c071c96317c617c6c04cc0186870b4d4b
 - card_id: the_celestial_pattern
   printing_id: anvil_of_despair
   files:
   - role: front
     file: the_celestial_pattern.jpg
     sha256: 5c0345e152f8a350f7f92cfe949cfce11def21d434c36fd72db2330837f9e4fe
+    dhash: e5f4aabaa2c6a4ee8a4ab2dab722b552ad90b538a878a588a128a138a45ab839
+    art_dhash: c875d8559b6b2a669a64f666e6e6e598ed19fe38f66471ec6dccc9cc99dc452c
 - card_id: the_darkest_day
   printing_id: anvil_of_despair
   files:
   - role: front
     file: the_darkest_day.jpg
     sha256: 0b85f039937910392a5366630a789030886a4275a44c495e0491cf7c9c8cad1d
+    dhash: e5e4acda94a6b0a6b966b566b452b0c69a4e98f0a578a598a228a438a4523879
+    art_dhash: ea39e091b0b191b195279930ed7be52b652aaecaa2e071e2f633b6aa74a630bd
 - card_id: the_face_of_fear
   printing_id: anvil_of_despair
   files:
   - role: front
     file: the_face_of_fear.jpg
     sha256: 441c7b7a30fb03773d79da5ff257d47c9d49389b22fb38607ece2878958daeb8
+    dhash: e2c49f929f02ab6eab1cb9628d6ea3569192859ca079b372b99ab138831a38f9
+    art_dhash: 3b67d553d149e35ed61e7213d964b971a9374936c52b5f2a87abb1292189158d
 - card_id: the_perfect_gift
   printing_id: anvil_of_despair
   files:
   - role: front
     file: the_perfect_gift.jpg
     sha256: bbe8b3b3af6c4edefec89b1b9c6d81fee2a80ae82a7e5fd69073eaf671416798
+    dhash: e2c49dcabf02bb90fec0cd44ec8ce5d8cb34e970a078b57ab19ab378932a38d9
+    art_dhash: db8cf3a8dac6d440fcea9d27b553bd839547dcc7cdcf45c5a5cda54b971a523b
 - card_id: the_return_of_fu_leng
   printing_id: anvil_of_despair
   files:
   - role: front
     file: the_return_of_fu_leng.jpg
     sha256: eef584b7c72f0cbf46846c5cd01c4acc7f4ca396b5e962bb8d1234409bc78e1e
+    dhash: e564ab20845e81b691ba918ab3ba8b7a88fe80e6a179a900a840a238a43a7879
+    art_dhash: 98d1a1d0b3dcb196b1cdb3c721c662e7429e4396a3329bbe92f8d93a1abe0aff
 - card_id: the_shadowlands_horde
   printing_id: anvil_of_despair
   files:
   - role: front
     file: the_shadowlands_horde.jpg
     sha256: 164e9365044063c2d7cd470774a89a11e571836a9830ebb05abc20950011215d
+    dhash: c4f4cdc85e7029fc28bc416b62dcc75dc299d1ed43715d836fc0df18fe3078dd
+    art_dhash: ca6676989a15d32fad7b1955c3abc38b865b0b1d533b43670a63b069b0eb30e9
 - card_id: the_tao_of_the_naga
   printing_id: anvil_of_despair
   files:
   - role: front
     file: the_tao_of_the_naga.jpg
     sha256: f9b0f667180e21ab0adbeae60b26fb7431d52d10039588bb8c10da5efeaa0d59
+    dhash: e274aa5ab666a67a8caeae16a222a922ad0aa0c8a978a510a828a028a41ab839
+    art_dhash: ec7ec876d4d71dd59c88de89ae0d4e1e46155389f38ae19899aabda249a24dab
 - card_id: the_way_of_air
   printing_id: anvil_of_despair
   files:
   - role: front
     file: the_way_of_air.jpg
     sha256: 5c47ce894bc1f23acfedb06f7b0d6cbf1b62d1a11149af88c24a9095dde68bf3
+    dhash: e2c59d829f02fc58c730f21ec31ce338f348bf18a179a73ab1fab1f8a33a38e9
+    art_dhash: fc7cbce88ddc8f988e1da42fe21bd61a830fc30f932f839dc756c753cf46b764
 - card_id: the_way_of_earth
   printing_id: anvil_of_despair
   files:
   - role: front
     file: the_way_of_earth.jpg
     sha256: 4e7be33aba5011ea4238c02b7b8fe4ede930008cdf16030d19ae1ea31db74535
+    dhash: e6c48b42bf02fc00f840c550f078cc548d42b9cca079f37ab1aab978a31a38f9
+    art_dhash: f848fc05fc15f8e1e2a9cd488d48ba58e378c55d994f1d3b9cd51d25996139c7
 - card_id: the_way_of_water
   printing_id: anvil_of_despair
   files:
   - role: front
     file: the_way_of_water.jpg
     sha256: 502877b57ccabe60efea3dfac84ea27dd1bbb3af763788c4359ea73ece1b4100
+    dhash: e6c49b029f42ab7a9b38da1ad86cd89cd99ced34a079a55ab1babbb8a35a38f9
+    art_dhash: cb1cfb1cdb34f31cf3cdfa0eb26df659e03398e7abcfba0fa84fa7aff38ff998
 - card_id: there_is_no_hope
   printing_id: anvil_of_despair
   files:
   - role: front
     file: there_is_no_hope.jpg
     sha256: 6640a0319d59c4407098e297c0a2d042dfe669d06ae60e79996cb101ed8952bc
+    dhash: e674af5aa40eb3629266d366db64be2a8eb698b6a5f8b180a448a008a45ab879
+    art_dhash: 60306374c073f660a5b1a531a531a471b751b5713f564e557e5e5ad85acd2a99
 - card_id: to_avenge_our_ancestors
   printing_id: anvil_of_despair
   files:
   - role: front
     file: to_avenge_our_ancestors.jpg
     sha256: 8c498191e6cda12277fd081c0c8c378ea86bb953f4ee056125c4baf91e6ac1dc
+    dhash: e2c49e82b346b242b21ed12ec6d2a28eb322917ca278f3fab19ab178933a38d9
+    art_dhash: f660f648e61fe68fe60fe367a533b26b8ee98ec986cdd6d3ce65c49567722373
 - card_id: to_do_what_we_must
   printing_id: anvil_of_despair
   files:
   - role: front
     file: to_do_what_we_must.jpg
     sha256: 4b13b64992d6102ebc4bd697e07f9c54b2b84162e7c87d9947c9a00363f3e7bf
+    dhash: e2c49d829f02be02f746a246b65c8e4ca2329728a179b372b1bab138833a38f9
+    art_dhash: bf10ae09f705c749ab43aa69e66beb22ef1aee4e1cef5e465e426aa8c694eeb4
 - card_id: to_the_last_man
   printing_id: anvil_of_despair
   files:
   - role: front
     file: to_the_last_man.jpg
     sha256: e3f86b251b63ec1a347eb0113e39547a3046d20458a61f2884d55cf630bf2d8a
+    dhash: e2c49a42bb0ef328d222893293d2a3f2c3328d7ca078b57ab1aab178930e38f9
+    art_dhash: f116b225a363b771b63195b389b9919bd1c923d9a6d947d98359a659959d5b3b
 - card_id: togashi_yama
   printing_id: anvil_of_despair
   files:
   - role: front
     file: togashi_yama.jpg
     sha256: 72e507ab411a91d3d000b19befc71c4c8b9cf0279f0ee007a9f51037d5a2e134
+    dhash: e4b0a79a8e2eac72adb2cfbc839c839e932683a4b692a23aa6eaa36894ca3879
+    art_dhash: 691dd875d8a99db81dac1b9f0b9f2396059b158f938f978dd5074725673133b3
 - card_id: togashi_yokuni_experienced
   printing_id: anvil_of_despair
   files:
   - role: front
     file: togashi_yokuni_experienced.jpg
     sha256: 0b461eab9df0c12807602efd5c6d4e5b62cd999f5e33f0b2394c71eaa47df514
+    dhash: e5d0ab18876ea5de83aa96bc9336b17ab1d691b4b692aadaa6dab2e894d27859
+    art_dhash: 6dd9cc6fc7aca5b3b6a72e97369726bb27bf627b636be17de0ede57b64eb2bd3
 - card_id: tomb_of_iuchiban
   printing_id: anvil_of_despair
   files:
   - role: front
     file: tomb_of_iuchiban.jpg
     sha256: 6693d77b0aff70e922152021ba780dc1ea11292777c32d57726b785c7197e22d
+    dhash: aa48e8e81de49dce35e64f14de859e0dcb8dfbd97ac1faf0ea28e93ce5307859
+    art_dhash: 73a3d7ead36adcd8d72893843b14bf04b604ac41bc81b9035a015e822f26af0a
 - card_id: tortuous_terrain
   printing_id: anvil_of_despair
   files:
   - role: front
     file: tortuous_terrain.jpg
     sha256: 44e96307c5bc61311ceba7c75f8f64b9a78777645f0b3e4370003f916f1ce599
+    dhash: e2c49f0a9f02a69a96ce99c6b0e6b0cab306833ca078f16ab1dab178833e3859
+    art_dhash: dcce8c85c7896ec36c4f98d33763a3d2e8b3c22868aa68ce60c56d91e31d6317
 - card_id: toturi_experienced
   printing_id: anvil_of_despair
   files:
   - role: front
     file: toturi_experienced.jpg
     sha256: 12c1d5468a5343ad62a1803bcfef36aa879f823b3e4701a155142187b98204cf
+    dhash: d0f5cda0c46cec68d8347cd8f938d070d8e4f171b69361b0a4b8e9a0f4c07879
+    art_dhash: dc24b032b0337019601dcc4cfcccf8ccf918f93cd03d6071a071a0ea91e6d964
 - card_id: toturis_army
   printing_id: anvil_of_despair
   files:
   - role: front
     file: toturis_army.jpg
     sha256: d8caacd6a26edbf231a0ca517778b2b0089cfb66227bf1b07019ca5d466ff0ae
+    dhash: c4f5d7989e126f040fa463c3caecc769c3b9c0bdd0f15d82a7c0cf18fa7038fd
+    art_dhash: 7cf0e2f6c2f3c8708970053014b8179e379d03bd03ad0beb0ba70b9f0b170c77
 - card_id: trading_grounds
   printing_id: anvil_of_despair
   files:
   - role: front
     file: trading_grounds.jpg
     sha256: 620c4cb7f74b3f0ff28f08686b3cffc67a19505a8f879783083b862b96926efe
+    dhash: f261ab489fa291a0d15ad64cda9cbb65f96cf949da40f2d0f364e9b4f530387d
+    art_dhash: e5d163d0eba96b25cab6cab7cd574cb7448f648f64ade731e339a331a335e13a
 - card_id: training_grounds
   printing_id: anvil_of_despair
   files:
   - role: front
     file: training_grounds.jpg
     sha256: 6cb342425b4e979d6a61b806b16faf602cd51a89584b0fca05abaa601c90742b
+    dhash: 75d1a11c80fee710cfd28bd2b196a9b68db69ca490f3b362b2b2bab2b1123859
+    art_dhash: d13c8a0b1c1396a19fe33b2d3399b29293bb43abebaaebabb38bb99bb9dd399f
 - card_id: traveling_poet
   printing_id: anvil_of_despair
   files:
   - role: front
     file: traveling_poet.jpg
     sha256: d59c14251be396d10d7013e9ab6aba22f0f37b6413b7959548379d075d369c9d
+    dhash: f2d0c4b6ec6ecb08db14db08da1cf99ad8c6f1d0b691e928bc78a658b5587879
+    art_dhash: 9626330f3737371ba61bb6043a2c3aad1a3db64d7599f1ccb1ccb9c938e170d3
 - card_id: treacherous_terrain
   printing_id: anvil_of_despair
   files:
   - role: front
     file: treacherous_terrain.jpg
     sha256: a8876a59c46268ae8372171b8d0ff1fc42c0221fdeaf162ddd8066ddd367352a
+    dhash: e0c49e82bf02b88aa792ba52b942a446d69a9caca079b17abd5aa3a8a31a38f9
+    art_dhash: f805f88d3a8daf0dc389f2899361726171b1e301fd65f965c265260dcc957cc5
 - card_id: tsukuro
   printing_id: anvil_of_despair
   files:
   - role: front
     file: tsukuro.jpg
     sha256: 171bbedff466b15b085a27071ba9beecc3b09a5f31f60d021381c021c660f918
+    dhash: f0f5cbb4ce6c36d62bdc69b8acb0d4f8b1d4bd51b6d163b0a590a3b0b4c07879
+    art_dhash: 66894e2d46e7972fd33dd9b499949bb89dd88cf8acec2d6da5fdb1eb67935d55
 - card_id: valley_of_shadow
   printing_id: anvil_of_despair
   files:
   - role: front
     file: valley_of_shadow.jpg
     sha256: 3fb7c26966fbfca5933e877fd6a537299877641607704df403e3635d9391f4bf
+    dhash: f711a63898febda2b5c6b5c6c3d4c1ccf38ee388b0e3bae2b6c2bbb2b5223899
+    art_dhash: dbe4d9a1d9b1ed25ad63abc3c9e127cb25cd17c9098b01a74163c187e5c78787
 - card_id: watchtower
   printing_id: anvil_of_despair
   files:
   - role: front
     file: watchtower.jpg
     sha256: 9a59678be725cb9bdf0332fde3394cf20f10776cb25dfe9b960e755d05004e22
+    dhash: e249aac8bb207c18f81c67907218e015e1b5f329da4478f0fa7cebbcf130385d
+    art_dhash: 7c0ff01fe01fd04dd1ccdf0e0f8c338c060cf805dd9261820245244f010f00cc
 - card_id: wetlands
   printing_id: anvil_of_despair
   files:
   - role: front
     file: wetlands.jpg
     sha256: a82f5aab1b3b8b66f1563099c10d5640c5afa818e43f857e378319f519615fea
+    dhash: 65e1a1a098eebef6b8eabc8eb6c2934aab0e9ac4118fb36236e2bab2b58238bb
+    art_dhash: b47bee59f6d1f2d5c2d5f154b39aec8a6eae4ea266da6e256561e32bc225932d
 - card_id: yodin
   printing_id: anvil_of_despair
   files:
   - role: front
     file: yodin.jpg
     sha256: c00154301722c869dddecf2a258acd84648d13489a740b73448d82aa2c0a94c7
+    dhash: e0f4cdb0ce6c6a8058c070e4a2b0ebb09b9eb135b6936398a5b0e360f4c878f9
+    art_dhash: da44b08bb4daf0c1e0d1e8d1e0d0e074c8fac6bac4bbc1b991ad559d769d3adb
 - card_id: yogo_ichiba
   printing_id: anvil_of_despair
   files:
   - role: front
     file: yogo_ichiba.jpg
     sha256: bd555e87eafb33fdeafd2d1b53e514a20f4df27e7f92481549e7f7e77e97a743
+    dhash: f471e3b0c72ce3c2d38a65c5acf5a472d376b3733691b3313a30e2e0b4c068fd
+    art_dhash: c7c087c5a7c5a2476763ed21cdaadcca54f258ea88fbc87b8779c52565e9a7f3
 - card_id: yoritomo_kamoto
   printing_id: anvil_of_despair
   files:
   - role: front
     file: yoritomo_kamoto.jpg
     sha256: 1a4d3591aadddcd3450e3a2f1044e11a9c8422377771e0bda350e76536972779
+    dhash: e0f5d3a0ce6c6ca86c6464c0b5c0d8e0dda1bbd1b71163baa2b0e2b8fc8878f9
+    art_dhash: ca94dcd75c735977da51cac9c8e8c9e4cdc8edd0e5c1b6c53c9729e07bb1d625

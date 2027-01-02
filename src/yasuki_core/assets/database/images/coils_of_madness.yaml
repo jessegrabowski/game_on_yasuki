@@ -6,897 +6,1197 @@ images:
   - role: front
     file: a_magistrate_falls.jpg
     sha256: 19a23842ef1b0f28d5a033d55e45b088a8add77c58c360345181ddc2d07ab9a8
+    dhash: f2d6e0b4c95eb976f9726676fe78b3309f24f700fb20d294c5b0fd60fe805733
+    art_dhash: c0fa92ef394f7a737939f919f979ea39c459ce3fe67cfcf87e7ce63ce7392f72
 - card_id: aberrations
   printing_id: coils_of_madness
   files:
   - role: front
     file: aberrations.jpg
     sha256: dfb657b272567f6274cf4219e999a978d42706f921177edfe6524c292d8e36e9
+    dhash: 996b9892e470e359e15db9adf7b17f917c78d728cce8dce48ccecdf4eee0e9d9
+    art_dhash: d470c458c64c4548c858ea5efbda71b67194dd94a7b8fdb8fe8adf68fd6ecc70
 - card_id: akodo_tsudoken_experienced_2
   printing_id: coils_of_madness
   files:
   - role: front
     file: akodo_tsudoken_experienced_2.jpg
     sha256: 6def27c6dee108d7f8f28d9587308a20b253f584642efb360a8b2e40889a9307
+    dhash: bef3af32de60f388a5cc96668ac08edac4daf548d2ecd468d0b8da24f0e0f230
+    art_dhash: 9c609e64afcce3cc71d575dde44736676ee35ed05b499acc0f4a0ecb84cba42d
 - card_id: akumasa
   printing_id: coils_of_madness
   files:
   - role: front
     file: akumasa.jpg
     sha256: 546da0b48f26482c162543b84994189ccdef926f47afbe26ee8bd1b29924ebcc
+    dhash: baf2b8e2f972531576c17aa37d437f237cc1fd60f2e8fc60f550eb74e550f230
+    art_dhash: faf3fa3ab132c316c554ecd1669176117aa17d417d41ff21ff21ff23fc83fd40
 - card_id: among_the_clouds
   printing_id: coils_of_madness
   files:
   - role: front
     file: among_the_clouds.jpg
     sha256: c3fe95fe76aa5a4257c14f79aca8b39beb9a461bf4c0fc5768ef2a88626e78c9
+    dhash: b656f5ccfe70fce8fdf2bd7eb8fefabaf712e518f9c0ae52ecd2e130b4d2d652
+    art_dhash: cffcfe78fef0fce4f8fcf9fcfbf5fbb9f9bf59777b7df1fed8fef4fcf291a783
 - card_id: an_empire_of_madness
   printing_id: coils_of_madness
   files:
   - role: front
     file: an_empire_of_madness.jpg
     sha256: 86eb6af1db2ea4cf9c1614f4256d16811776c70a65fcf640f6858ee548a19c5d
+    dhash: bab6ad8ec90d981b9141f581b7b3d29ea7bcc4dac59ecbcecbe6c9cac4dc56d0
+    art_dhash: d910d9069110300d705d30546160b1e9e940d5a097b25a912b8ea2ce8aa74abe
 - card_id: an_end_to_hostilities
   printing_id: coils_of_madness
   files:
   - role: front
     file: an_end_to_hostilities.jpg
     sha256: e383ddae5982fa5fd121f265614fc23ccc69f1cf9b9c035e579f829d1100a207
+    dhash: bae6ad966ab9e338e338e338cf0cbe82e798c4dacddec5bec99ec5d2c7d856d0
+    art_dhash: ff00f688c6b9c738c73cc73cc73cc73cc71cc71c8f0cdf0c3e866e91fe89bc91
 - card_id: armor_of_the_mad
   printing_id: coils_of_madness
   files:
   - role: front
     file: armor_of_the_mad.jpg
     sha256: 15d38570463f654029f1456bc7445bf435000e57562011ee971d8ee367a1b53f
+    dhash: dad2d93ad969d179d13cd07b19b1135b3b03c32cc53ce328c868c49cf3305b3d
+    art_dhash: b13cb124b4e4b12cb13ca13cb09cb52ca93d32d833996b122a352b3d6d6c6169
 - card_id: asako_chukage_experienced_2
   printing_id: coils_of_madness
   files:
   - role: front
     file: asako_chukage_experienced_2.jpg
     sha256: e44d0631524f9efb36f2072ddde70cf7e7763aa196f650dfca8f3c29dc8ca38c
+    dhash: bef3b312d3a2f132e2b4a1b8a1eaa1f2e3bced40d2d4c828d2f4d1ece8d0f230
+    art_dhash: 34b2b323e333e3b3e926cab6ccb623be51be41ed69ed41b563f153bbc3acc3b5
 - card_id: asako_kaitoko_experienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: asako_kaitoko_experienced.jpg
     sha256: 08eda3574ab4be9c41f8e2c8dbd571f44168127ec4ee7cc49115ab876b1b11e9
+    dhash: bef3b712de8dde5dd667ac2c9474ecf1f301ed48e2a8cab8ebb8d1acf4e8f230
+    art_dhash: b885bec5de4cbe54ae5ab662d667da2748360c760c7224f26cf0d8f1f282e702
 - card_id: asako_usohara
   printing_id: coils_of_madness
   files:
   - role: front
     file: asako_usohara.jpg
     sha256: 4de47013d9bceb92a1e668c2796b94ed60c07619c45605c97e1901aa3b1b9a7f
+    dhash: b6f2b332990083b6859c874ec79e981a8194e548f2a0e568faa0f920f440e230
+    art_dhash: 3e0031081199a7b301be0c9c055e0b4e8f16879743971b1d28182819019ac11e
 - card_id: asp_skirmisher
   printing_id: coils_of_madness
   files:
   - role: front
     file: asp_skirmisher.jpg
     sha256: c3a6b750ace4648c927bc392b644d73a57a6d448985726948f6a67b9769c6901
+    dhash: b4f2b212f01ed80edcc6c606ca2688068b14ed40f2d0e968fae8fa54f4a0f230
+    art_dhash: d11f501f981e980e9c0eace6a8c38643841396279aa798e318039807190a0619
 - card_id: asukai_the_tireless
   printing_id: coils_of_madness
   files:
   - role: front
     file: asukai_the_tireless.jpg
     sha256: 7e62c2c8140865cf4e45dcb81fd71e48e444f3e11e2c558b00d03df92d196dfd
+    dhash: b8f3b8f2ec72cf64fae1fdb1ecf1e471cef4de50e2f8d1b8e8f8e390e1707230
+    art_dhash: 8973c8678e66df67e3667662f9e0edb0bd9068d8e2f8e4f0ec719cf89cb0dcf4
 - card_id: bamboo_harvesters_experienced_2
   printing_id: coils_of_madness
   files:
   - role: front
     file: bamboo_harvesters_experienced_2.jpg
     sha256: 6b0e99ccdbde61d5a81cc140e41bfbca1a4a95f3681a1dbbfea21735747c04cf
+    dhash: ae76e54cce20de22dec6ab4cab66cf348b22c328c2ccd8c4c534f370f320d2b2
+    art_dhash: 9aa4ba761c649634372a2ed035511ccf96c1866a9773d567d57397719d339f99
 - card_id: bat
   printing_id: coils_of_madness
   files:
   - role: front
     file: bat.jpg
     sha256: 3904b7f84bb96fd87f3b9b9f81c11529cd6687ec810d0e1c6150f609dd01b58b
+    dhash: 94d2b4c2996c8d6c87bad17ed872a46aa7d8e74cc14cc5d8c2b8cf28d4408cd2
+    art_dhash: b82e8b6e99660e7e2b3e433c44b9c57e527f52db907a587a456e225225daa75a
 - card_id: bayushi_kachiko_experiencedcom
   printing_id: coils_of_madness
   files:
   - role: front
     file: bayushi_kachiko_experiencedcom.jpg
     sha256: 425b66b0800a69a052028a83f67a4c89bda7bb95cc36feaf6ffa6c6c61f6c05c
+    dhash: bed29d127193f159e671e470e4b299b6b9bafd48f2f0e1a0f1e0e9b8f0d0f230
+    art_dhash: f190f199e359e959e97946714c716435c4714d514d985132313279927998699e
 - card_id: bayushi_kahoku_experienced_2
   printing_id: coils_of_madness
   files:
   - role: front
     file: bayushi_kahoku_experienced_2.jpg
     sha256: 27c6dbd3f9039a2ca076501864752e235ce6d5da02c75fe78edef186d3b5fa33
+    dhash: bef29b122d9af9bba8f2a4c324d5c4d6e392ed68f2e8f920f8e0e9b0e1f8f230
+    art_dhash: 59c65f9bdd39b1b9708848f248e044c165d765f33cf69cc688f6c7dec18ac792
 - card_id: bayushi_nitoshi_experienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: bayushi_nitoshi_experienced.jpg
     sha256: 198e08838df215f47792c60104020e01d7baac09e252e66f252581f3d18ca309
+    dhash: be729f12feecfc66f8fab8e48cb49966b36ccd64f2f0e1a8f1f8e9f0e8f0f230
+    art_dhash: fe76fce6fc67fc76fafbd9fbf9e878e5a9a6a9b429bf09cf19573376236de326
 - card_id: blade_of_storms
   printing_id: coils_of_madness
   files:
   - role: front
     file: blade_of_storms.jpg
     sha256: de27b4f346c93c3d1d8da038337aaacf67d968082d02d2db2bc234d7c22044a7
+    dhash: 35203b9c7f5c7e3e3ec74e7a36773e1cb55ea55d8698b2e2a672bdbca4dc24d0
+    art_dhash: ff52ff52f71eee37fe377ecf7ec7b3618d789d1cec75e4637c197c0c7f0e749f
 - card_id: blood_of_the_preserver_experienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: blood_of_the_preserver_experienced.jpg
     sha256: bb22b391e41fa7db7ef02811b28127a963d2890650613fa4303e5bf44865d6ec
+    dhash: 9ef29ac287e6cc3cb26cf958abc8ce4be943c338c328f9a0d524f924f0b05331
+    art_dhash: 5de38af3a7963d1ccc3ef26a6666b32cf25cf36cdba65be816e11e6dde6cd048
 - card_id: border_keep_experienced_2
   printing_id: coils_of_madness
   files:
   - role: front
     file: border_keep_experienced_2.jpg
     sha256: 472ca138789a4df5b680159de6e9796c5eab1d030ad3cd84e0e2aeeb0c443d35
+    dhash: baf6f29c9ac085f6865e831ee256a712af22e330e6b8e0b8fd60f960f520d2b2
+    art_dhash: 9722358032c059780cf946dd455d4d6f441f215f0f5fa6c1849d066dce9d9ecc
 - card_id: colonial_dojo
   printing_id: coils_of_madness
   files:
   - role: front
     file: colonial_dojo.jpg
     sha256: e7d370fb0ee65947662b1dd232c1e18fe95800f1f7a605b1e30dd4198f46cd72
+    dhash: bab6a0dc807ec03cf0019807d614f7b09f20e320cca8c068e570eb20f120d2b2
+    art_dhash: 007f007f007b004f800e401da038e220702070247028180f4c8d4e8d4ea86fb0
 - card_id: colonial_temple
   printing_id: coils_of_madness
   files:
   - role: front
     file: colonial_temple.jpg
     sha256: 9567e834ca3885f4661d923deb274310560a2440030c16794cb4c327939f249a
+    dhash: 3178a49c45dc45dc479c9d9895e475d3db23f36bca7dcb3ce79ccfc473e0623f
+    art_dhash: 2dce0dce2d8e0d4d0d4f2d0f2f0e2fcf2d8e290e210e3923691b495369cb49ea
 - card_id: daidoji_adachi
   printing_id: coils_of_madness
   files:
   - role: front
     file: daidoji_adachi.jpg
     sha256: e6d2882f682cfdddc71050ad749850a714be1faf777b54e76055bc617a25a3c8
+    dhash: 7f19f10adf41db50f276f176a153a1ebe1cded4fc18cda2c91788ab4b3f033f5
+    art_dhash: f766df61d571ab58a753a663a277a277e17ae35b6159615931e901e541edc1cd
 - card_id: daigotsu_arakan_experienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: daigotsu_arakan_experienced.jpg
     sha256: a4f7ac40bb23dc9d101aece87a94e0088b8a08da798f3d47787066a2675b40ae
+    dhash: be53b31a9c8ab9a886ec8dda89e286ef89c2ed40f2b0d120d8c8f27ce1f07230
+    art_dhash: 3c8d3ccc3cad39ad33a904648dde0b5e0ddb0bc511e523e126631ce25d6959c7
 - card_id: daigotsu_gyoken_experienced_3
   printing_id: coils_of_madness
   files:
   - role: front
     file: daigotsu_gyoken_experienced_3.jpg
     sha256: 3c2f594987262c67248743c9212af27bc21760e946da095b2c356b1350fde6f5
+    dhash: be53b31af998f91cfa4cfa36fa10ec92f862fd48f2b0c1a8f0d4e8a8f4607230
+    art_dhash: d9843999b13bf196bc8cb85dba6ff237f23bf219da11df11dd91e891b8f3fc69
 - card_id: dark_audience
   printing_id: coils_of_madness
   files:
   - role: front
     file: dark_audience.jpg
     sha256: beb627edd9ee3a767314e6ec2e2174ab3bfcd7d6a773f4a3375e4d93946357a9
+    dhash: b6f6a11cb8e6bcedb0c9b1e1e1c9cec98718c4dacd9ec5b6cdcea9dac7d856d0
+    art_dhash: 05c270e7f8e278e668e46ac46accf0d064d0e3f0e244c16459cd58cc9acc1a0c
 - card_id: death_of_the_winds
   printing_id: coils_of_madness
   files:
   - role: front
     file: death_of_the_winds.jpg
     sha256: ca9568d18e5d0eab6aca5f64c157d53edcd3c97c4dcf984e90c8f6d6aa12c22f
+    dhash: ed70e6547cfff1ede9efddfed85e489f4f2fcf31cd3cd39cc4f6d454fea21737
+    art_dhash: ed7cfcf5f9ebf97ef1eef1e3d1e7d9edb96bb95d38f7b15f914f918f948f9c8f
 - card_id: deliberations
   printing_id: coils_of_madness
   files:
   - role: front
     file: deliberations.jpg
     sha256: fdab9b1abbd4d3b5c44b51d7633c4565bcb53d04082ba1cdd8fdf5198d1c5d7c
+    dhash: ea80e898aa11e991eb57a325673267392f29ed08d998d194f552fff8fea176bb
+    art_dhash: d898d898d818d988d9d8d35a9353d743d702c624c732873967384738c53c873c
 - card_id: delicate_gamble
   printing_id: coils_of_madness
   files:
   - role: front
     file: delicate_gamble.jpg
     sha256: c0f58738a30fb01fb7893ae948c126a06a7dad2bd44dcdd250a654fd5eb5d512
+    dhash: f388f29c2fbc7bfc9bbc3bbc3b3c33f81f21f22cda24c62cd3c4d6e05ee13e11
+    art_dhash: 51bedfbee7bef7befbfebbbe3bb673be6bbe7bbd7abd6b3c77742bec2b9e7738
 - card_id: doji_hakuseki_experienced_3
   printing_id: coils_of_madness
   files:
   - role: front
     file: doji_hakuseki_experienced_3.jpg
     sha256: dda461c6ce2420de6219e565b65647c449b77da53542d72e7201bc3a16d412da
+    dhash: bed3b232edb8b8b49d36c72eff1cfa98fa38fd48f2a8e0f8e1d8eabce1387230
+    art_dhash: e8b069b87a8c3a963cb33d334f3387378f2ecf2cfb0cf58c7598f63cee39fa3d
 - card_id: doji_hoturi_inexperienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: doji_hoturi_inexperienced.jpg
     sha256: 3fca942b85adbb6a94059d69be9447e3936e6c10e135c1c3081260f434ef10a0
+    dhash: baf3b3727f0e7c9ec0bcc49873d8fbb0c34ced48d2a4c9f8eadcc5bce1287230
+    art_dhash: bf27fd47fc97fa16f09ea33e849c409cc759c7cee2ecb3b0b7b0b798874c82e7
 - card_id: false_ring_of_air
   printing_id: coils_of_madness
   files:
   - role: front
     file: false_ring_of_air.jpg
     sha256: b5d65042e3da9af7b1e31132f1d770da6a977a182ccaa53c9584dbd53396ac03
+    dhash: f6ccf26cfc08bc68bd989558de90ec62c730b430f730de84de60fc80faa04733
+    art_dhash: f877f825db04d864583470947998794869483928344816d89f909a30cc61ce93
 - card_id: false_ring_of_earth
   printing_id: coils_of_madness
   files:
   - role: front
     file: false_ring_of_earth.jpg
     sha256: 1c1a9a8c21a5a190d1a4febcd3d31465fd1d7da057323fa1aa32a7d4204cb994
+    dhash: ecb4e6a4bc00f320ecc0e8e8e0b9f0f0bcc2b532f710cec8ecd0fcc0faa04733
+    art_dhash: fa1cfe08f87073307710acc8bcc8dce8d8e0d434c43cc8acc2f8e0f8f0f0e8e0
 - card_id: false_ring_of_fire
   printing_id: coils_of_madness
   files:
   - role: front
     file: false_ring_of_fire.jpg
     sha256: ee1bc8c93554762b20e6a3de33c37495e20c33acdf6dc1e193a12afb3a549759
+    dhash: f6dcf25c7f017d817ec1fec1bd01bd20b706b732ff20fea0ee58fcc0faa04733
+    art_dhash: ff88ff08fd08fdc0f9e4f590f4c0fec0fec07ce079607b205d405d30f924fe83
 - card_id: false_ring_of_the_void
   printing_id: coils_of_madness
   files:
   - role: front
     file: false_ring_of_the_void.jpg
     sha256: 887c75fc3aea2a137f710ed9e93287b76480dc495beb168e387d94cd0c973b1c
+    dhash: e8b6e4967d19f299e599ef89efaaf64ea30eb612ff20ee88ce58ecd0faa04733
+    art_dhash: dd1c791cf59df8b9e69ae46ca91cdbccd784df84cf85cf95cb87ed27e64df74d
 - card_id: false_ring_of_water
   printing_id: coils_of_madness
   files:
   - role: front
     file: false_ring_of_water.jpg
     sha256: 39821542b50d504762de5ca4174f49f67437e6eae4f30907b17a817412ea46ac
+    dhash: ecb4e6949f21b930b130f530fb30ed38ea2aa612f610dea4e5d0fc80faa04733
+    art_dhash: 9e103f103f9169a1fb30d310f53a7138e93ae558fd18d718d3b4cb17c86ccc0c
 - card_id: fires_of_turmoil
   printing_id: coils_of_madness
   files:
   - role: front
     file: fires_of_turmoil.jpg
     sha256: f6ffc3300a049ba319d9e99253d1e65c0ee96c697337ba334c0731f8d88f87b8
+    dhash: eec8f18af953ec73ee7ad67efa3f833f473362a5d6e4e550cd60d48afaa07601
+    art_dhash: bb69bb49db799a59ca75ca75de75de36ee363e75ae7dfa3ff2be46be233bab7b
 - card_id: flame_lash
   printing_id: coils_of_madness
   files:
   - role: front
     file: flame_lash.jpg
     sha256: 5ebae45dc75f475ba3e3fb4ac4e1af86bbb7230696edb03dabe21f893ffcb786
+    dhash: baf6f09e991ecdb83b60da62972e8c388552e518f220ada2f590f920f4d2d452
+    art_dhash: a029350b199fb11c39783470fdcbf33cb62937751f212d0668365a1c50381c71
 - card_id: foothold_of_the_mad
   printing_id: coils_of_madness
   files:
   - role: front
     file: foothold_of_the_mad.jpg
     sha256: 10778910b463fc920c0ba9120f1f011138ef340b65e0e749d23f818b4c024a8c
+    dhash: d856c2cc996cbb4dfcaa7c6abc9cbe1afa1cfeacb618fd00fa18f638fea256b3
+    art_dhash: 9cfc94c8b58cf58cf696fa14fe3476055e156f31ae29ae33ae07b783ba81aaa1
 - card_id: fudoist_advisor
   printing_id: coils_of_madness
   files:
   - role: front
     file: fudoist_advisor.jpg
     sha256: 050f6baa358dcb3055c85860fe34594a36fa98632fa1f52c9414ff36cd3cdf18
+    dhash: b1f872acd36cdddd5da91d90071bb63bff27c338c8ccc33cc5bcf6dc7369067d
+    art_dhash: 8e576d7363bf69ff2a6d39ac39a43d953d9c3d8ebe8b4b8d4f2d070d44db3cae
 - card_id: fudos_assurances
   printing_id: coils_of_madness
   files:
   - role: front
     file: fudos_assurances.jpg
     sha256: e32b1c19016dfdf6de5609423aaff248339884ae43e59c0c8d0782fe6b190b36
+    dhash: b6f6a34ce341e361c32987088e6e9e2c9d3cf660ee68cc2ce60a964684ccc2b6
+    art_dhash: c3c3c72043304330c320c730870c83140f140e541e571e369e263e963e14191e
 - card_id: fudos_fiends
   printing_id: coils_of_madness
   files:
   - role: front
     file: fudos_fiends.jpg
     sha256: a4954bb9dbddb339c86aea60216a61c339be76a1e2ca4ae4570795c1f884fe9f
+    dhash: 9a639992e2f4cf64ead0f98aa5a2ef12e62cd338c038c868e244e9ace8d8f2f0
+    art_dhash: 60d4c3708e56ae12ac72d8d8f0cc31a5e9a5e4b1c5314b11cd19dd16ae36c027
 - card_id: hamuro_the_wise
   printing_id: coils_of_madness
   files:
   - role: front
     file: hamuro_the_wise.jpg
     sha256: 031869f6ca3ebe7c7f4b87d70d12f3795343f90077c40706125769515a6ff012
+    dhash: b8f3bcf2c48c9218e77ca1ecf9f9f079e0f0e160e268d138ebb8e128f0f0f230
+    art_dhash: 8c0de0c4724d061d8639ca58c77671e4d9fc91ecf1f871f8b478e07860f8e4e0
 - card_id: hantei_xvi_inexperienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: hantei_xvi_inexperienced.jpg
     sha256: 42cc1ee5c2a14ecbb57a17f22db5a51093433330277c7bb1ab041941323fe3c7
+    dhash: b272b172e3ee953aadcab7c6f5c6b1aad3dcf548e2b8f2a0f968fd40f120f230
+    art_dhash: e7eac5f6a5bd353d6dbd4d5b4acb06cb65cae5e7c5e5f5d7f5b763bca3dcb3de
 - card_id: hanteis_guidance
   printing_id: coils_of_madness
   files:
   - role: front
     file: hanteis_guidance.jpg
     sha256: 951a457d7fadd4589a1279683e84984ece48a3665c66ee53bb5f4d85c87b2b5f
+    dhash: b476b70ed602ef18be36fcb2fcc49c569e6ef660e668d88ecf0e9c66886cd2b6
+    art_dhash: b649a601be0bee8cce8c5c19fc1afc39f9b0fcb2fcb2fccaf8ca784a3c6f3c37
 - card_id: heart_of_fudo_experienced_2
   printing_id: coils_of_madness
   files:
   - role: front
     file: heart_of_fudo_experienced_2.jpg
     sha256: 5071bc2bc75dd84d58cb294fbdb0185cbf0658dfd8053ac488bc3e39992bd17a
+    dhash: 9ab29b5237c187c1af218ba68a94ca36e916c31cce4cca6ceab8e12cf0b05331
+    art_dhash: 7760754037c107c10fd04fd04b31ebb22ba30af30a9b0eaa8e2b9e1bd22b712b
 - card_id: hida_o_ushi_inexperienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: hida_o_ushi_inexperienced.jpg
     sha256: fdc1c8f3db69902570df4f9b8a57a0b514b2a36854e78783672b1c5d185e6581
+    dhash: bad2ba92e024f832f35ab28cb22ab30e824ced4ce2d8c068f170fa70f8d0f230
+    art_dhash: 1680c132e1337013ba1af35aa0d9248cf686364d720f32277207664e4e4e114e
 - card_id: hidden_power
   printing_id: coils_of_madness
   files:
   - role: front
     file: hidden_power.jpg
     sha256: 7b22b6205b581ce31ab08850031c022316609a8d3b924ca676868fe230d3eb68
+    dhash: baf6f8dc997c997e997ed36ed37a8dea855ee5d8c6ece278e558ed28b4d2d652
+    art_dhash: f17c737f33fe337f327f3aef2b3623377337b367a3678b35773d37a70bd9096f
 - card_id: hiruma_nikaru_the_flesh_eater_experienced_2
   printing_id: coils_of_madness
   files:
   - role: front
     file: hiruma_nikaru_the_flesh_eater_experienced_2.jpg
     sha256: 0ec5d642c14d47af5c72a879c4ab05930ff1bd46b860c2fbea96e28d30fddf06
+    dhash: be72baf2fc70f8b0f078e35cb5aeb9a2b9b6fd48e2b8d060f170e870f0f0f230
+    art_dhash: fe70fc70fcb0f8b0f1b8e4f8e648c74cc68e239fa92b793379b151b173b371be
 - card_id: hiruma_ogata
   printing_id: coils_of_madness
   files:
   - role: front
     file: hiruma_ogata.jpg
     sha256: abfa63f9c861d6fc97f93703cdc4b4ec308613abc22fe1996b02f557dc69e59f
+    dhash: 1bf2d5920700073c0f38fe387669e4798479ad68ee18c728a6f08670d740d410
+    art_dhash: 070a0f220f320f3e1f3e1f3c2f7c7e18fe3cfe7cf46ce46cec7dcd79ed7808f8
 - card_id: ichiro_otani_the_stone_breaker
   printing_id: coils_of_madness
   files:
   - role: front
     file: ichiro_otani_the_stone_breaker.jpg
     sha256: e734518f2dcafa2fd392f3cb0965229f472ece1c9260510bf174a993118d35b7
+    dhash: b272b132f018a80eaa06f606b79ea580b5b0e570f2b0e2b8f598f6a4e5a0f270
+    art_dhash: 701ce21c621f7017488662467227fe47ec076f87e79d679a0586078069b065b0
 - card_id: ikoma_aimi_experienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: ikoma_aimi_experienced.jpg
     sha256: 33d916447cdb1d02be056fbb91d315cc1eba3b1504e3cec52f02f4ad8409bbb4
+    dhash: be73b9228146ec42fce2b782e312ec4281acf548f2f8c8f0e878d824fce0f230
+    art_dhash: 01438243ac03fac3f821f861fc817709cfc96381c311f0535c425902252651ac
 - card_id: ikoma_ayumi
   printing_id: coils_of_madness
   files:
   - role: front
     file: ikoma_ayumi.jpg
     sha256: 73492769da3975e1b233f92556e47ce6f6644381a81dbea00e4d33768324e98d
+    dhash: 5c53f913705e72cef3cef2c9c3d914b726877d4ad1b8d46e9832c072f1f078fb
+    art_dhash: f067f0d7e0e7e26fe2cfe3afb3cbb2e9a2c883d883dc25ac32a9648565c66643
 - card_id: ikoma_natsu_experienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: ikoma_natsu_experienced.jpg
     sha256: 18434cf936ec7695b6ff06af5b4ed3ade856c3125010ab02c225da93bbf4f55b
+    dhash: bef3bd32ce46f0ced25ecc1cc91cd0bcf0eaf3c8f2f0d470f430e230f0e0f230
+    art_dhash: 9e43ccc7b4c7b02fe09f925e8c2b8c4ecd9e491c991c8917a09e80f0f463f5ca
 - card_id: imposter
   printing_id: coils_of_madness
   files:
   - role: front
     file: imposter.jpg
     sha256: ea66de78d6ee0b5688700f6f053214cd8c699efaf443f21cefc0d27feab978e2
+    dhash: 94d2b162996cc96a87e29ec6b6ce9846c89ef14cc14cc69ccad4cca8d44084d2
+    art_dhash: b82e8b6e996681e985f386d30fd31ec37c8376c736c7714f3067988f989e98ce
 - card_id: invocation
   printing_id: coils_of_madness
   files:
   - role: front
     file: invocation.jpg
     sha256: c30d3b3bd5b94f6355361feceef4df5271b17f0bf4c6061e0a017bef762c8b3a
+    dhash: f876f5f4d0e4d794c31cc7bcc63cc174ff20f5c0ce2ccdc8e270f310fe805333
+    art_dhash: 835c90f6a4f2a7baaf5aab1a831ab32aa38e8e9e8c1e8e5ea9aaa26a82decb3e
 - card_id: isawa_ryuzo
   printing_id: coils_of_madness
   files:
   - role: front
     file: isawa_ryuzo.jpg
     sha256: 6493a7ef435fa10db5b0c96046ebfb78145b9a0e2740a86ed4615c1ccdbb3202
+    dhash: bef3b1328a1ec8dc8280ce41e967c796f076d170f2a8d128d3bcc8ecf9a0f230
+    art_dhash: 90df125e9a5e0add04dd069506e44e41d262d4e0e940a521a693c25bc0fb213d
 - card_id: isawa_tsuke_experiencedcom
   printing_id: coils_of_madness
   files:
   - role: front
     file: isawa_tsuke_experiencedcom.jpg
     sha256: 9741d23e6e1ce8c9d2fb8f2ab7df791ccde1444887f9cf8288dd172f557edade
+    dhash: bef3bb32c6f8dcf88cf0f2cabb0a8e7ca64efd68d264c3b0fab0f130e9d0f230
+    art_dhash: 94f894fc94fc9df8bdf8bd708ee2caea338d6b0d3f2d1e6d546e4cae4ece6e6e
 - card_id: iuchi_karasu_inexperienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: iuchi_karasu_inexperienced.jpg
     sha256: e2f2db689b3fc5ed72de0aaf820dae804eab6135cbe92abfb9d8785bd6d7249a
+    dhash: 9ef3baf294b1d164c16c822c88ec911cd072cd4cd2e8d1e0f9f0d1f4f8c0f230
+    art_dhash: 3599b49dd3675366896689e69b2e4b2e0836103e086689be6b7e31c7a1734c1b
 - card_id: iuchi_takaki
   printing_id: coils_of_madness
   files:
   - role: front
     file: iuchi_takaki.jpg
     sha256: c2b86a2c30e6c7a54d108b91b6f1dbcd45c0be78cac832f1e5b728cac55a2b38
+    dhash: b4f2b372852698229062ce4a9a0ae026c06ecd40e2d8e948f220f530e9b0f230
+    art_dhash: 0863092112213c303921206326698e498e499e0530056029c037e267e26785e7
 - card_id: jikoji_fist_of_stone
   printing_id: coils_of_madness
   files:
   - role: front
     file: jikoji_fist_of_stone.jpg
     sha256: 513467e877d579f9965c81e9c00c611b83bb6bf80793d6f160eba082cc15e7e6
+    dhash: bcf3bc62f874a360c3d49126b172d72a8778fd48d2ecc868fc30e238f0f0f230
+    art_dhash: 6844c8b3a6726e624b458ad243caa356b13730e373596312a52507e50f69072c
 - card_id: justice_of_the_crane
   printing_id: coils_of_madness
   files:
   - role: front
     file: justice_of_the_crane.jpg
     sha256: 16c8f47ca54d9eb07b16360a192f0066e20427a79c2872e00cc43989650b83f1
+    dhash: 1e1a987249e10f8e0f89fe11f86be8ce4b1fc978c4f8f3a4e7a4ef807811633d
+    art_dhash: 9af81bfc49c28bc31bc43bce1fcc9f84fe18fc08f861f237b2c5584751179107
 - card_id: kakita_hideo_the_fallen_keeper_experienced_2
   printing_id: coils_of_madness
   files:
   - role: front
     file: kakita_hideo_the_fallen_keeper_experienced_2.jpg
     sha256: fb2b1be6616cd7186de030a3fb996897a6748c77c883b70b61cd9ee78b38a55a
+    dhash: b673b332ef3aed92e8d289cab368b330f3aced48f2f0d0a8e2b8e398e3787230
+    art_dhash: cf18df39edbbed9bcddbc8d2d9c2d1c21862306a76247734773a732a25ace12e
 - card_id: kakita_ichigiku_experienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: kakita_ichigiku_experienced.jpg
     sha256: feb861a8d89f9b02e20936e97fbdd54bba6d93749b0be1f497688456e9f80d7e
+    dhash: bef3b712adcaac88ec42f161f161b3839592ed40c2c8d8f8c0b8e994fd407230
+    art_dhash: ad85aae5aac5aa95e954e865a850a7346b70f370f230613363c30b8b559335d2
 - card_id: kasuga_aizawa_the_razors_edge
   printing_id: coils_of_madness
   files:
   - role: front
     file: kasuga_aizawa_the_razors_edge.jpg
     sha256: d178218a483f1635485b6e08f4dfa7695c68a02caa0ab2006eac40ac11b201f8
+    dhash: be72b9b2d1c4c18fccceac4f90e791b68132ed4ce2f8f1b0f070ea70f060f230
+    art_dhash: 31cea3e281cf83cfb3c783e654af5c074cc698e229e321b621bb032b0b3b2bb7
 - card_id: kimura_forgiver_of_sins
   printing_id: coils_of_madness
   files:
   - role: front
     file: kimura_forgiver_of_sins.jpg
     sha256: cb9f16ece8aeabac609dcecb2fe8b69f94815100817f9b32803d8b3e47d57d95
+    dhash: b8f3b932ce0ccc1ee64ecf0ecb99f198ecb8ed48c2acc06cf358db64e4687230
+    art_dhash: 3c2cdc6ecc0e8c0fec0f8e4faf4f8f059b058b8d9b189798559cf19cf8b4ce15
 - card_id: kitsuki_daisuke_experienced_2
   printing_id: coils_of_madness
   files:
   - role: front
     file: kitsuki_daisuke_experienced_2.jpg
     sha256: d9e6a5572d96c691c75f269747f7cf41c3fd8633aa6afa82acecb1f30ef11e6b
+    dhash: bef3b7129386bb9ef758fbc4e708e3f0f1e0f548d2dcca6cda54c16ce9587230
+    art_dhash: 3f93338733873b9eab2c6f4de7c0b7605384cb84cf54c7b8e378e3f0e1f4f0c4
 - card_id: kitsuki_kinaro_experienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: kitsuki_kinaro_experienced.jpg
     sha256: 1e8b74de326c2644acd01027f9d1022e436d4001421ca89d3d3637834388b40a
+    dhash: baf3b732c6a0ce3898dcf0eef4f6e478cdf8ed48c2dcc5ecd86cd0acf0a07230
+    art_dhash: 8eb28eb08eb49e70be5c58dc51ce61c6e4e7e5f7a5d3e55dcd794c79c979dab9
 - card_id: koans_jingasa
   printing_id: coils_of_madness
   files:
   - role: front
     file: koans_jingasa.jpg
     sha256: 894cb7feb3157ab108cdabe832657264a19a2c78fcf5816e7bbf9d466e47fbe0
+    dhash: 9a72999a8792b213a607ac23ac678c63b90ac328c07cd4b4cb44ccacf0b05331
+    art_dhash: 1f810d9165596209e00fc2034c034c014c115c515c731837187518610c6160e9
 - card_id: koans_robes
   printing_id: coils_of_madness
   files:
   - role: front
     file: koans_robes.jpg
     sha256: d32b1e208cfb4d0006383926db4f0c11c70ca021c55c9119e362b932b0f47850
+    dhash: 9af29b929094b39ee5188b1c9394b4a6a902c328c33ceaa0cd64fa30e0d05331
+    art_dhash: c6d334da338e354e658feb0cc98c0bac1b2e376e134c6092659365bb6ca178a1
 - card_id: koans_scroll_satchel
   printing_id: coils_of_madness
   files:
   - role: front
     file: koans_scroll_satchel.jpg
     sha256: 5eed6423ec65daa7eb3717bc120011c8e5becf1b828dbe9caf516733b8d40687
+    dhash: 9ef29a12f3f6e3fc9dac5fdc872ea40ecb0cc328d0ecc8ece968e128f0b05331
+    art_dhash: 7b99e3f8e7ffe7fea5fe2d1e3d6e1aeebac69fd60dbc8d2f4f166027fc2e9806
 - card_id: koans_staff
   printing_id: coils_of_madness
   files:
   - role: front
     file: koans_staff.jpg
     sha256: 325924fcf42ce21d0004bfd2bdc4a305d2e410679a1304b8121c75f2159ee775
+    dhash: 9aa29892f001f917e826f065f18bee19f902c538ceacfcd0ea38f320f0b05331
+    art_dhash: e010e00cf10bf30bf20bd413c8279027a136c056c181e381c601cc04da7cf1e8
 - card_id: koans_whisper
   printing_id: coils_of_madness
   files:
   - role: front
     file: koans_whisper.jpg
     sha256: 0d7e6ccbc62a51f0902687ba2a0b1e9a98c226ebc419d81f328f24c8739fa5f9
+    dhash: b276f38c7fc16fc299c3dcc69e589f61c518e558d2ccbab2d654f920b4d2d652
+    art_dhash: 7fc0ffc0ffc0fba3d3c1d9c139c139c139c138c338c638ec36783e32be606f18
 - card_id: kokujin_inexperienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: kokujin_inexperienced.jpg
     sha256: 6c5725c6ed1c56f48a3a3a7ce6e0f23c9a65287404d06306fb5a0ae416076a96
+    dhash: baf2b8e2fc22f6a9d8f1f8d08cf0cc60f384ed48d2c8e6e8fd58f960f350f270
+    art_dhash: ec97cc21e721e684b0a0b0d8d8f1d9d0d99458d098a2ce648e51d8a5e0a2c78a
 - card_id: komori_miyano_the_shadow_wing
   printing_id: coils_of_madness
   files:
   - role: front
     file: komori_miyano_the_shadow_wing.jpg
     sha256: 2422f924456c2e86b1c3b1755c1b650094f81290c740d399f028da5e7f6b5025
+    dhash: ba73b9b2874bc743cb93fa9afad6faaed0ceed48f2f0d0f0f9f0f1b4e8c0f230
+    art_dhash: 2f448f4987438f619b91c3d5d28dc295f29df69df29dd3f69027d0ced4ced5ca
 - card_id: kuni_renyu_experienced_2
   printing_id: coils_of_madness
   files:
   - role: front
     file: kuni_renyu_experienced_2.jpg
     sha256: b8746ff9e7e9ca7e72790a30c073b5843112a7ffb7c1709b6e417c72ee752fe3
+    dhash: bef2b932e0c0b160d4f08c74e478c0728a0efd48f2d0e8a0f970fa70f0e0f230
+    art_dhash: e08161c021616161a0f0b4f890788c724c7a0c3de47cc079c039c26b260f381f
 - card_id: lone_sentry
   printing_id: coils_of_madness
   files:
   - role: front
     file: lone_sentry.jpg
     sha256: a19037d62556a00646d7b787e7bbd2d8b41817f3c9f0e46dddb15c253e73afe2
+    dhash: 9e719b33e6a7638fdf19963fb63b28ff29fd1b35ce7ccedc8bbcf9b6fcf874f0
+    art_dhash: e6a3c6a7e7a7d30d9f0cbf8c2e182e1b2e3f2e3d663d487b5afc58fc59ba59ba
 - card_id: looming_danger
   printing_id: coils_of_madness
   files:
   - role: front
     file: looming_danger.jpg
     sha256: 7c1e991e4ec81a163fd9392b2363678cc29309bd578713701df560c7948cdcb4
+    dhash: f676f0cc4fa3c751db4dac70e271eb31bb86f700fa60f540e520f4b0fe805333
+    art_dhash: a9e196b59fa18e488cc8974e92461b5d5875da78da78d268c274c338c330e301
 - card_id: maddened_horde
   printing_id: coils_of_madness
   files:
   - role: front
     file: maddened_horde.jpg
     sha256: 4dc7856e054348c74520eea7260f17150d6072f846fd5ed41668757734788b52
+    dhash: 9ab399d2cd58d89ad65af498b6acb386a1f4d320c238cbc4eaa8e9ace8d8f2f0
+    art_dhash: 994d99cd9a8d92cdb6cd944d6449e4d8a49ef496642ea486731b73c753aea1f3
 - card_id: matsu_nimuro_experienced_2
   printing_id: coils_of_madness
   files:
   - role: front
     file: matsu_nimuro_experienced_2.jpg
     sha256: 481abd40aacbef881beced883a8be63e8169a6c208ce1d649183d9fae77e91b8
+    dhash: bef3bd128c8398b1ecd1aa91bcc1b7238f04c5c0f2d0d0f0f430f074f0e0f230
+    art_dhash: 18831c8938841d901a90d4d8cdc8da5055904ca17cc95d21352327223b22cf02
 - card_id: mirumoto_kazuya
   printing_id: coils_of_madness
   files:
   - role: front
     file: mirumoto_kazuya.jpg
     sha256: f37cafde47e0c657cdee7be932e2ccb4c53b1b11381f3eec72cf343702b1cc60
+    dhash: ff33753bfe37f25f26d3b4e3b0eea8efa5768d4cc3dc81dc81dc8b4ca7d0c399
+    art_dhash: f4177c37f43fca5b46db4efb6cda65e328d229eb20ef286e28ef18ff117a4537
 - card_id: moments_of_destiny
   printing_id: coils_of_madness
   files:
   - role: front
     file: moments_of_destiny.jpg
     sha256: 0e075495ad17541fa0f04c4649821c2fabdb6415452bc6a419ca7d04cd42012f
+    dhash: feb6e3c4ea5cf9bed5268936e85aad2cdf26f700ddacd4a8dab0eb20fe805333
+    art_dhash: 93c2d26eacbcadbc7197b5b32513291a0113192be253ca38d82d5a2638363937
 - card_id: morito_inoue_scourge_of_the_plains
   printing_id: coils_of_madness
   files:
   - role: front
     file: morito_inoue_scourge_of_the_plains.jpg
     sha256: afaa4016d201afec99290470bdc1318842dbfaffd0a6e6d62bc935884654a752
+    dhash: ba73bfb2fe94de38ec65b9a59c49b91db8f2ed68e2f8c4a8e838da74e868f230
+    art_dhash: fe906e52fe14de10de364c3769b671d671a2bacabc28ba6c710cf99e70c760fb
 - card_id: moshi_tomiko_experienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: moshi_tomiko_experienced.jpg
     sha256: 6eca056a7054b3b4b9f57e164d1b72e6066e77436d908525e4df7659666daa22
+    dhash: bef2bf92ec96ce3ecf2cc32ce03ee4cef1f2e548e2d8dc70e8bcd124e0b0f230
+    art_dhash: c8c7bd1b9c1b86398f198b1e8b268726c52ee13bc86fe86fe8dee5c6e1f36168
 - card_id: moto_ming_gwok_experienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: moto_ming_gwok_experienced.jpg
     sha256: 36a55753cd1e09e1dee1d678bf0f6bfe4eda0415eccc1d93f0d020cdeac3a010
+    dhash: bef2bccafc42f101c322ab38a6619615e448f948f2b0f0f0e968e0f0e1f0f230
+    art_dhash: f443ff03f901e301c101833123370b3e4f186e30666046933452240cac6cc24c
 - card_id: moto_taigo_the_skull_taker_experienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: moto_taigo_the_skull_taker_experienced.jpg
     sha256: dc7aa169c1c87a12c414fad63883cc2a7d19bde6f6dff5e1d5f10763e1aa06bc
+    dhash: bab3bbb2c73ce73eb25e9358b21af25a836ccd48f2b0d0e0d2d0d9f4e4d0f230
+    art_dhash: 873c8f3ccb37ca27ea5f625f665fb219325862587299e28b663b666fa66ca365
 - card_id: moto_xin
   printing_id: coils_of_madness
   files:
   - role: front
     file: moto_xin.jpg
     sha256: e663bc6dc5d528b4a4a509b5b2a057d64339257dabd9905fd09f53c696c83fdf
+    dhash: ba73b9f2fbd4fa609860e032c3b1c1caec8aed40f2f0c9c8f0e8f1f4e0d0f230
+    art_dhash: da40d9cadae8fa687020b66130516071c25182b182b9c3698a6ac4c9c889d89e
 - card_id: naga_remnants
   printing_id: coils_of_madness
   files:
   - role: front
     file: naga_remnants.jpg
     sha256: 2b00da470f810291eaab1bb0b4ce3634d18328b19265d2e00f190fe0f142cc3c
+    dhash: 9ee39922e590e498e8588ae499c8bf8cdf0ed338c2f8d54cc9acedbce8d8f2f0
+    art_dhash: e5dacccdd08dce889248524c646c1a6a1af231e431c575c63787779e3f87be0f
 - card_id: nishiguchi
   printing_id: coils_of_madness
   files:
   - role: front
     file: nishiguchi.jpg
     sha256: e2f5d681662ac1140a541a79dbc5b3b03e1c714a229bccb7b626408deea8d411
+    dhash: bab3b832dd169e129492e99082439ac5e188f548f2a0e4b0f8d4e2b8f0e07230
+    art_dhash: d91fbd3abc39be991cb12d9365d3b995522d42898b41328132c6a34de881ad84
 - card_id: nishoji_the_steel_eyed
   printing_id: coils_of_madness
   files:
   - role: front
     file: nishoji_the_steel_eyed.jpg
     sha256: 8d95b5fa854012baeeffde34553beb5918d7596b138f6e7cdf87694b54a387b0
+    dhash: b8f2b8e2a1fccc6cdc94b632b630ee71ee36f54cf2e8c868f170f260f0e0f230
+    art_dhash: c3cd41bc587898669ce6aa4ab19aa4ba663365391c3e4e7aec69ce3a5e32ac9a
 - card_id: no_way_out
   printing_id: coils_of_madness
   files:
   - role: front
     file: no_way_out.jpg
     sha256: 863c00a0a7a5696ad88286255449fdef87bcd6a90e8ba654595e4af834bb7f69
+    dhash: fad6f2dcc4a2d5f8fb847b08ab6db71c9f00f480e528eec8e418eb20fe805333
+    art_dhash: e53084b1a9a5a5e5e5b5b572f586b79af713d348d34a5b564b566c96b10e270e
 - card_id: okazaki_breaker_of_wills
   printing_id: coils_of_madness
   files:
   - role: front
     file: okazaki_breaker_of_wills.jpg
     sha256: 4f2b3eb9d0d5fca0a33ba13c1ba9492a2d8cb1f4fd94bb09e0828840a7eec945
+    dhash: b872bb22e70ccf82b2b29ce29dbceba0f9b0f940e2f8d878c8b8c93ce0e8f230
+    art_dhash: cf06ce0ccfcb978734e366b9309934d636e13b1c119e328b57b4eb39e930f8e0
 - card_id: otomo_suikihime_queen_of_fools_experienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: otomo_suikihime_queen_of_fools_experienced.jpg
     sha256: eb8705106d8ce7a9748eece97485ac0c26f6ad4a0f6511acc6e2991f8c043b2b
+    dhash: b6f2bae2ecc8ed68fd62f9249b32b332bc70fd48f2b0e660f950ee98d160f230
+    art_dhash: ccc5ececed68e969fb217b61f961f9217b347b31733173336332e6707cf079e1
 - card_id: overwhelming_chaos
   printing_id: coils_of_madness
   files:
   - role: front
     file: overwhelming_chaos.jpg
     sha256: dadfa70efee86989f36a21394b7d5344d086d720e9bf2c679ae32f9fff02001c
+    dhash: fcd6e6263f81ffde809eb029e8ba9e51ef23f4c0c92ce8a8da64eda0fe805733
+    art_dhash: 6780ff80ffd07ff8f00f0047029f409f2216609c009999bc7c3d786d36788fb0
 - card_id: pan_ku_experienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: pan_ku_experienced.jpg
     sha256: d4106d903c6bcf8b63977a65a0fa08d1a24ea2084dbd100f4165377488b96eb1
+    dhash: ba72b2e28b86cb0ccb2c8b8e8b888bcc866eed40e250dcb8fa50fd30f710f230
+    art_dhash: c7879b07930793079b2c9a2e9b2e178616401bcc1b8c1bcf1bce1f8e0e4f066f
 - card_id: pan_kus_madness
   printing_id: coils_of_madness
   files:
   - role: front
     file: pan_kus_madness.jpg
     sha256: 713a5e301c6ffb15c06422c676765b7b06b39fb6f5ab4b6673816aabb3585286
+    dhash: bce6a1aeb072c7dadf488e669aa693389b66f770fd48ec58ee0a9266886cd2b6
+    art_dhash: 7471456905cd154d9545bc6c346c1a6e1eeb1c6716f33372353c35aa353d1b97
 - card_id: parangu
   printing_id: coils_of_madness
   files:
   - role: front
     file: parangu.jpg
     sha256: ed6a20a78b98e7f8b86f08cff3a00b27069d20cd42a132d72277b4d49c6f42c8
+    dhash: 9d929cb2e5e7a389cf74e7c8c9e5d93e7b29db3ccd14ec48d25cc378e3f0531d
+    art_dhash: cce1cdebc764d3ce55c617629e72ce6d6f8ca7e993e299f1e4c7ba1fb93ef1a6
 - card_id: questionable_merchant
   printing_id: coils_of_madness
   files:
   - role: front
     file: questionable_merchant.jpg
     sha256: 4077385a4c3474aed643c7dbe115624757cb1ca7d612b303802bf28573d03ed7
+    dhash: aaf2ef9aa599fe39fc1db84cbc4cbe4c9f24e320e0f8f5b0e0f8d0a4ed28d2b2
+    art_dhash: 3f9c8fdcd84cdd18dc1cae3eb40eac2fb867f8677967f867f863f963f807ba23
 - card_id: rampant_paranoia
   printing_id: coils_of_madness
   files:
   - role: front
     file: rampant_paranoia.jpg
     sha256: 95edb203eb423620d642ed0e6b2b14e461c69a4a2c9612bb5ffd1439fb1d64da
+    dhash: be76a28cd784ae96a690e710bb76b424a228c69acd8ec5cec39ee592c7d856d0
+    art_dhash: b506960acf82528b4f8b4d8b45ca24c88f884d5ad52b55237522e6286a734a24
 - card_id: reconnaissance_scouts
   printing_id: coils_of_madness
   files:
   - role: front
     file: reconnaissance_scouts.jpg
     sha256: f24172d0b268a6bdba60030e71a21b7793853a3d7df70b73f441bc909c3bfea5
+    dhash: 9ed39dd2c694ec42ae06cd02cf16873c8f90db30c0f8dad4c8b4c9b4cce8d0f0
+    art_dhash: 8c408cc2d8c1dc235c234c434c810d019711971b8e132f170f1a479a47980f98
 - card_id: recruitment_station
   printing_id: coils_of_madness
   files:
   - role: front
     file: recruitment_station.jpg
     sha256: 9fdcae125cdb65079e042e3cb4705c090b8b6062467d658088f8c3d662efd0f5
+    dhash: acd6e6ceecfecefca2f8b67cba60b4509b22e320f1b0e5d8c8e8f2a0f320d2b2
+    art_dhash: bd5755eb94ffbcdf14f79cfdf4fed4ffc47e6c7fec5dc85776736c506c58e854
 - card_id: renyus_dog
   printing_id: coils_of_madness
   files:
   - role: front
     file: renyus_dog.jpg
     sha256: b6d4f69485a8930e7b5ecc3a8cc2b116562dfa6f841c9827cc3e261c837589e3
+    dhash: b7cab132b2d2b342e3c2a2869c0a9062a4c6fcd0c14cc5d8c2b8cf28f334e330
+    art_dhash: 64d166d15761374167e143e141c1544764872c0738253069353504e14cd378d9
 - card_id: riot_in_the_second_city
   printing_id: coils_of_madness
   files:
   - role: front
     file: riot_in_the_second_city.jpg
     sha256: 057206e1bc3719bd0d0a40155f1b5a1812866aba59c9aed2d0ec96d0574851cf
+    dhash: ba66a95aeb11bb91af815f015e11df01e718c4dac59ec5becdd6cda2c7d846d0
+    art_dhash: e32943196b996b886b885f885e88bf803f00bc00bc08fc18be00be007f00ff80
 - card_id: rokkaku_master_of_scrolls
   printing_id: coils_of_madness
   files:
   - role: front
     file: rokkaku_master_of_scrolls.jpg
     sha256: bad8386cb63ed0f07b6e356dc683066473a95b4493a691315c39a93181697713
+    dhash: baf29932cc3eeb7ccd439901b361b321b732fd80f2e0f960f3e8f964e8e0f230
+    art_dhash: de45c53cc775c374cb749d419dc131a0b110b332b26221616331773037327713
 - card_id: sengmai_the_unbreakable
   printing_id: coils_of_madness
   files:
   - role: front
     file: sengmai_the_unbreakable.jpg
     sha256: 45efe74990140b6ecfe59c940b2498df4c42c25e149fcb7f1ce0c150df0a9f6d
+    dhash: baf2bab2ecc1f8c1f8d8e364e9e2d9eaedfcfd68f2a0ec90e518f264e350f230
+    art_dhash: ecc8ecc1bcc979c1d9d1f8cde35de366cb66cbe5d9e1a1e5b1e5d9eac9bae964
 - card_id: shiba_iaimiko_experienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: shiba_iaimiko_experienced.jpg
     sha256: f7b5467f717a0a24385e5542227550e7af5871e0737c399271733966e5d70c86
+    dhash: baf3b132fb8093108f54972cb926e945a98aed48c2dcc978d274eab8f460f230
+    art_dhash: f980b386a709a759af628f4e2e4e2f26af343b326aaa6b5bd929b9a43b09f1a3
 - card_id: shinjo_tselu_experienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: shinjo_tselu_experienced.jpg
     sha256: de2d3885ed35ce485c424c69e3930b067a6e1a00d9464850c2cf43cc70034cbb
+    dhash: ba72bbb27fbc7fb8e9dce9e8c3bef39ad316ed48f2b0d8f0f8f0d9f4f0e0f230
+    art_dhash: ffdcf73df5bdf5bcf1bcf9ffc9cee9e4c379d3bb83b6a39c2399d199b74fa393
 - card_id: shinobi_vassal
   printing_id: coils_of_madness
   files:
   - role: front
     file: shinobi_vassal.jpg
     sha256: a1493bb1894b6a219040d65db4fc8ca37ddd49623cff6883f979611c6d1e668a
+    dhash: 12a3988a00300186007200b8031c0260402cd33cc0e4d534989ae430e880f0d8
+    art_dhash: 0451002b098208c608610871097800b802bc031e021e067a1676084c802e8026
 - card_id: shosuro_kameyoi_experienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: shosuro_kameyoi_experienced.jpg
     sha256: 0c25848480fbbb6a377102164497f6de6bb1765cd2d1801040ba5959e2fc48a7
+    dhash: bee29c3279f8e978c938d1b291f89dd8f1ccf548e2d8e3f8f1f0e9b4f450f230
+    art_dhash: fcf0e9ecf96cdb7cd374d378a33ab93291ac11fc31b439f03cd86bc83bcef3c4
 - card_id: strength_in_the_earth
   printing_id: coils_of_madness
   files:
   - role: front
     file: strength_in_the_earth.jpg
     sha256: 481e047e8e3f23e2d21f67aa4638ab5fcb40ac9ea228a21e34ee226eaf5c5b93
+    dhash: fce6e926c9b4eaba8b96db9ad896bba6b7a2f680c28cca64ea58e9a0fe805333
+    art_dhash: b33e55b689bad4bed2bd5a98525a91959199b59db589b59b7099729e6adb62b1
 - card_id: strength_of_the_divine
   printing_id: coils_of_madness
   files:
   - role: front
     file: strength_of_the_divine.jpg
     sha256: d7ee1220d8abbb322629d33e97f631f036bf01319699fbcfb25defe454ba24a2
+    dhash: fc56e9a6fcd4ef4ccaa4f360ed0cee8cdf08f700da6ccea8ee50fb20fe805333
+    art_dhash: b9cad48a6c8bde4e9a4c965b92d3b3a09529f730f530992c9e429e429cc69c8c
 - card_id: suikihimes_chambers
   printing_id: coils_of_madness
   files:
   - role: front
     file: suikihimes_chambers.jpg
     sha256: d9cdb624e28b9b7e3857b6c1b24bbdc219145931f675fb7dd16301a68b287194
+    dhash: aaa6e5cec8b88b32f072f862b846b938bf28e320e8c8eaa8e3b8eb28f320d2b2
+    art_dhash: 515f407d48b4d8201b19a35cc25de051e051707178716075e065f267f351b8d8
 - card_id: suikihimes_sanction
   printing_id: coils_of_madness
   files:
   - role: front
     file: suikihimes_sanction.jpg
     sha256: 4e328178c28c318cfa24b5ef62fb617a158850d6fb0b9cce5e820622247da141
+    dhash: fa26eb96da9ada189a169f149f149b8eef06f5c0ce2ccdc8c350e510fe805733
+    art_dhash: b2c996d91659be19b61cf616be1b5a1b1e1b361a6e5a2e9a399b1d8f3587c61f
 - card_id: susumu_kuroko
   printing_id: coils_of_madness
   files:
   - role: front
     file: susumu_kuroko.jpg
     sha256: 6f9b3df2bb4f1f7b2be3728c31411b0b9d51c810cf6a8ecde6bbfcd30389b03c
+    dhash: be53bd5298ce91ccb1dc98d49062962e8c0ecd48e2d8e0b8f2f0f0b0f8e07230
+    art_dhash: 10c910ce30ce21c6614e28ce3bae1ade18533071307424562cb73c072c161c96
 - card_id: suzume_shindo_the_final_blade
   printing_id: coils_of_madness
   files:
   - role: front
     file: suzume_shindo_the_final_blade.jpg
     sha256: 40c8ce2001f9e6a6902abaec7eb5e37b3c7ebcdb77cf61666b51f2192a22477e
+    dhash: bc73b2727cb9f9e0e5b0e1b0ddd093e0c1c0fd40f2e0d170f2d0e998e5687230
+    art_dhash: fe74fcb2fda073f0f4e0e5b0ebb8c1b8d1919dd0a8d433a033e0f5e0c3c09dc0
 - card_id: takujin
   printing_id: coils_of_madness
   files:
   - role: front
     file: takujin.jpg
     sha256: 1f035ba826fa0d5306734a1039a251b05fe1d9108a0dc8d4abbd30a5118af5b3
+    dhash: b8f2bc62af06c7409ea696e682e6e2ecd23eed4cf2a0e968f278f960f180f230
+    art_dhash: af074f078f4b4f431ca79ca33ce33ce314e756e78ae6c2ace2e6e27686752636
 - card_id: tempest_of_air
   printing_id: coils_of_madness
   files:
   - role: front
     file: tempest_of_air.jpg
     sha256: d9eef5ae5cb2b254c8a3392892da38dbed1a72e3132cd2ce8fdccf132f8b3331
+    dhash: f36c62ac39b2313690dce1dbc9cad9dcc5d9c7518f709e1ed00e8632b6d4245c
+    art_dhash: 97aab0b971b9513be4bba0ab28cea4caceced9cd93cd91ed81ecd1fe3dddadd8
 - card_id: temple_grounds
   printing_id: coils_of_madness
   files:
   - role: front
     file: temple_grounds.jpg
     sha256: 5c29a9919f7ce26c5e71e4349366109f2d81d3ca449fad20b9b60e9fa5a550f9
+    dhash: f666f10cbe0abcc2fc80f882fc86fe1eff2af480c4dce6b8cbc8ff40fe805333
+    art_dhash: ef247a257e55fc55fcc5fc83f850f8c1f0c1f18179827885bc4a7c4dbc2bee36
 - card_id: temple_of_madness
   printing_id: coils_of_madness
   files:
   - role: front
     file: temple_of_madness.jpg
     sha256: a35b4c754c587a7a889bb4975ceeacc10d39db8cf9fc96cf222bf4901c49912e
+    dhash: ae76e31ca489e4e1c071c1f0d898ed388f26e320e2f8e1b0f0f0c924f320d2b2
+    art_dhash: 5a0cb98ca8c58ce6c8e24cf206780278a2f821b821b811ac309c328cd87c98f0
 - card_id: temple_of_tengen
   printing_id: coils_of_madness
   files:
   - role: front
     file: temple_of_tengen.jpg
     sha256: 2eba4ae2e3aec752fc2a4afce6e6fa14dbcb6c9e58d3faf8c6ba86a54c395eac
+    dhash: b636f1cc8cc2ef22fd30f43a72c4e583bb26e320e338dcb0d0a4f320f320d2b2
+    art_dhash: 31e131e03ce41cb01c309b30fb38fb30c939cc3ce83cc8a4c7b3e4d1e9c0cbc0
 - card_id: the_dark_naga_experienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: the_dark_naga_experienced.jpg
     sha256: 2b3bc52a958658cc33c46dba006cfb96d709626a5762609aca24446f403214f2
+    dhash: b472b4929a299a7398ca9f4c8f0c8f248cd2e498d2d0e6b8f268eb28e368f230
+    art_dhash: 322d1e2596a5927918c918c933578e4e394a26160b8c09231b0c1e621cd30d99
 - card_id: the_egg_of_pan_ku_experienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: the_egg_of_pan_ku_experienced.jpg
     sha256: 339829de4057fa4f0770aa27c623de454df6556d1de74101f182e0a33c9d5bce
+    dhash: 9e729ad2df03e781f791f321f661fec1bb13c338d0b8d350f650e900e2b05331
+    art_dhash: 9b413f016f08ef8def88e78ce710e6906790ab30b530f420f260fac0fe896288
 - card_id: the_empires_foe_exposed
   printing_id: coils_of_madness
   files:
   - role: front
     file: the_empires_foe_exposed.jpg
     sha256: 39489a4f3fee566b286c8c47d466793eb227697b324123feb74f9bb0eda6ea7b
+    dhash: be64a9b698458853c892e40ccc28d9b8f3b8c4dac9dec5b6cfdecddac7d856d0
+    art_dhash: 28f038261b061a48145102d98a4b9c89c60ecc46c8b58c359914b05db19e71b8
 - card_id: the_false_nimuro_experienced_2
   printing_id: coils_of_madness
   files:
   - role: front
     file: the_false_nimuro_experienced_2.jpg
     sha256: a104f4dc29c3d9a606ed98775e6df8f748a2c272a1a9f49e0dfd1c4476b34c80
+    dhash: aad2a59a996ec9c691c6d34683ae99a2b9e6e990c0ccd06cc878c8e8ef00a692
+    art_dhash: b9228b4e096ed383d1c311c381c387430743a34303a613b213b3392339a719e7
 - card_id: the_false_path
   printing_id: coils_of_madness
   files:
   - role: front
     file: the_false_path.jpg
     sha256: bef171c64563343c21adbf07d5305738a8daa41a4fe3f0137dc10d33a7845bd4
+    dhash: d4b6c69cc3cce58d90caae2ace9cc09ab05caeacb698fe88ff08fe30eea256b3
+    art_dhash: e638e720e3f0c338920c90190dbe678766863bc61b61cd31ccb104918051e029
 - card_id: the_heavens_blessing
   printing_id: coils_of_madness
   files:
   - role: front
     file: the_heavens_blessing.jpg
     sha256: c2b44c2656fe805c1c0881bc92fa8339dbe2de7d829a03f0d9af9449a76ddd66
+    dhash: eab6ebc65ff0dce4ed589f408d00cd32db04f5c0ce2ce548f500ed20ea805333
+    art_dhash: ffe4efc8bfb89ef2bd66bccedb38cd6c2d483f023f0219201d319b11bb1b3a9e
 - card_id: the_madness_spreads
   printing_id: coils_of_madness
   files:
   - role: front
     file: the_madness_spreads.jpg
     sha256: 4c2462f4b5932d86d3b61f0c1642020a7876f5391ef15e51ee870b9e086c6b2e
+    dhash: aad2a8d6cd4083c1c5a0e4c6ccd888d8973cc4dacdaec596ad96ed82c7d856d2
+    art_dhash: 892889008c488761078003a08da089a288c1c4de94ec9cc888d889dc14d63712
 - card_id: the_second_battle_of_beiden_pass
   printing_id: coils_of_madness
   files:
   - role: front
     file: the_second_battle_of_beiden_pass.jpg
     sha256: 0711c5f69d2b388eb069de5c2f51c0a7ea379bbe5282fec2f4fccdfe3721ba40
+    dhash: baf2bcdada399ed59c95b416ac279c43f61ac4dac5decd9ecb8ee9aac7d856d0
+    art_dhash: 3c109a3c3c3436521cd23cd238d235522c536a17cc02dc135c177c572c45ec41
 - card_id: the_shakash_experienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: the_shakash_experienced.jpg
     sha256: 6eee90708f604a272dd6db1f2f503dfca4efab52dccdebd9b1a64ac73ef737c2
+    dhash: b6d2b252b901f280e184c5ace8f2f0c1fe20ed40d2a8f5a0f8c0fd20f2a0f270
+    art_dhash: 3800f508e6c8f682e382c9c2c39eada6ada6cce2d1f1f0c9e0c2f0e07c207c21
 - card_id: the_tale_of_the_disgraced
   printing_id: coils_of_madness
   files:
   - role: front
     file: the_tale_of_the_disgraced.jpg
     sha256: ee8dded73dd4a5e352f7743c543f2a1d111c00c2cdc5e930eb8f8f40d6c9ca6c
+    dhash: b249ea4ee993c68bc695e6e2e450f8645b21f704d64c9ea4c6c2e0347ea14f09
+    art_dhash: f9a0cb8f899ba79b9e958ed48f92c41accd28cf3cc61c448f0a8f9b2bb229670
 - card_id: thunderous_legion
   printing_id: coils_of_madness
   files:
   - role: front
     file: thunderous_legion.jpg
     sha256: 4ed81ee540aa4c805a479b274e5bc9c17d40183a10a6bfa61f342801fb75f5b0
+    dhash: 9ee399c2f636f296f12ab132a137b1268d88db28c378e538e9a8e9ace8d8c2f0
+    art_dhash: ee13e61bf29b721ba12ef13df179787961984a1a6b196333e327e18429ad0d8d
 - card_id: tochiko_the_jagged_tusk_of_death
   printing_id: coils_of_madness
   files:
   - role: front
     file: tochiko_the_jagged_tusk_of_death.jpg
     sha256: f20439aa9e3a4fac5c5749db3a9f64c1d205c0045365a2ecbab51cd96e088606
+    dhash: ba72bdf29faa9fd8bfbc9f9a966e8fc68fc48d70e278c278fcb4f934d4b0f230
+    art_dhash: 3faa3fad1fdc3f7c3f5c3d3e371e379a37191623166f5ec71fcb1ba18fe60fc5
 - card_id: togashi_mitsu_inexperienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: togashi_mitsu_inexperienced.jpg
     sha256: ddaa7236c08e6847af3433deabcce71d758349476ee5d4e1fa1663990bf9f938
+    dhash: bef3b3b2fe72e6f4e8faa0e6e2f2b18ae112ed42c2ecc15cda58c924f0d07270
+    art_dhash: 7639ea7ae6faaaf6c9d4c86548d968b763e7e3d1e2fb60eb738b432963016b71
 - card_id: togashi_noboru_the_shattered_star_experienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: togashi_noboru_the_shattered_star_experienced.jpg
     sha256: 83a4fd1e045ca6b7001d2530dce08ce795de7f75723968728489cfe594e11301
+    dhash: a873bbb2ecdcbdd8fca6f8ecc9388a4aa8eafd48c28cd16ceb68eba8e1f87230
+    art_dhash: 5d7ae9cee998a9faa8d258b7d9a678e568d4cb14db2d9a399a6686ce781c18e5
 - card_id: toku_saiga_the_metal_storm
   printing_id: coils_of_madness
   files:
   - role: front
     file: toku_saiga_the_metal_storm.jpg
     sha256: d15f76eb1a8ddcb0631e68140feaf12f5f29238d96e050df990b1019d1b138b5
+    dhash: b473b932d5e4d36ef76ee76ccbcce736a5a4e540f2e0f030f050f8b0f0e07230
+    art_dhash: b64aa5eaa7eeb766a756a766e766ef6ac76ac9aac5eace6bce334b326b82a9f2
 - card_id: tonbo_inuyama_the_eye_of_tomorrow
   printing_id: coils_of_madness
   files:
   - role: front
     file: tonbo_inuyama_the_eye_of_tomorrow.jpg
     sha256: 11843123aa1dc84fda5d062458b09f385d51833767d19123f4cfc8bffd492423
+    dhash: b6f3b6f2d128e8a9a2b8b23cf06ec17eedc8c968e2b8d338e2b8f130f0e0f230
+    art_dhash: c129c57cd2ccc8ac46b452b862dc6274723e735664a3c165811f89f81e6cf5cd
 - card_id: tsi_hayamizu_the_hand_of_steel
   printing_id: coils_of_madness
   files:
   - role: front
     file: tsi_hayamizu_the_hand_of_steel.jpg
     sha256: ab919c9256899f030019b92aa8c4d617ac33aefd37e076d206ee8f34afd3764d
+    dhash: b4f2b0b2f19ea650f4ceaf8eef4acb56ba8efd48f290f520fa30eb2cf390f230
+    art_dhash: f517a8b46ca8ce52665724cfe5cfcb0f6b8ec749176bdf451b5a971fb6af6e8d
 - card_id: tsiang_the_benevolent
   printing_id: coils_of_madness
   files:
   - role: front
     file: tsiang_the_benevolent.jpg
     sha256: f133148f0cc36504de942903a0535d71851689094785f6ec0beecbd497d9a90a
+    dhash: b8f2b8628712ce06ea4eea12e13a99a0893ec94cf2b0c9e8d0f8e9f8f4c0f230
+    art_dhash: 07191a8b0ec39a0f7845466cd42eda1d8b43cb13451e219331c0197e9b3e191e
 - card_id: tsuruchi_inexperienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: tsuruchi_inexperienced.jpg
     sha256: ba4852cbda875d09c21332c83a9e3e83364f62a5bed7ad401768967d47ed5f9c
+    dhash: ba72bce2b31c97fc93dc9cc8998ab9829b368d50f2e0f070e8b8e938f4d0f230
+    art_dhash: 370e673f237c8bdeab9e33d42bdc1c6d3cc799e9b18139897383b99573893f37
 - card_id: typhoon_surge
   printing_id: coils_of_madness
   files:
   - role: front
     file: typhoon_surge.jpg
     sha256: 700aed0c2c128ab8ce8402f8c0f43b30007cc44af43c038a80b4a42c0f41540d
+    dhash: 69d6b9b89d2189618308f0027d00ce109658a718dd0cc626e1227148b4dad5dc
+    art_dhash: 65a059a139701951156135440684068ce211ca41f181f101ca128d080d396f1d
 - card_id: unbearable_weight
   printing_id: coils_of_madness
   files:
   - role: front
     file: unbearable_weight.jpg
     sha256: 2557a81a6d4ae928fcd0a6af440aa7df5ae610e66666f0c4c96f5d7646875b0d
+    dhash: faf6e6cccceccf60c326952684a6c6e6fb26f4c0cd68e8a0e8c2e298fe805333
+    art_dhash: bc819ce6dc5e6c789921cb8381b306312f332e332cb32cb32cb326d3acf39973
 - card_id: usagi_seki_the_untouchable
   printing_id: coils_of_madness
   files:
   - role: front
     file: usagi_seki_the_untouchable.jpg
     sha256: f8ab90cb4aa574577d70edb33964b8a41528475971a52c6134ab5893296e9518
+    dhash: ba73b932fe06de24a62ca8a8f692f5e6fd12fd48e278c0f8da7cc8b4e4c87230
+    art_dhash: 7e17ff03be027e666c265e26952e586c7a88f2987492f5a5e3c6f193fd19fd4d
 - card_id: yasuki_tono_experienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: yasuki_tono_experienced.jpg
     sha256: b5c0ba59d0d7ea3425209fad1a125aa613a5032e46c5dfd8eedc89525c2e54ea
+    dhash: be72bdb26d84ee85ee5a3e72a6728274d34ad548f2d0e0f8e078f270f9e0f230
+    art_dhash: d5fefd86eb82cc06cc50cc53fc5dde29667926394e7196711672935cb55cf764
 - card_id: yogo_katsuta
   printing_id: coils_of_madness
   files:
   - role: front
     file: yogo_katsuta.jpg
     sha256: 6384f8637a4c318d5c058ce9c1b86207cd81e551b4c13d531c7c9ffd5a24cefb
+    dhash: 989b9e121d0c9d473c4bbc0dbc6e8ce5e64fed4ae790c560a1bce0a8e0f8e930
+    art_dhash: 3e0c394c39413d4b2a4b4a49bc4cbc8c3c5c7c753c6e3c6e1cee94a6c6c7e647
 - card_id: yoritomo_kanaye_experienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: yoritomo_kanaye_experienced.jpg
     sha256: 113d813f02ffff2d33f6cd3123647e8aefff8aa83dc0af4c43c161953bebf8b1
+    dhash: ba72bd92caac85e68796836684cee6d6cedecd48f2d0d468f0b0e92cf8e0f230
+    art_dhash: 8aac8ae605670de716cf0f8f1a371373055704cf1cc50ce7a5d7ccd30ed78ecf
 - card_id: yoritomo_minori_experienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: yoritomo_minori_experienced.jpg
     sha256: 5fe58827e9a9ab6da532993fdb8f0eac09ed21f135eedafaa5837413148b13f7
+    dhash: ba62bf329b3292769676b074b358b268e0e0e140f2d0c478d8b4d074f0d0f230
+    art_dhash: 9f339f33363336533653363234762034217d227c627862786268a26ce2e460f0
 - card_id: yoritomo_tonogi
   printing_id: coils_of_madness
   files:
   - role: front
     file: yoritomo_tonogi.jpg
     sha256: 5163c5d033229ffb046333096dd1dbc7a5a43d0a678cefda00fa8e3063be7121
+    dhash: ba62be92f8f8c71cbd8ecf26c656e088ba1cf84cc2d8c878f8b0f134f0e0f230
+    art_dhash: bc72f1dee39e8f1e1f1c7b8dcd8e9b2f96679e42ce57c656d0acea0c7b2e722e
 - card_id: yunmen_the_whisper
   printing_id: coils_of_madness
   files:
   - role: front
     file: yunmen_the_whisper.jpg
     sha256: 30c1f7139b6ae08908aa46ad2003b877c73571b1e85514f2b2ac8f466c11a84c
+    dhash: b8f3b872366e3dc931e93db158f3e86af9f0f970e378c0b0e4d8f230e4d07230
+    art_dhash: a71e66676cc179c473c863f861b07991b9b1b9d9a8f1c871e879f271f3f1bbf0
 - card_id: zansho_experienced
   printing_id: coils_of_madness
   files:
   - role: front
     file: zansho_experienced.jpg
     sha256: bdb36806b70c66c19432c07829bd4a34fb77f5506140da2aa397df4bf86eb7b7
+    dhash: b872b8f2f0eed36aa4f8b338b17c90f0ce70ed58f2b0f660d9a0e944fb50f230
+    art_dhash: e1efe8ef83e693398579dcd8e538e638673e233e607e21f267b2545adc588c38

@@ -6,933 +6,1245 @@ images:
   - role: front
     file: a_time_for_action.jpg
     sha256: 13b24193adb114949c74cecc6de79148abaece8451791552163a4eb1631e336d
+    dhash: 9d84eab8b2ceb3eeb1cea8aa89269966d55a85b6bda2e2d8d64ce2b0a9889c88
+    art_dhash: a623e2f7a3636373a382d09690d43251333111131923314321592f44296e2dab
 - card_id: agasha_chieh
   printing_id: broken_blades
   files:
   - role: front
     file: agasha_chieh.jpg
     sha256: 0d1ee9940905411c865ae7ec091e3688c4f191f66e0960a7d21c8158739cf5da
+    dhash: ae9cb1b09714ba38da4caa46a29caeb286ce9eccf4a0cc9cd6accabceaa8aaa1
+    art_dhash: db3cba4f2a6f6347636752437663764756cf6788b598749254ae56a356a726c3
 - card_id: akodo_fumio
   printing_id: broken_blades
   files:
   - role: front
     file: akodo_fumio.jpg
     sha256: fad97164cd62c8d743ea29fa9a452b05a8ac67487d4e96a162c3eb2f94197a30
+    dhash: bc20b170d684e588c6f4b564aaa4da94d9f4e170f4a0e5bccd64e65cf5489650
+    art_dhash: d88c8b8e4c9386d94e79cd716d3059b9d2f3d247f2cf366b162b33bb727b903d
 - card_id: akodo_hakuseki
   printing_id: broken_blades
   files:
   - role: front
     file: akodo_hakuseki.jpg
     sha256: c37333f50e6c9354ecc3484a835912e2598986ce7429932c64661f965c477895
+    dhash: bc24b4508f04aad2c8f0a5e4a1489962a7b69d44f7a8f33ccf4cd454e5489665
+    art_dhash: d5c8d7c98cf5d0cd5d89cdc3cac2c972e566956819729161b961d9454fb9673b
 - card_id: akodo_yobi
   printing_id: broken_blades
   files:
   - role: front
     file: akodo_yobi.jpg
     sha256: 7ad59e20cbeccaaa91d115edf6fc20df9e7d056ffa0ff758a3174ce9d4df41b5
+    dhash: bc44b3b0d704bae298a298e498c8d2d09e74ad48f6a8c69cc32cc0bce58896a1
+    art_dhash: f66174a1b4a1b5b1b4b1349334a235a675a674e4b0c4a6e92669167a667a3e74
 - card_id: ancient_promise
   printing_id: broken_blades
   files:
   - role: front
     file: ancient_promise.jpg
     sha256: bd506d6b2831a1978d602dcd9d0ed3331898940e908dd77ab075db19a6293d8d
+    dhash: c1fce1b8ff00e1c0e2e0c4ccd0e4f1e8f970e930d29cf1a0f1bce578c4fcfcf0
+    art_dhash: e348c1e0a0e012f182f006c305c108e344e160b921f5a1f4f1f4b1e97178f192
 - card_id: armor_of_the_mountain
   printing_id: broken_blades
   files:
   - role: front
     file: armor_of_the_mountain.jpg
     sha256: ff804aab51bdebf8d34c463977e2c18b16fd8ac452e1c8727024b6f9d0636a5f
+    dhash: 8196f0aacf929f329d929ad2b89ab91eb80e990ee3a0c0f4c4d8ca54e8e4bcd0
+    art_dhash: 171c3e183d0939c97ac932c936c9344d3245788d390d79cf734e61477ac77447
 - card_id: asahina_sekawa_experienced
   printing_id: broken_blades
   files:
   - role: front
     file: asahina_sekawa_experienced.jpg
     sha256: 2e48f280acc7107419b2bf0c85a2ab71f8daee4c8ce8c3d41c4424379e39ec8b
+    dhash: bc60b1708f06aac28ecaaa64a964adeab4d298e4e6a8c9bccba4d554cb4c9891
+    art_dhash: 56c15ac54ce152c2268632b35a334f731123c92dd16cb9f89de4cd4cc69822b3
 - card_id: asako_bairei
   printing_id: broken_blades
   files:
   - role: front
     file: asako_bairei.jpg
     sha256: a0efab301c3d8d18f0b3ba9546f92eba03a29d88342f1c75dc4ea65027d2850b
+    dhash: ae9ab1708ca4b4e8f976a02ca1a8b8aafc16bd26f5a0c6dcc9accaaceaacaaa0
+    art_dhash: c8d4e056696ab93ad139d93bc0b5c195c99f719681b6d0346c14b527a445761b
 - card_id: at_your_command
   printing_id: broken_blades
   files:
   - role: front
     file: at_your_command.jpg
     sha256: 363d4b79e9d49a932ea9779e393f5251db19e4b99c8f59f3d4a0827be4c8a448
+    dhash: 861cc938fb00eb98f38cd224c0e8c5ca937e993cece4ee28f078d70ce4e03ca0
+    art_dhash: 93c2bb4eafcc6605e3d7c2176435a1db8257006600e56a651bad2e53a37d611f
 - card_id: badge_of_purity
   printing_id: broken_blades
   files:
   - role: front
     file: badge_of_purity.jpg
     sha256: 7173e3dad9834766f5358f805358145c1aebb54a092c1b9222c2317461465282
+    dhash: 8b3cf2f0cf04e614d696dd2af92af062db46cb86e330cadcd8a4c41cf8e09ca1
+    art_dhash: c66ad60ac40ba71ba6dbad1bcd16d117d557f311dab1e1b1e2e1b1611f419e53
 - card_id: banzai_charge
   printing_id: broken_blades
   files:
   - role: front
     file: banzai_charge.jpg
     sha256: 7e4ed7fdda1af0d44537b43583aa3f8ff860e2a389250e3db0e47294060d03ad
+    dhash: 869cc378ff00e8a0feaceb14e35ce236d076e574ececd51ce55ce64ce4f0bca1
+    art_dhash: dc30d0d0b0879a97b4d3ac6b2d4b931b930aa76fc66d9a31ebf9a078927aa53b
 - card_id: bayushi_katai
   printing_id: broken_blades
   files:
   - role: front
     file: bayushi_katai.jpg
     sha256: 4cee488d8f58da8b54112dffaad07cbe4beb86e47db666eb815d14256105ffdc
+    dhash: 8ae4f170d754eaf8d2f4e070e070d2f4d2ece540e6a8d234caacc2bce2f01ca3
+    art_dhash: 929432fa327b62fd6479e658c248c368d2f8ca78c33062f962f926daa672d776
 - card_id: bayushi_yaro
   printing_id: broken_blades
   files:
   - role: front
     file: bayushi_yaro.jpg
     sha256: 3a3d1d14f3a9df061615a248435a3af83ced89f1971dd5259fa8ef0e6896dfb1
+    dhash: 8ae4f0b0cf44f568f760b46092c0d3ccc4c4b548e4a8dda4c974c894f9501ca3
+    art_dhash: b954a91ba93beb4deb516cf06a78627c666266e072c427e527c72ae32a6bc262
 - card_id: berserker_rage
   printing_id: broken_blades
   files:
   - role: front
     file: berserker_rage.jpg
     sha256: a900dce695a1d6476d05c722e029ebef6a1e7a45df6a99edc6c649c09d6354db
+    dhash: c0ece698ff00e998db64dcc8dc48dea8ccdaadacdce4d634f4d4d6ace4e01ea1
+    art_dhash: e99ef39a93d367b3b12b688d6cc52e8e0d253c6d3d2434952c9d2c4d0c7909a7
 - card_id: blessed_dojo
   printing_id: broken_blades
   files:
   - role: front
     file: blessed_dojo.jpg
     sha256: 5001ac86edec5b1dabfdca0dc05b673e8e2ef4a2774fc3bce752246f29a086f7
+    dhash: da5ce2b0bb26a5ecc558d4dcd6cead72b4d2ba10d914ecacdc2cedccc32c34e1
+    art_dhash: c3d2cdc74d570d6c1dee0c8e6cee2fcf6cc52cefae6cb5b5d96ed8dadae8646d
 - card_id: blessed_ward
   printing_id: broken_blades
   files:
   - role: front
     file: blessed_ward.jpg
     sha256: d10ed0d64135af4bd712de9eaa7102dfc44880d83e299acdb8142b8245d2a4c9
+    dhash: 87fcc17cff20f560c644d244e4e4e554ea68e370d2bcf734daacf4f8c4fcbcf0
+    art_dhash: ff309932ae428a418a638645a641e46bec73caf3cd728d4bc54fd667d62dc2b5
 - card_id: blood_in_the_shinomen
   printing_id: broken_blades
   files:
   - role: front
     file: blood_in_the_shinomen.jpg
     sha256: 81701a6e087fcfdc754c108dd064ea2f57754417fcd726de368f96c26ec25f8c
+    dhash: 8e0ec2bcff40da78d628d698d61caa628b2e9f14ece4e5ace654f33ce0e89ea0
+    art_dhash: ba28ba38a62ea426b6362e3424d4a396261a4e0a2e67963352115555b3b70f37
 - card_id: boundless_sight
   printing_id: broken_blades
   files:
   - role: front
     file: boundless_sight.jpg
     sha256: 0d929046328d6c99dbd818b1ac7dce11d12989abcf7fb982738ebfb2a607870e
+    dhash: bda0c1b8bf06aec2aedaa496a61a962a8d569d14bd32cabcecd8e778a9889540
+    art_dhash: cfb05e61df86dce88accc441cccbcd6cc74e960ca61c2e101c149a349b69496b
 - card_id: brilliant_armor
   printing_id: broken_blades
   files:
   - role: front
     file: brilliant_armor.jpg
     sha256: 3087f1e02b98532cae0b4ec88393472d031b83f859498d6609846ac5c1b92474
+    dhash: 8b1ef370df04ed00e2e8f1f0fce4d8b0f0f0f9f4e3b0c8ecc37ccd24f8f094e5
+    art_dhash: dd049d20ce34e662f3a5a5bab3a9d9e2e8f6fcdab0d898dcc2d8f1ddc4fdf0d9
 - card_id: burning_blade
   printing_id: broken_blades
   files:
   - role: front
     file: burning_blade.jpg
     sha256: 0d468f6da0ba28edbb14f62bec6925dfa5db69ef7c4e3e3e88887a5fd0e52296
+    dhash: c5dcc178be80bfe0b602bcc6e706d7229f56cb44f298e968e1b8e578e6fcb8e0
+    art_dhash: f5d8d5e1ed816d00e624f4d6e053db48da0ece27cd112d162f1ab74db7297725
 - card_id: choke_the_soul
   printing_id: broken_blades
   files:
   - role: front
     file: choke_the_soul.jpg
     sha256: dc7a53fe0fab27e0189458fe6617aff56737dbca72334096194cd2ae93d65bd1
+    dhash: 875cc2bcfe00da38d33cd938f8acc248cd9cef30f2b8f190d19ce138c4f8dc80
+    art_dhash: fe3c361e261a661e5b1e311e70bcb0be72eef2d5a621362e864b13cf099c1d95
 - card_id: chukandomo
   printing_id: broken_blades
   files:
   - role: front
     file: chukandomo.jpg
     sha256: 1b026a8f122eab44e58c5604bd9d7882dfaf57487abd98fca52b83714ac130b5
+    dhash: 8b3cf170cf04f906e102ee92fe12fe02bd449964e370c974c95ce46cf8e0b4d0
+    art_dhash: 7b01b101e121a591dd99d599ed9dee19fe19fe09fca9fe25ff05f9c178e17841
 - card_id: city_of_gold
   printing_id: broken_blades
   files:
   - role: front
     file: city_of_gold.jpg
     sha256: 9eaf5f38bcaf46ebf3c2cb2f068d9c3c6cd9f525f9958a3f14a0218fd2d64f06
+    dhash: 9c04e0bc9e80b7b0d99cb908b10eb10ab506b906e958e0bcc954e2b8be309080
+    art_dhash: ed18b7b8a56cb4b7d38c93a2b18dfb14fb17f306e107e186e582e482ed806d01
 - card_id: conscription
   printing_id: broken_blades
   files:
   - role: front
     file: conscription.jpg
     sha256: 52889a8401e87bca696008b36da940a891d1babfb15e795e697d50630bf119b3
+    dhash: cd8ce178b2aee5aab15aa35ab0f8c1b4e1949332a568c6accd9ce1b8a9b8bc81
+    art_dhash: c35a895089d0b34c732c732cd36dcaf7a8a6a0a6a0a9a0afb1ba958981c9e399
 - card_id: consumption
   printing_id: broken_blades
   files:
   - role: front
     file: consumption.jpg
     sha256: f71c8bf9424e03b1ee08179ca07df409b4c3910e25eda4da1202820ad5bc3f3c
+    dhash: 851cc0f8fe80f3b8bdc8de02bbf0b9529906cb38f2b8c758c558f1b8c4f8fce0
+    art_dhash: c3be318ff1a3fde6f1f079207c2abe05db688d9c7fc8fb69fb796b39f1171545
 - card_id: corruptions_price
   printing_id: broken_blades
   files:
   - role: front
     file: corruptions_price.jpg
     sha256: fcaf4391d86a8d4f1de4e0be2d34012cd6002d132b80a7f933c388127b4b146b
+    dhash: 869cc0dcff40c4f2d992e28ac69ac65ed51ec734ece4ed3ce74ceb6ce4f0b8a1
+    art_dhash: a8ed8cf90cf119c53359a68dc3a18ecd8c4d6acd078d0ccfa54d1157180f2f8d
 - card_id: cut_them_off
   printing_id: broken_blades
   files:
   - role: front
     file: cut_them_off.jpg
     sha256: 65d3bbd3de7e3fe48be42737362ce588efa24aa546c4eec60b65eb760bebee76
+    dhash: 829cc2d8ff00e690c0b0c234aa2ca596aad6cb3cece4ce5cfb24d154e4e0bed0
+    art_dhash: e3dc8f9882dd809d8199821b8a3b0415567b5797eb9fa9499ecbdacbc2eb86bf
 - card_id: daidoji_heizo
   printing_id: broken_blades
   files:
   - role: front
     file: daidoji_heizo.jpg
     sha256: 58a1f5062fd7308efffcbe42f029ab6a8d856c6425703eb06cbe567fbf3fc802
+    dhash: b860b1709f44afc2a90ab944b8c8baaabd28ed48e3a0e37cc35cc6dce6589ca0
+    art_dhash: d560d5c09510dd14b5c2576175a471a550d4d474d4b4d4f0d534f5b6bd969e76
 - card_id: daidoji_merchants
   printing_id: broken_blades
   files:
   - role: front
     file: daidoji_merchants.jpg
     sha256: fcee3663fb8443c1b0285bda3e3d3710c74d9b708254dea0504ed9df055a7f13
+    dhash: da58e2b8b706ba62fa62d230b332fb0ab0faba1cc91cecdcccbce6ccc32c34c1
+    art_dhash: f268e279f261f661b66118716039661a6738d33852125256f64c3bc412fce01f
 - card_id: dangerous_extremes
   printing_id: broken_blades
   files:
   - role: front
     file: dangerous_extremes.jpg
     sha256: 5e8af4e589a95ee760094ac849748d97e9c6ac84660ca0400b498b75c6e86219
+    dhash: 9d80cb3cbac6e9baed96f066ba9a919a911e9926adaac15ccdccc8eca9889ca0
+    art_dhash: aa94929a9b8e998a888aa6b28862b0b4d616b28ee38665cc24ec25aee1c639ab
 - card_id: dark_oracle_of_air_experienced
   printing_id: broken_blades
   files:
   - role: front
     file: dark_oracle_of_air_experienced.jpg
     sha256: 5610fc6200697529596f2a20163af5a7cac0211e3db0212254d2dcd0fa8310ef
+    dhash: ba50c4ecb624a57c9c2eb8cebcf89ce8ade4b2e4da94dd54d874e354cb2c34c0
+    art_dhash: a97bc84fc8d7303718354c67745578f5eaecaadc58fcb56449f119f1d9f5c167
 - card_id: deep_in_meditation
   printing_id: broken_blades
   files:
   - role: front
     file: deep_in_meditation.jpg
     sha256: 3cfec6842482da733eb235d6c1e8c760478c4017e7eae20b98b57e53154caf05
+    dhash: 86accaf8ff00f3cce7cccccceecce43cc63cf534f4e4f56cf554f65cece09a80
+    art_dhash: a386a3c7a3e786c7c5e715e794e7dee75f67deefcca7c9578c990f3726770b3f
 - card_id: devout_acolyte
   printing_id: broken_blades
   files:
   - role: front
     file: devout_acolyte.jpg
     sha256: 78b99d12b91bca72885576cda32c30fffb57768014476e3967955405f787b2bf
+    dhash: da5ce530b596a3dae71ae5aaa4f2b054b0da9b18d914ecccc57ce6ccc32cb0e1
+    art_dhash: e37282d6c38d9d0e9d0dad1ce13c4cb4dcd8c879cc6be04be48ee299c2acf525
 - card_id: dirty_fighting
   printing_id: broken_blades
   files:
   - role: front
     file: dirty_fighting.jpg
     sha256: 91e5d73b8d6abbf71c65a92702c38710c57e8a497c4944c2b310a79c6dd592f2
+    dhash: 82ace278ff40ece6e1e6c36cd262d7d2ebcac4b4fce4d52ceca4e058e4e8bce0
+    art_dhash: 9ce298a192e1d1e3e1a3c5a3432742e756633621a629a6a9b5add3cd8b450647
 - card_id: doji_akiko
   printing_id: broken_blades
   files:
   - role: front
     file: doji_akiko.jpg
     sha256: b5252d62cd6d2cf51921ddfff1ce82b259cadbdf0079ff2f8dd03afa26b2d700
+    dhash: b860b3708926a872b672a0c491e6a952a6f699c4e3a0c4d4c6acc56ce2b09891
+    art_dhash: b57bd869ae29ae7aa860a4f549d503f56b75a7e1a12d596097c9ddb944f926d9
 - card_id: doji_jotaro
   printing_id: broken_blades
   files:
   - role: front
     file: doji_jotaro.jpg
     sha256: 135ddcbeefa8394a5ce4f894a2cc13a1c2c8490160b14c5cc395719f979f0214
+    dhash: b860b37089a4b716be069e049d84bc4cbe4c9c44e2a0e2b8d32cc5aced589ca1
+    art_dhash: 6b0bce05e685af12ba135a034e036b437b837993fbd3f9e3fc67fc476e4f6463
 - card_id: draw_them_out
   printing_id: broken_blades
   files:
   - role: front
     file: draw_them_out.jpg
     sha256: 6dffbfed8c8f1bf8db57fc18c5748747606f8a514fb11b9f207bafc6842ed332
+    dhash: 869cc258ff00bb88f88cae24be24bcb0adb8bdf8f4e4ef6cf674f614e4f4bca0
+    art_dhash: f306f386fa4fb2a7bacbda079a377e135e137e13bc91dcb9dfbddefcddeed9d7
 - card_id: embargo
   printing_id: broken_blades
   files:
   - role: front
     file: embargo.jpg
     sha256: fa4292611cd4d46b511c35cb48242a0bf3fac95b9b531bfe44d134f5ff612f44
+    dhash: 9da4e0f8bd26b532a71e8f0eaab681c292e691e6bd22c99cc554c4d4a9889a40
+    art_dhash: e938ed3aef1a864fab878f06bb479bcbd29b569bd4d38989b5d9a6bb66f31a73
 - card_id: entrenchment
   printing_id: broken_blades
   files:
   - role: front
     file: entrenchment.jpg
     sha256: 8996fd22bbd1d4de766347b0d335b070276a35d90cac31d47a50605386fce53c
+    dhash: 9a5ac07cbf00f2e0c8f8e1bca95caad689969a3cd914ecdcc558e55ccb2cb4c0
+    art_dhash: e2f0e2f4e0f91b7dfadd0bdddb95c1bdd36d934ddbdd59c996c956db11931993
 - card_id: falcon_messengers
   printing_id: broken_blades
   files:
   - role: front
     file: falcon_messengers.jpg
     sha256: bd5158a35aca6eba9fb27e756815367cfe090cc3f5c50db30849452f9ebd0fd0
+    dhash: bce2b6f08e94acc2eab2eb1cc9e49dc69dda9cc8ecccd8dcd134c6ace0ccbce0
+    art_dhash: 9ca198d0f83c0edcd611d727d71ad73f933499e39943bd4ab982adcc35e63df1
 - card_id: field_of_amaterasu
   printing_id: broken_blades
   files:
   - role: front
     file: field_of_amaterasu.jpg
     sha256: 89c28488081b6d1e679e6f537604bb85579166c96160948c0a708558a56082db
+    dhash: c2ece478bf00cff8e5f8a5e8b362c982ea6eb36ce8ecf97cf1f4e3bce0f0bce1
+    art_dhash: bff8afdcdbde4dde89dccbf4c9f5ace5a7754769b1f1b121c981db2352731267
 - card_id: gaheris_no_shiryo
   printing_id: broken_blades
   files:
   - role: front
     file: gaheris_no_shiryo.jpg
     sha256: fbd101f2274d919cfe274ee29a51d25eaaa58bf76c9cfba5bc4e10f745b5e5fd
+    dhash: bce0b7b09f04ac8a9dceb386b366bb60f1ccfd58ecc8e75cd70ccb68e8c49ac0
+    art_dhash: ee869cc7b54729c769c36bc173817341e76365b3f733f371f3f575e7696e744e
 - card_id: garen
   printing_id: broken_blades
   files:
   - role: front
     file: garen.jpg
     sha256: 80ed4db191a00d84370faada98a6849b447524f6ca0d6851418b40edaa5e576b
+    dhash: 8d9cf170d494b072f0e2b0e0b1c0b0f0b630bc70f5a8dd5cc29cc5bcd5a436e2
+    art_dhash: e87468d86adc60f460f8ece1e4f0e3f0e2e0c1a0d9a82a68e838ee38fc1b7c1c
 - card_id: gunso
   printing_id: broken_blades
   files:
   - role: front
     file: gunso.jpg
     sha256: 01859a48b9cd26cd07002b5c20e9670360450b3449b8b5d80369bdbe96b2d561
+    dhash: bce2b1f08cc4bacab2b2b4a6b17ab9d6d9bea70cecc8db5ccdacc52ce0e0bae0
+    art_dhash: f4ae365272f4d6ddb5d9a2dbaa916b4ce93843aed9abfaeca9ab92deab982a17
 - card_id: harsh_winter
   printing_id: broken_blades
   files:
   - role: front
     file: harsh_winter.jpg
     sha256: 1dccaa07d19856582b8b671a0c36784ac6a26540be4fd79d8a037866c3b17dbb
+    dhash: bda0c138bc26aa1ad92ae872b9a2bde69fe698a6b962ccaccaecccaca9889e81
+    art_dhash: 8e0ed60dd512a586351e16188169f941ccc2f8b2e1b17d217dc13da21de13ae1
 - card_id: hida_advisor
   printing_id: broken_blades
   files:
   - role: front
     file: hida_advisor.jpg
     sha256: 0daf2bd8337274fd4093e3c183ee9c3683dd48946d8d91ef7d989026a6955fc5
+    dhash: da5ce278be06a4bacc3ecd78c8f29c369c1e9a3cd914ecccdc3cd75cc32c34c1
+    art_dhash: 8298c8b778bd18bf193f1937393f097c35a931cc305d6cbb7cdf785f780f3c9f
 - card_id: hida_kuon_experienced_2
   printing_id: broken_blades
   files:
   - role: front
     file: hida_kuon_experienced_2.jpg
     sha256: 8ef5eb2557563f74149bdf48b36b2e4791d913fa0dd5c7b3b234b3a0f35c5fc1
+    dhash: 8dc0f170cd14d9c8ddcc9c88b638d17cd3e4a5c8f6a0c6a4c23cc27cf0e09a80
+    art_dhash: b9e459e23be73b0533877ace0c8e6e866e1a755aa919e93db30da6d2a3c781f4
 - card_id: hida_reiha_experienced
   printing_id: broken_blades
   files:
   - role: front
     file: hida_reiha_experienced.jpg
     sha256: 1c53285e0233dcdce139f7a6b677b724cb26ee1570cac97bf4e9d8f47b696fa2
+    dhash: 8f8cf1709d44b4c296629b2cbb54abcaaf62bf44f6a0d634ca5cc53cf84036c1
+    art_dhash: 64c649caed622ea126342715731653314713574cd2ccd382b20d88608a203313
 - card_id: hida_tokichiro
   printing_id: broken_blades
   files:
   - role: front
     file: hida_tokichiro.jpg
     sha256: 18d7fab5301d82829e6d9e3ab41ee4e5b214beabaa96ca1e645098ac7f5c1a18
+    dhash: 87a0f2708f44bf02bb42b62cbc84bcc2baa2bd44e4a0e2fcc1ecc16cf238b2e0
+    art_dhash: aaa9e711b332b245d233b67546a47b957a553acab5cab6e09d29f48c72d152d3
 - card_id: hiruma_ryuichi
   printing_id: broken_blades
   files:
   - role: front
     file: hiruma_ryuichi.jpg
     sha256: b073d97119a44141f89d6ea6fdaac1390149cc3f6bfafc3ff3e3484002166973
+    dhash: a5e0f150cf04ff90da1cf118ac18f13cdc5cad48e5a0f4b4d154f138f240b6d0
+    art_dhash: d7d4bfcabd4b7c4f770df20de10ef08ef90edd8afd8c78956357394fac4a9853
 - card_id: hitomi_echiko
   printing_id: broken_blades
   files:
   - role: front
     file: hitomi_echiko.jpg
     sha256: 5822223dc9e3c1e410fa88cfc36c66e36234dfd6061574edd20a26736cd0317a
+    dhash: a920b1b29a26b152b26ab19c9e1c8acaa8da996ce2a0edeccd6cc57ce170a920
+    art_dhash: f549e1c5b2e4a272babfe38f554f4a637a2f7a4faa9f9a4e9074c8e450ec285d
 - card_id: hitomi_hogai
   printing_id: broken_blades
   files:
   - role: front
     file: hitomi_hogai.jpg
     sha256: 33ae68505541e520bc2db17c95c656ba0d8b9d57e6fb10bb3c37e1b9c34efd30
+    dhash: a920b3708826bc32ac9a967e9e768ae6a076b0bce4a4e1bce96cc534e270a925
+    art_dhash: 6c99dc55d855bc8aa6de2657266f26773a173a4b966f93a396f15559c469c85d
 - card_id: honor_is_my_blade
   printing_id: broken_blades
   files:
   - role: front
     file: honor_is_my_blade.jpg
     sha256: 7733dd6c242144e4443916aa453ea35cc0164c37052e04d937cf919f60de1645
+    dhash: c2ece658ff40e8f8eb6ce34cfdc4eba8e7bae9d0ece4ca4ce77cf754f0e012d1
+    art_dhash: d0bcd0fe9c7f9397d3d5d3658727ce23a623b8e1d971c732d3b487ac8fac8bb9
 - card_id: hound_of_the_lost
   printing_id: broken_blades
   files:
   - role: front
     file: hound_of_the_lost.jpg
     sha256: 8a75395dd564c7cdcc17b76f7bec21ea153f9f6f84919dc5bd3d5cc33cee5fee
+    dhash: bce2b3509f84f0e0c1dcccdced4caa96869e8dcceec8d55cd65ce178e0c09ae0
+    art_dhash: f8b0f2e1a4e3898e93cf958e9cae9d6ecd2edb67d255d49b5d5606d5128b0e5b
 - card_id: i_give_you_my_sword
   printing_id: broken_blades
   files:
   - role: front
     file: i_give_you_my_sword.jpg
     sha256: a78592b4d2ae594d8f7b4e0a6b24dc150172384ef8e1f11a99d17a2833315574
+    dhash: c64cc55ce740e7f4c1eee4f4c6dac496c4cee494fce4fe94f5a4d54cf0f03ea1
+    art_dhash: c1bc8679c9d584e1c125c7b988bbcae68ac404dd8cd9dc898c998cab8ca70cc3
 - card_id: iaijutsu_technique
   printing_id: broken_blades
   files:
   - role: front
     file: iaijutsu_technique.jpg
     sha256: 09ea12f32b4841ec2716f9ac0db8226ed754605d1a4b84e047d6cb2469587048
+    dhash: 8e0cc23cff00fe18f66cb2a6e6d29e6a9e5ebd0cece4ea1ceb5cf29ce0e09a80
+    art_dhash: ed9c9f1ebc2fdc766cf3e4a3e591c6d5aecdced1be557af1dee4fe6fb64f7b4f
 - card_id: ide_sadanobu
   printing_id: broken_blades
   files:
   - role: front
     file: ide_sadanobu.jpg
     sha256: 60e748594f342c8c23ae5492cd0d2c78d7ffbe9f3ac34ed0fe1aea6a0428cc89
+    dhash: 81bcb5f0d6d4e868d074e168f260d870b634ec6cf6a8cadccd4ccaacf1a830a1
+    art_dhash: 9076386a70634865613dc2f4c364c268d274e2343234d932b438c9316a396615
 - card_id: ikoma_otemi_experienced
   printing_id: broken_blades
   files:
   - role: front
     file: ikoma_otemi_experienced.jpg
     sha256: bc710945e5559a59873a7c29884cd07604291c7806ddb1c456ca143cccbac841
+    dhash: bc24b1309794eec0d43c9e38b328f18ccc5cac4cf6a0c5acd1b4d444f5409650
+    art_dhash: d6c43aca38db6a3f6c373d3e7e4e6f0cc654c334f194e18789c11c63086fd46b
 - card_id: iron_defenders
   printing_id: broken_blades
   files:
   - role: front
     file: iron_defenders.jpg
     sha256: 67800cfc5d4287628dfe4bd9b4560ee3bf169200d8edabab21af6af1cd78461f
+    dhash: bce0b0b09f04bbd0a7f0a6e09996bccc8a6e8d58ecc8cbd8cb1cef48e0c0bae0
+    art_dhash: f7a0736a66decdbeca79d473cefcb4b9b15baacbb86399c7ba67caf68a77195f
 - card_id: isawa_izumi
   printing_id: broken_blades
   files:
   - role: front
     file: isawa_izumi.jpg
     sha256: 453788b2db12f35b49d1610b38c38e57f2a6e0a89ed3b85fec1ca39503f35ea3
+    dhash: ac9cb3708864a0cab8f2b0ecb9cca10ab3769564f6a8d6bcd2a4dab4eaa8aaa9
+    art_dhash: c0e4a0d6b0d4f0bdd8f878b660e368cb6967d38bd18be5a7c305ea51676b62bb
 - card_id: isawa_yoriko
   printing_id: broken_blades
   files:
   - role: front
     file: isawa_yoriko.jpg
     sha256: c86b1429003cbbe775f5a79d9357f61b25918fca833adba0c7d215136ebfd2e8
+    dhash: ae9cb1308f84bcd29bf0baa8a5d8cd1ec53a8c26f6a0d0b4daacc23ceaacaaa5
+    art_dhash: cc8859d4314037b0b6cc72bd4ab46ea44d8ecd4e894e111e190d0b1b0d342c35
 - card_id: iuchi_hari
   printing_id: broken_blades
   files:
   - role: front
     file: iuchi_hari.jpg
     sha256: 66fe8bb4c0dfd13f809e8578031db968b5db4e44876a310fdf03acd9899bfe62
+    dhash: 83bcb970dd04b8f0b070a9f8a198a39aa6a6e624f4a0e6c8c9c4c2b4f1609ae1
+    art_dhash: d460b49be8f7e17dca7dd278d1fcd0dcd7c8c74ccc8ccb4ce5446495c4b1ce1b
 - card_id: jade_vein
   printing_id: broken_blades
   files:
   - role: front
     file: jade_vein.jpg
     sha256: 552084036593403c00be0335df7bc771084ab6f26ca22b7dfa9984df8aa26150
+    dhash: da5ce170be3698e6986699e4d974b9729a6e9b1cd914ec4cc4bce5dccb2cb4e1
+    art_dhash: 527b51f332b37253617335f3314331733973396d52593178e330c471b677360f
 - card_id: jotei
   printing_id: broken_blades
   files:
   - role: front
     file: jotei.jpg
     sha256: f1d86e13092f75d5e3aca62d2d19fe8b27021dd5781e62be864095b7fbd793ad
+    dhash: 8dbcf0f0df04e582cc8ee99cbdb0cc20c660ed64f4a8cb4ccadcc9bce1b031a3
+    art_dhash: c18095839885388719839b87918ec5884d987710dd101db92cb10c301f308a71
 - card_id: kaelung
   printing_id: broken_blades
   files:
   - role: front
     file: kaelung.jpg
     sha256: 55aa52b8fbebaf0bddd5a1e6e07d944ba95a393c24bb44b4aecf48393faeb072
+    dhash: bdc0b0f09f04b542dd62bcf0a9b48b9a859c91ccfaa0e4e4d5d4ccacf7409d80
+    art_dhash: d349e944ab443a6138703cf16ce899d4939a9b8bbb893bcd138d198e498e490f
 - card_id: katsu
   printing_id: broken_blades
   files:
   - role: front
     file: katsu.jpg
     sha256: 6dcdd224d354a1d378e98c85bf6e28c7a7d7a120c8e8d7cb76d9ff36fe1dc4ab
+    dhash: 8d9cf1f0de94fe60d3a4faf0f4b0d93cdd34ed04f4a8c8ecdbf4e85cf1b031e3
+    art_dhash: ff64b4da228b47b547b55cbaf69ae2f8d890e518750f615d791fb9963c199d32
 - card_id: kisadas_fist
   printing_id: broken_blades
   files:
   - role: front
     file: kisadas_fist.jpg
     sha256: 643bceabba43becfba6ab7e3aa17b5ee2f9880f385931305667254adc3832ddd
+    dhash: bce0b1f08f04af2288f68c768e66ae668d6e8dccecc8dcd4da6cc174f0c09ae0
+    art_dhash: 5f308791a1d19aec9c689c5b9c6bd5ba9c73be72be769e779c1bdd96b7671da5
 - card_id: kisadas_shrine
   printing_id: broken_blades
   files:
   - role: front
     file: kisadas_shrine.jpg
     sha256: c732a6432f90546da36b31d4c5052923934d75113693826680ce039292077bb5
+    dhash: 9a58c178bfc6afe0bce2b2faf8b4d320b386b374db14ccdcd574c0fccb2c34c0
+    art_dhash: cff0ddf0d8b47f71f8f2be50a66caafcf1ba71b273996b1153196302e3017b83
 - card_id: kozue
   printing_id: broken_blades
   files:
   - role: front
     file: kozue.jpg
     sha256: a2d2f736030dc782402a2a465b60cb3a144ff6220a811e48f6fa849c06187cd4
+    dhash: b860b1f09712a5e0832ca4b8b1389832b8b69dc4e6a0c15cd334d71ced189c90
+    art_dhash: c9e443f203730733969704dce4beed3e699eb1363932723cb059f0d968d322b3
 - card_id: lady_moons_curse
   printing_id: broken_blades
   files:
   - role: front
     file: lady_moons_curse.jpg
     sha256: 53ff33c220df25bc1cc9e289a732715281e532e2591e75aa42458b35927a34fd
+    dhash: 83fcc5d8ff00fa08f182f682dd82deb2c65ec55cf298e75cfa9ce638c6dcb4e0
+    art_dhash: f62eee07e4c7f583e301ee81de89cb01ebc1b941bc61b4b1bcd9d44dc46f4c27
 - card_id: lesser_shrine
   printing_id: broken_blades
   files:
   - role: front
     file: lesser_shrine.jpg
     sha256: 64e251e3dca563edc506cac60db3252880ad8c2931febd2d66130ad2396dea38
+    dhash: da5cb178b606a672b95af13ee41aea10fe10b670c91cecccccf8edccc32cb4e1
+    art_dhash: 8630065c7caff96cf153e46cc116e15ccc0b4d0d844c9649d689769cba049e21
 - card_id: lobbyists
   printing_id: broken_blades
   files:
   - role: front
     file: lobbyists.jpg
     sha256: dea163d5283cbba22a953cdcc5291e6c24db9580a8b22aae4c1849ef4e3d7f56
+    dhash: b4e2b0f09a84fb60d8b4d4dcc48ae4dac48ea4c8fcc8cbd4c6bcd1d4e0c4b8a0
+    art_dhash: b370b171b1f1a0b1ab29ab2dace5acc5acc5eca48ca48cac8ca58ca58cc52ca5
 - card_id: loyal_yojimbo
   printing_id: broken_blades
   files:
   - role: front
     file: loyal_yojimbo.jpg
     sha256: 122701616f16fadc3df20f2919a64c9c3dad289ffae01b6be3e85f587f13841b
+    dhash: c2ece078ff60e510e330e912f98cf88ab8e8bdecccecfd2cf6ace26ce0e0b2f1
+    art_dhash: cb9ec985c95947b9d13993199949bd03b3cdf187b4c7f055b4cd725e70f668f7
 - card_id: maho_bujin
   printing_id: broken_blades
   files:
   - role: front
     file: maho_bujin.jpg
     sha256: bd2c713656f7ba82ade7bf16620bf75dfdc5c3da8250b55c8c4694493772103f
+    dhash: ac88b1708b069f429b52a312b5d2ae6a96d6accce688d53cc2acc2a4e0e098e1
+    art_dhash: bd6624cbe742b3696f19cf08e50ab5ba61ab9948532c2e64bcb2669b6c693c55
 - card_id: make_your_choice
   printing_id: broken_blades
   files:
   - role: front
     file: make_your_choice.jpg
     sha256: fa058e867c99fdf6e5cc7d5907a6b69170e887ceda9d0a949a809d0e5d9239ad
+    dhash: 80ece498bf00f8c0f0c0e2f0e770c33ac05af11cdcecd4bcf68cd69ce4e05ca1
+    art_dhash: f980f8c0f8c0f8c1f2e9c2e1cab1c633c33b8b4b8f3187398617845f044d845d
 - card_id: matsu_makiko
   printing_id: broken_blades
   files:
   - role: front
     file: matsu_makiko.jpg
     sha256: 494f156995107852a28fd95f2e65415c020ec6df56bc2912cb014d5b8f35756e
+    dhash: bc20b3309404f8e0d090e08ce180e1c0c644ad40f6a8f33cd42cc538f54094a1
+    art_dhash: 9130a1f321f140cd448dc4a7c5c6c982c982d182c1d050c14b450a612a239ba6
 - card_id: mirumoto_shokan
   printing_id: broken_blades
   files:
   - role: front
     file: mirumoto_shokan.jpg
     sha256: f26e19a3b319c08f17396609088a9a3a46b934369f5fd49c924f170ca7945a6b
+    dhash: a920b572b712b8c2dad0b1c49664d366c36ea9cce2a0e23ced6ccb6ce960a924
+    art_dhash: d0c8b2c2b1c9b2c9b2c1b0c1a18f8a336ce36eb32a33236aa3588737175386c7
 - card_id: moshi_jukio
   printing_id: broken_blades
   files:
   - role: front
     file: moshi_jukio.jpg
     sha256: aa7192f2b9e76dcc566340d041be547d7550b6f2b83598384109c47e7a30de2b
+    dhash: a358b1709504f1c0d344b1a4aeace638d664e650f6a0cc8cde64d6b4f230b0d0
+    art_dhash: d3d267eb66f3616b4b7321b36d9acf964e929e869e9c4e374e334e3a6e7bce72
 - card_id: moth_tattoo
   printing_id: broken_blades
   files:
   - role: front
     file: moth_tattoo.jpg
     sha256: 5f5be864f29a2c705b48e3324f7aa4402f30258afab7ebaa2fb3c1cf53b2ed0f
+    dhash: 82bce178bf00b8a4f4d0f2d8f358e15ab47ab974ece4ed7cf6a4c62ce0e0bc80
+    art_dhash: f9227213f4d1e4d9e4ccc4dce78ce76ce63ce36ce34cc34ac76ecc6de9657969
 - card_id: moto_kubulai
   printing_id: broken_blades
   files:
   - role: front
     file: moto_kubulai.jpg
     sha256: 87ca553460c0bea87c1bbfe80cf25bc05f7cd5813b9af878228832b5c979cb7f
+    dhash: 81bcf270cf04e212d242f060a640d240ccf4ec48f6a8cdacd444caacf1509ce1
+    art_dhash: d208a282a28066607461e461c4a2c420c460ce40c460447164452c580cfb9cb7
 - card_id: muchitsujo
   printing_id: broken_blades
   files:
   - role: front
     file: muchitsujo.jpg
     sha256: ea3e35ff9f0f13ace743dab109bd83b8aeda8a7f1d11846d2174c801c8bc0482
+    dhash: 8dbcf2f0df14ee20f22cfaa8baa0f360db62fd48f4a8ca9cdaccd594f37035e2
+    art_dhash: d714aeb3e6b746954745e6adb69e769474b0e490e391cb31ca71933037326ab2
 - card_id: my_fathers_weapon
   printing_id: broken_blades
   files:
   - role: front
     file: my_fathers_weapon.jpg
     sha256: a20fecdff2c1ff262698d3f8d9ca449b5feea8d89beb9ffe9816b8ce0f06c391
+    dhash: 893cf990ce84b10cde6ce584daf2bc5cc0f49b24e330d8d0c99cc55cf8e09ca5
+    art_dhash: e922e38e6e0e3a37ca67cb83abc394e49ab0b928f8adfa6ffc2ba0f904e93397
 - card_id: mystic_dojo
   printing_id: broken_blades
   files:
   - role: front
     file: mystic_dojo.jpg
     sha256: 68526f8042bf4bcd2b51ac0634baaa1a6cdeeb832922a884bba7daaedb61a041
+    dhash: da5ce370b786938ebe06d386e9cec40ef91eb23cdb14ccccc9fcddd4cb6c34e1
+    art_dhash: c18757873503fe11ee11af9347c327cb55c311c7a9c7885f5257d31ba12ff897
 - card_id: no_more_games_yasuki
   printing_id: broken_blades
   files:
   - role: front
     file: no_more_games_yasuki.jpg
     sha256: 262a5ef9d2226b516f4db523804e63c1dc59275996fd38ad3f2229e3d1337ba6
+    dhash: 829cd25cbf08b370b674b638b524d4a4f65eb78cece4e6a4f4a4e73ce4e0d8a0
+    art_dhash: 2db4e738e63a643b542d470d6c1ec41556156713f5b3e5b36593e4cae64f6547
 - card_id: ogre_hag
   printing_id: broken_blades
   files:
   - role: front
     file: ogre_hag.jpg
     sha256: c3f5f5bd32928f79502c005bfcc90ae528360b370db49409d09ef626f6ed4e09
+    dhash: bce0b1708d8491c2a4f2ea72e03ec43c983c91cceec8e158cba4e5f8e0d092c0
+    art_dhash: 73e023c4c4f8ccf8c878ca7cd27dc43fc41fc01bc27f8c1f981f380f38b760bf
 - card_id: open_the_waves
   printing_id: broken_blades
   files:
   - role: front
     file: open_the_waves.jpg
     sha256: ad70b9c650b6cc2100d888105c0de93f378cfc481ae9cd66a73bc45d34bd1ab8
+    dhash: 8fdcc2fcff80eae0d260c378e678f0f4c96ce318f298ed58e55ced48c4fcf4f0
+    art_dhash: 91f036d064506872545a857b073a4b3c4abc4a7c687050f928fab175b1770577
 - card_id: open_warfare
   printing_id: broken_blades
   files:
   - role: front
     file: open_warfare.jpg
     sha256: 57b9f3c74920f96a0734b04b6ffd6f5ab6cd0f0261b1b36c55b89cd33bba982f
+    dhash: 82bce2f8fe00ef70da54dcd4ea54c3f4c9a6e5a4dce4de2cf664e458e0e0bea1
+    art_dhash: c1f09e309a3abb6b3a4b2a623c69f8a8d269b269ea7153e9907bb1e993b1abb1
 - card_id: overwhelmed
   printing_id: broken_blades
   files:
   - role: front
     file: overwhelmed.jpg
     sha256: 9e6044dd1eabbbef8ed95bb0072816be50d8761c19ef72af0ccd3b62fc26e816
+    dhash: 868cc0fcff00e6e2aa6af118e560d122cb12ad5ccce4ea3cf454f2f8e0e0fec0
+    art_dhash: c4f2c4f1c4f17675523563354b8fb90bcd354c378331a1315515175d85498d4d
 - card_id: paddock
   printing_id: broken_blades
   files:
   - role: front
     file: paddock.jpg
     sha256: 1ce2885c95277fa3101584bdce5fd2de29c56af19f5e48140f5f3f8cc92429f1
+    dhash: da5ce0f8bf20ad78b34ea672e03ecd2ed8ceb2f4d914e8dcc478c4dcc32c34c1
+    art_dhash: ba7e99cee36393e7eb6798bd4c01ce7bc0ffa40fa99f2f175217551754475cc3
 - card_id: palm_strike
   printing_id: broken_blades
   files:
   - role: front
     file: palm_strike.jpg
     sha256: 90f346014cf15a18dead7eca6ab701513267ed62bb5a91f9bc02eb2a60e65d19
+    dhash: c17ce178fe00e098e30cf29ae4d4d66692e4e998f2b0c52cd54ce460c4f85dc1
+    art_dhash: 8394a0d7c98b830baa87cb85c69de0d9e0cbc86bac732e732e716ea1626334c6
 - card_id: path_of_the_dragon_star
   printing_id: broken_blades
   files:
   - role: front
     file: path_of_the_dragon_star.jpg
     sha256: 840d6cf70b960be71acb4a887dc22d4140a03946ff0ab6a4d4a8f9e669d76707
+    dhash: 81fcc8acbc80f5d0fd66f954f398ce0cb60cf110f298ed68c92ce658c4f8dca0
+    art_dhash: e9c8e9e8e938ed2bec62f96bf26ff5c3e78eeec49f08be078f2366076e866245
 - card_id: perfect_silence
   printing_id: broken_blades
   files:
   - role: front
     file: perfect_silence.jpg
     sha256: ce6fb5e0d9ac92061475fdb4c7c114a16a3945925bffe71916512e89d29c1bcf
+    dhash: bda0c33cb3268f1aa9daaa72bbc2bc4e9c5699a6b9aacb6cc98cc57ca8889a84
+    art_dhash: 936d8b5c19cc99ced36cd72c562c762d76a5732579e558655e4b5c2b582b7f1b
 - card_id: petition_forgiveness
   printing_id: broken_blades
   files:
   - role: front
     file: petition_forgiveness.jpg
     sha256: 600791488f2c2118d6a7778ebf4cc3f6ef7bd5dc1cc732eefe0d30aaaff7697a
+    dhash: 868cc2bcff409b5cb628e338f218f416f60cbf04ece4ea2cf65cd75ce4e0fca0
+    art_dhash: ab2c75af772d76276b3d6c3d433dc3bde72de4abe49be50b64a3c4476e876a47
 - card_id: pirate_wharf
   printing_id: broken_blades
   files:
   - role: front
     file: pirate_wharf.jpg
     sha256: c253f3aa70cc04017a21768b8b1c453cd24ce21171f41f416401ebf351f09fe4
+    dhash: 9a58c170bf06c0f282629142b186b886b806b214d91ccdecd474c54ccb2c34c0
+    art_dhash: 80f8017904390c3967712361a161e541e341e1c3e0c3e087e001e001e24161c1
 - card_id: plumb_the_darkness
   printing_id: broken_blades
   files:
   - role: front
     file: plumb_the_darkness.jpg
     sha256: b37d0dd4b6c21c9480f62fd2929bce26bae7c6d27effb13d978813e4034983ec
+    dhash: c6dec37cfe00bc329f06bb88b7c0b7c0a7c4e3c4f29cf524f0ecf49ce6dcbcd0
+    art_dhash: ccb9dc34b6237f037d23fa4cb6d4e5a4e7ccedccefccefe0cfe0c7e1cfe145c1
 - card_id: port_town
   printing_id: broken_blades
   files:
   - role: front
     file: port_town.jpg
     sha256: d0a9430491e24e0ef06c3e5d04065bdb7b698ae0350bf8bdc63525d8b9a546a5
+    dhash: b400c1bc9f04a784b384b5dca7468f4692ceb0ccf8d8e8accadce238b6809280
+    art_dhash: c682c781c741e30123c1b1c1674de3c7e165d7e14f514d431f444ac3dac162c3
 - card_id: private_augury
   printing_id: broken_blades
   files:
   - role: front
     file: private_augury.jpg
     sha256: c0817832039575266d96735134769676015f4520733bce211068cc089c5ca863
+    dhash: 81fce578fd10ed38f118c90acd8ed59cd61cf738ea90eb44ca6ce618c4f8fc81
+    art_dhash: 9b0c990cb93cd11cf1099989b905911d991f9995b585a58fcd8f2e8fac8ea51e
 - card_id: quest_for_guidance
   printing_id: broken_blades
   files:
   - role: front
     file: quest_for_guidance.jpg
     sha256: 3595a058f3441b97d8f048edac40e2c499de5a57848c1ae6995e87a19e5d831d
+    dhash: 860cc13cff00f438f738f338e258ee56cc76ef74cce4de94e62ce258e0f096c0
+    art_dhash: e454e554471d651c979f761ee31de41d851cd46c5e6e5c6bdc499c49983b585b
 - card_id: ravenous_podlings
   printing_id: broken_blades
   files:
   - role: front
     file: ravenous_podlings.jpg
     sha256: 6fd972b317be8fbe9c3be3ddbd0a892bf7789a060e79297e262f8f910286defd
+    dhash: bce0b9309e04eb12d94ca124e666a72a8efcbc48eec8e2f8ca54d36ce0c09ae0
+    art_dhash: d2c09b4f1b2f394f14e74553c1135a0b4621ca75ca34cb138ba61fa71cf8307e
 - card_id: razors_edge_dojo
   printing_id: broken_blades
   files:
   - role: front
     file: razors_edge_dojo.jpg
     sha256: ad029e2d61da97812907c6855ca18919f50e0b9f39ce4fd043882e05d9faad60
+    dhash: c5bcca58bf44efe4c7e0c5f0dc72ce3caf5cbd349d1ced64c55cd554d9acf240
+    art_dhash: 15c896fe0cf296e4de9c76bf3daf352f9d239f2fda16dad7d79bd712cd07ece6
 - card_id: relentless_assault
   printing_id: broken_blades
   files:
   - role: front
     file: relentless_assault.jpg
     sha256: 6d9db7e82636904e09d0d4df23d110820d984e69e3b1d79db5dee7f09bbcfc57
+    dhash: c29ce558ff00e3b0c0b2ec54bc9cd730db12bf1cdce4de9cf4f4e4c8e4e8bea0
+    art_dhash: c890c799c69190d38cd9859b9a4df2cbecceb8cd79292d5cc53d7909fb093e0d
 - card_id: rice_paddy
   printing_id: broken_blades
   files:
   - role: front
     file: rice_paddy.jpg
     sha256: b20b7f1d8367c2ca126e036ae761005453cdf811ab8530585a17b42bedfce34d
+    dhash: da58e238bf26e2f8cf30c792a53ac38eab8eb234db14ecdccd5cc24cc32c34c1
+    art_dhash: c4d682afcb3d8d159e231fe92b8c2fb18629cf1971afc52d16c767c597c10781
 - card_id: righteous_protection
   printing_id: broken_blades
   files:
   - role: front
     file: righteous_protection.jpg
     sha256: 8aa4b68e1179d69a17e70289aa571579d59b0e0488411bccfff8b25da4ce8702
+    dhash: 85dcc13cfe04bc06bc22fc04f814be02b616db54d2b8e1e0c4ace328c4b8f480
+    art_dhash: d803fa21fc31f4a1f8acfa46f103f001f899fa89f609fc0dac45cd4bee0d7609
 - card_id: rising_sun_tattoo
   printing_id: broken_blades
   files:
   - role: front
     file: rising_sun_tattoo.jpg
     sha256: dc8b3d8a82f2de1093fdd9aedd52676428647f30777e190359254a6377f9b745
+    dhash: 869ceab8ff00f8c0f1a0f980f190c6e2e9b2bbcccce4f6acd614d14ce4e078f0
+    art_dhash: f0e0f4e1f4a1e1a1e199e1a9f9e1d1d5e18f23b932915cd32e6997b191f032cf
 - card_id: run_him_down
   printing_id: broken_blades
   files:
   - role: front
     file: run_him_down.jpg
     sha256: c4df9fac5878b54e6155bae864d2347f834cbbb35644f177c9e5b02edad53c99
+    dhash: c21ce6b8ff00e710f80ccd92cd40d726cd0aef6cece4e92cf6b4e698e4f0bea0
+    art_dhash: 8f12cd19f39c9385ec27ec8d998bbbcb9b49bb253f212e336b112d251f8513b5
 - card_id: sacred_gong
   printing_id: broken_blades
   files:
   - role: front
     file: sacred_gong.jpg
     sha256: d05180b1a74f12be58ab12fdaf7a5209f6163fd7f3cf7e8d7c018fee78e07d99
+    dhash: 891ef170df04f190f2a4e64ad66ed26cd1a8e924e370ebacc2b8d094f8e094d0
+    art_dhash: f740e198e2d2b252e546d254c616ae66b623a637b637b625b2b5bbb5c995a917
 - card_id: sailors_for_hire
   printing_id: broken_blades
   files:
   - role: front
     file: sailors_for_hire.jpg
     sha256: b82e1e4c1f3da6761fb9a09d9a2fa5597063095918aa640db71f076fe296c408
+    dhash: bce0b3b08e14bdf0f2dce84cbc4e9e969f8e8dccecc8ecd8d564c16ce0c0fce0
+    art_dhash: 9cdc69fe6ddee2cdba65dae3b867d966ad67f847fcabbecdbe4b6bcb3be33bd7
 - card_id: sampan
   printing_id: broken_blades
   files:
   - role: front
     file: sampan.jpg
     sha256: 1573d53b7982043db4bc94b59d15c6d08406d08db4786aac8efec27e11673688
+    dhash: 8d1cf1f0df84f220f268dc40dec4fc42b39c9926e3e0c29cc174cadcf8e0bce0
+    art_dhash: e890c6b2e4a4b628e612a94ce868b863d841be15bc65c9c8f667e38d4bab3e17
 - card_id: scroll_cache
   printing_id: broken_blades
   files:
   - role: front
     file: scroll_cache.jpg
     sha256: e3c00d22cb8ea046b89074ba562dd6215607ffcb7235424aaa61f7d76c381077
+    dhash: c20ee2bcbf00b0b4b0bcb03cc134c674c274f9c0fce4ee5cf5d4f718e0f0bcc0
+    art_dhash: e91ee183e11be49bf0afe42fc09fc8b7893b83be85bb8e7a0b7927bb1cbad276
 - card_id: seas_of_shadow
   printing_id: broken_blades
   files:
   - role: front
     file: seas_of_shadow.jpg
     sha256: c75e579578a2d7cb42971d1ab152f940e52829e3e6b46d61b0db659bad25a17e
+    dhash: b404c678bd00fa008bc48ac898669deabbe4a808f2f8f974d554e278f3a89080
+    art_dhash: d380b21097c197f1b6e396e39666b365b131b46971a733af2df9dbf5fbf17bb3
 - card_id: seductive_kansen
   printing_id: broken_blades
   files:
   - role: front
     file: seductive_kansen.jpg
     sha256: d47b135168767771c210503a7ff726c5f7287e05622a2d317ab1f08f7e4f8950
+    dhash: bce0b17097c4a3c2a78ac5929f9a9d9c9f9c9d48eec8ccdcd624d4ece0c09ee1
+    art_dhash: c36ac242c7c28f848f86cca0ac89778db78cbddea7de39c77bd57f577f8a7c89
 - card_id: seiko_no_shiryo
   printing_id: broken_blades
   files:
   - role: front
     file: seiko_no_shiryo.jpg
     sha256: e93ce517212c053649225148bc8fcfdb00e226434de7ff6edc967e000932af11
+    dhash: bce2b3708f049f06b90efd4afd46fd50fd60fd58eec8cd5ccb94c95cc8ec9ac0
+    art_dhash: 5e897983f9037903fb47f90ff94fda6fddc3edc1f949f0f1e979f960f9f0d0e8
 - card_id: shadow_dragon
   printing_id: broken_blades
   files:
   - role: front
     file: shadow_dragon.jpg
     sha256: eedb1dc3d3883ecfeb5f9bd66307235c141bca9d246a592aa5879914a367c8e1
+    dhash: a198f570d704ee82ce0ecf0ce304c40ec494ed44f4a0daa4d8ecd8ece1b835e3
+    art_dhash: 94043c813e0d1e070e139e279f0e9f3b9203da234a236c26644522cdacd9d966
 - card_id: shiba_hayoto
   printing_id: broken_blades
   files:
   - role: front
     file: shiba_hayoto.jpg
     sha256: e54a5e6b475e63b73197b66a73d107b78009e6f850e16a297289d80fe644e285
+    dhash: ae9cb1308f04be62b474b0b4b334ba2cb9649d64f6a0d2bcc8ecc8aceaa8aaa1
+    art_dhash: 7560fc31fa3568ed687d68dd709e635b469a63acb60bf52ff257713361f96252
 - card_id: shinjo_inoue
   printing_id: broken_blades
   files:
   - role: front
     file: shinjo_inoue.jpg
     sha256: 1bfcbdd00651c15810bef0b1dadfd5a046bb91a48800eac81fce40eff99507e4
+    dhash: 813cb170d654ee38c1b491b8eac8e90ce5c4e4c4e6a8e4d8c0acc5bcf14094a1
+    art_dhash: 9ab4865e9b530fb925bd21bc61bce074b0e69ac7530f5b53cac7a9c7a5a3c8f3
 - card_id: shinjo_noriyori
   printing_id: broken_blades
   files:
   - role: front
     file: shinjo_noriyori.jpg
     sha256: 005fa59b5c548873c22994b5c06e7208cc5ab8f1f43a4247c5df41bbd2a85d3b
+    dhash: 85beb370d714e4e0d69898d8ac788d629cb6b464f2a0d9a4c96cc964f1e09ce1
+    art_dhash: c8e42cd22a19665c22ccb28c51be5956c816c86bd972916511a45cad6fae261b
 - card_id: shiro_shinjo
   printing_id: broken_blades
   files:
   - role: front
     file: shiro_shinjo.jpg
     sha256: 3959b2ebb38ab53c4f2e58423a579763c88e8cdfc8e0c9c35902eb7ab3638279
+    dhash: c0fce378bf04f944e1e0c1f0c652877ce738cf0cdd10ff00e5b8ca54c91419a1
+    art_dhash: 471e868f9b5f18fe04f68ace8e966292aacdaaaeaaa9c28f828fa783338717c1
 - card_id: shosuro_yudoka_experienced
   printing_id: broken_blades
   files:
   - role: front
     file: shosuro_yudoka_experienced.jpg
     sha256: 1285a6970f6139616b53b72b01c9912b4be762dbb23b614d64f3faa9494146e7
+    dhash: 8ac4f130cd44c638e63ce71ca30c91aaa126b544e4a0e1b8c91cc4bcf8c81253
+    art_dhash: ccbc27baa4bdc6334e3bcb9fc79e879e831e560775d335a063954315d151c863
 - card_id: shrine_of_stone
   printing_id: broken_blades
   files:
   - role: front
     file: shrine_of_stone.jpg
     sha256: dc0b82b4e6c06ce58a3e3406df9803813ce67655e8edd74c6da603fe9b559e92
+    dhash: da58e5b8bf06bc42e82698f2a4cab68af31eb234db14dcd4d5bcc55ccb2c34c0
+    art_dhash: b8653860f139f61118c132f1355434db3cc51cc5ccc5e4c9adc5e706671b511d
 - card_id: slaying_fields
   printing_id: broken_blades
   files:
   - role: front
     file: slaying_fields.jpg
     sha256: 8b0c1ca90deb9aea8143a4bd680d78141691755b76d903cbf99f50ea89623187
+    dhash: 80ece178ff00cfc4cce4cce0ceb0baf4efb0bf94ece4f1f4feace6a4e0e01ea1
+    art_dhash: 9f208fa99dd199f198d198f01ad41cb438de1f99a5bbf5f1d0b9cc799f993d81
 - card_id: solitary_engagement
   printing_id: broken_blades
   files:
   - role: front
     file: solitary_engagement.jpg
     sha256: 32c36df0391907d19957c6a98eed4071805867e9963938e1010bc3a9056a5463
+    dhash: 82cec27cff00efc8d54ab6d2a6b2949aac5ead94ece4eb28ed2ce1fce0e0bad0
+    art_dhash: cfecdfe6bfe6752ea5642599c645e4cdd6d9cc896cb96cbd6cae289bdc67594d
 - card_id: stand_aside
   printing_id: broken_blades
   files:
   - role: front
     file: stand_aside.jpg
     sha256: 402333cb25a31886c0fbefb4b54ba66fa4dc40a8c536e343b7aec39089c6ac57
+    dhash: 82ace138fe00ec9ce2a8ea98aee4ef8cf03cb1f4ece4e168d644d134e4e072c1
+    art_dhash: 5c96588f49afd3b5d6b5d696554c19d59ac196f34f474b4b57d7538e6a7f68ff
 - card_id: tamori_shaitung_experienced
   printing_id: broken_blades
   files:
   - role: front
     file: tamori_shaitung_experienced.jpg
     sha256: 4aac7777f6e7bc166ebe00664eff81234eda4c91b5bbb88338923bbd725333c6
+    dhash: a920b3329e84b822882a86bc899c831e875e9b6ce4a0d974c9f4c95ceb28a960
+    art_dhash: f2195195b03592368a7a36bb16ab0c8b78cf510f930fa71e8707870f4f2f670b
 - card_id: tamori_shukuen
   printing_id: broken_blades
   files:
   - role: front
     file: tamori_shukuen.jpg
     sha256: b03f39b0607dc41ab17bc2c470a9995732e76881508134b53644fde9e0260ba1
+    dhash: a960b2728e26a63286d68a5c909c938e921e912ceaa8c22ccb6cc96ce960ab60
+    art_dhash: 8c194c599cd996cb94cf1d4f124f42cf628fe48fa08fa186a697e41f661f641f
 - card_id: ten_thousand_as_one
   printing_id: broken_blades
   files:
   - role: front
     file: ten_thousand_as_one.jpg
     sha256: eb0509868e358478b8a97b8baf28125ec99428fd68db469b1d57da6d7ff19746
+    dhash: 829cc8acbf00f340e224eac2f39aaa6e86da9b24ece4dd2cf0a8f44ce4e8bcc8
+    art_dhash: e40ce669e721c363cad746579662dacbee9d91159e35927792b25caa8ad50c2d
 - card_id: the_dark_daughters_caress
   printing_id: broken_blades
   files:
   - role: front
     file: the_dark_daughters_caress.jpg
     sha256: 664833ecd4410120aa0efc113495c115bc3e968759e0a4124b3783666f572abc
+    dhash: bda0d57c978e8e3eaebcaf78b67ca6eea9f09370bd22cbacc354e86ca9889c40
+    art_dhash: 379bc937debfde9fd63b9e3ece3efa32bf38a43bae778eadc7f282f9f3f854bc
 - card_id: the_importunate_vu
   printing_id: broken_blades
   files:
   - role: front
     file: the_importunate_vu.jpg
     sha256: d8259b5bdd5383bdcbbbd925a9947ecb98e06cfa7da24599e4e2fbe64251a25c
+    dhash: 89bcf1f0d714f918d94ce958e8b8e870c060ed48f4a8d6e4ddecc95ce9981de2
+    art_dhash: d18cb10f33cf52551275934ed34ed2dc9294d93cc92c5a69506014712633d234
 - card_id: the_shadowed_tower_of_the_shosuro
   printing_id: broken_blades
   files:
   - role: front
     file: the_shadowed_tower_of_the_shosuro.jpg
     sha256: e898652882134a0b974d6055021d1a0ab36656de7cb9d3935b9fc9fc686d6c89
+    dhash: 82fce2acfd18ed4ca988899cdb90b6dca1f4b33c9b3ccf20d4fcde94ca287ad1
+    art_dhash: cbe1c871997199f39bf7bae73af37ea9e175eb756f1565ddc1d951dd51d9778f
 - card_id: the_shoguns_fealty
   printing_id: broken_blades
   files:
   - role: front
     file: the_shoguns_fealty.jpg
     sha256: 5c666dd40591a2649108ad6c9f4116621c65e2808db5c6a334759298f1d83104
+    dhash: 9d84c9c89cee9dcadb2cc02ec7ae96aeb70c855cbcb0e66cd2fcf9e8a9889ca1
+    art_dhash: 7c463fc71fa7738636170315805780939593cf334cf74cb76d934513cd3e0f2f
 - card_id: the_steel_throne
   printing_id: broken_blades
   files:
   - role: front
     file: the_steel_throne.jpg
     sha256: 7d57c656de34264623b5434328eb806a379872f407134a0b7a71b249718c6a03
+    dhash: 8b1ef5b0cf84a5f8e6daee86cc8e8d8eb792b712e2b0e230d17cca5cf8f094c5
+    art_dhash: 45fecdbeceacc4e4ccc5ce8d8f039ec79cc598879d879dc73dc1ef98cf996f0d
 - card_id: the_wolfs_proposal
   printing_id: broken_blades
   files:
   - role: front
     file: the_wolfs_proposal.jpg
     sha256: 68b854daf271380152c9a769601e3ef834c45fe4146c3ee7d6589f3d88ed5029
+    dhash: c61ce9bcbe14e634ccb0e776dc52e596ce92e31cf298e524f3bce224e6fcfce0
+    art_dhash: ce33a73a4e19bcd958f499296e2b9f28386a70a9e14a9ed8b95832440cc81899
 - card_id: three_pronged_assault
   printing_id: broken_blades
   files:
   - role: front
     file: three_pronged_assault.jpg
     sha256: 098da4e1019cb77b97cc1cd7277913da3f2d846de0a1fd25eca2a1fbaa6dde1b
+    dhash: c23cc85cfe80f348ecd0ccace89cf99cb28ae30ce8e4f174f5b4c68ce0e89aa0
+    art_dhash: de208b46f1419c6548f299e118873a956097dc9ed18c718e538664c6e45cc2c1
 - card_id: time_of_loyalty
   printing_id: broken_blades
   files:
   - role: front
     file: time_of_loyalty.jpg
     sha256: cc5b508f86a2fd69f60c04e2fd2d8772e9b26c2c42f2fa133ff3cd617dab0d50
+    dhash: bda0c31c9e869a668ce6ac42cd46e186b1669436adaac2fcc4ace96ca9889ec4
+    art_dhash: 3ea35f325672bd621c62726078649857596e59aa91a3418389c3e162e0364431
 - card_id: tonfa
   printing_id: broken_blades
   files:
   - role: front
     file: tonfa.jpg
     sha256: 8d0c4e20af7d914fbfb84481853a65572f0839f03c8baf74ab4836268378f2e5
+    dhash: 8b1ef0f0cf04b956ad2aa7069b46af468f2e8906e3b0c0dcda54c55cf8e0b4e0
+    art_dhash: 79656969e951d955cd054f07478b624373699b295d235f214e375e151f850f03
 - card_id: toturis_shrine
   printing_id: broken_blades
   files:
   - role: front
     file: toturis_shrine.jpg
     sha256: a34d7fc4792c9bf491aa3aa3bf92eaff0f4099930793a4937f335347411e8301
+    dhash: da5ce178be06a47cadd2ad56bdd6af22afcebb1cd914ecc4cc6ce94ccbacb4d0
+    art_dhash: ccfbcd47cd56d93c99d9995d5999591fd99fcdd84d98deb09f309f06ddc9ddcb
 - card_id: trade_hub
   printing_id: broken_blades
   files:
   - role: front
     file: trade_hub.jpg
     sha256: 481b589c5f53be22f44e97bfa80f966a306323ac98cbc2a988b5d94849c40a10
+    dhash: da5ce170af04eb10ccacd58ca9d4adeaa8e6b23cdb14ecdcd45cd6c4c36c34e1
+    art_dhash: 9a8a130955899db699b6ab572b8b63cb63cb51cb43ed5bfce9e5d091d6f345f7
 - card_id: traveling_merchants
   printing_id: broken_blades
   files:
   - role: front
     file: traveling_merchants.jpg
     sha256: 2daded6f938b6e0ccb2c10442d55e1a1a26bd0a09caa53ca800de87aed314277
+    dhash: 9d60c95c9d8e8f9ea71a8a3aa582bf929fb69de6bd2adaf4d494c534a9989260
+    art_dhash: ff8abb8abf8eedacc72c973c523c2e5c29c49da0f5a8f5a8d7acff98fe977f91
 - card_id: tsuruchi_heishiro
   printing_id: broken_blades
   files:
   - role: front
     file: tsuruchi_heishiro.jpg
     sha256: a1f61cf1c73edf4ff363a645b1ab5607343228bdecf3d561eda8c1b8422ccb3e
+    dhash: a21cb1308d84c712f32af134b8bcd874c4b4e548e2a0cebcd694c35ce13890e0
+    art_dhash: 8ec92b0da639e715d355e33fe23ac13ad132f0da708b307b1a59085988bd85ad
 - card_id: tsuruchi_yutaka
   printing_id: broken_blades
   files:
   - role: front
     file: tsuruchi_yutaka.jpg
     sha256: 2468029416b31f837bdec0d4ee117db70e9493229920fbcf23e1c70a9aed339c
+    dhash: a35cf170ce04b742bc629c44bc68bb4abb128d44f6a0c65cd22cc17ce178bad0
+    art_dhash: cf21dee0fd25f430fd707c657c6570a57d246876dac4f344b154d54c5719275d
 - card_id: twisted_forest
   printing_id: broken_blades
   files:
   - role: front
     file: twisted_forest.jpg
     sha256: 01b1125ed6fc79169dd6ecb45b474c32e00a04efa82258bf228bb35dbdf5b97a
+    dhash: 82bce178be40ce8ac398d3a4eb38c796dac6afa4ece4e168f67cf75ce4e8b6d0
+    art_dhash: 9e6bb2851a958b9da56da1c5a7b3272b573fd73a8f1f8f09978986cda74b56f7
 - card_id: uona_no_shiryo
   printing_id: broken_blades
   files:
   - role: front
     file: uona_no_shiryo.jpg
     sha256: f07de9800246702c2b0eedd83c25398977dee3373f578070b59ef6f5554dbbca
+    dhash: b4e2b6309f04f0f0e07ce0b4e0b8f0f8e0f0ed48ecc8cf5cc73cc99ce0c49ac0
+    art_dhash: e5b0e8fcc47cc07ec0bd81bbc5ba80be849489d480b4d4fce45cc07c88f8c0f8
 - card_id: veteran_bushi
   printing_id: broken_blades
   files:
   - role: front
     file: veteran_bushi.jpg
     sha256: 3829812726957a380e40381336589c634dd1f24eb9bf9a119edfe059ccc61924
+    dhash: bce2b3709f04a6cac5ac8bced58a8b969e8e9ccceec8c9acc8dcc29ce0c49ee0
+    art_dhash: c466c6760975097318e297e331a22bc62ec64bce62cc948a179b1e973ea124d7
 - card_id: we_will_have_revenge
   printing_id: broken_blades
   files:
   - role: front
     file: we_will_have_revenge.jpg
     sha256: 463b3ea9b2e9fed846cf5eaca149906ad15bac11e7ad3b09044b8610078e682c
+    dhash: 868cd2acff40f860dd6ccb2cee58b7baead6b514ece4fda4ef54d644e4e03ca1
+    art_dhash: f95038a036653d6613374ba233375a579a2fda6eda6daa8749299363d4dfd3ad
 - card_id: white_stag_burns
   printing_id: broken_blades
   files:
   - role: front
     file: white_stag_burns.jpg
     sha256: 2cd7f288e7f295d4afcbcad62571d9280c6c60c9210f23c571c6ed63c468a515
+    dhash: 8e0cc2bcff40e436e626e62a8f28cf8eadbe8f14dce4f73cf4a4f654e4dcbe80
+    art_dhash: c45b8859885bce53cc138e84cd34ce151635bf359f158d0d88c348dbd9af459f
 - card_id: will_of_air
   printing_id: broken_blades
   files:
   - role: front
     file: will_of_air.jpg
     sha256: 8796ff8f6d9593d10d8c1a5a3b8cf1ec8caec1e4e8e43fbff356b9f809788b97
+    dhash: c3fce1b8bb00e478f17ce1b8c3bc87fc8bf8c334e298e554d33ce618c6dcbc81
+    art_dhash: cc4ecc3f79fd615fc66fd72d819ccdbc8786839f8f360efd06f31dee335c17b9
 - card_id: will_of_earth
   printing_id: broken_blades
   files:
   - role: front
     file: will_of_earth.jpg
     sha256: 76fec6095f4b1010e2394aeed265b94d606f9a3cfa5fb8d0afeeb916230cad80
+    dhash: 84dcc1b8fe00c708d7e4e7a4eb66c932ad06c71cd2b8d564d554cd58c4b874c0
+    art_dhash: 878c1f073ee33e512b538bd2c7d346d9d5d957611b3333399309d9297c6146c7
 - card_id: will_of_fire
   printing_id: broken_blades
   files:
   - role: front
     file: will_of_fire.jpg
     sha256: 7ae5f04b487834c2c551e405511667d42e0ad752e1c344162dcd8871f1760994
+    dhash: 875cc1bcbf84b3c6a3b2aa9aa792b4d29c06cf14f298e554d46ce528c4f8bc80
+    art_dhash: 65c3e3e1c3d1c3d9c7d8e49cecc8d6c4cec2cd98c5c8ec49dd89f821bb21380b
 - card_id: will_of_water
   printing_id: broken_blades
   files:
   - role: front
     file: will_of_water.jpg
     sha256: 03ed2e9103d850ca023884fdd9ed1b8bb04f6835fe162b63d79afbfa48fc8b41
+    dhash: 851cc37cbe80f880d740e782e58acf429662d754f298e904d2ace548c4f89ca0
+    art_dhash: fc28fb83f541e761a6496761cf85cdc5cb458fcdcfd19f439e610e71ecb12cf9
 - card_id: yasuki_jinn_kuen
   printing_id: broken_blades
   files:
   - role: front
     file: yasuki_jinn_kuen.jpg
     sha256: 92759ec677d5a7eea2bc137d80c99520ca685c1dc8bd2b2705484ee36c28d92c
+    dhash: 8f8cf2b0df14fc28d864f160ba20c324d164bd48e6a0d5f4d754c5dce2583ce0
+    art_dhash: d93438f338737975715df174d334e330e32ad2b896b116bba36b41a1333bb335
 - card_id: yasuki_palaces
   printing_id: broken_blades
   files:
   - role: front
     file: yasuki_palaces.jpg
     sha256: 9429aeab20a37f31134dc55abc174a7c0c31b2652b94f3b106072d3586c5e5d6
+    dhash: 879cc178be14b2fcb238b9bcdbe2de20c930cf4cc71cfc24f748c4dcf570faa0
+    art_dhash: c31ff1b3f84d79c5f8b1fbbd39bd2a999629faa9f88de9cf8d8f9a8f2ddf2fd5
 - card_id: yogo_hatsumi
   printing_id: broken_blades
   files:
   - role: front
     file: yogo_hatsumi.jpg
     sha256: ea99bc13f4b44ebe4d21f70067da395dce9fecb7b4c17c3ffd4e9aa213394955
+    dhash: 8eccf2f0d604e380cdb4ef38a320d53cbc34bc44f6a8ce4cc2dcc8ace8701ca3
+    art_dhash: 974683cb099a1dd91c139e74df1aca58c630ea5069300936793d79ba7cb37c33
 - card_id: yogo_tjeki_experienced
   printing_id: broken_blades
   files:
   - role: front
     file: yogo_tjeki_experienced.jpg
     sha256: 5aafb62d11139610051351164ee5c951f25e447fec0b71e577c2135071b30f6f
+    dhash: 8ae4f170d584c482dc8eb9e4b22cb0928116bd4ceca8d2b4caacdb4cfb7814c3
+    art_dhash: 8c94a8caa8c729c799f399f3d1c263866712e663e0e3c0d1c1d9898953392753
 - card_id: yoritomo_kumiko
   printing_id: broken_blades
   files:
   - role: front
     file: yoritomo_kumiko.jpg
     sha256: 5f9bfe7f9f0fc07a449959d220ffe2e3ce8ef439423396cd92882b7ec97bd027
+    dhash: a25cb1709704e460c9f4b7b8a278d132fc92ec68f4a0c55cc8ccdb54f1789c81
+    art_dhash: ca6428e305f911f951d921bc6d38cefcc27cc23cc8b8411c59383998fcdad91c
 - card_id: yoritomo_soetsuko
   printing_id: broken_blades
   files:
   - role: front
     file: yoritomo_soetsuko.jpg
     sha256: 44cfee39a25df81b1b760c1ca05b4dfd62972106ce246db86f68c110afd33341
+    dhash: a31cb350c704ef02d982bb54b6f0d684f5dee548f3a0c5dcd73cc1bce12898c0
+    art_dhash: 9f143c0839a03bd03bd8535166a066ab22312afc04ca29c7258dad4feccd99c5
 - card_id: yoshi_no_shiryo
   printing_id: broken_blades
   files:
   - role: front
     file: yoshi_no_shiryo.jpg
     sha256: 3c20b297ba3d919532e8c844aecee5f311458662a2ea40faef5eb18f6b7bc510
+    dhash: bce2b2708f04be2e9a669ae6fbc6fcc6fb86fd48ec88cdaccd6cc5fce0c49ac5
+    art_dhash: 7d07fd37f67136637a73baf3bee3f661d7a1f3e1f5c3f5c3f5c1f5c1fa81e383

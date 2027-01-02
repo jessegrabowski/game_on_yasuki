@@ -12,6 +12,9 @@ with open(ART_LAYOUT_PATH, encoding="utf-8") as _f:
 # when its card is the donor and the recipient's land window when it's the recipient. This and the
 # era/layout maps below are the single source of truth shared by the GUI, the web backend, and the
 # browser canvas (served verbatim via the art-layout API), so the two renderers cannot drift.
+# An art window as (left, top, right, bottom) fractions of the card image.
+type Rect = tuple[float, float, float, float]
+
 ART_RECTS = {tuple(key.split("|")): tuple(rect) for key, rect in _LAYOUT["rects"].items()}
 LAYOUT_TYPE = _LAYOUT["layout_type"]
 # (exclusive upper-bound date, era). Boundaries are full dates, not years, because the full-bleed
@@ -64,16 +67,20 @@ def _load_set_dates() -> dict[str, datetime.date | None]:
         with db.get_db_connection() as conn, conn.cursor() as cur:
             cur.execute("SELECT set_name, release_date, arc FROM l5r_sets")
             rows = cur.fetchall()
-        arc_floor: dict[str, datetime.date] = {}
-        for row in rows:
-            if row["release_date"] is not None:
-                arc = row["arc"]
-                if arc not in arc_floor or row["release_date"] < arc_floor[arc]:
-                    arc_floor[arc] = row["release_date"]
-        _set_dates = {
-            row["set_name"]: row["release_date"] or arc_floor.get(row["arc"]) for row in rows
-        }
+        _set_dates = set_dates([(row["set_name"], row["release_date"], row["arc"]) for row in rows])
     return _set_dates
+
+
+def set_dates(
+    sets: list[tuple[str, datetime.date | None, str]],
+) -> dict[str, datetime.date | None]:
+    """Map each (set name, release date, arc) to the date its art-layout era is read from: its
+    release date, or for an undated set the earliest release date in its arc."""
+    arc_floor: dict[str, datetime.date] = {}
+    for _, release_date, arc in sets:
+        if release_date is not None and (arc not in arc_floor or release_date < arc_floor[arc]):
+            arc_floor[arc] = release_date
+    return {name: release_date or arc_floor.get(arc) for name, release_date, arc in sets}
 
 
 def era_for_set(set_name: str) -> str:
@@ -94,9 +101,12 @@ def back_era_for_set(set_name: str) -> str:
 
 def classify(card: dict, set_name: str) -> tuple[str, str]:
     """A card printing's (era, layout type) key into ART_RECTS."""
-    types = card.get("types") or []
-    ltype = next((LAYOUT_TYPE[t] for t in types if t in LAYOUT_TYPE), DEFAULT_LAYOUT)
-    return (era_for_set(set_name), ltype)
+    return (era_for_set(set_name), layout_type(card.get("types") or []))
+
+
+def layout_type(types: list[str]) -> str:
+    """The layout type of a card with these card types: that of the first type that has one."""
+    return next((LAYOUT_TYPE[t] for t in types if t in LAYOUT_TYPE), DEFAULT_LAYOUT)
 
 
 def art_rect(key: tuple[str, str]) -> tuple[float, float, float, float]:
@@ -157,6 +167,11 @@ def patches_for(key: tuple[str, str]) -> list[dict]:
     return PATCHES.get("|".join(key), [])
 
 
+def _round_half_up(value: float) -> int:
+    """Round as JavaScript's Math.round does, which the browser canvas uses for the same geometry."""
+    return int(value + 0.5)
+
+
 def cover_crop(
     box: tuple[int, int, int, int], target_w: int, target_h: int
 ) -> tuple[int, int, int, int]:
@@ -167,14 +182,47 @@ def cover_crop(
     left, top, right, bottom = box
     w, h = right - left, bottom - top
     if w * target_h > h * target_w:
-        new_w = round(h * target_w / target_h)
+        new_w = _round_half_up(h * target_w / target_h)
         left += (w - new_w) // 2
         right = left + new_w
     else:
-        new_h = round(w * target_h / target_w)
+        new_h = _round_half_up(w * target_h / target_w)
         top += (h - new_h) // 2
         bottom = top + new_h
     return (left, top, right, bottom)
+
+
+# Width and height of the shape the art window is trimmed to before it is hashed. Art borrowed onto
+# another card is cover-cropped to that card's window, so only a centered region of a fixed shape
+# shows the same pixels on the donor's own card and on every card that borrows its art.
+ART_HASH_ASPECT = (3, 2)
+
+
+def art_hash_box(rect: Rect, width: int, height: int) -> tuple[int, int, int, int]:
+    """
+    The pixel box of an image's art window that its art hash covers.
+
+    Parameters
+    ----------
+    rect : tuple of float
+        The art rect (left, top, right, bottom) of the image's layout, as fractions of its size.
+    width, height : int
+        The image's size in pixels.
+
+    Returns
+    -------
+    box : tuple of int
+        (left, top, right, bottom) of the art window trimmed to ``ART_HASH_ASPECT``, centered. The
+        deck builder's pdf-import.js cuts the same box in the browser.
+    """
+    left, top, right, bottom = rect
+    box = (
+        _round_half_up(left * width),
+        _round_half_up(top * height),
+        _round_half_up(right * width),
+        _round_half_up(bottom * height),
+    )
+    return cover_crop(box, *ART_HASH_ASPECT)
 
 
 @dataclass(frozen=True)

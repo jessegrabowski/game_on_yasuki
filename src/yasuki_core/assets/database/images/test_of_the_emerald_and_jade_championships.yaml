@@ -6,309 +6,413 @@ images:
   - role: front
     file: akasha_experienced_2.jpg
     sha256: 245d5a969e0a74e554a346ab4e27f1aebb349126538b39ed3d6539987b87a241
+    dhash: 85bcf170cf84a382e28a8ae498bcb86ab2dc9d3ce2a0d8b4ebf4c0f4f2b07846
+    art_dhash: d5401345a6c5c6c696951673567374d3309e6d2cb266b244b571ee4bf2df32d7
 - card_id: bayushi_arashii
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: bayushi_arashii.jpg
     sha256: 8644361760f266e51dd580e06794a063a92fd4cab396335b959b48e88464a37c
+    dhash: 88e4f150cf04fcc0fcc4b960b928b928eb58ad48e5a0c16cc9acc9fce4ec1827
+    art_dhash: fcc0bcc2fcd17d61d970f8217b36705c7364b374b1353925b99c582c974e923c
 - card_id: bayushi_norachai_experienced_2
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: bayushi_norachai_experienced_2.jpg
     sha256: 750edf543e7b68dadee7f3188f2a038434f2c8c4fc07f9482ef688bc5902fade
+    dhash: 8ae4f170c4cce96ad9a2f11cb950d038d0f2ad40f6a0c95cd1bcc1f4f0cc5637
+    art_dhash: d566352635b451923892a18fa30ea14eb15cb15cb85c315c049c21b828e0c363
 - card_id: brisk_economy
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: brisk_economy.jpg
     sha256: 1ce6d04fb1a90c84cf0e57a56123aa599d373b04b90d9c3f22689356b70b8828
+    dhash: 820ee6f8bf009f4eebcaaea29e76ba86af869d16fce4dd54ec84da24e4e87ee4
+    art_dhash: 3f317f45fdcf93c59be59aed9eb12ed36e7b5e595651fa91b2919b919b913b91
 - card_id: caught_in_the_act
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: caught_in_the_act.jpg
     sha256: 519683ed60cc522a712836dd41ab50a42418f69b4553e4649f93c864c1484469
+    dhash: c26ce158bf009b32b332b38aaa90de16c3968724ecece558e6c8c52ce4f07cc0
+    art_dhash: 5b19b339732de735b7b963a1f395d395d71ade8adc2a5a39a60f06932789279b
 - card_id: daigotsu_eiya_experienced
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: daigotsu_eiya_experienced.jpg
     sha256: d377bd44a13d4dcdb2f3fe8b9ae5d2a12448e9505cc1644380e7765659814df6
+    dhash: 857ef0b0cfd4ebe8b9e0b3e4b1c4e1eae1f2a5dce4a0c8ace0fcc0ace4c45447
+    art_dhash: b3d493ba93f8d9f0e1f0e5f1e773c763c3e5e3a5cba6c9b640eed0b583b8c3d5
 - card_id: daigotsu_kanpeki
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: daigotsu_kanpeki.jpg
     sha256: 1496ba6db6abab02bc0932a97784ec49c7c517e74f9b67395afe2173ad411ff2
+    dhash: da5ce3b8bf06ca02ca82cbb6823a867e9676923cd91cc554dc34d2dcc32c74e0
+    art_dhash: b40434012e0114913691578153911a9f5618661f063b242d173d263b26332639
 - card_id: daigotsu_sachio
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: daigotsu_sachio.jpg
     sha256: eee3a4cb6f371ec5fe8869b3a59a58f56305123db1e5ee206667eebf05e1a5ea
+    dhash: 877ef150cf04b8f0b1b0933482b48d3ca5fc8d6ce4a0c178c0eccaace0ac5447
+    art_dhash: d074d0fad1bae9bc619c633d6d6e26aa32ac137c873d9b1f9b25cbb44f3e48db
 - card_id: death_at_the_mikado
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: death_at_the_mikado.jpg
     sha256: ae35470f15dd4ae6ebdd6eb8f946f18128cef09f18bd10e6b9a7edf0030f8307
+    dhash: c2ecec98bf009f16bf02b48aa562af0abf1aad14fcecde24e4d4c65ce0f07aa0
+    art_dhash: 7d22bf0dfd0bff09ef23eea1eca1ddc55ce1cf21470adf559d04b485fd2d7509
 - card_id: doji_toyoaki
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: doji_toyoaki.jpg
     sha256: 3716f242a18c047b40b5d0a0ec26f147e59060fe768c8d2d66fe50bec1c2b317
+    dhash: b860b2308f8496b28ece8784889cabe283169964e2a8c0fce1acc16ce4585c52
+    art_dhash: aeb86d353aaf96c6af4622d34dd71687308f5ccb253bce7c97c09704130d2a1b
 - card_id: doji_yasuyo_experienced_3
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: doji_yasuyo_experienced_3.jpg
     sha256: a232b460498e6e1ac6ac91b89c425fb3ad339753108c67f846612f8afb08ac66
+    dhash: b072b0f09326a3228d2a993c99b0ab5294d698e4f6a8cdbccbecc3bcecb45e52
+    art_dhash: 67305d748c92bb26bb0e321f221e333c719c7388b328b32a9b2c5b6d4e6924db
 - card_id: emerald_champions_mempo
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: emerald_champions_mempo.jpg
     sha256: 2a9847899f35b3dfa5d200a6e0209731e0f66f9d7242cc37c8ea4e8ba7a3b715
+    dhash: 833cf0f0cf84f8c0d12ccd5ccf0ccf1a8f5cab76e370e978d974c37cf8f07ce6
+    art_dhash: fdc0f9e020fb3553233a0b6e1cc73e8307175d45c71d9f069f071b270b2f023f
 - card_id: hida_haruko
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: hida_haruko.jpg
     sha256: c6a71046df9165a7e6aa9d4782c378ed7509444b6b6b7b5f8267307c3011c4ae
+    dhash: 859af0b0cf04bec0fee29ce09a60be6cbeb48d60f2e4e07ce17ce06ce0c86a41
+    art_dhash: dcc2fe48be60fca036e03c727c7270d23650b472acf4bcbabc65fcfa7cba3cb1
 - card_id: hida_sozen_experienced_2
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: hida_sozen_experienced_2.jpg
     sha256: 207e967c5ff246c44b463162ee64fb471930953d6a34ae7c62d78c0b3979dc6f
+    dhash: 8d80f170ce84b9d8d26cf118e9f8c89cc9bcbd48e6a0c0fcc96ce078eac87462
+    art_dhash: d1b659ea107a22722e57a31ea31ca3aa81aa999e98ff998b914f9087a1db71f7
 - card_id: hida_yagimaki_experienced
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: hida_yagimaki_experienced.jpg
     sha256: cac349da1aa1ccc240f2d94f63a7ae074b00f39e8a9649d29c142095adf6c911
+    dhash: 8d84f2f0cac4c092c55aa034a0d6f08ac656ac44e4a0e8ece96cfaf4e8dc7572
+    art_dhash: c989168d04ce09425854c839c84bca4bd44fc4cbe2c660c2e0a6466c14692c2b
 - card_id: hiruma_todori_experienced_2
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: hiruma_todori_experienced_2.jpg
     sha256: 20597efe6831f26244b448e899b9b63e514bc8912f8232898de7a6383ce1e828
+    dhash: 8f8cf170c704c2e0c3949c18b5acb6a6b2c6bd4ce6a0c8f4d874c8ece8c87566
+    art_dhash: c7b626bba7fb431d5bcd384859a8592c69966883eea3ead2eb4172c5c66b2723
 - card_id: ikoma_otemi_experienced_3
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: ikoma_otemi_experienced_3.jpg
     sha256: d429c81b026502f27655073ccb8cb5fc81a08fa390c5182d3d39690b258e47f8
+    dhash: ac08f1708dc4b978a33c9a34b234db0acd16ac46f6a8c8f4d068c07ce4d85e46
+    art_dhash: d97cf97ae33be735cf35353434ba24ba663be60db60532033325aba5aba93a09
 - card_id: isawa_kokuten
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: isawa_kokuten.jpg
     sha256: 1c8c353566f776bb423ed2fbd3996e3eefaff0b06b529ecedb2b2610c7ee0964
+    dhash: ae9cb2f08c849632911aa856a8aeac5eb2329d66f6a0d0e4cab4c8ece8e86aa4
+    art_dhash: 649974247418259a311a354b7463586bc0a7b117a8235c67d9bcd63c46146129
 - card_id: kabuki_show
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: kabuki_show.jpg
     sha256: cdf1b69fbd21c1d87e4dea2fee8349387ef13e6eaba11ccae39507de0f4e790e
+    dhash: 820ec17cbf409664b9b6ada6bb2aab369d369c36cce4c65cf544c74ce4e07ea0
+    art_dhash: 26737673e833a88bf39bbb23cdabb1aab11a5215d235ca36f399191339bb383b
 - card_id: kakita_noritoshi_experienced_2
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: kakita_noritoshi_experienced_2.jpg
     sha256: 04719c185ea598dc3993af6de5297cf356944ebab9832b5100f716e166f1af87
+    dhash: b860b2b08b64a632a62a8e2c9796b632b7369c64e0a0d9e4c3b4c56cea6858d2
+    art_dhash: 6e1bdf358d268e569f161e372e371c0b6d9b6f99e918aa3acabcce144f192c3b
 - card_id: kitsuki_iweko_experienced
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: kitsuki_iweko_experienced.jpg
     sha256: 1bf865d8d61cf0ee1800dd56a6df2c16f5235efa2305361314993709a4a672a3
+    dhash: a920b2b09466a07aac3a9834a11c892e8bae8924eaa4eedce97ccd24c9546924
+    art_dhash: d0ecca2e8e3c983cbd38381b6a1b4b9f531fc70fd32e12521a921aa60aa32393
 - card_id: magistrate_station
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: magistrate_station.jpg
     sha256: d55de7b9d0b4aa165d2ada37c1730eab1433a428978077787f855a29c8ad589d
+    dhash: da5ce2b8b5c2c7f0baf892b8c43c857ed4f69b34db14ccdcdd34ca8ccb2c74c0
+    art_dhash: 8ad00e78177277fde27fe61ca6dc247e2556a51f2c1d2d5d6c712d792df925f1
 - card_id: matsu_robun_experienced
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: matsu_robun_experienced.jpg
     sha256: 5de37d3c31d49cb742659f77240c08339dbebdb4533bd88a3a25bd1b6fa9dad1
+    dhash: ae0cb1709714f318f3f4a1f0a390f394933aa548e5a8e0fcc57cc87cd2c45666
+    art_dhash: d766a71b2333e7f965e9ccd947d843584358d78c470aa389e3edc3174b29639b
 - card_id: matsu_yoshifumi
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: matsu_yoshifumi.jpg
     sha256: 762f9ab20d92a44343e85e21926a047d387e0a25cd56ce56390c495d64ab1bbf
+    dhash: bc24b27094d4fd60dde4ece49f14b51ab8fa9d44e4a0c2dcc03cc07cf0f85776
+    art_dhash: d9343932b961f96179f15d71987858795b196b0def0ccd34c9a4d1f4707c3aad
 - card_id: meanwhile
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: meanwhile.jpg
     sha256: 5ce25cd8767cc4a1edf7d2a5532e9dade332a58f193871c964533055b4f3732a
+    dhash: bda0e07c9d0ea30ea36eb3e6b696811e93668fa6ad2ac4acc6dccb6ce98a7466
+    art_dhash: ca03832387278b378b3383f3a753a5dba6cbaccba80fa98f80c7b0ebab530b53
 - card_id: mikado_invitation
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: mikado_invitation.jpg
     sha256: ded8a42d59025616c073fffbd40ce91b701b5b97ec3d26266f1656936429b6b6
+    dhash: 801cf170cf84f3e8c78ccd4c8f0cae1e811ed926e3b0cd6cc89ceaccf8e074e6
+    art_dhash: e7f6ef828bd34fc39dc3996327434f435f435e07de074e0f4d0f2997002f0007
 - card_id: mirumoto_agito
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: mirumoto_agito.jpg
     sha256: 3d347913acf4c9f63e984ab5e8fa4c34fa0e6ae90e7fd720737f6b4b02017427
+    dhash: a920b492bd80b9f2c538882c99ce91c691ce89e6eaa4ca5cdba4c96ce95ce926
+    art_dhash: d97051fab9793d15cd0d95259837349e2dc333c72bc32be323eb53e553c521eb
 - card_id: mirumoto_narumi_experienced
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: mirumoto_narumi_experienced.jpg
     sha256: 7167742d8faf3556d92089f3c3698ad8abbc91ae9cbd2bc34d8f858a2e2076ec
+    dhash: a920b5509d12ba42a1ec98e49e4ca37aa3f68beee2a4c15ce96cc8ace1306926
+    art_dhash: de60d262a9e3c1b5b0f170f178d35ee37c672e67aaeaab3e8b36dbb452e9629b
 - card_id: miyas_mercy
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: miyas_mercy.jpg
     sha256: dae4aa437aaeb6e3fec26a6945da031ecdb72241b52f1dbce86a7abc4a5f302a
+    dhash: c69ec17cbf80ece4ccccf93cbb38954ec1aedb34f298f1e4d4c4e6b8c4fc78e0
+    art_dhash: 90721c6318431cc38cc3d51ef376e33ee31ed51cf79c696669a65b94117743ab
 - card_id: moto_hotei
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: moto_hotei.jpg
     sha256: 5e3fbb9e15cc26e95023e3286c71aab11e0119c7f403cd056fafd9995838e7fb
+    dhash: a1f8f33094d0bcc4f2bca2d8a158e37c973cd1a4e6a8ccacdb6cc86ce4587460
+    art_dhash: dcc2ed6be5bbe6ddc6dd46cc46ac56ee40eec36ccb3d435d633f6b3e6f9e6bfd
 - card_id: night_silk_poison
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: night_silk_poison.jpg
     sha256: bdf0f3bdfdb9d694c4460f0f7da08efbc14f2801fe1ad60aa6a8f104f5744b95
+    dhash: 813ef2d0cf84898eb8a2b8b2ab12a3928986992ee3a0d32cd56cccd4f8e074f2
+    art_dhash: 71875583f993f4a3b0916b10f2d8da49da49ca0dcf0bc58bc189518509c30183
 - card_id: ribbon_of_success
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: ribbon_of_success.jpg
     sha256: f279ef11b8f4f16e37c5536b540b5b05ecdf16bbcd8d82ca92eaa084cc9411c6
+    dhash: 813ef370cf84ff90e698eb90eb18e2d8e62ccb64e3b0e118ceace23cf8f07ca6
+    art_dhash: dfccee14979c8f1cc4dac3cad2cad38c936c9adc9acd86cd8a9fce97cd379477
 - card_id: shiba_danjuro_experienced_2
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: shiba_danjuro_experienced_2.jpg
     sha256: 3a5825b942312a046f2ac568c3f4ece45f002fdd38d938d14a138906f38f38d6
+    dhash: ae98b2f09490ee60ccf4a37891b491ac9d549d44f6a0d12ccabcd9eceaac6aad
+    art_dhash: de641eb33cf15865d97d527d427c21bc25bae1aa65972537659b555f554a335f
 - card_id: shiba_yoma_experienced_3
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: shiba_yoma_experienced_3.jpg
     sha256: c6be5700d118374cbcd42fd9df01582de1391c82413612180b65f652142c2240
+    dhash: ae9cb1708b24a3e297228770ab30877486669d46e4a8c16cc0acc0fce8e86aa8
+    art_dhash: 4371c3f195d1af98af3c2f344b705798579a173c93798f69ad7852fa4c322663
 - card_id: shosuro_jimen_experienced
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: shosuro_jimen_experienced.jpg
     sha256: 369d20d702de84da4ab1f7a2624f4ed594109f1ae8c7040bf1d77d3b73b0e51d
+    dhash: 8eccf130cf04ad62b2f286e09b609332bbc6bdc4e4a8c96cc1ece1b8e2f05443
+    art_dhash: dd109d78aaa8c2d8c6f06af959701a7032682730a330a738b738f336f3e173c3
 - card_id: test_of_etiquette
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: test_of_etiquette.jpg
     sha256: cd40eabe43d7e00c860b09f7648d99c8354a4e2528e354af28b77439abcb59e2
+    dhash: 8edce138fe04f256b576ad12a51ec456c456d4deececeb1cf524ebace0f0f6d0
+    art_dhash: c2596a5163216d31793b1929992dca8dca8d4b8ecc6b4c4b0c6b0c598d2daceb
 - card_id: test_of_investigation
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: test_of_investigation.jpg
     sha256: b49d4e68faec995b960fc61de3c52c7fe1e40e7551601897f2094a2b3b2b3f57
+    dhash: caeee5bcbf00f670e6528e168a528852adb6e792ece8e37cf564f904e0f0fe50
+    art_dhash: e700ae3aaf33cf59ce599a4c9c0c948a9658962892ae9a59185d5898d89acd88
 - card_id: test_of_law
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: test_of_law.jpg
     sha256: 5b13f3742ab77551e0c7f2677b1348a00284cf29d29b67efbd70b06fffbe3bb0
+    dhash: 82ece2b8ff00f72ebd1eb80eb15a9b5a88ba99beececc2ccd624e54ce4e07ae0
+    art_dhash: ca566b355527fd2f7d0f790f6acbe287e26de26cb32cb34cb2dcb2dc7bdc98dd
 - card_id: test_of_leadership
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: test_of_leadership.jpg
     sha256: eb207f87c3794ee4f94db56e696bc000bcccee68ae16b8a2cc4e2d1733e6671c
+    dhash: c25ee028bb80b298dc98e594d1daa4ececc6a786ece8eb9cf424c51ce4f076f1
+    art_dhash: e19862cc28d6298c9b8e46da99b285bb29ed69fd6ab4caf544d5f4cd9ce170c1
 - card_id: test_of_martial_ability
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: test_of_martial_ability.jpg
     sha256: 5031fb419dbdeee3d0ea4bac639ee39a2f336c3d9fda119d961539041ff7c83c
+    dhash: 92bcc15cbb00bd04ad028e468e468e2e871e8f14ececd5acf56cf28ce4f074f0
+    art_dhash: db02dd83df05dd85dd459c698c693c638e638e610e354e652ea36e0b4f0f0f9f
 - card_id: test_of_resources
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: test_of_resources.jpg
     sha256: 3ac5edefd01b504a42fd56ea300a7a12777f4a756cc17b0118310e61e6e0b2c9
+    dhash: 84ece4b8bf00f524f4c0a786a7869726ba76bb2cdce4c67cd2b4e49ce4e07ce0
+    art_dhash: e122e113a8858aa3aeb1cd83efc3cdc25f834fa96fbb67332d319e33da537a53
 - card_id: the_kamis_justice
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: the_kamis_justice.jpg
     sha256: c496bc600ecbe92b0c41a1b8abe92adc4ecbc8375032e60039b4141b09d2360a
+    dhash: c1fce4b8be04f9c6eb52a95ccd92c932cdb2d534f298ed64e4aced7ce6dc6c80
+    art_dhash: f9c159c133238366c94edb66d86e39acb9c9b1eb99b2573a937805d82912293b
 - card_id: the_khan
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: the_khan.jpg
     sha256: 99891bfa499c3eed76caca7ff423b9ae8942492a3aa29ad7d71c64fb82f909c9
+    dhash: da58f1709f86afc2bfa2bd92b7aabe429d469a5cdb14e97cd49cecccc32c74e0
+    art_dhash: 8bc11b609a91ae91bfb0f99965c86fa96ba46f2e6e32ee53f64977657b517861
 - card_id: the_mikado
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: the_mikado.jpg
     sha256: 647e1695a9123990cacb1c9f8339208b503c59ae47fe0082ecb33f506b4e2e6d
+    dhash: da5ac2b8be86b982e00ac0e2fa629e628cae9b3cd914ecd4cd7ce46ccbacb4c0
+    art_dhash: b1c42790e46388cec318847188f11c739523de307e217a20381510d50c55046f
 - card_id: the_saga_of_taki
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: the_saga_of_taki.jpg
     sha256: 40f3c73388790cf1be1c7bf12a7457a35e0b6033773d0f0a4785e3959d4e4798
+    dhash: c2ace4b8bf808d948d849d12961e9ac69fa29f14ece4cbace5fcd694ece074f0
+    art_dhash: 5d189c899d5935d795d19559365d5d950d1724dfa663b6d3b6edb7b99f542f81
 - card_id: tsuruchi_etsui_experienced_2
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: tsuruchi_etsui_experienced_2.jpg
     sha256: 5c85ac7d9ccae7e62077f98fd5eb98fd23eeac18e368a6ea64be9bb75922c984
+    dhash: a35cf2b09f94a4e486f4975093d897d0a3fc9dc8e4a8c178c92cc17cc49c74c2
+    art_dhash: cff2dcfb9cf99cf94cf96c68776c37ea66ea37aca9c9afedaed9ce5adfb363f4
 - card_id: tsuruchi_kaya_experienced
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: tsuruchi_kaya_experienced.jpg
     sha256: 3e11b2aaba7bed7abbd66aa0df1249d54c51f808b27d0b9bdd5104f7614d11bb
+    dhash: a6d8f0b08d24bc1aa8cea8ecb444f24e815889f8e6a8cadccafcc17cf2b07272
+    art_dhash: 5989d92cb8acb0e3b4c315d7517619ea69eaea52e6e3a05693470b665b2e63de
 - card_id: tsuruchi_ki_experienced
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: tsuruchi_ki_experienced.jpg
     sha256: c32e4c52f52f2d402b51d7522a36ef76068b47b13a7247490d23848ab0a02196
+    dhash: 835af370d614fc9cd88ce94ca2dcd84cd1cee144f6a0c2fccaecc97ce57c78e0
+    art_dhash: d02eb08720a770a571a5f1a7c346d386c2ced26ad0ec72667047b047a1cdd2eb
 - card_id: unauthorized_duel
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: unauthorized_duel.jpg
     sha256: 6e8aa843d80c1de4f7cdf7d9e607b8a788a3ccd2662154cec07a35036264edb5
+    dhash: c2ece1f8ff00eb08d8b4dc54e854e970e572f1d6e4ecef14fb44f56ce0f0fec0
+    art_dhash: de229724b23eb19af8daf95bce7bde5bd46bd4abd0ebd128d13ce911c938c0fd
 - card_id: utagawa_experienced
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: utagawa_experienced.jpg
     sha256: ea3335ec7db3519622a8121d1f03a6ad6af55327fca0168fe62c1697c741f65d
+    dhash: a59ef0f0c394b3b0a530ad38a898997891faf568f4a8e4dcc96cc6bceb6c7863
+    art_dhash: 47ba659b4d194d1dca195b18599c5b9c5cdcd0dcb18cb13ca16c61f461f461f5
 - card_id: wheels_within_wheels
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: wheels_within_wheels.jpg
     sha256: c207f6de3c4c38939154a429b076966639f04aec301afc66f3ba732cf2d8dc58
+    dhash: 82ecc89cbe008c2a96228e62aceaac8aaa369f34dcecea98e158d35ce4e07ee0
+    art_dhash: fc3698351e312e312c213d294f2d1e257c5599b598c59a059a87b097b319461b
 - card_id: yoritomo_kazuma
   printing_id: test_of_the_emerald_and_jade_championships
   files:
   - role: front
     file: yoritomo_kazuma.jpg
     sha256: 61b9dc04245879d57d22f2b32331d86c67d5a8df9511ff080589370e5ef759b8
+    dhash: a758f1509c04ec12cecc9dc09be48ee6a6668d64f2a8d4f4d2acd974f49074d2
+    art_dhash: 98109c089c451cd51ef3398a29c277e327f21bf39df3bae39a65c6794e736e73

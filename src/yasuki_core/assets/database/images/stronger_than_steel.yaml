@@ -6,939 +6,1253 @@ images:
   - role: front
     file: a_gruesome_display.jpg
     sha256: 8d7907bd1e2dab08acba30ac7253f4dd0933d28d24a50f7aa00e6fd407a4d8e2
+    dhash: 9d84c0bcbda6e01ac21ec23ec436c16281b689a6a538c974cd5cceace98afc46
+    art_dhash: c04e800d849f841f861f941d841f841b841b8951835180510991019808b41351
 - card_id: a_lions_roar
   printing_id: stronger_than_steel
   files:
   - role: front
     file: a_lions_roar.jpg
     sha256: c327abd1a43db1ff9743718359066855ed9e097afa1149b3bf7b8770ede33a45
+    dhash: c6dcf5b8ff00e618cf3ccbe4c1a4c1b4c73ea73cdce4f654f530e4bce4e874f0
+    art_dhash: e43ca66ccfcf931f947f91f793e38783a993a59391db819b817d873f2a3f663f
 - card_id: a_matter_of_honor
   printing_id: stronger_than_steel
   files:
   - role: front
     file: a_matter_of_honor.jpg
     sha256: 523594c5dd99f0460133c22bce0af36c9f2613e50a0ae615b34871f5ef27d40a
+    dhash: c27ce958fb00e070c5d8d52cc74cc72cc36ce73cf4e4cbb4f554e55ce0f0fef0
+    art_dhash: dc2cc058c0d8c0f8854ced4ea596a536a5678b678f670b178b379333a337a337
 - card_id: agasha_tamaki
   printing_id: stronger_than_steel
   files:
   - role: front
     file: agasha_tamaki.jpg
     sha256: 921e55aed62c492e2a2e4aaf674496dbea556e20189b8b7e3f563bcdbadbcb4c
+    dhash: ae9cb1508f94b2d8a0f29fa49eb4ae6496dc9d40f6a0d0b4d8a4c8ace8ece9a4
+    art_dhash: c6cae24ce0edc0dcc0b870a51d92349336bb3ab39ab5d473d473a46b9ace2f94
 - card_id: akodo_hiroyuki
   printing_id: stronger_than_steel
   files:
   - role: front
     file: akodo_hiroyuki.jpg
     sha256: f2d86e9b7befc63a9c5aeb2e0edbb964af4d244706d0875ab2e51327c094b677
+    dhash: bce4b4d09e04f8e29cc4952c8754a38aa5a69d44e2a8c0f4c87cc07ce5d85666
+    art_dhash: d0f1b0e178e1fca1bdf13d526d366e9a4e4b4f4baba9abcc8b54cb95c999699b
 - card_id: akodo_katsumoto
   printing_id: stronger_than_steel
   files:
   - role: front
     file: akodo_katsumoto.jpg
     sha256: a2a85806ce11907321d45ecb015e494bf3617850365fe72dd484bb416f870c0a
+    dhash: bc22f2d09704f922d9a0b9e09caca1a6a2f68d64e5a8c2dcc864d07ce0e8f666
+    art_dhash: d3087330713071b1f1b1b1b031b048b248d679d7b953a9338193cabdd26d3139
 - card_id: asahina_ekei
   printing_id: stronger_than_steel
   files:
   - role: front
     file: asahina_ekei.jpg
     sha256: ee5e434dd577311ac1673492ac388333d7511809be82369ad46b92b85279228c
+    dhash: b860b1b0b6a4a9c2a1ce85268c26acfab07ad0e4e3a0c8ecd3f4c134e8dcfe12
+    art_dhash: d1509145a165c0ced14d03574d33791b15333db398b78cf610ea6264725c2479
 - card_id: asako_bairei_experienced_3
   printing_id: stronger_than_steel
   files:
   - role: front
     file: asako_bairei_experienced_3.jpg
     sha256: c1f845c80794cf4f502c5fa6e410dc3fac840bc56152ca8171ba3107bcfcde05
+    dhash: ae9ab1708604b738a4e4a464b1f490f8b8e494c8f6a0d564c0ace2bceeeceaa4
+    art_dhash: cf044f2a4f2acce1c8e3cc7349324cf349ab6268e39c64dd347d7173d4f366d7
 - card_id: asako_eichiro
   printing_id: stronger_than_steel
   files:
   - role: front
     file: asako_eichiro.jpg
     sha256: bc7bf9153200a6d67fe6c771d4a57fc0882359a43b511b9d57e9338bf0de1f24
+    dhash: ae9eb1308bc48cd2ad5e87cea3cc870e9236af64f2a4c13cd2b4c0a4e2fce9a5
+    art_dhash: 68ea59eccd74ba3cbd074dc34fc747c747c667a68f2f4f078b05ca5b665b4637
 - card_id: baireis_vigil
   printing_id: stronger_than_steel
   files:
   - role: front
     file: baireis_vigil.jpg
     sha256: 672e2454c9ce816768451bc56fdef192cfc08b4121414bd9e34c3abb1b1b3c6e
+    dhash: 8ddcc1bcff00fec0f160f0e8e868f078f018f938f298ecece1ace658e6dcfce0
+    art_dhash: ee007ef0e470c562e160c170e0f2e066d12690bda0b4a07ca2f6897ec4dee05e
 - card_id: bayushi_arunsa
   printing_id: stronger_than_steel
   files:
   - role: front
     file: bayushi_arunsa.jpg
     sha256: 71e1c4889282ddc17493bf8beff710a626681396aff636c0b211da6123c743a9
+    dhash: 8eccf570cf44e4a8e67aac74f934dc34f834bc40e6a0f1b0d1f4d9e4eccc1c57
+    art_dhash: d9b48a56ae54ce6cdc77dc73dc3a9cdab33ab1182919281f781d703d7819d85d
 - card_id: bayushi_nomen
   printing_id: stronger_than_steel
   files:
   - role: front
     file: bayushi_nomen.jpg
     sha256: f04790ef524551e62b7a9affbe04133f0db6216725fba399c6ed11165c9104f6
+    dhash: a3e4f570cc04b85298e699c493c4c5e4c7e6ad44f6a8c96cc1ecc16ce85cba6f
+    art_dhash: 70b97065b069b0a1b0a130e371e273c2234263632be31963156307b506a18929
 - card_id: bayushi_ryuzaburo
   printing_id: stronger_than_steel
   files:
   - role: front
     file: bayushi_ryuzaburo.jpg
     sha256: 5c877f6d5367f9000dbd6a8b99937850cf9f8f05f24c704473267a1a7f38c0f5
+    dhash: aae2eab0ce04fa8ed1e4a08cabccc796cf58ad48fca0e370e9fcd1f4c4e85ca7
+    art_dhash: d683b227b03324fb29f355c352d6a9c69346afb62f9256d35fc91f69166e338e
 - card_id: bayushi_shinobu
   printing_id: stronger_than_steel
   files:
   - role: front
     file: bayushi_shinobu.jpg
     sha256: 61e848234eff9fd84af06dd972e3f0ba0ab0bf19bcbde02ed1b4f99b346e8010
+    dhash: e2faf570cd98f994d9d8b8e8b1e0dcc4f8e4b460edecf12cf1b0e0bce0f43a55
+    art_dhash: d98a738b21ed71ed79e4fa76f2f6f372f372e5eaf1cbd9c3ade3b0e1d0f3ccf3
 - card_id: blade_of_the_kansen
   printing_id: stronger_than_steel
   files:
   - role: front
     file: blade_of_the_kansen.jpg
     sha256: cade3f30c6f1fa77cce919789dd6ad91cdfe63ad383a21cd6d18996e7b52871c
+    dhash: 811efcb0cf24a578b7acb79cb4b6b756be1e9b06e390e158c1bcc94cf8e074f6
+    art_dhash: abbe995cce0d3bb7e5cafcdfefdcadad649be459e966df5bf929f68f6e0b6c8b
 - card_id: brilliant_rebirth_temple
   printing_id: stronger_than_steel
   files:
   - role: front
     file: brilliant_rebirth_temple.jpg
     sha256: 1bc9d57f92ff510dbd4d90abd698d94922381b4930415b4067967803ea780d4f
+    dhash: ce9cd5d4be92f09af47aae28aecaa4ce98dc9e1c9874f6d4c548cd3ced34e9a4
+    art_dhash: 3a9f3b4e5b4edcadce59daf94fc2c7d0469146719e718c7b2d4b39021b179615
 - card_id: budokas_tonfa
   printing_id: stronger_than_steel
   files:
   - role: front
     file: budokas_tonfa.jpg
     sha256: b40395173c7b4144ee10349b04323601898e63e8f8fcf4df8a813bef154a0eec
+    dhash: c11ef1d0cf84fe48ce1ce0b4e71efbe0e8fced28e1b0e0f8c5ace138f8f07cf6
+    art_dhash: fc2a9e02970dbe1a9c56cc9ac2d98b3c9f0f7781f3c0b374d2dc8772dabbd0de
 - card_id: calling_in_favors
   printing_id: stronger_than_steel
   files:
   - role: front
     file: calling_in_favors.jpg
     sha256: cc5ae0abbcef715a489ced604741ec7b4df4325fe88243905419715fe33da933
+    dhash: c23ce3b8fb40f224f51cdd26a9649946b9569914ece4fda4f524cd4ce4e078e0
+    art_dhash: ea3a6a156b156b0deb15e9919d55d113db53b353ab73bb4bbf2ab52af9ed738b
 - card_id: choose_your_ground
   printing_id: stronger_than_steel
   files:
   - role: front
     file: choose_your_ground.jpg
     sha256: b0c41704f8a3507a630419ba35365cf0d1af5bdc137b0a5b93191157136720f4
+    dhash: c69ec2acfd80f8c0f8cce1eec30ac716c356a79eece8f69cf4d4c694e0f0fae4
+    art_dhash: f4e8f9d2f2c3f4e385e589e5e365c1a79797c2a18515854d8449856b252b48ed
 - card_id: chuda_genkei
   printing_id: stronger_than_steel
   files:
   - role: front
     file: chuda_genkei.jpg
     sha256: 29666072d79908338a553bcb90716cd81818a8b59a4ac51d8b91ddb7aa9930fd
+    dhash: a1faf130c60ce83ae36aa2eca0bce0ca81de8c6ce520c138cafcd074e4dc5473
+    art_dhash: d875a08d8167c5a5c335c665c627c695c4ddc05dc1d5884600d581f5034d14dd
 - card_id: chutaro
   printing_id: stronger_than_steel
   files:
   - role: front
     file: chutaro.jpg
     sha256: d84221253eb184a5989449e4a0372f80f62556d37e744cee4bbbf9f21ced5858
+    dhash: a25af0f09604e580c1e0f2f8b4e0f8b4f0b4fc64f5a0e2f8c43cd96ce55c7cd2
+    art_dhash: cd82a9caabe143e146f1e6f8e4fce4f6f03cfc70c4f152bdb2bba4b964dad0d6
 - card_id: city_gate
   printing_id: stronger_than_steel
   files:
   - role: front
     file: city_gate.jpg
     sha256: d224e04fce4f31cd4db39b001e73358c14c9a12455f5a7aa2bf8cf9d66402053
+    dhash: da58f170bf06df02c9c6baaa9d6abaea9332bb3cf914ecfccc6ce4ccf3ac30e1
+    art_dhash: bdc33da42b491b8bbacbf2909697d6d1d574d5555555551555f5e579a5bd57bd
 - card_id: clan_estate
   printing_id: stronger_than_steel
   files:
   - role: front
     file: clan_estate.jpg
     sha256: f2cdecc6306809ccc405d7800ba019dfde4557b2c21bd623b1464c4a54854be1
+    dhash: da5ce130bc06e0aed23ed89acca6c71e958e927cd914e5dcd97ce75ccb2c74c0
+    art_dhash: f09400d38ed7665f7119739d718e119f959219951c130c85450f359761270dab
 - card_id: crosswinds_cut_style
   printing_id: stronger_than_steel
   files:
   - role: front
     file: crosswinds_cut_style.jpg
     sha256: 8550e6e2f8b6c3f20a5e3523c561d522fbde79b2c0e5a3083790a3dfa11d021e
+    dhash: 8e0ec19cff009626982eb946b88eb0deb636a706fce4ed6ce4ace31ce0f8bec8
+    art_dhash: 271ba2376e57643731b270b2716bf1c171c7730f6447e4cf614b625be61b6e23
 - card_id: daidoji_kojima
   printing_id: stronger_than_steel
   files:
   - role: front
     file: daidoji_kojima.jpg
     sha256: 309c22288ba31995dcb8d853b91758021526f5763011c3def33c038fbb9d7395
+    dhash: b860b53089a4b472a4328e76a63ea636cd96cccce6a0c8ecc3acc15ce2b85c52
+    art_dhash: 68394c0dcec8c81aca1249533c534e5b5e3f499fc19bc69bc6189919bd99b9dd
 - card_id: daidoji_naoshige
   printing_id: stronger_than_steel
   files:
   - role: front
     file: daidoji_naoshige.jpg
     sha256: 79bdb11a878f3bb0f0f0f26e554822d4747efa4b27bda804f4f744d0ed8918f3
+    dhash: bc60b15083b0a53c889c826cad7cb2bcc9f6e96ce3a0d5fccb7cc1a4e0d8fd32
+    art_dhash: c91ea11f90df94bf94af56b767764d674d6b557f955da6dfaeb78d6d92a99351
 - card_id: daigotsu_junichi
   printing_id: stronger_than_steel
   files:
   - role: front
     file: daigotsu_junichi.jpg
     sha256: 6431ac690aab1fdcaf278b382da3e3aa589fee8f756f1288488221979c241ca7
+    dhash: 817ef170cf44e130d538bc28b478ce1c991e8dece4a8c37cd0f4c8bce0f47c43
+    art_dhash: d392219a65394d1d0c1d9c9c7416f436f83ec55ec65f1c4f131673162b6e31a9
 - card_id: daigotsu_susumu
   printing_id: stronger_than_steel
   files:
   - role: front
     file: daigotsu_susumu.jpg
     sha256: 94984e0e8741546bbeb98df969659b07b235264f62369dff26b0ddd052bb9080
+    dhash: 817ef350cf04a2f6a6269524a538c6d8c792ad64e5a0c378caecc0e4e0c4eac3
+    art_dhash: aadb88fd8d4eae2aae1b2e132f37ab15ab1dab9c81ac8aec8ecd8f4d8a5d86d9
 - card_id: dastardly_tactics
   printing_id: stronger_than_steel
   files:
   - role: front
     file: dastardly_tactics.jpg
     sha256: c80b49184876a914a4c5f370dcd8ed0608b88c7831d3b81f3102e9d5325ab0e1
+    dhash: c26ce098bd80ed1ccf589f8cb5acadb68b2a9d16ecece54ce76ce59ce4f07ae4
+    art_dhash: f99edd0d9d4e9d481ccd5c8fab976387e597e596c59359a95aa15aa1b3ac312f
 - card_id: datsue_ba
   printing_id: stronger_than_steel
   files:
   - role: front
     file: datsue_ba.jpg
     sha256: 7be05dbc201a1927f81d764e399ca3d52969d5e1be70191a52aeab0e88007474
+    dhash: 837cf3f0cf04b102f702c6048e0c8f1a8fb28e40eda0d174c8ecc8ace0744ac7
+    art_dhash: e901e304e70867000e018e0b8e039e031c831e071e063f0a9b0cdf884dd92dd1
 - card_id: death_of_virtue_style
   printing_id: stronger_than_steel
   files:
   - role: front
     file: death_of_virtue_style.jpg
     sha256: 9d294b0fc4c54c89f41f65e97d7e4d3020efa7232a472b421ad2a64748328a0d
+    dhash: 8e9cc2dcfd00e0c2cad2d96ae93ca8e6a5d28726ece4ec50f54cf754e0f0bec0
+    art_dhash: e1c3c4c1c5c992d99265b2e5b366d532b33b9316914fd1e7d1fbc849c8cdcf99
 - card_id: devious_explorer
   printing_id: stronger_than_steel
   files:
   - role: front
     file: devious_explorer.jpg
     sha256: 681137c90da010ce7431f94d35b3c07f52aeae599b6728e78be6d7216ccbe8ce
+    dhash: c2eee138bf00ff20df30dcdcee3cd9369c368d96ececfa54ed6ce46ce4f06ae1
+    art_dhash: fb60fe30bf909f99ab59b67e9c4f9cf3a435c83dcc5dcd1b33393539bc0b12d9
 - card_id: disgraced_ronin
   printing_id: stronger_than_steel
   files:
   - role: front
     file: disgraced_ronin.jpg
     sha256: 07e502e96424a5665574d372b20d85251846be79b78f75fd798acbfe6a6b9dff
+    dhash: acc8b3308f84bf42be129272ad62a9b28316bd4ceeece97cca6ce39ce0e0e8e6
+    art_dhash: 7e00f74cbf0aff48de2a663a2452cd74d97a5962d9da90dcb319834c438d2529
 - card_id: doji_armor
   printing_id: stronger_than_steel
   files:
   - role: front
     file: doji_armor.jpg
     sha256: cab29ca750704d6fa5519be1b7092b71240af74ce3b3773982e695f9e18371d9
+    dhash: c91ef3b0cf24e230e534c634e634c434d534e160e3b0e0d8f0f8f968f8f0bcc2
+    art_dhash: ce1a851ac59bce9a8a9aaa1a8e9bca97ce1aaa1a8c3eac3aab3baa1baa1ba6d3
 - card_id: doji_masako
   printing_id: stronger_than_steel
   files:
   - role: front
     file: doji_masako.jpg
     sha256: 61935626296252f30bd0bb4535d63078401765d3d348e4ddef7f3174cee49301
+    dhash: b020b2b08d84bc46bc4693469d46abc299e2d9c6f6a0d0fcd1f4c7ace5d8ea92
+    art_dhash: f90258a27943bc63b6632563756d754d6969736193469b46bd52555051513153
 - card_id: doji_nobuhide
   printing_id: stronger_than_steel
   files:
   - role: front
     file: doji_nobuhide.jpg
     sha256: 8f45f8611783ea17e4733486b0fca98cda8ae4ac93e7cdfdf93df26aefdaba84
+    dhash: b020b2708a74b4e281ee958ea4c6bc32b036d066b6a0c2ecd1b4c0ace4dcecd2
+    art_dhash: 68f1d4d189d2b1f3a1d331d769e748cb44db5c679e569e54fc2af0bfc13d243b
 - card_id: drawing_in_the_strike
   printing_id: stronger_than_steel
   files:
   - role: front
     file: drawing_in_the_strike.jpg
     sha256: 057c069cd2487d9286c3f174e3d7d2e59221e001854b345c55fd962e8dbd2c12
+    dhash: c2feca5cbf80f8d0c71c84bc9dbcc6368f4ecdc6ece8ffacf554f29ce0f0fcf0
+    art_dhash: d758b27db1ed8b0e961fb2b7be67b59f759f39b52d0abe5ba69733271b6b1e63
 - card_id: establishing_a_foothold
   printing_id: stronger_than_steel
   files:
   - role: front
     file: establishing_a_foothold.jpg
     sha256: 4fa48077cc787a8a1eb19ccb4937573c239f9cc54a360be7e44be5b41d68dd96
+    dhash: 82bcc1acff00ed08cd0cb596af0e871e878a9f34d4ece51cf70ce45ce4e076f0
+    art_dhash: d888d820d90599a5b98bad93a9afad8999a3df279f05172f472e4f8257a55b4d
 - card_id: evenly_matched
   printing_id: stronger_than_steel
   files:
   - role: front
     file: evenly_matched.jpg
     sha256: 9941604a6ec6a035d2bde19641a39d6f8b12b4ec9f11cf99aacac56996f77d49
+    dhash: 861cc178fd40e18ccd96c746ceb69f16d106e12eece4f69cfd64d66ce0f0fee0
+    art_dhash: f147c196818d8e8ac8839d558541ae438eaa1eb931adb7891f29b739f169c185
 - card_id: failure_to_your_daimyo
   printing_id: stronger_than_steel
   files:
   - role: front
     file: failure_to_your_daimyo.jpg
     sha256: 2ed8228b9627bc82f3c97e706f1bbf413e9edd2ca793a0ca40ca0c9d82de12cd
+    dhash: 869ccadcbe009e06bec2b462fc32f20a9e06961eececeb2cfa54e174e0f0fcf0
+    art_dhash: 3e033c81fc81bccbbc49ac71ed21cc39f899fa19da0cea25ee21ee21bc03a60f
 - card_id: falling_leaf_strike
   printing_id: stronger_than_steel
   files:
   - role: front
     file: falling_leaf_strike.jpg
     sha256: cfc56f268a64f763f7510defbed43608c5b4ccb9798c20f06e669db1a65bd02c
+    dhash: c2ece738ff40ce20d364f254cc34dc56cc64bf64cce4c5bce5b8e12ce0e07ee0
+    art_dhash: 9c309431251366436723c453655326930c9b793bbd77fd59b9bab8b25c621ce3
 - card_id: fight_as_one
   printing_id: stronger_than_steel
   files:
   - role: front
     file: fight_as_one.jpg
     sha256: 270cdc07280825fca31ebe75f32ccd99986e1afc3fba4725f3b138bbd32379ef
+    dhash: cadce2b8bf00f610c9ccec74de3cec6ce04ce4beececeaccf7b8e3bce0f0b470
+    art_dhash: e6eace28cf1cdba6d2e35871c83b9cba3e1f2e1eda37cc76d977c247ca47cd27
 - card_id: furious_assault
   printing_id: stronger_than_steel
   files:
   - role: front
     file: furious_assault.jpg
     sha256: e8ced65f379bfd0013cda104cacf4fa7bb70de6e5761dd33d6d85e41996031fd
+    dhash: c2eee158bf00d5ccc6c6d4a6c2ca94628ed29f16ece4f6b4f5d4f4ace4f0fae2
+    art_dhash: eba6aae689c58ec7aec5ad19e4f184e1c4e144e5cee5dc61357114801cc93a69
 - card_id: gagoze_no_oni
   printing_id: stronger_than_steel
   files:
   - role: front
     file: gagoze_no_oni.jpg
     sha256: 43fbb255b7070f2ed1a66e29a99c02c3c2fbce35e733d7593a23443bc2a9ac69
+    dhash: c1bef150cf04bcc2bc6299a69ec6af4ab9769d64f4a0de68cc68e5fcf5b43ae3
+    art_dhash: 7ce0dc60fc60b962bb3238b339a332a336c33cc3bf469f429f56db7c725d65b3
 - card_id: gaijin_utensil
   printing_id: stronger_than_steel
   files:
   - role: front
     file: gaijin_utensil.jpg
     sha256: 8bf5d435705c5c26880f09673ef3547167a4213e7ab906d199ff864687a00f09
+    dhash: c13ef170cf84f2d8e298f2e8cda8cdbccdaecd2ce3b0c974db4ccca4f8f0f4f6
+    art_dhash: e6cca2cc8a8c868cc6b4e696e67694b69996bd9e199e4d179997999619874b95
 - card_id: goju_ryuu
   printing_id: stronger_than_steel
   files:
   - role: front
     file: goju_ryuu.jpg
     sha256: ac7bfa1ca587ad6689dcb3e96543000a2eac9dfe78bc7a6450e6e090fbfcf395
+    dhash: 837ef170ce04be12b81ab81cb438feb89694ad4ce5a0caecc0fcc0fce0f4d4c7
+    art_dhash: 7c197c0cf81cf41ef08ef00ff80ef00e6036e82cecacec9dfc9def0a6c8a516b
 - card_id: gujo_odori
   printing_id: stronger_than_steel
   files:
   - role: front
     file: gujo_odori.jpg
     sha256: 110b371d923f85a8efd190b1aec9bbf7bbdd4fa2b210b53c384a27b0ac1a312b
+    dhash: cd8cf1789f8e9ffea78eb966acd6b1468b5689b6bd70e56ce93ce55cb88af472
+    art_dhash: 7fdb7fff6f8f8dcb47d3d388fb319942d848d8edb063ade6d1a0b32893c812ab
 - card_id: gunso_atshushi
   printing_id: stronger_than_steel
   files:
   - role: front
     file: gunso_atshushi.jpg
     sha256: 77d818b9fad24e935e39562c6b976177ce3d02d7359efab6fed3b5936a15a3ec
+    dhash: acc0b3309f44e7b0c3f4c73cca3a8aba8a5eb6d8fc8ccf5ce7bce2dce0c4fae4
+    art_dhash: c7308cbc973c8bf8cfad8eb7992f8f1e8b199b1b86489ade1abcfae99e4eae6a
 - card_id: gunso_chitose
   printing_id: stronger_than_steel
   files:
   - role: front
     file: gunso_chitose.jpg
     sha256: c27f728e2e459c8b0c1879c97d7106ab651334a64620c5cfcec1a770d9b62cfd
+    dhash: b470b1308f04b73aa732b53ab32aab9aa37aa768eccccb54c37ccb4ce0c47ae4
+    art_dhash: c71d37bccb38cb78c53ca51ca4346b34e334cb36d31cd32cd32cd73ac532465a
 - card_id: gunso_hirobumi
   printing_id: stronger_than_steel
   files:
   - role: front
     file: gunso_hirobumi.jpg
     sha256: 71c44344075f43aba85ad7ea9a69c7898ced7e0923f5ec4874fd395ebefef555
+    dhash: bce0b2b089248366c956c196c596cd96c196858ceccceed4d91cc59ce8ccf8e4
+    art_dhash: 87548b53895b896b914b91cb93ab85a985898d898c998a89928b98c9058505c5
 - card_id: haiku_school
   printing_id: stronger_than_steel
   files:
   - role: front
     file: haiku_school.jpg
     sha256: 2d1befca566a600dd5360b764a8e19767bdabb18bf16e1517c1439b9e22fd1a4
+    dhash: da58f1309f4a9b4add4a8d68978c9f8c9f889b38d994ecdce078e56ce32c34e0
+    art_dhash: 9b4673467b463a463a4c9a4c9a545ad7699f6f8bffc77f257fe67f865fe65e36
 - card_id: heart_of_the_katana_style
   printing_id: stronger_than_steel
   files:
   - role: front
     file: heart_of_the_katana_style.jpg
     sha256: e13cef1dc3f9f80956af8ff77105dad162cf6e39046a5b3213cd2be917a9dfe4
+    dhash: c6fcc96cbf008794e99c8ca48ca4971cabacadccece4cd2cf6b4d684e0e0bce0
+    art_dhash: 05cb93db8b978bdfd39f96db58d3cc93d4c395932cbb1e0fa707cbb7d31b93cb
 - card_id: heated_discussion
   printing_id: stronger_than_steel
   files:
   - role: front
     file: heated_discussion.jpg
     sha256: 4b67e58b2387c63b5050eaf15616cf711ca6a7c7e982812b1e713570fcc82ff1
+    dhash: 821ce2d8ff00dc24fc76ae12a582bd22bca29dacece4d734fd24c74ce0e87ee0
+    art_dhash: e03a683558132873f8795a09de6b4f0b4dc94d93cf97d515d931fdb1fda37db7
 - card_id: hida_fumetsu
   printing_id: stronger_than_steel
   files:
   - role: front
     file: hida_fumetsu.jpg
     sha256: a779c207dd55ae8041e65c54d0d00520f3119b431cc90edf37df443d99d07053
+    dhash: 8da4f2f09714ec80dcf4b94ca9ccc170e2d4a548f6a0c0ecf174c164e4ccbc46
+    art_dhash: de52b9dab8d978f128e5a9a7535633e611a651cec4d0c35d827da27a8ad9ce85
 - card_id: hida_itsuma
   printing_id: stronger_than_steel
   files:
   - role: front
     file: hida_itsuma.jpg
     sha256: bbc06a14a0ae27a6444a628d8a92d03dc4d22b3df0ad93ab8055f1d0868c587f
+    dhash: a788f170d714c3c0c7e092d8856cd9bcc974ad68e6a0c0fcc1ecc8ece0b87674
+    art_dhash: 87e6b7c213d10bc546d4765e765e466e4b661b2724bd3394329d1629997b8976
 - card_id: hida_kashin
   printing_id: stronger_than_steel
   files:
   - role: front
     file: hida_kashin.jpg
     sha256: c1581a2af006f15c2a871d92d944514c861be612b8a18e9c5baa69a259784c7f
+    dhash: 8da2f1b0cf04b2b2ae708254b2eeab8e91de9d66e5a0e0fcc97cc274f8f4ba46
+    art_dhash: 6648da94deb8a931d6780e792e675669e4e574a7b6a6b34a81b6c4e745cc2169
 - card_id: hiromasa
   printing_id: stronger_than_steel
   files:
   - role: front
     file: hiromasa.jpg
     sha256: 9a29a833c17a49e4fc353fd62e0ce27dec3af60b4d449c1967dc338387cb5c22
+    dhash: 837ef1f0d714fc60de269e2ca8c8c4dc8a1ca47ce4a0c338c0ecc0e4e8e4e8c7
+    art_dhash: dc72bca2bca2beb2cc3b4a277b7622e6b4e6d8a6ccae4ccf36cf16c64a17525f
 - card_id: hiruma_aya
   printing_id: stronger_than_steel
   files:
   - role: front
     file: hiruma_aya.jpg
     sha256: 1c65bf414d4e7e7067012407631ac2cb9b844463c1892ef2e3d073b373a5b297
+    dhash: ada0f0b0cf04eb08cc38b834b16cd17cc1e4a5c8e5a4e0fce86cc06ce0f8be66
+    art_dhash: d6549726b91f9c1d98bdb21df59dc55be472e636a796233f326f92eb8dd281b4
 - card_id: hisao
   printing_id: stronger_than_steel
   files:
   - role: front
     file: hisao.jpg
     sha256: 9f8fb413b648efc8f9fcd45ba0a8fdcd4b793d269291a697b14b277be49269bb
+    dhash: 899cf1f0df04ee62cc12ec149e689e5aa67cbd6ce4a8c95ccb5ce698e2b83563
+    art_dhash: de549e101f515a785a199a09de2a7e2c7e2c7e25be2cbe6dbe6fdd3d4c3b447b
 - card_id: hojatsus_legacy_style
   printing_id: stronger_than_steel
   files:
   - role: front
     file: hojatsus_legacy_style.jpg
     sha256: f5dfa4a8167b7a8746c3ad54234dbd1179aacd4de69e98eb66be3a9c1199a7f4
+    dhash: 8e4eca7cbf40bb00dbe2f142f002f40ed90a9b2efce4e71ceedcf6ace0f0fee0
+    art_dhash: 7642e302b784b7c1c3f1e361e341e181e8b1f0096005ee079a47970531867315
 - card_id: honor_is_power
   printing_id: stronger_than_steel
   files:
   - role: front
     file: honor_is_power.jpg
     sha256: 1df9907ee5cfc4e053f171156081a4d35a6002cabe5a026a47f034adc8106ac6
+    dhash: 829ce378ff00f080e640c460e4b8e4b0ec34eddcece4e65cff14c24ce4e87ef0
+    art_dhash: f0c0e0c4ecc2c4c1ca41ca63c8a8a9b488bdc899c899c4b9ccbbd49b951b9dcd
 - card_id: horiuchi_yoko
   printing_id: stronger_than_steel
   files:
   - role: front
     file: horiuchi_yoko.jpg
     sha256: 058e8c552a55b23456c75c96801e9b19d7f85f4bdb33c0c5a7699ccaa4871d12
+    dhash: a03ef2b0c684ed48d1c8872497b0b330b38c9cd8f2acc8bce2fcc0fceaac7a66
+    art_dhash: dee63962a3e703c725cdcf3d1652368a669a679ce755e71de71de7d7e6db75e6
 - card_id: houritsu_mura
   printing_id: stronger_than_steel
   files:
   - role: front
     file: houritsu_mura.jpg
     sha256: 5126ffabc5b1bb1d727a20c491b0add4711de6d87bdd275a28005c0de1c8616c
+    dhash: c31ce1b8bf04bf049dc8f58c938a9c5cfcc8c0fcf8f4e2acc0dcd5ace55874d0
+    art_dhash: 5e708673e0c76ee16179716373c563ab74b95e5bce533e58f85be67bc6bb88b7
 - card_id: ide_eien
   printing_id: stronger_than_steel
   files:
   - role: front
     file: ide_eien.jpg
     sha256: 05e7aed52bbdd3a552a226e3ced6ec39563e40355f2c8f46d253e25f2a583351
+    dhash: 85bcf170df84b912b9029b149154b16ebb26a964e2a0cdfccaecc9fcd4ac7662
+    art_dhash: 7150f11cf159b352b112359b771b7303730b636bab23ab27eb35d335b311531b
 - card_id: ikoma_tatsunori
   printing_id: stronger_than_steel
   files:
   - role: front
     file: ikoma_tatsunori.jpg
     sha256: 38f5603cb3fdaadded193ed22e6e2c352e113cdf36a8ae2790164eb30e240573
+    dhash: bc24b6f08704e4b2c9b2b0349c36be1aba5e8c64f7a8e0fcc07cd07cf4e4fe46
+    art_dhash: c8ac04ba00bb9292d99ac13fe193f11b3a1b3c1bb408ee2ce84cd24dce5d267b
 - card_id: isawa_emori_experienced
   printing_id: stronger_than_steel
   files:
   - role: front
     file: isawa_emori_experienced.jpg
     sha256: bf7272819f2e880c60f1f3ed5a1efbd87c0bf652ea9390b069df8fff01214814
+    dhash: ae96b1708f04bf08b2ccb2e6b696b0f2b2f0b488f6a4c12ce0acc8e4e8e4e9a5
+    art_dhash: b72cf526e726e6e6e4d264d376f356f36c8becd9e75168d844d8e07ae2fa52c6
 - card_id: isawa_kajibara
   printing_id: stronger_than_steel
   files:
   - role: front
     file: isawa_kajibara.jpg
     sha256: aad6ddb4c1b9706aa5307e0d103e2377c38831df38f8a88abf428162dc45a245
+    dhash: ae94b2708864b3c28e8a99b6adb4d48ad806ae66f6a0c56cca2cc0ece8e86aa0
+    art_dhash: a1ea26da06a61aac989c399b5b9b69934a9b51bba45335427580719531119453
 - card_id: isawas_air
   printing_id: stronger_than_steel
   files:
   - role: front
     file: isawas_air.jpg
     sha256: 52d615e3205af677e0cb7819568779ee134112bd12b601077213d3a0418f9bfe
+    dhash: c55cc1b8bf04bf12ff02ef02fd22fb14f89cff18f2b8e1b0c4bce22ce6dcf8e4
+    art_dhash: bf88ff00ff00ff109e00df0add40db40fb10f911f513f519e718e389f8cf7c2d
 - card_id: isawas_blood
   printing_id: stronger_than_steel
   files:
   - role: front
     file: isawas_blood.jpg
     sha256: 7eba6607f148c4a949b233e6287e9ac2b02caaf33ff3a791d87083f3e350e8a7
+    dhash: c5fce178bf049f06af02bf02bdc6bed29e86db1cf298e518e51ce6dce2dcfcc4
+    art_dhash: 5d81d501ff03fe01df10ff00ff04fba2f9a1faa1f081f5a1ee69fac9fe257f8d
 - card_id: isawas_earth
   printing_id: stronger_than_steel
   files:
   - role: front
     file: isawas_earth.jpg
     sha256: e1063a0cfc01de039737e4192c9dcc3cdbc1fab250e43c095e88f6b8b0afe9c9
+    dhash: 807ce138bf04b366ba02bf82bb02bf029f96d714f298e1a8c5b8e558c4fc54e0
+    art_dhash: f371e730e728e6d0fac0ed80ea90fcc0fc40f940f910fd11f610f788fcc97c29
 - card_id: isawas_fire
   printing_id: stronger_than_steel
   files:
   - role: front
     file: isawas_fire.jpg
     sha256: ad415c4225efd8c643b3a3816c87546941522987e44dedbb26e7404226c10081
+    dhash: c45ee1b89f04bf06bf02be02bd02bb02bf96df1cf298e1b4e34ceaace4fcfce4
+    art_dhash: fe01ff00ff00ff00fe00fe00fe00fe80fb00f901f511f511f798f78bfcc97c2d
 - card_id: isawas_void
   printing_id: stronger_than_steel
   files:
   - role: front
     file: isawas_void.jpg
     sha256: 8c5b218b86a31881043115a7ae7a0b5f649fe1eb3d959e292761191f90337e6c
+    dhash: 875cc138bf84be86b962b942b906bf169b96d31cf298e1b8e2bce65ce6dcfce4
+    art_dhash: 7f03d4c3f142f3a0f330f320fb28f141fa81f921f911f5117719f78bfccb7c2d
 - card_id: isawas_water
   printing_id: stronger_than_steel
   files:
   - role: front
     file: isawas_water.jpg
     sha256: 86cdcda438b8f959f2731a40d365a9916167e314862f595fb0341bafa1b79b6e
+    dhash: c45ce178bf04bf06be02ae02bd06bf169b96d31cf2b8e1b8e8bce4b4e6fc7ce0
+    art_dhash: be09ff00fe00fe00fe00fe00da40fa40fb41f961f913f511f718f78afccb7c2d
 - card_id: justly_earned_victory
   printing_id: stronger_than_steel
   files:
   - role: front
     file: justly_earned_victory.jpg
     sha256: ed37428953ecc41d6b65e70025ec36227cc282c6c51d202416d0c2cdc60a6275
+    dhash: 8e0ec44cff00bf30be38b13c993cb34eb576b8d6fcf4f69ce4dce4d8e0f8f8c4
+    art_dhash: f7a0ed32ce11cc19ea5deb1d6b5f684f359f391b3b53674f695369596b7b5859
 - card_id: kafu
   printing_id: stronger_than_steel
   files:
   - role: front
     file: kafu.jpg
     sha256: b23bc339a52de92e7910e59622c30edba9d79613459c8c4a07ca44c3f7e55915
+    dhash: bc24b0f08f84f95cd91c9d94b838d8dc891c8d48f5a0c96cc2bcc174e0f85456
+    art_dhash: d32cb34bb34b631b19cf39cb794e7c1ab03af23ab3ca21ef3457359e5b1d233f
 - card_id: kakita_amakuni
   printing_id: stronger_than_steel
   files:
   - role: front
     file: kakita_amakuni.jpg
     sha256: 5725278e4eaf9ff17228f532dfbebb2ea983006d8ab6efa056e7fa8019e7c315
+    dhash: be22b1708b268076c47e88ce807edc6a9476cce6e3a8e0ecc1f4d0a4ecdcec52
+    art_dhash: 90c481370c77893f297f18672067138f226fc077c47edc76dc74dc7d6c7d24fb
 - card_id: kakita_kensho_in
   printing_id: stronger_than_steel
   files:
   - role: front
     file: kakita_kensho_in.jpg
     sha256: 7b2d01e62303df316ffa8ede9b7c805da48e9cebd4155fa9d2dac0143760a6b2
+    dhash: b860b2b08ae4b2e2acca8cf68dd68f3aa73a8c6ce7a0d5a4e1fce29cecd87e52
+    art_dhash: 66ea44f2c4f6bce69aee18eb18f91cfb39db2ddd8d1d9fbc9f3c5d1c4a1c2e3b
 - card_id: katashi
   printing_id: stronger_than_steel
   files:
   - role: front
     file: katashi.jpg
     sha256: 0b947116d8267e906c33e2bb16bc9ad84b44acce89e1037a3927e6af9d8af760
+    dhash: 833ef0f0dc84f528f324f3148d78d470962a8d6ceda0caacc2fce0bce0f4f553
+    art_dhash: dd742d3787b5c637621ae64bc35b1b501c7c8d5c851a255ba45ae45476383a2d
 - card_id: kitsu_tenshin
   printing_id: stronger_than_steel
   files:
   - role: front
     file: kitsu_tenshin.jpg
     sha256: 4db0d7ac7086cd715654f2cd9cee0a999a9a7178a6d8d8e382d363a9fb53a65d
+    dhash: ac08b3308b2c867ec30ea6c4a98cc53a867e9d6ef6a0e0fcc06cc07cf4c07e66
+    art_dhash: e62d4e3c8e160746078786c345a345a75d87d18f809e090a2a2c042414392a7b
 - card_id: kitsune_aiko
   printing_id: stronger_than_steel
   files:
   - role: front
     file: kitsune_aiko.jpg
     sha256: fc757a88e3a7320830922a93cc7a305d6af9b9d56ab256d6a0f1e47e9cf968fe
+    dhash: 8d9ef2b0cf04bcd88cb89460b650b8ceb98eb92cf6a8e17cd6acd6a4e4b8b472
+    art_dhash: e86ed8de98dfbc99a9b82cb16c296d704f484a6acb86e487f4cff8a6f293731b
 - card_id: kolat_forgery
   printing_id: stronger_than_steel
   files:
   - role: front
     file: kolat_forgery.jpg
     sha256: 06452757dbfba47e3da3c6eee6f2705632443e272ccc2be21f332d89af84d665
+    dhash: 82bce338fe60f1f0c3e8d4648d94f45cbc1a9f24ec64e558f558f318e4f07ee0
+    art_dhash: f178e5f0e5f0c1d08df40e7d2c3bb4e70b4f78bb93cbb6d2e82efc0dd92cb531
 - card_id: kuni_takaniro
   printing_id: stronger_than_steel
   files:
   - role: front
     file: kuni_takaniro.jpg
     sha256: d892fe319cbf0f8d9ce8bdcad63d1f8436517562f8bb8e011e248b0852f67219
+    dhash: 8d8cf2f08f04bf88fc28b9189e38a0f2a0f69d4cf4a0c174c87ce178e4e87476
+    art_dhash: df84f78aa7a4dc15f815731dff0c7c0c361e0e5e8cf8b0f880f8c478457b20fb
 - card_id: kuni_umibe
   printing_id: stronger_than_steel
   files:
   - role: front
     file: kuni_umibe.jpg
     sha256: 4378b697e9a7a4ea227540f10943f8b52e4efc8b25de0bccd0260ef9dc1316ad
+    dhash: 878af1708f44b9b2b8fabdb082a6a778a72c9c28e6a4e0fce07cd064d4e4f472
+    art_dhash: d25a5590f1dcf158fd7469f469517af922b32ea70f67cdebc57dc457a717293a
 - card_id: kusari_gama
   printing_id: stronger_than_steel
   files:
   - role: front
     file: kusari_gama.jpg
     sha256: c2d6d55bfa93432dc13fd9c927e199e61ec298f11a7a385131abe6c6a2b85330
+    dhash: 8d1ef130cf8499fe953e85068606c302de2cf898e330c4dcd954e868f8f0f4f6
+    art_dhash: 13ff39ff28ff28cf0d330d130d03050386830281830481a986219e333c33b89a
 - card_id: longshoremen
   printing_id: stronger_than_steel
   files:
   - role: front
     file: longshoremen.jpg
     sha256: 54c649f1a927801de1e80f3ab9818d1bccc1822a8b987b0f7f4d322ed4e95fc9
+    dhash: accab1b08d86bd8aabb2b9269c6cbecc87fcadc8ec8ce7d8deacc14cf0c07af0
+    art_dhash: b992b9ce9a8c939dab9cab133b3399bb98777973a7e7bae37ef7b7b707bd16fa
 - card_id: matsu_kameko
   printing_id: stronger_than_steel
   files:
   - role: front
     file: matsu_kameko.jpg
     sha256: 80df57a7f096957fc5f2e7eaca00cc70f87832d00cd326f4bcedf11abed570d4
+    dhash: bc2cf3709514f9f0d074e4e4a4d4c23cc23ca5e4f7a0c0fcd02cd874e2ecf576
+    art_dhash: dad4b551a559e2db4a73c172c4528442cccec94a8a1a041e12b70c968a5fc39b
 - card_id: matsu_sakaki
   printing_id: stronger_than_steel
   files:
   - role: front
     file: matsu_sakaki.jpg
     sha256: a13f6e6fc65e0127f90de06295b26f36a58e590cc27928598e7665c14f7752f8
+    dhash: bc20b3308704f980d1c4e378a798d4fcacecb578f5a0d17cc0bcc06cc0cc7766
+    art_dhash: dd043192339b63cd4165e36ce67c4a6c17ac87ae0aeb287761bf49a7997730f4
 - card_id: mirumoto_ryosaki_experienced
   printing_id: stronger_than_steel
   files:
   - role: front
     file: mirumoto_ryosaki_experienced.jpg
     sha256: f8cc9634943707c62b73a88a809475a0f9535871e7130d6284861654a45af7b5
+    dhash: a920b162bf14bcc288628c7ea9b68c6aa8fa99aea2a4e1bce12cc534ed24ed26
+    art_dhash: fec8d8c6916cb4709460b56e597f597d51bd70bd9cb5bd66ac7cd86cd07d60b9
 - card_id: mirumoto_yozo
   printing_id: stronger_than_steel
   files:
   - role: front
     file: mirumoto_yozo.jpg
     sha256: 7153ccd212f52490731029c483eaccfd64fb7ae097d2e42f68ec5c1c693b60fb
+    dhash: ad22b0b0ae62a8e2b8b29b9e98deb9fa96f29b66e2a4c25cc974c9ace9746936
+    art_dhash: d862d262b0c8bad8b28c329d738f41cd62cd72f9b3deb3e8e3c4c5e84cb8363b
 - card_id: moshi_taya
   printing_id: stronger_than_steel
   files:
   - role: front
     file: moshi_taya.jpg
     sha256: b5cb2aa4fe5f0131abe920a218367a609b3e53a7fab51fb928cb3bbcebefb84a
+    dhash: a25eb1708f14bc98d22ca324a18cd8e8b8c89d48f6a0dcf4dab4c97cf07078e2
+    art_dhash: d49e3eceacce54464633c719d31ec313d286e126f19ce8ed9675d4c065c67b64
 - card_id: moto_chai
   printing_id: stronger_than_steel
   files:
   - role: front
     file: moto_chai.jpg
     sha256: 65813f4b7892f26d309314f11419ceb84806b543bfe4c9df865ad817a00d345c
+    dhash: 853ef3309704e310d284ad2cac6caa1a929e9d6cf4a8c8f4c96cd0f4e8e4f462
+    art_dhash: de04a30aa0ba44c34797dd27cd369c369c36c636c2769a8eb3ac429c44cd24db
 - card_id: mysterious_deaths
   printing_id: stronger_than_steel
   files:
   - role: front
     file: mysterious_deaths.jpg
     sha256: fa131c55d945a51249256600513e21fe5d6daa05a67ca0017d7aca2cff653e2c
+    dhash: 82bce3d8bc409c469c46bd86b8a2acea8e468f8eececf45cf524d454e0e0fad0
+    art_dhash: 186b386b3c6b3c633905390179197a937ac1d35192551cd5dde1dc619c415c53
 - card_id: noburo
   printing_id: stronger_than_steel
   files:
   - role: front
     file: noburo.jpg
     sha256: 9e885e2d843fa6003e274b4dcad4eb71d08579bb98a3dbb70aea398cdbd394ca
+    dhash: 85fcf0f0cd54b344b3b6e6e8a628cc989f9cbdc0f6a8c29cc9a4ed9cf114b8e3
+    art_dhash: e7616b43629be35ba75286d28ee64ea64c76cc9c9d1cb83c3acd4acd7acd75db
 - card_id: o_shiken
   printing_id: stronger_than_steel
   files:
   - role: front
     file: o_shiken.jpg
     sha256: afdfcfba80c1a27374c70648295b0ab73a8fa94db8abc350652981d218e6ffdd
+    dhash: acc2b0708b849b62bcdaad0abd42bf2697328c8cf6ecd554d7b4eb2ce2e4f6f2
+    art_dhash: 7b3026922e6829ec692e75905d84d9a25d207521b511f7196d186f9866990e89
 - card_id: overwhelming_speed
   printing_id: stronger_than_steel
   files:
   - role: front
     file: overwhelming_speed.jpg
     sha256: fb5615852eaaeb33e9c8088ab8add40f52360193d37cc51594cdb38620d78ebe
+    dhash: c40ce05cff00e748e718f1dcb3a883e49be8adc8cce4ea28c6c8e338e4e87ef0
+    art_dhash: cf560e574f4fcf0d6adde2cfe4cdc97d6b358bb746eda779a7b222b673a658d4
 - card_id: paper_to_steel
   printing_id: stronger_than_steel
   files:
   - role: front
     file: paper_to_steel.jpg
     sha256: 73d54d6da8e263fd78a9cca814d8910ca96f82b2b0dcded783508bbc9449bb87
+    dhash: c0fcf3309d04ac1ae678edd4acd2ca32cd3ac338e298e5b8e568e718c4fc7ce4
+    art_dhash: d8069d9e94e68e75cc06dbf1904d1cc99cec98ec56789a38113e393c1d1c0935
 - card_id: paragon_of_honor
   printing_id: stronger_than_steel
   files:
   - role: front
     file: paragon_of_honor.jpg
     sha256: 97f91e3c73a64d29ee1c5f5e434cd979c4d9be760d94b95b3c2a7dce4c6371d2
+    dhash: 869cc178ff00f980fe80fe60fe70ef709c6e9d2cf4e4dd34e24ce47ce0f0f4d0
+    art_dhash: f380f1c1fd81fc91fe81fea1de61de71fe71fe3dff399f39cd7d5f71ac7f2557
 - card_id: parley
   printing_id: stronger_than_steel
   files:
   - role: front
     file: parley.jpg
     sha256: 8b98eed07f1c882dc305d60ec62c3f891aa4474fbba036cb778fa1d186ff8725
+    dhash: caece078ff00e640f4c8f3cab9cad4d2caaab78cf4e8d594e22ce69ce0e0f6f0
+    art_dhash: d2c88c608c23e84cec14a2a2c3cd6345e245d345f2cde4c868cff6cd8e99e895
 - card_id: power_of_innocence
   printing_id: stronger_than_steel
   files:
   - role: front
     file: power_of_innocence.jpg
     sha256: 1b80917548acc3e421386d21c1c1bc023bca9728d8c60ff06e3591b435ef30ba
+    dhash: 864ec25cfc00dc9c9f0c8dca9f029fca9a429d26ece4cb54f6d4f16ce0e07cc0
+    art_dhash: b08e388b3c8a3c2a3f2a1f261da21d436fc32f0d2b952ec92ec13e4136413a31
 - card_id: power_of_the_masters
   printing_id: stronger_than_steel
   files:
   - role: front
     file: power_of_the_masters.jpg
     sha256: d3168f743bb571fe9802ffa66400b787044c1298a26bc2fe46c98ba3cccc4973
+    dhash: cd84c4bcb58ef71ef33e967683c6991eb066b1a6a558d56cc35cc99ce88a7c66
+    art_dhash: eadc670f63590227e12ce6592e3958f131a3834d5d837407b31bb0d3c5716671
 - card_id: powerful_accusation
   printing_id: stronger_than_steel
   files:
   - role: front
     file: powerful_accusation.jpg
     sha256: 9b6694a9d4fe04288899370bbf5c0d8faa82f46d0c6b9c19fb212088be446981
+    dhash: c0ece398bf40bfeccf48cd48e444a4aaaa86b5acdcecda54f6a4c19ce4f076d0
+    art_dhash: f3e6ffa3fff59bed896589259b2d984b944bec6148e5cca5dcb5d497f6d336e3
 - card_id: private_whispers
   printing_id: stronger_than_steel
   files:
   - role: front
     file: private_whispers.jpg
     sha256: 4b2a35f7921576d1239a3d4b44422f96b40c90823ca4980a83267376309683a2
+    dhash: c25ee178bf0089f6b8e2b922b8e2cce2c932f18cece4eb54f254e558e0f0fee0
+    art_dhash: 27a31ba9d9e9faf1f8f9f931f931f061f2e9f8a1d4b19ae91eb747b49b19e0f3
 - card_id: red_leaf_cut
   printing_id: stronger_than_steel
   files:
   - role: front
     file: red_leaf_cut.jpg
     sha256: 7cd2e9f5b722cb9ead1b73b736bc9113c2f15cf6a11ef03cee13150a7925ac7d
+    dhash: 821ce158ff00e198dd98cd88cd2ccdccf0eebd4cece4ce2cf560d48ce0e07ed0
+    art_dhash: f3c08d0db58d5d8989d5a9f599a699a7d99799138dc78de779e6e9e7c067d9a7
 - card_id: respected_mentor
   printing_id: stronger_than_steel
   files:
   - role: front
     file: respected_mentor.jpg
     sha256: 959075c461e9f5c078b99a7a021a1e6ea14aeac44f0f266140d9ca9d72d70b40
+    dhash: acc2b2b08d24852e8f2ea936a9aea54e95368cccececcb5ccaace2b8e0e8f472
+    art_dhash: a51a0bba2bba8a9a8b1aaf1a991a919aa11ad9da657295a2c182251a349b1cb5
 - card_id: ruthless_bandits
   printing_id: stronger_than_steel
   files:
   - role: front
     file: ruthless_bandits.jpg
     sha256: 4df4750d589bb6aaf8daf61390a63b858c73b27b39aefa0b2a08a8136f06beca
+    dhash: bcc2b3508f04a6d2a6d6a286914eb20e93469544eeccd7d4caa4e1d8f0c07af0
+    art_dhash: c6c986494ec94ec94f49cf596a4be663b1529503ea87aa02ab06aba32b012b69
 - card_id: sentei_no_oni_experienced
   printing_id: stronger_than_steel
   files:
   - role: front
     file: sentei_no_oni_experienced.jpg
     sha256: c9ed60f2241fbe5392ddd558cd6dd99e1d04d7f0d17fa56d869c8169f7e1e8aa
+    dhash: 819ef1b0df04b788b2c0a4cca7d0cbc699c6edc8f4a8e69cc69cdd54f6e83563
+    art_dhash: c5c44fc0fac0e261e4e124e384c4c4e6cecccbca87c71373335b73cd739a53f5
 - card_id: seppun_detachment
   printing_id: stronger_than_steel
   files:
   - role: front
     file: seppun_detachment.jpg
     sha256: 2e5999a21d5c254519cce77c1fd1eb29081326a045795639abd12ef7efd4f756
+    dhash: b4f2baf08f049cc6cc668c5695668db286aa868cecccdcdcc54cc4ace2c4f4e0
+    art_dhash: aa6a1863187318731862982b5b2a4b2b6fb34ce04ca85ddc49d448a44ab40715
 - card_id: shiba_fusaburu
   printing_id: stronger_than_steel
   files:
   - role: front
     file: shiba_fusaburu.jpg
     sha256: c3a802e5d87745322d3cf709e97e938f2f066269403e70305d820c13ed088953
+    dhash: ae94b2b09f14b982bb8292c4b2e4a66ce93ca56cf6a0d8e4caace8ece8e86aa4
+    art_dhash: d900f9c073c0b380f38166e166e062e96dab66e4ccb44e735f2f1337531fdb3b
 - card_id: shiba_rae
   printing_id: stronger_than_steel
   files:
   - role: front
     file: shiba_rae.jpg
     sha256: 826469131c5f30d8896368ca12aa783475a41a489445a22db01532a3bb7256a7
+    dhash: ae9ab1708f14a65ac4a28c66bc64a932cdc69464f6a4c8ecc2b4c0bceaeca9a4
+    art_dhash: cd6cce44a6a2cda2c8a85c39793138bb7c717671c638d31cd98d994995613573
 - card_id: shinjo_kurimoko
   printing_id: stronger_than_steel
   files:
   - role: front
     file: shinjo_kurimoko.jpg
     sha256: f866c58a06164fe0d638c6b1bb75e02fe1fc0a2717e33685ce50904d49ed8c83
+    dhash: a03ef6b0c784b7baacfa9ad49664b2648e74dd44f2a8cdbcd8f4c0ece5787472
+    art_dhash: 6e1cd9b979bdb8bcdccc58d154e44ce82c622e77ae77a633a673de6b5d333751
 - card_id: shinjo_turong_experienced
   printing_id: stronger_than_steel
   files:
   - role: front
     file: shinjo_turong_experienced.jpg
     sha256: 1c3518f31cddc18df94b70120fd3f4abf61528bd54871c02243555081f07330b
+    dhash: 85bef130cd94a7e0a5f499989368b18cb7cc9decf4a0e0ecc1ecc96ce158fd46
+    art_dhash: c9f08f7a92fa85f5c9bd49d972ac737c63764366e3e6abcde3c3d557c7db2a7b
 - card_id: shosuro_kyuichi
   printing_id: stronger_than_steel
   files:
   - role: front
     file: shosuro_kyuichi.jpg
     sha256: ba2da0b8b68af77b6e29e9c3e0cbefa28033289e8dbdde228fc731d91e22696f
+    dhash: 88e6f550cf84b9c8fb4abb04a310cd8ac660bd28f5a0c17cd9acc1ece0f41c47
+    art_dhash: d9e6f36af2cbe257f324f225f30a670a4708470a370235849c821cc8a66ad13b
 - card_id: shosuro_takuro
   printing_id: stronger_than_steel
   files:
   - role: front
     file: shosuro_takuro.jpg
     sha256: 2da00536b5c001fe4eb01f3d672ea31092f89caf7f11a2f5d8f6e6a66b27bdea
+    dhash: 8accf570ce44be38ae9c8cb4b034b1aca334a544f5a8c1bcd1e4c1bce4ccb433
+    art_dhash: f532551b9c8f9e8796839c9b5c9f70b851326871c863c4cbe5b76787c7bbc1b3
 - card_id: silent_movements
   printing_id: stronger_than_steel
   files:
   - role: front
     file: silent_movements.jpg
     sha256: 150f3288752197f710f053843f3245b83a965072bef9f870df725d01d79e70a0
+    dhash: 869cc6f8bf409eb2be22ad32aad2a9c2b1e29d26fce4dd14f5d4e30ce0f0fcd0
+    art_dhash: 3a957add7a6d7a657a2dfb4dd35dcb19c2e99a6993c99b89dbc1e2e5f1b169e1
 - card_id: single_strike_style
   printing_id: stronger_than_steel
   files:
   - role: front
     file: single_strike_style.jpg
     sha256: 94df0fec6714ff2209d01fc94cbcddd808c3c12d6bbcaa63614558fadb5b074f
+    dhash: 8ebcc258ff00fdc0f5e0e360e368e398afe28d96fcece53ce698f684e0f0fec0
+    art_dhash: fd90bde0cde3ece1e5308670952087a087338554855e82de9ad69b748fa18d5d
 - card_id: soshi_ukon
   printing_id: stronger_than_steel
   files:
   - role: front
     file: soshi_ukon.jpg
     sha256: 86b378ccea362844be47b955a2b622e0e8f87a3e241c167a7fecd7016ba7711c
+    dhash: 8eecf170cc04bc32f1aeb81cbd30d972bc70bd48e6a0d1fcd0bce16ce0d83c57
+    art_dhash: dc78f5adf197e39be997f05bf41ef41af81ac930c5305532742c78247c2adf3d
 - card_id: soul_strike
   printing_id: stronger_than_steel
   files:
   - role: front
     file: soul_strike.jpg
     sha256: 334c417a5f5476820c717333347402b23e4a6e7614d345bc857fea28bb84aa1f
+    dhash: c6ecf378ff00e444df44df0ab71acd1ac44eb99cece8ead4e4b8e75ce8f074f0
+    art_dhash: c862c8623a63ba6dbd0db3893fa59f258f25772d373cbf0eb903c943acd73067
 - card_id: splendid_phoenix_style
   printing_id: stronger_than_steel
   files:
   - role: front
     file: splendid_phoenix_style.jpg
     sha256: f06c95cf5e79bf305978162f337452be04715225f47f098d75b25b7b6a92e509
+    dhash: c2fecaacbf00af92d70ed792cf06cf06db16b316f4e4ed24e4b8d51ce8fcfea0
+    art_dhash: e798cf99b71937052f052f1b0d940f181f1b5f159f099f919f07370b37097709
 - card_id: storms_eye_style
   printing_id: stronger_than_steel
   files:
   - role: front
     file: storms_eye_style.jpg
     sha256: 070ee932acacceb1bd6cf9af2d21647be053a8abfc536a318052ae58e2461cd2
+    dhash: c64ee15cbf00fa1ee216c292e22ab22ab99aa98eece4d56cf6acce4cc0ccfea8
+    art_dhash: 8d0df60de621c69bc61bc49980e982558f108716c614e23172167296d18450c7
 - card_id: strength_in_shadow_style
   printing_id: stronger_than_steel
   files:
   - role: front
     file: strength_in_shadow_style.jpg
     sha256: d4ce89c656fca21d4beb1d2f127b02cbd0f5c7a1b828afc04d1812bb6effefb8
+    dhash: c25ed67cbf00f654c5c6c4b2b84aae3eb4429c1ecce4d4a4f454d64cecfcf8a8
+    art_dhash: ae4dec604e584aca99a399ba8c999ac4dae4607af03afc1ad7f6aa7c68e0fc07
 - card_id: strength_of_paragons
   printing_id: stronger_than_steel
   files:
   - role: front
     file: strength_of_paragons.jpg
     sha256: d8a87d95e6d748bcf4f8b709a305823428f340e19b19bf1914a1ea9b56b5c2c7
+    dhash: 86bccadcfe00fa8ed662c3d2cb14ec3acc0e9504dce4cf5cf6acce0ce0e878a0
+    art_dhash: b8c6b6859e013c61a471a3e98bcb178a178a3e093c0f5c1f5c159c55bc475c63
 - card_id: superior_positioning
   printing_id: stronger_than_steel
   files:
   - role: front
     file: superior_positioning.jpg
     sha256: 3937dfa23e3b2ac37f7fc933eef66227fc0634084d0911cfbf734e72c543447d
+    dhash: c2ece33cff00f008da0ced4ca78cf70ced9cbd14ececd584f564d914e0e0fec0
+    art_dhash: c10ce006f007d006f686de079c43d9c5cdc7e797c717ef87bf0ecb0ed5cf49cb
 - card_id: surveying_the_land
   printing_id: stronger_than_steel
   files:
   - role: front
     file: surveying_the_land.jpg
     sha256: 9ee20dda4e3edf2e1f2d4ed6d37bb96e1038571d26ac4c8268c59cf966d82209
+    dhash: c2ece168ff00e618e620e600a3d0a79ca69ea79cfcecf52cf584e32ce0f076f0
+    art_dhash: c08cc00eae00ce01cc338e1fce318e80c7b0c6f9df8dcdcd8bcf8e8bcc97058f
 - card_id: tamori_sugi
   printing_id: stronger_than_steel
   files:
   - role: front
     file: tamori_sugi.jpg
     sha256: 452dddd8bdd147131be192926ede5ad915669117090b8292047d88c2eb151ef1
+    dhash: a920b1728a26a492acba84fe997eb0fab0d289e6eaa8cd6cc8accd7ce9606926
+    art_dhash: 6b29d88c94d5b4aaacae0ceb0cff49375b37123fa079a4ba8c645a4541c960bb
 - card_id: temple_of_the_righteous_emperor
   printing_id: stronger_than_steel
   files:
   - role: front
     file: temple_of_the_righteous_emperor.jpg
     sha256: 0be6671a811dc4f017bdc98a51ff2c6896f6361d4613d9943b247b4d09418f8b
+    dhash: da58f130972688aaaccaad4eb9eeb27e926e9a3cf914e17ccd5ce3dce3ac30e1
+    art_dhash: bee214d450d4dce6f8e6d8c6d9c6d946d945b0d5f1e1666ce667ae2aa67362b7
 - card_id: the_heavens_are_watching
   printing_id: stronger_than_steel
   files:
   - role: front
     file: the_heavens_are_watching.jpg
     sha256: c151bbee753d199395159b2a326d92499c30f1de453227f64bf289155988195e
+    dhash: c5bcd1508dceb246a4a6899eb07abf829e069926bd60c244c9acc23ce88a5c46
+    art_dhash: 6383e625ec75c9b14bb3938793cf319a7434e86ccac88ed1ff82bf00be007c01
 - card_id: the_hundred_hand_strike
   printing_id: stronger_than_steel
   files:
   - role: front
     file: the_hundred_hand_strike.jpg
     sha256: a4ae9314bf7b6b1269b2b3c05c8e506dbcb35a096d646ed460387d82ab7053cf
+    dhash: 8e0ed26cff00e700e650da88cd32c74cc77a8dacece4ef48f29ce258e0f0fea0
+    art_dhash: cc00cf014e216e72c53cc65c33c472953f11093dc9e9a7270e268f6d834b0db7
 - card_id: the_rashana
   printing_id: stronger_than_steel
   files:
   - role: front
     file: the_rashana.jpg
     sha256: 0d301d4a93abc19aeb1f5ca96941c6110b85bbec4934ea24c7195b13e7c1476c
+    dhash: a922b0728b04b742b262b0f2a4faa672b3729966a2a4e134c8a4c924e8eced26
+    art_dhash: 6f416660e660e2f0e0f0607060f960d94cf9ccf5ccbacabccd3ccd78c37a6269
 - card_id: the_throne_stands_empty
   printing_id: stronger_than_steel
   files:
   - role: front
     file: the_throne_stands_empty.jpg
     sha256: 8c5dc7bb3c7d1c05025043ae6ab158055aeba178c8b872ab943d88b0f7777260
+    dhash: 9d84d4ac850696c2bea2ae9aba92b6d29bb68daeada8c934e5bce0b4e8eae8e6
+    art_dhash: 45aaa6a1eaa0fad0bed136d4e65adedcbecdfac4eab86dac64aa368a779a2e33
 - card_id: tight_quarters
   printing_id: stronger_than_steel
   files:
   - role: front
     file: tight_quarters.jpg
     sha256: 493bc1e47e4edf116f62abc0d981b81fcd70639e64dce35af15ea230be51c2da
+    dhash: c2ece2f8bf009f18d702cd42b78a9652bace951cf4eceaccf564d754e4e07651
+    art_dhash: ec8dbf0db35d7709af459d401992350e6786fec5ee94ae794652d6e252a660bf
 - card_id: togashi_kanaye
   printing_id: stronger_than_steel
   files:
   - role: front
     file: togashi_kanaye.jpg
     sha256: 04e329e9ceab769139e2ec7321f4068a8be96f5277e0f1a5aafda4c3e4333f5a
+    dhash: a920b1328bd4a7e6aae6acf694f691eab3f299e6a3a4e1bcc124cd6ce934e926
+    art_dhash: edf2dbf2d7f2b6f2bed299511cf91cf938f968cb6c73a1eea2e261f8e3f933f1
 - card_id: togashi_remi
   printing_id: stronger_than_steel
   files:
   - role: front
     file: togashi_remi.jpg
     sha256: 943e27b63332e256d141caf9a1a572dc43c8de3390710007b43bcba2cb1dd234
+    dhash: a922b1f08ba6b5ceacce878e86cea76eba1ca82ce2a4e97ce17ce174e924e926
+    art_dhash: 6def4de5dce6b8e6a9ae1f870fa30ed30e474e438742a732e72fd30e3e4eda5e
 - card_id: togashi_shichi
   printing_id: stronger_than_steel
   files:
   - role: front
     file: togashi_shichi.jpg
     sha256: 98c6609887f00a80ae770dfee251e295d4b9d9c7736dc9f5ae2f2869fc2df1e8
+    dhash: a920b170b3d2a472d232a8eca8f480fab4e6a9e4e4a4e3bce17ce9ace9a0e926
+    art_dhash: d0648828a51c463c4278e0df50f759f350fbe4d7b0fb84ac8d8d45b0d4bb2cd3
 - card_id: toritaka_kaiketsu
   printing_id: stronger_than_steel
   files:
   - role: front
     file: toritaka_kaiketsu.jpg
     sha256: c2f0e21cf35232665de02663d0151dc50825e70f0195742ad17e5481e9a6705a
+    dhash: 8d88f1b08e44bee4aac49ecc9cd2b8429632ad46e6a0d4fcd074c96cf0e8aae2
+    art_dhash: 75e2dff2d672ba649ae03abd3ace3cc33dc53ccd9cf0b14ae544e9246d3d67b9
 - card_id: toshi_ranbo
   printing_id: stronger_than_steel
   files:
   - role: front
     file: toshi_ranbo.jpg
     sha256: e3022290838b4f6aea536cf0d9cbaf0f0163479a4a541fe3a3cd01a99d078751
+    dhash: 9c04c13cbd00bfe8c75c9f94bf5a85968f06a406b1b8e2bcc6bce56cebb0f0d0
+    art_dhash: ebc6ebfaabef8b2e8be88e7fafa9b38adb29fa2cb6cef3ca8db88f339b211f8b
 - card_id: true_strength
   printing_id: stronger_than_steel
   files:
   - role: front
     file: true_strength.jpg
     sha256: 38e79ed731c19ce79815a42e84b553cddaf11ad9cfc309c486429720a34dc482
+    dhash: 860ec2bcbf009e02be12ae989e52a3b2a3928f3eccecc65cf664e65ce0f87ec0
+    art_dhash: 3e01fe00fe20ee58fed8ded4ded9ae8c2e4cfe58edcaa79dc7b5c5e847987799
 - card_id: tsuruchi_amaya
   printing_id: stronger_than_steel
   files:
   - role: front
     file: tsuruchi_amaya.jpg
     sha256: 679d3287470a3d680a31703a2c43b8142a2937a374fd45b18ddf27a95966de0f
+    dhash: 93deb4f09744b948f8e2a93ca830983ed87ca664f2a8d2f8dab4c16cf168fcc2
+    art_dhash: d326b122b1a878f05931c959f14cf338d834f81cb0381c3bb90e792f38e78249
 - card_id: tsuruchi_fuyu
   printing_id: stronger_than_steel
   files:
   - role: front
     file: tsuruchi_fuyu.jpg
     sha256: a5b9aa6ab32277ac3b3f66b817b15cd9185b267bcc8744c593edb4b49b2e37d1
+    dhash: a658f0b09714e9c0d9e4b1c0b260fa70ab24ed6ce6acca5cc9acc17cf5e878c2
+    art_dhash: dde2b9c2b3a17bb55bd5ebd4f3d067e0c660c6e0d271f271b239d33293335bb6
 - card_id: tsuruchi_masako
   printing_id: stronger_than_steel
   files:
   - role: front
     file: tsuruchi_masako.jpg
     sha256: f755592e0f6227c44a33f06f3b422a0653b0b556ffa8e11b59135d98ee76e060
+    dhash: 821af1508614fbe0d3a8b3eca12cc878c4d4a0c8f3a8ca5cda34e17ce0fcf4e0
+    art_dhash: da60b3f2a3b5678566e5e6e6e7f6c616c196c136913e1a6d0aed086d89ea81f6
 - card_id: unbroken_blade_style
   printing_id: stronger_than_steel
   files:
   - role: front
     file: unbroken_blade_style.jpg
     sha256: eb41225e355b9233ff0ef2e0d711d7f68394d72601c0abd14e525f41a25bee5e
+    dhash: 8e5cc2fcbf00bae4e4e2b1c6a1b2c9c2d98ad3aef4eced2cf6a4e12ce0f8fce8
+    art_dhash: 3cf2e6f3c6f38ea481e189e3b9c3e145c59841b0553951a951a33185b3c5a425
 - card_id: unexpected_intimidation
   printing_id: stronger_than_steel
   files:
   - role: front
     file: unexpected_intimidation.jpg
     sha256: 491a5142ac375e2620a76501cf84f6f0c3b376c932aacb67e970ce453b70efc5
+    dhash: c0ecc17cbf00b51aa70aae22b522bcc29ce69d94ece4f694eb34c68ce0e076e0
+    art_dhash: 391efb0ded2ded25ad85bf01afb5c8a2c921e921f4b1b9e1bcc5f0e3b5b33893
 - card_id: unexpected_reinforcements
   printing_id: stronger_than_steel
   files:
   - role: front
     file: unexpected_reinforcements.jpg
     sha256: efbbe7685fe33ce99accd7e9dffe11ecb5e5aa99c14d09cbe6826fc8dabe96cb
+    dhash: 86bcc8acbf009264b9daa3d2a9c298c2d72eaf34ece4ed6ce59ce68ce0e0fce0
+    art_dhash: 57736653e65591cdb5cbeb9d56eb99eb99c5c9f1d1f191f1b069966768d66753
 - card_id: unproven_guardian
   printing_id: stronger_than_steel
   files:
   - role: front
     file: unproven_guardian.jpg
     sha256: 6c9176f4c99809eb5f676cad9a40fe78c0ef6a3dc594446d70d62bf13a54a123
+    dhash: ecc2b2508f04bce2bd42b37e9b0abb6e971e8cccfeece4d8e4bce0dce0c0fae4
+    art_dhash: fa71f0f0d86039223b265126671b231e2f461a545a23732263366f2e374b3461
 - card_id: unseen_assailant
   printing_id: stronger_than_steel
   files:
   - role: front
     file: unseen_assailant.jpg
     sha256: 3497dd27171aaeb2a759a8598691bd4321d5a5df0266e236a7c65a2967f61fa8
+    dhash: 82ece4b8ff00ff88c64cc0bcd9aaecbac67abf3cece4e71ce528ce54e0e07cd0
+    art_dhash: ce88f7a6bc8bbc478c53486784af93b9a9a7a9c1bce4d4aedc8c063c8e5d0f55
 - card_id: unseen_valor
   printing_id: stronger_than_steel
   files:
   - role: front
     file: unseen_valor.jpg
     sha256: 7b4946bda8fc7dd2e9280572ce26861274d9934f2c1f9395365825a271c009b5
+    dhash: 86fce338ff00aa78dd4cd31ca264e75ec32af324dce4cefcf13cd44ce0e07ae0
+    art_dhash: d65453e47a69af479d57344fa69bc515c6234f330f678fcfd72f452c4b2687b5
 - card_id: use_the_wind
   printing_id: stronger_than_steel
   files:
   - role: front
     file: use_the_wind.jpg
     sha256: b3a9db3c08571a654dc97fff6984cfa2728426ce3592d5ba276dd09d254763c1
+    dhash: 86bcc378ff00fe40ed60cf44cef0d6f8fbb4bfb4fce4ca74f6a4e68ce0e0fef0
+    art_dhash: fee0fe50fc21f921996199419923966596dc94d86658e6dcfcb69ad3ef1973d3
 - card_id: utaku_etsuko
   printing_id: stronger_than_steel
   files:
   - role: front
     file: utaku_etsuko.jpg
     sha256: 0f74435a3ee7b2482e3e34869e70abe2ad9f4759973100549d89835ff3b629a3
+    dhash: a13cf1309404e852d0f2e0bce9d4cfeec6cccc44e2a0e2b8c9ecc8ece0d85e46
+    art_dhash: 905422a920d140d8606cc0edc49ec09dd38bd8e355e315520de50ee50cc928c5
 - card_id: utaku_saber
   printing_id: stronger_than_steel
   files:
   - role: front
     file: utaku_saber.jpg
     sha256: e40a771c8fe6ae4613dd4cd23d59797b8f1873090653ba9944b9accdd11b7eb6
+    dhash: 891ef170cf048e2cc76cad48ba62b8a2e7129f1ee3b0ccecc2ccc48cf8f0f4e6
+    art_dhash: 5eb28eb287379ee78eecdcc45d66f762f530fc527c30f890e0c4c7cc4f4d7e1d
 - card_id: utaku_takai
   printing_id: stronger_than_steel
   files:
   - role: front
     file: utaku_takai.jpg
     sha256: bbc793e3631b54f7e20d5e38ec6dddced9098fa4453aa398a2244aeffd0407a1
+    dhash: 853cf170dd84bc38b8989c9c95c4bd86bd969d74f2a0e0f8c8fce96ce2c878e2
+    art_dhash: 591cf25a728ef28dd88db88d688a29ce6baa6ba2abc3d9c2f98e798de98d218d
 - card_id: vigilance_keep
   printing_id: stronger_than_steel
   files:
   - role: front
     file: vigilance_keep.jpg
     sha256: 339053603cf018824fd7a2dffebd94120ac70a6b41c27be21e398f329977619f
+    dhash: c43ce3b8bf86e586e5e2e5ece1e2a16c972c924c963cd2c4caa4d5d4f974f654
+    art_dhash: ce78ca79c2dc82dea0fa4af9c27cc2dcd2dca2dda24d674d26cd2f4da9752935
 - card_id: vision_of_pan_ku
   printing_id: stronger_than_steel
   files:
   - role: front
     file: vision_of_pan_ku.jpg
     sha256: a5d77379d20c7810dcb84f15debf55921f83ab54743890e7016dc104909df4e7
+    dhash: c2bce298bfc0fcf8cf1cdb4ccb2cfe9cff0cff0cececea94faa4e54ce4e0fef0
+    art_dhash: d9f4fc78fe1cfd0f9f87bac7b263b327b3278a2fd63bf9dbff8fff87df17ef07
 - card_id: wasp_bow
   printing_id: stronger_than_steel
   files:
   - role: front
     file: wasp_bow.jpg
     sha256: 5d00bb69dc08220d9617552d2e21f38de75bcaebc7aff6037d551c9135550203
+    dhash: 891ef170cf84efb8efe8fa6ceb68e9acc9ecf528e3b0c8dce198d6dcf8f0f4f6
+    art_dhash: 9fdc9fd4dfd6de74deccded6b654d674d274d354d1d6d1d4d5949d56b5ede7e4
 - card_id: watching_the_battle
   printing_id: stronger_than_steel
   files:
   - role: front
     file: watching_the_battle.jpg
     sha256: a2233ca0841d7e2ad0b52565be39ddaa4752b45959a301dadb3271c48ebb6eb4
+    dhash: c0ece178bd00b146f954b392d33aa5928bd699d4ece4f56cf574d5bce4e074d0
+    art_dhash: f963e8736863e2aab36b728b42896547a73f429b83364ccacdc9c3ad938a33cb
 - card_id: yajuu_no_oni
   printing_id: stronger_than_steel
   files:
   - role: front
     file: yajuu_no_oni.jpg
     sha256: 7eea5b4b4bfae5c795541af46fa1a5b1a6448bd15396fb993a2a398e1ca83636
+    dhash: acc2b3308f04ab72acd2bceaa9d2baae913e954ceeccc19cc69cd364e0c07ae4
+    art_dhash: 9b389979ec79dce9ace1ecf2ecf4dcf4ddf8c9a8d1a46496c4b7c5bb313f213f
 - card_id: yogo_honami
   printing_id: stronger_than_steel
   files:
   - role: front
     file: yogo_honami.jpg
     sha256: 04b3a046eafa38b99602b447a9d789568e0406f74f0b46a5022d2d4c54a44a17
+    dhash: 8acef0f0cf04b612be1ab29cb2d0b39696649d44e5a0e138d1fcc9fce8ac3ac7
+    art_dhash: ca08de0ce608e60ade1ae49dd695e6dc66dd66dde6d9e719e6d96471667b6673
 - card_id: yoritomo_daishiro
   printing_id: stronger_than_steel
   files:
   - role: front
     file: yoritomo_daishiro.jpg
     sha256: ec7379f8c1fa8ae1ad3dce2fb5a5567827951952b587da007db26ba872781808
+    dhash: a3daf1508e84b6828eaa8b649da4c256f2d6f4ccf2a8c87ccabcc17cf06cfad2
+    art_dhash: 47c056d536c88ea2aaba1af313627ba22dba32bb92db4adb425ba2d9a2e3c2e3
 - card_id: yoritomo_kane
   printing_id: stronger_than_steel
   files:
   - role: front
     file: yoritomo_kane.jpg
     sha256: 661a9f25551c7b13d4d8293010375e6b8d09ab2bcf871d6ab73550a3e4a57e00
+    dhash: a3d8b5f09654e5f8ddbcb518a4f8d1d8f35ced40e2a8ca7ccd7cd17cedd854e2
+    art_dhash: d1f6095b097fb59579ad654ec50ec98ee8bec866caa4616561cd270fa673d9c6

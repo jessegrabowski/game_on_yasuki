@@ -6,669 +6,893 @@ images:
   - role: front
     file: a_favor_returned.jpg
     sha256: 7e63d3501049f92da6d2c0bb3a26e3b36f128ce6d0387cfc44f206a5112efdf8
+    dhash: 9a5ac278bd66a8d6b1d2a9e6e8fca46cb4feba7cf91cec5cec7ce5ccebacb4d0
+    art_dhash: 90f990cad1cac9d9c3d9d3a192f692fa90da91e689eac976cd72c872ccf268fa
 - card_id: a_new_wall
   printing_id: training_grounds_2
   files:
   - role: front
     file: a_new_wall.jpg
     sha256: d3d1746b00110955c5716d98c302ba37e5d4d0e44bf75371a4da75dd0fbc1732
+    dhash: bda0c1bcbd26fa1ea39c8b2e960e8786a64e8a8ea5bae4dcd554cadca8a89654
+    art_dhash: fe0e960fc70fc7cec5df969733975a175a27968f87d92ea3aea2c627d5072e47
 - card_id: a_soul_of_thunder
   printing_id: training_grounds_2
   files:
   - role: front
     file: a_soul_of_thunder.jpg
     sha256: 8498822723016cc527a7af4011624ce5784946fb15d147322aa5f3a278c4b8d9
+    dhash: bda0c9bcbf969fc6ae42b372bb729b7292a684fea9aac4ccd55cc4acaca89e64
+    art_dhash: 7dcbffe0fe21de627e6acf684f7c727cf33c673c763ca330b3b8b19861d146d5
 - card_id: abandoned
   printing_id: training_grounds_2
   files:
   - role: front
     file: abandoned.jpg
     sha256: f9a858ecb5850bbb70c2a5f9945f622cf6cc27d6c063b5f8176671c1ea2422c0
+    dhash: 8e0cc0fcff00b620de34df1cc754a578b87ab8ccdcecf4bcf694f65ce4ec3ec0
+    art_dhash: aaaaab32ab367b3e7a3c1a5d1b5d2b0daf3d8f39cf7dc57dd65dd75dd47d765d
 - card_id: ambush
   printing_id: training_grounds_2
   files:
   - role: front
     file: ambush.jpg
     sha256: 0f54162385f7bb9c0c0d04215cc24a73a26e9c83cebf21f7b17fc92899a856a3
+    dhash: 9686e0fcff40e840d862d81af89afc1afd36aa36ece4f514f534d314e4e838a9
+    art_dhash: d8e0d860b220b030b069b227f44df0cdf0cdf2cdf84df88df85df95bf91b7a19
 - card_id: asahina_kasai
   printing_id: training_grounds_2
   files:
   - role: front
     file: asahina_kasai.jpg
     sha256: af83fe17755d9cbddfe2edeef69d22bbe9ba9af341c1517b6f21bd2eebc095e2
+    dhash: b860b1709754e062d06c99cc89d481bcb1f69964f6a0cb6cd2c4dab4f6a49cd0
+    art_dhash: d0f4006a2069606771ed716f70e611c735ab1dac8fac81df89df41dfc15923b9
 - card_id: asahina_yoshino
   printing_id: training_grounds_2
   files:
   - role: front
     file: asahina_yoshino.jpg
     sha256: a4f17979e837e5d04491c9171cdd7f2a1409dbf37384a4611ccbde5a47d726c7
+    dhash: b060b1709754bc62bcc29e66bc44fe4aecc8cd44f6a0f114c45cc6dce4ac8c80
+    art_dhash: d83439ba285aecc8b8423c433db77d2f7deb7ce6ec605c6473858cc6d8c64c43
 - card_id: battlefield_of_shallow_graves
   printing_id: training_grounds_2
   files:
   - role: front
     file: battlefield_of_shallow_graves.jpg
     sha256: f01fe11c0a8bcad231b8f5c951be729c72722f2b9b94b03e743bc497dd1b8006
+    dhash: c0acc26cbf40d860dc72ce72e6d8f2bad26aa7b4e8e8f434f1d4d52ce4f03ac1
+    art_dhash: e030b43134313c3138393c39b6399279c66ecccef28942bdcaada677a2a4483d
 - card_id: be_prepared_to_dig_two_graves
   printing_id: training_grounds_2
   files:
   - role: front
     file: be_prepared_to_dig_two_graves.jpg
     sha256: fdab47f01feb14023a01c0f4cc3e9c4189a46ee854aa5ac14023769eadbc2a56
+    dhash: 8e8ee15cff00ee24d864ce36847ca6daae36993eece4dea4e64cc50ce0e09cd0
+    art_dhash: c6169c38946934b534639d2a1a3a0c3f1c2e4d36cc5d6cddce558e638c391831
 - card_id: boastful_proclamation
   printing_id: training_grounds_2
   files:
   - role: front
     file: boastful_proclamation.jpg
     sha256: c6a86ed372c55168d0fb7e485e38bab968d31970c277b65b13c64f3c0c49e926
+    dhash: 9da0cbbcaf6aac54d942e5c2b386b8c69c8e99aaaca8c6fcca4cc544a9a89c44
+    art_dhash: ea62dde9b9a9732c991289daca49c562c6a1438170c1f4e1e9c1d8c1da832a93
 - card_id: brutal_confrontation
   printing_id: training_grounds_2
   files:
   - role: front
     file: brutal_confrontation.jpg
     sha256: 521b494efaefc205b0bce0e297780ac4ce2906569a88b15b2a27715f55ba489f
+    dhash: 8e8eca7cff40af90a5c6a9dcbb5cf22eccaeadfaececedd4e15ce914e4f4bed0
+    art_dhash: dd88df89c58a99619d4bc547d4a6d14af54bafecb755e657c2368eb598b7b5b7
 - card_id: charge_of_the_baraunghar
   printing_id: training_grounds_2
   files:
   - role: front
     file: charge_of_the_baraunghar.jpg
     sha256: cda0721a13b96f02d1d688e7f71685a70c42c5acadfb3953641610a32b8c495d
+    dhash: c0eec54cbe40ae26ab22bb329b92d5bac1e2b174ece8e65ced5cce4ce4f03ed0
+    art_dhash: de13de019f00fbc0db32bb39fb19c539950872c8b5d06dd6a9dc9198a091126d
 - card_id: city_of_gold
   printing_id: training_grounds_2
   files:
   - role: front
     file: city_of_gold.jpg
     sha256: de2fb9737a031734f50572fa3a0d84741b7971f39492e9d15e6913b9f7e6a413
+    dhash: 9404c27cbe00b730d99cb908b10eb10ab506b906f8d8e0b8e51ce338b5b092c0
+    art_dhash: ed18b798e57cb5b7928c39a6b18dfb04fb07f307f107e186e184e480ed816501
 - card_id: companion_spirit
   printing_id: training_grounds_2
   files:
   - role: front
     file: companion_spirit.jpg
     sha256: f2c1238ac0f783717c82186784c562446fb109f797491f75cdb671277bf12652
+    dhash: 84dec0bcfe00f070e234f224f41cf41cec0cef18f298fc9ce2ace074e6dcbce0
+    art_dhash: e43cb0798059821bc21be23b623b72356815e58d650fe89fe80ff0879c8f9d07
 - card_id: conserve_your_strength
   printing_id: training_grounds_2
   files:
   - role: front
     file: conserve_your_strength.jpg
     sha256: 7edcae7b8b3a69334472c0b9af50242aa5c0c3f0c2977c8166fe6612a934e94d
+    dhash: c2acc4bcff00d938db9ad992d138f03ab06ea786ccecee9cf47cc65ce4f0bec0
+    art_dhash: eb58b31db31c299c34dc7258b298959db79cb31de92d613cf4bef4b7e4336643
 - card_id: courtesy
   printing_id: training_grounds_2
   files:
   - role: front
     file: courtesy.jpg
     sha256: 5c660cf868c8a59e028d1356f410ce2bd97c37d61ac474d7474bf28f5575e0ba
+    dhash: 8e8ec07cbf009284f2bcf134c338eaecd3ae951eece4f454f4acf178e4f8bed4
+    art_dhash: f783e28feab3a6cfd1dde15de35bc35bc33cc2daca2ed2a69267b34663b16335
 - card_id: cunning_of_daidoji
   printing_id: training_grounds_2
   files:
   - role: front
     file: cunning_of_daidoji.jpg
     sha256: 29cd18c44da12fedc6e3125bf02206eed85e9a2890e2355a149a64157fca2959
+    dhash: c6b4c25cff00f418f934b1909e52c6d6e50ced9cfcecd4ccf5a4e17ce0f0bed4
+    art_dhash: c80cec1cec1dfa19f15ec0ced38aeb18ae2aba6a4e5a9dd216eacb078b17c91b
 - card_id: daidoji_akagi
   printing_id: training_grounds_2
   files:
   - role: front
     file: daidoji_akagi.jpg
     sha256: 1c899d3fbaac591e286b384b676c98af2016be2a23a2b95fe62f97a2543e5bcf
+    dhash: b860b1309654aa32a8e2b4e6b0a6ac32d4ca88cce2a0e0b8c75cc54ce5389c50
+    art_dhash: d49cb63532d9dad8d0d2c8d368c764e344a3c0b3941b9db2803668c568616ed9
 - card_id: daidoji_gunso
   printing_id: training_grounds_2
   files:
   - role: front
     file: daidoji_gunso.jpg
     sha256: e2d09c5b5a7df490950d05f25197549a88bc93f2259debba0813feddf9e15cc0
+    dhash: a4dab1708f06ab5686b68726c1b6e1ce859e8cccecccecd8e65ce5b8f0c4bcf0
+    art_dhash: d7998b4b8ed5a4dab7b2b7b28d138f19e999c1f9c9ebc945c9cded8d0c850cdb
 - card_id: daidoji_nichiren
   printing_id: training_grounds_2
   files:
   - role: front
     file: daidoji_nichiren.jpg
     sha256: 641e91d1d77cb11c562d5cec57c8de408aa362918eb6f711671adca0c5959e33
+    dhash: b060b13093a4a392b22a9ea6a646a70ab69a8164e6a0f5b0d364c73ce2189e50
+    art_dhash: c5c9c5cc84e5a126be3226331ab3649b5d4b6e43cfa78f828706c78cc49c263b
 - card_id: daidoji_shihei
   printing_id: training_grounds_2
   files:
   - role: front
     file: daidoji_shihei.jpg
     sha256: 1dc6364340bb8572b76968acceb87829a6eca3ccafc582f0a44ab6f2de5c6965
+    dhash: b860b1708f34b712b71a8b4c9cd8b958f268f164e2a0c5acc69cc7bce5988e90
+    art_dhash: cd1cce1ae618e60eb70c0f6957473d4e3cdc3d5cf8cce4ecc3a4a726c226c267
 - card_id: daidoji_takihiro
   printing_id: training_grounds_2
   files:
   - role: front
     file: daidoji_takihiro.jpg
     sha256: c6164cd4b82fe58e7321127e6c5493ed0b2dc26509cb7261b0034faafc153139
+    dhash: b060b17089a4b712af0a9c469dc4aceab3b299a4e6a0cb2cdd24c48ce4b49cb0
+    art_dhash: 6689cb0ddf85bf22bc2239233ac379437b433dc39cc3b4d6bad4dfb4c7896719
 - card_id: daidoji_uji_experienced_3
   printing_id: training_grounds_2
   files:
   - role: front
     file: daidoji_uji_experienced_3.jpg
     sha256: 47e848ce19e18a943991319f8359fc1faf31d9297d966b8940bf23fe2ee6d612
+    dhash: b060b2b09604b2e280f29938a930b960d964fd6cf2a0e5b4d324c46ceda09c90
+    art_dhash: f1d8d2f284c0b0d881b6193f7136613c51da5b10f9513871b9757971a1b9c127
 - card_id: diplomatic_retreat
   printing_id: training_grounds_2
   files:
   - role: front
     file: diplomatic_retreat.jpg
     sha256: 59ab7ded3708c4d5778964b3f1d2a8875c354f80e8f740d63aa50bb1f5ed730f
+    dhash: 9a4af2b8bfa8b6628b669bf2b272b372d1b2ba6cdb14ed5ccd1cd554cb2c34c4
+    art_dhash: fe32ee723f723f627370725927f853b87438e568d368db69c668167c859d51d4
 - card_id: disavowed
   printing_id: training_grounds_2
   files:
   - role: front
     file: disavowed.jpg
     sha256: 19f55bc23036cac297e5564283ecec2cd45ce12f06036f9f7399742627706788
+    dhash: c2bce1b8ff00e800dc60cd68ca6ccd02cf02fd14ece4fd34eeece31ce4e8bcd0
+    art_dhash: d102bc63b211bc49b571a563aa659711d22782360628bd2dcbb15b019f033a03
 - card_id: doji_domotai
   printing_id: training_grounds_2
   files:
   - role: front
     file: doji_domotai.jpg
     sha256: bd5ea09d23d1a891eb5f0e3235ca3c45b18a8143518275b52fece3d31ac7471b
+    dhash: b860b2709b04be12be1a9e3e8e268e928dda98a4e2a0cd14e25cc94cedd49c50
+    art_dhash: 7e09fe09fb0cbd3eb4be369d3e2f3e3b3e330f138e899ecc8c25594c1b582edb
 - card_id: doji_domotai_experienced
   printing_id: training_grounds_2
   files:
   - role: front
     file: doji_domotai_experienced.jpg
     sha256: a9c577dfe6022b478d16f0e9145887bdc9c01bb3fc499a616c14857316958e94
+    dhash: b060b2709304bbe69cce96ccb34e9252a83ad1e4e6a0c59ce55cc72ced4c9c50
+    art_dhash: 53335167b8c21ae258664ce34c67666563676265a16925382619dc1ddb186299
 - card_id: doji_house_guard
   printing_id: training_grounds_2
   files:
   - role: front
     file: doji_house_guard.jpg
     sha256: dc15cb6462b533166a076eedc68509d18a177ebf9945cf6ead25f8ca14671d38
+    dhash: bce2b4b086c4d6c6d694d8f4d3a4a296a3dca6cceccce0f8c23ce33ce0c4bef4
+    art_dhash: aee0a6d1a4d9a6e9aadbb8dbd453b5b1abd5d252968a9a89d19bc6abc567c767
 - card_id: doji_midoru_experienced
   printing_id: training_grounds_2
   files:
   - role: front
     file: doji_midoru_experienced.jpg
     sha256: 193d5aabeba2b42e477673ad325687002a81f03d3685fe36ca49d1805489299e
+    dhash: b060b2f09e54b762b8b2b8f4b878c25a9c5298b0e6a0d534cd64d4b4eb5c9e90
+    art_dhash: cb60f7c0eac8fad8f99c78b9705972fa787c515cc15c062ca76c5068d8682ced
 - card_id: doji_nio
   printing_id: training_grounds_2
   files:
   - role: front
     file: doji_nio.jpg
     sha256: 340aa1fd07f7c2f8bff4937322398ec11eb14b78ec92ad0e41cdcf9893691ea1
+    dhash: b060b1709224b132910a811e850c85aea05ed16ce6a0cbacc24ccd6ce6589e50
+    art_dhash: e31b430d23042306235a034b01cf0e8f25a7498789530ad609978925c64f615b
 - card_id: doji_seo
   printing_id: training_grounds_2
   files:
   - role: front
     file: doji_seo.jpg
     sha256: 97a16d77fcebd7b729133120f794ec763d8761450b87427706988dcad1da1901
+    dhash: b860b1709704b302d5048f108d908ac28e6c9368e6a0e2f8e33ccdace2389c50
+    art_dhash: 8748a707ab83ab1329211d0b373c3f221b9a197c9dc736c097b09efa5e522e76
 - card_id: dragons_heart_dojo
   printing_id: training_grounds_2
   files:
   - role: front
     file: dragons_heart_dojo.jpg
     sha256: 351abe9bcc61f707a57396ee21fc2e1429b198bbec72818dfe20d01c41a7bddf
+    dhash: a92cc2dcad12be62f1f2f170c76ab47eba589cec9d70a924c73cc68cf0b0a924
+    art_dhash: fcfaf8bc31bc32dda3d687ba879a6c9c568e768bd40bd30f799279993c6dbe4e
 - card_id: duty
   printing_id: training_grounds_2
   files:
   - role: front
     file: duty.jpg
     sha256: 40832cdc3a2ac236132cbe1cf1524ee88383c737c14262a054fbc0145f9e5744
+    dhash: 868ec0fcbf40f44ce658f238e2dce4b8c5468716ece4dad4fea4e69ce4f0bed0
+    art_dhash: c0e686efee4ddc47ca6aa22da25dc65de6ae86ae8abdc09dd566d563a5631b99
 - card_id: explored_territory
   printing_id: training_grounds_2
   files:
   - role: front
     file: explored_territory.jpg
     sha256: 4216eb7a21edbde10fd54b54db9865e132e8b5f341c2ee4c2fee270a2ae5f601
+    dhash: 92ecc158ff00bc88c600c718f714f1d4e876e5e0fce4e9ace598f5a4e4e0bed0
+    art_dhash: f986ec86fc029c0c8d01d72a2f08c719ef11ed9bf15be15af1eaf06890f998f2
 - card_id: explosives
   printing_id: training_grounds_2
   files:
   - role: front
     file: explosives.jpg
     sha256: 1da7e82e1caffa51b30d679b620aa603201404eafb660ea8581d36ef8c0c74cc
+    dhash: c2aee0f8bf00fb80e058a0bce786e99efb02bf90fcece55ceb5ce72ce0f0bcc1
+    art_dhash: ff80f52ab925c8eee57ce2bfd13ecad5ce978b0b915fd19dd08ee284f27073cc
 - card_id: first_and_final_strike
   printing_id: training_grounds_2
   files:
   - role: front
     file: first_and_final_strike.jpg
     sha256: 970ddb0dd19cdbc09cf4a1e43c1e504817af8c574d706751d63b58b507679734
+    dhash: c29ec0dcfd40e1d0c0dcc226c6a2c662c726e1ccece4fcd4fe4cf584e4f0bec0
+    art_dhash: c960c3f9e0cd80d6944386538669a692a65186f19671147944794b314f911775
 - card_id: gifts_and_favors
   printing_id: training_grounds_2
   files:
   - role: front
     file: gifts_and_favors.jpg
     sha256: de6bf626f1a755a861a99746c49c9969f9e81524fcd0d1da1268af7ed3fba619
+    dhash: ba58c2f8be06bf06b1aaa0ccc18cc1f8e1e4f330db14dcc4d53cda54c32c34d0
+    art_dhash: 3f03ff81ff81e709c0bee1e790e68de709d70187016f00ee01fc21f8cf689ba1
 - card_id: gold_mine
   printing_id: training_grounds_2
   files:
   - role: front
     file: gold_mine.jpg
     sha256: b270ec1ac6d2aa14a0b57f55e7b29d10a7face21bc6ac966de2a9dbae9b8dd76
+    dhash: 9a58c178be22d95ad24ac1e6c46ae65aa4ea937cdb14ecdcc178d14ccb2cb4c0
+    art_dhash: 996c30cd706fb26426228759a573a3db79b2aa668a648c6c964c70a44de66be5
 - card_id: heavily_engaged
   printing_id: training_grounds_2
   files:
   - role: front
     file: heavily_engaged.jpg
     sha256: 62a6ab6e82974a23a36515abf8f1ee089c4e5f8aca018e97b737dca6bb2d60ea
+    dhash: c284e138ff40e3f8c7f0c4b0c994d9b6b96aad36ece4d64ce274e518e0e8b4f0
+    art_dhash: c3e4a3ece7eccfb08f6897b00cb9caf89bab9b4b11991193299bb1517335b13b
 - card_id: hitomi_suguhara
   printing_id: training_grounds_2
   files:
   - role: front
     file: hitomi_suguhara.jpg
     sha256: 4a246cbc025c5a48842bd39496d078cd51b50012ac34d2c744dd971404fab8e0
+    dhash: a920b6b29e44b4c2874e96849e94bcc2acca9d44e4a0e5bccdacc97ce958a924
+    art_dhash: fe81cd6cad668326a2aa0e8b4ccf7cc73ccb3cdfcc89b962b8e6d8e5dce53aa3
 - card_id: honors_cost
   printing_id: training_grounds_2
   files:
   - role: front
     file: honors_cost.jpg
     sha256: 6732289e2cc1ad30786be313e95725c82f14ff4a3546d83a73ecf6eb29b33bbb
+    dhash: caa6e1b8bf00bf98ff8ce456e766cf26a6748ddcec64d614e574e2b8e0f0b4f0
+    art_dhash: ff8cdf8c5e0d7e46f987aa674c2bcc2bcc33cf23cf231f335f130e5b4e7336e7
 - card_id: hoshi_house_guard
   printing_id: training_grounds_2
   files:
   - role: front
     file: hoshi_house_guard.jpg
     sha256: 1e6ebf25b9ad2ab29395804198054dfd24381fc4d8fce8ad3818c416175eccf6
+    dhash: bce2b5b08f04848e8c2aae269f2e9b4ab162a944eeccead8caacd2b4e0c4bee0
+    art_dhash: 4c871cfd0c941c847e747e7b461bc717ff13bc17b94e336e7326e5b063705321
 - card_id: hoshi_kaelung_experienced
   printing_id: training_grounds_2
   files:
   - role: front
     file: hoshi_kaelung_experienced.jpg
     sha256: 033518b9906d11164f394eea2f1c45ca4c09ddaa8700e5514594bcc959c38a94
+    dhash: a920b5b2b404a612d70aa50eac26ab6ab3629be4e2a0cabccd7ccd5ce9aca924
+    art_dhash: d0310e4c2445a506cf07c727d8935d0b1c331837933393329326c771d7716f71
 - card_id: house_of_the_fallen_blossom
   printing_id: training_grounds_2
   files:
   - role: front
     file: house_of_the_fallen_blossom.jpg
     sha256: dc1ab442ef59a54ebfcefba95b7a10c8d5d5dfea472e6232849a92c5cbdf1f92
+    dhash: da58c0f8be06f426d40ece0aed0adb4edb6eaa3cd914ecc4cc7cd55ccb2cb4c0
+    art_dhash: aa718e21b5a32c872c77a6754e171985db571d17955433666366676653665327
 - card_id: impromptu_duel
   printing_id: training_grounds_2
   files:
   - role: front
     file: impromptu_duel.jpg
     sha256: 0f942c98c04e245b4bcd61ea62df61969914e4d4c15415a05eb51a97144854ea
+    dhash: c684e4b8ff00f206ea06d842dcc2d61ed606e306ece4e52cf25cda84e0f0bcc0
+    art_dhash: e601b221b003d22292229a25ba29ba41bbc1b961bc436c476c4ca413a4076d47
 - card_id: kabuki_theater_troupe
   printing_id: training_grounds_2
   files:
   - role: front
     file: kabuki_theater_troupe.jpg
     sha256: d1a083c0ccbc9152ab9cede8b2c2dde207f69077a5c28702695ab10ff46d1800
+    dhash: da58f2e8be2eea68c1a0cb94cb02bc62a49a9a3cd914ececcd7ce17cc92cb4c0
+    art_dhash: 99561f3a7fd219524b9013cb138b5782570147410707b2c79b70ca70cadc4c9f
 - card_id: kitsuki_hakihime
   printing_id: training_grounds_2
   files:
   - role: front
     file: kitsuki_hakihime.jpg
     sha256: c74defd8623685a40fc66b656b6eca1573ef4cfee4b2ed6993a74ace7029edec
+    dhash: a920b5309304b4d2a54a8d0e9d0cad2aa50ea96ce2a0cb5ccb2cc1b4e0bca924
+    art_dhash: c4c9e5eda525e5a6892689a709a7192739275d27a313d9b29916dd565dd662df
 - card_id: left_hand_of_the_emperor
   printing_id: training_grounds_2
   files:
   - role: front
     file: left_hand_of_the_emperor.jpg
     sha256: 191f44b2645394e67895b8ec19f3bb993f9a1631aad4ceb084b05605756a99d3
+    dhash: c61ce65c8dc89b4caa98d39ce310f358a81a8836a180aa08da04e258b2689420
+    art_dhash: a418323c99396d3c333bb87ec8e2fcf0b478b4f0b478d870c3789a78733cc53e
 - card_id: living_blade_dojo
   printing_id: training_grounds_2
   files:
   - role: front
     file: living_blade_dojo.jpg
     sha256: ac06f4facb3b8cbf5509f73c8f609b27501ea79a759f6fdec995285649e37ce5
+    dhash: da5ae258bf02ebe2ca6aa9c2a9c2a9a2abb2bb70db14e4d4dc7cf554cb2c34c0
+    art_dhash: 91f8936092609a749ab692619bea9b6491e093c493c491f09390b790b3d09bd8
 - card_id: mark_of_oblivion
   printing_id: training_grounds_2
   files:
   - role: front
     file: mark_of_oblivion.jpg
     sha256: 8ce9d107e7ef198b2c30b643bb48066333c1c5ecd55ef4584aa12e49d9ba065c
+    dhash: 891ef230cf84fc30ecd8dcc8de54d570ee30f930e3b0cb94d5d4e858f8e0bcf2
+    art_dhash: ed10fc38b03cd8eee4e6a4e4a4c4d6ccfc499f38eb366d34bd18b932fa39d339
 - card_id: marketplace
   printing_id: training_grounds_2
   files:
   - role: front
     file: marketplace.jpg
     sha256: 55dd8d5a0433722ca5e5a2caeaef912b5378a42ada6dc092774bc6c4d25f2ba9
+    dhash: da58e278bf02be0cf2c6e3c6f706bb1a8c1e9b1ce914e4dcc45ce6ace3acb4e0
+    art_dhash: fec6ef06ee4766c363c365e387e3eb82ef62e712e39af30ef90c7d0c1c4d480d
 - card_id: meeting_the_keepers
   printing_id: training_grounds_2
   files:
   - role: front
     file: meeting_the_keepers.jpg
     sha256: 8b15832e7b15ac085713dcf7174ca02bee69caa2fb2a11e044309a0dab2a2b8d
+    dhash: 8e8ccabcfd00fc28fc22d070c190d2ccf0f29d14ece4ef2ce728e32ce0e8bed0
+    art_dhash: ec2eb027fc11da29dcc1a6718031e2b99399abc1eb47e4e7e4d7e47be0cd71d9
 - card_id: mirumoto_gonkuro
   printing_id: training_grounds_2
   files:
   - role: front
     file: mirumoto_gonkuro.jpg
     sha256: a3e0da8d96c035ffd20b332c2c78ef731b9cfa3c66999644754dded38b17a5cf
+    dhash: a960bb328f54b79a9a9696449d6c9936b7468dece4a8e23cc17cc2bce920a964
+    art_dhash: cbcc4fcdeecdb6cbb34b264b35270db339a32a23f1b3ab53a631e969cee34bc3
 - card_id: mirumoto_mareshi_experienced
   printing_id: training_grounds_2
   files:
   - role: front
     file: mirumoto_mareshi_experienced.jpg
     sha256: dcf9279978d854590786d9f1d9f53c7e773013eab4d1fadd74eaeab719deb319
+    dhash: a920b522ab8499c28cea90de95bca3a6a6de8b6ce2a4c9b4d8a4c954ed24a924
+    art_dhash: 6189516718739ae5186412f464e70cef48cf69cbc5bac732c742cecdce6f2e6f
 - card_id: mountains_of_the_phoenix
   printing_id: training_grounds_2
   files:
   - role: front
     file: mountains_of_the_phoenix.jpg
     sha256: 82bcc746010c50f3545232b78d6c349d6a3ca42bb33e746cf47c25f13f94d837
+    dhash: c2bcd25cbf00ad0afe82b64aa752bd328e668f16ece4f974e4bcda24e0f0bec0
+    art_dhash: 5f25dd05d9815a016cd46e654e664e6c5f684e4ccedc6d9d7d314e234e570e55
 - card_id: mura_sabishii_toshi
   printing_id: training_grounds_2
   files:
   - role: front
     file: mura_sabishii_toshi.jpg
     sha256: 77d6f7e7715088b97a75dc870461a6eb19171c29fb1db9e827c262f0fd785bca
+    dhash: da58ccd8bf06f810ec08dc0adc6afc6ae14aba70d914e9acd72ce74ccb2cb4c0
+    art_dhash: b058f000b008f801b824180628062c666c27363638e29cf1e864c66cd52cd725
 - card_id: no_victory
   printing_id: training_grounds_2
   files:
   - role: front
     file: no_victory.jpg
     sha256: 444dba70f11ab8d16cf0310428373beb2c35c4558561038d66bd339335ffe1da
+    dhash: 8e8cc2fcbf0087569f649e589b188f4ecf2cd66cfc6cf75cf4d4d68ce0f0bec0
+    art_dhash: 4b699b6b0beb2b233f237e4f7a667a0bf309b72d93a61b2e2f028f5397379a35
 - card_id: obi_of_silence
   printing_id: training_grounds_2
   files:
   - role: front
     file: obi_of_silence.jpg
     sha256: 718de7a14dd403214a357673bca952b9bd416cf7543f6fdb039bdd9885f1b931
+    dhash: 891ef370cf04b44ab208d8f8dbc8fa48ba789a58e330caccd1fcc48cf8e094e6
+    art_dhash: 6d30e9ccea34f60efc4e784e7adc34f4f744b2689b4cfb447646d75e567c722c
 - card_id: overwhelmed
   printing_id: training_grounds_2
   files:
   - role: front
     file: overwhelmed.jpg
     sha256: c39f6bcf505e37860a50dea7f256a430c331102a97b3aed6ff2d6e1747d816d1
+    dhash: 8e8cc0fcbf40e6e2aa62f11ce528d132cb1aad5cece4fbececc8d714e0e0bed0
+    art_dhash: c4f3c4f1c6f05674533553364b8fd14bd9354c37c335a139c515135c9548850d
 - card_id: palm_strike
   printing_id: training_grounds_2
   files:
   - role: front
     file: palm_strike.jpg
     sha256: aaa78483585eef94a90a2d69ed8fc3118bbcebc78ab95ae1bd4a21168186d169
+    dhash: 865ec17cfe00e090e58cf29af0d4d6769a66ec8cf298eab4e98ce978e6dcbce0
+    art_dhash: c3b482d498cbc38b8b07ab87e2cc664d64ed48ebe43ba67b16217e20326152c7
 - card_id: prosperous_plains_city
   printing_id: training_grounds_2
   files:
   - role: front
     file: prosperous_plains_city.jpg
     sha256: a2f5a65e1035c80b11b5af6022a0beed065b2217be3cb4ec3cf12f9a00db6414
+    dhash: c074c12cb590e222cc72c460862aae2c8688bb4c9bd0f580ca3cd3bcc6549850
+    art_dhash: 0c1c0d3e06de0e5c238c4ecc6344ce1c0d2ccf29b362c7638e348fb80f16f998
 - card_id: puppet_theater_troupe
   printing_id: training_grounds_2
   files:
   - role: front
     file: puppet_theater_troupe.jpg
     sha256: b3d2d3ed525ddf2007efd0995d06448d13a7868519b12b4aaebf9eb53919fb15
+    dhash: da5ac4e8b726ed64ee1ef41ad20ef00ed8569a34db14cc4cdd6cc15ccb6c34d0
+    art_dhash: 9c62dd0da50e5f0e5a0f4a2e620e68a4e8366226e206aa27f223b0533c53b069
 - card_id: quartermaster
   printing_id: training_grounds_2
   files:
   - role: front
     file: quartermaster.jpg
     sha256: dfb74dd94b147ebe0cc0eaefb1094e404bf251c5b50c050f7f3ce94576c94c74
+    dhash: da58e178bf06b360e362ae26ed2ee462a4faaa14db14f4d4cc7ce55ccb2cb4c0
+    art_dhash: a778237767788f7397a3d2339cb39a5d5d055d241233cc70d47cc9f88ce4968f
 - card_id: refugees
   printing_id: training_grounds_2
   files:
   - role: front
     file: refugees.jpg
     sha256: 9e3592866bfac41cd501ed0ffb93670701000f094577cbfe080a28f6936a14ec
+    dhash: 868ec0fcff00e190f794f7c8e5c6e552d926b92cece4ed14f2b4d3d4e0f0baa0
+    art_dhash: c988c399e3abaf8be7cbe7d3edc3edc7cdc5cbc5ca69cb1dea5bfa9bb3437155
 - card_id: regions_of_rokugan
   printing_id: training_grounds_2
   files:
   - role: front
     file: regions_of_rokugan.jpg
     sha256: 1b82496dc3b1ce1ebedd010c96d15b8c127b5199b48e2f2433302db59462dc91
+    dhash: bda0ca7cb49ea296f0e6b4f6981abd029e029da6adaad464c13ccc4ca9e89c54
+    art_dhash: 8686c6c1c28938ece0e3e0f14cd928ca60a43b16cd62fc90be42be00fe007e01
 - card_id: return_for_training
   printing_id: training_grounds_2
   files:
   - role: front
     file: return_for_training.jpg
     sha256: a35dbb77370eafb30772ff3e85fce26346e3ec0132b0bd7f722ec85af2fe764c
+    dhash: c8ecea98bd00f150f9c0f150f9d8e15ce4f2e3d8ece4f56cfaa4e68ce0f0bec0
+    art_dhash: e568b168b5a9b1cbf1c3f1e3e163b1c9f1cdf1c8c16ee96fe27bee71cdedc4cd
 - card_id: ring_of_air
   printing_id: training_grounds_2
   files:
   - role: front
     file: ring_of_air.jpg
     sha256: dde1abbe93d8a0be136b0942519953fa806eec66cd4ef22bc3c349a81f2bda53
+    dhash: 825cc3bcff00ee98dd84ff50c7b4e780eec0ef40fcd4c30cf77ce96ce0f81ee2
+    art_dhash: d74c9470decedd87bd33bd71df69efedbfb58dab8732c7bcabc8c8c0dc617ec1
 - card_id: ring_of_earth
   printing_id: training_grounds_2
   files:
   - role: front
     file: ring_of_earth.jpg
     sha256: c32c137a617285907d4a84cdd08a49fdb6c0e921d50fd0575f688954372e1be1
+    dhash: c35ee2fcbd00e78ccc34d8ccc696ca86c38cf934e8fce19ce75ce4bce0f03ec6
+    art_dhash: e79e8f869db6bf33b47bb8c9b365b6d5afcb8c89a4a996b196418bd3c9af259f
 - card_id: ring_of_fire
   printing_id: training_grounds_2
   files:
   - role: front
     file: ring_of_fire.jpg
     sha256: ef3ea44802a1e4d0b0add42c5fd25ecd4cc857663d3c78d5ef0230c4b85cba51
+    dhash: c13ce1b8fd00e984cc42d92ad5c2f582c1c6e914f4e0e4ace76ccad4e4e03ec2
+    art_dhash: c982d94199419861bc253a253ba5b1a5a5a5b5a59581e581ec4121d1b1e151c9
 - card_id: ring_of_the_void
   printing_id: training_grounds_2
   files:
   - role: front
     file: ring_of_the_void.jpg
     sha256: c76b9972999b1ce9c56b591dc7ee1192c9fba90308d7d6eb373a4e4b52dc9ac0
+    dhash: c35ec65cbf008d7093f6a6a4a58cb586d7cae964e8e0e298e718e25ce0f83ac6
+    art_dhash: 991ab1e9b339279f47ba45da4ec24cd64dd74dc749c649c369a375a5a56573e1
 - card_id: ring_of_water
   printing_id: training_grounds_2
   files:
   - role: front
     file: ring_of_water.jpg
     sha256: 593afdc4320518360f2cdfc23c6caa0428a38dd4bcc00770dc9e3cde3ad74410
+    dhash: 821ec27cfd00b640f992f99af8ead0c8cccaf134ecf4e63ce71cd38ce0ec3ae6
+    art_dhash: 662a6cd5ba39f499e98ce3adc18dd80dd0ddf0f5a3e3a62ef27411c5ac958a99
 - card_id: rosokus_staff
   printing_id: training_grounds_2
   files:
   - role: front
     file: rosokus_staff.jpg
     sha256: 569f4b51d8a451b29cf9bd72904370e7cc4375541716dc852c34383dafec8deb
+    dhash: 8f1cf5b0cf04f7d0dff8e3fcf864fc3cfe04fb20e330c97cd874f8fcf8f094f2
+    art_dhash: ebece74e77f635dabfffc77e25ceb1e798f5f871bc38e82ef8137c0bfe03ff01
 - card_id: saboteur
   printing_id: training_grounds_2
   files:
   - role: front
     file: saboteur.jpg
     sha256: 4124ed8f4e996a36b0997756c862c42fa1927ca2820bdb3ecc870fe4a9ea3a69
+    dhash: bce0b1f09e14be3ad458e1f8c36cc3348e3c9d98ecace4ccc2b4e0fce0e09ce1
+    art_dhash: f41ec61eae2e846ce0de82df81bdc1728334a5b3813a8bfb0e5b3e591e5e3d1e
 - card_id: secluded_village
   printing_id: training_grounds_2
   files:
   - role: front
     file: secluded_village.jpg
     sha256: 8254a792c5d80a809e27e9305f17f793639f7d0f97e2439c2f43a79bfcea6725
+    dhash: ba58c1b8bf06be08bf848fc2b8e4b2ec959c9a3cdb14ec4ccdbce16ccbacb4c0
+    art_dhash: fe06fe07ef07e78fff899dc19ac939e131f3f0b3227ca6768ac62ecfa5cf61cf
 - card_id: secluded_waystation
   printing_id: training_grounds_2
   files:
   - role: front
     file: secluded_waystation.jpg
     sha256: 411ad4142ec4408333f5c2e10302191699b4fd586ff54249b29068c7a13f713b
+    dhash: da5ac158bf02f264ec6ef166c126c24ee34eb33cd914ecdcd4fcf5cccb2cb4d0
+    art_dhash: c7986f7394657c25d93399a3e1a363a3032301d1c543c647060307438347cb47
 - card_id: second_doom_of_the_crane
   printing_id: training_grounds_2
   files:
   - role: front
     file: second_doom_of_the_crane.jpg
     sha256: 316e10a549f3014c57dbc9bc2b344be36a6e5c18e29437acc4dcf20035fd6215
+    dhash: 9c84c33cbd86bf82f980fe82bc62b822f06a81e6b93ac2c4c45cc6aca8888e70
+    art_dhash: fbc2ff82f6c2f4c1f9a0f290f6c8f482ec20ea30f0f1d4b1f234f270ea7264e6
 - card_id: shrine_to_hotei
   printing_id: training_grounds_2
   files:
   - role: front
     file: shrine_to_hotei.jpg
     sha256: 29f297f69c4fd9a2d7335cd90f665fa6e94ff8009772635470441e620fe98d75
+    dhash: 9a58f318b726b268e4ca8cd28636a73e86b69234db14ecdcc934c654c32cb4c0
+    art_dhash: e072c466cc648cc6d8c4bcce38e91a5b16399e1d8e3f863f871f0d1b0c990c91
 - card_id: silent_warriors
   printing_id: training_grounds_2
   files:
   - role: front
     file: silent_warriors.jpg
     sha256: ff10ffe4af436a5e7e1f597ed115371c6bfe3c0d16463674005675de4f3eb1f1
+    dhash: bce2b6f09b04f382c2eac2f681a6a3369076adccecccdccccf6cccbce4e8bae0
+    art_dhash: e384c2c8437082da92c786e982f7c0b189d38b33f33ac359e8ba947862591ab5
 - card_id: sneak_attack
   printing_id: training_grounds_2
   files:
   - role: front
     file: sneak_attack.jpg
     sha256: 3958952ae5fa5bff8469c5c484d099efe116717e303a71d8dd25e080f8c5c92e
+    dhash: 96bce178ff00ad1898329aaa951a9dd284529d1cece4c6acf694d644e4f0bcc0
+    art_dhash: d90cdd0d791fb93d563b7cb138651b8d4c2e692a31cb29ed27390e692c29383d
 - card_id: spearmen
   printing_id: training_grounds_2
   files:
   - role: front
     file: spearmen.jpg
     sha256: ea71065f85de83174cfea571e2e8247805b1fe4a3e8499a53d1bf4946a30b666
+    dhash: ace2b1f09f84f346d866d066f066c04cc11ced6cecc8ceacd69cc52cf4cc7af0
+    art_dhash: e3628331d1b3f833b833fa73a223e099f0319127926b90638467c483a48bc51b
 - card_id: stay_your_blade
   printing_id: training_grounds_2
   files:
   - role: front
     file: stay_your_blade.jpg
     sha256: 9afd21029bd33acf4d717d43511cbd205692b7d4a2855e65b654766289103a4e
+    dhash: 8e8ec6bcfd80c47cc76cc744f344f8c4c832d914ece4ca74fcf4db24e0f09ec0
+    art_dhash: 89878e7f88778e6786678b6bab6ba347e747a343abc3e8e3f86398189839b231
 - card_id: swordmaster_dojo
   printing_id: training_grounds_2
   files:
   - role: front
     file: swordmaster_dojo.jpg
     sha256: 191bac13866abb5c0c9f7e76e19abb91af8db5ddb392c57f3ff94a417b1fd448
+    dhash: da58c158b532ecb8e98cc588e78cdb1c99d499f0db14c4d4ca7cd35ccb2cb4c0
+    art_dhash: d05c59dd199d7ad75bc75bd5450d4d95cd161d862f0e2f46370a33cb338b6bed
 - card_id: tamori_aoki
   printing_id: training_grounds_2
   files:
   - role: front
     file: tamori_aoki.jpg
     sha256: 817f1991f7118ed101d5533bd495762b116928197aedcb1c93f4a2bcfef06abd
+    dhash: a920b1328f24bf02bd8a98e692f4a23ea4769966e2a0e53cc274c37ce130a924
+    art_dhash: 7e29df04de84bb84b9d238f372b374e364d364afa22fa03e881fc83d4c3d207b
 - card_id: tamori_konoye
   printing_id: training_grounds_2
   files:
   - role: front
     file: tamori_konoye.jpg
     sha256: 01010ba9571aa5ceaa3bd3c2efc8dfde143be0bcdb4685a73e9cfda7b29b5f3f
+    dhash: a920b172bd94a19290ea90e6b076a8eaa1168966e2a0c53cc924ed6ce1b8a925
+    art_dhash: d18889e4a9e4b162a06a68df60f364276473606bb07f90e2b0b2518d498c6d9b
 - card_id: tattooed_acolytes
   printing_id: training_grounds_2
   files:
   - role: front
     file: tattooed_acolytes.jpg
     sha256: d3885d12d8bef7f1fb0e28a4ca9d3251aaddba960bb6d6e6dcfac4f7ac59e07c
+    dhash: bce2b1508f04a73ab332be12ae22bf429f429d4ceccccd4cc67ce3b8e0c4bcf0
+    art_dhash: 4716e71ce33c673a671af41ab61a9e1ade9a4c9056a077a25f40dab05b011fc1
 - card_id: temple_to_shinsei
   printing_id: training_grounds_2
   files:
   - role: front
     file: temple_to_shinsei.jpg
     sha256: 7322b1a5759a37eca3a9069354a1174f830622923e12f2cb8410c59d1cdcc577
+    dhash: da58b278bf22f070e026c03ec1cec05ce056b234d914ecdcc55cc64ccb2cb4c0
+    art_dhash: e278e079c1b9c2332451228382b912cd12d613c3114f102ed2cf026f427bc247
 - card_id: temples_of_the_new_tao
   printing_id: training_grounds_2
   files:
   - role: front
     file: temples_of_the_new_tao.jpg
     sha256: 7ae1eaedacc82d0c453a9e7d75e9227e7d55b8b893ccb7059fa19c2e2e4f6481
+    dhash: b500c4bc9d408318db18db58cf48db6c9846a888b8d8f0dcd754e26ca33890c0
+    art_dhash: e1940715271d331d331d331d172d37250f250f251f25372737273123347170e3
 - card_id: ten_thousand_temples
   printing_id: training_grounds_2
   files:
   - role: front
     file: ten_thousand_temples.jpg
     sha256: 6fc7fbe2df03d56bfc0751b844eba6c6fea4e7867d70315d09aad9d3ab2c5779
+    dhash: 9d04c89cbf00f340ce60f87cc358e7e0c5e0a5d8b8d8e8d8e55ced2cb28090c0
+    art_dhash: e7a0b3a0b7229230bd79bc73b23edb36e124a6a497a987b8c5f087f089f18d65
 - card_id: the_future_is_unwritten
   printing_id: training_grounds_2
   files:
   - role: front
     file: the_future_is_unwritten.jpg
     sha256: b72c48e063ec79f521cba1e154d0b9f236eb343b144bb4457fbc123f4d111e62
+    dhash: c67ec92cbf6099e4ab70acf0eac0fcecde2cdc3cf298f36cf2bceb3ce2dcbed0
+    art_dhash: 5ff23bf13b2ad27adb4849f5ccea9c98bef0da44da457995fce3ce763c263c1d
 - card_id: the_kamis_blessing
   printing_id: training_grounds_2
   files:
   - role: front
     file: the_kamis_blessing.jpg
     sha256: 3a3ae062ccb4c5c073869eaeec1a2182d9516add1b076d1ae037c7f530d85c62
+    dhash: c57ec9bcfe80be60dce0cc6ccc9cecb2d2d2cb6cf298e738eabce63ce6fcfcf0
+    art_dhash: fc707c607e41796138b03cb29822986a98ca9ede9a9c98959a958e18245a34ca
 - card_id: the_peoples_champion
   printing_id: training_grounds_2
   files:
   - role: front
     file: the_peoples_champion.jpg
     sha256: 5e433bdba4a11d0474a1333865fc4640fbef96cf4fa01773b5539ddd490d8b35
+    dhash: c2acc99cff00cb00de92d432d432a4caa46abc36fce4fd6cf52ce5bce0f0bcd1
+    art_dhash: b9e49389966934c92c092c886c184c592c782c94cc83cccac9a4eb14ce54d859
 - card_id: threads_of_fate
   printing_id: training_grounds_2
   files:
   - role: front
     file: threads_of_fate.jpg
     sha256: f90359b6d65ab3370d7546888a242b8e68068ef7c68739f2db67e32a6aa2a212
+    dhash: c61ee15cbf00ee70cd70da7cf83ce46ce468e738f29ce9a4c5bce1fce2fcbce0
+    art_dhash: de288da89b38b678d928b62cb434f436b51eb21ab05eb05eccd2cc45dc7d8d7e
 - card_id: to_do_what_we_must
   printing_id: training_grounds_2
   files:
   - role: front
     file: to_do_what_we_must.jpg
     sha256: 520dc8a69f958d3cc29195ea298758a59255d85be8bdfb69d9d91aaf07e5d688
+    dhash: 868cc4acff00f6c0e652c598b9d0ecd2d4469fb4ece4d6d4f954c51ce4f0bef0
+    art_dhash: af10ece5dac9ad255609c6cc9bdcad59f949d2ecd2f9b9d99ccda8eda4636f29
 - card_id: togashi_ieshige_experienced
   printing_id: training_grounds_2
   files:
   - role: front
     file: togashi_ieshige_experienced.jpg
     sha256: c2e48de0b4b54e45542c3b0c222029fc3eb489a483e7fa841ddd8522417d3d1b
+    dhash: a920b2328b248cc68b2e9aee89c6998ea1368966e4a4eb6cccb4e9bcad34a924
+    art_dhash: 2cc3d9459226b732b63236b331b331f331e331c3b1c3a382a3a6d1054b3d27db
 - card_id: togashi_kazuki
   printing_id: training_grounds_2
   files:
   - role: front
     file: togashi_kazuki.jpg
     sha256: c06ed02e86901a3b54d2a0769169938139390e53c8077b5e5311af3b4c93a787
+    dhash: a960b1529a44a552be2a9e2c9634a7b2b3969464e2a0ed5cca9cc17ce150a964
+    art_dhash: c949dde0ddbcbeb4ef361e1f753774774e5b6c9bc991aea8aab4d599c3c961ab
 - card_id: togashi_masujiro
   printing_id: training_grounds_2
   files:
   - role: front
     file: togashi_masujiro.jpg
     sha256: 2892c9f98a403d0b06c5cf89c4ebe421362f3541c2ff97ba1832230fb235d8e9
+    dhash: a920b2b2bf24bf1ebd0cb19cb19cb18ea51e8924e6a0c92ce2bce53ce920a924
+    art_dhash: ff9edf96bf17fb07f9177987418f698f49cf798ff187539265924d5f5a1b5c9b
 - card_id: togashi_razan
   printing_id: training_grounds_2
   files:
   - role: front
     file: togashi_razan.jpg
     sha256: 6c3a789f1dde8f1678698df2051bbd65453bf83e6a3c32a67d59f6289e410c74
+    dhash: a960b1728b64b332a33a8f8e9f86b962a332a964e2a0e334c53cc514e170a964
+    art_dhash: 6b29433dc335b332a39e158f1dc77d837f837b23bb63b962b174d334c3386619
 - card_id: togashi_satsu_experienced_2
   printing_id: training_grounds_2
   files:
   - role: front
     file: togashi_satsu_experienced_2.jpg
     sha256: 70b66fb7109c3720be54c1508df1145f28e93bd571ee27b05e3ad784c18ce351
+    dhash: a920b1728b24b8e6892a8b269d648cc6a9b69934e6a0cd3cc954cddced78a924
+    art_dhash: 6a5b5a759b359b339bb31393531339a339233937b957b8d398dbdbdbd1986953
 - card_id: tomodachi
   printing_id: training_grounds_2
   files:
   - role: front
     file: tomodachi.jpg
     sha256: f5fbbbfa707c83f8a9017036411038e011d52178748d9be7e55dfb94bce9f29a
+    dhash: 8d1ef170cf84bff0fff0ff64f4fcfc5cf864f960e330c17cc05ce478f0f094f2
+    art_dhash: fff8fff8fff8fbf8fef87f605b61e973e8dfe4e7f453dc4ffea6f2a3f1b9f079
 - card_id: tower_of_the_ningyo
   printing_id: training_grounds_2
   files:
   - role: front
     file: tower_of_the_ningyo.jpg
     sha256: ee9eb0e842989da5308a3140a672768e8888d660a8a9ef8f910a8a6813359f5b
+    dhash: 9a58c4b8bf06ff60e0bcd132c860c662c3e8b338db1ce4d4cd5ce558c32c34c0
+    art_dhash: f7801b21cf38b09a885fe15b6499ab308c38363190701c740c788d71836c13e7
 - card_id: tsuma_dojo
   printing_id: training_grounds_2
   files:
   - role: front
     file: tsuma_dojo.jpg
     sha256: 37be304e9c8112d2d271b12ee550f98811b42629c557ed00b71728eb4f12e652
+    dhash: 9a58c178bf26bc66ec12fd0ad3caf9e2bbe69b24db14ecd4c45cea4ccb2cb4c0
+    art_dhash: c181d871f8f19708381ab50afd06be847fa463e466e447d171f171e173714bf1
 - card_id: tsuno_swamps
   printing_id: training_grounds_2
   files:
   - role: front
     file: tsuno_swamps.jpg
     sha256: 2d24b16e0d5ac161d74febe46c3b8b92e54fd58001bc154af9a427760497d4be
+    dhash: 9404c2bc9f06b7ea9ea6b1f2af5ebbb8834aa86eb8d8e8d4d62ce19ca50890c0
+    art_dhash: 35f8bfacef719e81e733e06dcb5675edc7659c65a7ddbbdebf16ab1683645c65
 - card_id: tsuruchi_technique
   printing_id: training_grounds_2
   files:
   - role: front
     file: tsuruchi_technique.jpg
     sha256: 8cb9b2f1a1f36f4a23b7f7c1651043db20c5694a357dac52cdcc496eb25500a0
+    dhash: 8e8ec13cff00e6a0f234ce3cce38ee3cef3c9b5cec64f564ea6ce2b8e4e0bcc0
+    art_dhash: ccd0c090e491e219e633862f9e0e9e3eb63c2e3c161ccd1cdc1bf81f9f2f1e4f
 - card_id: venerable_master
   printing_id: training_grounds_2
   files:
   - role: front
     file: venerable_master.jpg
     sha256: 0f5159436df5dd2f8cdca43507f14a4837b14c0acac0f91a9934b02fe4effa29
+    dhash: 9a58c1b8bf069dce9982bcc2b9c6bb969f26923cdb14ecd4d95ccbdccb2c34c0
+    art_dhash: 7dc7bdd5b955b2d1b191b2c9bcc9fdc1f1d7b3c3ed0b5b4b5da179b77f337a13
 - card_id: voice_of_the_emperor
   printing_id: training_grounds_2
   files:
   - role: front
     file: voice_of_the_emperor.jpg
     sha256: b0de0be42aac7fdb7868a23b03382b0de983ca48df7403490da373f57aa613c2
+    dhash: ce8cc4bc8d809be8ab68d74ce344f2ccaa448b24a120a228da4ce208bc20b860
+    art_dhash: e24c6acc2a5c435c43365326730243ca7313431363132b1b0b1b0b338f118711
 - card_id: war_of_silk_and_steel
   printing_id: training_grounds_2
   files:
   - role: front
     file: war_of_silk_and_steel.jpg
     sha256: 7254d6118e3ab8bc084694bf7ac1200b3c9f04037357e345843eefb71df9d4a1
+    dhash: bde0c8bcab8eb43ab6da919a94beb8be8a8681c6bda0ed78e49ce158a8889454
+    art_dhash: 98beec15f8046e0d64c46a2e318c219e2d9529d369db315f628f538c134d12c1
 - card_id: weigh_the_cost
   printing_id: training_grounds_2
   files:
   - role: front
     file: weigh_the_cost.jpg
     sha256: c8a38a2f71437ab61d8be0395777e2680654257fcb9fa4f6d3687ed7508aef9f
+    dhash: c8ece198bf009db0da38d2f8d0f8d1f2d8f29ab4ece4ed54f754d984e4f0ba84
+    art_dhash: 3d9cb99cba9aba1cb2bca2fca4fca2bea69ca0dcb19eb1b8a0dcb2f8a0f830b8
 - card_id: well_laid_plans
   printing_id: training_grounds_2
   files:
   - role: front
     file: well_laid_plans.jpg
     sha256: 4d773b95a781c97f5527f0dc9590833c214d57528daad565dcd8922bdd969449
+    dhash: 868cc278ff00fe38f250d82cf59cf10ed866f22cece4ea14e67ce25ce0f0bec0
+    art_dhash: ef0cfb5eee1be659b1d1f2d7b4272c57e99fca97aa96a34fa053b453b071b633
 - card_id: will_of_the_elements
   printing_id: training_grounds_2
   files:
   - role: front
     file: will_of_the_elements.jpg
     sha256: b5bf8a0a4a4a5ecb092c436d240c6f2bcf7098b7589a021fd73452523e45cf1d
+    dhash: 84fcc53cff00e70cc38cdb0ccdbccf12cd06e614f298f144cc2cf50cc6dcbce0
+    art_dhash: eb265702db038947a68eb78f17071ac74866599a9b981d091f299b43990b8c1b
 - card_id: wisdom_gained
   printing_id: training_grounds_2
   files:
   - role: front
     file: wisdom_gained.jpg
     sha256: 015eeb62a69e3ac8b3cdd25713a0237592f437f38a3c78f5b0034966d50c4d63
+    dhash: bdb0c13cbd0ebf86bb02a972a6a28b529ade8faebda2e59ce138e0b8a8989c54
+    art_dhash: 6f81ff80ff80f780f3a8f124d128ed14ccd4ccdaccea95ee9169f76a328f0e4f
 - card_id: wisdom_of_the_keepers
   printing_id: training_grounds_2
   files:
   - role: front
     file: wisdom_of_the_keepers.jpg
     sha256: 2a7bd3beddbe09886e1f0d7c7dacff490d4e96b95db78b9e25450ddc1f4b5501
+    dhash: dd84c2ac97169716ac8aadcab55a9ecaacae8ebabda0e2b8d59ce964a8889ee4
+    art_dhash: 6f8b6d239fa79da69d469dc69954e948e8caeb2a6cce4cceb4c698d5d8b45c97
 - card_id: yogen
   printing_id: training_grounds_2
   files:
   - role: front
     file: yogen.jpg
     sha256: e63e46257093feef9d70db7bc06b736cc37307a4f020724e51b28f8de62ccd80
+    dhash: 891ef0f0cf84b07eb7fc8f7cbcfcfe58f9a4e968e330e97cc8dce95cf8d094f2
+    art_dhash: 75bfc17faafbf5ffebfb177f577feb7ff8ded46fb673dd4ee544f353e1d180d1

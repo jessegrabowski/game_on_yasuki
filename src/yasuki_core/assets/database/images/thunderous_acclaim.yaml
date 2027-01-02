@@ -6,927 +6,1237 @@ images:
   - role: front
     file: a_breed_apart.jpg
     sha256: a69cd653e06ee912416fe62f20b4328762d269e92715ee0f930792d2a0057aa9
+    dhash: f12cf1dcf5c2f7e0f6f0e7dcd3a089f08f20f700d540d4c0f570f620fe80772d
+    art_dhash: f0e3e8d9ede1cf70eb70aee0eeecefdac7c683ea83e823a013d0a1f011d986b0
 - card_id: a_vision_imparted
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: a_vision_imparted.jpg
     sha256: 99adcd68887989e4a6b8479a8f2a9a1bede0c328517b2f730665a36eb24d7940
+    dhash: b1c4a4bcab58aee8b4b8923e859a869687b8c69acdd6cd8acdaec9e2c7d864d9
+    art_dhash: 4d2c4f6c4e6c4eec4cfc6cbc28bc7c3c263ea31f1f9d8d8d46960c932c8918c4
 - card_id: accepting_the_choice
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: accepting_the_choice.jpg
     sha256: 930a3fcce2f3667ee639329744d23ef091579a372f437e88d45a9d1c30535dfe
+    dhash: f954e2ce9a26833eaf0e8f0ecf0e803e8f2ef700ed60fad0f150f920fe806729
+    art_dhash: 9a169626973697368b3c8b164a065a0ede879f079f078705092f083f003f003f
 - card_id: akodo_kano_master_tactician_experienced_2
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: akodo_kano_master_tactician_experienced_2.jpg
     sha256: 36c027fbf6e2c1eee0b5c199259441c76d49e5d404ac2f251422aa3da97a7e47
+    dhash: 8973b972ee84c132c138c53ca11cf81cbc94fd44f290c268f478f870f4e0f270
+    art_dhash: bf04ce0ac5ba073b011883b88130c5344b1c411c610c410c500ed85e5c9e7896
 - card_id: akodo_naotaka
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: akodo_naotaka.jpg
     sha256: 2d674934b009b3cfe772ab75b6831f1f4730549e4ee92b3492028f084e913404
+    dhash: 8cd3ad328c648c688de0c5e09be2d9e2d972e948f278d4b0f038f870f0e0f210
+    art_dhash: 5c6618613a302c6c2cc4a9f0a9e88b3c8be08bd883e397e393f3b371997198f2
 - card_id: akodo_toshigure
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: akodo_toshigure.jpg
     sha256: 8de9c7d94c8a563bbfb28ca96663ae59a39c10e94f93aebd7e0b9dbf89cc6709
+    dhash: 8ca3af12df8e8b0e879eee8ea5869d169056e944f278d270d0b0d034f8a0f210
+    art_dhash: 9a8777142b0e5b0e1d8b2f1e0f9f4e8ecfa76d836d03a9938d13150612561416
 - card_id: amethyst_adjunct
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: amethyst_adjunct.jpg
     sha256: 504e46fc6e3b9d99da00580fc9b3ff3f07559571983f69bbd35ba3d24bce5134
+    dhash: f514e29cff48ff98fc80f282f680d3c0ef00f700c924cc90d440f4a0fe806f29
+    art_dhash: f9ccd68cef5457a4ff8cfe1a7c84bdc0f2c1ea89ec916788a70aa6e06740d720
 - card_id: an_honored_guest
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: an_honored_guest.jpg
     sha256: a5882bfa458e03d5950f61008ec4b9af35d03a847f4d715006571968cc024d73
+    dhash: f394e6cc9700979897189f78a718be1eee22c5ccd768d5a0ed10e968fe80672d
+    art_dhash: 6f017f00375037d82f987fac2fac272c3d1c2f2c4f2c4f1c6e4c7cb7724dd619
 - card_id: architect
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: architect.jpg
     sha256: a1fdf9b4a4b33f5149394e2d91648a0088fcf532f068ac069f788b8888c4c5a8
+    dhash: baf2ea6adf4c8f9e8e188b2acbc6c39caf22e338c6ace098cdf4e130f330f2b4
+    art_dhash: 1b261d8f1c4b0feb1f8b1e8f5e1e1d1e1c1e960ea2763331334156c57647a787
 - card_id: asako_kazuki
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: asako_kazuki.jpg
     sha256: b47b3c1532d197d495ca9441c15eff3403126ed8fadb805b68067da62da5c905
+    dhash: bcd3b512eaf0b630b628b6ca96229e2498bcdd48f278e178c278c0acf568f330
+    art_dhash: 51f8d6d8f631767566282e296ec966cb2ee1aea3ae212e202e222e367a341994
 - card_id: asako_nashimoto
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: asako_nashimoto.jpg
     sha256: 37733ef193100153df6b7eca938793b78cda16cad82c5afae8590dcc13b29c2f
+    dhash: baa3b63ac5f4d1f8dc54b334e9d88aea9ceced60f278d130eab8f934f8c0f210
+    art_dhash: 9df2a75aa1f8cd68b8f39cd7a66da3292b19e189a9cc4a698acd3acc95662aec
 - card_id: ashigaru_farmland
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: ashigaru_farmland.jpg
     sha256: c89f2fb180a89057de0f8ff633854a61ac99f17c6602b093f76b588f3aab604e
+    dhash: b6dae30ab604f9009d80eb84a804c90c9b20e320caacc554e1e8d144f528f2b4
+    art_dhash: 4293ce06fc61e290b100f8007e0238c033d2768ad2a2c912d022d867adc731a7
 - card_id: ashigaru_gunso
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: ashigaru_gunso.jpg
     sha256: 17ddc7e2292cfb3bf191b0fa81b342191364efa98e29424e37a9b40017068197
+    dhash: b272b192d118cb18e70ee30ef0cea3869c0cfd48f2b8f750ed28f964e550f230
+    art_dhash: 6318411c9318950c9b0fca06c70ee72ef326f006f0c6e1c667878f87164e7888
 - card_id: bamboo_irrigation
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: bamboo_irrigation.jpg
     sha256: 69d6baf7f1304d0664472636a05962ed8a0beab1b7ec5fca73887f95c5b2a227
+    dhash: aad0eb3afdbcf03edf0ec716f5728fe69b22e320c6acd9c4c130f120f320f2b4
+    art_dhash: 97be07dcbdb7b4efe017ee1f6f163bc71fef0f0aaf5bcd19a93be96d9bb79ff3
 - card_id: banished_experienced
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: banished_experienced.jpg
     sha256: a70395786d91288ecc9fabc537dc67fa9d51a78f36d9178fe9957185556f31fd
+    dhash: baf2b072d32ef994b8b0f9d8f0e4e02ae148fd48f270d660ee88ea28f880e210
+    art_dhash: b737c387d196789638d43ab4fb99f15cb0d8f6aee8a7cca3e02ee895e86de145
 - card_id: battlefield_challenge
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: battlefield_challenge.jpg
     sha256: 4ac12a501acccb58adcbad02bb52b3b220ca9e1c2865db77ad53bfc1c481eed6
+    dhash: ebbce694f1dab288c398c70cc70ea320fb80f700caa8e2d8d494f520fe806b29
+    art_dhash: e568f1c9f1cc648c648c120e034ca7cc8f0e8e078c070d070e044634d641c394
 - card_id: bayushi_chizuken
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: bayushi_chizuken.jpg
     sha256: c2ef59410360a6d951f6da80df509fb7e85d78dd2648320882288f115696831b
+    dhash: 9d529d128e7892f2857085d688528162e9b0cda8e0b8f160f8f0e9a8f8a0f230
+    art_dhash: ba7c0c7e16db02f329f0037a0571097605d60953187910798061c12169b0cbb8
 - card_id: bayushi_fuyuko_experienced
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: bayushi_fuyuko_experienced.jpg
     sha256: bc8db1024ff7000b1d9e5fa53906d1fe0e31e68a9ba8ce103429f253cedaf630
+    dhash: 9c529f129680e670fa50f642fa68fa60fa10fd40e2f8d120f9d0e9b0f4f0f250
+    art_dhash: ae60a688c4c4c672c270e85176495649f441dc40b460fc60fe60f6d0f2545a10
 - card_id: bayushi_tenburo
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: bayushi_tenburo.jpg
     sha256: e8eb5fbe5ab67983ba7ce8e374a0ffe72e8b69adfd26149c24931fe1d9db8cba
+    dhash: 9ce29f32e6c8a2d092f2c1d0f68ee678cfa4ad68e2d8eb28f3b0f1a0f4e0f210
+    art_dhash: d68c76e836c8076822e923e812d881f181c8dec5e687e749c629ceec9f369f82
 - card_id: be_silent
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: be_silent.jpg
     sha256: 1b7f630ed7a48fb781962465de29e8ec47bc3b281b434bbc357c54e530916d04
+    dhash: fb54f134c71cdf1ccf06c306858495849f04f700c948cea8ecd8e518fe80672d
+    art_dhash: 1f531752a70cb516be0ade0b1f038f038303958311821182018229822d0a25ca
 - card_id: borderless_fields
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: borderless_fields.jpg
     sha256: 8d2b24f249b6dfca395b1a8e89e75dc73e657f144fb89ccc9a24d398189b8510
+    dhash: ab30e69af860fffe9f36cdeae4aacdb0bb22e320cf2ce2c8e4a8f550f320f2b4
+    art_dhash: 3b307078f9e6f9e3e7f47e7b8c39a30f7dc34bd1bbe69aa4489d899489f29898
 - card_id: box_of_secrets
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: box_of_secrets.jpg
     sha256: 86d5dda9b28612705a4353dfa35873f8dff7623429d8575d84dd4dee0049dba9
+    dhash: 9ae29a8afba8edc8cc66bcb89c789e72ef22e328d244fcd0dc34fd30f0b0673d
+    art_dhash: b2ccf3b4f3a8fa8cdbc4c8619c219cb23c9d7c983c52185e9a9c3c593c58de32
 - card_id: caravan_guards
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: caravan_guards.jpg
     sha256: 356a1dccf2b08a870e01c07ab212b0631ba7370f37c67bbcc6c346d9b09e7057
+    dhash: 9aa398c2b5fe99ccda7c8e1cec9cce188e049b30c1f8d250caacc56ce8d8e0d8
+    art_dhash: 6fff63fe33ee32e63247925e865eae5e0e1c4c9edb8e9d1d9c1d1e1c1e121607
 - card_id: caught_among_thieves
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: caught_among_thieves.jpg
     sha256: b20fda81d5132ef5003afb191ce02e31980d3e8ea2f5f4596af69475974e730c
+    dhash: fadce2aae5d8ce58dd68bb60f3d4dbc0df28c54cfd50d144ef30f940eea07b29
+    art_dhash: c14c6d4c8dcc0c6c8e6c9c68bd3ebd68f370333033121392e3d2e3c0b1c89ce9
 - card_id: chuda_teraiko
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: chuda_teraiko.jpg
     sha256: 00b76f0825995d3a3462e6600eeb9f7a94a35c80c07301d485b659f403ce9d6e
+    dhash: bed3b312ff40ecd0ba68ecfcef08ef0ce654ed48e2b8d3a0f850eabcf0e07211
+    art_dhash: 6f81fe41ebc15ed07ae46ae8e870e8f0e4bcce25ce0dce0cca8fcf4cce4cce54
 - card_id: combat_drill_field
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: combat_drill_field.jpg
     sha256: 7c822f2c0b4b982a654a5d50da32c41965876dce0014ee7a5ba72b34189184e5
+    dhash: a8f8e6cadca6cf16ce16c8c6ad869d069b26e120fca8f4e0f150f120f320f2b4
+    art_dhash: 39e138e13dc13f1136393aa9bc09b809b48bb0cb9cc3b5bb11a359b36df3799b
 - card_id: confounding_departure
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: confounding_departure.jpg
     sha256: daa74c633be3ee90879fa002b6f6b8a5132b7152f5f80265cb2fbffb19ed5011
+    dhash: faa4e49ed1c8b9d0b9f0f3f0a3f0fe40ff20c72ce298cb54f370dcb4fea0772d
+    art_dhash: b1ce69cc91ec31c931caf19873b871f8e3f8e3f863f8d3f8c2d0ee64bc64bc70
 - card_id: conscription_officer
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: conscription_officer.jpg
     sha256: fb70aec31e3f11cffc8a0acd1e8ae98e69c146771744ef8bac77b51fa2b82ec7
+    dhash: 9ed398d28b9289369d16e91eea3efb1eec9cd334c0f8d96cd4acc95ce8d8e0d8
+    art_dhash: 0189139b0bb32b3339333513351fd10fd20fd20d629fe29ee31eb39dea8cd8da
 - card_id: coronation_festival
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: coronation_festival.jpg
     sha256: faf89a93858409bb836a16f18738c670415621ba5be5ee8ff2abcfcf50f3d4e1
+    dhash: b6a4a6cc8f02e942ef02ec0ce088e2cce738c6bec3d2c5dabfa2c9e2c79c64dd
+    art_dhash: 1e802f80d301d845d541e7c1df81df089a06d226c98ce0a4e62ee6c6c2c6c2d4
 - card_id: daidoji_kuraou
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: daidoji_kuraou.jpg
     sha256: 751ae94e0d2553fc119f7de58e9215561ff0f8397e46f9a0cd700e7f01444b28
+    dhash: bcd3b512fceafce0ac78ecb0f5f2daf2dee2ed4af2f8d870f9d8cb94e9607211
+    art_dhash: f4e3fce6f4c4f4e074f0a878ed38ec30ecb0adf0b5f2b9d3b6f1b4f1d6e17e73
 - card_id: daigotsu_kanpeki_unleashed_experienced_4
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: daigotsu_kanpeki_unleashed_experienced_4.jpg
     sha256: 6760e26880d8c688a7ba8a5c9abb0d92fb520c5f444683c91248c985428c2d37
+    dhash: ad9bb872e57aeb28ef0e8dae9cce8cc6bc42fd48d2d0f9a0f070e890f1e07791
+    art_dhash: 65f9ef098729df09d338d2341c061d271da718871cc71dc71dc75cc75c477d40
 - card_id: daigotsu_onita
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: daigotsu_onita.jpg
     sha256: 72721e341104a6a91bc46cb76e9d719448c225af6b9a10be8a96bf614b718456
+    dhash: bf53b792cd08db88bf18ff00ec60ea36ec42fc48d2d8f930e058e2b0ed787211
+    art_dhash: db48d908db08db883a847f0cfd08bf8a7f40d4c8cd61de739a33518bfd12de62
 - card_id: daigotsu_tomiyama
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: daigotsu_tomiyama.jpg
     sha256: 30a031a569332782178a754f6a0b099a397c861846b101b751e6fb52bd3e12bb
+    dhash: bee3bf0af9d8f150f95891dae6d0aaeae8b6fd60f2b0e0b0ecf0e8a8e0787211
+    art_dhash: 3fc8db78f370a350935cd358b958b1d8b1d986d8ccdad6d956e94ae388f2f8b2
 - card_id: daikura
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: daikura.jpg
     sha256: 28e63a2b4e89bd514a36d291c4dfd18258cd67604e449666190222615f6ec204
+    dhash: bad2e8f2fc3efc5ce47cf13cf732eb12ab22e320fc90f458e870f320f320f2b4
+    art_dhash: dc1df82b793ff89ff837e0cfd873c95fa0bfab07e38fe53c8d3ca6d8f5e5d799
 - card_id: darkness_inside
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: darkness_inside.jpg
     sha256: d419b945a0558787ba5e24bd383b25d1223835669391eaa6d8d5e40f902c339a
+    dhash: f3acf0d8df42dbbadabcd9a8d1c4a2de8f28f700caa0f4b0fd10f550fe806329
+    art_dhash: efb87f595f615b25338db2b8babebabebabc91b491f489caa6ca56cfd44dc64e
 - card_id: dense_jungle
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: dense_jungle.jpg
     sha256: 83a6d451ed90a5d2f9d3ccab8224efbb248f6e6b5f68ff1d5c2ae40b4894f418
+    dhash: f254f1989d80d084d0e4d0ecfe24f858df22c33cd6a8da54d534e9a8f6906b2d
+    art_dhash: 0b809dc03980b1c2a0d2a0d2b0e2b0e6b0e6a5a46fa0f632dc067044f44cf290
 - card_id: dissension_in_command
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: dissension_in_command.jpg
     sha256: 4f2887c3044e90ae9db90c740879488fe83a65a4bf3723165c5f26ec344a8390
+    dhash: f9b0e546ce88cecccec6ec42f570d0c8db04c48cd6a4ed48eb92fb20fe806f2d
+    art_dhash: cf0cce08dacd4ad71ed214c394c3ccc3cc4bdc49d868eb5a999a79d13044a842
 - card_id: distracting_paranoia
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: distracting_paranoia.jpg
     sha256: 4640f58da66ce0d038dfbe526699df2c403c84bfa90040bd193f94859849d361
+    dhash: eaa4e6cef5b0f7c2ef42f4eae648f6c0bf02f700f960d524ca70f920fe807b29
+    art_dhash: b9a4f520f5b8a581e341f343daebdf2bec6968641cc4ce4cc668c66066e176e1
 - card_id: doji_buredo
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: doji_buredo.jpg
     sha256: c6d54dbe93f877653c15cc6af4e6a6b894869453e5acd53edaf93fafca865d39
+    dhash: bcb3b232f714d716db44fb04f394e2d4f34ced40f2f8d8b0e198e3d4e5607211
+    art_dhash: ef1bef0bda129b12af16ae463a46db49b309f38af78ae35ae34ee0dce7cde369
 - card_id: doji_hoshihana
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: doji_hoshihana.jpg
     sha256: 7a9ca72a344ece398285d4f55000f91af41edf49e7fe3a7735eedabf7e4503a8
+    dhash: be73b2928f0e9d9edd90e7568e62f950e958e552f2d8c8b4eaf8eb9cf4906231
+    art_dhash: 8e1f0f071def39bd69b9b9388f9acfdbcc5e0e49aa63aa73ea495148eb48eb49
 - card_id: doji_moro
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: doji_moro.jpg
     sha256: ed62abc2045cdaf5d3aaa6363efa6822e172db74a514a90c1071b92e4f7145da
+    dhash: bbd3b932fc80f490f988fdc0f490ed40e718f940d2dcc8b8e1d8ebb8f8507211
+    art_dhash: f8c0e980f990fd90f9ccf980ed84ddc0f8c8ec906d907d4059404f084f38ee38
 - card_id: exodus_of_the_spider
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: exodus_of_the_spider.jpg
     sha256: d55f12df9a213bb83142a64b2baba45af1321f271eaeed8efd0a2feb98e864cd
+    dhash: aad4a2c6850095809130a948a534f434f73cc69ac9dacdcacba6c9aac6d864dd
+    art_dhash: 0d808f002b406f00218021d22310115c596e5155451a45384429682ba93ae316
 - card_id: fang_of_vengeance
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: fang_of_vengeance.jpg
     sha256: a4c3a2ac5007ba09fa6c0e22b64f5b7d344a3e04f7d46147bc13f3d671a04353
+    dhash: 9ec39b12bffe9df699ecc738e1e2f83cff1ce534c2bceb30d520e590fab0673d
+    art_dhash: ffe37ffd3b7f1de3adfd61bf39ce18728f38878e83e741e1f0f8f07bf23efe0e
 - card_id: fangs_of_the_heavens
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: fangs_of_the_heavens.jpg
     sha256: d3c106a3d61a94d671ab6169a7a9c9543638fbaba493707002f95f0d85dc3248
+    dhash: aed4e246af0af4b8f9e894d2b858bc90855af710caa2d6e4d4a4eda0b4d2e55c
+    art_dhash: 3f895b466cb8ac78c9bcb3ecc7e478992c987cca7a737a4c74c8788a1c8811db
 - card_id: flawless_naginata
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: flawless_naginata.jpg
     sha256: 8ed4e46be89bf426668bd7192e449c0eb1b445ca62dd424c918a09d42f0c6c7f
+    dhash: 9f529892e832f8d2f8d0d9d0f956f934fd22d334d4bcdaa4cf2ce568f2b0733d
+    art_dhash: d879f819d888d889dc89d489d989f14af14ab1dab14bf14bf15af112f073f871
 - card_id: fresh_recruits
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: fresh_recruits.jpg
     sha256: b1bc6c9663b2fbac78687aa9c0ecf13d6693fdd4755cb32d4cf1c52e9609f493
+    dhash: 9a4399528f0aeb86ec9ac658e8d8e8d2fa86f338c0e8e1b8c8acc95ce8d8e0d8
+    art_dhash: 4f8d3b85d3c7c487cc97e815eadcae1d8895dd94d1f4f1ddb5e99cc1b087e8e7
 - card_id: garrison_hub
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: garrison_hub.jpg
     sha256: 29665027d83bc4d34b5b6709af120be9a672011beec2b56606a0fe64e1fbee9b
+    dhash: b550e392e18ea9028c5284d0a4828c829f22e120caacead8f970fd20f320f2bc
+    art_dhash: 81c5e187a9c7a88381309a68a848984898480848096849a848a098809a809ac0
 - card_id: goju_kenteiru
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: goju_kenteiru.jpg
     sha256: 61ab8078591cf39a0e809cae14fa21d7d98ce1eb65152a6f696f77cc4cbcdd50
+    dhash: bea3b232d2a8f1c0a1928cd8c91cd9469ac6dd40f2b0f970e8f8f8b4e8607211
+    art_dhash: b634a492e5ca62c463306388058808c84a9c9b0c924c91069185b147b4c73697
 - card_id: hasty_defenses
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: hasty_defenses.jpg
     sha256: 57957ff23d3d4348638dcede235ce090900c2e6fcf6a689b4d5c11ab623367d4
+    dhash: b8c0e272bfbceed0e9aaa9aeb32cf73e9f22e320f8a0e4f8e2f0f330f320f2b8
+    art_dhash: efbcdfbffffb5f9bdcecf3c0e3c082b491b7b1a7b5a5e5b7e737672f65b74fbf
 - card_id: heisha
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: heisha.jpg
     sha256: 9692e09c62248de524a1ed2bc4b7738c55b4345ed405dbae4dfcbbdb1c1f40a6
+    dhash: b8d2e0d2e482e3c8f6189ba0baccf908bb22e120ca9cec58c8f4c944f320f2bc
+    art_dhash: 8d018cc165c1afc0cf82c646cc04ec0c3f8c3d94728ae3e36aca7262f92ef384
 - card_id: hida_toranosuke_experienced
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: hida_toranosuke_experienced.jpg
     sha256: 1159c1ac827f9101201dd2c76cdb8772a2e96634d80564386c5b80e753c024e8
+    dhash: bdd2be12ec66f166f1dea1fac2faf0f08cbeff60f2e8e838f930e168f0c0f310
+    art_dhash: ec60ec72d873f277e167e3bee3d661dc61e940e98ab9c2b960db34f818bc2d76
 - card_id: hikahime_sensei
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: hikahime_sensei.jpg
     sha256: aa074d3e0ebb1a889dd6c507495a60eea391911468dff4c6062c0b8592858ab8
+    dhash: f2b4b0cc9324cb24e334f3348b349354c990dd30fd78db14df4ce658fe6072b9
+    art_dhash: 0ac2cec6e6e6a683e0c770e770c7b08bb0d388d394e685e789c7d9c8a1ed41f1
 - card_id: hira_sensei
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: hira_sensei.jpg
     sha256: 67d9487341a7b05880201fcad2864d03c11a7e8f575f2c00ba1628c9879b6839
+    dhash: f96cb81cc404f124f134b46cb8dc999c9af0db10e5b8ee98dea4de48e66872b9
+    art_dhash: 90acd0a6f046f14df1455155515b7f1a791e331cbe3dac7bb4fb94b394f5b8fd
 - card_id: hirakuras_attendant
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: hirakuras_attendant.jpg
     sha256: 79de5f51ebfbc760242eb1b48f1660ff7ff5b6208583fe5975001c967a605182
+    dhash: 9ca39d82ce00c7c0e290e730b3d8d686eda6db20c4d8c6e8e6a8c8bce8d8e8d8
+    art_dhash: 8e01af00aec18cf0c3b0e250ea51e73ae5e2f5f472cc731564818eebcaabd983
 - card_id: ichigo_sensei
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: ichigo_sensei.jpg
     sha256: 24bcee4949060449a0928c0705f990b252710abcc937d04c9878023e58ea6df1
+    dhash: f96cb09c8c3c98f4f83cf8dce87cc87cc0f8d918ee38da44ccd4dd54fe2066b9
+    art_dhash: 040f8cbf8c9e9c9efca2fc82f4cc8c3cfc1af803f407e40fd40fd40fd40fc41f
 - card_id: ikoma_kiyomako
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: ikoma_kiyomako.jpg
     sha256: fed9c428c8464d44e60c370da464a784af629077ba6689c993ab3478b4ef9b13
+    dhash: 8cd3be32fe70f6b2f0b8c27ce246e2c6e27ef54cd2d8e838b938f070e8f0f210
+    art_dhash: fe34fe79bc31b4b5f4b8f0baeab8c63cc357a757c667c657c6e7c6e7cee7e03f
 - card_id: immaterial_weapons
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: immaterial_weapons.jpg
     sha256: 33a26a73bce9b746ffc2eb3ee004d8672ad8379fdca215faaed59580bf6265fa
+    dhash: f874e78cdd7ae930eb08c32cc70ea606ef00f700f948edb0cd34f9a0fe80772d
+    art_dhash: 9c651c3f3c797318db38db08d304c3248330835687268f0def8fe7968ca34d51
 - card_id: inevitable_victory
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: inevitable_victory.jpg
     sha256: 0f08ce0848bc10b870142d07db79d0eab81ecb5dd0a6f3851c337cbd15287010
+    dhash: 9cb29a8293f8b3f699fe8f1eb7e4b9dc9b42d72ce378eb60e8a4e308f0b07339
+    art_dhash: 23fc33dc337e33d7739353fb31fb0c6f572f5b9f2ee6eb70e958796e58e731c1
 - card_id: inexorable_advance
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: inexorable_advance.jpg
     sha256: 1aa704784ed62bb22ca8eb05dd52c7ad2433ebe0ee05f1e6690fd378004e95fb
+    dhash: fab4e68cdededafef0e8fac0fa72d63a9e20f700daa4cd54e958fa90fe806f29
+    art_dhash: cee7fccfbcdf17ff30fef0faf0ee62e0a4d0f4c0f2f1da71fa78aa3c2e3d2e39
 - card_id: intimidation_tactic
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: intimidation_tactic.jpg
     sha256: 793b49e5069f59dcf55de1f1e70739d5bb371c42230c30c12668abadc62a656a
+    dhash: f5acf6cc99a89de48cea84e4a16ea4ccaf26f700fa80fad0edc4e950fe806b29
+    art_dhash: 39bc199421c52de039e2187518ed2cad4caf2daa41734175c9654ade4aca4ee2
 - card_id: isawa_fujisawa
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: isawa_fujisawa.jpg
     sha256: ba5f5ae318a16b58391231c9db793398bb8ecd83d748dba34bb6cd85a553bd59
+    dhash: bcd3b652bda6faceb70ef9c6994ce4ccfa4cef48c2e8f258c2b8e8a8e8e8e658
+    art_dhash: 5fa579a73a85be877643f74bf687ec8bbb4eb96e396c18ee9cede08cb2acf84c
 - card_id: isawa_hibana_experienced
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: isawa_hibana_experienced.jpg
     sha256: f1b1f85bcaea60030158600813cb6645b6f35cefa0d7fab0fb29d48127ac12cc
+    dhash: be43b372cd42ca62f446e796f2d8a118ccf2ea48c2b8d2a4eab8e0b8e478f210
+    art_dhash: c855d942934a9e6bf46bd4e2d546cf2bc29dd0dae2cae25e691c89999df8cc9a
 - card_id: isawa_nobuo
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: isawa_nobuo.jpg
     sha256: 9f788d2ee9c16df0aef5d19cb9fc442cbcfa5b16a55edd138b3deb01c4408446
+    dhash: bee3b332fec2be48d970dc70ccf2f878d43ed948c2a8f330dabce9bce068f210
+    art_dhash: ff81fec0fe48f64850e8d9b8b97898789c78acf998f1d879f838e438ac39b81e
 - card_id: isolated_farmlands
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: isolated_farmlands.jpg
     sha256: 7ab9d550526b41a1a48342aac9e99512f67b4c309a1c4dfb283ceae9da1f4105
+    dhash: b9aaef3ae670be609e0ec590fd38b9188b22e320d19cd6c4d1b4d964f720f2bc
+    art_dhash: 9fe88638e7b0fc66f8b0f63077633c0f1e0f198e8d9d0c167c28f9a2f91c7988
 - card_id: ivory_ascendance
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: ivory_ascendance.jpg
     sha256: b3b45f7cf6fd0f2d1be2c948408c4dd885f97d53c0b65f258416f80e5044f284
+    dhash: f6d4f39cacb8be949ef4babcb830f978fb20e700e2a8ee20d924d544fe806329
+    art_dhash: 59f85ddc3cdc5cda749a7e5a3cda2dd62cbef495709e70ba7a387838f879f939
 - card_id: junghar_regulars
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: junghar_regulars.jpg
     sha256: 096b8f4264328a54a22cb6c05d0748b5caba320c609a6211acc812af26cbb4b7
+    dhash: 9d639992b36e916ecd5ec9bea66c8ccceee8d320c0f8e558e4b8cd8ce8d8e0d8
+    art_dhash: f367f3673567a50bd519995d98de91be99bd49ac6e662fd61ce45ee4def8da55
 - card_id: kaiu_gizen
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: kaiu_gizen.jpg
     sha256: ad52824d7f6740ed88621b8fd841f1c7f444b5bdd5cd4db640c134afcccd968f
+    dhash: 9e42b932e132b112b03a89dce18ee9acec8cd940e2b8f070f868f870f4e0f330
+    art_dhash: 6192e333c31329132d116038727a1b4e9c96cb87c187f1c7c1a7d1a4ed25e1cf
 - card_id: kaiu_otogou
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: kaiu_otogou.jpg
     sha256: 89f8e992c2d6ed9cc414918f5766f9febbccb980624872a2af3294b9e37eb150
+    dhash: 9ec2bb32c890c8bac8aca0b8b830be38ae3ce908f2f8f870f030da74e148e138
+    art_dhash: d2909a981ab888a899a898aaf1a9e179649d749079b870b85c28de685a2c5a28
 - card_id: kakita_iwari
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: kakita_iwari.jpg
     sha256: 3f2e9403171acc32c6edbaa33353ff520f190f63774b1fa7501cbf6f309d4dc9
+    dhash: bdd3b1b2bf60ff30de12ea1ca9489c70aec88f68d2dcdaa0f15cc9dce2787251
+    art_dhash: 7ee07e307f30bf30bf39be11dc96d21e555c754c310ebd4c18741c285cca4e4a
 - card_id: kakita_shinichi_experienced
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: kakita_shinichi_experienced.jpg
     sha256: 092929683557eb9d59aa1e2d026d2097150c55697713827aee3ffef76621381c
+    dhash: ba71b732919881b28c7eb05e9216f26ea0aee148d2f8eaf8d8b4ebb8fa707351
+    art_dhash: c3881398113801bb297338678878f05f62576a950717d257e6f764e650a583bf
 - card_id: kanos_tessen
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: kanos_tessen.jpg
     sha256: f94f38735e3dd429535173c25eafafa13fca0728c0e72222589c727b8a28c180
+    dhash: 9a629b92be00b920a94acf04de00b000871ec71ccaa4c88cd754d564e2d8633d
+    art_dhash: 7e207e00fe006928f04040b55e155b61de209e029a02ba42a0003c00080a0e4e
 - card_id: kenturo
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: kenturo.jpg
     sha256: 820b500aba4572009f54266be7fc1b0a782cc859276e5019076101b06aefca5f
+    dhash: bad2b0f2d612d60c961c831ccde8c348c490ed48f2b8f6c8ed28f620f330f350
+    art_dhash: 9611a6519e001624140ca62c1b0c431cc3144464d9c8c6e8cb4c2caca9b8d090
 - card_id: kharmas_first_form
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: kharmas_first_form.jpg
     sha256: 11faac9b2157f1b73d3733f1464e502862c7e04ef8ec8438da4ff7155e0d1ee7
+    dhash: ee5ce926b0debc1890de907ed02ec20edb20c22cee48f560e410e850eea86f2d
+    art_dhash: e0cfe0df605e6c1c6d18348f70cf21ce253e145722a7a0972003064fe616e73e
 - card_id: kitsuki_akito
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: kitsuki_akito.jpg
     sha256: db217cf05448da5a1abe10f42e7a0aae83fb84e79461c6d6f47d6fa100157f47
+    dhash: baf1b572bed8bb78f918b938fd38a878b6dcde5cc29cf350c25ce178c8c87211
+    art_dhash: 7eb97cd97ae9736963687358799c7b387738753859385d38d8296c2d6cad3ecc
 - card_id: kitsune_narako
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: kitsune_narako.jpg
     sha256: 561bcf9a52b895097672f70eb04cadf6df7a815df37e702aca16bc56be49e61b
+    dhash: ae52bf12ecf88e0e9e1e8c06c7b2af8ea5c2e950e2e8d470d1bcd534d8e0f230
+    art_dhash: e9fccc749c2add0a3c1f3d171c1f9c879d059f3187934f8b4f8e4dce4dc30de3
 - card_id: kuni_igarasu
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: kuni_igarasu.jpg
     sha256: 5d4984438b45db78f71e66e250b1c87ff30af235b6d2d981ff05d9bf1595eb3f
+    dhash: 9ed2b8b2d930d852a452d65a981cca74e236e968f2f8f970f970fa70f0e0f210
+    art_dhash: 9a31ba1cbb30c8c1a9c348d79651d25d945e9cce19169356da76da166296c476
 - card_id: kuni_soseki
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: kuni_soseki.jpg
     sha256: fccd87d7fca0766644260b89464f66726f3b725c50e680b93d67d7f8202b6379
+    dhash: bef2bb72dc50fdecb272da42b8d8ec5afe5cfd48e2b8d2e0f870f974f060f210
+    art_dhash: dc59bcd3ecf2f9e9f23b727b7a713663fad574d974895a59dc59e41cfcdcfe3e
 - card_id: leave_it_abandoned
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: leave_it_abandoned.jpg
     sha256: df7ad7727dd2ff39204f0b2b611473b3d8ba8fe93dbcc30c0110ab23140cd46c
+    dhash: f954e20cc702b1189932b2f09ab0b8d0bb04f700c8d4f6f0de34e490fe807729
+    art_dhash: a8058601870864a4730c159d3110312075e075f832f836ba74b870dc71d871ea
 - card_id: legion_of_the_ninth_kami
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: legion_of_the_ninth_kami.jpg
     sha256: 216102fb3b251189d478e8810d9170280a4f3c369fb55ba9f676d1cbf21f1628
+    dhash: 98b39cb2f726fb289f30ae30edc2d9868a96db20c4ecea60c8acc9ace8d8e4d8
+    art_dhash: 77a9f726f72477243f303f302fb85e305d325dd0cd41e9d1bbd3bb863293189d
 - card_id: master_bowmans_yumi
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: master_bowmans_yumi.jpg
     sha256: f9fca3025eb58942b268e7d1837f9a1db8e79eb305aae89c3ff10c0a88290fa3
+    dhash: 9b529e72ffd8f798f390f710f238c6e08f18cb1cc6eccc84ca94c6c4f0b0733d
+    art_dhash: ffe87fc87fccf78cf598e2d0e798d798b798b718771c7618e670c6621bc41f8c
 - card_id: matched_daisho
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: matched_daisho.jpg
     sha256: aad202b7c733c1c8c38d9cdd0a1455e481d3442fa64fea0d4aa41a57f33aaa88
+    dhash: 9aa29a82ffa0bf40e20eccbecff68c3ee318c71cc758d274e4a4ed90f0d0673d
+    art_dhash: ff90ff80ffa47f244f40ce00e641907f9cf73c9f3fc38ff3d9fb1c2d0f2e83cc
 - card_id: matsu_hideyuki
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: matsu_hideyuki.jpg
     sha256: 701f72a2968ad8cacaefc6a70c3858a1c75e668579254b2772672b07d3d08751
+    dhash: 8e53ad52a0708942a73ab266ce2cde4c99f0e2c0e278c078f838d834f070f210
+    art_dhash: 48342571a16b09eb0863054d25296063a4639eab9ea69e4c166e98be4df43be8
 - card_id: matsu_kaori
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: matsu_kaori.jpg
     sha256: 01cbe1ed40c36deb7a8c21efcf0cb9ab708070e838c94df2559c42ebe22df477
+    dhash: af53af32e530cf36a966aa3ab4ae86ce8deccd50f2e0e268f830f0f0e0e8f210
+    art_dhash: cd30ed32d9bada329f7319667a253a2d5e3b743e78bd2ad606d60ece0f6e8de2
 - card_id: mess_hall
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: mess_hall.jpg
     sha256: 6d88065db5b26f325363dfa9c125ba58f000eee5197a3ee3c832e799a922cde5
+    dhash: bab0f362dbc2c47cb2b2d6d6d0c48c329b22e120ce4cd2d4c8f4e910f320f2bc
+    art_dhash: 2f7136703360316a1ccd0c75a6b6a65aa4b9adc92ecb24cfa2c72d633d78e11d
 - card_id: mirumoto_higaru_experienced
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: mirumoto_higaru_experienced.jpg
     sha256: 032f7a309b117b88c0665d3f46e7b81bfdcf8c3919a6b2c28ba0df1b2e1f111a
+    dhash: beb1b792f3a0c3188b189270869ab29af89ef190d2f4c8e8f258cb34e1a87211
+    art_dhash: f3e0f3b0c3108519271dab1d8e7c767416b00d9a2c9c267d26dd701d50adb09f
 - card_id: moshi_kyan
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: moshi_kyan.jpg
     sha256: 2f6e5c2442458e4ca72fc07d9f6f03b8b82de5284129809ed6a870ed4b8ddf20
+    dhash: bac2bb32e9c8a590d52cc1fc963cf666e736eb48c2d8f870f4b8e838f4b0f210
+    art_dhash: c9a8d8c8d5586b9a2b9e8b36a32dc3fc4dfe343c765af66ff677f435e52be63e
 - card_id: moto_baatar
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: moto_baatar.jpg
     sha256: d5cb3ba33503d206e0a44229624bcae1072195758df1741ccbe8721927760d63
+    dhash: 9ae3bd328f1ec5c6e390d212d3189344d344fd40d2a8f0d0f160e1f8e0d0e358
+    art_dhash: 0f1f1d9f9587c7cbc587e358d79b9699a65aa629b309a6a25642a746a3447364
 - card_id: narrow_passage
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: narrow_passage.jpg
     sha256: 1cb0f2b54f2682153e6a02eb8776fb3950caf010e083503c5be6ca6a50efdcaa
+    dhash: f264f38cde60dc68dc2acc38ced8e8f8de20c48cdd24d60ccd08e290fe806b2d
+    art_dhash: bfe1b660b261b8f4bcb5b935bdb9bcb99c199d3d1c9c1a4e828ed0c8dc789478
 - card_id: ninube_aitso
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: ninube_aitso.jpg
     sha256: 7249b3dd3ae791d16354c9575c458c08c277005376abb0b9f5f874c129c4d4e3
+    dhash: bb63b992cd9acd42cd32cd0ecc4ec89ed81eed48f2f8f8b0faf0e0b8f8e07211
+    art_dhash: 8d9a8d0a8d0a8d629d329d329d0a9d0e9d2e9c0f9c4b9c9a989e989e981f980f
 - card_id: not_the_end
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: not_the_end.jpg
     sha256: 517d695aaba33e533b570c806bdd6a0e3995d4313b11bb55fb747b31447b0a82
+    dhash: faace1dcc3a6a5569af6d974f9708b268f8ac5ccdaa4ca24e260e538fe80672d
+    art_dhash: c3b393f385a34d6b2f4b3233b6f3b273f25bb95a997cd9f8f8727b335b541993
 - card_id: nourished_by_fallen_leaves
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: nourished_by_fallen_leaves.jpg
     sha256: c602478bc667f4cf62aded550fe1ce6c89ebb73f7733fb9b1a58c3f4ee451f2c
+    dhash: ba7ce7929f28868ca28ea28cad1cc316e798e558e338f260cdb4e958b4d2e558
+    art_dhash: 7e2a3e687dac0ea624c7888fc48f4c8e758cd50e9504d9546b56eb061a4933d5
 - card_id: numinous_mantra
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: numinous_mantra.jpg
     sha256: 28fa787816d9504b3b6a65bfffa5477b44f3933947f2fc92f3905eb0161bcfca
+    dhash: b5bcf48cb8caba5ca3508318e64894a8951cf758da54ca34d9b4eab4b4d2e55c
+    art_dhash: 58b7e0dd724eb256622ec294c3528318060c5f08c9bccd64c4e42d256ab6611e
 - card_id: officers_lodge
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: officers_lodge.jpg
     sha256: f04f4e7d163f707df62eaf9a0d8618d55cd1ea9a7ee61992da994c0b6d5dd26b
+    dhash: b2f2e312b846d0a6fc40f624d43cfc70bb22e330cb6cd6ccd4e8e568f720f2b8
+    art_dhash: 68218c61116b513950b140d56869f8604e444c714e304e894c1a681ce83c7858
 - card_id: ominous_rumors
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: ominous_rumors.jpg
     sha256: 6be964b784b0811976501610b0132a75847892ec023e3c031698acb5b9e34561
+    dhash: f564f39c8c78a598a514ad06eb06dd169e22c5ccd680dcb0d764f560fe807b29
+    art_dhash: 736c1c7c0c7c4c7c4d9ced0acd1acd8a4d0649035b33c313cb07990bb91a7c9a
 - card_id: on_storm_borne_wings
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: on_storm_borne_wings.jpg
     sha256: edea282e4d17d11625b24ea65154b1dbf7bb663bd200080b136eae36028d4161
+    dhash: ba44e912f810f458f928f834fe30fe10c698e518b74aaaa2fa14ea30b4d2e55c
+    art_dhash: f818f808f888ec48e8c8f308fa14d136f132f232fa72fcb9feb9fe3afb1afa98
 - card_id: onyx_ascendance
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: onyx_ascendance.jpg
     sha256: 4ee384b888f1fde5a2027764e5d18401cfd43aa5f516ca0a5a1f6dab58c41128
+    dhash: f6d4f29efda6eb0af608e7a6d126a4aaee22f710d184cb64da94f150fe806729
+    art_dhash: 7483f5d3e927db87d30dc30eef0cee4c4e91cd0b9ba3b2a761a748adcce1cce5
 - card_id: padis_dojo
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: padis_dojo.jpg
     sha256: 473365c99dcbb27d48972a820a4461c46c863948fdab59d03333769d6b8948ad
+    dhash: b0f0e1b2ce24cf808f009fc0ffbcb7a6cf22e320d6a4f464d170d974f120f2b8
+    art_dhash: 19349cb3365b36a01e8015003f003f807f007f807fc07fa8feb3ff8ef393cec9
 - card_id: peaceful_retreat
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: peaceful_retreat.jpg
     sha256: 7521d35689d48a75a4fbd4e8f6e5196eca4a6020f339da5db1c2b0dd88a43a32
+    dhash: a8e0e11ac1b6c0d2c05ae086e304fc04bf26e320c6ace2f0d9b4f520f320f2b8
+    art_dhash: 019b02bd019900da00dc2116014e884a8c4a88d38ad38b918359a701aa21b883
 - card_id: poisoned_shuriken
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: poisoned_shuriken.jpg
     sha256: 0a66c3200a912012f3fca0bdc71e158f2414f2f3703a3e73d75ad9d3815ed3e9
+    dhash: 9e239a92fe709e30ee20ee8ce608e7a0bb02cb1ccb6ceae8e4b0cb14f2a0633d
+    art_dhash: f870fe31da70333036b19c611e30ce10cc82ec8fd48cd6508f6449b0cf816b81
 - card_id: razorfang
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: razorfang.jpg
     sha256: be2e0ec088a0f98fde6eb563b82cd5fe4b270f17d58bd284f8508af25f8ab8b7
+    dhash: 99b39992db98eb80de22fc0af558f59ceb60db28c2b8c8c8c59cc4bce8f8e4d8
+    art_dhash: 93acd3acdba89ea18e22bc23fe297c6de46be258eb48a8dafb96e92ccb78ead0
 - card_id: reinforced_yari
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: reinforced_yari.jpg
     sha256: c8029d0c19ec44de270e373632576837bdb0b442687fecd34e8ef1f853ece3ab
+    dhash: 9a929ac2fc04b814e814c854b844de66d716c31cca54ec40d518e920f4d0673d
+    art_dhash: fc04fc02f816781468156811b85ab85a905a514a5847584254427853ae53b353
 - card_id: rhetorician
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: rhetorician.jpg
     sha256: f9031a0586afc35cfd63fedd77864e5da2b432e592838e87b2f98ba2f3d38796
+    dhash: b342f3b2a56283949124bbacbb80c6029f22e320d2a4ead8d064f120f320e2bc
+    art_dhash: ad47cd2cd3739ea995a263db73ab7332e0d2e1d6f2d666d4f695d74536419641
 - card_id: ruby_ascendance
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: ruby_ascendance.jpg
     sha256: dc04fd846a6388625b2e0a721768fb88ee44e153a5e445e2385aad0c9c42718e
+    dhash: f6d4f21c86dad2f0e062a066c8de85dccb06c44ce928cc58c490ed48faa07729
+    art_dhash: 03e0c4d92679a6f3f2cc90fae4e1c565c56342dfcadb984e945b146685c8a341
 - card_id: secret_alliances
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: secret_alliances.jpg
     sha256: eb20a287c4c2a81d651344ec537523d013860a852fa521441063a17e2fe93854
+    dhash: f634f31cf1e0f4c0fac0d8c0e9c4a3e4ef28c72cc728c958dab4ea50fe806b29
+    art_dhash: e960e1e0e8c8e5d0f4c0f8e8f6c0d660f2e8b1e891d051c651e243b241e2d7e0
 - card_id: seeking_answers
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: seeking_answers.jpg
     sha256: 91d25156789e0351fe88b9184205337988b0b6aadc5e7d1117e5569bc6181412
+    dhash: b5a4f49cace2bbb29acaf730f738e638e618e518da6ccaa4c554e338b4d2e558
+    art_dhash: 9cb1dce55ce1d3ebe7abf94536c574ceaf54ef12e758e51ecd38ce3a9e34cc30
 - card_id: seppun_omihiru
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: seppun_omihiru.jpg
     sha256: 11a0b7bc43f33b859e522b5a347a18a3c1549b0fe69d9131efd50345b54fba6b
+    dhash: b672b3b2d9fed9feb9fe8cfe86f6e2bef61efd48c2d8d4a0ffa0e520f180e210
+    art_dhash: 7efbbbffd9cfd9fed1fb79fba9ff8cbf0dff0dff06f78efa4e7e66bff61bfc07
 - card_id: shiba_hano
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: shiba_hano.jpg
     sha256: f695a5672f17a21195be1fe40c232585cbb3914072bef60a57beb231dc18fd22
+    dhash: bb43b132cc68cd20cca2edb0cb9cd39cc70ced40f2f8c928ebb8f974e4e8e358
+    art_dhash: 9c6a886a8d248d208b34cca189a9c8b9cb30cb148b9c8b56f39ce29ceb58c926
 - card_id: shield_of_the_honored_soul
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: shield_of_the_honored_soul.jpg
     sha256: 19502a3a9d1d1bfbf93c4a63e469bf784aa61930c9d54242e96097ab4b3a98d1
+    dhash: 98b29892cc38ca38eb98e338c3b8c338cb1ce1e8c2ecc528d2a4d524f0b0633d
+    art_dhash: 955898389c389ab8d238d2b8d598f198d598d678d338d3b893bc971c9334929e
 - card_id: shinjo_chairei
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: shinjo_chairei.jpg
     sha256: 10b94536930e02ad113e09c33c59f975b6a8e15126bafeb8f579633c4bc48e30
+    dhash: 9b63b712b130a010b386c9eec5a89cbcb4bc9d58f2f8d0f0f8f0e1f4e0e0f210
+    art_dhash: 693b6a3be21a060a7102638363825bcfc9ed8dad8df98cbc29b611be15bc149c
 - card_id: shinjo_tsung_min
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: shinjo_tsung_min.jpg
     sha256: b53f3b486f221d377d11770bdda445c1ca3778f6ed79162bad37d99a66305789
+    dhash: 9ec3ba3a93029242b8d6eab69266a726c566ed68f290f0d0f9f0f0e4f4e0f230
+    art_dhash: a70123016643326132e938d9607552bb53b55277227326a367270d050de38be3
 - card_id: shiotome_patrol
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: shiotome_patrol.jpg
     sha256: 8df05bc97ff37a4c3b471979dbd0456ebbdbf28b8dc6230b32b384fa17b91eed
+    dhash: 9bb399d2dae4c9aea06a889a9d9a8b06831ad328c0b8c758e0b8dd7ce8d8f0d8
+    art_dhash: b5e213f689a1cdaf52314169cb0915990889299c1a9f9b291b212507211d035d
 - card_id: shosuro_kanako
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: shosuro_kanako.jpg
     sha256: 64c6072462d6e0dafa2f5a45e6cbc0e5667a8c91a2c3abf66d83508ce5ff06c6
+    dhash: 9e529d32e56cf0e493ea9df2d9b4e2ccaed8fd40e2b8f970f1e8f9b0f5a0f210
+    art_dhash: c57ef7f6f3e5f0e6b2f3b2e7356918f139f199aa93739655d6c5e2cc4acc5cd8
 - card_id: shosuro_wayari
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: shosuro_wayari.jpg
     sha256: 07636862fd139388b2703256b57015d94c620355170273b5cacf8b01efb1bbc1
+    dhash: be629f528e66c56ef0bed972e2eccce2e8c2e2a4e2d8f130e1f8e1b0f0e0f210
+    art_dhash: 0e615cc6fd6fa76b855ee096c8afd9b9b163e0e6ca7cc8f1cc6689ccd1d9dcc3
 - card_id: soshi_mumoshi
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: soshi_mumoshi.jpg
     sha256: 4ee36443cc9fefc852adc01c5eaf73fe2400d0a82a009e2d3495034c00c913a6
+    dhash: 9ed29e12f63efd78bc32b878a878b4f2b8f8fd78f2f8db60ebe0e1e0e9f8f210
+    art_dhash: ff1ff677fc72fd7c797b7c757cbb593d7078687868784cfa64fd20f958faacef
 - card_id: stepping_behind_the_tapestry
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: stepping_behind_the_tapestry.jpg
     sha256: 5a15b96342b34b2311326cb56b043d7e797d25b2c8d41e8c27df58a3b5b9a568
+    dhash: b9a8e626acb0e0e8e1bac33e8d3c91d8a5dac71cc944ca66c550f210b4d2e558
+    art_dhash: 5b30d9b6c8b9c874c3fc09a191b5c4bbc7bf073b1b3d191e2d8a2fc5a2dac8dd
 - card_id: strength_of_the_torrent
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: strength_of_the_torrent.jpg
     sha256: 9ce3756b6b1a65693105f5c846a386d9b9f60aae980dba26ad8ff596864d9682
+    dhash: f950eba6b8c2f078b8e8be789c48eed0bf80f700d360d6a0d140f920fe806f29
+    art_dhash: 33037dc170687478e070e87479ac75a4746c7e683c6c78655a60ded4cc5866c8
 - card_id: strike_of_the_obsidian_blade
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: strike_of_the_obsidian_blade.jpg
     sha256: 658d16723a3f5f2536799829d08128095f7f056792f5580f4f22aefa5164334b
+    dhash: f954fb92e934e874d320b9ca9f748dc4af86c7a4c5a4dd40ea48f530fea0632d
+    art_dhash: f3a1f2b9d11ed25ea8baae70a3303305b3c1f9c578783e32138a1fa289c28bc3
 - card_id: sundered_blade
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: sundered_blade.jpg
     sha256: d533f8ce0d7ca641c6153b9c3025ba37c4f9e09cae6ebd806cf78cda98cbbec5
+    dhash: f13cf35ce7248e44c7e6c3c4e38683869f86d784cba8c534e6a0e424fe807b2d
+    art_dhash: 6f365f22cfa257241666cc638fe287a687a686c28753c792478d070a03b70b97
 - card_id: swifter_than_sight
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: swifter_than_sight.jpg
     sha256: 551230c4aefe58322506a523bd04167914126921105175f5c38a13592c2d34f1
+    dhash: f3d4e75ce6e0f6a4f4a6f16ab64cb26cbbace704f8a0ce80ce40f9b0fe806729
+    art_dhash: 5db846a572a62ea866baac126c8b2c31b165e975f42b744e7436547666666366
 - card_id: swordcatcher
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: swordcatcher.jpg
     sha256: 458d394ab1bcc79890354bc1d6d94750526eeb1c91b64e61e12d64fb8675a55b
+    dhash: 9a539a72be62bc5af08ab444abc48ec48b02c31cc5acd684d320fb60f0b06339
+    art_dhash: 786d5e627e64784de845e055e091e88dfc54716255c64bc80bc20ee22ee21ae1
 - card_id: tamori_hirakura
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: tamori_hirakura.jpg
     sha256: 431fd1d7ff28d85973ca48fbfa93935cbd5407e32d9f8dea25e1b501727df59b
+    dhash: ac61bb7ad8a4aae8cdcc94d6bf90be82a8f8f968c2e8cb78b050e97cf4507211
+    art_dhash: f36098a2c8a448e4c8ec99ccb8d60cd1a497c49d7d90ff803ea170da58f4e1bc
 - card_id: tamori_mabasu
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: tamori_mabasu.jpg
     sha256: d8ba8b5e5e4b5cbcb66264aefa99124d9c68e85effb3887f2d085a0654acaf2c
+    dhash: bee1b312e8a6fac6db0eebc2e9c0b23efca6ff60c2e8c1ece958f134f0e07211
+    art_dhash: e0a7dab7eacdb2e39b7732168206da43e183c9c058e9d8fe666f338fdce77cb3
 - card_id: terrible_revelations
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: terrible_revelations.jpg
     sha256: d9746100420f6ac4175572fca7adc870f524cfc96dc5b8910e7e2faad8dfb745
+    dhash: a54cf526be24bf26be34f878d978e8d8f418e518e0b8c7d8da24eea8b4d2e558
+    art_dhash: 7e267a22fe2b7e237e23fe23ae1afc3afc3c38fc30dc337cc37cd2ecd4dce0bc
 - card_id: terrorizing_ambush
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: terrorizing_ambush.jpg
     sha256: d55077f18fd08659994aac3744aef2ac0a6358590b44cac5c2445c65a600dfdf
+    dhash: e8a4e24cd618cdcefbb6f3aadbac9e9adf84c48cfe80d2c4e948f9a0fe806b2d
+    art_dhash: 334faf1c8c3c94e79bf399e3d2b2729363954fb59bb7abc7aba62d951ed49f9e
 - card_id: the_dark_swords_lunacy
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: the_dark_swords_lunacy.jpg
     sha256: 494b3cb516ba42d2630d63941c23a920dc53ec089a9b7141894e2aca1c74bdb8
+    dhash: f4dcf286ab86e66e80e890faf972eb3adf20c54ceaa4fa60fd62ecc8fe806b29
+    art_dhash: f3c6729793938ec1ce77c9f440fc02f900f920f9a0f959f0db71db395290b7b0
 - card_id: the_indignity_of_arrest
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: the_indignity_of_arrest.jpg
     sha256: b30f1931002881571097fa546ac312e0d9bf59e1ac84ae8bd694bd0928073dc9
+    dhash: e9d8eca6bcf69ad49a14ae72b62e96329e22e714d574ca9cea58f320fe80772d
+    art_dhash: f9ff1dff7ce338e334da345a341a54894c3d4c296425442566333a3916393631
 - card_id: the_looming_darkness
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: the_looming_darkness.jpg
     sha256: baac92f371067285cd4b88a8224a2cbb6119dbd69fa26028282992cfec054f34
+    dhash: faacecd6d696d696d8ded8cab2e898f09e20e710e278cf2cdd24f540fe806b29
+    art_dhash: 2c93ae93b693b6d294db94deb0d730d734c5b0c5b0c466e66af670fc20783cf0
 - card_id: the_price_of_shame
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: the_price_of_shame.jpg
     sha256: c3f89fba36b09ad29598a6679879692c0584ed30fde34cd4396982b3509ba552
+    dhash: eb94e48ccdc6c44ca60c869e8abc8e588f28f700dd04d2a0d560f560fe80672d
+    art_dhash: 19ca19e3946a496a24678d464f064646268f868f668f169e96b60ccc8c6c2c6c
 - card_id: the_spaces_in_between
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: the_spaces_in_between.jpg
     sha256: a97ecd3f163ccda3651194104be3b95ee7bec94dc2d362a65086e218818dbe07
+    dhash: aa5ce98ab5cc8cd4b8f2ba70baccd5e0e518e518e138eae8e498eaa8b4d2e558
+    art_dhash: e9c665e6acc809da69c858ca7ae972b17471755c749ef2ce73c7eb64aae88bce
 - card_id: the_thundering_death
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: the_thundering_death.jpg
     sha256: 03e87e90ad0ec641b7aba406923d2c75631e8c101beb02718e5300c9bfe1e25c
+    dhash: 9d539ca281e0bb9c97768f9686d2c45a8d3cd328c0e8d4f4d2ecc93ce8d8f0d8
+    art_dhash: 014800e0d38677c83571b72b272359139f9b0ecb0ce90ce98d0d8d17a9171f1e
 - card_id: togashi_tameko
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: togashi_tameko.jpg
     sha256: 70167cc3a8334b39ec4559df7af81dd32d75385fd750d2fb744a036d09ed8dea
+    dhash: acd1b332cdfacfe8cfecf4fee6fed3fc8baced48c298e278d57cd02ce9686251
+    art_dhash: 8ffe9dfa9dec9fec9fee9bec9df4ecf46cfeefffc5ffc77ec2bea3360bbc0fb6
 - card_id: toritaka_suppon
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: toritaka_suppon.jpg
     sha256: d85299abaef956e8fc3dc671e2b27e106042fcbe58e227a84c686f844b0ab61d
+    dhash: 9b52bd12fc60c0d8c9e683f8cdf0cc1e91a6f968e2f8d860f970e974e960f210
+    art_dhash: fb00f862d13892dc96ce99f38ef1d1fc35f804f885f28d358c5d906733e3e5a6
 - card_id: tracing_with_the_mountains_finger
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: tracing_with_the_mountains_finger.jpg
     sha256: 55140c28674f3f0737c8dc2d958c2574162945ba4138b0dde9b0d3122aad40c0
+    dhash: b9c6e61afdc0cfc08de0a86498e08c70c4d0c718e550aa8aeab4eea8a6dae55c
+    art_dhash: de607cc089609fe09fc01fe21de05830d032b864306034e86cfc57f8987098f0
 - card_id: trick_of_moons_light
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: trick_of_moons_light.jpg
     sha256: 93fbe02fea84cd8b25df2aa4716a85501454e3abb3fdc7f3d2b8a088f3fd5370
+    dhash: a8c2a536f9a0d9e0f9d2ed128136c94ec558c51cc2709366dec4f720b4dae55c
+    art_dhash: 6330bbb2b390b3b0b3e1b3e1b351cb915b118b19b31ab394ab34bb27b363bb48
 - card_id: tsuruchi_akira
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: tsuruchi_akira.jpg
     sha256: 2c9180d22bf3a6476156f4e74ebb8751daa246f510b5efe007429ac5b5c1f71f
+    dhash: beb2bb92a546c190f050d440f062e37aec76c948f2f8fc60e8b8e974e968f230
+    art_dhash: cfc54d1689d8c994c3d8b258d059d4d09060f061f0e5e178a25b47334c75dcdd
 - card_id: turquoise_adjunct
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: turquoise_adjunct.jpg
     sha256: 3e8a1b99143d512f7fa03e23b2190bb374cf9ed0c85a7a5c2be093e949444be5
+    dhash: f694e19caf3cb8b8feb0bc3cfe0cecbc9b06ef08e6a8c258c934f6c4ee887329
+    art_dhash: 4f1e7f1e5e1edabebc3c7678f4d0d580d4943c643816bb16fc06dc16c8f50249
 - card_id: unexpected_valor
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: unexpected_valor.jpg
     sha256: f596d9d51934261dc3013a2de71ef0e16262afdb7520639bf32959fbb2a24172
+    dhash: f62cf54cf306e81a828e8336e32cc0c6fb20f700f460e4a8e498e860fe807b2d
+    art_dhash: 6343e307e307d115d11c1a0c42cf82c71713a32b2f25c336425be0d3a8c5c052
 - card_id: unforgivable
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: unforgivable.jpg
     sha256: 173935f19c924b988aa9189e6f6af352ac3f6436e4eabb8c209bdf9a17508cde
+    dhash: fad4f15cf470e53cb464c8c6c8d8f9b8df20f704da20da54c2a0faa0fe806729
+    art_dhash: addaec3aed5cccd4c9b668366472345310c392c3d4c354cc316e993d789d3b39
 - card_id: unseemly_brawl
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: unseemly_brawl.jpg
     sha256: 44f56657ae14bc7dce5c62ab1ade486de9aa78d9b665a823f506202e4827d257
+    dhash: f224f38cf93abeb08b3a832c9e4ceb1adf2af700da54d6a4d714fd80fe80732d
+    art_dhash: e7967139f8347a76ec94ce9dab191b1d63144f3636063645fe4edb1e5b2deb3d
 - card_id: unwanted_tutelage
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: unwanted_tutelage.jpg
     sha256: 4da87d1275c0264f1ae93776251ead4884dff86f6873621edbea3b8eeee7ea19
+    dhash: fa6ce58cf97edcfee3a4d3ecd2f6f3eceb8af700d2e0ebb8e190f914fe807b2d
+    art_dhash: 7db3f36eb935ac6fb8eef275c7848df602e6a7c43277a6f7b7d2d3a7e3f6c3df
 - card_id: utaku_masako
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: utaku_masako.jpg
     sha256: df5d4f290d3d7ee8673c8cf8d06b48a936d56a7862945eb76e933c4d96cba35d
+    dhash: 9ad3b7128804e0ded1aec38e8d08ec2ce738e540e2b8f0f0f970f1f0f4d0f210
+    art_dhash: 1300484840e2c0d3a18fa32f82af93af038e0f8c0d0c0d0c8d2ecd2cca2dc618
 - card_id: utaku_sakiko_experienced
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: utaku_sakiko_experienced.jpg
     sha256: c920cc8a43f5d4b9d610fe81b751cd8876260259c325a4f3536b88cba2329967
+    dhash: 9db3b752e634c070d1f8e932ec309e3c8cbccd40f2e0f8f0f9f0d1b4f8e0e658
+    art_dhash: ce32ca38ca588274b1f0a1f9a159c939c831da71da189c1a3e9e16bc1cbc0c94
 - card_id: utaku_zo_sia
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: utaku_zo_sia.jpg
     sha256: 4934d7e9beefdb5571d0c3714ee303dd2f929f5bff81676cc3cc541a53a07786
+    dhash: 9ad3b512f0f0b072b938b17898e4b9e0f8c8f2d8f0f8d0e8f0e0d1f4e8d0f210
+    art_dhash: e0f6e0f8e07970797879683d623563347b743264bae038e079e0b9f1e8c1f0c4
 - card_id: veil_of_water
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: veil_of_water.jpg
     sha256: b07c7f23be1a3dd4692eadc041a0fedb173835a1976a1112bcd33ace88111da7
+    dhash: bb74f91cbe8cfcc0fcc2acc6b8c6fe2ac71ae518d3d0d2a4e894eb20b4d2e55c
+    art_dhash: fe86fe843e82fc81edc2fdc1f9c9f9c354c759e578d170c374c774a1f426bc0d
 - card_id: venerable_spirit
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: venerable_spirit.jpg
     sha256: 6358cc478646b78e389493a941c4f97d0ab6b8ec0909704be235be467b26c77e
+    dhash: baa2b2b2fe4afc22f8deeb1efb4ef81cf874fd48f2b8e498fd50edb8f620e298
+    art_dhash: fc68fe4bee4bec37fde7f8def8ded99dd21df34ff75d769db89c781cfa765872
 - card_id: veterans_farmland
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: veterans_farmland.jpg
     sha256: 09689d1383ba1d2b103274aa882ee00234560969faccab5f27521124ea191328
+    dhash: b8d0e70af320e440cfc0c6ec9692984abb22e320e378f4b0f574f260f320f2bc
+    art_dhash: 7334e732a7020400cd3098c00cc01fc00eb5beb214e66d9a2c9c36c9edd870d2
 - card_id: village_defenders
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: village_defenders.jpg
     sha256: cef5735cb0019e16c30ee8fa83600ffcc802d23c7a9dfca8d22e7e39b83ba4c1
+    dhash: 9a739912fd46f2e6d6e0d6c8f582a996f098d33cc138daaceaa8e9ace8d8e0d8
+    art_dhash: fd437d23fe22f661b6d0a6d0b654a6d4f6c4f9c1c9a1eda35993d1d1e29ac8dc
 - card_id: virtuous_victory
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: virtuous_victory.jpg
     sha256: f745b13a0a6fd6671a97ae2ad6ed4d3f6f0d91ec47abc9364c2d5510b9badf11
+    dhash: f334f18c9e60f860f268f8e8b2d0e124eb04f700f8a0cd48ee40f8c0fe80672d
+    art_dhash: be80be20fe60f862e058c0ece46cb2b4f8a4d8e8f2c1620862a9c229f952dbe2
 - card_id: walking_with_the_water
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: walking_with_the_water.jpg
     sha256: e7b6f495328ce610a8dc9d64f8daa01c0ee08dc384abc02ebb2df8da6c253f02
+    dhash: f6a4eeaebc80bd449d4a9f9ebe1efd9e9f8ac48cd5e4ed84db20eb54fe807729
+    art_dhash: 790078107c871d465d665d2a1d693d6d1f0f9f8ebb0d6c97f64ef78ebdcd39cd
 - card_id: walls_of_death
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: walls_of_death.jpg
     sha256: 0ac31e16fa519f64cf2c610baaf7d52ae4d523dbbdbd42ebfa920d75c10778a3
+    dhash: f12ce19c87ceb88ec62a946c8e44d2b6cf06e718c4dcd430d124e368fe807729
+    art_dhash: 1fe60fe503c7c383784f8e258f95f6669c2c9c663c6efb3219528c62a2bb95cb
 - card_id: warning_flame
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: warning_flame.jpg
     sha256: 8de4141c4ac3d9a102a7c733591afebd69a57f62c0f23d7162a28037f9053f71
+    dhash: b2b4f24ca60eacfed3dc97349b3adc38d41ee518d7ace268b382f2a0b4d2e55c
+    art_dhash: 6e85cc47cea7c8f7ba5fb27f228f274f6a9a651a2331322db331d93ccc38ac5d
 - card_id: yajinden_sensei
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: yajinden_sensei.jpg
     sha256: 13201f049e10f3b151fd4f0d603d4931f36c1d497786f1911eeefc97238d8e7e
+    dhash: f1b4b08cfb24fb24fb64f1eccdecf574b1c0fb70f9f8ed8cfdc0da40f76066b9
+    art_dhash: fce67cc47cc07ca4fc97fccebcfad8b4e8bca3dce66c6654e6d7e242a8693a1d
 - card_id: yoritomo_kinshikirai
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: yoritomo_kinshikirai.jpg
     sha256: 0bba42f52e5e6ca443804e94350a217a688a0e3bcea40e05dc9954e54caeb9f1
+    dhash: bed29db2ffc0ff28fd44c6ca8b1c8f4cde5cdd4cf2b0f868e4b0e138e5b8f370
+    art_dhash: cbd06f107f28ff2cfb34f966fce6ceca9749238817161a56564f5b4c8e4e1e1e
 - card_id: yoritomo_kyunan
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: yoritomo_kyunan.jpg
     sha256: 5e7e6f9b4b100d6712ad32754558e8b3419f24d206042b5d78f7da86832dd3e8
+    dhash: ba42bf12f3f2c270c0f8e1bc9c3e9c3cce2eed48d26cf678f8b8e838e4e0f650
+    art_dhash: f3fba2f1f27982f687f181f9e07c6b9c50b658373857781e7c1f9c1e8e26cc6f
 - card_id: yoritomo_minoko
   printing_id: thunderous_acclaim
   files:
   - role: front
     file: yoritomo_minoko.jpg
     sha256: 125743f42e8eaea28dce442a7e103e430cb0fc5c8c305f6ed32bb60f983609f9
+    dhash: ba72bf12aee0ade0dcd099d0bb80f282e244fd40e2b8e478f8b8f134e4e8f210
+    art_dhash: dce05cf0187059e03ce0b9d89dc899c413d017c25b807a805283a340e6605722

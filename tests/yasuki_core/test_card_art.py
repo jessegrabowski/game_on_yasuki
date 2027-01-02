@@ -3,6 +3,7 @@ import datetime
 from yasuki_core.card_art import (
     ART_RECTS,
     CustomPrint,
+    art_hash_box,
     art_rect,
     classify,
     cover_crop,
@@ -152,3 +153,10 @@ def test_custom_print_id_is_stable_negative_and_recipe_specific():
     assert custom_print_id(recipe) == custom_print_id(CustomPrint("collision", 100, "ikumu", 200))
     assert custom_print_id(recipe) < 0
     assert custom_print_id(recipe) != custom_print_id(CustomPrint("collision", 100, "ikumu", 201))
+
+
+def test_art_hash_box_trims_the_art_window_to_the_hash_aspect_about_its_center():
+    # A wide window loses width and a tall one loses height, each down to 3:2. The wide window is
+    # 315 pixels tall, so its trimmed width of 472.5 rounds half up, as the browser rounds it.
+    assert art_hash_box((0.1, 0.2, 0.9, 0.5), 750, 1050) == (138, 210, 611, 525)
+    assert art_hash_box((0.3, 0.1, 0.7, 0.9), 750, 1050) == (225, 425, 525, 625)

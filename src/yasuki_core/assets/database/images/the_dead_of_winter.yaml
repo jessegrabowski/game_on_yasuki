@@ -6,975 +6,1301 @@ images:
   - role: front
     file: 1_000_cuts_technique.jpg
     sha256: dcf099eed85be7df9c111cfebd42ea0dc8e6170b4cdda0cdf78f78fb49c99355
+    dhash: f1bce496e63a91769db6cba693e6c1b0cb00e700f560e6b8db10fd20fe806b29
+    art_dhash: d5a94a29c22e732f356f15dd29592db71633d39333e32373c2b38bb309d28bd8
 - card_id: agasha_kamarou
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: agasha_kamarou.jpg
     sha256: eca0807db6a987caaafd7e3ebcea3504344873cf4e202d7feb40bcaad9b840bf
+    dhash: bcd3b532f0f0d2a8d2c8ce04ce92a150fa30fd40d2e8c138f2b8cb38cce0ca74
+    art_dhash: e4e0d098a2a8a62ca6a8b58896ca96449e10da90d40ac8d169506148f230fa70
 - card_id: agasha_kokiden
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: agasha_kokiden.jpg
     sha256: 3f29dd73b1919cc182a5aa10bd0716ecae9fb253fc2233f4b753be2c7bfe540c
+    dhash: bcb3b312f030c810ec81ee80fc949d648c76ed40f2c0c978dab4d928fae0f010
+    art_dhash: e834c438ce78ca04d8c4ccc0dc805c805e91da93749a3c0cbc641cb22c320841
 - card_id: akodo_ebiro
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: akodo_ebiro.jpg
     sha256: 1fc8734ed74661740159e5c071421f9554a7ee0326aadefd59a750f5fbcc52cf
+    dhash: aa73bb329f22b7829b52db4adf4acdd6c3d2c948f2d0d4f8f070c874e0e0f310
+    art_dhash: 2b456ba13f812f8137139353979bb3cbb74b174593659c55c9e393aba3d3c3ed
 - card_id: akodo_raemon
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: akodo_raemon.jpg
     sha256: f431f0430f3383bdff164ba33e260dbae2fc63dbd9aa2b7a2565d09d93219f73
+    dhash: 8cd3bf12e4e0f8f2e8acd8f8dc7ab61895beed50e2e8ec60f038e070e0f0fb10
+    art_dhash: c4e8c1f1e8e5f8ebf8bad99e536498f898faa87c3c386eda365e341c759f879e
 - card_id: akodo_seiichi_experienced
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: akodo_seiichi_experienced.jpg
     sha256: a6201ceafc3b4ecda45a0cf1ee21e846a31012ae73950f16db1664bf18d1e58d
+    dhash: ad53bd72b07ac1b2c6bec474a790a95c9c988d48e2b8d2f0f070f870f0e0f010
+    art_dhash: 70fda07ee0b7899b89b98c99c6a7d45795324692479a470a6b1a69ea2c8c20bc
 - card_id: all_water_flows
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: all_water_flows.jpg
     sha256: 98e9593bd07a42c481db2dd73cae2018b4e128057d18e150066fd4ebfea66a18
+    dhash: b2d4f24caa7292deccacc27afa3afe72e452e550cd2c9af2c920e568f4d0c55c
+    art_dhash: 98389238b23d329f24db08d63995099686dcf479e8e7fa1deab89c51dcf1bc70
 - card_id: ancestral_temple
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: ancestral_temple.jpg
     sha256: 712de98f219dab6216759b0e5b3c39af544a9058faf8997d50c4b76db610d2bd
+    dhash: f4acb48cf22caaaef138f4e4bcd2fa72e732fae0fb20fa00fec0fc10fcd0e2b8
+    art_dhash: e87ef224e62766aa608f6eb0699de97ee8f6ecb4ecd07c597468dab9eb73cd3b
 - card_id: aramasus_vigilance
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: aramasus_vigilance.jpg
     sha256: db6fb144d912a14c6b9ac0b2887a02363761f67b7b018bff00e06f897111743e
+    dhash: b854e19cf96c976c962a99aac90aca5ae98c86acf6b8e2a8e858e118b6a85699
+    art_dhash: 988e12ce3b26d38693c69626926e96748a55c6cdc6e6c6e94689c499c4993099
 - card_id: archery_unit
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: archery_unit.jpg
     sha256: 8866e6b94c5a0ff84f8a9a17ccc16e2b2fdc76b4aba530cfbf3744592e43f5d9
+    dhash: 9ab398d2ce38ca74d1e2c72c963cd2229a64d96ccb78ead8c9acd92ce8d8f0d8
+    art_dhash: 9e189e3c96341e6b20e9b1e1833387a6064e2c5e0cf236343631b6f296723252
 - card_id: armor_of_the_loyal_son
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: armor_of_the_loyal_son.jpg
     sha256: 1197922902564997fae9931970ca3f818dddf15ebfeb7ff705b2e1109c7b6972
+    dhash: 98b29cb2e3c0e7e0e6d0e678e658e64cf12cc738e588f090da90fb50e2b85b39
+    art_dhash: b7c0d7c0d780cbf0cdb0cc90eed8ee78ec78cc3cae2cae28c66cc64ce0dee0ae
 - card_id: asahina_beniha_experienced
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: asahina_beniha_experienced.jpg
     sha256: 8ab371c377133a5b6a7f54ff303b5499de5680b42aae8f4dc50eb2cf4c5783e6
+    dhash: bf53b5129e788e5886588c988c98d5ded5d8ddd8f2e8d2b4d1f4d3acd0a0f330
+    art_dhash: 6a7d2e7d0e7d1e5d8e5d0e5d0c3d169d999d9d9d2edd2edd2f5daddda8cda9cd
 - card_id: asako_hitsuko
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: asako_hitsuko.jpg
     sha256: b1641870bdc3841bf64dd206776539262895dfdb4cdea732325ecd298f5faab1
+    dhash: bc53b71287c4bcf0e8f2a3e6f2f2f37093d8ed48d2e8d138faf0d12ceae0f210
+    art_dhash: 23f81f413ed938e96cb16971f1c1d1e352f0d6f5e2d1a36937e8575923c8a1c8
 - card_id: atone_through_life
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: atone_through_life.jpg
     sha256: e5392dadaac219c526929b1a178577856e540195562f53cde8daa5e40eb48a7c
+    dhash: f4c4e214e1ccd3f88352ac5ea966cb5e9b0cc70cd4d4c504eba0e334fa806b29
+    art_dhash: c5e8c9e46366a3e692ec82f923796749554c606741efdd2b936b134bb31d273e
 - card_id: awed_witness
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: awed_witness.jpg
     sha256: dab5846cbfe3590341c4ce1249a23b503bfe0851812522960f478cadba26881a
+    dhash: fab4f11acc64b902cb10d584a79ce31a9f0ae540d548d4d4d544e520fe805329
+    art_dhash: ac371c32986471417901770886088b08a38cb58b25964d9e4e8bf109961d0615
 - card_id: balance_in_water
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: balance_in_water.jpg
     sha256: 0d202797b209addc1a502d80b4a8309c9660b2a783e5973211a6ec19c9d25269
+    dhash: f61cf3dcbe98beccbbb8fdb0e5b8ce80cf02e360da4cc954ea90f964fe805b29
+    art_dhash: 7ccc7ccc7cac7ca47cc7bf69f39cfb98ed98ed94ed94ed9ced88ced8bc809ec1
 - card_id: bayushi_azumamoru
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: bayushi_azumamoru.jpg
     sha256: 51b384d9aa173fb4cfba7cda5c40766c6bb62b54a38dba52133745d19472dd85
+    dhash: bad29e129f8eb698e32cd764d326d796cacedd60e2f8f930f8a0f9a0e8e0f050
+    art_dhash: bf87bf0ebe8de71b6eb6c754d7759766b664a722a2b3a6b2af9a839a968e96ce
 - card_id: bayushi_jou
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: bayushi_jou.jpg
     sha256: 2def6bfed5b239641785f081c103f2fbd6e25e9219f092177def794c52d17ae9
+    dhash: be7298b2b8b2f5ded4aeac7ec8fe9a78d2faf568f2d0f1b0f1b0f9b0f5d0f310
+    art_dhash: 59b15cb7645ef5ced4c64c2e8ebe69362c5698b79af31a3c122e12feb2fa66f8
 - card_id: bayushi_muhito_experienced_2
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: bayushi_muhito_experienced_2.jpg
     sha256: 0cbb3bb6ca67b23ecae20c3a1a704430ab0950360b289ba8c263fecd423c4571
+    dhash: bd529952f0fcf23ea970fc78f61af31ced1cfc68f2f0c930eaf8f9e0e8f0f250
+    art_dhash: f0d6c0bcb23be27e8b7cd178687878f8f838ec9ee609e60af11af11fd15edd1e
 - card_id: bayushi_saito
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: bayushi_saito.jpg
     sha256: 02901290445013afded5334b238259447f88078a5dd81ff5129441807ebb4ee9
+    dhash: bcd29e92f3befc3ee976e3bcce3ebc72e8fcfd64f2d0f130f9f0e9b0e4a8f310
+    art_dhash: e4bfe3bff73efefefd6ee976ebb6e3b4e336c62e8cbd3c5b7c706c70d8fcf0c6
 - card_id: bestial_rage
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: bestial_rage.jpg
     sha256: e8855282fd3564e0208010ba3b49ae84e6039988ebe8a8200b02f48e3fa121bf
+    dhash: fa74fa9ca8aad66aab52bda2b85cf87cfe0ed714d814e560ea32f924ee885b29
+    art_dhash: 3ee069d051ed866da6d4ae685a687311519155a174ce7a4ef476787ef87eb87c
 - card_id: calculated_offensive
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: calculated_offensive.jpg
     sha256: c800b7f021cbb7d43527f5ad39c633820da498cc1bf106265b94663d18b50d54
+    dhash: f534e0ccfc48f644d71cd704e700de0cff08e700d520d594cb14f460fe805b2d
+    art_dhash: d544d544e844e84ac4caa78abb061f1a2f2a2f4a8e8dc71bce20ce36b616be8c
 - card_id: castle_of_earth
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: castle_of_earth.jpg
     sha256: 50929fcc5cbbdc0f4a1aaf9e7473ae85b1c56a1748b4180e54354cb4e951141e
+    dhash: b2ecf54cacf68ac49b8edaacfae8e95ca59ce550c6accde8ea98e668f4d0c55c
+    art_dhash: d0925afcacd394c630c637a736a7b2c5b6b6b6d6b2d436696a8ad35ecb5e491e
 - card_id: cavalry_for_hire
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: cavalry_for_hire.jpg
     sha256: 8e061284e0336ec7dda24afeb2dc656c57aa97ae47c62d25585cceb5e862982c
+    dhash: 9d53b9d2df9ebf9ae91ec8bc9f1c9d1eb632f964c0f8c54ccdacccace4d8f8d8
+    art_dhash: 3fce7f8c3f8ffb4dbb0ed51fd897f89798363b0f1e1e3b5e28ee69172435f41b
 - card_id: chuda_inisi
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: chuda_inisi.jpg
     sha256: 1635fe1916751201ec6a55f28e4ca5a9fd2b38c581afd924541c3292ff067fe6
+    dhash: bad3b8b2ef20c7c4e126dc66cf22ed88d0eefd48e2b8d1b0f0d0dae0f4d0f110
+    art_dhash: ce21cf20cf0285c4cce64da6ab3698621c668e739b25c9a1cda1ccccc0e6b076
 - card_id: compromised
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: compromised.jpg
     sha256: 544561a7ac0d80418a67a2a1ba7ee26463b187bb08a094ffc9aa0dd83e860f6c
+    dhash: faacf0fc8c769ebab156b436a362cd68df02df10fb20d5a0db64e698fe805b29
+    art_dhash: bd7399333c573cd57a95725b358bc22b8c3b7c1365315771573395669d2898ed
 - card_id: concentrated_fire
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: concentrated_fire.jpg
     sha256: 60a2daaa735646577406f25675aa94c78ca4ffa1386ae9fd2bb6a0eabb50794f
+    dhash: f4dce2ec9378a846fc02f68a8e26ecacfb24e540ca28cec4cab0f4a0fe805b29
+    art_dhash: 094c335a2375186640635141fc15dc85ef45aba5aeab54a7166b5cd744b6f4b6
 - card_id: consumption_by_fire
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: consumption_by_fire.jpg
     sha256: d113a29389ae7e8373e7dd88fef155fe588a536fe7d971e57b4c87ba5a0f6745
+    dhash: b44ce2d6f1f2f9e2afc4ef04e800f040c418e490d734dd54cb24eb58e4d8c558
+    art_dhash: f7e8e5d8f1b1f171f0e33dc35fc2df821f92db02db049000e048e25040482004
 - card_id: controlling_the_seas
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: controlling_the_seas.jpg
     sha256: f0f0c0f61d46bc159d28c7c49aeeaaac8ad59e2fe71637304c6aafb4dcbe69fd
+    dhash: f8ace2a4e51a8e988f0ec72ab38a9ad08b04e320d268f4d0de94ea30fe806b29
+    art_dhash: 648ae50dc50dd54d1e881a878e178b3187290125c70de1a566cf328854c2165e
 - card_id: corrupt_governor
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: corrupt_governor.jpg
     sha256: c0aac3fba80fdabfa2ec3f8e1ebc1998eb76b9baab20ebdd2852061039579279
+    dhash: b454e1acc76ecdaa8e9e8e6ecd8ec9528b22c328cc48f4d0d0e0d124f330fab4
+    art_dhash: 80f70a678a37cbb61f901d9bbd9fde9318d39c721e721f370d8719cf996d9339
 - card_id: crippling_weather
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: crippling_weather.jpg
     sha256: fb6cfc5119b4b4111340c9e57cd3157fba257b40e2dd02c7ea97996b9736d74f
+    dhash: f56ce08c8efcec78f298b28abaaca838db22e540f590f440e950e330fe805b2d
+    art_dhash: 9c881e9ecc36fc30dc54d45ce4d6669564a7358d590d5636d292905d575cbbb8
 - card_id: croplands
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: croplands.jpg
     sha256: 59eefdc46e8febfd29f924b831ce87dbf9b9bfdcc643a39df6edd080f4934e54
+    dhash: f954e4b8ff18ffc0ffe0edbe9caecd9ecf00e540d348da50d6e0f350fa805b2d
+    art_dhash: ce8cff1cff8c7fc4ff408fc0e3a0dcf8c79cd8769b8d3cf339ecb98fdd9ddeda
 - card_id: daidoji_kagami
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: daidoji_kagami.jpg
     sha256: 84db88dea67c69fbc753edb4d7ca77b9b41828170f7ed361548621934b040878
+    dhash: bcc3b532e400ed00ec32cc8ee8d2e94acca8ed68f270f1a8f9d8d294e178f310
+    art_dhash: e448ec12ac24cd089d081c33dcb7dc8fcc85ccadd94bd956d96c9948dd8c9c2c
 - card_id: daidoji_sadayori
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: daidoji_sadayori.jpg
     sha256: f24e88ff6ca1f129c8cb276dc05a4f286515c13053208646b618b933ba2c02f3
+    dhash: bbe3b73ae1b8b1bcf39ce5f8e4d8f4a8b8ccf948f2f0caa8eab8e3dcc548f010
+    art_dhash: 4bf543b061ba63aea39eb78cc36cccf8edd8cc5d88dca9be58ad6c6c70ee78cf
 - card_id: daigotsu_gahseng_experienced
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: daigotsu_gahseng_experienced.jpg
     sha256: d075350f6bc26424172400ac6c20e2ad97dfe755e6a0763ea44ade2058c131ed
+    dhash: bd73b6aa9068c438c23894fcb9eea0c699a4cd48d2a0f070f8d0f0b0f4e0f270
+    art_dhash: 30341464843c04380638862ac67838dab0f4a9a639a65366424706c7038419a6
 - card_id: daigotsu_sahara_experienced
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: daigotsu_sahara_experienced.jpg
     sha256: 68c727f0bc30a06d2d6c0dae254aa116f745af29d358b343c3ef9dbd80ad78fa
+    dhash: bd73b332e63eacdacc9ca5bc833c886c946c9d68e2d8f168f8d0e8b0f4e0f310
+    art_dhash: ed3a2c3b6e5b28de08da8c9e8d9c459c45be913e533e426e416c996d1066142e
 - card_id: daisho
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: daisho.jpg
     sha256: c83c85a1aa2f28a4ac1e1118e8459b67fce46db223a4b3db613287b18d3f996e
+    dhash: 99f29c72c1728f3eb836f93eb9c885eef302c168da3cfa6ce900fd20f0f04b3d
+    art_dhash: c235833183bf113b0f3fba337a37791bf83ef22b70767b864de419f7c0f390eb
 - card_id: dark_oracle_of_fire_experienced_2
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: dark_oracle_of_fire_experienced_2.jpg
     sha256: 5e4639c9e475043263e2a7750f73301532128e5ad132ecd955cf2c2713c2dab3
+    dhash: a8cce2d6dac2fb20db50fc60dd34db189b2ad320d2ace438dcb4fb60f320f2b4
+    art_dhash: 36c0b7e2b6e0f6f07730a714a55076287f28d530ec76e87b7b3b7b1a7a5a769e
 - card_id: dependable_gear
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: dependable_gear.jpg
     sha256: 3541cadbc9ef549503266acbe35d388f96d45014b12f8a235f1e1899acf31006
+    dhash: 9c529ae283608138929aa59ee39cc39ccb3cc168da2cd2a4cab0e518f0b05b3d
+    art_dhash: 07e007b003220110112c120c264c258f69ca49cecb8ecbcac3ca93ce839e93be
 - card_id: doji_nukada
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: doji_nukada.jpg
     sha256: 1e12cb22adc88e5ca56f54712a4a40a6b47905c84b261bad21b691d3217665ee
+    dhash: bcd3b272e498c69cec1ce71ce358e96cf0ece350e2d8c8f0f8d0eaf4c178f310
+    art_dhash: e4d8d4d8d6dc8c94d49cc63c8c0ce6144f1467586778caf2d56cf926e2ec30ee
 - card_id: doji_shikatsu
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: doji_shikatsu.jpg
     sha256: cc61c113a71017be5c30c4af6bbb000fef3fe964fe2e0de16b257ffa144f8411
+    dhash: bcf3b252fdb2fdd0f8e2f4e0f9b0db18de48ea48f2d8c0b8e378f5d0f0b0f230
+    art_dhash: fc91fd13fd90fdd0f562f9e2fca2f2e0ece2f9f0ebd0fb18db18ba08ae28ae4c
 - card_id: draw_attention
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: draw_attention.jpg
     sha256: 3cd91ff50a5866a8283b0a3ed120bd7c431b58ffbbcd562e6fe4a983458d23fd
+    dhash: f654f11c9e1e9cbe9c6ab962e9c2edd0bf00e700d764daa0e658efa8fe806b29
+    art_dhash: b98c3e0c1b1d391bbdba19ba3a6639747d6951f2d5e2d5c1cdc3c9f29de8dda0
 - card_id: drawing_the_void
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: drawing_the_void.jpg
     sha256: eaa50e6592142cd5221adf041fd1e4699c78576c10ed55f0acbd234e9c892899
+    dhash: b6c4f2bcc61ab22aee36a6f4f376c7c8c710e4d0e238d030d4c4e890e4d0c55c
+    art_dhash: bc199c1dcc8de63de617f417b53bdc2f4e5a569967b3e572c76f87489d841780
 - card_id: ekibyogamis_spite
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: ekibyogamis_spite.jpg
     sha256: eeee255f924cf35c2be7e2fd3328628a8655bbb5fe6118ec3fdac6f7ae09e5c8
+    dhash: b254a2ccfc00c400c3a2a0c286cc8e589e04f730ec60dc1ec62e8c2684ece8bc
+    art_dhash: 7a027424f480a8208d00c7a085a00cb040d0c2c506c68ece044e94693a6c7207
 - card_id: embassy_of_the_crane
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: embassy_of_the_crane.jpg
     sha256: ffba409e26a414fb27b32a3e0161a65f8ad9a62e4633f0800280bec8d779d0f9
+    dhash: f4d4c26cf03cf81cc87a9abadcba999ab3dcc4dcf258e548cbbceaa8b6d8d4d8
+    art_dhash: fd15de01b6138e3361abcd4fc9174c953292991bcf1fcf37de578c535853b8d9
 - card_id: endless_stamina
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: endless_stamina.jpg
     sha256: 323d9f98fb58b0acf4fac8939e07c65f18a933f891f14ec1dfc3aefd781e4e5b
+    dhash: f56cf30c927492e4c0f4cf34c294d2f4cf04ef08c4a4caa4cd20ed40fe80532d
+    art_dhash: e64e325a36d236d2a6d076da92d28cb28b3a8d1a915a849a96da92fab672a67e
 - card_id: favor_of_artisans
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: favor_of_artisans.jpg
     sha256: 12c4085986f7874ca8d95e357bd83eeb52ad7c21b2f86618c6176a9856696147
+    dhash: f4d4f2aca354a230a51cb71cd298b318f31ae330da18e5a0e4b0f320fe807b39
+    art_dhash: 92ba823ad24a923ad630e61cf899cd0e690e351c261e86d88398131c771ce61c
 - card_id: fifth_wind_cavalry
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: fifth_wind_cavalry.jpg
     sha256: 2efa2537f636c9a3d045dd53d35d6c573bc3f79206bdcb27069e66a443a4ae6b
+    dhash: 9ea3bed2e7fc8f8e97809b0c9b0c96de92a4d968c178c898c97cedace8d8e0d8
+    art_dhash: cdf847fe0f8fde031f80162037ea2b0a6b0e6b461a871ace37cf26d7229724b7
 - card_id: fosuta_no_oni
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: fosuta_no_oni.jpg
     sha256: 06490d55a48b7dbab20375bde73090780a7ae976ef29f0801cf4ba8550471fba
+    dhash: bdb3b392e5d8e78cc68ce68ce03cc50cd58aec40e6b8d1b0f8d0f0b0f0e0f310
+    art_dhash: e0d8c85cc61ccd8cce8ccfc68e8ece86c65ec02ec06ec06ec42ec70a95c3dd4c
 - card_id: guardian_of_earth
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: guardian_of_earth.jpg
     sha256: f59879a07ecd7605450cbeccae75ccfa4a70fa40a7f8e22bbf135ac130621d85
+    dhash: b494f2c6f862b866f0bcd942cd86f66ac558e550f8a89d22dd30f548f4d0c558
+    art_dhash: 70c9f060f065f565756364fa499a71ac136db972aa65b8c299816661ace5a890
 - card_id: guided_by_honor
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: guided_by_honor.jpg
     sha256: 189d623efa3d21d7591c324ac9e6c6ae6792c61f260cbb6c5e0f1c87a7b64cd9
+    dhash: f2f4e35cf060d07ef878f858b87cae54fb0cd700c220d344d964eda8fa805329
+    art_dhash: 8860e833f230bb34e03ba03ff8bab068f83cf8bcd86c911a775e765a5c5ad45e
 - card_id: hachigoro
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: hachigoro.jpg
     sha256: db1d5afa74b8ef81abce72f6137d03db02feb41a24eacc278a2909df83748eaf
+    dhash: bad3b862da8ef5c6a362a2e284f28874cc7cec78e2b8f170f270f2e0f4e0e358
+    art_dhash: fa04378cf344f1eae5e345636571266122f108f9087808b01a70986c9c7c1c34
 - card_id: heroic_inspiration
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: heroic_inspiration.jpg
     sha256: c4bac2b47c8a5346cc319252ab8c55aa1ff0c9f71c69ecc93083307fa3853740
+    dhash: f49cf74cc32caf16a792f1c2e9c2d5d0df00e540d160fa80ff52f2c0fe804b29
+    art_dhash: c63ea6665357532bff0bcea9c790658935c5f1dae1f0e9c9d1c0d0e0a9f8a968
 - card_id: hida_akeno
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: hida_akeno.jpg
     sha256: 23cbc953a349765b791f87961afaa56af640ad07aed35dc0bb6d4b17fa46f08c
+    dhash: bad2b932a3b0c3a0a390f0faaccee626c63aed40e2d8f170f870f060f0e0f310
+    art_dhash: 4f99afb5afb5c7b54bad23951695426de8b9e9de5c558d29ce21ce318e3d8619
 - card_id: hida_desora
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: hida_desora.jpg
     sha256: 296283a4da618918d45aaf44d6ea56b11daa5214a50658ff5aeb8ac0c8287db9
+    dhash: bad2bb32d3c69396b5b4ec96cd9695daadb8ed48f0d0d170f178f360f0e0f310
+    art_dhash: f3cbc3cb338a3596b53f633e6daecca2cf9a8d9f8d450dd7ad892d4d6d9d0db9
 - card_id: hida_eijiko_experienced
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: hida_eijiko_experienced.jpg
     sha256: ceafae0997deeec334163f82909d6cfcc0ab1977fa78d586a81a87c63e44850b
+    dhash: bb72b972f270e660c6d8b32cf32ebd3e897ccd48f2f0f130f970fa60e9e0f310
+    art_dhash: e072e470e670e660c660815c1b9c33ac632727268726f93c7d383d261b3e033e
 - card_id: hida_tokido
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: hida_tokido.jpg
     sha256: a84fdb374d9f33ec811685fefc47bb160b6cb495e9e53a3e31442c6bd36bc811
+    dhash: baf2b932fc88b580aac093e0b720a7a0afa0cd60e2d8f970f970f170f0d0f310
+    art_dhash: f888fc80f0c065c06dc06ac05ae2b2e133a236a2272027a066a06fa04fb0dba0
 - card_id: hida_yiu
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: hida_yiu.jpg
     sha256: 1c9affb21e3985b6c51d729c574a09824f1ea413039f7357ee866036cfb85298
+    dhash: b972b972bedeb6ecd47eb9dcdaccb2d8a5a4cd40f270d070e970ea78f0e0f010
+    art_dhash: 36ce76cc76ac36ec243eb47ea94ab3cebbde72c692cc96e836d824d86d4d6db6
 - card_id: hidden_in_the_shadows
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: hidden_in_the_shadows.jpg
     sha256: c529851dc311005f6fbf269c5b3cc78ab326b04d49b487183aeddf1b14ae6d9c
+    dhash: fcdce76efebcdcdcf908fa58d270d9a0ef20e680eb68f570ca20fd60fe805b2d
+    art_dhash: d6bc55bfbcb6bc86b8cebb66fb2c732cfa2df254b475d639e2eaa1a4b2a4d520
 - card_id: hunting_the_daughter
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: hunting_the_daughter.jpg
     sha256: 12533a1da8390f97c6fcdf48ca637ecbee96a68e0989e1c9bcb0eb9920e005c5
+    dhash: eaa4e38eeb20fb10bb8ad66cf8e8fb12ff06d700d550ed20d4a4fd20fe805b29
+    art_dhash: cfc0efa1ef31ef18f788738c738df265f364b6b4aca4f0e4f0d4a6513a11f813
 - card_id: iainuki
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: iainuki.jpg
     sha256: 583ab884f2f49a6d9a09bccaa5a992d10674821b90d0733b63ff41536758422b
+    dhash: f9b4e6f0e6c0c2cc864aad2e9a2c9c5c8f10d704de44c650e320ed50fe80532d
+    art_dhash: c64ccc48c4c4c6e6936e994404642c6b6d47498d5b37363e30363c2e504c05d8
 - card_id: ieyoshi
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: ieyoshi.jpg
     sha256: ea52bb26ba21a626f622c57790f593a3c3e10cd700c67aa4cda9a885d68e8a8f
+    dhash: b952b562bf62f0b6e0dcc3ce87ce86e691fedd48f2f0fcd0fa70fa84f180f310
+    art_dhash: 3f31fa63b97360b3d0bfe2dec2fdc2cfa7e627c6a6c607c784f381fb11ed03f6
 - card_id: ignoble_demise
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: ignoble_demise.jpg
     sha256: 2e1f4cb9d6fc43de107489114586c0e656c24b7af316c9bea786b041c8d4c675
+    dhash: b454a38c8d42a7068f268e828c84ae828718c69acd92c5a6ebeaedc2c4d844dd
+    art_dhash: 45645961354925454523050b252b1bb115a91c8f4c82188b08814ea44f980724
 - card_id: impromptu_weapon
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: impromptu_weapon.jpg
     sha256: f5390056e1f53ec149a7fcc888b8ebaf06af7c4ebe7f6939a829f38622cbbfab
+    dhash: 9cf29b829768e69883928da8ec4ec7e0b338c168d0acd6b4ce14eb48f0b05d39
+    art_dhash: a7882548e47cce9c924d00d347d907970bb74de84ce3ce2ccdc88748c6706234
 - card_id: inaris_blessing
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: inaris_blessing.jpg
     sha256: f8e8396e860de25df658f079159dc46e992a446a0590e5f1393ee4b0a49d6c5c
+    dhash: b554f35cb3be89be82fc92fc86ca8be295e6f730f548ca1aee0a8e2684ace8bc
+    art_dhash: e3ade59bc39f913f953f8a7e12ec12dc32f62cd62ee20a4c47d543a5396329f3
 - card_id: infamous_strike
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: infamous_strike.jpg
     sha256: 1cea31f28c33724f0e5340e1124fa9c352876d4e666c6e920b90265610320d24
+    dhash: f2bcf0bcfaa8f23ad03ad56ef13ef16ccb26e540d558ea40faa0f920fe804b29
+    art_dhash: f1ecf72cf5adf25dc20de22db62db53da575ac57a557e517f15ec136e166a1b3
 - card_id: inspired_devotion
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: inspired_devotion.jpg
     sha256: 972e279c71def94085e13d0a8060630bbb92bd6943bdd548833df8f8541139b1
+    dhash: f454f30cf998ff9cf61ce630c234c710df00e700d688c654eeb0f340fe804b29
+    art_dhash: bb04f984f59cff8fde9fe6844616ee0ece18ce704630065b171a8f188798b910
 - card_id: isawa_furiko
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: isawa_furiko.jpg
     sha256: ae3ade9f97c7383042ae391fff81f5ccd111f3a0ff1db7a04bc6177972074948
+    dhash: bcb3b1728296833ad32cc51ea4dec0de954ed164e2a8e938f2b0d8e4c964e418
+    art_dhash: aa938a9b831b831f82b793358335c31a933f2d5f44dd84dc81bfa1dea5cf916b
 - card_id: isawa_kumai_experienced
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: isawa_kumai_experienced.jpg
     sha256: 2730289a9a38d4ef1c68e4ea6becb486dcaa0ff28677dac67a8ca7bc256f9207
+    dhash: bcd3b132e0c0c680e686af1ccc30cd3c8cbecd68d2d0e938d2b8c964d8f0f050
+    art_dhash: f0c098c0ca4084844681e4936c96671ebe5cbc789cb28d248d4c993e8eba99bb
 - card_id: isawa_kuniki
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: isawa_kuniki.jpg
     sha256: bdd0d2bd51c20488506f8ac217fcaeff6ebe92d68e7e9c895c842509a4d64f62
+    dhash: bcb3b332859cc5cc9b06897e8ca8a78ad2cce2f8f2b0e138e238f970f0e0d370
+    art_dhash: 2d9c648c44ce894c194712a713371337136f08ef489c6995658da58caac4a0d2
 - card_id: iuchi_katamari_experienced
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: iuchi_katamari_experienced.jpg
     sha256: 26903e2bb199c90d74b914c43e7a9944dd690e2072fe93b72e7540808f383c4d
+    dhash: b9d292b2de46954acb62d368fad893a49f46cf40f0e0c0e8fbf0f8f0f4e0f330
+    art_dhash: 9cf69753154f654e626a876a92329228b72db12df48dd694d2f639a21d621c67
 - card_id: jimens_decree
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: jimens_decree.jpg
     sha256: f30de193c9e76eef57c73e3e8e2e869f3aac9aa33d4248a888b0c079728869f5
+    dhash: b274b1a8d5a0d2f4b6b0e19ee070e5b8c694c6fac1bee5aecdd6ad82c4d844d9
+    art_dhash: ad98b3a822b488b4e66a67b066a8e699e1bcc153c460c12bc4a5c9268d93829a
 - card_id: kakita_noritoshi_experienced_3
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: kakita_noritoshi_experienced_3.jpg
     sha256: 0d7fd7cd4c4ee602ca9c3804cdf356bf3af87958b4adc5addfc397955ce1341d
+    dhash: bab3b512e988e8c8f3d8f318f540e748e3e0e5b0f2d0c0f8f1d0cbb4eeb0d250
+    art_dhash: d98cd9ccd8ccd8ccdfcce7ccebccf388e318f7c0f540ed46eb6ce364e368c6e8
 - card_id: kakita_yosuga
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: kakita_yosuga.jpg
     sha256: 4441fc4ea7641ca5d2947caee747239679633745a6435ec609395780669ecdb2
+    dhash: bdd3b712eca0e4c8cddce490d2f6d2f6d8e6f940f2f0d2b0fa50da7cf920f010
+    art_dhash: d8f1cd60eda26cc84c86894e8a5ae4d1d495d29392f38af28ef6837698e6b0c6
 - card_id: karyuudo
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: karyuudo.jpg
     sha256: 709d1cbbbbb3700cfe8c795a7d0293a94c4fbd9ec766f6442cbdb64a0a62c0e5
+    dhash: bbb2b932fbd0f370e1f0e9d8cbd8c9b8eb98f948e2b8d2f0eb08ed30f180f310
+    art_dhash: f3b0f3d0f358f378c170c19041f053d85bc8dbc8dbc8dbd8dbb8d1b8db98dbdc
 - card_id: katahide
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: katahide.jpg
     sha256: 61e53a34776efdffa58e125e31679f7a99d05256f702973b9f613c102779b87d
+    dhash: baf3b8f2c6308b188b70c8e0c9dc9aa4d3c2d5f0e2e8e160f858faf0d6e0f310
+    art_dhash: 9658c634c02c13590b191b72196090e094e295d2d3db58c412a414e697c8a7e2
 - card_id: khol_regulars
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: khol_regulars.jpg
     sha256: ec6b2ce19ccc9873e9c32da1da342dcecb54fe2be0e3d44d229f2afca0a78219
+    dhash: 9ad39912c7149738949e843cac66c056e31c996ec0f8d6d4caa4c9ace8d8e8d8
+    art_dhash: d514b53ca52c252c642d088e0b9e8e16641744375967c863844ba75fcb1ec30e
 - card_id: kitsuki_bokuko
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: kitsuki_bokuko.jpg
     sha256: 60701a88b240d45d9ddb0c6bf71feed87c3b8ffee24f8a9827b9afacd3098536
+    dhash: bcd3b532a3389350e898b098828c94c8a1c8c948d2d4c26cc278eaa8c4e4f310
+    art_dhash: 073c4738f7581758325ad298d0d860daa19a838894c434a428c4e9a8a94951ca
 - card_id: know_the_terrain
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: know_the_terrain.jpg
     sha256: 931ce7fd71de9f40d81c279372cdc7cb99812359e915eb6ed4910b8ede123a84
+    dhash: f4ace29c927692f498c6b122b9be9d9c9f06e700cf98e6d8eda0fb44fe806b29
+    art_dhash: 819e115bb5593375615035d275c2654b6569f335f3b5731b799e598e3b962f03
 - card_id: kuni_kiyoshi_experienced_2
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: kuni_kiyoshi_experienced_2.jpg
     sha256: c5734e6f686c28538f6ec1ccc9f5eebe640bc6ceef7d8ff5bd17b9c025eb4051
+    dhash: bcd2bbb2ffc4dc74f3f8f3d8b9a8a6e884f8cd68f2e0f870f170f074d940f450
+    art_dhash: f3d2ff2abcba993aca7ce4fcf19cf1dab6ba17a659a8aaf826b466cc2cdc24e9
 - card_id: kyuden_suzume
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: kyuden_suzume.jpg
     sha256: ff8ae968a83474effc4de802141efe198ec53992cd15ffdc4a97a1a7d15021b8
+    dhash: fd54e51ce8ccfcdce8caee9a9a38e03a8e4c869cf618e968e968f4d8b698d6d8
+    art_dhash: c639de396a186a18b838da1832122faccd33edcb5d915896588670c4e6094398
 - card_id: lack_of_vigilance
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: lack_of_vigilance.jpg
     sha256: fe54af3af6fd34a37da980cca586477a6046c37641966175e982bee9699526ec
+    dhash: b0f4b2bc987c9e0ea7c2b79cbb36edfee798c69acda6cda6ebb68dc2c4d844dd
+    art_dhash: 38f2117aa83eb62e1f073f495fe167817796779e749ae367f366d926cce9cedc
 - card_id: leaked_information
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: leaked_information.jpg
     sha256: 130663421c3df67c35df16d249ff7f48fb516e0448fe2be2c440d5f05eaad6d2
+    dhash: facce31ccb928b34e192e350c310c322cb02e540ca48fa68cd60fd40fe805b29
+    art_dhash: a7913389338813108b92c992c999d1b9a130ce6c45188e50820686b587308751
 - card_id: legendary_feud
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: legendary_feud.jpg
     sha256: 69002c319544789a8a18d08ccd247e7ed2144a71163ce528cc7787f60a8acd66
+    dhash: f49cf5ecdd2af58ae90eb544c446c1c88b00e540cb68db34d4e4fb20fe805b29
+    art_dhash: 8b2cbd29bd29b5cdc9a5d9abd315d34e72663a2a3c2b844285c581c48346036c
 - card_id: matsu_amuro
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: matsu_amuro.jpg
     sha256: 1500a697d7b48d3f312e6b5cd2fe5cf5d57aaa1bf9a3360ca72f0613c148d925
+    dhash: af53bf12cfc0cbe49de699e49af0d5a2ca8af948e2d8f470fc30f070f0e0f010
+    art_dhash: cfe0cfe097e09bf41bf62ce319e318e41b7436f8847a91a3aaa3ab298ba9d1c1
 - card_id: matsu_ato
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: matsu_ato.jpg
     sha256: a85144172f60fe9d62a057ab082b3eac1eba8174516886e14493cfaab2b7ba7d
+    dhash: ab73bab2e162e152e4c0c9c2f2c0fc82c830f948f2e0e4f8f834d074f0e0f310
+    art_dhash: e322e362e352c156c4ca62e8a8c088c1f341e2cae2c0e381fcc3f863d0b19938
 - card_id: matsu_fumiyo_experienced
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: matsu_fumiyo_experienced.jpg
     sha256: 8ecfa3a5ad9692992fd9f7b835efcfa8eaf9998f8e76e048f03a0d0b6efa2ded
+    dhash: aef3bfb29ea89908b348b64cb6ccb0acbbace160e2f8e4b0e870f030d0b0f310
+    art_dhash: 25acb6ad3b0c334c334c2744a7452a652c442d4424d424ac22ac34bc33a43384
 - card_id: matsu_sako
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: matsu_sako.jpg
     sha256: 0594c6ef6b4b0b3eb94b55827ac9f916a6a93aabb263db8494c542284b8c2e12
+    dhash: 8f73bb32e7e0c9f88e7894f09b6c99ecc3eccd68d2d0f6a0f870f270f4e0fb10
+    art_dhash: efc6cbf0cdb09af81a781e7c26fc35f834f836649334b1ce31e431ecc7cc8df4
 - card_id: midnight_shadows
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: midnight_shadows.jpg
     sha256: 83f4f7ed13655d50df627660b673489886582824d48d4af9c98919da2cedb7eb
+    dhash: 9af3bd92f034c63cce628bbab1a8e576e972f964c0f8ed68c03cc96ce8e8f0d8
+    art_dhash: fa3af21ee61e861d9e3dd649e5b7d99964f171e5f1bce936cad9890fa96b7851
 - card_id: mirumoto_hojatsu_tdow
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: mirumoto_hojatsu_tdow.jpg
     sha256: 6d0d3a22090271da91693655456147ce1b907248df8e3a7d79bab9eb82134131
+    dhash: bcf3afaaff9eff3efe96ee88fe98b9d0fd88f940d2fccb6ceb78e9bcf948da50
+    art_dhash: fe9ffbbfff3ffd2ffdb7fcb37f4b1e8dcdcdfe18fd897d7831f1f3c0b5cef9a6
 - card_id: mirumoto_kijima
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: mirumoto_kijima.jpg
     sha256: 29743611b08fa5adbdad1c9cfbee1bd1206c76e47f7fdfad0b87a57923850149
+    dhash: bcb3bebaae86aeaeba2edc4ad748cca0f9b4e948d2dcd15cca78d2b4d2e8f310
+    art_dhash: dea3de8bceab6eab6e2f2b2ab4aab86b966e9e6cad409fd21d94f8b1e992f190
 - card_id: moshi_kalani_experienced
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: moshi_kalani_experienced.jpg
     sha256: 44f50670490ee604755f44b62a128ea35059aa769305054e527d6dee511e38e9
+    dhash: bcd2bd32fa7ef8f2f0f2f8f2f876a3cea616ed4cc2c8e678f4b0c924c4e8e298
+    art_dhash: f0f2f07cfa7ee8dbe1f9f1f9f0f1f0f1f0cdf177f0db531b53c3428b46034473
 - card_id: moshi_kinyo
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: moshi_kinyo.jpg
     sha256: fb746cb8e4ae4162a1150222b881a4dc7a4f534f4976e0b9b8431cdebe948d8f
+    dhash: bc72bb328d30a362b966c9e8cd84a5a88d98dd60e2f8c8f8f0b0e934ecc0f310
+    art_dhash: 13300f39432a532a632339e375668c6c99e099911a26ade8e5a44b1825184d92
 - card_id: moto_jeng_yun
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: moto_jeng_yun.jpg
     sha256: 101ee890b4ae2dbaa33c0b4aba71d42689daed84db0d72f4e329fd0718105d37
+    dhash: b8b2be52cf0ed7b89340ec26bd128a54ae50ed48f2b0d0f0f9f0d1e4e8f0f310
+    art_dhash: b70bcf0feb1eb5bc9b219b42b644cc8669236d22e919725d14561a541a500604
 - card_id: muscle_and_steel
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: muscle_and_steel.jpg
     sha256: 4e389376c0c695748f86f739acc80abead9402ecffff612047804f3a761d7435
+    dhash: f594e34cc8de888ecd0e8c9c8d2e92989f0ad714fc20f650f430f920fe805b29
+    art_dhash: 94679557959f119792cf9a671d0f89cf02de145e1c9f49971b15b29ca4982555
 - card_id: no_pure_breaths
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: no_pure_breaths.jpg
     sha256: 1bb2f8e7b700a35b97ee24a188fe138bf64be74e01d0957a8fc11c1c1196c277
+    dhash: f52ce6dcad50dcd4f5ecb7f4bf86afcebf22e160d568caaced00fd20fe805329
+    art_dhash: d648dd49786838adbceae5cae577f4b2eada73da7ff76f87bf83cfcbefc51ff5
 - card_id: open_emotion
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: open_emotion.jpg
     sha256: 12bdd3a02d7c76e9210869cf4ce37d7f9f6ee117a47adc357e6dc780b3773148
+    dhash: f254f19cd8e4d864e992e2f2b470da60fb28e320cb48d520c524e348fe805f29
+    art_dhash: b8c3b0e3b162bb729a42fa89f389cdebc6e9caf9e8717471f470b664a3b46034
 - card_id: out_of_nowhere
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: out_of_nowhere.jpg
     sha256: f70a07833db0621555ba9fdf6096a6524835570691eaf210fee9d8176f71db75
+    dhash: f254f22cfca8fc789f06accc88cce39cbb00e680da58caa0da64e540fe805b29
+    art_dhash: b9257ccdb8e4743ffa5ef18e2f072e8378c2596651ce50d501de859a669670ba
 - card_id: panther_tattoo
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: panther_tattoo.jpg
     sha256: 54999a7061b152ebbc3198ee89d3049c40ac1a135b2c2c9726fa3e10dd99c86d
+    dhash: f2b4e19cab82a3a2b722cf44bdb096c0db20e540ce48c654cd24f554fe805b29
+    art_dhash: 4ba4638263846f8065b06f14a710afa3ae438d0ac93a7db03694a4c09ec83660
 - card_id: preparedness
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: preparedness.jpg
     sha256: c87956126ce39d96522a9c31be6a47c106a00ea748fe00e6f5608d2ef752bfa3
+    dhash: fab4e8bcecaccccc83e2c364812c8126cb06e710ce6cf350d334e950fe805729
+    art_dhash: dd96ccb6dde61ce680e283e20aed017106708362832603270286472205318411
 - card_id: preserve_your_forces
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: preserve_your_forces.jpg
     sha256: 9ac1fcdeffbef30b7307919eb4fe65dc42fe148dfe5da6e7fc82e663285d89a0
+    dhash: e8d4e3ae8ffc8d6c9e729cf2e3aca5ac8f0cd714cd44c570dac4f164fe885b2d
+    art_dhash: 07dc0fbb5eba9bb4b9563d6d3f3c36392cf909f58b77c7b6c7b447b655a65ce6
 - card_id: private_farm
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: private_farm.jpg
     sha256: 1401cbe0b0fd70b8c05654d826816dad6365b5fc221f9fb1d8c9f7e3ad82f610
+    dhash: bab4e898fe70bde0b8c0ca00f600fff0bb20e320c8e8ecc8d9d0fb70f320fab4
+    art_dhash: da28de18fe78bc78dd60ddb091f0f9e074e0326836309c10ce40ff00ff9cffec
 - card_id: public_records
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: public_records.jpg
     sha256: 17f3a4b528da998ec9958f17086e3b20f8a6ad8361d997584e64c4495e1ba346
+    dhash: b14cf14cd1fcffc2b7d8b2ecb24af24a9b22e320ecc8e6a8e158db24f320fabc
+    art_dhash: 323f03fbc1fee7e077c03bc7dfcccfec63c0e1c6e4776636e6b8eec6e6c46664
 - card_id: pure_breath
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: pure_breath.jpg
     sha256: 39765d61ec28189376d3b704367ecabdd9ac1c66746425527a6d5f75f2235cbf
+    dhash: fa54f51ca6e8e96ae9a6a32a944cb058b31ae360d568d6e0dd40e620fe805329
+    art_dhash: 6cc84cc44aa4d925d1a593a6d1bac1b743b5432405660464345d644d645860c8
 - card_id: rain_of_justice
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: rain_of_justice.jpg
     sha256: 00c144f4f0d89530e832a02456102d97a7462c6038bee44b6f40054e6b65a9a7
+    dhash: f254f19cf01cc072f87490f2a53289c4be26e700f560f6a0e490f230fe806b29
+    art_dhash: f50bea8ca03ac03b843970b9a0b9307a30b8a27964fb8338493495d630ca5ce3
 - card_id: rally_through_sacrifice
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: rally_through_sacrifice.jpg
     sha256: 54d674ee2a5ee2f7fc95507121d9da31bca2980bd58cc4332d5e37b8fedfa7c3
+    dhash: f354e456c818d80cde069e269d4edeaeff04d714fc50d4d4eb54fd40fea05b29
+    art_dhash: d0189009980c300c18469947ff07bc072e97673b1f273d47b34fba87de37bc17
 - card_id: reach_across_the_world
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: reach_across_the_world.jpg
     sha256: bddeffdcfd3005c7ffcdf8a2afdc2c9df4c2e37a10df1e14a587b0b12358344e
+    dhash: b980ac568c20ce58f266f228f32cf944f554e490caacc524d644f940f4d0c55c
+    art_dhash: 1812983088508448962ca647a667a662e628e60ce71ec336e324f316fb66f966
 - card_id: reckless_assault
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: reckless_assault.jpg
     sha256: 252814ba8dc007b0991a72f1ed529c78834776f5c9bca26c2aff00be61bf725a
+    dhash: f5a4e6bce4eee0b6848e8dde93fc86ec9b20e700da68e940fa20e510fe80532d
+    art_dhash: ce7cc4af64f2a49a80b3c0b3808f4ccf49ee09ed9bdf33c726fe36eec6f658e4
 - card_id: retired_magistrates
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: retired_magistrates.jpg
     sha256: 19872a2c5973e6eb1454b924ae70df84cceba36753cb0196c4acbf333f8c18d7
+    dhash: 9ad3bd22ba34d330e656a750cc50a768ac34d968c1f8d564cd2cd9cce8d8e0d8
+    art_dhash: 6a327238b2303219e613c653964947486b48cbc998504c644d656fe06e337c32
 - card_id: second_hand_goods
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: second_hand_goods.jpg
     sha256: 298e1f8ddeda23775e316ae81a41207bff297f52ff7d5507cbeb218e4b29f071
+    dhash: fc94e144899ad92ed36cd37ee68ae6a2af02e700db40cde8f350f720fe805b29
+    art_dhash: 51642d8d5195209f3216a12ca36cc32da37fa366cde7ee01eec5cea9cea946a9
 - card_id: seppun_ujifusa
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: seppun_ujifusa.jpg
     sha256: 544e2108cca7fed5b2d50273aede1e7985f770e29349743a4b7c7d29ab5efbe1
+    dhash: b422b372cc508c64c93ce5bce2acc6c2eb8efd48e2b8c558e278e510e550f230
+    art_dhash: 9e4c9c709cf05c665a369b3e51bcc51ec5bec7ae4626c667c6420cd108c9e30e
 - card_id: serene_brother
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: serene_brother.jpg
     sha256: 6e4c8bc508f23db02d5da0b4bce52a18933b493f3c65991e4653945c782226e3
+    dhash: 9a53bb12e694a290fa88caead4f2acfcb376d960c7a8cadca9acd9ececd8e0d8
+    art_dhash: 469846994790668c368cbccc9aec98e592b5b0b3a473ec7b58ee4cbe607a60f3
 - card_id: shatter_the_wave
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: shatter_the_wave.jpg
     sha256: 41c6d8378230f531021755c3a086e5934d9b30a05b4614645b2a4bd65fafb648
+    dhash: f554f74cfa60f238e0b8d9989e389b2ce728e540d160d280fa50f920fe804b29
+    art_dhash: fe627e30f158f6ccf23cee38c994d19cb99cb89c7b0c5e1e3a3e3a363235026c
 - card_id: shiba_gohiko
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: shiba_gohiko.jpg
     sha256: 47496f8916f3447ad7428a114bf041f1324ae4682a122aa930500798d2ec7241
+    dhash: bb33b312fbaea3869dae93ae95ae9daeb9daf948f2b0e338f1b8ea2ce270f310
+    art_dhash: f337739763834b8b128b1dab3dab23ab3fab3bab35aa3d6a35aa71aa719a71da
 - card_id: shinjo_chu_yeung
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: shinjo_chu_yeung.jpg
     sha256: 0b4920c806d99db0e043962408b38e14948ce6490514446cbeec1ed1ab0038ad
+    dhash: 9eb3bec2c460e1b8f9e4f124b16c9a4c90ccf848d2d0f0f0fb70e9e0f0e0f310
+    art_dhash: d462c432e5b4e1bdf165f1e47134f2b6b12675a6336c526c3a6c1c543646b0c2
 - card_id: shinjo_hwarang_experienced
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: shinjo_hwarang_experienced.jpg
     sha256: 1db9fb67b9f38737b8621678df4f75b2ae35b90c65dd1af0d95531a949a31965
+    dhash: 9cd2b312e746c330ceb8d8ca8a56acb6e8aae948d2c0c8e0e2f8d8f0e4d8f050
+    art_dhash: e3474a6646f5861183a48e34998490c9b5d919514a960cb358b6499d5aad52cb
 - card_id: shinjo_meng_do
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: shinjo_meng_do.jpg
     sha256: c0418ae258db639d0d82cd7367b2e9ece83bd41e1828ffe3d8056b6a380c8d81
+    dhash: 9ad2baa2c9fcc3de867ed6b2c172daf8bbfced68f0b0d8e0d970f1f0ece0f310
+    art_dhash: d1f6e1fcc5ce82ce0656043f165304d384a98db94973b16ea9f856fc935e63b4
 - card_id: shinjo_tobasa
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: shinjo_tobasa.jpg
     sha256: 73bfd5f7683e687eeb343b77368a0ed2950af9ebeb18573f2018ec41965664d8
+    dhash: baf2b312f366f3bea3e6e670c278ca5a8b60cd48f2e0f8f0f9d0e1f0f0e0fb10
+    art_dhash: e762e366e3dee3b6c3ae02a60f76cef4c67086f0665c8258ca5f1a418a4059b0
 - card_id: shosuro_jimen_experienced_2
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: shosuro_jimen_experienced_2.jpg
     sha256: 5badcf4acbca1338afb38af470ede2c463947a0f4a4373373fe6076d4b372140
+    dhash: be729e92fe88a8f0f178d178f72ceea6ee36ed60f2b0f170f1f0f1a0f570f230
+    art_dhash: d684b74068d0e9b2b0f2e374e178b278b47ca2ace636ce2ece26d697d613df33
 - card_id: shosuro_shigemasa
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: shosuro_shigemasa.jpg
     sha256: 92d5a110b429181cdfc8f902da2665c60235c7e4e853e05cb8f09b6a226b8067
+    dhash: bc529a22dca2f2c0d912d430cb70aba0c670dd40f2b0f170f9b0e9a0f0e0f310
+    art_dhash: 94289ca9d0e9d469d861d95bd11ad4599528d33092701b7061a042b1c770c631
 - card_id: shuriken_and_smoke
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: shuriken_and_smoke.jpg
     sha256: fa3bfe8854a7c4f85d2c641dfdfa50776a6596154fa3857dfa9674327b6fa3b9
+    dhash: f994e74cfde0ff40fd06f122e9b2c392fb06e680d568c528eb48f920fe805b29
+    art_dhash: bbf2b9f0ef54ef40fee0fa66bc47f306e914d193d194d191d99c8b98c789c78f
 - card_id: snow_covered_plain
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: snow_covered_plain.jpg
     sha256: 297a56459fc5745a0ebb1c17d0d6c0153cddbfaeeac4b266d8cc9689f210df35
+    dhash: e9dca634be78fff8bb70bd92ff06ff0eff5efdc0fcc0f7c0fd88db00fc88e2b8
+    art_dhash: bb7cbe7c6c7c7e7c7dfc7df872387b397d995d90d9c3df87df07bf8ebf8dff8d
 - card_id: snowy_plains
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: snowy_plains.jpg
     sha256: 610c3ed22567b50a1721dca031ae5b7361b84eefc704317834782c41405a7789
+    dhash: fa34e19ccbe0d98ad1ea947097f8b7f8cf00e330d128fea0ea50f920fe805b2d
+    art_dhash: 5bec93f093f139b5f9a993ad20e521f9267834f875fa277c26f86ffc6fdf0ed8
 - card_id: soshi_hirotsugu
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: soshi_hirotsugu.jpg
     sha256: e608ae16ea93af899f80286d625d59bea93c220feb4725b2bdb50a6aa90a699a
+    dhash: bef29ed2f65af698ccb4ee18fc08ff0efc1cfd68f2d0d970f9e0f9e0f8f0f010
+    art_dhash: e658e698ee98ec989c989c10cc36ac0acc0dfc0cdc04de04de2df217f896fe1e
 - card_id: southern_blockade
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: southern_blockade.jpg
     sha256: 9df5bdc2d39837fc42eca23c26abc921bff057fac02488140c6088cf6ed68af1
+    dhash: f174e78c9e7096309e309990b752a4a2e722d714e2a0f990e5d4fa40fe805b29
+    art_dhash: 1f28be282e382e386e582c382c386a383b3835c56be56e696e694cb0cca1cca3
 - card_id: stand_alone
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: stand_alone.jpg
     sha256: 1f84bcd631dff000db60f2877fff56c86a207793e53937b0391140e845622bc2
+    dhash: bab4ba9eeccacd88cd88adc8b522b4d2a71ec69ac5bacdc6cf868d82c4d844dd
+    art_dhash: 9e43ddc529c909c88d8c8d849dc4dda4ddc85d8939a171ab68bb6dd32dc56dc7
 - card_id: stealing_the_essence
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: stealing_the_essence.jpg
     sha256: 5d955912ba3c1a3fbc6945ca18199d8dcd332d546a235eb8cc99a73d7b7fead0
+    dhash: b554e1cef9b8a8e09b8ccc42e712cd828458e5d0deacbaa2f300fb20f4d0c558
+    art_dhash: e1def3bc71b851715ac17a96318632061d449c598e4bce2b8b119b311d832ce9
 - card_id: stone_guardian
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: stone_guardian.jpg
     sha256: 6ccdd9ae82499efc46eb4df31d24429d3f21601d0e3f9d8d73467ca222adaf7d
+    dhash: 9a539d02f280f564f590f918fb2af2baf990d968c2d8e8d8e4b8c8a8e8e8e8d8
+    art_dhash: 6384eac0fd62e952ebb0ac99a919f10d652cf1acf32db6a965a9a199f1d9d5dc
 - card_id: strike_quickly
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: strike_quickly.jpg
     sha256: ef06c8a26c660e079e5933d33b29a5ef2e6fd58c81a2918fef02cf42612a638b
+    dhash: f35cf1b8927c931e811ef8fcbdeebdceaf08e700f228f5b0f690e148fe80532d
+    art_dhash: 387c227e22ff359f331f071f039f119db0f4d2feeb9e697778e778c779c6c5c4
 - card_id: subversive_influence
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: subversive_influence.jpg
     sha256: de665f91baa7ab6693b7189923bdfa846b425d061abc11b626a21074d9b7e889
+    dhash: f294e2bcc166e2c294aacc98cada9a92ab00e500ea48c9a0e650f5b0fe805b29
+    art_dhash: 9273816301330af18ab5ead934c58ca5188c148c96cc34c996c994a964a974b9
 - card_id: takaharu
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: takaharu.jpg
     sha256: 450a8b2c51eac65be2663e4465603db37ac7fcdfbdc81515e3bef9134aee3188
+    dhash: bbd2b062e370f168f168f4ccf69ce8ac92acd548f2b0da40f520eb34e990f310
+    art_dhash: a2f0ea70eb6af13cf134f928e241e4c6e4ccae9dac96cc94d8a4daacd6ac548c
 - card_id: tamori_wotan_experienced
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: tamori_wotan_experienced.jpg
     sha256: b078d6173f42637227c707c0e93db749e3886a120b58b31bc4e121abf5622b84
+    dhash: bcf3b352b106bb229300b380cb98e52cfd1cd948d2dcc578f270c964ddace358
+    art_dhash: 658753037323522116019605260977a1568ddb999bd88bac61254426d50ef9aa
 - card_id: taxing_the_scum
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: taxing_the_scum.jpg
     sha256: 27b4ba6d4aa263e7eeaf39e923f2ef233fada271127e92b90ae3adef6122b825
+    dhash: f4d4e04cf01eee3ae73ac51a95988f88cb00e540d528d4b4f6c2f130fe805b29
+    art_dhash: cc0fe12fe21dca1d4e1d4a19cb19cb1989198d190d8c2dcc218c1f8c158c9784
 - card_id: temple_of_redemption
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: temple_of_redemption.jpg
     sha256: 3761a1a3923f0b0502fc9c5d06ca6d5da187862476b49d693b2581c6ff5e2b4c
+    dhash: aa64ee0efc82fc16fa32f7a0f650d7589b22e320ecc8d2e0d4e4d164fb28fab8
+    art_dhash: fc81fca0fcb07c24fc0bf009b279f238fe08ae91ae87ee58e658efce44881dad
 - card_id: temporizing_ground
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: temporizing_ground.jpg
     sha256: 800c8b367867568a850a249dfe3798ee6bfd16a893a19bd178251d299a62ae9d
+    dhash: e890e24cf29ee49ee18cb114922c8e16ff06e540d6c8d8c0d250ed50ea805b2d
+    art_dhash: d0f6e28ea49fe88fec8be98fc18fc32a6309625e6356225632543a910e16c503
 - card_id: the_fires_of_war
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: the_fires_of_war.jpg
     sha256: 4c2b800af69608d40109b981ba396bc03139525faf47a4ebb72efb73c929b0ed
+    dhash: f59cf2acfa20e880d9c0e8c0e2e0f8e0fb80e540c6a8d660dab0fb40fe805b29
+    art_dhash: 3a38fba0f820f300c60098c031c0d3c0d2c0d0c0c8e0c6e0e2e0f2e1f1d2f1d0
 - card_id: the_kamis_whisper
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: the_kamis_whisper.jpg
     sha256: fc57ac8d727bca0dc590097577631b75ebf1340cf18490f1a1fd97cd186d6792
+    dhash: ab5ce0c6f82edc36dc769e66b67ed236e514e550d1acd2a4d910e578f4d0c558
+    art_dhash: eccdf09ef937fc1b781b3a73b03a92765c624c6bac63ecbaec6e267ba52b859a
 - card_id: the_shadow_court
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: the_shadow_court.jpg
     sha256: 8105112e469dbfe121474de9fd2b3cb657e80cd6c64a4008182388f559a7452d
+    dhash: edd4e444b61af332ed10ed12e4d2c474cf02e700d4a0f6a0db24e558fe805b29
+    art_dhash: 7a06e40d6c1d6b39a279cb29c928d9998999cd19ed19ecc5e8f024fa24728d17
 - card_id: the_testament_of_fire
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: the_testament_of_fire.jpg
     sha256: 5fffae1fe9eee962f511cb494600c8a947a0d336f0a826198d0e5e760f84a1bd
+    dhash: eaace4d6ff98dd8cfe2ebb46bb1ae968ff20e700ee40f460c554e420fe805b29
+    art_dhash: fbc8f5accd8cad8cbd86bc96f613de45e353f373728b728d6715db2bb92cde24
 - card_id: togashi_okamoto
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: togashi_okamoto.jpg
     sha256: 72180d02936a2d065aa07cf6318875ab7979a2d2060efab48adf9b0d81d07afe
+    dhash: a943bd1aad20b338d8fcddc8ba74e638ce1efd48f2f0d374d17cd964f940f268
+    art_dhash: 58204b200938271870dc78bcb1ee19cc99c8b97a7a7d5a3c463ac61c8e5a9e26
 - card_id: togashi_shiori_experienced
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: togashi_shiori_experienced.jpg
     sha256: 313981615692b0273f4394d79f1f282efafd46cf58e3d809b37a3987810a7106
+    dhash: bce3b352da94ee66ed4ef87ef93e9b1c996cf964c2d8d56cd07cd16ce4f8f030
+    art_dhash: b2559ed1fed3ee76ea56c9c7e94efa6e387efb3f3b3c5bbe331e338e33663366
 - card_id: toritaka_horoiso
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: toritaka_horoiso.jpg
     sha256: 55a307376f96838a1a58c7a82b96cd3c801a5b854be0cd3598a522dc7de83cd5
+    dhash: bb52b912ffcaffe8f7daffd4fffefbfcecf6fd48f2a8d2f0f830d9a4f0f0d250
+    art_dhash: faa0ffccfeeaffeafccaf6eaf7cafdd8b7daf9d6fffef7ff53fcbbf5eaf5edf3
 - card_id: touch_of_thunder
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: touch_of_thunder.jpg
     sha256: ca85c8a22d719f40a3e5f04ac18991afa9cc8fc052a03e9588c0cb336c3a05c9
+    dhash: b56cf18c8da6bf42ff02fc62f892e118c45ee550f510ccccd520f660f4d0e558
+    art_dhash: 74a219a39ba16b417744f785ff04fc14f862fc31f805f08be189c38dc20c880f
 - card_id: treacherous_defile
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: treacherous_defile.jpg
     sha256: 98fe1a3a91dfaa0f509be21f817f5547c649f13e01e7b7611d060f4a900c86a5
+    dhash: e59ca0ccc8808186cb02ff86fd80c160d340fdc0fd40fe80faa0eca0e450e2b8
+    art_dhash: d8e01810a88e048fe3835b03c300b601fe92fd93db41b3c1a508892091e001f0
 - card_id: tsangusuri
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: tsangusuri.jpg
     sha256: a7e351a0ade12cf60579418a43ce997c86792ee657b5497cf0c6b80beb6ebda0
+    dhash: 9bd29872f528d186e378e73c8492e092f902c168e358c2d8ca94e948f0b05b3d
+    art_dhash: e82ee518f11b95a7918be2c6c774c735cbbecf164d9b261998c9e198e011f068
 - card_id: tsume_spearmen
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: tsume_spearmen.jpg
     sha256: 7a7bc1b3be1a9b233481da29de3db386d5fc00aa24a37bc3df4354013df3b7ec
+    dhash: 9cd3bb52baf4987cce7af018f25ee1cce1e8d968c0f8da4cd89cccace8d8f0d8
+    art_dhash: 70fb323e337e31bc18b99c7fc61de30cfa1cf61ef25ae34dc144e1e6e3f4c5d4
 - card_id: tsuruchi_daikyu
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: tsuruchi_daikyu.jpg
     sha256: e34196c6b48624bc70c4b71eebdaf27b38eac6e0bf21bcf9c9e9eda72b77e38a
+    dhash: 9e729a929f04af82bb80ff80ff80dfd0bb02c168d6b4c438ee40f920f0b05b39
+    art_dhash: 730237849f825f825b816f8077807b807d80ffc07ec07f403f891faa3fd8e168
 - card_id: tsuruchi_seisha
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: tsuruchi_seisha.jpg
     sha256: 483e5ec39c76a33d6ad26283504018d5ba1ade0847ab09bcf6d456db6cbc0aa7
+    dhash: acd2be12f880f0f0d8c8b974b824a494b00cfd48f6f0cc78e0b8e938ecf8f010
+    art_dhash: f102f9c0f0c0f2b0b2dab0ceb8c679567854703469366096409e4cc6690f700f
 - card_id: tsuruchi_toburo
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: tsuruchi_toburo.jpg
     sha256: 98ea08978a8836409e90261d2d0217abf2c46c0561095a1cdf80c738e4ed952c
+    dhash: ac72bfb2dff8d7f8aff2e92adce899e095e8f548f2a0f878f8b0e930d8d0f310
+    art_dhash: 9ffcbffcbffcb6fdf7bd6ff16dc3e935ca6ed8ea78ea74f234f03970bda83068
 - card_id: ujisato
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: ujisato.jpg
     sha256: d633151587c0961c1c7a50cc99ca51b880032a2cdb6e8e376268f964e7cc479c
+    dhash: b9d2b5f2bb8cc7b4cc86e6c6e346e376c26ccd6ce2b8c648f1f0f530f110f130
+    art_dhash: 368ca7a5d3a5c793cd91dc839587e487c6c6c743e343eb73c333cefec66ec76e
 - card_id: unnatural_hunger
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: unnatural_hunger.jpg
     sha256: 38c69797bdcc6a8670aa16519509e2eea7c88b72db9cba7054521081bcd14278
+    dhash: f534e78cf0e2eab0ea52ee7ac5aec78e9b04c714e648d4b4e920f764eaa04b29
+    art_dhash: fda1e4a1e4e1cca0c4b0d19cd4d8d559c6fd8e7d8c35c9f585b597a5158f139e
 - card_id: utaku_liu_xeung
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: utaku_liu_xeung.jpg
     sha256: 830d7dbb23ae1ce3d782c3259ad2ad454236340ca4e48c80433efc602463e58e
+    dhash: b9b2bf9ad4f6b8dce55cf0dc83f292f8c768ed40f2b8f8d0d9e0f9e0f4e0f310
+    art_dhash: 9dfc74f171c6b9de48bce55ef056f2d6c2ec63d906f116ed36b93678d76897aa
 - card_id: vigorous_sparring
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: vigorous_sparring.jpg
     sha256: 2c4d257a893bb7a853a0b2f838dea48a083279dbcac25a535fb9d3c3f4808ede
+    dhash: f46ce2ac88b08ae489e69cd4b546a60e9f0ae708caa8ca94e468f120fe805f29
+    art_dhash: 923c30ba51a856a01ce234a315e7d9d33ada34ea75e969210f03952344675c0d
 - card_id: waves_rush_to_the_shore
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: waves_rush_to_the_shore.jpg
     sha256: b77296ff45d8a075c20ff4b32a6284ec56906399b76dab75bc91a6dc8fc60b4c
+    dhash: fbd4f4d6c1e6e1eee3d8f3f0f7f0817cb320e700cc50d760d834f920fe805b2d
+    art_dhash: 91ac83a081e381e7c2ecc3fcc3dcc3eed7f8f770e7f8e1f8ef72cb7610764bf6
 - card_id: well_scouted_target
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: well_scouted_target.jpg
     sha256: 49e0ff4cf1bd2c65f7b9c6c410ed4377d37b305469c616011964d967de5348ba
+    dhash: fb50eda4af1cf11e81369112c162f8e0df00d714dba0e490ea70e9a0faa05b29
+    art_dhash: 631acf1c1a1d6919e12f810f019b313a9118602a6069a1298122f0a079a0b8a0
 - card_id: winter_pilgrimage
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: winter_pilgrimage.jpg
     sha256: 07627d6302ba9a7e1c5b81ff8e5832ed3a40648e64bb42f43b091e8ad8d02ae9
+    dhash: f254e53c9cf0ed6cff60d5a8d7a4f62cff26e540d4a8f660de54e660fe80532d
+    art_dhash: 3878bcf829d8bb268d52fe365b522ed8ab94adb4afd4ef96ab96aeb66a06e63f
 - card_id: winter_siege
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: winter_siege.jpg
     sha256: dcdff9446dd555ddc17db455e480139e33ff2130966d11b4d2234684a9a71e65
+    dhash: f9b4f2989c04ad58f95acd0e84649466cf04e320d568caa4ca50e948fe805b29
+    art_dhash: ac7cb923798ee92e592e598dc909d94d8d6e9d2b1d515ea2943235632d6b85fb
 - card_id: with_my_last_breath
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: with_my_last_breath.jpg
     sha256: d19567c5b10b10eb32d77d0363405edd8bae8cbaf0266748a7684b1092faa92c
+    dhash: f5d0e5a6879ace0ca7ace59891f683d0ab80e700f468d4a8ea22f920fe80532d
+    art_dhash: 8fb40f8d1e1c9ece1e072d4647a6cbaecd84c99ea3d123f332fb336a17d15ae8
 - card_id: words_have_strength
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: words_have_strength.jpg
     sha256: 337401ac82d629fa1e51ef3c8d8f243e36726f9983834e034e1d11cdcb7885ff
+    dhash: f890e2868746925eaa4c8e6a9a0e86228f06e540e648de40d480f0a0fa804b29
+    art_dhash: 0bb747570e4326cb244f6147464e944656452e633627320d2b052e951615160d
 - card_id: yoritomo_ai
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: yoritomo_ai.jpg
     sha256: 7cf454f0083a74b8e4a9630bd95848530942dbe1338c895ba501e15a1ae62062
+    dhash: bdb2bcf28df2ecb8bf4ebc8c8c3ea078c16ced68caf8cce8e4b8d134d0a8f010
+    art_dhash: 97d01fd3a8920c88deac7b4ffc4e5e8a78969e07b83b407aa87950e803e4826c
 - card_id: yoritomo_aranai
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: yoritomo_aranai.jpg
     sha256: 0f3e28edb1d48bae4770d22241ddd689450b867a21f07f04fd27081328a93fd7
+    dhash: ba42bd92b2e4b2f0a2f084ecb67cf41abf1ed5c8d2a4ce70f8b0e938e550f250
+    art_dhash: 64e862a6a29a26e466e04af043b9856c26ec623e6e586c59ed1d6d1e9f1e5711
 - card_id: yoritomo_eihiko_experienced
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: yoritomo_eihiko_experienced.jpg
     sha256: 7cae1e23cde04fa842f5d7406fe2d48d5edc0aed399deb80364ec796f981d268
+    dhash: aa32bc92983091b094689448b4ccf18ef11eed48f2d0c878e0b0c934e1c8f310
+    art_dhash: 38303130399021903198306c386c344c34ac34ac34cef0c7f18f718cf12c719d
 - card_id: yukataka_no_onna
   printing_id: the_dead_of_winter
   files:
   - role: front
     file: yukataka_no_onna.jpg
     sha256: 8ebd922b2a5475e33f155f0fe6be14be6bb97da9e355f3b1c6b30d0517b31fed
+    dhash: b992b542fd90ff30f462f63cbe38be3e9feefea8e2b8e920f4b0f540f550f210
+    art_dhash: fc90fd98bf18fe32e422ac73f6672e3eee1b1e3d2e3c72bd7d763e9639f63f8c

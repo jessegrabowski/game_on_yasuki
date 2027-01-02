@@ -6,1035 +6,1381 @@ images:
   - role: front
     file: a_pure_heart.jpg
     sha256: cfb11d88b913bae7839242a331e402340685397ad3e343ef25046f2988280f2d
+    dhash: f9ace29882e6a2be866eca3a8a6a8cdaaf12e700d6c0eea8c724e490fe80732d
+    art_dhash: 63a001f184f3499f4c9f0e372e772e55a619b62f96371635266d1449144d5459
 - card_id: a_tranquil_mind
   printing_id: the_plague_war
   files:
   - role: front
     file: a_tranquil_mind.jpg
     sha256: 7f4efec46e4ca105a5515a2a613ddb9e389c8d9bbedfd5133b706c0a07352b86
+    dhash: b394b45cf534fb98fa8cbc869f52d9c0e330c69acd9ec5cecba68da2c5d864dd
+    art_dhash: e126f512f89b5bdae715f28ceaa5e8c764c3388b3b493e493e49bad0a5a0e3a0
 - card_id: agasha_gifu
   printing_id: the_plague_war
   files:
   - role: front
     file: agasha_gifu.jpg
     sha256: 79b112ecea795d2e2ced39016f08827a79345170b3dedfef22919cc6538a845e
+    dhash: bab3bab28cfcbe7afe72ee6ae5a8d5c4bf96e9c8f2b8d868f9b0e9a8e958f310
+    art_dhash: 19fe4d6c9e7c76797eb1ee71af59ee72dee5cfa4cda58de5a7e55fd637126e9b
 - card_id: agasha_kitsukis_ashes
   printing_id: the_plague_war
   files:
   - role: front
     file: agasha_kitsukis_ashes.jpg
     sha256: 05d6194edd6be37164207931a586d02bb95679abb421d88e7603e4ab972c0755
+    dhash: 9ad29ee2f1f8fbd8ebd8f9f8e9d8c35adb0ec168e258eae8ea90f320f2d07339
+    art_dhash: e1bcf1fc93fcf7fcf5edd7dddbddd9ecf1ecf1ecd1ead1ccc64c864c967fa3ef
 - card_id: air_dragons_guidance
   printing_id: the_plague_war
   files:
   - role: front
     file: air_dragons_guidance.jpg
     sha256: 99daad37192a9978dae4dd7268c7c7616f309156b7509158fb0cba8a5cfe9e8b
+    dhash: bacca8c6baa2b746fd58850eb97292d89164f510e868c89ec72a8e6e8cece2bc
+    art_dhash: 33916eb17123795b0ea58b45344ea20924d71d14793af261f665747621c93973
 - card_id: akodo_kuma
   printing_id: the_plague_war
   files:
   - role: front
     file: akodo_kuma.jpg
     sha256: 4544ccf0d9b05c4dbc5279ec4abc13deffc05b934d1d6122d281835923e57ffd
+    dhash: 8b53b932c85c890c852691a6b2e6a626da26ea40d2d0f4b0f030f864f0e0f110
+    art_dhash: 924c908c990d0b2f4d0f452603262b2711b730e7242766f646ba462716265636
 - card_id: ao_bozu
   printing_id: the_plague_war
   files:
   - role: front
     file: ao_bozu.jpg
     sha256: bc147771d392225bb9e8a26e4fcb471116c553c4cb399f41f9a1b33846cfac64
+    dhash: b8d3bf72f636b0de839e867e865e83f2839acd60e2f8e0a8ead0e8a0c060f438
+    art_dhash: ac1be61e785e60df01df835e03bf443e047e0e7e8b4707f7035303b9039903c3
 - card_id: ao_bozus_blade
   printing_id: the_plague_war
   files:
   - role: front
     file: ao_bozus_blade.jpg
     sha256: 1374af8a4a375107e9189e31f94c025e42934fa2ff70d8e9ef8ada98919a8696
+    dhash: 9d129ec28ebcba7ee9fce3fcb33cb7ccb906c168ea78f870ead0f120f0b0731d
+    art_dhash: 06fe1e9f3cbf7ab774ff697fd3f7c3f4c7efc7fb6777b71fd78f6ecf736669c7
 - card_id: asako_bairei_experienced_4
   printing_id: the_plague_war
   files:
   - role: front
     file: asako_bairei_experienced_4.jpg
     sha256: 58d085fe89695bd02bc094054b02c6b82bbf2979f1d70d8575379fbf2bec6fb1
+    dhash: bd52bb72b492aac0a5eeba7ecdbcd1b8d930eda0d2ccd330ea78d8b4d470f130
+    art_dhash: 6c9325c254c949c05d8a45295c6c5a7e5a7689bc959cb1b4b1b43119d1b9d718
 - card_id: asijins_legacy
   printing_id: the_plague_war
   files:
   - role: front
     file: asijins_legacy.jpg
     sha256: 7000d873165423cd293cf6e7fdc31459313fa9d3c2ef63e54534a0d73e6f63d5
+    dhash: f9d4e398878e87c288c28946910083308f00e540d568f220f7a0fb60fe80532d
+    art_dhash: 87890fc70f87078106e512c112e510c51945094301423366279803380bb01b90
 - card_id: bayushi_eiyu
   printing_id: the_plague_war
   files:
   - role: front
     file: bayushi_eiyu.jpg
     sha256: 7bd67b6a801ea46ec307dc71028477ccb17b90fb4777c1b244f497451014cf7c
+    dhash: beb29ab2b67cecf6f370e0f0e5c0e8c49160fd68e2b8d130f0a0d8b4e8e8f950
+    art_dhash: 76bc667c74f3c8f4c5f4f174f374e1f864f2cccccb944ed2d8ccd1c43160e170
 - card_id: bayushi_keirei
   printing_id: the_plague_war
   files:
   - role: front
     file: bayushi_keirei.jpg
     sha256: b186c1c201bc21a99f1ca0f48da735712b06d8ff9a2e270cec2eaf97f5cb57d9
+    dhash: bcd29e5286308c30aca6e4caa6988738c66ce564f2d8f1a0f2e8e9a4e0c8f270
+    art_dhash: 1c50f734d4301c722c38cce775a7e1cb49cd4ccc4edc0f0c273ca63c84758464
 - card_id: bayushi_shigeo
   printing_id: the_plague_war
   files:
   - role: front
     file: bayushi_shigeo.jpg
     sha256: c726fa74d7275e3f60db8c0796cc33e58afce5c555068294040cbe67f76d5cac
+    dhash: bc729f12fcc0f95cb11cc6dc97c895e0ccd0fd40e2b8c978f0b0e1a0f8e0f310
+    art_dhash: e8c0f960f95a795cf25c214c218e0cce844ed70c13c821e005f025c80dd69cf3
 - card_id: bayushi_sorii
   printing_id: the_plague_war
   files:
   - role: front
     file: bayushi_sorii.jpg
     sha256: cd8fbbb0566de853d0d2f80b91ab49fdf63f9d82cb78f1bafe276f950011670c
+    dhash: bed29a92c278c79ee69e935a9d328e76832eed68f2d0cb28e9b8e1f8f0e0f310
+    art_dhash: c368c2bcc75cc79ec69f869ea6de455d13591b1a2d313ca21cf18a4b972c062f
 - card_id: blessings_of_sky
   printing_id: the_plague_war
   files:
   - role: front
     file: blessings_of_sky.jpg
     sha256: 3491462d4dcff8083d0bfdef63c068f36540500fa8c6499d2eca8acc74f49d5f
+    dhash: f69cf28cb0deb21a906eaa608fe89ef8bf06e540d568f648f320d950fe80732d
+    art_dhash: 618f71df70df391dee5f242f2d6788f74abb5a735a681bb49bfdbabc7f7e6f6b
 - card_id: caught_unawares
   printing_id: the_plague_war
   files:
   - role: front
     file: caught_unawares.jpg
     sha256: c2b7568d3a4cf8a9dba86215a049919f41870814f2af7195bc7cf7862726f666
+    dhash: f4d4e35cc362c6bac49c863296b0cab8ab28df04dcaceea0ec28ea68faa06729
+    art_dhash: c3b083a1827552bdb6b78ae38d968d9c0c9a6c5907192cd02ed942b8a2fc6634
 - card_id: choose_your_fight
   printing_id: the_plague_war
   files:
   - role: front
     file: choose_your_fight.jpg
     sha256: a5165b8a60ce3a70d5281e020a2981a292a95f4b6c2fe0c216c813e3902a8c62
+    dhash: f4d4e3acfbc0fff0fbe0bf20ff0ef400ff02e540d76ced08e638e4f0fe80732d
+    art_dhash: f3e0fbe0fde0fff07f38fff9df78f7e07b206d20bf05fe05fb2695006408f811
 - card_id: chuda_kanashi
   printing_id: the_plague_war
   files:
   - role: front
     file: chuda_kanashi.jpg
     sha256: 2ec3689008d760bcb2d7f2a6741693f729e2c273a9f08a6d5f70026884531b97
+    dhash: bcd3b132f232f280f280b668b704f306dac2cd40f2e0d8a0f8d8f8a0d4c0f110
+    art_dhash: e23be623f6b2f688f688f6c4f6c1b6642668ef03a7023782b702d323b60298c2
 - card_id: chuda_mishime_experienced_2
   printing_id: the_plague_war
   files:
   - role: front
     file: chuda_mishime_experienced_2.jpg
     sha256: 36d0a8c649d5e948d496fb1b1b23b47b17631bf419b899d1e4d995ebfa032b6f
+    dhash: bcf3bb32f678e674bbb49752fbc8e7c081c6ed60f2a0f130f250fa34fdd0f2d0
+    art_dhash: f638e67cee74e734d6b0d7323b9c16da237133ccfa8cd764edc4cdc419e606e5
 - card_id: chuda_otsu
   printing_id: the_plague_war
   files:
   - role: front
     file: chuda_otsu.jpg
     sha256: 0b4f693edee0a40fbddb55a7b31a1088f2ef0a3a5a60f1430421353c26c4fd2f
+    dhash: ba73b5b2ff80f3c0f1c0ede0e770cf98f8e0fd40e2b8d1a8f8d0e2f8f5d0f310
+    art_dhash: df80ff80fbc0f3c0e1a0f3c0f160e5a0c930cb70c7788f380f889b88b0e06af0
 - card_id: claws_of_the_wolf
   printing_id: the_plague_war
   files:
   - role: front
     file: claws_of_the_wolf.jpg
     sha256: a336975840469de370e9091236a0c6d8ac469ab3a891ae3ffb1d202e49cd53a1
+    dhash: 9e439ac2ee0ea426a5268b36ab62b762d660d968c0f8e1d8c86cc9bcecd8f0d8
+    art_dhash: de47cc274c23cc3347b34513551713131b539b7153706f216a317470ac60cc71
 - card_id: cold_hands_stone_heart
   printing_id: the_plague_war
   files:
   - role: front
     file: cold_hands_stone_heart.jpg
     sha256: 6cc9a5f71454c2d25edd66353b9e7d3285d12e314d89dc02c276a88b2010e2d4
+    dhash: f6a4edb6cc68e668cccac4e6c4e280e28f22e780da4cf6d0e890f520fe805b29
+    art_dhash: 982a9c2a8c2c0c6544654e698aed898789e78da780b384b130f130f110f219f8
 - card_id: concealed_scroll
   printing_id: the_plague_war
   files:
   - role: front
     file: concealed_scroll.jpg
     sha256: 2850f2928b86258d38cae38343c78491fd3f9a0a24f795f3cd60f8dc380fd260
+    dhash: f6e4f05cfb9cf784e71cfc1ef41e9b2ef70ee700ce20c4a0c854f4c0fe806b29
+    art_dhash: 7b5e738ef3c6e582ef82ee26ee2ecb0bed8bf83df00eac09aa8baa5f6b17e92d
 - card_id: cricket_tattoo
   printing_id: the_plague_war
   files:
   - role: front
     file: cricket_tattoo.jpg
     sha256: e8cb986259e82e2f6367f3f9ce02c20b9ac92a01337c5ca79a20632bfc2459ad
+    dhash: f254f438fb60f8b0f020c0f08990f3b0db22e320cf28c494e298fd80fe807b29
+    art_dhash: ff20f230f330f8b0fcb0f831f4b0c070c0f082d019d019905b98f690e310a1a1
 - card_id: daidoji_akagi_experienced_2
   printing_id: the_plague_war
   files:
   - role: front
     file: daidoji_akagi_experienced_2.jpg
     sha256: 1eecc0c98d91b8a33b99db71ab4c8e22a815a36c10024fd0fce4f47688fd08d3
+    dhash: bcd3b152f86ced388f3cdf38ed46d444ed64ea48f2f0e8b8c9d8f098d1b0e310
+    art_dhash: f86ef86cfd3cf93c8f340f1e9f3cb71c9b3dbd266d56dd52ad42ed469d545d56
 - card_id: daidoji_gisei
   printing_id: the_plague_war
   files:
   - role: front
     file: daidoji_gisei.jpg
     sha256: d2b548306722c11916dcb2a7e4d259f06b9b8cd73a695177ac581285f6bbbd50
+    dhash: bcf3b1b2d598ddf0e570edd0e6ecde52b79aed46f2f0c8a8e1b0eb94c558cb58
+    art_dhash: b59cb5fce578b5d8bdb8e751cc50cdea99e8e8e8eaeca6e3aa6a3c703d892d95
 - card_id: daidoji_kyorai
   printing_id: the_plague_war
   files:
   - role: front
     file: daidoji_kyorai.jpg
     sha256: 96e9146c37cadca89021c24e21a5f25d5bf6a288eb208061f22b1e149ad0cbef
+    dhash: bcd3b532fcc0fcd8f8ecac7cda7ce25cfc58fa58f2f0c8e8d1b8e1b8e5f8f310
+    art_dhash: fce47cc4fcd8fce8f9d8f0ecccd659fa587c767c94fcc6dcd37ef27eb8586c38
 - card_id: daigotsu_arima
   printing_id: the_plague_war
   files:
   - role: front
     file: daigotsu_arima.jpg
     sha256: 3f0914fc93f77a1500d8fdca0fe47880c6215a298f8ba9d0bdb23a06ca558cc4
+    dhash: bf73ba92fb58be689e6ede72f656fe56ef60fd68f2a8d0a0e278f8b4f160f310
+    art_dhash: fb5c7edd6c7c6e683e6c2e66bc67ae63d45bcc52d252665aae4a9e42dd61eaf0
 - card_id: daigotsu_setsuko_experienced
   printing_id: the_plague_war
   files:
   - role: front
     file: daigotsu_setsuko_experienced.jpg
     sha256: bf37db66f59f6d5019a35e1de780ea0d7dacc929a2aeda1af93e7aaddac24119
+    dhash: bd53b31aa350d146d590e6f09ac896f0d58ecd48f2b0e8b8e858e2b8f350f310
+    art_dhash: 63505340d35223472d232d918ba8ccfe8fd12bcc37e436f1b4b03530958595cf
 - card_id: daigotsu_shimekiri
   printing_id: the_plague_war
   files:
   - role: front
     file: daigotsu_shimekiri.jpg
     sha256: a6149d3e4dbe3214e9916e1a9b1c54ccadc7bd3bababbbd6a3da599ab4aeaeee
+    dhash: be53b712c378d364fe6af212a4d8f0f8d8d0f940f2a8e970f8d0e874e8d0f310
+    art_dhash: c67c8678a674b6669666de6a142bb613ee9b6cd944dd40f050fc72fca858a8e0
 - card_id: dance_of_the_void
   printing_id: the_plague_war
   files:
   - role: front
     file: dance_of_the_void.jpg
     sha256: fc53bc23db6045383c7efd34c2ca2a9edd815262b0617949b0e82a9c5a83de66
+    dhash: f454f32c8d008f028d428942c642f84aeb08e140cc50d760e950faa0fe807329
+    art_dhash: 1520152015201520152014a155211c6119411340864109401c40b8517859d04c
 - card_id: deathly_aura
   printing_id: the_plague_war
   files:
   - role: front
     file: deathly_aura.jpg
     sha256: 31a52d8e7de78016f8f44b9a6e6f05b0af750b0a0cf4b9e5c4ffb2723f80140b
+    dhash: f2b4f09ce4d4c4dcc55cb066e844ce609b22e120c468d144d634fb20fe807729
+    art_dhash: c88aecca8ce88cea8dec896e896ec85ed267707b68638a4094619872ae762e60
 - card_id: deception_revealed
   printing_id: the_plague_war
   files:
   - role: front
     file: deception_revealed.jpg
     sha256: 7a2b07c5dd6d5b43d87c50ebc24515d028d5a3c4ff6fb6c025eb81a23aa7ad40
+    dhash: ed64e4a4efa0a550e64eeb94d8cafae0bb20f700d54cf520f520faa0fe807f29
+    art_dhash: dfb05fb06ff04c7c6b2aec4bdec5cb36ca8ad683ba83bbcdbaf5dae8f170f9f0
 - card_id: defenders_of_nanashi
   printing_id: the_plague_war
   files:
   - role: front
     file: defenders_of_nanashi.jpg
     sha256: 3cdc3fcaee32b5bd4ba5a2037b34450c337ca13216768e5001f008478e87488b
+    dhash: 9b239902f212ee8cfa28b674f6f4b332f130d960f2f0c964c57cf4dce8d8f0d8
+    art_dhash: e201de88de86fab65ab64aa6eb62d663665a64e2c4b2c2116372673323322330
 - card_id: doji_gotobo
   printing_id: the_plague_war
   files:
   - role: front
     file: doji_gotobo.jpg
     sha256: 64101e76a5da089559b852a5626855d56ff20b91124a810d2d66eceae9ea1fcf
+    dhash: bcf3b4b29e8ebb869b06c616cd76c4728372cd62f2b0e0b0f098f3d4f960f310
+    art_dhash: 1a8d1a853a866a873b17332b333726138e1e9d33957ad272c4ff449522738233
 - card_id: doji_hakuseki_experienced
   printing_id: the_plague_war
   files:
   - role: front
     file: doji_hakuseki_experienced.jpg
     sha256: 4a886538461fe2347c966b078721c3e5f4ed855b4d8f210223ebc785164300b6
+    dhash: bdd3b21290c086f0ce78f97cf1b8aecc84d0f5c0d2d8d8a8ead8da94eb58e330
+    art_dhash: 21c024c024c00cf00efcceecc87cf97cf37cf1b075985d8ca6c64ec318c905c1
 - card_id: doji_tadanori
   printing_id: the_plague_war
   files:
   - role: front
     file: doji_tadanori.jpg
     sha256: 6be10a5db81b40a151657a5fe8194a4b0848d17e4c3c4f2bd56fabb07f55e38b
+    dhash: bdd3b232ce2acc22d35adb20da2acb4acf2aef68e2d8c068f1d0f154f160f310
+    art_dhash: de29de29d4299c2997219b49ba4b9b5993399b399e39922592cd934d16355631
 - card_id: dutiful_cavalry
   printing_id: the_plague_war
   files:
   - role: front
     file: dutiful_cavalry.jpg
     sha256: 85973b3e5ab5f3e94291a19bf4f4dffffb52f30fea233f1af89ce24d73594d3c
+    dhash: 9d53b992a8cc9ee69a66ca62dcbef33ef33ed960c0f8e958e9b4e9ace8d8e0d8
+    art_dhash: 58e658e738e73ee32e63766330e396718c71383b38bb2ebf7793a31e630fa139
 - card_id: earth_dragons_guidance
   printing_id: the_plague_war
   files:
   - role: front
     file: earth_dragons_guidance.jpg
     sha256: fc61b0d1721084aa5c1b33efee3b805345dee5edd2dce1a317bc5738616626b7
+    dhash: b394a4c2eae2c56ada3c9b36c38a8b3c90e6e518e468e05adf0e9e0694ece2bc
+    art_dhash: d23496f6d7b52b26998d511cb63eb613571b56940dd4118564cf1a1e153d18f7
 - card_id: earthen_tetsubo
   printing_id: the_plague_war
   files:
   - role: front
     file: earthen_tetsubo.jpg
     sha256: 7d8e83a0f7a9c65e3c37caf96cf66810ea6542479c0717de50e3338d1d0d4d00
+    dhash: 9d629f82e7e2a7e6d7acc0d8c9f08d92bb02c328ea78f440fd10e720f0d0771d
+    art_dhash: c5b1e7f14de146e367e2a7e6a726c78e56ccc06c79fc8b70899919991d9960a9
 - card_id: east_wind_riders
   printing_id: the_plague_war
   files:
   - role: front
     file: east_wind_riders.jpg
     sha256: 5c8ab8761cc70995124aca84140dd9153b4ac60db1c46f6c5e5315fc96f8f5ae
+    dhash: 9893ba4287f4cdb8c3b4cf46d466da66c670d968c378e258daacc9acc8ece0d8
+    art_dhash: 06f489b49dbc072c839613b21d471e2b975328b38c639a739673b732af5cce7a
 - card_id: excellent_armor
   printing_id: the_plague_war
   files:
   - role: front
     file: excellent_armor.jpg
     sha256: ed7eda4a919cbb9d04dc9847eb99f3171042f570b8cf8871258b5f84e6fede4f
+    dhash: 9db29c82a4d8837cb172f2b4e55ccccc955ec1e8dab4cca8cda8f280f0b07339
+    art_dhash: e2b84aac4aac9576071a12b751314339e336e0fae5dac556196688ee8cce08ef
 - card_id: farmland_conscripts
   printing_id: the_plague_war
   files:
   - role: front
     file: farmland_conscripts.jpg
     sha256: def53e256502fa4afadee4933261635a53525071900e9c38128167c8108985a9
+    dhash: 9c43bd82e240e140880084a8c8b0cd6acd38d960f2e0e8f8c3ace90ce8d8e0d8
+    art_dhash: c464c442c120c80008601890018b46a44c2c4898a9d888e88d699b2999ad8f5c
 - card_id: feinting_position
   printing_id: the_plague_war
   files:
   - role: front
     file: feinting_position.jpg
     sha256: ca235afdaab1493d2f500e464d4a1dc9fb2fa9726fb659a2b9ef6ca2efdf64c9
+    dhash: f554f28ccf2e8e0e97ce93168bda8b04ab04f700f550ee90e8a0e4d0fe807329
+    art_dhash: 9b6c9b079f2c1c372e474f472f472dabae2b272b1f4b5b8b5be41a605b0b5bd6
 - card_id: fire_blossom
   printing_id: the_plague_war
   files:
   - role: front
     file: fire_blossom.jpg
     sha256: 22fb8773b8e3deec5e01bf0699b047b45f87a2b7539202d108e3b2aa6054a316
+    dhash: fad4e11ccfc0f380e088e288e2ccf788df00e780cf28d2f4cca8fd60fa807729
+    art_dhash: cba8dba1bbc063a0c3a0db20cc44c196c286c64ec4cce5cffb4cfeccebc8ed90
 - card_id: fire_dragons_guidance
   printing_id: the_plague_war
   files:
   - role: front
     file: fire_dragons_guidance.jpg
     sha256: 48aac7243e98e49458a23d43919e54fbda1dd2246aed3a4266cafc1b4f4bda45
+    dhash: bacca88efababa0eb79cb43c9e6492589e76e590e468e89a962e9c0684dce2bc
+    art_dhash: fabeb29d770d571d5446750d278a4c946caffa762e6a1866a64c1644266c3657
 - card_id: flow_of_the_elements
   printing_id: the_plague_war
   files:
   - role: front
     file: flow_of_the_elements.jpg
     sha256: 28b127a8c60b12937a5a0638b5b064846fe9a65cdea665f4fd8870fdbe99c69b
+    dhash: a4b4e5a6f470ed70ccb8dc78ef78fb78e55ae558eaa8ec58cdb4f590f4d8e55c
+    art_dhash: f070e8d1c950db50897899782dfc7cbcacbca95caa7c9e6cc67cc33df67cd67d
 - card_id: foolish_pride
   printing_id: the_plague_war
   files:
   - role: front
     file: foolish_pride.jpg
     sha256: a4b9f73bbe9fa090f2de9db0e242655903165bba07e662a155de2ab6b6fd6777
+    dhash: fad4f09cf69ccabcdd7ead16ada6af46df20e540eb68d450e8d0eda0fea06729
+    art_dhash: efdbee4ef69ed61f9a96ba16bb7b597d5d2b79ab59935b935bd34f635742570a
 - card_id: fortress_of_the_forgotten
   printing_id: the_plague_war
   files:
   - role: front
     file: fortress_of_the_forgotten.jpg
     sha256: 59dfb61e213aba5f0abd476cc50b476c2bf9441a31ab3118427594344605dfe5
+    dhash: b8a4b48eb1c498e4cdfae1baf318d12cc32cce8cb658ea28db3cf078ae807689
+    art_dhash: 3d360d7e8e3da636867ac646f262e0e334b270e1f0f3b1aa986a946481e6d4d6
 - card_id: great_hall_of_records
   printing_id: the_plague_war
   files:
   - role: front
     file: great_hall_of_records.jpg
     sha256: cbc82a12844220cb42ac0e27be6ff8b290e1821bd5df0cfa388239fa15a38470
+    dhash: b2b4b5bc9d3cef1ccbca9b0abd1ab69cfcfcf69cf418b838ea18e018b698e698
+    art_dhash: f743f742fee276f0cff88dc6ccd08de689d09ac03ae118657f92771a7bb2bb3f
 - card_id: gutobo_experienced
   printing_id: the_plague_war
   files:
   - role: front
     file: gutobo_experienced.jpg
     sha256: f8c5ee621ad7b5229dd8ba033d591f1c386890042cfdc9156d55ab936bc751f0
+    dhash: b9d2b072f586f286e2c6e3aaf722dd30a1b2fd40d2a8f448fa68e528f3b0f010
+    art_dhash: ef03ed83ea87ea87e2e1e6c5e7a9eb89e72be623a72a759aad38ab38413b55d5
 - card_id: hariyas_blade
   printing_id: the_plague_war
   files:
   - role: front
     file: hariyas_blade.jpg
     sha256: ee8b8931055dafe67a03f5653b0c6fb5d5f603a879365de05975225103fcce13
+    dhash: 9bb29b92bd94ac82cbc0a51abee28e7ec37cc168ea78f540eb10ff30f0b04f15
+    art_dhash: 7b157b0a2d925c83eca9936595a0ca4beab16d4c7eb37eec3a731a7c02798277
 - card_id: hasty_evaluation
   printing_id: the_plague_war
   files:
   - role: front
     file: hasty_evaluation.jpg
     sha256: 26e0f28e25c0bcac5d6170066bc8caf4b561efccf7a199259bbc110e2deb74d3
+    dhash: f4bcf32ceb96e63e8aeacdeac1c093b8db02d700d644caa4cd14e120ee80732d
+    art_dhash: d3e9d59bcb1e0f39ce9fc7778f7a0af489ed09758bc20be5a5b0b3bca2ac94ad
 - card_id: heedless_assault
   printing_id: the_plague_war
   files:
   - role: front
     file: heedless_assault.jpg
     sha256: 9f9df146d7c6c452ef2536cc4d3233097852dbe8efc071306ad973d47ba1cd19
+    dhash: f5a4f29c99d898ee9e72bc58bc74be71fb01d704f550ed50eb20f920fe806b29
+    art_dhash: 74ec71d431f635ee52e75875b9296e786a3cf91cfc4e7c327c76ac7af658f638
 - card_id: hida_demopen
   printing_id: the_plague_war
   files:
   - role: front
     file: hida_demopen.jpg
     sha256: bec07ddbeaed1564ff4d231f256b991fd26777c5cb1a64d9070927f10c9eb95b
+    dhash: bed2be32f9f8e16c88aa9a0eb32c8978813cfd48e2d8f170f070f860f0e0f110
+    art_dhash: b9abf9f8e167cb2dd8ad18ad9a2d372f329f35afe73e0b6c0b7c0b33893e1abc
 - card_id: hida_kichiro
   printing_id: the_plague_war
   files:
   - role: front
     file: hida_kichiro.jpg
     sha256: bf1a2e40fae6821ac3944abb7e8f527ae3d453297781872b701d50ef74181dcb
+    dhash: baf2bab2f0a6e2f6e6d4865a867caa64a932dd48f0d0e1f8f170f960f0e0f310
+    art_dhash: b0a6e2b7c8f2e2f3e6d7c6d5c6c5865d0c59147a1672264677c272b65e319b39
 - card_id: hida_satoshi
   printing_id: the_plague_war
   files:
   - role: front
     file: hida_satoshi.jpg
     sha256: c41936bfccf53503513c4c0d2f49e09f316b0a84aaee66d9664e41ee400dfb68
+    dhash: bad2bab2e5e0e4b0e170e170e032e1b0e078e548e2e8d070f970f070f0e0f310
+    art_dhash: ec60edb0edb0edb0c9f0c170e170eb70c170c479c02fc00ec03ac1bac15cc064
 - card_id: hida_shimonai
   printing_id: the_plague_war
   files:
   - role: front
     file: hida_shimonai.jpg
     sha256: d04a78c1a6c8b1a441fe09ac998f1dd4180bd29cc7793d310104a99774004a0b
+    dhash: bec2be12f684c4c4c958d940d38ce2b0c6c2cd70e6f8e170f178e160f0e0f310
+    art_dhash: eea67692cc6294ea2960ab4895689149b150928492e40688c5b8c7b087c186c0
 - card_id: hida_tenshi
   printing_id: the_plague_war
   files:
   - role: front
     file: hida_tenshi.jpg
     sha256: 1b36ed9427e51e5889c13401230d4132388c753e57d7df493e8abc3b080cb30d
+    dhash: bad2b93286e0a7c6a9ceab88cbe0cb8095c2cd68f2f0d978f870fa60f0e0f310
+    art_dhash: 5eb006f405c4674b4ba35bc65bcc4b88cb8413a09bd19380938085f8ade095c1
 - card_id: hida_yaheiko_experienced
   printing_id: the_plague_war
   files:
   - role: front
     file: hida_yaheiko_experienced.jpg
     sha256: 651710c64f655e3f7d44bd57ab73bcd15b3c6a5c7f48360ea71247fba3cf98f1
+    dhash: bab2baf2d8f8f1f6f138f83cb23c9cccd0c8fd48c0d8da70e978f970e550f2d0
+    art_dhash: 98fc70f070e0e3be619c72d869307376f21c723e60be653e1ccab849a8c8a0cc
 - card_id: hiruma_sniper
   printing_id: the_plague_war
   files:
   - role: front
     file: hiruma_sniper.jpg
     sha256: 2a5523115528d5fc838bf20f028b716b26a0c77a14822be2c416362352dc0333
+    dhash: 9a73999299d29be0a3e082e082b297eccb78d968c0f8c6f8e0b8d594e8d8e0d8
+    art_dhash: 99e331e333e033e043c243e207e002a86ea10aa12aa526ab37b62ae413741b68
 - card_id: honor_and_strength
   printing_id: the_plague_war
   files:
   - role: front
     file: honor_and_strength.jpg
     sha256: 8fa7fb43cb3153d30eb1f7cff5d4462796f449e7d1f01f1917e29f693f583c2b
+    dhash: f4a4e78ce398d48ce46cbd2e8f36c9cacf28f700fa08e550f554f9a0fe806729
+    art_dhash: 1d48c78da78c349e146aa44ea46ac4e6cda77da715269e3b9e3bc381a994946c
 - card_id: honors_hope
   printing_id: the_plague_war
   files:
   - role: front
     file: honors_hope.jpg
     sha256: a489edf4316222b1f587e99e32f3895489c998e8d6dd527c9994f1252aa73695
+    dhash: fa34f19c87eeb9eaa18e916ec5b6a4aeab26f704f5a8f0c0ee70e1a8fe807b2d
+    art_dhash: c7ec47e315e713e553ed51e5499f39933127246e28dbad9bed3fcdbf4cb54ab7
 - card_id: hundred_fold_cut
   printing_id: the_plague_war
   files:
   - role: front
     file: hundred_fold_cut.jpg
     sha256: 69980eebbe38e67779da29e3c66709249b20fe97bdeffc1ea347be31427d6c0d
+    dhash: f46ce194f692ecd4b4c0a878f878e43ecf0ed714d0a0d468d4a4e738fe806b29
+    art_dhash: d38ce688dc99bcd84cd26dc264c12d74313a58fe527be23dfd36ed3fc8aeaddf
 - card_id: ide_kin
   printing_id: the_plague_war
   files:
   - role: front
     file: ide_kin.jpg
     sha256: ddd9890410f8e8bd384725960b2e6f1ccf5a7b1788d13654c139ad76e6bdfd7f
+    dhash: 99d2b972d9b2c9b2c3a2c3f2c1d2e282f282f148f2d0c9e8f2f8e9e8e4d0f310
+    art_dhash: 9b919b93d393db93919397d3d2d382d383d38bd3cac3cbe3c284e694e583e582
 - card_id: ikoma_satoru
   printing_id: the_plague_war
   files:
   - role: front
     file: ikoma_satoru.jpg
     sha256: 62d98692adb56e92f4d89da41dbfe92b499ce4c6d84fdf7f20440a895599b37f
+    dhash: 8cf3af32e1a48360934a90bcc3b089b2e3ece948e2e8f0e8f030d074f460f310
+    art_dhash: c1a0cb9403c4037493401365334e21dea09ca258cbb98a990a3a41b8936cc3ec
 - card_id: imaishi
   printing_id: the_plague_war
   files:
   - role: front
     file: imaishi.jpg
     sha256: b52ee1e21ceb72e44ccfba7777c2d170f9b39d336de2f41007c90d7f3100fc3e
+    dhash: b953bd52cd1e8d70999a91f68b6e84ece8c8e968f2a0d9b0ebbccb74e268e238
+    art_dhash: 8f9ead1ca9380d303cec338833ba31da32f694fe177e136e84ee88ecd0cc6450
 - card_id: impetuous_challenge
   printing_id: the_plague_war
   files:
   - role: front
     file: impetuous_challenge.jpg
     sha256: af1985bb5eac9364cf1d72a6716598c310e55e59a5776bb998f36ba0dd2a2df5
+    dhash: fa14e594e34aea4892068e04ac648c709b00e540c528d564dad4ec60fe80772d
+    art_dhash: cf19e365d369e2648264d611b72154236a46ae229c225c629c689438193834e0
 - card_id: inexorable_defeat
   printing_id: the_plague_war
   files:
   - role: front
     file: inexorable_defeat.jpg
     sha256: ee059fcdc769a0bf1f0ef1b24dba26f4191a28caf138e142ae007cb82f4a3929
+    dhash: f4b4f78ca704f264f04cf864f25df858fb08e708c928daa0ca64f5b4ea887b29
+    art_dhash: 6b226e42ce02e256f251e052f04ef244f052b052f256f25af068f859bc4df24c
 - card_id: infantry_follower
   printing_id: the_plague_war
   files:
   - role: front
     file: infantry_follower.jpg
     sha256: 5b6bfce8f93f3132a9167e7d0845791c642af7fe5bc4783f8fc085db128290d9
+    dhash: 9b73b9929ac690f8c0e4a8fc839487acd38cd968f2e0c858caecc99ce8d8e0d8
+    art_dhash: 7a6132ef11ec70f100e908f280e658be39bc33b4478e0f942f94a784b78e938e
 - card_id: innuendo
   printing_id: the_plague_war
   files:
   - role: front
     file: innuendo.jpg
     sha256: 6d089a3b0b7a7b2bea2d4b62ac42e45d46b0ca83feb13c6535781d6da959f3ce
+    dhash: f9b4fc78bdb2a790a70c93529b5c8694cf06e540d448d8a4e990f650fe806729
+    art_dhash: 5b69769a7d9167c94dd05510472647462ed42354333236b6160a268a459b8793
 - card_id: inugami
   printing_id: the_plague_war
   files:
   - role: front
     file: inugami.jpg
     sha256: 15c5d6760f6aa70a1d3aa5381c682c671355c590d4748dcf3b492b01ddffc6e9
+    dhash: bab2b8e2bd30b1a0b1e4813c81bcc0cee1eee948e2d8e0f0e9f8f1f4cae0f038
+    art_dhash: 761075393120b3a033d672e663b6013d037d237c01acc18ce2cee1cec1efc27e
 - card_id: iron_gauntlet_brothers
   printing_id: the_plague_war
   files:
   - role: front
     file: iron_gauntlet_brothers.jpg
     sha256: 704d747e3132b63f9f9e7a35b9ad8091f253a3aec8214d6c8b41da280578ba47
+    dhash: 9933bc62b2f29072b875f964e864cd66ed66d968e168c498c9b4c8ace8d8e0d8
+    art_dhash: 62dd39f161713071725250f27930d936d976d976d97698e38d738573d133d933
 - card_id: isawa_hachiko
   printing_id: the_plague_war
   files:
   - role: front
     file: isawa_hachiko.jpg
     sha256: b616570a13cd6297cbd687533dad817135b20245e9058fd6159ac9b281efefab
+    dhash: bcb3b6b2af38c798e1f0bbf0e3f0c2f8b2f8ed48f2f0c128e138c9b4fce0f110
+    art_dhash: 5f1caf3caf1ccf9ce7d8e3f8dbe051f076f067f0c3f0c3f8c3fca2fce2f466f4
 - card_id: isawa_ochiai_experienced_3
   printing_id: the_plague_war
   files:
   - role: front
     file: isawa_ochiai_experienced_3.jpg
     sha256: 0185b888fabe22e7f4700d75b8f73db00d08cf55433df28fbf2b07ba4bb6a004
+    dhash: bcb3b332fc14819c919a939ca79c853ca4b4f9e4d2e0f128d2f4f2b4f4e0f590
+    art_dhash: fc3af896f89e659e0b9c319c119e239c239ee79e479e159c2d3c1f746eb46ab6
 - card_id: isawa_shun
   printing_id: the_plague_war
   files:
   - role: front
     file: isawa_shun.jpg
     sha256: 15270d28eb0a0fd9fc4a975da09111bcf56a3d7a598d1e6b7fbb39e1cc1e5b16
+    dhash: bc53bb32b098b32abbb6e7b8d8cee32cce3edf40c2d8d130f1bce96ce178f350
+    art_dhash: e4596139e54972bb77a333b391b2c3bded9d4d8b90cee22cc766c72ace9e9e32
 - card_id: iwekos_journals
   printing_id: the_plague_war
   files:
   - role: front
     file: iwekos_journals.jpg
     sha256: 2d01ad18666353665a1b5e1d947da3e918aff96009280fb4dae6ef1e9698a5a4
+    dhash: 9a429b329cb889eca4ceb766cb66c590f302c168e2b8eae8fc50e540f0b07339
+    art_dhash: 6c5c3c9c70dc19ce19d748e74cc765e36562e7e3d3739b138b9089988981a1e1
 - card_id: karatsu
   printing_id: the_plague_war
   files:
   - role: front
     file: karatsu.jpg
     sha256: ce2f4ee5bc57337163da6fb019465a7a979af6268320d1aca6045cba0ce278c3
+    dhash: bb52b8f2ee78ce389c3e9c769e76b9b6b132ed48e298e2c0f720f920f180f310
+    art_dhash: ec78ce38ce389e381e7e1c6e9c9e986e1d1f9c333e63722f699bf1b3f4b3211b
 - card_id: kitsu_iwao
   printing_id: the_plague_war
   files:
   - role: front
     file: kitsu_iwao.jpg
     sha256: dea0311bf9d414fd1e6dbc91f80445b1f07e4e54994e61e66b59d4c2568e1b6d
+    dhash: 8b53bb22d94cd89aa9b6e52ec3b6c2ecc3eccd48e2a8c4b0f834d824cce0f098
+    art_dhash: 3b4cb94cb15d9098709a2ab1aab7ad36c53e87ba93b6d2a613ec43ec436ecaee
 - card_id: kitsuki_yukari
   printing_id: the_plague_war
   files:
   - role: front
     file: kitsuki_yukari.jpg
     sha256: db35c3185ff5aed1943665ddc4ab1a69c0d6159ce7e21f0a438eea7d4b2a2b4d
+    dhash: baf3b532ba38e898e0cec6b2ca28c21a9916fb08e6b8c17cd574db24c954f310
+    art_dhash: 6b387a186c08d898e08ce06780cb85b906251b2cd42cc40e9609a2d30f13291f
 - card_id: masked_in_shadows
   printing_id: the_plague_war
   files:
   - role: front
     file: masked_in_shadows.jpg
     sha256: ef1d3467b9ad41dbae558f295884c6e366931812e6815ce2cfa3b5a8e084d711
+    dhash: faace68cfe18fe34f05af41af038bb5cbb20e320cec4eb50e942f710fa807329
+    art_dhash: fc1cfe1cfe39fe5bfc1e784cf029f44dfc1de40fe02cc818f23bf35e7ace73b0
 - card_id: matsu_haruya
   printing_id: the_plague_war
   files:
   - role: front
     file: matsu_haruya.jpg
     sha256: de7be810de16371643487f8944ade2545fd66620388158977094280684f23437
+    dhash: 8ed3bd12ad14b1c0e3c2e1c4f7e2c720cb80d940f2d0c6f8e578f030f4c0f310
+    art_dhash: 7d02df022d92abc0c3c4c74193c1d5c4c5c6c3c3a2c1c6618e22ae0282c0c382
 - card_id: matsu_kenji_experienced
   printing_id: the_plague_war
   files:
   - role: front
     file: matsu_kenji_experienced.jpg
     sha256: 141c1da88435162a01ef9920536f95f333c6f44f025e233f1c7216f255131092
+    dhash: af53bb32fe72fe38f61aee4eed82e896f076c548f2e0cae8f478ea64f0e0f310
+    art_dhash: fe71fe38fc5cfc2c7e387609ee4bd447d427dc67db8149157853f897f0f7c57f
 - card_id: matsu_mikura_experienced
   printing_id: the_plague_war
   files:
   - role: front
     file: matsu_mikura_experienced.jpg
     sha256: f427d3fff6ca008bb23d53809744f79fc36e4a6df274f9b3ade18412cde1d6ba
+    dhash: aef3bf52ff3aff78ff28ff2cfc7afd50c9c8ed48e2d8cc68e838e874e0e0f310
+    art_dhash: ff35ff3dff3dff29fb68ffacff9dff6cdf3cde5cf8e9fcdaed51fbd9b9dd89c4
 - card_id: matsu_nishijo
   printing_id: the_plague_war
   files:
   - role: front
     file: matsu_nishijo.jpg
     sha256: 5759a1cdf13bcb7e90b8ea825f5875c0f51fce9b8dfe1c8fd5cfa40d9dcdd8f3
+    dhash: 8e53bd12fc2ef026c036c076c1a4c71ce6cee368f2e0e078dcbcd834f070f310
+    art_dhash: f80ef837e873d037d0b5d037a073a073a073a8f1a1b6838c873c0766c6ef3e63
 - card_id: mirumoto_haru
   printing_id: the_plague_war
   files:
   - role: front
     file: mirumoto_haru.jpg
     sha256: aef947ec030189846d3e8f49ec74968a11365a34f74b4e55fd6ff22a1a1b3284
+    dhash: beb3b5b2ff98fcd8f168e3ccda1af698f434f948d2dcea68e27cc96ccb5cf310
+    art_dhash: ffb8ff98fe59fcd1fd95f129e26dc3e5968c9e86da59e6b9f6acf459fd93fc74
 - card_id: mirumoto_mori
   printing_id: the_plague_war
   files:
   - role: front
     file: mirumoto_mori.jpg
     sha256: 239d1757614d078639a89f232336aaaff94664a7f7c400b5aa0fa04a8e8263ac
+    dhash: bea3b5b2b0b6e8fa8e7efe72c34a9324e7b2fb88f2b0f368da64ca2cc8d8f310
+    art_dhash: 24b261badda8d9bb59eb1d5accbf6c63fc7a9678c64d136523271f326ab247b3
 - card_id: mountain_herd
   printing_id: the_plague_war
   files:
   - role: front
     file: mountain_herd.jpg
     sha256: 55bac78195f33bec9548254b33f7f18ee4ea63867c257e8c8e8dfc6597bc2fe9
+    dhash: 9ad3b952cc7efcfae462a1eea3c69286da64d968c0f8e258ca8ce19cc8e8f8d8
+    art_dhash: 0c3e9c55bca564f96c75cc65c563436782e7c2e753a732a36593271632769a30
 - card_id: mountain_storehouse
   printing_id: the_plague_war
   files:
   - role: front
     file: mountain_storehouse.jpg
     sha256: d5c884ccd261e1d0d5317e88b6897842e0f31d5d6a97c25eae03fa52c489af0d
+    dhash: e96ca74e9c92d2fec4baad0aa4ccc0a2e12efdc0fcc0fa80fd80fd20f458e2b8
+    art_dhash: 85ec38d978d960dbd237a6fe8c5fb89dce054d85682e47ec089d20bb80c9c4b7
 - card_id: mouth_of_the_plague
   printing_id: the_plague_war
   files:
   - role: front
     file: mouth_of_the_plague.jpg
     sha256: f85f085709ed7a43715c8b0488403d9fa5bd169229ee0b70a4e05c79a68e30a7
+    dhash: e8d4a24c90309e60cf92e5c0fa90f80ef798f9a0f610fe48ce38fc50fa50e2b8
+    art_dhash: d814211c9038b2b036609e309598d5cfc1cae458d4acf358be027c4cf04de3cc
 - card_id: murderous_intent
   printing_id: the_plague_war
   files:
   - role: front
     file: murderous_intent.jpg
     sha256: 5a39321110ccfe0e59999d8d3856a0643bc6d0284002f1854553e2ddac7c8d92
+    dhash: f1b4f24cb750b3109f128f3086628ec0ce00e700d780e598e694f4b0fe80732d
+    art_dhash: ba602e706f18e7084b283f08371d37152f101d301e2e06218e6116411ce08ce0
 - card_id: my_life_is_yours
   printing_id: the_plague_war
   files:
   - role: front
     file: my_life_is_yours.jpg
     sha256: 04ad39fa446c68b42911d2601edc4f623725954fddb54c4fad99e2c67cf59eac
+    dhash: f0f4e68c8da08d2896a88182b9ead97a9f0ee320d568faa0d5c0fb60fe806b29
+    art_dhash: 4d944da40d944d344d244ea43ef42ea53d87015959746965b165b159f95db95f
 - card_id: narrow_cliffs
   printing_id: the_plague_war
   files:
   - role: front
     file: narrow_cliffs.jpg
     sha256: 75880f872802ee86f42fcb32140f9db28a2c5678323fde0a633470f9733dd76a
+    dhash: fa9ce298e720a740b784bf04a784d788cf0ae540cea8e310e530fb90fe80632d
+    art_dhash: c750c7205730474067006783e78267026b0277229f222f824f866f86bb859f2d
 - card_id: natures_embrace
   printing_id: the_plague_war
   files:
   - role: front
     file: natures_embrace.jpg
     sha256: 93d7dd22e8ae1baacae604b35f3fc820b6947404e59a5149c7102a58b9436082
+    dhash: b6b4f71e9f3ef93ab84ef84af564b0c8b65ee4d8e238cbb0e538fd40f4d0e55c
+    art_dhash: 3f303e3fee1fba7bb36fb94ffa47b223b0b8f84fe943c12ce1d364cc6456e867
 - card_id: nitoru
   printing_id: the_plague_war
   files:
   - role: front
     file: nitoru.jpg
     sha256: 9d5cf58a53e99afe15202c41e75b8686a55bf2cbf6268652d38353759a01cf1b
+    dhash: b9d2b4f2edf6b7e0cc70eac48b40c340e364f160f2b0d6a0f490eaa0ec90f110
+    art_dhash: ebfac9f3fde437f12ad08d78c4d8e6c8c6469b401b400b44d344e360c764e374
 - card_id: on_all_sides
   printing_id: the_plague_war
   files:
   - role: front
     file: on_all_sides.jpg
     sha256: 50e175404b60280ae6dd7302c05fbcd3174500422778c71442a78efd41071210
+    dhash: ba54b2dcb9fce8eae61ac33ae696abe2e6b2c69ac9a6c5e6c9e6c9a2c4d864dd
+    art_dhash: 30f638d6f865d2c5ca55022d84694459133983bc899a47dae6dbc15155d1dcb1
 - card_id: only_actions_speak
   printing_id: the_plague_war
   files:
   - role: front
     file: only_actions_speak.jpg
     sha256: 3a2eab6c5c76ba81658a7337a8dd0712f1f22d437015fc6788f50bc419ac425b
+    dhash: f9d4e54cd1f8fb30b522dc92c154a364bb00df04cd20cad4fc00fad0fe806b29
+    art_dhash: 27fcb3fef8f8f3a8dbb04b21f322fc0a7499ad599a598b6acb6ec72a47227362
 - card_id: oppression
   printing_id: the_plague_war
   files:
   - role: front
     file: oppression.jpg
     sha256: db83a57b033f6a63b3b1d168cc45177f669d56506ffb8d19ef442b9ef9ecd25c
+    dhash: f9b4f094f9e0b2c4f13cb9649d309d22df04e540d468c944caa4ed60fe807b2d
+    art_dhash: b33cf1f8e1e0eae36ace631eeb3aef9ad95f3166397a350835785d213d150d06
 - card_id: order_of_the_wooden_blade
   printing_id: the_plague_war
   files:
   - role: front
     file: order_of_the_wooden_blade.jpg
     sha256: 3494e2902f8aa714f7cef59d9da2a87426e16d609bce7386ee9a47b8f3e08d52
+    dhash: 98b3b892f48cf99af93e9cfc8e3ce11e841ed968c4d8dd54c82cc8dce8d8e0d8
+    art_dhash: fdaef5ceb9cfd09df32df90f389fbc6e3dfe1e3e063e8707c30f441f442f180f
 - card_id: overpowering_assault
   printing_id: the_plague_war
   files:
   - role: front
     file: overpowering_assault.jpg
     sha256: dc8f9ea15152eaa335f86552dbc47e48cb4885b3d5982a36bfb08cd5e51fa03f
+    dhash: e852e3eebbb0eba8dab4d558b28abe8abf0ae700ef28cca4ea90f340fe807329
+    art_dhash: 3ffc77b8f3b0f2d4c9449a937b959098b9688d2ca2cdb2956b157ad16aa768c5
 - card_id: part_the_waves
   printing_id: the_plague_war
   files:
   - role: front
     file: part_the_waves.jpg
     sha256: 4359ab30b147249d221b315d46c875eff61fb9d7c0c7402fe82f61fda4ac2359
+    dhash: f2b4f688fc08b044f48ef17cfc08f800ff02e540ebc8ca50eda8ea88ee887f2d
+    art_dhash: be08680460046046e862e863e487e08fe30bf026f954c504b600f592f811f801
 - card_id: patrolling_the_roads
   printing_id: the_plague_war
   files:
   - role: front
     file: patrolling_the_roads.jpg
     sha256: 45c80cd283d034c01ac274e62510934f1c1fd958d3e491a346dd775943408032
+    dhash: ed54e494a0b888f0d878dc289b54b642fb02d714d354da94ec28fba0fe807b29
+    art_dhash: 20cc40bcc0b8ccd858f010f01078bc1cb8b4ba342f52175a3a5a34456169c301
 - card_id: plagued_terrain
   printing_id: the_plague_war
   files:
   - role: front
     file: plagued_terrain.jpg
     sha256: 0a607eb80b55c01fb6587d0ba437d2fb87d694570f56bd4d452ae0005e582e68
+    dhash: f26cf18ccf04dd029c72b524db40e3c0ff04e330ce68daa0e470f350fe807329
+    art_dhash: 9712af029e83dc09bd03bd36be79399cf926ec0aa75232629ce0c7c0e7c27e92
 - card_id: precious_burden
   printing_id: the_plague_war
   files:
   - role: front
     file: precious_burden.jpg
     sha256: 63cc272ca32da9d1a7ec4e049b930da9632faa6597699cf8c1d054aee3669af7
+    dhash: f56cf29cfab8bb98a3e8ecd0ff30f330fb00e700dd24cdace8d4f944fe806b2d
+    art_dhash: f29cb3bcb3ecabf87bc85b9c66d8d3e4c9ec98d8be706e387f3ce328e389e598
 - card_id: proper_deference
   printing_id: the_plague_war
   files:
   - role: front
     file: proper_deference.jpg
     sha256: 669f23de081ec8e301b8f7118b44a967f652f0f668ae15635e95427ef88cfded
+    dhash: f474f30ca7068f02b692b696bfa6bc029f02d714d860da60ed28f9a0fe806729
+    art_dhash: 670147030f030f031e074e096e88668a268e768b66996792faa378a1dc03be23
 - card_id: province_assaulted
   printing_id: the_plague_war
   files:
   - role: front
     file: province_assaulted.jpg
     sha256: 560bb0eeabf96a452b492c8c0522ce12f9e671f56866a2b19c461d119e863ca9
+    dhash: fd4ce1acb8b0f660f2e4f9d2e9c0fc88ff00ff00d820e668e6d8f560fe807b29
+    art_dhash: 1db43b1874d2b422da54aa46e2f2a6abfaa93adc7b4cdbc9ea88f9c4ec80e4a4
 - card_id: questionable_charity
   printing_id: the_plague_war
   files:
   - role: front
     file: questionable_charity.jpg
     sha256: b238f906be46fd1cf13a04381be90e0045a932c3ab4cf717304a0000c1f2a01d
+    dhash: f954e6eee260f660f910e940fcc4f488ff02e730c8d8f170cd80d6e0fe80532d
+    art_dhash: c6ecc6e6e6f0a630cd74e932f910f910db40d924f966edc3ac866d846d8ce9c8
 - card_id: radiant_steel
   printing_id: the_plague_war
   files:
   - role: front
     file: radiant_steel.jpg
     sha256: 6c14c2a9048cb49b3ad702b1c5a507fb1fdba08cd038170ee3d333990fb69c08
+    dhash: 9ba29ab2f03ebc3cff06f67efd589f4cfb56c168c51ccea8e490e4a0f0b07b3d
+    art_dhash: db1fea1ff07f787e5cb9dea1ef03ff2af77aec5df459fd583d4c3e463b46534b
 - card_id: reckless_confrontation
   printing_id: the_plague_war
   files:
   - role: front
     file: reckless_confrontation.jpg
     sha256: 98d782724e2c9ac34110659cf3ee5949d32f6ba6acd1d59ba06ee0d0a1bf35ac
+    dhash: faa4eb0ee386d33ac99ad980d38c928cfb02f700d408d56ce960d530fe806b29
+    art_dhash: 9b84c383c303a339b33d939d938d998bbb91b384ab8cb383318274841786e7a2
 - card_id: relentless_conviction
   printing_id: the_plague_war
   files:
   - role: front
     file: relentless_conviction.jpg
     sha256: 0dee3e355a5417882637d68da16795a26fb4030159f6dd20d4cd5fb748b13106
+    dhash: ed64e396a530e0b8e062cc689cf0ce52db06e540e298d6b0f6a0fb20fe807b29
+    art_dhash: 47504d704c98c49c851cc27ac425e0e518a7182c387c38786c70ccf19e59b74b
 - card_id: remember_their_valor
   printing_id: the_plague_war
   files:
   - role: front
     file: remember_their_valor.jpg
     sha256: 090e47049692cd7c72618baaadc5b12e45ff1b5f7016d6fa558228674a930181
+    dhash: f96ce9b6c870d6649d62d9a29242b840bf08e700d550cc28ea60e680fe805b2d
+    art_dhash: 91188876a8f6b6b6a47275c23b613b719b6233a133692a5162756151b04e5c0c
 - card_id: rise_corrupted
   printing_id: the_plague_war
   files:
   - role: front
     file: rise_corrupted.jpg
     sha256: 1bee0f9b1e05a7a9845a46a25a0fbbcf55a8f507b8b76b6893d5736089e64d4c
+    dhash: b2d4f35c82f882acb186a9d8ab92c3b2c51ae318deccb662d9a4ed20f4d0e558
+    art_dhash: 066c06fc17bc04cc068c6106f097e047894cd1d8d59195919799929987b98b1d
 - card_id: rising_sun_blade
   printing_id: the_plague_war
   files:
   - role: front
     file: rising_sun_blade.jpg
     sha256: 93f676c6a9b8f0bed7210a515a14e7b7cf64047ade8e63e0bf8f986eb42f092f
+    dhash: 9e929d52fbe4dbf0ded0cee8f078e864e908c168daace2d8c984f760f0b06739
+    art_dhash: fbd4dbf4aff297b299f8eb9834cd1a5c0f6696f4b362d1bcd25cd072d930d8d4
 - card_id: sarassa
   printing_id: the_plague_war
   files:
   - role: front
     file: sarassa.jpg
     sha256: 882400ec01558f6a8b56275270be26b9392ab2eda31d7b76a6c1f14db2d3563b
+    dhash: b9d2b9f2fb309e38ce36e33cc21ac61cdc3eed68c2e8f468f8b0d834c8d0f310
+    art_dhash: f310fa387a383e389e339e33c071c13a8b1cc21ed718b6098c0ccc1edc5eb43b
 - card_id: seawatch_castle
   printing_id: the_plague_war
   files:
   - role: front
     file: seawatch_castle.jpg
     sha256: 0d2de1746f06f367c55eec31640b24b815ab20de412900c44d39f6fe14517a61
+    dhash: f494e49cf60cd70495aa8deacfe8bfe2b7fcb4dcb658e748efa8faa8b6d8e4d8
+    art_dhash: cbc0cbc1cbe19b60cf789972967606768ecececec3ee9efe6f7e6ffe3fbe3bef
 - card_id: shadows_talon
   printing_id: the_plague_war
   files:
   - role: front
     file: shadows_talon.jpg
     sha256: 822c8d3fba59cff6ef43fd38dac61e935653b5c34edca8404e17677093e77a63
+    dhash: f334f1ccf444e5c6adc68982cb3687369b00e540eea8f920eb44f3b0fe807329
+    art_dhash: 5666746675426543cfc3e9c3c9c34bc31bc111c91f491459931b033b05bb1dd9
 - card_id: shiba_kotaro
   printing_id: the_plague_war
   files:
   - role: front
     file: shiba_kotaro.jpg
     sha256: eb9ec60d5f0b6b4e719e04068da377d2d25e79a665a1f63a667914775e22882b
+    dhash: bbf2b352c6b28ce28fca8782ae26fd0ed49eea4af2b0c1b8dab4e928f0e0f310
+    art_dhash: 849b34634ce319e30f430f890fc98f875f955fa33c27dd67550fd20ff4cf3d95
 - card_id: shinjo_dong_min
   printing_id: the_plague_war
   files:
   - role: front
     file: shinjo_dong_min.jpg
     sha256: 3d9875f523f26a2b99669e21b2011f5783b5b8fef120571455cc5a4eb0d179e5
+    dhash: 9cd2ba5afbd8c3d8e8d28a26961a9714f91afc48f2b0d0f0f0f0e9f0e8d0f310
+    art_dhash: b3f8dbcc0fdcc58af3d95a914c0b4e770a371437140d9609371e3712b39f741f
 - card_id: shinjo_hee_young
   printing_id: the_plague_war
   files:
   - role: front
     file: shinjo_hee_young.jpg
     sha256: cf2ba827057a750ff158cfbd16633350a178bd0eebdc3592e690a5058a8af733
+    dhash: 9cb2ba828cc08468a3268344a470c66496e4f960e2b8d0f0f0d0e9f0e4d0f210
+    art_dhash: 18c00c400c64896d0aa3272553250b64a346c49a49394a718c468ee4a6e686ea
 - card_id: shinjo_ki_chang_experienced
   printing_id: the_plague_war
   files:
   - role: front
     file: shinjo_ki_chang_experienced.jpg
     sha256: 12626a35add196f56149fdb8274abd788d82e09b8f6cce0a4b03a39b0e0bce9d
+    dhash: bab3badae1b6e0a681d2c0f2a424866e8e9efc48f2e8e8e0e970e1f4e9e0f310
+    art_dhash: c08ec1adc2b3c4a3d08351b3815984e584714421442704238467144f1c9f5e8c
 - card_id: shosuro_orikasa
   printing_id: the_plague_war
   files:
   - role: front
     file: shosuro_orikasa.jpg
     sha256: 7bb07011db9873cd4479e5d1fa2b0503ccff7d85d9f936b2a907e658d75acde1
+    dhash: bc729f92a8e0acf0acf083b09c30be3a9e1aff48f2e0d570f9e8e3b0f0e0f310
+    art_dhash: 6cf178f178f16cf96cf918f148f143b93bb935b934393c793c392e393e59bf19
 - card_id: shosuro_rokujo
   printing_id: the_plague_war
   files:
   - role: front
     file: shosuro_rokujo.jpg
     sha256: 1570b53716824f03c306f361245be147bec9c785189a0c44e182bd6baa27d655
+    dhash: bc529f128fa48fa09ce09cc69c469e6e9e7cfd68f2f0e170f1f0f9a0f0e0f310
+    art_dhash: 3fa23fa21f801ba01d601c603ce43cc63cc61c461d663c66346f367c3e752f36
 - card_id: shune
   printing_id: the_plague_war
   files:
   - role: front
     file: shune.jpg
     sha256: c9d0b2b2418da6170b6bad01ef0ac735ec9939738a329d255e1f1a4d7c4d818c
+    dhash: bdd3b552fc22fe20be34eeb2c4c68f0af892c748f2b0d2b0faf0c3bcf670f110
+    art_dhash: f82378237e21be30be723e34bc34acb98ab3cda3ccce0d8f8f093e4bfca3f18a
 - card_id: silent_struggle
   printing_id: the_plague_war
   files:
   - role: front
     file: silent_struggle.jpg
     sha256: a9842f4565151d08f35d3d79d25426cae3c2c82519216fa32303410d6484d69c
+    dhash: f26ce31ce1bee39ce3cce3dce78cec94db04e680da48d680e950f520fe807b29
+    art_dhash: 8bb745aa452747cec796c7c7c54fc3e6c7c6c14fc3dfcb8ecec6ce8acc9ad896
 - card_id: simple_men
   printing_id: the_plague_war
   files:
   - role: front
     file: simple_men.jpg
     sha256: 18985fcae6d0e9bbaf8fecae62701115910393e200657be9e26ebf8e16e08996
+    dhash: bbb4b89cbdf2f1ecd79adeaa9dea9f329f22e320c2bcf2d0c0a4ed68f320f2bc
+    art_dhash: ffa4f9b9dbd8e3fac37ac96769ceab8c9cad3ea43cb439b479b5797ebd2c2d59
 - card_id: spirit_of_gaki_do
   printing_id: the_plague_war
   files:
   - role: front
     file: spirit_of_gaki_do.jpg
     sha256: 268d7500e0ce8c750c3a6b92b70fe4bbb37f9fe390d4322d9b797b65998a28f8
+    dhash: ba42b6a2a26094d0ca38cd08b6d8d11898f4cc74f2f0ea78f240f4a0f180f310
+    art_dhash: 5260526028f8a8d8b4d45614da28ab286d8c4484f44aa25c333c519898ca1972
 - card_id: stand_as_one
   printing_id: the_plague_war
   files:
   - role: front
     file: stand_as_one.jpg
     sha256: 4331312ad47a81589b98603889a21b30ab9666ae15f46d9b68c568fdcdef8665
+    dhash: fa94f1dc9c6284628842a126d12ee02efb06e708cf88ec98cd44da94fe806329
+    art_dhash: da417c211ce10c650472096110558189c96361232133b3338327c11fe02fd06b
 - card_id: stare_into_the_void
   printing_id: the_plague_war
   files:
   - role: front
     file: stare_into_the_void.jpg
     sha256: f254b69816f9304164b7284ff9b9036df8885578a45834a2aed655390cf75ba8
+    dhash: f494e6a4c8dce598f986de829f24ff40ff20e160d448ead0d654e9c0fe806729
+    art_dhash: 09dc88ca88c6c9c4e18d6519d383d9c2fcc1bb81bf23b722b926ed6acb08cc28
 - card_id: strength_of_will
   printing_id: the_plague_war
   files:
   - role: front
     file: strength_of_will.jpg
     sha256: 5b271b7388fddad5956632c364ac2ff371c2ccc9d4b3b7da49cfa137bf02b21b
+    dhash: f2ccf19cb312b214a642cc58d4cad59aff1acf0ced68d6a0d494fb20fe807b29
+    art_dhash: 71e173b9320926167656f6536461dc419c703d4cacc72c453dc92dcd358db549
 - card_id: successful_bounty
   printing_id: the_plague_war
   files:
   - role: front
     file: successful_bounty.jpg
     sha256: 3510cbf949386768aa9f0f7d6cd730cd1225f3391e61e9ca063c584a8fed199f
+    dhash: b4a4a69cc618c79489d49ce088b094989318c69acdb6cfa6cdaea982c4d864dd
+    art_dhash: c498860c87288d9694d292da19d209d314e331e038b408b188992d98288c219c
 - card_id: talisman_of_sakkaku
   printing_id: the_plague_war
   files:
   - role: front
     file: talisman_of_sakkaku.jpg
     sha256: dd20dfb2f78558a082271060b060056af698ba71daa4a1da4183d1b9a064dab5
+    dhash: 9a5299a2d2bea57ce0c88ac8ad04e026c318c168e2b8e2a8cd14ead0f0b06b39
+    art_dhash: 92af26bf24bf652e453ee56cd0c79acc12cc0acc4da35d087002c013c03380bc
 - card_id: talisman_of_yomi
   printing_id: the_plague_war
   files:
   - role: front
     file: talisman_of_yomi.jpg
     sha256: 82852c4c9a0bf8f98508746065161452ea1459efb7880a586089f2f84f00a0ca
+    dhash: 9eb29ad2e93cf232f826c186964cd99cf328c338e2b8eaa8f5a0e298f0b06b39
+    art_dhash: 1b369f3cf034e211b632fc53d9b3a247e8c3931226262ce418ceb19ee31ce324
 - card_id: talisman_of_yume_do
   printing_id: the_plague_war
   files:
   - role: front
     file: talisman_of_yume_do.jpg
     sha256: 571d0601ec7f530ebac6449d405c508ecbc79790b359518731025e55623a4d67
+    dhash: 9a629912e63ce22cb66c8d7ebff8c3f0fb02c168e258e2b8e5b8f1b0f0b06b39
+    art_dhash: c72fc46aea3ea636623462b6ec665c561f773bfb9efe76fd29bc0ef8e371e1e1
 - card_id: tamori_shimura
   printing_id: the_plague_war
   files:
   - role: front
     file: tamori_shimura.jpg
     sha256: b284c3d7f823a5e8e79a2fd7dc38d30baf6742d03da410535c313bea9c3ac0ce
+    dhash: ac73bb72d3fcd3bcd9b8dd22cda4a792b536ed4cc2ecd9dcf250f960c4d0e310
+    art_dhash: b3f8b3beb1beb3feb3bcbbbcb3ac9b08bd219d239da28f9447b167116313613a
 - card_id: tennyo
   printing_id: the_plague_war
   files:
   - role: front
     file: tennyo.jpg
     sha256: 24a062de41212a69b8647ff4b9ca98646f401016d34603e2f58b6c818343a058
+    dhash: b9d2bce2f6d0bc92f192e672ce60dc60f640fd68e2d8c8b0f970e870f0e0f030
+    art_dhash: ecf0a4d06cd0bc927993f3b1a0d3ae53ac72ccf29a729c70bc60b860f464b622
 - card_id: tetsu_kama_mine
   printing_id: the_plague_war
   files:
   - role: front
     file: tetsu_kama_mine.jpg
     sha256: e92a49021e8e554a24e6bef7f58261da413513f49e77db29df79dafb09386c7b
+    dhash: b6ccf6cce4d8f8ceccce938af708b7189b22e320e8e8eae0c4f4f160f320e2b8
+    art_dhash: 38eebceccceac4e7f0e378e33ceb99466cc7678373c6f58de58ee607ee3ceb4c
 - card_id: tetsubo_of_earth
   printing_id: the_plague_war
   files:
   - role: front
     file: tetsubo_of_earth.jpg
     sha256: 30358d749426ae8f24c8bcc3f470bd44843ae0180855f8b1585a69f8669b5f6a
+    dhash: b694f0aca3be83fa95fea9fa8dc697b4a59ee558c29ce6bac754fb40f4d0e558
+    art_dhash: 4717471707b607b7477d4dff65ff26bb5179597a59c119c39df32b53673a6b9f
 - card_id: the_blessed_herd
   printing_id: the_plague_war
   files:
   - role: front
     file: the_blessed_herd.jpg
     sha256: 747e06a3afcd0571a5b1b833cbcbe4fcf4b9d4eddaeb981c8c114bb340f9b111
+    dhash: b594e44c84ae867092c6946af136df209b26e320ed68ec48f0f0e310f590f2b8
+    art_dhash: 426645b348960d391c3d1c7a14f245c364e54c4d64b6e33e6339eb2daa11ba20
 - card_id: the_cost_of_pride
   printing_id: the_plague_war
   files:
   - role: front
     file: the_cost_of_pride.jpg
     sha256: 359086adb670521153144c5f7f0b01ac86807f6054f7ee0d0dd70c7a7cbbf9e2
+    dhash: f514f68cfd32f132b20ab716c54291c29b02c71cedb8f9a0dd20f560fea07329
+    art_dhash: 1b88b995ea31e830e119d28d56197645e60977129d138533b3037b6323c2b181
 - card_id: the_cursed_dead
   printing_id: the_plague_war
   files:
   - role: front
     file: the_cursed_dead.jpg
     sha256: 8d3514a09f6c2b311e601b92105494536149c0f19e6559d1706567b8d73f2f85
+    dhash: b922b652f600ce08f328e9c0d9b0b1409960fd40f2d8f120f470ed10f1c0f350
+    art_dhash: fe00f440d400de00e308e328cb38d191d152d9d29332936261f1395131517950
 - card_id: the_masters_guard
   printing_id: the_plague_war
   files:
   - role: front
     file: the_masters_guard.jpg
     sha256: 797bc856ab3edee5c87f1f94095949a199fec67b70301e1db8d3f863231456f7
+    dhash: 9d939cc29194b1d8b0c896489e0c964c925ad968c0f8c1bccd3ce93cecf8f0d8
+    art_dhash: 239a2bde7adc71cc72cc24ce2ecc2a4c2e4c3a4ebb2e2a6e2a6e22763e292629
 - card_id: the_onis_footsteps
   printing_id: the_plague_war
   files:
   - role: front
     file: the_onis_footsteps.jpg
     sha256: 7c0c393211d251ce984bac5101662783db3705e09ebf18f6433ba348f4d715b5
+    dhash: edfca704fb80f788f500f508f59ae510f548f8c0f8e0f640fc80fd80fe90e2b8
+    art_dhash: fb20fb00eb80fb84f784f784e580fd20f504f504e90ae989ed89ed19ed0cfd0e
 - card_id: the_quiet_death
   printing_id: the_plague_war
   files:
   - role: front
     file: the_quiet_death.jpg
     sha256: d429c0ee6a4ba31cf9b285af70dadded400bba88998d4e72637decd2ae465c96
+    dhash: bd22b492b3f4ebd4cc94db6ede6abf72ff1efd48f2a8e278f6b0fba0f290fa10
+    art_dhash: 33f467d26bf2eb66fad6969e99b6d366d32e5e4b957529a977739ef22d9ffe5e
 - card_id: the_serpents_deception
   printing_id: the_plague_war
   files:
   - role: front
     file: the_serpents_deception.jpg
     sha256: d086c15deb5d792791a906d56e8586dcb7fc4a969cfacc9aa5eaa5bc6f664046
+    dhash: fa34e896ed84ee64e664cc64e0c4e1c4ef00e140d468fb30f760e120fe807329
+    art_dhash: cd82cd82cd909f329a729e6296628c228c62a962a862a0e6e2c6cbc6c5c2d5e6
 - card_id: the_silent_blade
   printing_id: the_plague_war
   files:
   - role: front
     file: the_silent_blade.jpg
     sha256: a585a9eb724ada138689cd0366eec694abbbcfd67977bcadf45e2a70ccbf59ac
+    dhash: 9c939c428b1c98ce9d3acc6289c681cee17ed96cc0f8cb54c96ce0bce8d8e0d8
+    art_dhash: 1b1e1b0f1a473c9b1d2f1d893db58d25996119e311630b4f454de0efc2ebd17b
 - card_id: the_trap_is_sprung
   printing_id: the_plague_war
   files:
   - role: front
     file: the_trap_is_sprung.jpg
     sha256: 2f2d5cd49db3298cc7633466dee282abd1ac70a2d4376134778aa94388f72eb8
+    dhash: eb30e486ee24f32af394fb12fe0cf660bf04e700dba0daa0eb40e730fe806b29
+    art_dhash: b8769835ce2aeb217314d7948702f3cbf1097311f608fc4bfc26f4b0a4587632
 - card_id: the_walking_dead
   printing_id: the_plague_war
   files:
   - role: front
     file: the_walking_dead.jpg
     sha256: 15dda1e1d95b719c28eb487653fddad6f7fcc13cb904ebfc7236f62e2ba09ef2
+    dhash: bab2b4c2a18e8dbcc9f0e19a89d6cd7acd38cd48f2b0ea78e928e948f180f310
+    art_dhash: 61ac519e2daca9bc99bcd178c4f8418a618ee1558957497389790979887c1a3c
 - card_id: the_wind_never_stops
   printing_id: the_plague_war
   files:
   - role: front
     file: the_wind_never_stops.jpg
     sha256: 082ec1d7665f724bebf4608b39d7aeecd86a84788c490dea707650a34dd2f880
+    dhash: fa4cf9e2b5f8f03cf82ae874f1cef55edf2cc71ccb58c464f510e920fe806b29
+    art_dhash: 68c061cce194e016c0bed857b8a9d838f038c27af0eb39c5e1c395cbf90fcb3f
 - card_id: thoughtful_present
   printing_id: the_plague_war
   files:
   - role: front
     file: thoughtful_present.jpg
     sha256: e4c541d53ecd6c09b4080d5fcc1962ef0e5215b9aa62a035fb34eecf11dd518f
+    dhash: f4b4e5cccccc98cab5e2dc24b600eec8ef00f700dd44d6a4ea90e558fe806b2d
+    art_dhash: 976e98c698c51ee67ccd68c56fe569f12c329d349c34ad10ed90dc10d490dc90
 - card_id: thunders_blessing
   printing_id: the_plague_war
   files:
   - role: front
     file: thunders_blessing.jpg
     sha256: 9e1cf03b56ed155b8a23cf80193c02994af2ecdeea9e1f65d6dbc286dfbf6c62
+    dhash: b53ce294fc3efc3efe1cff18f11ac38ac71ee558e320cef4d554f560e4d8e55c
+    art_dhash: 183ef83ff80ff81ffc1ffd2ffeaede4edf6cfb383199e35cc2d880dc0b951717
 - card_id: togashi_kanmu
   printing_id: the_plague_war
   files:
   - role: front
     file: togashi_kanmu.jpg
     sha256: 959e8a37b4d62c5b4105b0867e13c65e63991ee727fcb1ec0268fc24a807826f
+    dhash: bc53b312db989bd888588cd8ccbc946ca1ece96cf0a8c874f258d924e0c0f310
+    art_dhash: bbc8db985b9833d9265c4a2c18fc0c7c88dc98bc89bc8d7c946cb0ec29ac41ec
 - card_id: togashi_konishi
   printing_id: the_plague_war
   files:
   - role: front
     file: togashi_konishi.jpg
     sha256: cf2a620ffdc45613647fbc314cefa411bab68f0c7873da6ac9ae5a3d589c02e8
+    dhash: bcd3b1128006e0a2c018bc18a8948c1cb19ec948f2e0ca68cb7cd9b4ca5cf350
+    art_dhash: 002b040b80b7e4e268698118ad086c0c741c7c9659961996188c3c2c319b21ca
 - card_id: toshi_ranbo_guard
   printing_id: the_plague_war
   files:
   - role: front
     file: toshi_ranbo_guard.jpg
     sha256: 732060310c528ff83ca32f3924d96607a5d4681a4e0ca11eda2a9174e17b277a
+    dhash: 99d3ba42ecacfe8cda4cc21cf95cbab4c7e4d96cc0f8e858e8b0c8dce8d8f0d8
+    art_dhash: ecacfc8edc8e3ccef14eb44ca64c4626632eb16ef8bafa8af6f27ef29df24f6d
 - card_id: touch_of_the_flames
   printing_id: the_plague_war
   files:
   - role: front
     file: touch_of_the_flames.jpg
     sha256: 5f044198e976f5923eaba9f7aec2da624e38f76fcee3c886cdc24043d3db6958
+    dhash: b4d4e24e98f0836083408b90eda0e580e558e498c3acb25aed32fb60e4d8e558
+    art_dhash: 607830f011b88750026056e006c0364233909b985342dba0c9e0cd94cda0f2d0
 - card_id: triumph_before_battle
   printing_id: the_plague_war
   files:
   - role: front
     file: triumph_before_battle.jpg
     sha256: d33f5e5f1912c1cff4af88507b41a11c6b3f767dc94437cec7ec5eb56fe3af89
+    dhash: b8cea226de34d98a89b29f52ab68ec44c330c69acdf6d5c6c9a6898ac4d864dd
+    art_dhash: 7c16de6a8f3a9d9593951a911abdb96dab6b1569516d53244b644d56cc6aa4f0
 - card_id: trust_the_void
   printing_id: the_plague_war
   files:
   - role: front
     file: trust_the_void.jpg
     sha256: 0f69fc3a360e487b7cf4b67e3407b09c9eed64a84c4bd20d4e786933f6967a6b
+    dhash: b26cf95cf12a8b54828cc28cc6dcc458e550e558cd789592fa90eb60f4d0e558
+    art_dhash: a276e3256b1d434a174a768616c65687d5c6850e854e0ecd1aed085d8a1cc178
 - card_id: tsai_tsu
   printing_id: the_plague_war
   files:
   - role: front
     file: tsai_tsu.jpg
     sha256: 174437fd599ba2e120fe7eac21b135c85815eb84c89f3a9dde8635190e3b6e57
+    dhash: bbd3b872e73cf3ee87ec98be957685ca94fcf14ce2f8cb7cd374d134e0d0f110
+    art_dhash: 4f3ee79ce7ce73e46375156e16ee113f989f9c6f2d3b27c90bc909f31dfc2cfe
 - card_id: tsuruchi_gidayu_experienced
   printing_id: the_plague_war
   files:
   - role: front
     file: tsuruchi_gidayu_experienced.jpg
     sha256: f5cf63f9d5db40934ee719bd95e1d481b23929a15a418a747181aee954d1741a
+    dhash: acf2bf92e630e962a5bad83294ced062d2b8f948f2e8c470c8b8e938c1d4e230
+    art_dhash: cc74e430d939e960336242ba2870183290ae00bb70cd50e5546a517000907298
 - card_id: tsuruchi_kuze
   printing_id: the_plague_war
   files:
   - role: front
     file: tsuruchi_kuze.jpg
     sha256: 71e060aa1fda9e9b281c3f606933fad742fa16ea33313c44c7ddc43e2b832471
+    dhash: bc72bab2f270e478e2b8c918895e82688476cd68d2d8e670f8b0f138f4e0f310
+    art_dhash: e138e478e478e438c4b8c0bcc1bcd11c551c195e494fd34b2624067304f71c75
 - card_id: tsuruchi_ogata
   printing_id: the_plague_war
   files:
   - role: front
     file: tsuruchi_ogata.jpg
     sha256: 236bc8bedb8eb0782292fe4b0ea1aeec933892f15c2bdf4cb051c9207a9fcbd1
+    dhash: acf2be92e9d4bc52f918c958ed18e1948372ee48d2d0dc60f4b0e130d0e4d330
+    art_dhash: d1d459d174d574617844f11cb148d159d118b91cb85cc98ac18c80d500710a53
 - card_id: tsuruchi_ohashi
   printing_id: the_plague_war
   files:
   - role: front
     file: tsuruchi_ohashi.jpg
     sha256: caf37e9e09c9e0e8211246515ed9f96923c21d4edfa5f1c9b9eff0a4bcf063e3
+    dhash: acf2bf928318a1b6e0628132c292c516aa20ed60f2a0d870f438e934f4c0f310
+    art_dhash: 571e0b38511d419340b24064416381230591821a829a849315131a9652346631
 - card_id: two_men_at_a_river
   printing_id: the_plague_war
   files:
   - role: front
     file: two_men_at_a_river.jpg
     sha256: a1949ccd22c92d89320244ab72b942797355251c549a96009c6ac52b275aad0a
+    dhash: fb4ced8ab61ae402c6068e648670e7188f08ef18d468daa0d4a4fb20fe80672d
+    art_dhash: b82c6919e60fc40d09026a08cc140e134e688c620e704e384f300e0ccf1c0d9c
 - card_id: unexpected_sympathy
   printing_id: the_plague_war
   files:
   - role: front
     file: unexpected_sympathy.jpg
     sha256: c6a01b6191ad87a9eb52b334347ef37169fe06e9743aec0820a6fa0c76e11516
+    dhash: f874e68e86488f408bc08598e1fef10ebb0ee70cf398eca8eaa8fa24fa80532d
+    art_dhash: 1e1c2e1c2f442e540ec01b400bc013081b9c4c1a70afc14fc1bfc31fe10f628f
 - card_id: unimpeachable_name
   printing_id: the_plague_war
   files:
   - role: front
     file: unimpeachable_name.jpg
     sha256: 22d596cbf7e6c70e96565e708ff594b8fd48031f318f8cea0e63c5dea9855f22
+    dhash: f8dceb24e614cc0ce8d6c312c352e366db0ee540ca28d6a0cd40f500fe806b29
+    art_dhash: 1b1acc128c0a0a0e180e3c0f44eb3c9b9319a311a34dc349e369eb6b4a533a85
 - card_id: unwavering_commitment
   printing_id: the_plague_war
   files:
   - role: front
     file: unwavering_commitment.jpg
     sha256: 9015ed991d2424fd3e1787e07bf5b527929cdee4e03b4e3673f7e8f9a49b3de6
+    dhash: f968e696e6e0e6d0e4f086acac3cf138ff0cd704d540daa8cda4fc60fea07b29
+    art_dhash: 46b5c4dca4f1ce51c4d8e4c8c5d8943424b64ca458ae592e582e630d612cb02c
 - card_id: utaku_kana
   printing_id: the_plague_war
   files:
   - role: front
     file: utaku_kana.jpg
     sha256: 37b78bd8ade16f3194aa1366117c44b4624f6cd66826604760e38592410d0f2e
+    dhash: bb52b972e5dc957cd330d33cc364c4ec8de88d68e2b8d0f0e9d8d9e4d8e0f860
+    art_dhash: 25ccc5bce56ca51ca33ca33aa23ab33aa31ec366c7628af2846c84fa8dea19e4
 - card_id: utaku_yu_pan_experienced_2
   printing_id: the_plague_war
   files:
   - role: front
     file: utaku_yu_pan_experienced_2.jpg
     sha256: fd6fd74f0a9717605a988cdad9e621ddd73f87182a2d74313d2738cc43c36037
+    dhash: 9ab3b6d2944c841084189e1abb8a9d0ea31ae98cf2d0d0f0f1d0f1e0f4e0f230
+    art_dhash: 184c284e040a045a0418041c141c1e1d6f0d798d55897d2d2d0b230663095383
 - card_id: void_dragons_guidance
   printing_id: the_plague_war
   files:
   - role: front
     file: void_dragons_guidance.jpg
     sha256: fe78613470f33c739722d8489132f76a7cb2e8798af5e6205bd7f0aa8196dcb8
+    dhash: bad4bec6dacef9ca9960c360b3349d7a9774e598e468ca9ed60e942684ece2bc
+    art_dhash: b40eba97f255f1cdf16871293968a460c7b49732c736631a31ac35333d392952
 - card_id: water_dragons_guidance
   printing_id: the_plague_war
   files:
   - role: front
     file: water_dragons_guidance.jpg
     sha256: 7f1ca707d7c64a99b077d4b54cfff70f2554499f34559332c8f5275f8a994a2f
+    dhash: bbd4bcc6ce4cc70c8d6ec52ecf82ccd29354e518e468e01ab7069c2684dce2bc
+    art_dhash: 1c8e9a551b508aaec7a60b6ee969dd13a54785a646d599d4b6519c591ace18cf
 - card_id: whispers_of_the_forgotten
   printing_id: the_plague_war
   files:
   - role: front
     file: whispers_of_the_forgotten.jpg
     sha256: c12749a84f2b65524b34d9dab8005ca228027062183ed33f7f1ce0eb9be7b12a
+    dhash: b852eec6f982dcc2cdc2fb62fb78e370e718e698e238e2b0e2b8e510f4d0e558
+    art_dhash: fd00f981fb837a833ac03ae13bc31ba3da23f260f364f368b259f678c678ca78
 - card_id: yogo_rieko_experienced
   printing_id: the_plague_war
   files:
   - role: front
     file: yogo_rieko_experienced.jpg
     sha256: 77caa8d7ae9a4278c6551fd47abcfe4d17e6d301d5739d3680b98f7473ca7ed1
+    dhash: bef2997284de88cea6c2cd86d7ce8de8ee5ced68f2d0ed20f1e0e2b8d8e0e250
+    art_dhash: 44ce20ce49cc14eb12e335e16ed199d79286b6c6a6c827680de8d9ac8d545667
 - card_id: yoritomo_chiako
   printing_id: the_plague_war
   files:
   - role: front
     file: yoritomo_chiako.jpg
     sha256: 032d3aff3f990b8e91bbf5b9660a35d1f94adbb7438e085e13dafeed92f8a174
+    dhash: aa32bf92f9c0fbc0e3e0e1e4e3c2ebe8c8bacd48f6f0d870f8b0e134c958f338
+    art_dhash: f980f9c073c0f3c0f3c0c760e371c3c5cb62cbe1c1eac5e2c1e4caa8cbb88a99
 - card_id: yoritomo_tahei
   printing_id: the_plague_war
   files:
   - role: front
     file: yoritomo_tahei.jpg
     sha256: ba5be06f28fb2134527f57d99228281e819a1203bd65c61640d3835aeda6c64f
+    dhash: bf52be92acb4bce4b4b4a4e4a0f4b4e0a8f4ed40f6f0d470e830e834e158f110
+    art_dhash: 6e1669d65dd63dd63cb274ba65aa25b269d229d268f261e268e228e2a4f258d2
