@@ -3986,8 +3986,7 @@ cards:
   artist: William O'Connor
   flavor_text: <i>"A soul driven by Lady Moon's rage will meet his destiny without failure."</i>
   collector_number: '104'
-- id: hitomi_munoto_experienced
-  title: Hitomi Munoto
+- title: Hitomi Munoto
   types:
   - Personality
   decks:
