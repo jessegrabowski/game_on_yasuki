@@ -89,7 +89,7 @@ def write_manifest_hashes(
         The local image tree holding ``<set_slug>/<file>``.
     art_rect_for : callable
         Maps a card id and the manifest's set name to the art rect of that printing's layout.
-    executor : ProcessPoolExecutor
+    executor : :class:`~concurrent.futures.ProcessPoolExecutor`
         Pool the image decoding runs on.
     rehash : bool
         Whether to hash every entry again and correct the lines that no longer match the image or

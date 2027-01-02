@@ -24,8 +24,9 @@ def dhash(rgb: np.ndarray) -> str:
 
     Parameters
     ----------
-    rgb : ndarray of uint8, shape (height, width, 3)
-        The image's pixels. It must be at least ``HASH_ROWS`` tall and ``HASH_COLUMNS + 1`` wide.
+    rgb : ndarray
+        The image's pixels as uint8, with shape (height, width, 3). It must be at least
+        ``HASH_ROWS`` tall and ``HASH_COLUMNS + 1`` wide.
 
     Returns
     -------
