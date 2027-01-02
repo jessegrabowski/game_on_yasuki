@@ -20,6 +20,7 @@ from yasuki_web.rate_limit import limiter
 
 from yasuki_core.accounts import banlist, oauth_state, roles, sessions, users
 from yasuki_core.accounts.db import get_accounts_connection
+from yasuki_core.card_identity import current_id
 from yasuki_core.database import get_card_by_id
 from yasuki_web.judge import JUDGE_NAME
 from yasuki_web.notifications import notify_new_signup
@@ -452,12 +453,14 @@ async def set_my_avatar(request: Request, body: AvatarRequest, user: dict = Depe
 
     The card's image path is resolved server-side from ``card_id`` (rejecting an unknown card),
     so a client never supplies an arbitrary image path. The path is stored alongside the crop
-    so rendering needs no further card-DB lookup.
+    so rendering needs no further card-DB lookup. A retired ``card_id`` is stored as the id it
+    names today.
     """
-    image_path = await asyncio.to_thread(_card_image_path, body.card_id)
+    card_id = current_id(body.card_id) or body.card_id
+    image_path = await asyncio.to_thread(_card_image_path, card_id)
     if image_path is None:
         raise HTTPException(status_code=400, detail="Unknown card")
-    spec = {"card_id": body.card_id, "image_path": image_path, "crop": body.crop.model_dump()}
+    spec = {"card_id": card_id, "image_path": image_path, "crop": body.crop.model_dump()}
     updated = await asyncio.to_thread(_save_avatar, user["id"], spec)
     return {"user": _public_user(updated)}
 

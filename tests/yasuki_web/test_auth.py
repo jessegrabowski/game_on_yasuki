@@ -182,6 +182,22 @@ def test_set_avatar_crops_a_card_resolving_its_image_server_side(client, monkeyp
     }
 
 
+def test_set_avatar_stores_a_retired_card_id_as_its_successor(client, monkeypatch, rsa_key):
+    _login_and_callback(client, monkeypatch, rsa_key)
+    known = {"aulus_goc": {"image_path": "sets/x/aulus_goc.jpg"}}
+    monkeypatch.setattr(auth, "get_card_by_id", known.get)
+    box = {"left": 0, "top": 0, "right": 1, "bottom": 1}
+
+    resp = client.post("/api/me/avatar", json={"card_id": "aulus", "crop": box})
+
+    assert resp.status_code == 200
+    assert resp.json()["user"]["avatar"] == {
+        "card_id": "aulus_goc",
+        "image_path": "sets/x/aulus_goc.jpg",
+        "crop": box,
+    }
+
+
 def test_set_avatar_rejects_an_unknown_card(client, monkeypatch, rsa_key):
     _login_and_callback(client, monkeypatch, rsa_key)
     monkeypatch.setattr(auth, "get_card_by_id", lambda cid: None)
