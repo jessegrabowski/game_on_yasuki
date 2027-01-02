@@ -840,10 +840,15 @@ class EndBattle:
         if battlefield is None:
             raise RuntimeError("a battle ended with no battlefield being fought at")
         resolved = next(
-            event
-            for event in reversed(game.turn_events)
-            if isinstance(event, BattleResolved) and event.battlefield == battlefield
+            (
+                event
+                for event in reversed(game.turn_events)
+                if isinstance(event, BattleResolved) and event.battlefield == battlefield
+            ),
+            None,
         )
+        if resolved is None:
+            raise RuntimeError(f"the battle at battlefield {battlefield} ended without resolving")
         ended = BattleEnded(resolved, attack.battlefields[battlefield].printed_actions)
         # Queued first, so a question the end of the battle asks stashes its cascade above it and
         # is answered while the battle is still the one being fought.

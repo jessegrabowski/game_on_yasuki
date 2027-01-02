@@ -1378,6 +1378,14 @@ def test_a_battle_announces_its_end_with_how_it_resolved():
     assert ended == [BattleEnded(_battles_resolved(session)[0], frozenset())]
 
 
+def test_ending_a_battle_that_never_resolved_names_its_battlefield():
+    session = _one_battlefield({"a": 1}, {"d": 1})
+    session.submit(PlayerId.P1, DecisionResponse(("0",)))
+
+    with pytest.raises(RuntimeError, match="battlefield 0 ended without resolving"):
+        resolution.EndBattle().resume(session.game)
+
+
 def test_a_passed_attack_phase_announces_no_battle():
     session = _to_battle(_session())
 
