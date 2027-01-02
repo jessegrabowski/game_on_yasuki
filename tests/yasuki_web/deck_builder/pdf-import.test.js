@@ -1,4 +1,4 @@
-import { afterEach, describe, it, mock } from 'node:test';
+import { afterEach, beforeEach, describe, it, mock } from 'node:test';
 import assert from 'node:assert/strict';
 
 import * as pdfjs from '../../../src/yasuki_web/static/deck_builder/vendor/pdfjs/pdf.min.mjs';
@@ -6,18 +6,19 @@ import {
   MAX_ART_DISTANCE,
   MAX_FRAME_DISTANCE,
   MAX_MATCH_DISTANCE,
-  MAX_SHEET_IMAGES,
   MIN_ART_GAP,
   MIN_CARD_GAP,
-  artWindowDigest,
+  artRectKey,
+  artWindowDigests,
   deckYamlFromMatches,
   deckYamlFromPdf,
   dhash,
   importFailureMessage,
   readCardImages,
-  rgbaPixels,
   swapArtDigests,
+  thumbnail,
 } from '../../../src/yasuki_web/static/deck_builder/js/pdf-import.js';
+import { setArtLayout } from '../../../src/yasuki_web/static/deck_builder/js/art.js';
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   '../../../src/yasuki_web/static/deck_builder/vendor/pdfjs/pdf.worker.min.mjs',
@@ -48,8 +49,8 @@ const REFERENCE = image((x, y) => [(7 * x + 13 * y) % 256, (x * x + 3 * y) % 256
 const OTHER = image((x, y) => [(x * y) % 256, (5 * x + y * y) % 256, (11 * y) % 256]);
 
 // Images in a card's 63.5 x 90 shape, which the reference image is not.
-const CARD_WIDTH = 20;
-const CARD_HEIGHT = 28;
+const CARD_WIDTH = 40;
+const CARD_HEIGHT = 56;
 const card = (channelsAt) => ({ pixels: image(channelsAt, CARD_WIDTH, CARD_HEIGHT), width: CARD_WIDTH, height: CARD_HEIGHT });
 const CARD = card((x, y) => [(7 * x + 13 * y) % 256, (x * x + 3 * y) % 256, (x * y) % 256]);
 const OTHER_CARD = card((x, y) => [(x * y) % 256, (5 * x + y * y) % 256, (11 * y) % 256]);
@@ -124,32 +125,33 @@ describe('readCardImages', () => {
     const onPage = (read, total) => pagesRead.push([read, total]);
     const pdf = sheetPdf([CARD, OTHER_CARD], [[0, 0], [1, 0]]);
 
-    const images = await readCardImages(pdfjs, pdf, { onPage });
+    const images = await readCardImages(pdfjs, pdf, { artRects: [MODERN_PERSONALITY_RECT], onPage });
 
     assert.deepEqual([...images.keys()], [digestOf(CARD), digestOf(OTHER_CARD)]);
     assert.deepEqual([...images.values()].map((image) => [image.count, image.page]), [[3, 1], [1, 2]]);
-    const { pixels, width, height, channels } = images.get(digestOf(CARD));
-    assert.equal(dhash(pixels, width, height, channels), digestOf(CARD));
     assert.deepEqual(pagesRead, [[1, 2], [2, 2]]);
   });
 
-  it('passes over an image that is not shaped like a card', async () => {
-    const images = await readCardImages(pdfjs, sheetPdf([LOGO, CARD], [[0, 1]]));
+  it('keeps a thumbnail and the art hashes of each image in place of its pixels', async () => {
+    const images = await readCardImages(pdfjs, sheetPdf([CARD], [[0]]), { artRects: [MODERN_PERSONALITY_RECT] });
 
-    assert.deepEqual([...images.keys()], [digestOf(CARD)]);
+    const image = images.get(digestOf(CARD));
+    assert.deepEqual(Object.keys(image), ['count', 'page', 'thumbnail', 'artDigests']);
+    assert.deepEqual(image.thumbnail, thumbnail(CARD.pixels, CARD_WIDTH, CARD_HEIGHT, 3));
+    assert.deepEqual(image.artDigests, artWindowDigests(CARD.pixels, CARD_WIDTH, CARD_HEIGHT, 3, [MODERN_PERSONALITY_RECT]));
+    assert.equal(image.artDigests.size, 1);
   });
 
-  it('refuses a PDF with more distinct images than a deck sheet holds', async () => {
-    const cards = Array.from({ length: MAX_SHEET_IMAGES + 1 }, (_, i) => card(noise(i + 1)));
-    const pdf = sheetPdf(cards, [cards.map((_, i) => i)]);
+  it('passes over an image that is not shaped like a card', async () => {
+    const images = await readCardImages(pdfjs, sheetPdf([LOGO, CARD], [[0, 1]]), { artRects: [] });
 
-    await assert.rejects(readCardImages(pdfjs, pdf), { reason: 'too-many-images' });
+    assert.deepEqual([...images.keys()], [digestOf(CARD)]);
   });
 
   it('stops with the abort error of a signal that was aborted', async () => {
     const signal = AbortSignal.abort();
 
-    await assert.rejects(readCardImages(pdfjs, sheetPdf([CARD], [[0]]), { signal }), { name: 'AbortError' });
+    await assert.rejects(readCardImages(pdfjs, sheetPdf([CARD], [[0]]), { artRects: [], signal }), { name: 'AbortError' });
   });
 
   it('destroys the document when the PDF cannot be read', async () => {
@@ -165,7 +167,7 @@ describe('readCardImages', () => {
     };
     const notAPdf = Uint8Array.from('not a pdf', (c) => c.charCodeAt(0));
 
-    await assert.rejects(readCardImages({ OPS: pdfjs.OPS, getDocument }, notAPdf));
+    await assert.rejects(readCardImages({ OPS: pdfjs.OPS, getDocument }, notAPdf, { artRects: [] }));
     assert.equal(destroyed, true);
   });
 });
@@ -174,6 +176,7 @@ describe('deckYamlFromPdf', () => {
   const file = { name: 'Sheet.pdf', arrayBuffer: async () => sheetPdf([CARD, OTHER_CARD], [[0, 1, 0]]).buffer };
   const options = { onProgress: () => {}, signal: undefined };
   const respondWith = (response) => mock.method(globalThis, 'fetch', async () => response);
+  beforeEach(() => setArtLayout({ rects: { '2016+|Personality': MODERN_PERSONALITY_RECT } }));
   afterEach(() => mock.restoreAll());
 
   it('lists the printings the server matches to the images', async () => {
@@ -231,11 +234,17 @@ describe('deckYamlFromPdf', () => {
   });
 });
 
-describe('rgbaPixels', () => {
-  it('gives three-channel pixels an opaque alpha byte', () => {
-    const image = { pixels: Uint8Array.of(1, 2, 3, 4, 5, 6), width: 2, height: 1, channels: 3 };
+describe('thumbnail', () => {
+  it('averages the block of the image each of its pixels covers, as opaque RGBA', () => {
+    const pixels = Uint8Array.of(0, 10, 20, 2, 30, 40, 100, 0, 0, 200, 0, 0);
 
-    assert.deepEqual([...rgbaPixels(image)], [1, 2, 3, 255, 4, 5, 6, 255]);
+    assert.deepEqual(thumbnail(pixels, 4, 1, 3, 2), { pixels: Uint8ClampedArray.of(1, 20, 30, 255, 150, 0, 0, 255), width: 2, height: 1 });
+  });
+
+  it('keeps an image no wider than the limit at its own size', () => {
+    const { pixels, width, height } = thumbnail(Uint8Array.of(1, 2, 3, 4, 5, 6), 2, 1, 3, 2);
+
+    assert.deepEqual([[...pixels], width, height], [[1, 2, 3, 255, 4, 5, 6, 255], 2, 1]);
   });
 });
 
@@ -250,10 +259,20 @@ function enlarged(pixels, factor) {
   return { pixels: out, width: WIDTH * factor, height: HEIGHT * factor, channels: 3 };
 }
 
-describe('artWindowDigest', () => {
-  it('matches the digest the Python implementation gives the enlarged reference image', () => {
-    assert.equal(artWindowDigest(enlarged(REFERENCE, 4), MODERN_PERSONALITY_RECT), REFERENCE_ART_DIGEST);
-    assert.equal(artWindowDigest(enlarged(REFERENCE, 4), WIDE_RECT), REFERENCE_WIDE_ART_DIGEST);
+describe('artWindowDigests', () => {
+  it('matches the digests the Python implementation gives the enlarged reference image', () => {
+    const { pixels, width, height, channels } = enlarged(REFERENCE, 4);
+
+    const digests = artWindowDigests(pixels, width, height, channels, [MODERN_PERSONALITY_RECT, WIDE_RECT]);
+
+    assert.deepEqual([...digests], [
+      [artRectKey(MODERN_PERSONALITY_RECT), REFERENCE_ART_DIGEST],
+      [artRectKey(WIDE_RECT), REFERENCE_WIDE_ART_DIGEST],
+    ]);
+  });
+
+  it('leaves out a window too small to hash', () => {
+    assert.equal(artWindowDigests(REFERENCE, WIDTH, HEIGHT, 3, [[0.4, 0.4, 0.6, 0.6]]).size, 0);
   });
 });
 
@@ -271,14 +290,19 @@ const swapFrame = printing('Frame', {
 });
 
 describe('swapArtDigests', () => {
-  it('hashes the art window of the art swaps only', () => {
-    const images = new Map([
-      ['genuine', enlarged(OTHER, 4)],
-      ['swap', enlarged(REFERENCE, 4)],
+  it('gives each art swap the art hash cut with its frame\'s art rect', () => {
+    const artDigests = new Map([
+      [artRectKey(WIDE_RECT), 'wide'],
+      [artRectKey(MODERN_PERSONALITY_RECT), 'personality'],
     ]);
-    const matches = [match('Card'), match('Donor', { frame: swapFrame })];
+    const images = new Map(['genuine', 'swap', 'other layout'].map((digest) => [digest, { artDigests }]));
+    const matches = [
+      match('Card'),
+      match('Donor', { frame: swapFrame }),
+      match('Donor', { frame: { ...swapFrame, art_rect: [0, 0, 1, 1] } }),
+    ];
 
-    assert.deepEqual([...swapArtDigests(images, matches)], [['swap', REFERENCE_ART_DIGEST]]);
+    assert.deepEqual([...swapArtDigests(images, matches)], [['swap', 'personality']]);
   });
 });
 

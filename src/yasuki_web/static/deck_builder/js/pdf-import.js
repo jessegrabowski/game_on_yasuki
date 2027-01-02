@@ -1,5 +1,5 @@
 import { fetchJSON } from './api.js';
-import { coverCrop } from './art.js';
+import { coverCrop, loadArtLayout } from './art.js';
 import { deckSide } from './helpers.js';
 
 const HASH_ROWS = 16;
@@ -42,11 +42,8 @@ export const MIN_CARD_GAP = 8;
 const CARD_ASPECT = 63.5 / 90;
 const CARD_ASPECT_TOLERANCE = 0.15;
 
-// Distinct images a deck sheet may hold. A PDF with more is some other document.
-export const MAX_SHEET_IMAGES = 500;
-
 // An import that failed for a reason the user can be told: 'server' when the card database could
-// not be asked, 'too-many-images' when the PDF is not a deck sheet.
+// not be asked.
 export class PdfImportError extends Error {
   constructor(reason, options) {
     super(reason, options);
@@ -56,7 +53,6 @@ export class PdfImportError extends Error {
 
 const FAILURE_MESSAGE = {
   server: 'Import failed: could not reach the card database. Try again in a minute.',
-  'too-many-images': 'Import failed: that PDF holds too many images to be a deck sheet.',
 };
 
 // What to tell the user about an error `deckYamlFromPdf` threw.
@@ -70,48 +66,53 @@ const ART_HASH_ASPECT = [3, 2];
 
 const SECTION_LABEL = { PRE_GAME: 'Pre-Game', DYNASTY: 'Dynasty', FATE: 'Fate' };
 
+// Width in pixels of the copy of each image kept to show in the import report, which draws it 150
+// CSS pixels wide.
+const THUMBNAIL_WIDTH = 300;
+
 function cellEdges(length, cells) {
   return Array.from({ length: cells + 1 }, (_, i) => Math.floor((i * length) / cells));
 }
 
-// Each pixel's cell along one axis, so the pixel loop below indexes instead of searching.
-function cellOfEach(length, cells) {
-  const edges = cellEdges(length, cells);
-  const cellOf = new Uint8Array(length);
-  for (let cell = 0; cell < cells; cell++) cellOf.fill(cell, edges[cell], edges[cell + 1]);
-  return cellOf;
-}
-
-// Difference hash of an image, the same bits yasuki_core.image_hash.dhash computes on the server:
-// whether each cell of a 16 x 17 grid is darker than its right-hand neighbor. Integer arithmetic
-// throughout, so the two implementations agree exactly. `pixels` holds `channels` bytes per pixel
-// (3 or 4), red, green, blue first.
-export function dhash(pixels, width, height, channels) {
-  const gridColumns = HASH_COLUMNS + 1;
-  const rowOf = cellOfEach(height, HASH_ROWS);
-  const columnOf = cellOfEach(width, gridColumns);
-  const sums = new Float64Array(HASH_ROWS * gridColumns);
-
+// Summed-area table of an image's luma: entry (x, y) of a (width + 1) x (height + 1) grid holds the
+// luma of every pixel above and to the left of it, so the luma of any box is four lookups. The sums
+// are integers well inside a double's exact range. `pixels` holds `channels` bytes per pixel (3 or
+// 4), red, green, blue first.
+function lumaTable(pixels, width, height, channels) {
+  const stride = width + 1;
+  const table = new Float64Array(stride * (height + 1));
   for (let y = 0; y < height; y++) {
-    const rowStart = rowOf[y] * gridColumns;
+    let rowSum = 0;
     for (let x = 0; x < width; x++) {
       const offset = (y * width + x) * channels;
-      sums[rowStart + columnOf[x]] +=
-        RED_WEIGHT * pixels[offset] + GREEN_WEIGHT * pixels[offset + 1] + BLUE_WEIGHT * pixels[offset + 2];
+      rowSum += RED_WEIGHT * pixels[offset] + GREEN_WEIGHT * pixels[offset + 1] + BLUE_WEIGHT * pixels[offset + 2];
+      table[(y + 1) * stride + x + 1] = table[y * stride + x + 1] + rowSum;
     }
   }
+  return table;
+}
 
-  // Cells in a row share a height, so comparing means needs only each cell's width.
-  const columnEdges = cellEdges(width, gridColumns);
-  const widths = Array.from({ length: gridColumns }, (_, i) => columnEdges[i + 1] - columnEdges[i]);
+// Difference hash of the box (left, top, right, bottom) of an image, from its luma table: whether
+// each cell of a 16 x 17 grid over the box is darker than its right-hand neighbor. The same bits
+// yasuki_core.image_hash.dhash computes on the server for that box cut out of the image.
+function boxDhash(table, width, [left, top, right, bottom]) {
+  const stride = width + 1;
+  const rows = cellEdges(bottom - top, HASH_ROWS).map((edge) => top + edge);
+  const columns = cellEdges(right - left, HASH_COLUMNS + 1).map((edge) => left + edge);
+  const cellSum = (row, column) =>
+    table[rows[row + 1] * stride + columns[column + 1]] -
+    table[rows[row] * stride + columns[column + 1]] -
+    table[rows[row + 1] * stride + columns[column]] +
+    table[rows[row] * stride + columns[column]];
+  const cellWidth = (column) => columns[column + 1] - columns[column];
 
   let hex = '';
   let nibble = 0;
   for (let row = 0; row < HASH_ROWS; row++) {
     for (let column = 0; column < HASH_COLUMNS; column++) {
-      const left = sums[row * gridColumns + column];
-      const right = sums[row * gridColumns + column + 1];
-      nibble = (nibble << 1) | (right * widths[column] > left * widths[column + 1] ? 1 : 0);
+      // Cells in a row share a height, so comparing means needs only each cell's width.
+      const brighter = cellSum(row, column + 1) * cellWidth(column) > cellSum(row, column) * cellWidth(column + 1);
+      nibble = (nibble << 1) | (brighter ? 1 : 0);
       if (column % 4 === 3) {
         hex += nibble.toString(16);
         nibble = 0;
@@ -119,6 +120,74 @@ export function dhash(pixels, width, height, channels) {
     }
   }
   return hex;
+}
+
+// Difference hash of a whole image, the same bits yasuki_core.image_hash.dhash computes on the
+// server. Integer arithmetic throughout, so the two implementations agree exactly.
+export function dhash(pixels, width, height, channels) {
+  return boxDhash(lumaTable(pixels, width, height, channels), width, [0, 0, width, height]);
+}
+
+// The box of an image's art window that its art hash covers: the window `rect` gives as (left, top,
+// right, bottom) fractions of the image, trimmed to a fixed shape as
+// yasuki_core.card_art.art_hash_box trims it.
+function artHashBox(rect, width, height) {
+  const window = rect.map((edge, i) => Math.round(edge * (i % 2 === 0 ? width : height)));
+  return coverCrop(window, ...ART_HASH_ASPECT);
+}
+
+// Hash of an image's art window under each of `artRects`, the bits the server stores as a
+// printing's art_dhash when the image has that printing's layout: a Map of artRectKey(rect) ->
+// digest. A window too small to hash is left out.
+export function artWindowDigests(pixels, width, height, channels, artRects) {
+  return tableArtDigests(lumaTable(pixels, width, height, channels), width, height, artRects);
+}
+
+function tableArtDigests(table, width, height, artRects) {
+  const digests = new Map();
+  for (const rect of artRects) {
+    const box = artHashBox(rect, width, height);
+    const isHashable = box[2] - box[0] > HASH_COLUMNS && box[3] - box[1] >= HASH_ROWS;
+    if (isHashable) digests.set(artRectKey(rect), boxDhash(table, width, box));
+  }
+  return digests;
+}
+
+// Names an art rect, so that the rect the server gives for a frame finds the digest cut with it.
+export function artRectKey(rect) {
+  return rect.join(',');
+}
+
+// A copy of an image no wider than THUMBNAIL_WIDTH, as the RGBA bytes a canvas ImageData takes:
+// { pixels, width, height }. Each pixel is the mean of the block of the image it covers.
+export function thumbnail(pixels, width, height, channels, maxWidth = THUMBNAIL_WIDTH) {
+  const thumbWidth = Math.min(width, maxWidth);
+  const thumbHeight = Math.max(1, Math.round((height * thumbWidth) / width));
+  const columns = cellEdges(width, thumbWidth);
+  const rows = cellEdges(height, thumbHeight);
+
+  const rgba = new Uint8ClampedArray(thumbWidth * thumbHeight * 4).fill(255);
+  for (let row = 0; row < thumbHeight; row++) {
+    for (let column = 0; column < thumbWidth; column++) {
+      let red = 0;
+      let green = 0;
+      let blue = 0;
+      for (let y = rows[row]; y < rows[row + 1]; y++) {
+        const end = (y * width + columns[column + 1]) * channels;
+        for (let offset = (y * width + columns[column]) * channels; offset < end; offset += channels) {
+          red += pixels[offset];
+          green += pixels[offset + 1];
+          blue += pixels[offset + 2];
+        }
+      }
+      const area = (rows[row + 1] - rows[row]) * (columns[column + 1] - columns[column]);
+      const out = (row * thumbWidth + column) * 4;
+      rgba[out] = red / area;
+      rgba[out + 1] = green / area;
+      rgba[out + 2] = blue / area;
+    }
+  }
+  return { pixels: rgba, width: thumbWidth, height: thumbHeight };
 }
 
 const BYTES_PER_PIXEL = { 2: 3, 3: 4 }; // pdf.js ImageKind.RGB_24BPP and RGBA_32BPP
@@ -133,13 +202,15 @@ function resolvedImage(page, objectId) {
   return new Promise((resolve) => store.get(objectId, resolve));
 }
 
-// The distinct images a PDF draws: a Map of dhash -> { count, page, pixels, width, height, channels },
-// in first-drawn order. A sheet of card images draws one image per card copy, so the counts are the
-// decklist's. `page` is the first page the image appears on, and the pixels stay so that an image
-// no printing matches can be shown to the user. An image that is not card-shaped, or that pdf.js
-// could not decode, is passed over. `onPage(pagesRead, pageCount)` runs after each page, and
-// aborting `signal` stops the read between pages with the signal's AbortError.
-export async function readCardImages(pdfjs, data, { onPage = () => {}, signal } = {}) {
+// The distinct images a PDF draws: a Map of dhash -> { count, page, thumbnail, artDigests }, in
+// first-drawn order. A sheet of card images draws one image per card copy, so the counts are the
+// decklist's. `page` is the first page the image appears on. The image's own pixels are not kept:
+// `thumbnail` is a small copy to show the user, and `artDigests` holds the hash of its art window
+// under each of `artRects`, since which one applies is known only once the server has named the
+// image's frame. An image that is not card-shaped, or that pdf.js could not decode, is passed
+// over. `onPage(pagesRead, pageCount)` runs after each page, and aborting `signal` stops the read
+// between pages with the signal's AbortError.
+export async function readCardImages(pdfjs, data, { artRects, onPage = () => {}, signal }) {
   // Decoding on the main data path returns raw pixel arrays in every browser, where the defaults
   // may hand back an ImageBitmap that needs a canvas to read.
   const loading = pdfjs.getDocument({
@@ -165,11 +236,16 @@ export async function readCardImages(pdfjs, data, { onPage = () => {}, signal } 
           const { data: pixels, width, height, kind } = (await resolvedImage(page, objectId)) ?? {};
           const channels = BYTES_PER_PIXEL[kind];
           const hashable = channels && pixels && isCardSized(width, height);
-          const digest = hashable ? dhash(pixels, width, height, channels) : null;
+          const table = hashable ? lumaTable(pixels, width, height, channels) : null;
+          const digest = table ? boxDhash(table, width, [0, 0, width, height]) : null;
           digestOf.set(objectId, digest);
           if (digest && !images.has(digest)) {
-            if (images.size === MAX_SHEET_IMAGES) throw new PdfImportError('too-many-images');
-            images.set(digest, { count: 0, page: pageNumber, pixels, width, height, channels });
+            images.set(digest, {
+              count: 0,
+              page: pageNumber,
+              thumbnail: thumbnail(pixels, width, height, channels),
+              artDigests: tableArtDigests(table, width, height, artRects),
+            });
           }
         }
         const digest = digestOf.get(objectId);
@@ -182,30 +258,6 @@ export async function readCardImages(pdfjs, data, { onPage = () => {}, signal } 
     await loading.destroy();
   }
   return images;
-}
-
-// An image's pixels as the RGBA bytes a canvas ImageData takes.
-export function rgbaPixels({ pixels, width, height, channels }) {
-  if (channels === 4) return new Uint8ClampedArray(pixels);
-  const rgba = new Uint8ClampedArray(width * height * 4).fill(255);
-  for (let i = 0; i < width * height; i++) rgba.set(pixels.subarray(i * 3, i * 3 + 3), i * 4);
-  return rgba;
-}
-
-// Hash of an image's art window, the bits the server stores as each printing's art_dhash: the
-// window `rect` gives as (left, top, right, bottom) fractions of the image, trimmed to a fixed
-// shape as yasuki_core.card_art.art_hash_box trims it.
-export function artWindowDigest({ pixels, width, height, channels }, rect) {
-  const window = rect.map((edge, i) => Math.round(edge * (i % 2 === 0 ? width : height)));
-  const [left, top, right, bottom] = coverCrop(window, ...ART_HASH_ASPECT);
-
-  const cropWidth = right - left;
-  const crop = new Uint8Array(cropWidth * (bottom - top) * channels);
-  for (let y = top; y < bottom; y++) {
-    const rowStart = (y * width + left) * channels;
-    crop.set(pixels.subarray(rowStart, rowStart + cropWidth * channels), (y - top) * cropWidth * channels);
-  }
-  return dhash(crop, cropWidth, bottom - top, channels);
 }
 
 // A printing as a decklist line names it.
@@ -222,13 +274,13 @@ function isArtSwap(match) {
 
 // The art window hash of each image that is an art swap: a Map of the image's dhash -> the hash of
 // its art, cut by the art rect of the printing whose frame it has. `matches[i]` answers the i-th
-// image of `images`.
+// image of `images`. A swap whose frame has an art rect the image was not hashed under is left out.
 export function swapArtDigests(images, matches) {
   const artDigests = new Map();
   [...images].forEach(([digest, image], i) => {
-    if (matches[i] && isArtSwap(matches[i])) {
-      artDigests.set(digest, artWindowDigest(image, matches[i].frame.art_rect));
-    }
+    if (!matches[i] || !isArtSwap(matches[i])) return;
+    const artDigest = image.artDigests.get(artRectKey(matches[i].frame.art_rect));
+    if (artDigest) artDigests.set(digest, artDigest);
   });
   return artDigests;
 }
@@ -336,7 +388,9 @@ export async function deckYamlFromPdf(file, api, { onProgress, signal }) {
   pdfjs.GlobalWorkerOptions.workerSrc = new URL('../vendor/pdfjs/pdf.worker.min.mjs', import.meta.url).href;
 
   const onPage = step(READING_STARTS, MATCHING_CARDS_STARTS, 'Reading page');
-  const images = await readCardImages(pdfjs, new Uint8Array(await file.arrayBuffer()), { onPage, signal });
+  const layout = await loadArtLayout(fetchJSON);
+  const artRects = [...new Map(Object.values(layout.rects).map((rect) => [artRectKey(rect), rect])).values()];
+  const images = await readCardImages(pdfjs, new Uint8Array(await file.arrayBuffer()), { artRects, onPage, signal });
   if (images.size === 0) return null;
 
   const onCards = step(MATCHING_CARDS_STARTS, MATCHING_ART_STARTS, 'Identifying card');

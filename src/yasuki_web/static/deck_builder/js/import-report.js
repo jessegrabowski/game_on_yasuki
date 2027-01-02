@@ -1,5 +1,5 @@
 import { esc } from './helpers.js';
-import { printingName, rgbaPixels } from './pdf-import.js';
+import { printingName } from './pdf-import.js';
 
 // How many of the sheet's card images the import added to the deck.
 export function reportSummary(imported, missing) {
@@ -20,12 +20,12 @@ export function rowNote({ customArt, ambiguous }) {
   return '';
 }
 
-function imageCanvas(image) {
+function imageCanvas({ pixels, width, height }) {
   const canvas = document.createElement('canvas');
   canvas.className = 'import-report-image';
-  canvas.width = image.width;
-  canvas.height = image.height;
-  canvas.getContext('2d').putImageData(new ImageData(rgbaPixels(image), image.width, image.height), 0, 0);
+  canvas.width = width;
+  canvas.height = height;
+  canvas.getContext('2d').putImageData(new ImageData(pixels, width, height), 0, 0);
   return canvas;
 }
 
@@ -80,7 +80,7 @@ function reportRow(image, imgBase, onAccept, onDecided) {
     guessImage.src = `${imgBase}/${guess.image_path}`;
     open.prepend(captioned(guessImage, 'Nearest card'));
   }
-  open.prepend(captioned(imageCanvas(image), 'In the PDF'));
+  open.prepend(captioned(imageCanvas(image.thumbnail), 'In the PDF'));
 
   let undoAccept = null;
   const collapse = (label) => {
