@@ -198,8 +198,9 @@ async def lookup_cards_by_name(
         raise HTTPException(status_code=500, detail="Failed to look up cards")
 
 
-# The deck builder matches a sheet in batches of 10 images to show its progress (MATCH_BATCH in
-# pdf-import.js), so one import of a 100-card sheet with art swaps is up to 20 requests.
+# The deck builder matches a sheet in batches of _MAX_DIGESTS images to show its progress
+# (MATCH_BATCH in pdf-import.js), so one import of a 100-card sheet with art swaps is up to 10
+# requests.
 _MATCH_RATE_LIMIT = "120/minute"
 _MAX_DIGESTS = 20
 

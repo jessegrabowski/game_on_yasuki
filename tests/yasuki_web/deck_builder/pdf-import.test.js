@@ -208,8 +208,8 @@ describe('deckYamlFromPdf', () => {
     assert.equal(JSON.parse(request.body).digests.length, 1);
   });
 
-  it('asks the server ten images at a time and keeps the answers in image order', async () => {
-    const cards = Array.from({ length: 11 }, (_, i) => card(noise(i + 1)));
+  it('asks the server twenty images at a time and keeps the answers in image order', async () => {
+    const cards = Array.from({ length: 21 }, (_, i) => card(noise(i + 1)));
     const sheet = { name: 'Sheet.pdf', arrayBuffer: async () => sheetPdf(cards, [cards.map((_, i) => i)]).buffer };
     const names = new Map(cards.map((image, i) => [digestOf(image), `Card ${i}`]));
     const fetched = mock.method(globalThis, 'fetch', async (url, request) => ({
@@ -219,8 +219,18 @@ describe('deckYamlFromPdf', () => {
 
     const { yaml } = await deckYamlFromPdf(sheet, '/api', options);
 
-    assert.deepEqual(fetched.mock.calls.map((call) => JSON.parse(call.arguments[1].body).digests.length), [10, 1]);
+    assert.deepEqual(fetched.mock.calls.map((call) => JSON.parse(call.arguments[1].body).digests.length), [20, 1]);
     assert.deepEqual(yaml.match(/Card \d+/g), cards.map((_, i) => `Card ${i}`));
+  });
+
+  it('stops with the abort error when the import is cancelled during a request', async () => {
+    const cancelling = new AbortController();
+    mock.method(globalThis, 'fetch', async () => {
+      cancelling.abort();
+      throw cancelling.signal.reason;
+    });
+
+    await assert.rejects(deckYamlFromPdf(file, '/api', { ...options, signal: cancelling.signal }), { name: 'AbortError' });
   });
 
   it('raises a server failure when the card database does not answer', async () => {

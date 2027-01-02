@@ -95,9 +95,7 @@ def test_match_art_answers_each_digest_with_a_printing_and_the_nearest_other_car
 
 
 @pytest.mark.parametrize("endpoint", ["match-images", "match-art"])
-def test_match_endpoints_refuse_more_digests_than_the_deck_builder_sends_twice_over(
-    client, endpoint
-):
+def test_match_endpoints_refuse_more_digests_than_the_deck_builder_sends_at_once(client, endpoint):
     response = client.post(f"/api/cards/{endpoint}", json={"digests": ["0" * 64] * 21})
 
     assert response.status_code == 422

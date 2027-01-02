@@ -345,31 +345,39 @@ export function deckYamlFromMatches(name, images, matches, artMatches) {
   return { name, yaml: lines.join('\n') + '\n', identified, unidentified, recognized: matches.some(isNearACard) };
 }
 
-// Digests sent in one request. A sheet is matched a batch at a time so that the import can show
-// how far along it is.
-const MATCH_BATCH = 10;
+// Digests sent in one request, which is as many as the server takes (_MAX_DIGESTS in cards.py). A
+// sheet is matched a batch at a time so that the import can show how far along it is.
+const MATCH_BATCH = 20;
 
-// The server's matches for `digests`, asked for a batch at a time. `onBatch(done, total)` runs
-// after each batch, and aborting `signal` stops between batches. A request the server does not
-// answer raises a PdfImportError with reason 'server'.
+// The server's matches for `digests`, in order. The digests go out a batch per request, all at
+// once, and `onBatch(done, total)` runs as each batch is answered. Aborting `signal` stops the
+// requests with the signal's AbortError. A request the server does not answer raises a
+// PdfImportError with reason 'server'.
 async function postDigests(url, digests, onBatch, signal) {
-  const matches = [];
-  for (let start = 0; start < digests.length; start += MATCH_BATCH) {
-    signal?.throwIfAborted();
-    let response;
-    try {
-      response = await fetchJSON(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ digests: digests.slice(start, start + MATCH_BATCH) }),
-      });
-    } catch (cause) {
-      throw new PdfImportError('server', { cause });
-    }
-    matches.push(...response.matches);
-    onBatch(matches.length, digests.length);
-  }
-  return matches;
+  const starts = Array.from({ length: Math.ceil(digests.length / MATCH_BATCH) }, (_, i) => i * MATCH_BATCH);
+  let done = 0;
+
+  const batches = await Promise.all(
+    starts.map(async (start) => {
+      const batch = digests.slice(start, start + MATCH_BATCH);
+      let response;
+      try {
+        response = await fetchJSON(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ digests: batch }),
+          signal,
+        });
+      } catch (cause) {
+        signal?.throwIfAborted();
+        throw new PdfImportError('server', { cause });
+      }
+      done += batch.length;
+      onBatch(done, digests.length);
+      return response.matches;
+    }),
+  );
+  return batches.flat();
 }
 
 // Where each step of the import starts on the whole-import bar. Reading ends where identifying
