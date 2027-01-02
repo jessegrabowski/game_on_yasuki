@@ -61,6 +61,9 @@ class InitialRecord:
         that does not own it. Partial, so a card with no entry is controlled by its owner.
     province_counters : dict mapping ZoneKey to a dict of str to int
         Counters resting on a Province rather than on a card, keyed by the Province's zone key.
+    next_province_id : dict mapping PlayerId to int
+        The least id each seat's next Province may take, so a rebuilt table never reissues a
+        destroyed Province's id.
     creatable_tokens : dict mapping str to CardPrint
         Token templates the loaded decks can create, keyed by token card id, so a replayed token
         spawn resolves against the same templates without a database call.
@@ -81,6 +84,7 @@ class InitialRecord:
     locations: dict[str, Location] = field(default_factory=dict)
     controllers: dict[str, PlayerId] = field(default_factory=dict)
     province_counters: dict[ZoneKey, dict[str, int]] = field(default_factory=dict)
+    next_province_id: dict[PlayerId, int] = field(default_factory=dict)
     creatable_tokens: dict[str, CardPrint] = field(default_factory=dict)
     force_counter_shown: bool = False
     setup_seeds: dict[str, int] = field(default_factory=dict)
@@ -115,6 +119,7 @@ class InitialRecord:
             locations=dict(state.locations),
             controllers=dict(state.controllers),
             province_counters={key: dict(held) for key, held in state.province_counters.items()},
+            next_province_id=dict(state.next_province_id),
             creatable_tokens=dict(state.creatable_tokens),
             force_counter_shown=state.force_counter_shown,
             setup_seeds=dict(setup_seeds or {}),
@@ -144,6 +149,7 @@ def build_initial_state(initial: InitialRecord) -> TableState:
     state.locations = dict(initial.locations)
     state.controllers = dict(initial.controllers)
     state.province_counters = {key: dict(held) for key, held in initial.province_counters.items()}
+    state.next_province_id = dict(initial.next_province_id)
     state.creatable_tokens = dict(initial.creatable_tokens)
     state.force_counter_shown = initial.force_counter_shown
     return state
@@ -186,6 +192,7 @@ def encode_initial(initial: InitialRecord) -> dict:
         "province_counters": [
             [encode_zone_key(key), dict(held)] for key, held in initial.province_counters.items()
         ],
+        "next_province_id": {seat.name: least for seat, least in initial.next_province_id.items()},
         "creatable_tokens": {
             tid: encode_print(printed) for tid, printed in initial.creatable_tokens.items()
         },
@@ -230,6 +237,9 @@ def decode_initial(payload: dict) -> InitialRecord:
     province_counters = {
         decode_zone_key(key): dict(held) for key, held in payload.get("province_counters", [])
     }
+    next_province_id = {
+        PlayerId[seat]: least for seat, least in payload.get("next_province_id", {}).items()
+    }
     creatable_tokens = {
         tid: decode_print(printed) for tid, printed in payload.get("creatable_tokens", {}).items()
     }
@@ -245,6 +255,7 @@ def decode_initial(payload: dict) -> InitialRecord:
         locations=locations,
         controllers=controllers,
         province_counters=province_counters,
+        next_province_id=next_province_id,
         creatable_tokens=creatable_tokens,
         # A log without the field replays with the counters hidden.
         force_counter_shown=payload.get("force_counter_shown", False),
