@@ -462,8 +462,9 @@ function doExportDeck() {
 
 // Replace the deck with the one a decklist YAML describes. Resolves to the number of card copies
 // added, or to null when the deck was left as it was: the list names no cards, or the card database
-// could not be reached, which is alerted here.
-async function doImportDeck(text, { silent = false } = {}) {
+// could not be reached, which is alerted here. `onEntry(done, total)` runs after each line of the
+// decklist is dealt with.
+async function doImportDeck(text, { silent = false, onEntry = () => {} } = {}) {
   const parsed = parseDeckYaml(text);
 
   const allEntries = [...parsed.pre_game, ...parsed.dynasty, ...parsed.fate];
@@ -499,6 +500,8 @@ async function doImportDeck(text, { silent = false } = {}) {
   const SIDE_MAP = { pre_game: 'PRE_GAME', dynasty: 'DYNASTY', fate: 'FATE' };
   const unresolved = [];
   let copies = 0;
+  let entriesDone = 0;
+  const entryDone = () => onEntry(++entriesDone, allEntries.length);
 
   for (const [section, entries] of Object.entries({
     pre_game: parsed.pre_game,
@@ -510,6 +513,7 @@ async function doImportDeck(text, { silent = false } = {}) {
       const card = cardsByName[lookupKey(entry.name, entry.setName)];
       if (!card) {
         unresolved.push(entry.name);
+        entryDone();
         continue;
       }
       const prints = card.prints || [];
@@ -521,11 +525,13 @@ async function doImportDeck(text, { silent = false } = {}) {
 
       copies += entry.count;
       if (entry.art && (await addImportedCustom(side, card, matchedPrint, entry, cardsByName, unresolved))) {
+        entryDone();
         continue;
       }
       for (let i = 0; i < entry.count; i++) {
         addCard(card.card_id, side, card, printId, setName);
       }
+      entryDone();
     }
   }
 
@@ -568,11 +574,13 @@ async function doImportPdf(file) {
 
   progress.disableCancel();
   progress.update(ADDING_STARTS, 'Adding cards to the deck');
+  const onEntry = (done, total) =>
+    progress.update(ADDING_STARTS + ((1 - ADDING_STARTS) * done) / total, `Adding card ${done} of ${total}`, done / total);
   // With no card identified there is no decklist to import, and the cards the user accepts from
   // the report still belong in a deck of their own.
   let imported;
   try {
-    imported = result.identified > 0 ? await doImportDeck(result.yaml) : startDeck(result.name);
+    imported = result.identified > 0 ? await doImportDeck(result.yaml, { onEntry }) : startDeck(result.name);
   } catch (e) {
     progress.close();
     console.error('PDF import failed:', e);
